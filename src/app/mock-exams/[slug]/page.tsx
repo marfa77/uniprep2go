@@ -294,6 +294,9 @@ export default async function MockExamPage({
         {showHeroAccessCta ? (
           <MockHeroAccessCta
             config={config}
+            deckCardCount={linkedDeckCardCount}
+            deckPriceLabel={linkedDeckPriceLabel}
+            hasQuestionBank={questions.length > 0}
             linkedCheckout={heroDeckHidden ? null : linkedCheckout}
             linkedDeck={heroDeckHidden ? undefined : linkedDeck}
           />

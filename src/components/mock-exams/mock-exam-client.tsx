@@ -789,25 +789,19 @@ export function MockExamClient({
               ) : null}
 
               <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                {linkedCheckout?.checkoutUrl && sellDeckFirst ? (
-                  <TrackedCheckoutLink
-                    className={deckButtonClass(true)}
-                    deckSlug={linkedCheckout.deckSlug}
-                    href={linkedCheckout.checkoutUrl}
-                    source={`mock:${config.slug}:landing:checkout`}
-                  >
-                    {linkedCheckout.ctaLabel}
-                  </TrackedCheckoutLink>
-                ) : null}
                 <button
-                  className={startButtonClass(!sellDeckFirst)}
+                  className={startButtonClass(true)}
                   disabled={startBusy}
                   onClick={() => void startMock(selectedMode, "landing")}
                   type="button"
                 >
                   {startBusy ? "Starting…" : startCtaLabel}
                 </button>
-                {linkedCheckout?.checkoutUrl && !sellDeckFirst ? (
+                {questions.length > 0 ? (
+                  <Link className={deckButtonClass(false)} href={`/mock-exams/${config.slug}/cards`}>
+                    Flip the question bank
+                  </Link>
+                ) : linkedCheckout?.checkoutUrl ? (
                   <TrackedCheckoutLink
                     className={deckButtonClass(false)}
                     deckSlug={linkedCheckout.deckSlug}
@@ -818,6 +812,19 @@ export function MockExamClient({
                   </TrackedCheckoutLink>
                 ) : null}
               </div>
+              {questions.length > 0 ? (
+                <p className="text-sm leading-6 text-[#4f493e]">Nine cards are free. No Anki install.</p>
+              ) : null}
+              {questions.length > 0 && linkedCheckout?.checkoutUrl && linkedDeckPriceLabel ? (
+                <TrackedCheckoutLink
+                  className="text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 hover:text-[#18140f]"
+                  deckSlug={linkedCheckout.deckSlug}
+                  href={linkedCheckout.checkoutUrl}
+                  source={`mock:${config.slug}:landing:checkout`}
+                >
+                  {ankiOfferLabel(config.slug, linkedDeckCardCount, linkedDeckPriceLabel)}
+                </TrackedCheckoutLink>
+              ) : null}
 
               {lengthAlternate ? (
                 <p className="text-sm leading-6 text-[#5f5749]">

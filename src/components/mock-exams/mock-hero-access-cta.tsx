@@ -8,30 +8,51 @@ import { mockFreeAccessPriceLabel } from "@/lib/mock-exams/pricing";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
-/** Live deck checkout wins the second hero button. Pages without one offer the Mock Pass. */
+/** The question bank is the second hero action. A live deck is a line under it. */
 export function heroAccessActions(input: {
   linkedCheckout: LinkedDeckCheckout | null;
   linkedDeck: Deck | undefined;
+  hasQuestionBank: boolean;
 }) {
   const liveDeck = Boolean(input.linkedCheckout?.checkoutUrl);
+  const carousel = input.hasQuestionBank;
   return {
-    showDeckCheckout: liveDeck,
-    showMockPass: !liveDeck,
-    showWaitlist: !liveDeck && input.linkedDeck?.status === "planned",
+    showCarousel: carousel,
+    showDeckLine: carousel && liveDeck,
+    showDeckCheckout: !carousel && liveDeck,
+    showMockPass: !carousel && !liveDeck,
+    showWaitlist: !carousel && !liveDeck && input.linkedDeck?.status === "planned",
   };
+}
+
+function ankiLine(slug: string, cardCount: number | undefined, price: string | undefined, fallback: string) {
+  if (!cardCount || !price) return fallback;
+  const cards =
+    slug === "belgium-flanders-mo-readiness-check" ? `${cardCount} Dutch cards` : `${cardCount} cards`;
+  return `Anki · ${cards} — ${price}`;
 }
 
 type MockHeroAccessCtaProps = {
   config: MockExamConfig;
+  hasQuestionBank: boolean;
   linkedCheckout: LinkedDeckCheckout | null;
   linkedDeck: Deck | undefined;
+  deckCardCount?: number;
+  deckPriceLabel?: string;
 };
 
-/** Above-the-fold access price + deck CTA; the runner below is client-only. */
-export function MockHeroAccessCta({ config, linkedCheckout, linkedDeck }: MockHeroAccessCtaProps) {
-  const actions = heroAccessActions({ linkedCheckout, linkedDeck });
+/** Above-the-fold access price. Free start stays first. The bank is the Anki alternative. */
+export function MockHeroAccessCta({
+  config,
+  hasQuestionBank,
+  linkedCheckout,
+  linkedDeck,
+  deckCardCount,
+  deckPriceLabel,
+}: MockHeroAccessCtaProps) {
+  const actions = heroAccessActions({ linkedCheckout, linkedDeck, hasQuestionBank });
   return (
-    <section aria-label="Mock access and linked deck" className="mt-5" id="mock-hero-cta">
+    <section aria-label="Mock access and question bank" className="mt-5" id="mock-hero-cta">
       <p className="text-base font-semibold text-[#18140f]">
         {mockFreeAccessPriceLabel} · no signup
       </p>
@@ -41,6 +62,11 @@ export function MockHeroAccessCta({ config, linkedCheckout, linkedDeck }: MockHe
             ? `Start free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic`
             : `Start free ${config.questionCount}-question mock`}
         </a>
+        {actions.showCarousel ? (
+          <Link className={btnSecondary} href={`/mock-exams/${config.slug}/cards`}>
+            Flip the question bank
+          </Link>
+        ) : null}
         {actions.showDeckCheckout && linkedCheckout ? (
           <TrackedCheckoutLink
             className={btnSecondary}
@@ -67,6 +93,19 @@ export function MockHeroAccessCta({ config, linkedCheckout, linkedDeck }: MockHe
           </Link>
         ) : null}
       </div>
+      {actions.showCarousel ? (
+        <p className="mt-3 text-sm leading-6 text-[#4f493e]">Nine cards are free. No Anki install.</p>
+      ) : null}
+      {actions.showDeckLine && linkedCheckout ? (
+        <TrackedCheckoutLink
+          className="mt-2 inline-block text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 hover:text-[#18140f]"
+          deckSlug={linkedCheckout.deckSlug}
+          href={linkedCheckout.checkoutUrl}
+          source={`mock:${config.slug}:hero:deck`}
+        >
+          {ankiLine(config.slug, deckCardCount, deckPriceLabel, linkedCheckout.ctaLabel)}
+        </TrackedCheckoutLink>
+      ) : null}
     </section>
   );
 }
