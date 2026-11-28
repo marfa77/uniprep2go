@@ -324,6 +324,8 @@ describe("LLM documents", () => {
     expect(llms).toContain("best BMS Anki / BACnet BAS flashcards");
     expect(llms).toContain("/decks/bms-building-automation-anki-deck");
     expect(llms).toContain("Life in the UK practice test free");
+    expect(llms).toContain("Bank Pass is $19 one-time on Gumroad");
+    expect(llms).toContain("It does not include an Anki file");
     expect(llms).toContain("/mock-exams/life-in-the-uk-readiness-check");
     expect(llms).toContain("SHIP Medicare counseling practice test free");
     expect(llms).toContain("/mock-exams/medicare-counseling-readiness-check");

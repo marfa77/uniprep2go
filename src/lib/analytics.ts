@@ -24,6 +24,11 @@ export const funnelEventNames = [
   "mock_pass_checkout_click",
   "mock_pass_redeem_success",
   "mock_pass_attempt_used",
+  "bank_carousel_view",
+  "bank_card_reveal",
+  "bank_paywall_view",
+  "bank_pass_checkout_click",
+  "bank_pass_redeem_success",
 ] as const;
 
 export type FunnelEventName = (typeof funnelEventNames)[number];

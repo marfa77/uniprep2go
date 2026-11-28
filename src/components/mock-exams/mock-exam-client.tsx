@@ -31,6 +31,7 @@ import {
   hasShortFreeDiagnostic,
 } from "@/lib/mock-exams/free-diagnostic";
 import { buildResultUpsell, type OfficialPassLine } from "@/lib/mock-exams/result-upsell";
+import { writeBankHandoff, readBankHandoff } from "./bank-carousel";
 import { MockPassKeyForm, MockPassPaywallModal } from "./mock-pass-paywall";
 import { MockInterestCta } from "./mock-interest-cta";
 import { MockReportPanel } from "./mock-report";
@@ -130,6 +131,16 @@ const mockLengthAlternates: Partial<
   },
 };
 
+function ankiOfferLabel(mockSlug: string, cardCount: number | undefined, price: string) {
+  const cards =
+    cardCount && mockSlug === "belgium-flanders-mo-readiness-check"
+      ? `${cardCount} Dutch cards`
+      : cardCount
+        ? `${cardCount} cards`
+        : "Anki deck";
+  return `Anki · ${cards} — ${price}`;
+}
+
 export function MockExamClient({
   config,
   questions,
@@ -164,24 +175,32 @@ export function MockExamClient({
   const [startBusy, setStartBusy] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
   const [paywallOpen, setPaywallOpen] = useState(false);
+  const [bankUnlocked, setBankUnlocked] = useState(false);
+  const [bankTopicLine, setBankTopicLine] = useState("");
   const [paywallPlacement, setPaywallPlacement] = useState<"landing" | "retake">("landing");
   const [pendingStartMode, setPendingStartMode] = useState<MockSessionMode | null>(null);
   const cta = getMockCta(accessState);
 
   const refreshPassStatus = useCallback(async () => {
-    if (!paywallEnabled) {
-      return;
+    if (paywallEnabled) {
+      try {
+        const res = await fetch("/api/mock-exams/pass/status", { cache: "no-store" });
+        const data = (await res.json().catch(() => ({}))) as { hasPass?: boolean; remaining?: number };
+        setPass({
+          loaded: true,
+          hasPass: Boolean(data.hasPass),
+          remaining: typeof data.remaining === "number" ? data.remaining : 0,
+        });
+      } catch {
+        setPass((current) => ({ ...current, loaded: true }));
+      }
     }
     try {
-      const res = await fetch("/api/mock-exams/pass/status", { cache: "no-store" });
-      const data = (await res.json().catch(() => ({}))) as { hasPass?: boolean; remaining?: number };
-      setPass({
-        loaded: true,
-        hasPass: Boolean(data.hasPass),
-        remaining: typeof data.remaining === "number" ? data.remaining : 0,
-      });
+      const bankRes = await fetch("/api/mock-exams/bank-pass/status", { cache: "no-store" });
+      const bank = (await bankRes.json().catch(() => ({}))) as { unlocked?: boolean };
+      setBankUnlocked(Boolean(bank.unlocked));
     } catch {
-      setPass((current) => ({ ...current, loaded: true }));
+      setBankUnlocked(false);
     }
   }, [paywallEnabled]);
 
@@ -199,6 +218,14 @@ export function MockExamClient({
     setAccessHydrated(true);
     void refreshPassStatus();
   }, [refreshPassStatus]);
+
+  useEffect(() => {
+    const ids = readBankHandoff(config.slug).repairTopicIds;
+    const labels = ids
+      .map((id) => config.topics.find((topic) => topic.id === id)?.label)
+      .filter((label): label is string => Boolean(label));
+    setBankTopicLine(labels.join(", "));
+  }, [config.slug, config.topics, screen, paywallOpen]);
 
   // Focus shell covers the SEO page — lock background scroll while in session/results.
   useEffect(() => {
@@ -388,6 +415,10 @@ export function MockExamClient({
     );
 
     setReport(nextReport);
+    writeBankHandoff(config.slug, {
+      questionIds: nextReport.questionReview.map((item) => item.questionId),
+      repairTopicIds: nextReport.repairPlan.map((item) => item.topicId),
+    });
     setScreen("results");
     scrollToTop();
     void refreshPassStatus();
@@ -505,6 +536,15 @@ export function MockExamClient({
             onMockCta={() => void startMock(sessionMode, "retake")}
             startBusy={startBusy}
             upsell={upsell}
+            bankCarousel={
+              questions.length > 0
+                ? {
+                    href: `/mock-exams/${config.slug}/cards`,
+                    unlocked: bankUnlocked,
+                    topicLine: report.repairPlan.map((item) => item.topicLabel).filter(Boolean).join(", "),
+                  }
+                : null
+            }
           />
           {startError ? (
             <p className="text-sm text-[#7a2e2e]" role="alert">
@@ -546,6 +586,20 @@ export function MockExamClient({
           ) : null}
           {paywallOpen ? (
             <MockPassPaywallModal
+              bankCarouselHref={questions.length > 0 ? `/mock-exams/${config.slug}/cards` : null}
+              bankTopicLine={report.repairPlan.map((item) => item.topicLabel).filter(Boolean).join(", ")}
+              deckOffer={
+                linkedCheckout?.checkoutUrl && linkedDeckPriceLabel
+                  ? {
+                      href: linkedCheckout.checkoutUrl,
+                      label: ankiOfferLabel(
+                        config.slug,
+                        linkedDeckCardCount,
+                        linkedDeckOffer?.priceLabel ?? linkedDeckPriceLabel,
+                      ),
+                    }
+                  : null
+              }
               deckSlug={config.linkedDeckSlug}
               freeAttempt={freeAttempt}
               mockSlug={config.slug}
@@ -556,6 +610,7 @@ export function MockExamClient({
               onRedeemed={handleRedeemed}
               passExhausted={pass.hasPass}
               placement={paywallPlacement}
+              questionCount={config.questionCount}
             />
           ) : null}
         </div>
@@ -813,6 +868,20 @@ export function MockExamClient({
 
       {paywallOpen ? (
         <MockPassPaywallModal
+          bankCarouselHref={questions.length > 0 ? `/mock-exams/${config.slug}/cards` : null}
+          bankTopicLine={bankTopicLine}
+          deckOffer={
+            linkedCheckout?.checkoutUrl && linkedDeckPriceLabel
+              ? {
+                  href: linkedCheckout.checkoutUrl,
+                  label: ankiOfferLabel(
+                    config.slug,
+                    linkedDeckCardCount,
+                    linkedDeckOffer?.priceLabel ?? linkedDeckPriceLabel,
+                  ),
+                }
+              : null
+          }
           deckSlug={config.linkedDeckSlug}
           freeAttempt={freeAttempt}
           mockSlug={config.slug}
@@ -823,6 +892,7 @@ export function MockExamClient({
           onRedeemed={handleRedeemed}
           passExhausted={pass.hasPass}
           placement={paywallPlacement}
+          questionCount={config.questionCount}
         />
       ) : null}
     </div>

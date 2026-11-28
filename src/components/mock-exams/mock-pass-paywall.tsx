@@ -22,14 +22,12 @@ type MockPassPaywallProps = {
   onRedeemed: (remaining: number) => void;
   /** Optional close control when rendered as a modal. */
   onClose?: () => void;
+  questionCount?: number;
+  bankCarouselHref?: string | null;
+  /** Repair-plan topic names, when this browser already has a result. */
+  bankTopicLine?: string | null;
+  deckOffer?: { href: string; label: string } | null;
 };
-
-const benefits = [
-  "Any UniPrep2Go mock — FINRA, CFA, FRM, PTCB, ServSafe, insurance, real estate, citizenship and more",
-  "Exam mode or Learn mode — you choose on each attempt",
-  "Full topic readiness report and answer review every time",
-  "One-time $19 · unlimited attempts · no subscription · no account · key works on any device",
-] as const;
 
 function formatFreeAttempt(record: FreeAttemptRecord | null) {
   if (!record) return null;
@@ -139,6 +137,10 @@ export function MockPassPaywall({
   passExhausted,
   onRedeemed,
   onClose,
+  questionCount,
+  bankCarouselHref = null,
+  bankTopicLine = null,
+  deckOffer = null,
 }: MockPassPaywallProps) {
   const titleId = useId();
   useEffect(() => {
@@ -160,7 +162,7 @@ export function MockPassPaywall({
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">Mock Pass</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">Next step</p>
           <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#18140f]" id={titleId}>
             {passExhausted
               ? `All attempts on your Mock Pass are used`
@@ -186,16 +188,7 @@ export function MockPassPaywall({
         ) : null}
       </div>
 
-      <ul className="space-y-2 text-sm leading-6 text-[#18140f]">
-        {benefits.map((item) => (
-          <li className="flex gap-2" key={item}>
-            <span aria-hidden className="mt-[0.35rem] h-2 w-2 shrink-0 rounded-full bg-[#1f3d28]" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="space-y-2">
+      <div className="space-y-3">
         <a
           className="flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl bg-[#18140f] px-5 py-4 text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
           href={MOCK_PASS_CHECKOUT_URL}
@@ -212,19 +205,45 @@ export function MockPassPaywall({
           }
         >
           <span className="text-left">
-            <span className="block text-base font-semibold">Get unlimited mocks</span>
-            <span className="mt-0.5 block text-xs text-[#fffaf0]/80">Secure checkout on Gumroad</span>
+            <span className="block text-base font-semibold">
+              {questionCount ? `Take the full ${questionCount}-question mock` : "Get unlimited mocks"}
+            </span>
+            <span className="mt-0.5 block text-xs text-[#fffaf0]/80">Unlimited attempts on any exam · Gumroad</span>
           </span>
           <span className="text-2xl font-bold tabular-nums tracking-tight">${MOCK_PASS_PRICE_USD}</span>
         </a>
-        <p className="text-xs leading-5 text-[#5f5749]">
-          Your license key appears on the Gumroad receipt page and in the receipt email. Paste it below —
-          this tab stays open.
-        </p>
-      </div>
 
-      <div className="border-t border-[#18140f]/10 pt-4">
+        <p className="text-xs leading-5 text-[#5f5749]">
+          Your Mock Pass key appears on the Gumroad receipt page and in the receipt email. Paste it below —
+          this tab stays open. That key opens full mocks. It does not open the question bank.
+        </p>
         <MockPassKeyForm deckSlug={deckSlug} mockSlug={mockSlug} onRedeemed={onRedeemed} placement={placement} />
+
+        {bankCarouselHref ? (
+          <div className="space-y-2 border-t border-[#18140f]/10 pt-4">
+            <a
+              className="flex min-h-14 w-full items-center justify-center rounded-2xl border border-[#1F3A5F] bg-[#fffaf0] px-5 text-base font-semibold text-[#1F3A5F] transition hover:bg-[#1F3A5F] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3A5F]"
+              href={bankCarouselHref}
+            >
+              Flip the question bank
+            </a>
+            <p className="text-center text-sm leading-6 text-[#4f493e]">
+              {bankTopicLine ? `${bankTopicLine}. ` : ""}
+              Nine cards are free. No price until those nine are done.
+            </p>
+          </div>
+        ) : null}
+
+        {deckOffer ? (
+          <a
+            className="block text-center text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 hover:text-[#18140f]"
+            href={deckOffer.href}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {deckOffer.label}
+          </a>
+        ) : null}
       </div>
     </section>
   );
@@ -266,7 +285,7 @@ export function MockPassPaywallModal({
       />
       <div
         aria-modal="true"
-        className="relative z-10 max-h-[min(92vh,40rem)] w-full max-w-lg overflow-y-auto rounded-t-3xl shadow-2xl sm:rounded-3xl"
+        className="relative z-10 max-h-[min(92vh,48rem)] w-full max-w-lg overflow-y-auto rounded-t-3xl shadow-2xl sm:rounded-3xl"
         ref={panelRef}
         role="dialog"
       >

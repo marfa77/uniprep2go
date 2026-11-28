@@ -19,6 +19,7 @@ import {
 } from "@/lib/mock-exams/mock-start-count-store";
 import { parseMockSlugFromSource } from "@/lib/mock-exams/session-mode";
 import {
+  notifyBankPassRedeem,
   notifyCheckoutClick,
   notifyMockPassCheckoutClick,
   notifyMockPassPaywallView,
@@ -73,7 +74,8 @@ export async function POST(request: Request) {
     if (
       event.name === "mock_paywall_view" ||
       event.name === "mock_pass_checkout_click" ||
-      event.name === "mock_pass_redeem_success"
+      event.name === "mock_pass_redeem_success" ||
+      event.name === "bank_pass_redeem_success"
     ) {
       const mockSlug = event.source?.match(/^mock(?:_result)?:([^:]+)/)?.[1];
       const mock = mockSlug ? getMockExamConfig(mockSlug) : undefined;
@@ -84,7 +86,9 @@ export async function POST(request: Request) {
             ? await notifyMockPassPaywallView(event, mock)
             : event.name === "mock_pass_checkout_click"
               ? await notifyMockPassCheckoutClick(event, mock)
-              : await notifyMockPassRedeem(event, mock);
+              : event.name === "bank_pass_redeem_success"
+                ? await notifyBankPassRedeem(event, mock)
+                : await notifyMockPassRedeem(event, mock);
         if (!sent) {
           console.warn("[telegram_notify] mock pass alert not sent", {
             name: event.name,

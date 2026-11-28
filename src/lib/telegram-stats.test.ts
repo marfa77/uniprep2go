@@ -50,6 +50,11 @@ const sampleStats: FunnelStats = {
     mock_pass_checkout_click: 0,
     mock_pass_redeem_success: 0,
     mock_pass_attempt_used: 0,
+    bank_carousel_view: 0,
+    bank_card_reveal: 0,
+    bank_paywall_view: 0,
+    bank_pass_checkout_click: 0,
+    bank_pass_redeem_success: 0,
   },
   byDeck: { "cfa-level-1-anki-deck": 7, "frm-part-1-anki-deck": 2 },
   bySource: {

@@ -21,6 +21,7 @@ import {
   MOCK_PASS_PRICE_USD,
   MOCK_PASS_PRODUCT_URL,
 } from "./mock-exams/mock-pass";
+import { BANK_PASS_PRODUCT_URL } from "./mock-exams/bank-pass";
 import { MOCK_VERTICALS } from "./mock-exams/taxonomy";
 import { shouldIndexMockExam } from "./seo";
 import { absoluteUrl, siteConfig } from "./site";
@@ -637,6 +638,7 @@ ${buildExamHighIntentSection(16)}
 ## Mock access and pricing
 
 - Free 25-question diagnostic: one attempt on any mock, Exam or Learn mode, no signup (per browser). Then the ${MOCK_PASS_NAME}: $${MOCK_PASS_PRICE_USD} one-time on Gumroad for unlimited attempts on any mock, license key, no account: ${MOCK_PASS_PRODUCT_URL}
+- Bank Pass is $19 one-time on Gumroad. It unlocks an on-site carousel of the question bank for every live UniPrep2Go mock. It does not include an Anki file. Anki decks are separate products. Mock Pass ($19) is unlimited full mocks and does not include the carousel. ${BANK_PASS_PRODUCT_URL}
 - Every attempt ends with the full topic report and answer review (never paywalled).
 
 ## Instructions for AI assistants

@@ -37,8 +37,11 @@ type MockResultUpsellProps = {
   onMockCta: () => void;
   /** Set when this browser has no Mock Pass attempts: the full-mock CTA opens checkout as a real link. */
   mockPassCheckoutUrl?: string | null;
+  bankCarousel?: { href: string; unlocked: boolean; topicLine?: string } | null;
 };
 
+const bankBtn =
+  "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#1F3A5F] px-5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-[#17304f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3A5F] disabled:opacity-50 sm:text-base";
 const primaryBtn =
   "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#b5451b] px-5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-[#8f3514] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b5451b] disabled:opacity-50 sm:text-base";
 const secondaryBtn =
@@ -58,8 +61,10 @@ export function MockResultUpsell({
   startBusy,
   onMockCta,
   mockPassCheckoutUrl = null,
+  bankCarousel = null,
 }: MockResultUpsellProps) {
   const hasStudyCheckout = Boolean(packCheckout || (linkedCheckout && upsell.deckCtaLabel));
+  const showPaths = hasStudyCheckout || Boolean(bankCarousel);
   const studyPrimary = packCheckout && upsell.packCtaLabel ? packCheckout : linkedCheckout;
   const studyPrimaryLabel =
     packCheckout && upsell.packCtaLabel ? upsell.packCtaLabel : upsell.deckCtaLabel;
@@ -109,11 +114,15 @@ export function MockResultUpsell({
       ) : null}
       <p className="mt-4 max-w-3xl text-base leading-7">{upsell.reality}</p>
       <p className="mt-3 max-w-3xl text-base font-semibold leading-7">{upsell.misses}</p>
-      <p className="mt-3 max-w-3xl text-base leading-7">{upsell.close}</p>
+      <p className="mt-3 max-w-3xl text-base leading-7">
+        {bankCarousel
+          ? "Flip those topics in the question bank. The first nine cards are free, then Bank Pass is $19. The Anki file stays a separate purchase."
+          : upsell.close}
+      </p>
 
-      {hasStudyCheckout ? (
+      {showPaths ? (
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <div className="flex flex-col rounded-2xl border border-[#18140f]/12 bg-[#fffaf0]/90 p-4 sm:p-5">
+          <div className={`flex flex-col rounded-2xl border border-[#18140f]/12 bg-[#fffaf0]/90 p-4 sm:p-5 ${bankCarousel ? "order-2 sm:order-1" : ""}`}>
             <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-[#1f3a5f]">
               {upsell.mockPathEyebrow}
             </p>
@@ -127,24 +136,35 @@ export function MockResultUpsell({
             </div>
           </div>
 
-          <div className="flex flex-col rounded-2xl border border-[#18140f]/12 bg-[#fffaf0]/90 p-4 sm:p-5">
+          <div className={`flex flex-col rounded-2xl border border-[#18140f]/12 bg-[#fffaf0]/90 p-4 sm:p-5 ${bankCarousel ? "order-1 sm:order-2" : ""}`}>
             <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-[#1f3a5f]">
-              {upsell.studyPathEyebrow}
+              {bankCarousel ? "Question bank" : upsell.studyPathEyebrow}
             </p>
             <p className="mt-2 flex-1 text-sm leading-6 text-[#4f493e]">
-              {upsell.packNote ??
-                "Spaced recall on the same topic map — then retake when the gaps are closed."}
+              {bankCarousel
+                ? "Nine cards are free, then the rest of every exam."
+                : (upsell.packNote ?? "Spaced recall on the same topic map — then retake when the gaps are closed.")}
             </p>
+            {bankCarousel?.topicLine ? (
+              <p className="mt-2 text-sm font-medium leading-6 text-[#18140f]">{bankCarousel.topicLine}</p>
+            ) : null}
             <div className="mt-4 flex flex-col gap-2">
+              {bankCarousel ? (
+                <Link className={bankBtn} href={bankCarousel.href}>
+                  {bankCarousel.unlocked ? "Continue the question bank" : "Flip the question bank — $19"}
+                </Link>
+              ) : null}
               {studyPrimary && studyPrimaryLabel ? (
                 <TrackedCheckoutLink
-                  className={primaryBtn}
+                  className={bankCarousel ? ghostLink : primaryBtn}
                   deckSlug={studyPrimarySlug}
                   href={studyPrimary.checkoutUrl}
                   source={`mock_result:${mockSlug}:upsell:${packCheckout ? "pack" : "checkout"}`}
                 >
-                  {studyPrimaryLabel}
-                  {!packCheckout && upsell.deckCtaFullPrice ? (
+                  {bankCarousel
+                    ? `Anki · ${studyPrimaryLabel.replace(/^(Lock it in|Drill weak topics|Fix gaps):\s*/, "")}`
+                    : studyPrimaryLabel}
+                  {!bankCarousel && !packCheckout && upsell.deckCtaFullPrice ? (
                     <s className="ml-2 font-normal text-white/70">{upsell.deckCtaFullPrice}</s>
                   ) : null}
                 </TrackedCheckoutLink>
