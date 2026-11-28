@@ -56,11 +56,13 @@ export function BankCarousel({
   examSlug,
   examTitle,
   deckSlug,
+  deckForSale = false,
   topics,
 }: {
   examSlug: string;
   examTitle: string;
   deckSlug: string;
+  deckForSale?: boolean;
   topics: Array<{ id: string; label: string }>;
 }) {
   const [cards, setCards] = useState<PublicCarouselCard[]>([]);
@@ -272,7 +274,9 @@ export function BankCarousel({
         {bankSize > 0
           ? unlocked
             ? `${bankSize} questions. The full bank is open on this browser.`
-            : `${bankSize} questions. The first nine are free. Bank Pass is $${BANK_PASS_PRICE_USD} for the rest of every live exam. The Anki file is a separate purchase.`
+            : deckForSale
+              ? `${bankSize} questions. The first nine are free. Bank Pass is $${BANK_PASS_PRICE_USD} for the rest of every live exam. The Anki file is a separate purchase.`
+              : `${bankSize} questions. The first nine are free. Bank Pass is $${BANK_PASS_PRICE_USD} for the rest of every live exam.`
           : "Loading the bank."}
       </p>
       {topicLine.length > 0 ? (
@@ -316,7 +320,9 @@ export function BankCarousel({
           <p className="mt-3 text-sm leading-6 text-[#4f493e]">
             One-time ${BANK_PASS_PRICE_USD} · every exam · no subscription · no account
           </p>
-          <p className="mt-2 text-sm leading-6 text-[#5f5749]">The Anki file stays a separate purchase.</p>
+          {deckForSale ? (
+            <p className="mt-2 text-sm leading-6 text-[#5f5749]">The Anki file stays a separate purchase.</p>
+          ) : null}
           <a
             className={`${navyBtn} mt-6 w-full`}
             href={BANK_PASS_CHECKOUT_URL}
