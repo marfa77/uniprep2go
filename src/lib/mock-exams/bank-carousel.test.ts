@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildFreeCardIds, buildPaidOrder, carouselWindow, issueFreeIds, revealAccess, type CarouselQuestion, type CarouselTopic } from "./bank-carousel";
-import { FREE_CAROUSEL_CARDS, isBankPaywallEnabled } from "./bank-pass";
+import { BANK_PASS_CHECKOUT_URL, BANK_PASS_PRODUCT_ID, FREE_CAROUSEL_CARDS, bankPassProductId, isBankPaywallEnabled } from "./bank-pass";
 
 function question(id: string, topicId: string): CarouselQuestion {
   return {
@@ -44,6 +44,13 @@ function bank(): CarouselQuestion[] {
 }
 
 describe("bank carousel free set", () => {
+  it("sells the published Bank Pass product", () => {
+    delete process.env.GUMROAD_BANK_PASS_PRODUCT_ID;
+    expect(BANK_PASS_CHECKOUT_URL).toBe("https://pixidstudio.gumroad.com/l/uniprep-bank-pass?wanted=true");
+    expect(bankPassProductId()).toBe(BANK_PASS_PRODUCT_ID);
+    expect(BANK_PASS_PRODUCT_ID).toBe("aKRTMGyQq85TUkcGRue1ew==");
+  });
+
   it("takes 3 from each gap topic, then fills by weight, then from excluded ids", () => {
     const ids = buildFreeCardIds({
       questions: bank(),

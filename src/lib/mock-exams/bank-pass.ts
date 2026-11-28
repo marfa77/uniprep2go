@@ -10,9 +10,10 @@ export const BANK_PASS_NAME = "UniPrep2Go Bank Pass";
 export const BANK_PASS_PRICE_USD = 19;
 export const BANK_PASS_OFFER = `$${BANK_PASS_PRICE_USD} for the question bank on the site`;
 
-/** Permalink we sell. Live id comes from GUMROAD_BANK_PASS_PRODUCT_ID. */
+/** Permalink we sell. Env overrides the published product id. */
 export const BANK_PASS_PRODUCT_URL = "https://pixidstudio.gumroad.com/l/uniprep-bank-pass";
 export const BANK_PASS_CHECKOUT_URL = `${BANK_PASS_PRODUCT_URL}?wanted=true`;
+export const BANK_PASS_PRODUCT_ID = "aKRTMGyQq85TUkcGRue1ew==";
 
 export const FREE_CAROUSEL_CARDS = 9;
 export const CARDS_PER_GAP_TOPIC = 3;
@@ -26,5 +27,5 @@ export function isBankPaywallEnabled(): boolean {
 }
 
 export function bankPassProductId(): string {
-  return process.env.GUMROAD_BANK_PASS_PRODUCT_ID?.trim() || "";
+  return process.env.GUMROAD_BANK_PASS_PRODUCT_ID?.trim() || BANK_PASS_PRODUCT_ID;
 }

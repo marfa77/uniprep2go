@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BANK_PASS_CHECKOUT_URL, BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass";
 import type { PublicCarouselCard } from "@/lib/mock-exams/bank-carousel";
+import { isFormulaTable, FormulaContent } from "@/lib/mock-exams/formula-content";
 import { trackMockEvent } from "./mock-analytics";
+import { TypesetFormula } from "./typeset-formula";
 
 type Reveal = {
   correctOptionId: string;
@@ -384,7 +386,11 @@ export function BankCarousel({
             {card.prompt}
           </h2>
           {card.formula ? (
-            <p className="mt-3 font-mono text-sm leading-6 text-[#1F3A5F]">{card.formula}</p>
+            isFormulaTable(card.formula) ? (
+              <FormulaContent className="mt-3" text={card.formula} />
+            ) : (
+              <TypesetFormula text={card.formula} />
+            )
           ) : null}
           <ol className="mt-5 space-y-2">
             {card.options.map((option, optionIndex) => {
