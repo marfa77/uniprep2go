@@ -23,7 +23,7 @@ export async function POST(
   const paywallEnabled = isBankPaywallEnabled();
   const session = verifyBankPassSession(jar.get(BANK_PASS_COOKIE)?.value);
   const unlocked = !paywallEnabled || (session ? await bankPassIsActive(session.licenseHash) : false);
-  const ip = trustedClientIp(request.headers);
+  const ip = trustedClientIp(request.headers) ?? "missing-client-ip";
   const freeIds =
     verifyBankPreview(jar.get(BANK_PREVIEW_COOKIE)?.value, slug) ??
     (await readFrozenPreview(ip, slug)) ??
@@ -48,5 +48,6 @@ export async function POST(
     correctOptionId: question!.correctOptionId,
     explanation: question!.explanation,
     distractorExplanations: question!.distractorExplanations,
+    formula: question!.formula?.trim() || null,
   });
 }

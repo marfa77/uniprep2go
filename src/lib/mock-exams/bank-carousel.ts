@@ -5,6 +5,7 @@ import {
   MAX_EXCLUDE_IDS,
   MAX_GAP_TOPICS,
 } from "./bank-pass";
+import { formulaBelongsOnFront } from "./formula-placement";
 
 export type CarouselOption = { id: string; text: string };
 
@@ -66,7 +67,7 @@ export function toPublicCard(
     topicId: question.topicId,
     topicLabel: topicLabel(topics, question.topicId),
     prompt: question.prompt,
-    formula: question.formula?.trim() ? question.formula : null,
+    formula: question.formula?.trim() && formulaBelongsOnFront(question) ? question.formula : null,
     options: question.options.map((option) => ({ id: option.id, text: option.text })),
     topicIndex: place.topicIndex,
     topicCount: place.topicCount,

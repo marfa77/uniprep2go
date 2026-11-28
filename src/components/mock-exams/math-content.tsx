@@ -1,67 +1,48 @@
 "use client";
 
-import Script from "next/script";
-import { useEffect, useRef } from "react";
-import { needsMathRendering } from "@/lib/mock-exams/question-content";
+import type { ReactNode } from "react";
+import katex from "katex";
+import "katex/dist/katex.min.css";
+import { needsMathRendering, normalizeDisplayMath } from "@/lib/mock-exams/question-content";
 
 type MathContentProps = {
   text: string;
   className?: string;
 };
 
-declare global {
-  interface Window {
-    MathJax?: {
-      typesetPromise?: (elements?: HTMLElement[]) => Promise<void>;
-    };
-  }
+function typeset(tex: string, displayMode: boolean) {
+  return katex.renderToString(tex.trim(), {
+    displayMode,
+    throwOnError: false,
+    output: "html",
+  });
 }
 
-function normalizeMath(text: string) {
-  return text.replace(/\$\$([\s\S]+?)\$\$/g, "\\[$1\\]");
-}
-
+/** Typeset on the server. The page must not contain the LaTeX source. */
 export function MathContent({ text, className }: MathContentProps) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const normalized = normalizeMath(text);
-  const renderMath = needsMathRendering(normalized);
-
-  useEffect(() => {
-    if (!renderMath || !ref.current || !window.MathJax?.typesetPromise) {
-      return;
-    }
-    void window.MathJax.typesetPromise([ref.current]);
-  }, [normalized, renderMath]);
-
-  if (!renderMath) {
-    return (
-      <span ref={ref} className={className}>
-        {normalized}
-      </span>
-    );
+  const normalized = normalizeDisplayMath(text);
+  if (!needsMathRendering(normalized)) {
+    return <span className={className}>{normalized}</span>;
   }
 
-  return (
-    <>
-      <Script id="mathjax-config" strategy="lazyOnload">
-        {`
-          window.MathJax = {
-            tex: {
-              inlineMath: [['\\\\(', '\\\\)']],
-              displayMath: [['\\\\[', '\\\\]']]
-            },
-            svg: { fontCache: 'global' }
-          };
-        `}
-      </Script>
-      <Script
-        id="mathjax-script"
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
-        strategy="lazyOnload"
-      />
-      <span ref={ref} className={className}>
-        {normalized}
-      </span>
-    </>
-  );
+  const parts: ReactNode[] = [];
+  const pattern = /\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)/g;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  let index = 0;
+  while ((match = pattern.exec(normalized))) {
+    if (match.index > last) parts.push(normalized.slice(last, match.index));
+    const tex = match[1] ?? match[2] ?? "";
+    parts.push(
+      <span
+        dangerouslySetInnerHTML={{ __html: typeset(tex, match[1] !== undefined) }}
+        key={index}
+      />,
+    );
+    index += 1;
+    last = match.index + match[0].length;
+  }
+  if (last < normalized.length) parts.push(normalized.slice(last));
+
+  return <span className={className}>{parts}</span>;
 }

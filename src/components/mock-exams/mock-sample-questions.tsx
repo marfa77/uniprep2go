@@ -119,17 +119,26 @@ export function MockSampleQuestionsSection({
               ))}
             </ul>
             {index < workedCount ? (
-              <p className="mt-3 text-sm leading-6 text-[#18140f]">
-                <span className="font-medium">
-                  Answer:{" "}
-                  {(
-                    question.options.find((option) => option.id === question.correctOptionId)?.id ??
-                    question.correctOptionId
-                  ).toUpperCase()}
-                  .
-                </span>{" "}
-                {question.explanation}
-              </p>
+              <div className="mt-3 text-sm leading-6 text-[#18140f]">
+                {question.formula && !formulaBelongsOnFront(question) ? (
+                  isFormulaTable(question.formula) ? (
+                    <FormulaContent text={question.formula} />
+                  ) : (
+                    <TypesetFormula text={question.formula} />
+                  )
+                ) : null}
+                <p>
+                  <span className="font-medium">
+                    Answer:{" "}
+                    {(
+                      question.options.find((option) => option.id === question.correctOptionId)?.id ??
+                      question.correctOptionId
+                    ).toUpperCase()}
+                    .
+                  </span>{" "}
+                  {question.explanation}
+                </p>
+              </div>
             ) : null}
           </li>
         ))}

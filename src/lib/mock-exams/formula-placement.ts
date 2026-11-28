@@ -58,5 +58,6 @@ export function formulaBelongsOnFront(question: FormulaQuestion): boolean {
     return false;
   }
 
-  return prompt.length <= 120;
+  // A short stem that asks for the expression is the question. A price or a balance is not.
+  return prompt.length <= 120 && /\b(expression|formula|equation)\b/i.test(prompt);
 }

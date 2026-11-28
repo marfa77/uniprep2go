@@ -13,6 +13,7 @@ type Reveal = {
   correctOptionId: string;
   explanation: string;
   distractorExplanations: Record<string, string>;
+  formula?: string | null;
 };
 
 type WindowResponse = {
@@ -53,6 +54,184 @@ function readIndex(slug: string) {
 function CardFormula({ text }: { text: string }) {
   if (isFormulaTable(text)) return <FormulaContent className="mt-3" text={text} />;
   return <TypesetFormula text={text} />;
+}
+
+export function QuestionCardFace({
+  card,
+  index,
+  orderSize,
+  unlocked,
+  revealed,
+  onReveal,
+  onNext,
+  onBack,
+}: {
+  card: PublicCarouselCard;
+  index: number;
+  orderSize: number;
+  unlocked: boolean;
+  revealed: Reveal | null;
+  onReveal: () => void;
+  onNext: () => void;
+  onBack: () => void;
+}) {
+  const formulaText = revealed?.formula || card.formula;
+  const placement = { prompt: card.prompt, formula: formulaText };
+  return (
+    <article className="mt-5 rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 shadow-sm sm:p-8">
+      <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-[#1F3A5F]">{card.topicLabel}</p>
+      <p className="mt-1 text-xs text-[#7a6e5a]">
+        {index + 1} of {orderSize}
+        {unlocked ? "" : " · free"}
+        {card.topicCount > 1 ? ` · ${card.topicIndex} of ${card.topicCount} in this topic` : ""}
+      </p>
+      <h2 className="mt-4 text-xl font-semibold leading-8 tracking-tight text-balance text-[#18140f] sm:text-2xl">
+        {card.prompt}
+      </h2>
+      {formulaText && formulaBelongsOnFront(placement) ? <CardFormula text={formulaText} /> : null}
+      <ol className="mt-5 space-y-2">
+        {card.options.map((option, optionIndex) => {
+          const letter = String.fromCharCode(65 + optionIndex);
+          const correct = revealed?.correctOptionId === option.id;
+          const wrong = Boolean(revealed) && !correct;
+          return (
+            <li
+              className={`rounded-2xl border px-4 py-3 text-sm leading-6 ${
+                correct
+                  ? "border-[#1F3A5F] bg-[#1F3A5F]/10 text-[#18140f]"
+                  : wrong
+                    ? "border-transparent bg-[#18140f]/5 text-[#5f5749]"
+                    : "border-[#18140f]/10 bg-white text-[#18140f]"
+              }`}
+              key={option.id}
+            >
+              <span className="mr-2 font-mono text-xs text-[#1F3A5F]">{letter}</span>
+              {option.text}
+              {correct ? (
+                <span className="mt-1 block font-mono text-[0.65rem] uppercase tracking-[0.16em] text-[#1F3A5F]">
+                  Correct
+                </span>
+              ) : null}
+              {wrong && revealed?.distractorExplanations[option.id] ? (
+                <span className="mt-1 block text-xs leading-5 text-[#7a6e5a]">
+                  {revealed.distractorExplanations[option.id]}
+                </span>
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+      {revealed ? (
+        <div className="mt-5 rounded-2xl bg-[#f7f3ea] px-4 py-3 text-sm leading-6 text-[#18140f]">
+          {formulaText && !formulaBelongsOnFront(placement) ? <CardFormula text={formulaText} /> : null}
+          <p>{revealed.explanation}</p>
+        </div>
+      ) : (
+        <p className="mt-5 text-sm text-[#7a6e5a]">No score on this card. Show the answer when you want it.</p>
+      )}
+      <div
+        className="fixed inset-x-0 z-20 border-t border-[#18140f]/10 bg-[#f7f3ea]/95 px-4 py-3 backdrop-blur"
+        style={{ bottom: "var(--cookie-banner-offset, 0px)" }}
+      >
+        <div className="mx-auto flex max-w-2xl flex-wrap gap-2">
+          <button className={navyBtn} disabled={Boolean(revealed)} onClick={onReveal} type="button">
+            {revealed ? "Answer shown" : "Show answer"}
+          </button>
+          <button className={ghostBtn} onClick={onNext} type="button">
+            Next
+          </button>
+          <button className={ghostBtn} disabled={index === 0} onClick={onBack} type="button">
+            Back
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function BankPassWall({
+  deckForSale,
+  deckSlug,
+  examSlug,
+  licenseKey,
+  busy,
+  error,
+  onLicenseKey,
+  onUnlock,
+  onBack,
+}: {
+  deckForSale: boolean;
+  deckSlug: string;
+  examSlug: string;
+  licenseKey: string;
+  busy: boolean;
+  error: string | null;
+  onLicenseKey: (value: string) => void;
+  onUnlock: () => void;
+  onBack: () => void;
+}) {
+  return (
+    <section className="mt-5 rounded-3xl border border-[#1F3A5F]/20 bg-[#fffaf0] p-6 shadow-sm sm:p-8">
+      <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[#1F3A5F]">Bank Pass</p>
+      <h2 className="mt-3 text-2xl font-semibold tracking-tight text-balance text-[#18140f]">
+        The rest of this bank is on Bank Pass
+      </h2>
+      <p className="mt-3 text-sm leading-6 text-[#4f493e]">
+        One-time ${BANK_PASS_PRICE_USD} · every exam · no subscription · no account
+      </p>
+      {deckForSale ? (
+        <p className="mt-2 text-sm leading-6 text-[#5f5749]">The Anki file stays a separate purchase.</p>
+      ) : null}
+      <a
+        className={`${navyBtn} mt-6 w-full`}
+        href={BANK_PASS_CHECKOUT_URL}
+        onClick={() =>
+          trackMockEvent({
+            name: "bank_pass_checkout_click",
+            deckSlug,
+            mockSlug: examSlug,
+            source: `mock:${examSlug}:bank-pass:checkout`,
+            destinationUrl: BANK_PASS_CHECKOUT_URL,
+          })
+        }
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Get Bank Pass — ${BANK_PASS_PRICE_USD}
+      </a>
+      <p className="mt-3 text-xs leading-5 text-[#5f5749]">
+        Your license key appears on the Gumroad receipt and in the email. Paste it here — this page stays open.
+      </p>
+      <label className="mt-4 block text-sm font-medium text-[#18140f]" htmlFor="bank-pass-key">
+        Have a key? Paste your Gumroad license key
+      </label>
+      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+        <input
+          autoComplete="off"
+          className="min-h-12 w-full rounded-xl border border-[#18140f]/15 bg-white px-4 font-mono text-sm text-[#18140f] outline-none focus-visible:border-[#1F3A5F]"
+          id="bank-pass-key"
+          onChange={(event) => onLicenseKey(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && licenseKey.trim() && !busy) onUnlock();
+          }}
+          placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
+          spellCheck={false}
+          value={licenseKey}
+        />
+        <button className={ghostBtn} disabled={busy || !licenseKey.trim()} onClick={onUnlock} type="button">
+          {busy ? "Checking…" : "Unlock"}
+        </button>
+      </div>
+      {error ? (
+        <p className="mt-2 text-sm text-[#7a2e2e]" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <button className={`${ghostBtn} mt-4 w-full`} onClick={onBack} type="button">
+        Back
+      </button>
+    </section>
+  );
 }
 
 const navyBtn =
@@ -177,11 +356,7 @@ export function BankCarousel({
     if (wall || !card) return;
     const lastLoaded = index >= cards.length - 1;
     const lastInOrder = index >= orderSize - 1;
-    if (!unlocked && lastLoaded) {
-      if (!revealed[card.id]) {
-        void reveal(card.id);
-        return;
-      }
+    if (!unlocked && (lastLoaded || lastInOrder)) {
       setWall(true);
       trackMockEvent({
         name: "bank_paywall_view",
@@ -278,15 +453,29 @@ export function BankCarousel({
       </Link>
       <p className="mt-6 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[#1F3A5F]">Question bank</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance text-[#18140f] sm:text-4xl">{examTitle}</h1>
-      <p className="mt-3 max-w-xl text-base leading-7 text-[#4f493e]">
-        {bankSize > 0
-          ? unlocked
-            ? `${bankSize} questions. The full bank is open on this browser.`
-            : deckForSale
-              ? `${bankSize} questions. The first nine are free. Bank Pass is $${BANK_PASS_PRICE_USD} for the rest of every live exam. The Anki file is a separate purchase.`
-              : `${bankSize} questions. The first nine are free. Bank Pass is $${BANK_PASS_PRICE_USD} for the rest of every live exam.`
-          : "Loading the bank."}
-      </p>
+      {bankSize > 0 ? (
+        unlocked ? (
+          <p className="mt-3 max-w-xl text-base leading-7 text-[#4f493e]">
+            {bankSize} questions. The full bank is open on this browser.
+          </p>
+        ) : (
+          <p className="mt-3 max-w-xl text-base leading-7 text-[#4f493e]">
+            {bankSize} questions. The first nine are free.{" "}
+            <a
+              className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
+              href={BANK_PASS_CHECKOUT_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Bank Pass is ${BANK_PASS_PRICE_USD}
+            </a>{" "}
+            for the rest of every live exam.
+            {deckForSale ? " The Anki file is a separate purchase." : ""}
+          </p>
+        )
+      ) : (
+        <p className="mt-3 max-w-xl text-base leading-7 text-[#4f493e]">Loading the bank.</p>
+      )}
       {topicLine.length > 0 ? (
         <p className="mt-2 text-sm font-medium text-[#18140f]">From your misses: {topicLine.join(", ")}</p>
       ) : null}
@@ -320,135 +509,28 @@ export function BankCarousel({
           {error}
         </p>
       ) : wall ? (
-        <section className="mt-5 rounded-3xl border border-[#1F3A5F]/20 bg-[#fffaf0] p-6 shadow-sm sm:p-8">
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[#1F3A5F]">Bank Pass</p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-balance text-[#18140f]">
-            The rest of this bank is on Bank Pass
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-[#4f493e]">
-            One-time ${BANK_PASS_PRICE_USD} · every exam · no subscription · no account
-          </p>
-          {deckForSale ? (
-            <p className="mt-2 text-sm leading-6 text-[#5f5749]">The Anki file stays a separate purchase.</p>
-          ) : null}
-          <a
-            className={`${navyBtn} mt-6 w-full`}
-            href={BANK_PASS_CHECKOUT_URL}
-            onClick={() =>
-              trackMockEvent({
-                name: "bank_pass_checkout_click",
-                deckSlug,
-                mockSlug: examSlug,
-                source: `mock:${examSlug}:bank-pass:checkout`,
-                destinationUrl: BANK_PASS_CHECKOUT_URL,
-              })
-            }
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Get Bank Pass — ${BANK_PASS_PRICE_USD}
-          </a>
-          <p className="mt-3 text-xs leading-5 text-[#5f5749]">
-            Your license key appears on the Gumroad receipt and in the email. Paste it here — this page stays open.
-          </p>
-          <label className="mt-4 block text-sm font-medium text-[#18140f]" htmlFor="bank-pass-key">
-            Have a key? Paste your Gumroad license key
-          </label>
-          <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-            <input
-              autoComplete="off"
-              className="min-h-12 w-full rounded-xl border border-[#18140f]/15 bg-white px-4 font-mono text-sm text-[#18140f] outline-none focus-visible:border-[#1F3A5F]"
-              id="bank-pass-key"
-              onChange={(event) => setKey(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && key.trim() && !keyBusy) void redeem();
-              }}
-              placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
-              spellCheck={false}
-              value={key}
-            />
-            <button className={ghostBtn} disabled={keyBusy || !key.trim()} onClick={() => void redeem()} type="button">
-              {keyBusy ? "Checking…" : "Unlock"}
-            </button>
-          </div>
-          {keyError ? (
-            <p className="mt-2 text-sm text-[#7a2e2e]" role="alert">
-              {keyError}
-            </p>
-          ) : null}
-          <button className={`${ghostBtn} mt-4 w-full`} onClick={goBack} type="button">
-            Back
-          </button>
-        </section>
+        <BankPassWall
+          busy={keyBusy}
+          deckForSale={deckForSale}
+          deckSlug={deckSlug}
+          error={keyError}
+          examSlug={examSlug}
+          licenseKey={key}
+          onBack={goBack}
+          onLicenseKey={setKey}
+          onUnlock={() => void redeem()}
+        />
       ) : card ? (
-        <article className="mt-5 rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 shadow-sm sm:p-8">
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-[#1F3A5F]">{card.topicLabel}</p>
-          <p className="mt-1 text-xs text-[#7a6e5a]">
-            {index + 1} of {orderSize}
-            {unlocked ? "" : " · free"}
-            {card.topicCount > 1 ? ` · ${card.topicIndex} of ${card.topicCount} in this topic` : ""}
-          </p>
-          <h2 className="mt-4 text-xl font-semibold leading-8 tracking-tight text-balance text-[#18140f] sm:text-2xl">
-            {card.prompt}
-          </h2>
-          {card.formula && formulaBelongsOnFront(card) ? <CardFormula text={card.formula} /> : null}
-          <ol className="mt-5 space-y-2">
-            {card.options.map((option, optionIndex) => {
-              const letter = String.fromCharCode(65 + optionIndex);
-              const correct = back?.correctOptionId === option.id;
-              const wrong = Boolean(back) && !correct;
-              return (
-                <li
-                  className={`rounded-2xl border px-4 py-3 text-sm leading-6 ${
-                    correct
-                      ? "border-[#1F3A5F] bg-[#1F3A5F]/10 text-[#18140f]"
-                      : wrong
-                        ? "border-transparent bg-[#18140f]/5 text-[#5f5749]"
-                        : "border-[#18140f]/10 bg-white text-[#18140f]"
-                  }`}
-                  key={option.id}
-                >
-                  <span className="mr-2 font-mono text-xs text-[#1F3A5F]">{letter}</span>
-                  {option.text}
-                  {correct ? (
-                    <span className="mt-1 block font-mono text-[0.65rem] uppercase tracking-[0.16em] text-[#1F3A5F]">
-                      Correct
-                    </span>
-                  ) : null}
-                  {wrong && back?.distractorExplanations[option.id] ? (
-                    <span className="mt-1 block text-xs leading-5 text-[#7a6e5a]">
-                      {back.distractorExplanations[option.id]}
-                    </span>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ol>
-          {back ? (
-            <div className="mt-5 rounded-2xl bg-[#f7f3ea] px-4 py-3 text-sm leading-6 text-[#18140f]">
-              {card.formula && !formulaBelongsOnFront(card) ? <CardFormula text={card.formula} /> : null}
-              <p>{back.explanation}</p>
-            </div>
-          ) : (
-            <p className="mt-5 text-sm text-[#7a6e5a]">No score on this card. Show the answer when you want it.</p>
-          )}
-          <div
-            className="fixed inset-x-0 z-20 border-t border-[#18140f]/10 bg-[#f7f3ea]/95 px-4 py-3 backdrop-blur"
-            style={{ bottom: "var(--cookie-banner-offset, 0px)" }}
-          >
-            <div className="mx-auto flex max-w-2xl flex-wrap gap-2">
-              <button className={navyBtn} disabled={Boolean(back)} onClick={() => void reveal(card.id)} type="button">
-                {back ? "Answer shown" : "Show answer"}
-              </button>
-              <button className={ghostBtn} onClick={goNext} type="button">
-                Next
-              </button>
-              <button className={ghostBtn} disabled={index === 0 && !wall} onClick={goBack} type="button">
-                Back
-              </button>
-            </div>
-          </div>
-        </article>
+        <QuestionCardFace
+          card={card}
+          index={index}
+          onBack={goBack}
+          onNext={goNext}
+          onReveal={() => void reveal(card.id)}
+          orderSize={orderSize}
+          revealed={back ?? null}
+          unlocked={unlocked}
+        />
       ) : (
         <p className="mt-6 text-sm text-[#5f5749]">No cards in this topic.</p>
       )}

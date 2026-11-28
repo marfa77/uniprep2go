@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { bankPassIsActive, readFrozenPreview, writeFrozenPreview } from "@/lib/bank-pass-store";
+import { bankPassIsActive, claimFrozenPreview, readFrozenPreview } from "@/lib/bank-pass-store";
 import {
   BANK_PREVIEW_COOKIE,
   BANK_PASS_COOKIE,
@@ -77,15 +77,16 @@ export async function POST(
   };
   const jar = await cookies();
   const unlocked = await access(jar);
-  const ip = trustedClientIp(request.headers);
+  const ip = trustedClientIp(request.headers) ?? "missing-client-ip";
   const frozen = verifyBankPreview(jar.get(BANK_PREVIEW_COOKIE)?.value, slug) ?? (await readFrozenPreview(ip, slug));
-  const freeIds = issueFreeIds(frozen, {
+  let freeIds = issueFreeIds(frozen, {
     questions: source.questions,
     topics: source.topics,
     topicIds: stringList(body.topicIds, 3),
     excludeIds: stringList(body.excludeIds, 25),
   });
   if (!frozen) {
+    freeIds = await claimFrozenPreview(ip, slug, freeIds);
     const token = signBankPreview(slug, freeIds);
     if (token) {
       jar.set(BANK_PREVIEW_COOKIE, token, {
@@ -96,7 +97,6 @@ export async function POST(
         maxAge: BANK_PASS_COOKIE_MAX_AGE,
       });
     }
-    await writeFrozenPreview(ip, slug, freeIds);
   }
 
   const window = carouselWindow({

@@ -119,16 +119,29 @@ export async function readFrozenPreview(ip: string | null, slug: string): Promis
 }
 
 export async function writeFrozenPreview(ip: string | null, slug: string, ids: string[]): Promise<void> {
-  if (!ip || ids.length === 0) return;
+  await claimFrozenPreview(ip, slug, ids);
+}
+
+/** First set for this visitor wins. Later calls in the same burst get that set, not their own. */
+export async function claimFrozenPreview(ip: string | null, slug: string, ids: string[]): Promise<string[]> {
+  if (!ip || ids.length === 0) return ids;
   const key = bankPreviewRedisKey(hashPreviewIp(ip), slug);
   const client = getRedisClient();
   if (client) {
     try {
-      await client.set(key, ids, { ex: PREVIEW_TTL_SECONDS });
-      return;
+      const created = await client.set(key, ids, { nx: true, ex: PREVIEW_TTL_SECONDS });
+      if (created) return ids;
+      const winner = await client.get<string[]>(key);
+      if (Array.isArray(winner) && winner.length > 0) {
+        return winner.filter((id) => typeof id === "string");
+      }
     } catch (error) {
       console.error("[bank-preview] redis write failed", error);
     }
   }
-  previewStore().set(key, ids);
+  const store = previewStore();
+  const existing = store.get(key);
+  if (existing && existing.length > 0) return existing;
+  store.set(key, ids);
+  return ids;
 }
