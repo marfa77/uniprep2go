@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { TrackedCheckoutLink } from "@/components/funnel-tracker";
+import { CatalogKeyDownload } from "@/components/decks/catalog-key-download";
 import { isApkgPendingDeck } from "@/lib/anki-deck-launch";
+import { isCatalogKeyCheckoutUrl } from "@/lib/catalog-key";
 import { publicDeckPurchaseCount } from "@/lib/deck-purchase-count";
 import type { AvailableDeck } from "@/lib/decks";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
@@ -22,9 +24,11 @@ function formatDeliveryLine(deck: AvailableDeck): string {
       : deck.format === ".apkg"
         ? ".apkg for Anki (desktop, AnkiMobile, AnkiDroid)"
         : `${deck.format} file`;
-  const delivery = isApkgPendingDeck(deck)
-    ? ".apkg ships after bank validation"
-    : `instant download via ${deck.checkoutProvider}`;
+  const delivery = isCatalogKeyCheckoutUrl(deck.checkoutUrl)
+    ? "one $23 key downloads every Anki deck and PDF on this site"
+    : isApkgPendingDeck(deck)
+      ? ".apkg ships after bank validation"
+      : `instant download via ${deck.checkoutProvider}`;
   return `One-time purchase · ${fileLabel} · ${delivery}`;
 }
 
@@ -62,6 +66,7 @@ export function DeckHeroBuyBlock({
         ) : null}
       </div>
       <p className="mt-3 text-sm leading-6 text-[#5f5749]">{formatDeliveryLine(deck)}</p>
+      {isCatalogKeyCheckoutUrl(deck.checkoutUrl) ? <CatalogKeyDownload slug={deck.slug} /> : null}
       {liveMock ? (
         <p className="mt-2 text-sm leading-6 text-[#5f5749]">
           Not ready to buy?{" "}

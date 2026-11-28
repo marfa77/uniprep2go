@@ -18,6 +18,7 @@ import {
   formatCatalogListPrice,
   formatCheckoutPrice,
 } from "./catalog-price";
+import { isCatalogKeyEnabled, offerCatalogKey } from "./catalog-key";
 import { isPrep2GoAppDeckSlug, PREP2GO_APP_STORE_MONTHLY_PRICE } from "./prep2go-app-decks";
 import { getRedisClient } from "./redis";
 
@@ -543,6 +544,13 @@ function cachedPriceMatchesCheckoutProvider(
  * Keep catalog list prices (+ in-memory sync cache) for HTML; syncAllCheckoutPrices for ops.
  */
 export function resolveDeckPriceForRender(deck: CatalogAvailableDeck): PricedDeck {
+  if (isCatalogKeyEnabled()) {
+    const offered = offerCatalogKey(deck);
+    if (offered) {
+      return applyPriceRecordToDeck(offered.deck, offered.price);
+    }
+  }
+
   if (deck.checkoutProvider === "App Store") {
     return applyAppStorePriceToDeck(deck);
   }
