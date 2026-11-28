@@ -247,31 +247,33 @@ export function MockReportPanel({
         </div>
       </section>
 
-      <section className="rounded-3xl border border-[#1f3a5f]/20 bg-[#fffaf0] p-6 sm:p-8">
-        <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">Full study system</p>
-        <h3 className="mt-3 text-2xl font-semibold tracking-tight">
-          {shouldRecommendDeck
-            ? `Close your gaps on ${deckShortName}`
-            : `Keep momentum on ${deckShortName}`}
-        </h3>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-[#4f493e]">
-          {shouldRecommendDeck
-            ? "Your mock score shows gaps this report cannot fix alone. Targeted daily review on the same topic map — then retake this mock in 3–7 days."
-            : "A practice pass fades in days without review. Keep daily spaced recall on the topics you missed so the score holds on exam day."}
-        </p>
-        <MockReportHandoff
-          deckPageUrl={report.linkedDeckUrl}
-          deckShortName={deckShortName}
-          deckSlug={config.linkedDeckSlug}
-          linkedCheckout={linkedCheckout}
-          mockSlug={config.slug}
-          checkoutPrice={checkoutPrice}
-          recommendDeck={shouldRecommendDeck}
-          onRetake={onRetake}
-              retakeHref={`/mock-exams/${config.slug}`}
-          weakTopicLabels={weakTopicLabels}
-        />
-      </section>
+      {linkedCheckout ? (
+        <section className="rounded-3xl border border-[#1f3a5f]/20 bg-[#fffaf0] p-6 sm:p-8">
+          <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">Full study system</p>
+          <h3 className="mt-3 text-2xl font-semibold tracking-tight">
+            {shouldRecommendDeck
+              ? `Close your gaps on ${deckShortName}`
+              : `Keep momentum on ${deckShortName}`}
+          </h3>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#4f493e]">
+            {shouldRecommendDeck
+              ? "Your mock score shows gaps this report cannot fix alone. Targeted daily review on the same topic map — then retake this mock in 3–7 days."
+              : "A practice pass fades in days without review. Keep daily spaced recall on the topics you missed so the score holds on exam day."}
+          </p>
+          <MockReportHandoff
+            deckPageUrl={report.linkedDeckUrl}
+            deckShortName={deckShortName}
+            deckSlug={config.linkedDeckSlug}
+            linkedCheckout={linkedCheckout}
+            mockSlug={config.slug}
+            checkoutPrice={checkoutPrice}
+            recommendDeck={shouldRecommendDeck}
+            onRetake={onRetake}
+            retakeHref={`/mock-exams/${config.slug}`}
+            weakTopicLabels={weakTopicLabels}
+          />
+        </section>
+      ) : null}
 
       <MockCompanionDecksPanel companions={companionCheckouts} config={config} />
 

@@ -116,7 +116,9 @@ export function MockResultUpsell({
       <p className="mt-3 max-w-3xl text-base font-semibold leading-7">{upsell.misses}</p>
       <p className="mt-3 max-w-3xl text-base leading-7">
         {bankCarousel
-          ? "Flip those topics in the question bank. The first nine cards are free, then Bank Pass is $19. The Anki file stays a separate purchase."
+          ? linkedCheckout
+            ? "Flip those topics in the question bank. The first nine cards are free, then Bank Pass is $19. The Anki file stays a separate purchase."
+            : "Flip those topics in the question bank. The first nine cards are free, then Bank Pass is $19."
           : upsell.close}
       </p>
 
@@ -182,21 +184,23 @@ export function MockResultUpsell({
                   {upsell.deckCtaLabel.replace(/^(Lock it in|Drill weak topics):\s*/, "Anki only — ")}
                 </TrackedCheckoutLink>
               ) : null}
-              <Link
-                className={ghostLink}
-                href={deckPageUrl}
-                onClick={() =>
-                  trackMockEvent({
-                    name: "mock_deck_cta_click",
-                    deckSlug,
-                    mockSlug,
-                    source: `mock_result:${mockSlug}:upsell:deck_details`,
-                    destinationUrl: deckPageUrl,
-                  })
-                }
-              >
-                {linkedCheckout ? "See sample cards" : "Join the Anki deck waitlist"}
-              </Link>
+              {linkedCheckout ? (
+                <Link
+                  className={ghostLink}
+                  href={deckPageUrl}
+                  onClick={() =>
+                    trackMockEvent({
+                      name: "mock_deck_cta_click",
+                      deckSlug,
+                      mockSlug,
+                      source: `mock_result:${mockSlug}:upsell:deck_details`,
+                      destinationUrl: deckPageUrl,
+                    })
+                  }
+                >
+                  See sample cards
+                </Link>
+              ) : null}
             </div>
           </div>
         </div>
