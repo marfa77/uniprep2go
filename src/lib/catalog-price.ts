@@ -4,6 +4,7 @@
  * and marketing text (`{PRICE}` + legacy $9/$11/… mentions).
  */
 import catalogListPrices from "@/data/catalog-list-prices.json";
+import { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled } from "./catalog-key";
 
 export const PRICE_PLACEHOLDER = "{PRICE}";
 
@@ -91,8 +92,54 @@ export function fillProductPriceMentions(text: string, priceLabel: string): stri
   return out.replaceAll(PRICE_PLACEHOLDER, priceLabel);
 }
 
+function replacePriceToken(text: string, from: string, to: string): string {
+  if (!from || from === to) return text;
+  const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const lookahead = from.includes(".") ? "(?!\\d)" : "(?![\\d]|\\.\\d|,\\d)";
+  return text.replace(new RegExp(`${escaped}${lookahead}`, "g"), to);
+}
+
+/** Keep Mock Pass and Bank Pass at $19 while file prices move to the catalog key. */
+function shieldPassPrices(text: string): { text: string; restore: (value: string) => string } {
+  const kept: string[] = [];
+  const shielded = text.replace(
+    /[^.\n]*(?:Mock Pass|Bank Pass|unlimited attempts)[^.\n]*/g,
+    (sentence) => {
+      kept.push(sentence);
+      return `\u0000${kept.length - 1}\u0000`;
+    },
+  );
+  return {
+    text: shielded,
+    restore: (value) => value.replace(/\u0000(\d+)\u0000/g, (_, index) => kept[Number(index)] ?? ""),
+  };
+}
+
+/**
+ * One $23 key for every file. Runs only while CATALOG_KEY is on.
+ * Sentences that name Mock Pass, Bank Pass, or unlimited attempts keep $19.
+ */
+export function applyCatalogKeyFilePrices(text: string): string {
+  if (!text || !isCatalogKeyEnabled()) return text;
+  const { text: shielded, restore } = shieldPassPrices(text);
+  let out = fillProductPriceMentions(shielded, formatCheckoutPrice(CATALOG_KEY_PRICE_USD));
+  for (const token of ["$19", "$29", "$24", "$14", "$16", "$11", "$9"]) {
+    out = replacePriceToken(out, token, formatCheckoutPrice(CATALOG_KEY_PRICE_USD));
+  }
+  out = out
+    .replace(/\$23–\$23/g, "$23")
+    .replace(/\$23 vs \$38 separate\.?/g, "the same $23 catalog key")
+    .replace(/\$23 vs \$33 separate\.?/g, "the same $23 catalog key")
+    .replace(
+      /save versus(?: buying)?[^.]+\./gi,
+      "the same $23 catalog key downloads every Anki deck and PDF on the site.",
+    );
+  return restore(out);
+}
+
 /** Fill marketing copy from catalog list price (override → Gumroad default). */
 export function withCatalogProductPrices(text: string, slug?: string): string {
+  if (isCatalogKeyEnabled()) return applyCatalogKeyFilePrices(text);
   return fillProductPriceMentions(text, formatCatalogListPrice(slug));
 }
 

@@ -1,3 +1,5 @@
+import { isCatalogKeyEnabled } from "./catalog-key";
+import { withCatalogProductPrices } from "./catalog-price";
 import {
   fillProductPriceMentions,
   resolveDeckPriceLabel,
@@ -2768,5 +2770,7 @@ Weeks 1–3: 20 new ${deck.shortName} cards per day.${mockLine}
 
 export function getDeckUniqueContent(deck: Deck): string | undefined {
   const raw = uniqueContentBySlug[deck.slug] ?? buildGenericUniqueContent(deck);
-  return raw ? fillProductPriceMentions(raw, resolveDeckPriceLabel(deck)) : undefined;
+  if (!raw) return undefined;
+  if (isCatalogKeyEnabled()) return withCatalogProductPrices(raw, deck.slug);
+  return fillProductPriceMentions(raw, resolveDeckPriceLabel(deck));
 }

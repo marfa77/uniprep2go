@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MobileSiteNav } from "@/components/mobile-site-nav";
+import { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled } from "@/lib/catalog-key";
 import { btnFocus, btnLinkNav, btnPrimarySm, cx } from "@/lib/ui-button-classes";
 import { siteConfig } from "@/lib/site";
 
@@ -15,12 +16,16 @@ export type SiteHeaderCta = {
   label: string;
 };
 
-const DEFAULT_HEADER_CTA: SiteHeaderCta = {
-  href: "/decks/cfa-level-1-anki-deck",
-  label: "Get Deck — $19",
-};
+function defaultHeaderCta(): SiteHeaderCta {
+  const amount = isCatalogKeyEnabled() ? CATALOG_KEY_PRICE_USD : 19;
+  return {
+    href: "/decks/cfa-level-1-anki-deck",
+    label: `Get Deck — $${amount}`,
+  };
+}
 
-export function SiteHeader({ cta = DEFAULT_HEADER_CTA }: { cta?: SiteHeaderCta }) {
+export function SiteHeader({ cta }: { cta?: SiteHeaderCta }) {
+  const resolved = cta ?? defaultHeaderCta();
   return (
     <header className="border-b border-line bg-paper">
       <div className="h-1 bg-navy" />
@@ -38,8 +43,8 @@ export function SiteHeader({ cta = DEFAULT_HEADER_CTA }: { cta?: SiteHeaderCta }
               {link.label}
             </Link>
           ))}
-          <Link className={btnPrimarySm} href={cta.href}>
-            {cta.label}
+          <Link className={btnPrimarySm} href={resolved.href}>
+            {resolved.label}
           </Link>
         </div>
         <MobileSiteNav />

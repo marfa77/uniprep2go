@@ -17,6 +17,7 @@ import {
   fillProductPriceMentions,
   formatCatalogListPrice,
   formatCheckoutPrice,
+  withCatalogProductPrices,
 } from "./catalog-price";
 import { isCatalogKeyEnabled, offerCatalogKey } from "./catalog-key";
 import { isPrep2GoAppDeckSlug, PREP2GO_APP_STORE_MONTHLY_PRICE } from "./prep2go-app-decks";
@@ -396,17 +397,19 @@ function fillDeckCopyPrices<T extends CatalogAvailableDeck>(
   priceLabel: string,
   directAnswerLabel = priceLabel,
 ): T {
+  const fill = (text: string, label: string) =>
+    isCatalogKeyEnabled() ? withCatalogProductPrices(text, deck.slug) : fillProductPriceMentions(text, label);
   const faqs = deck.faqs?.map((faq) => ({
     ...faq,
-    question: fillProductPriceMentions(faq.question, priceLabel),
-    answer: fillProductPriceMentions(faq.answer, priceLabel),
+    question: fill(faq.question, priceLabel),
+    answer: fill(faq.answer, priceLabel),
   }));
 
   return {
     ...deck,
-    subtitle: fillProductPriceMentions(deck.subtitle, priceLabel),
-    directAnswer: fillProductPriceMentions(deck.directAnswer, directAnswerLabel),
-    audience: fillProductPriceMentions(deck.audience, priceLabel),
+    subtitle: fill(deck.subtitle, priceLabel),
+    directAnswer: fill(deck.directAnswer, directAnswerLabel),
+    audience: fill(deck.audience, priceLabel),
     ...(faqs ? { faqs } : {}),
   };
 }

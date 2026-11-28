@@ -224,6 +224,10 @@ export default async function HomePage() {
                 Verify dates on CFA Institute
               </a>
             </p>
+            <p className="mt-5 max-w-2xl text-sm leading-6 text-[#5f5749]">
+              The first nine question-bank cards on a practice test are free. Bank Pass is $19 for the
+              rest of every exam. The Anki file is a separate purchase.
+            </p>
             <p className="mt-5 text-sm text-[#5f5749]">
               Also:{" "}
               {heroSecondaryLinks.map((link, index) => (
