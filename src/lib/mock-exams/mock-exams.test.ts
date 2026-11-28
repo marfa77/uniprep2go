@@ -509,6 +509,14 @@ describe("question bank from deck content", () => {
     expect(formulaBelongsOnFront(equationQuestion!)).toBe(true);
   });
 
+  it("keeps the compounding formula off the question face", () => {
+    const { questions } = getQuestionBankForExam("cfa-level-1-readiness-check");
+    const item = questions.find((question) => question.id === "cfa-level-1-readiness-check-quant-001");
+    expect(item?.prompt).toContain("$10,000");
+    expect(item?.formula).toContain("\\frac{r_s}{m}");
+    expect(item && formulaBelongsOnFront(item)).toBe(false);
+  });
+
   it("marks new preview readiness mocks runnable with minimal 10-per-topic banks", () => {
     for (const slug of [
       "epa-608-readiness-check",

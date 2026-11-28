@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { BANK_PASS_CHECKOUT_URL, BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass";
 import type { PublicCarouselCard } from "@/lib/mock-exams/bank-carousel";
 import { isFormulaTable, FormulaContent } from "@/lib/mock-exams/formula-content";
+import { formulaBelongsOnFront } from "@/lib/mock-exams/formula-placement";
 import { trackMockEvent } from "./mock-analytics";
 import { TypesetFormula } from "./typeset-formula";
 
@@ -47,6 +48,11 @@ export function readBankHandoff(slug: string): Handoff {
 function readIndex(slug: string) {
   const value = Number(localStorage.getItem(indexKey(slug)));
   return Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0;
+}
+
+function CardFormula({ text }: { text: string }) {
+  if (isFormulaTable(text)) return <FormulaContent className="mt-3" text={text} />;
+  return <TypesetFormula text={text} />;
 }
 
 const navyBtn =
@@ -385,13 +391,7 @@ export function BankCarousel({
           <h2 className="mt-4 text-xl font-semibold leading-8 tracking-tight text-balance text-[#18140f] sm:text-2xl">
             {card.prompt}
           </h2>
-          {card.formula ? (
-            isFormulaTable(card.formula) ? (
-              <FormulaContent className="mt-3" text={card.formula} />
-            ) : (
-              <TypesetFormula text={card.formula} />
-            )
-          ) : null}
+          {card.formula && formulaBelongsOnFront(card) ? <CardFormula text={card.formula} /> : null}
           <ol className="mt-5 space-y-2">
             {card.options.map((option, optionIndex) => {
               const letter = String.fromCharCode(65 + optionIndex);
@@ -425,7 +425,10 @@ export function BankCarousel({
             })}
           </ol>
           {back ? (
-            <p className="mt-5 rounded-2xl bg-[#f7f3ea] px-4 py-3 text-sm leading-6 text-[#18140f]">{back.explanation}</p>
+            <div className="mt-5 rounded-2xl bg-[#f7f3ea] px-4 py-3 text-sm leading-6 text-[#18140f]">
+              {card.formula && !formulaBelongsOnFront(card) ? <CardFormula text={card.formula} /> : null}
+              <p>{back.explanation}</p>
+            </div>
           ) : (
             <p className="mt-5 text-sm text-[#7a6e5a]">No score on this card. Show the answer when you want it.</p>
           )}

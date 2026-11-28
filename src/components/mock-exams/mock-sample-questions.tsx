@@ -1,5 +1,8 @@
 import type { MockExamConfig, MockQuestion } from "@/lib/mock-exams/types";
+import { formulaBelongsOnFront } from "@/lib/mock-exams/formula-placement";
+import { isFormulaTable, FormulaContent } from "@/lib/mock-exams/formula-content";
 import { pickSellingSamples } from "@/lib/sample-pick";
+import { TypesetFormula } from "./typeset-formula";
 
 const SAMPLE_COUNT = 5;
 
@@ -100,8 +103,12 @@ export function MockSampleQuestionsSection({
               Sample {index + 1}
             </p>
             <p className="mt-2 text-base font-medium leading-7 text-[#18140f]">{question.prompt}</p>
-            {question.formula ? (
-              <p className="mt-2 font-mono text-sm text-[#4f493e]">{question.formula}</p>
+            {question.formula && formulaBelongsOnFront(question) ? (
+              isFormulaTable(question.formula) ? (
+                <FormulaContent className="mt-2" text={question.formula} />
+              ) : (
+                <TypesetFormula text={question.formula} />
+              )
             ) : null}
             <ul className="mt-3 space-y-1.5 text-sm leading-6 text-[#4f493e]">
               {question.options.map((option) => (

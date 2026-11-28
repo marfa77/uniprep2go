@@ -383,6 +383,9 @@ export function MockRunner({
                 <MathContent text={correctOption.text} />
               </p>
             ) : null}
+            {currentQuestion.formula && !formulaBelongsOnFront(currentQuestion) ? (
+              <FormulaBlock text={currentQuestion.formula} />
+            ) : null}
             <div>
               <p className="font-medium text-[#18140f]">Why this is correct</p>
               <p className="mt-1.5 text-[#4f493e]">
