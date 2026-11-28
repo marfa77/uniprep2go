@@ -1,17 +1,26 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { resolveDeckPriceForRender } from "./checkout-pricing";
-import { getCatalogDeckBySlug } from "./decks";
+import { catalogAvailableDecks, getCatalogDeckBySlug } from "./decks";
 import {
   CATALOG_KEY_CHECKOUT_URL,
   CATALOG_KEY_PRICE_USD,
+  CATALOG_KEY_PRODUCT_ID,
+  catalogKeyDownloadExtension,
   catalogKeyFileExtension,
+  catalogKeyProductId,
   catalogSkuPath,
   isCatalogKeyEnabled,
+  isCatalogKeyFileSku,
+  offerCatalogKey,
 } from "./catalog-key";
 import { verifyCatalogKeyLicense } from "./catalog-key-license";
 import { allowCatalogKeyAttempt, resetCatalogKeyRateLimit } from "./catalog-key-rate";
 import { catalogKeyNeedsReverify, readCatalogKeySession, signCatalogKeySession } from "./catalog-key-token";
-import { MOCK_PASS_CHECKOUT_URL, MOCK_PASS_PRICE_USD } from "./mock-exams/mock-pass";
+import {
+  MOCK_PASS_CHECKOUT_URL,
+  MOCK_PASS_PRICE_USD,
+  MOCK_PASS_PRODUCT_ID,
+} from "./mock-exams/mock-pass";
 
 afterEach(() => {
   delete process.env.CATALOG_KEY;
@@ -67,7 +76,13 @@ describe("catalog key", () => {
     expect(catalogKeyFileExtension("PDF")).toBe("pdf");
     expect(catalogKeyFileExtension(".apkg")).toBe("apkg");
     expect(catalogKeyFileExtension(".apkg + PDF")).toBeNull();
+    expect(catalogKeyDownloadExtension("delf-prim-printable-french-flashcards", "PDF")).toBe("zip");
+    expect(catalogKeyDownloadExtension("cat4-level-d-anki-deck-printable-pdf", ".apkg")).toBe("zip");
+    expect(catalogKeyDownloadExtension("commodity-trader-pack-bundle", ".apkg")).toBe("zip");
     expect(catalogSkuPath("cfa-level-1-anki-deck", "apkg")).toBe("skus/cfa-level-1-anki-deck.apkg");
+    expect(catalogSkuPath("delf-prim-printable-french-flashcards", "zip")).toBe(
+      "skus/delf-prim-printable-french-flashcards.zip",
+    );
   });
 
   it("accepts a live catalog key and rejects a refund or a Mock Pass miss", async () => {
@@ -121,5 +136,116 @@ describe("catalog key", () => {
     }
     expect(allowCatalogKeyAttempt("1.2.3.4", 1_000)).toBe(false);
     expect(allowCatalogKeyAttempt("5.6.7.8", 1_000)).toBe(true);
+    expect(allowCatalogKeyAttempt("1.2.3.4", 1_000 + 10 * 60 * 1000)).toBe(true);
+  });
+
+  it("turns on only for on, 1, and true", () => {
+    expect(isCatalogKeyEnabled()).toBe(false);
+    for (const value of ["on", "ON", "1", "true"]) {
+      process.env.CATALOG_KEY = value;
+      expect(isCatalogKeyEnabled()).toBe(true);
+    }
+    process.env.CATALOG_KEY = "yes";
+    expect(isCatalogKeyEnabled()).toBe(false);
+  });
+
+  it("uses the catalog product id and never the Mock Pass id", async () => {
+    expect(CATALOG_KEY_PRODUCT_ID).not.toBe(MOCK_PASS_PRODUCT_ID);
+    expect(catalogKeyProductId()).toBe(CATALOG_KEY_PRODUCT_ID);
+    const fetchImpl = (async (_url: string, init?: RequestInit) => {
+      const params = new URLSearchParams(String(init?.body));
+      expect(params.get("product_id")).toBe(CATALOG_KEY_PRODUCT_ID);
+      expect(params.get("increment_uses_count")).toBe("false");
+      expect(_url).toBe("https://api.gumroad.com/v2/licenses/verify");
+      return Response.json({ success: true, purchase: { sale_id: "sale" } });
+    }) as typeof fetch;
+    expect((await verifyCatalogKeyLicense("GOOD-KEY", fetchImpl)).ok).toBe(true);
+  });
+
+  it("rejects an empty key, a huge key, a pending product, a chargeback, and an open dispute", async () => {
+    expect((await verifyCatalogKeyLicense("  ", async () => Response.json({}))).ok).toBe(false);
+    expect((await verifyCatalogKeyLicense("x".repeat(201), async () => Response.json({}))).ok).toBe(false);
+    process.env.GUMROAD_CATALOG_KEY_PRODUCT_ID = "pending";
+    expect((await verifyCatalogKeyLicense("GOOD-KEY", async () => Response.json({ success: true }))).ok).toBe(
+      false,
+    );
+    delete process.env.GUMROAD_CATALOG_KEY_PRODUCT_ID;
+    const fetchImpl = (async (_url: string, init?: RequestInit) => {
+      const key = new URLSearchParams(String(init?.body)).get("license_key");
+      if (key === "CHARGE") return Response.json({ success: true, purchase: { chargebacked: true } });
+      if (key === "DISPUTE") return Response.json({ success: true, purchase: { disputed: true } });
+      return Response.json({ success: true, purchase: { disputed: true, dispute_won: true, sale_id: "won" } });
+    }) as typeof fetch;
+    expect((await verifyCatalogKeyLicense("CHARGE", fetchImpl)).ok).toBe(false);
+    expect((await verifyCatalogKeyLicense("DISPUTE", fetchImpl)).ok).toBe(false);
+    expect((await verifyCatalogKeyLicense("WON", fetchImpl)).ok).toBe(true);
+    expect(
+      (await verifyCatalogKeyLicense("GOOD-KEY", (async () => {
+        throw new Error("offline");
+      }) as typeof fetch)).message,
+    ).toMatch(/Could not reach Gumroad/);
+  });
+
+  it("refuses to sign a session in production when no secret is set", () => {
+    const previousNode = process.env.NODE_ENV;
+    const previousMock = process.env.MOCK_PASS_SECRET;
+    const previousLearn = process.env.LEARN_ACCESS_SECRET;
+    process.env.NODE_ENV = "production";
+    delete process.env.MOCK_PASS_SECRET;
+    delete process.env.LEARN_ACCESS_SECRET;
+    try {
+      expect(signCatalogKeySession("GOOD-KEY")).toBeNull();
+    } finally {
+      process.env.NODE_ENV = previousNode;
+      if (previousMock === undefined) delete process.env.MOCK_PASS_SECRET;
+      else process.env.MOCK_PASS_SECRET = previousMock;
+      if (previousLearn === undefined) delete process.env.LEARN_ACCESS_SECRET;
+      else process.env.LEARN_ACCESS_SECRET = previousLearn;
+    }
+  });
+
+  it("keeps today's prices while the flag is off and moves every file SKU to $23 when it is on", () => {
+    const off = {
+      "cfa-level-1-anki-deck": 19,
+      "cfa-level-2-anki-deck": 29,
+      "cfa-level-1-formula-reference-2026": 19,
+      "ptcb-study-guide-2026": 14,
+      "portuguese-survival-anki-deck": 15,
+      "nebosh-anki-deck": 9.99,
+      "belgium-flanders-mo-anki-deck": 19,
+      "cfa-level-1-pass-pack": 29,
+      "ptcb-2026-pass-pack": 24,
+    } as const;
+    for (const [slug, amount] of Object.entries(off)) {
+      const deck = priced(slug);
+      expect(deck.price.amount).toBe(amount);
+      expect(deck.checkoutUrl).not.toContain("uniprep-deck");
+    }
+    expect(getCatalogDeckBySlug("ciple-a2-european-portuguese-anki-deck")).toBeUndefined();
+
+    process.env.CATALOG_KEY = "on";
+    const pricedFileSlugs: string[] = [];
+    for (const deck of catalogAvailableDecks) {
+      if (!isCatalogKeyFileSku(deck)) continue;
+      const offered = priced(deck.slug);
+      expect(offered.price.amount).toBe(23);
+      expect(offered.checkoutUrl).toBe(CATALOG_KEY_CHECKOUT_URL);
+      expect(offered.facts.delivery).toBe("Download on this page with the $23 catalog key");
+      const extension = catalogKeyDownloadExtension(deck.slug, deck.format);
+      if (deck.format === ".apkg + PDF") {
+        expect(extension).toBeNull();
+      } else {
+        expect(extension).toBeTruthy();
+        pricedFileSlugs.push(deck.slug);
+        expect(catalogSkuPath(deck.slug, extension!)).toBe(`skus/${deck.slug}.${extension}`);
+      }
+      expect(offered.sampleCards.map((card) => card.imageUrl)).toEqual(
+        deck.sampleCards.map((card) => card.imageUrl),
+      );
+    }
+    expect(pricedFileSlugs.length).toBeGreaterThan(90);
+    expect(offerCatalogKey(getCatalogDeckBySlug("cfa-level-1-anki-deck")!)?.price.amount).toBe(23);
+    const app = getCatalogDeckBySlug("us-adaptation-english-prep2go-app");
+    if (app?.status === "available") expect(offerCatalogKey(app)).toBeNull();
   });
 });

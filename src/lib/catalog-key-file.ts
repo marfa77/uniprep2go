@@ -6,6 +6,7 @@ const CONTENT_TYPE: Record<Extension, string> = {
   apkg: "application/octet-stream",
   pdf: "application/pdf",
   csv: "text/csv; charset=utf-8",
+  zip: "application/zip",
 };
 
 export function catalogSkuContentType(extension: Extension): string {

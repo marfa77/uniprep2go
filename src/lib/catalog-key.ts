@@ -5,7 +5,7 @@ import { isPrep2GoAppDeckSlug } from "./prep2go-app-decks";
 export const CATALOG_KEY_PRICE_USD = 23;
 export const CATALOG_KEY_PRODUCT_URL = "https://pixidstudio.gumroad.com/l/uniprep-deck";
 export const CATALOG_KEY_CHECKOUT_URL = `${CATALOG_KEY_PRODUCT_URL}?wanted=true`;
-/** Draft until CATALOG_KEY is turned on. Env overrides the constant. */
+/** Published product id. Env overrides the constant. */
 export const CATALOG_KEY_PRODUCT_ID = "nxD2lplcC0FSf5EEbTpa0Q==";
 
 export const CATALOG_KEY_COOKIE = "uniprep_catalog_key";
@@ -20,7 +20,7 @@ export function catalogKeyProductId(): string {
   return process.env.GUMROAD_CATALOG_KEY_PRODUCT_ID?.trim() || CATALOG_KEY_PRODUCT_ID;
 }
 
-/** Off until files are in the bucket and a test key has downloaded one. */
+/** On when CATALOG_KEY is on, 1, or true. */
 export function isCatalogKeyEnabled(): boolean {
   const value = process.env.CATALOG_KEY?.trim().toLowerCase();
   return value === "on" || value === "1" || value === "true";
@@ -44,17 +44,38 @@ export function isCatalogKeyFileSku(
   );
 }
 
+export type CatalogFileExtension = "apkg" | "pdf" | "csv" | "zip";
+
+/**
+ * These SKUs are more than one file on Gumroad. The bucket stores one zip
+ * with the same files the buyer gets today.
+ */
+const ARCHIVE_SLUGS = new Set([
+  "delf-prim-printable-french-flashcards",
+  "cat4-level-d-anki-deck-printable-pdf",
+  "commodity-trader-pack-bundle",
+]);
+
 /** Single-file SKUs have a bucket object. Packs are the same key, not a third file. */
 export function catalogKeyFileExtension(
   format: CatalogAvailableDeck["format"],
-): "apkg" | "pdf" | "csv" | null {
+): CatalogFileExtension | null {
   if (format === ".apkg") return "apkg";
   if (format === "PDF") return "pdf";
   if (format === ".csv") return "csv";
   return null;
 }
 
-export function catalogSkuPath(slug: string, extension: "apkg" | "pdf" | "csv"): string {
+/** Bucket extension. Multi-file SKUs are a zip even when the page format is apkg or PDF. */
+export function catalogKeyDownloadExtension(
+  slug: string,
+  format: CatalogAvailableDeck["format"],
+): CatalogFileExtension | null {
+  if (ARCHIVE_SLUGS.has(slug)) return "zip";
+  return catalogKeyFileExtension(format);
+}
+
+export function catalogSkuPath(slug: string, extension: CatalogFileExtension): string {
   return `skus/${slug}.${extension}`;
 }
 

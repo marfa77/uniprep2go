@@ -3,7 +3,7 @@ import { getCatalogDeckBySlug } from "@/lib/decks";
 import {
   CATALOG_KEY_COOKIE,
   CATALOG_KEY_COOKIE_MAX_AGE,
-  catalogKeyFileExtension,
+  catalogKeyDownloadExtension,
   isCatalogKeyEnabled,
   isCatalogKeyFileSku,
 } from "@/lib/catalog-key";
@@ -40,7 +40,7 @@ export async function GET(request: Request) {
   if (!deck || !isCatalogKeyFileSku(deck)) {
     return Response.json({ ok: false, message: "That product is not in the catalog key." }, { status: 404 });
   }
-  const extension = catalogKeyFileExtension(deck.format);
+  const extension = catalogKeyDownloadExtension(deck.slug, deck.format);
   if (!extension) {
     return Response.json(
       { ok: false, message: "This page is a pack. Open the deck or PDF page and download that file with the same key." },
