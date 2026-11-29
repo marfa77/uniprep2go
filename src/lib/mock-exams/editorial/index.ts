@@ -50,6 +50,9 @@ import { nbstsaCstEditorial } from "./nbstsa-cst-readiness-check";
 import { rdExamEditorial } from "./rd-exam-readiness-check";
 import { leedApOmEditorial } from "./leed-ap-om-readiness-check";
 import { cdcpMockEditorial } from "./cdcp-readiness-check";
+import { flRealEstateEditorial } from "./fl-real-estate-readiness-check";
+import { firstAidCprEditorial } from "./first-aid-cpr-readiness-check";
+import { bmsBasEditorial } from "./bms-bas-readiness-check";
 import { cemEditorial } from "./cem-readiness-check";
 import { rbtBehaviorTechnicianEditorial } from "./rbt-behavior-technician-readiness-check";
 import { servsafeFoodHandlerEditorial } from "./servsafe-food-handler-readiness-check";
@@ -146,6 +149,9 @@ const ENRICHMENT_SLUGS = [
   "rd-exam-readiness-check",
   "leed-ap-om-readiness-check",
   "cdcp-readiness-check",
+  "fl-real-estate-readiness-check",
+  "first-aid-cpr-readiness-check",
+  "bms-bas-readiness-check",
   "cem-readiness-check",
   "rbt-behavior-technician-readiness-check",
   "servsafe-food-handler-readiness-check",
@@ -241,6 +247,9 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "rd-exam-readiness-check": rdExamEditorial,
   "leed-ap-om-readiness-check": leedApOmEditorial,
   "cdcp-readiness-check": cdcpMockEditorial,
+  "fl-real-estate-readiness-check": flRealEstateEditorial,
+  "first-aid-cpr-readiness-check": firstAidCprEditorial,
+  "bms-bas-readiness-check": bmsBasEditorial,
   "cem-readiness-check": cemEditorial,
   "rbt-behavior-technician-readiness-check": rbtBehaviorTechnicianEditorial,
   "servsafe-food-handler-readiness-check": servsafeFoodHandlerEditorial,
