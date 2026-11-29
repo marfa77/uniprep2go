@@ -36,6 +36,11 @@ import { rdExamEditorial } from "./rd-exam-readiness-check";
 import { leedApOmEditorial } from "./leed-ap-om-readiness-check";
 import { cdcpMockEditorial } from "./cdcp-readiness-check";
 import { cemEditorial } from "./cem-readiness-check";
+import { rbtBehaviorTechnicianEditorial } from "./rbt-behavior-technician-readiness-check";
+import { servsafeFoodHandlerEditorial } from "./servsafe-food-handler-readiness-check";
+import { osha10GeneralEditorial } from "./osha-10-general-readiness-check";
+import { vtneEditorial } from "./veterinary-technician-vtne-readiness-check";
+import { praxisCoreEditorial } from "./praxis-core-readiness-check";
 import { electricalJourneymanEditorial } from "./electrical-journeyman-readiness-check";
 import { nnaapCnaEditorial } from "./nnaap-cna-readiness-check";
 import { aswbMastersEditorial } from "./aswb-masters-readiness-check";
@@ -112,6 +117,11 @@ const ENRICHMENT_SLUGS = [
   "leed-ap-om-readiness-check",
   "cdcp-readiness-check",
   "cem-readiness-check",
+  "rbt-behavior-technician-readiness-check",
+  "servsafe-food-handler-readiness-check",
+  "osha-10-general-readiness-check",
+  "veterinary-technician-vtne-readiness-check",
+  "praxis-core-readiness-check",
   "electrical-journeyman-readiness-check",
   "nnaap-cna-readiness-check",
   "aswb-masters-readiness-check",
@@ -187,6 +197,11 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "leed-ap-om-readiness-check": leedApOmEditorial,
   "cdcp-readiness-check": cdcpMockEditorial,
   "cem-readiness-check": cemEditorial,
+  "rbt-behavior-technician-readiness-check": rbtBehaviorTechnicianEditorial,
+  "servsafe-food-handler-readiness-check": servsafeFoodHandlerEditorial,
+  "osha-10-general-readiness-check": osha10GeneralEditorial,
+  "veterinary-technician-vtne-readiness-check": vtneEditorial,
+  "praxis-core-readiness-check": praxisCoreEditorial,
   "electrical-journeyman-readiness-check": electricalJourneymanEditorial,
   "nnaap-cna-readiness-check": nnaapCnaEditorial,
   "aswb-masters-readiness-check": aswbMastersEditorial,
