@@ -19,7 +19,7 @@ export const rbtBehaviorTechnicianEditorial: MockEditorialBundle = {
       heading: "What is the RBT credential?",
       paragraphs: [
         "The Registered Behavior Technician (RBT) is a paraprofessional certification in behaviour analysis from the Behavior Analyst Certification Board (BACB). RBTs practise under the close, ongoing supervision of an RBT Supervisor and/or an RBT Requirements Coordinator.",
-        "The BACB's Ethics Code for Behavior Analysts (2.0) applies to RBTs, so ethics is more than one topic on the outline. It shapes how you collect data, report and handle client information.",
+        "RBTs must follow the BACB's RBT Ethics Code (2.0), so ethics is more than one topic on the outline. It shapes how you collect data, report and handle client information.",
       ],
     },
     {
