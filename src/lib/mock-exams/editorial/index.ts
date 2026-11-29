@@ -30,6 +30,11 @@ import { leedGreenAssociateEditorial } from "./leed-green-associate-readiness-ch
 import { cfpEditorial } from "./cfp-certification-readiness-check";
 import { epa608Editorial } from "./epa-608-readiness-check";
 import { enrolledAgentEditorial } from "./enrolled-agent-readiness-check";
+import { sixSigmaGreenBeltEditorial } from "./six-sigma-green-belt-readiness-check";
+import { txRealEstateEditorial } from "./tx-real-estate-readiness-check";
+import { shrmCpEditorial } from "./shrm-cp-readiness-check";
+import { shrmScpEditorial } from "./shrm-scp-readiness-check";
+import { phrHrciEditorial } from "./phr-hrci-readiness-check";
 import { nbrcTmcEditorial } from "./nbrc-tmc-readiness-check";
 import { aceCptEditorial } from "./ace-cpt-readiness-check";
 import { rdExamEditorial } from "./rd-exam-readiness-check";
@@ -106,6 +111,11 @@ const ENRICHMENT_SLUGS = [
   "cfp-certification-readiness-check",
   "epa-608-readiness-check",
   "enrolled-agent-readiness-check",
+  "six-sigma-green-belt-readiness-check",
+  "tx-real-estate-readiness-check",
+  "shrm-cp-readiness-check",
+  "shrm-scp-readiness-check",
+  "phr-hrci-readiness-check",
   "nbrc-tmc-readiness-check",
   "ace-cpt-readiness-check",
   "rd-exam-readiness-check",
@@ -181,6 +191,11 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "cfp-certification-readiness-check": cfpEditorial,
   "epa-608-readiness-check": epa608Editorial,
   "enrolled-agent-readiness-check": enrolledAgentEditorial,
+  "six-sigma-green-belt-readiness-check": sixSigmaGreenBeltEditorial,
+  "tx-real-estate-readiness-check": txRealEstateEditorial,
+  "shrm-cp-readiness-check": shrmCpEditorial,
+  "shrm-scp-readiness-check": shrmScpEditorial,
+  "phr-hrci-readiness-check": phrHrciEditorial,
   "nbrc-tmc-readiness-check": nbrcTmcEditorial,
   "ace-cpt-readiness-check": aceCptEditorial,
   "rd-exam-readiness-check": rdExamEditorial,
