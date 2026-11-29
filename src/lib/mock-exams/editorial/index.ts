@@ -49,6 +49,11 @@ import { aceCptEditorial } from "./ace-cpt-readiness-check";
 import { nbstsaCstEditorial } from "./nbstsa-cst-readiness-check";
 import { rdExamEditorial } from "./rd-exam-readiness-check";
 import { leedApOmEditorial } from "./leed-ap-om-readiness-check";
+import { cosmetologyStateEditorial } from "./cosmetology-state-readiness-check";
+import { barberStateEditorial } from "./barber-state-readiness-check";
+import { estheticianStateEditorial } from "./esthetician-state-readiness-check";
+import { nailTechnicianStateEditorial } from "./nail-technician-state-readiness-check";
+import { nhaCcmaEditorial } from "./nha-ccma-readiness-check";
 import { cdcpMockEditorial } from "./cdcp-readiness-check";
 import { cemEditorial } from "./cem-readiness-check";
 import { rbtBehaviorTechnicianEditorial } from "./rbt-behavior-technician-readiness-check";
@@ -145,6 +150,11 @@ const ENRICHMENT_SLUGS = [
   "nbstsa-cst-readiness-check",
   "rd-exam-readiness-check",
   "leed-ap-om-readiness-check",
+  "cosmetology-state-readiness-check",
+  "barber-state-readiness-check",
+  "esthetician-state-readiness-check",
+  "nail-technician-state-readiness-check",
+  "nha-ccma-readiness-check",
   "cdcp-readiness-check",
   "cem-readiness-check",
   "rbt-behavior-technician-readiness-check",
@@ -240,6 +250,11 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "nbstsa-cst-readiness-check": nbstsaCstEditorial,
   "rd-exam-readiness-check": rdExamEditorial,
   "leed-ap-om-readiness-check": leedApOmEditorial,
+  "cosmetology-state-readiness-check": cosmetologyStateEditorial,
+  "barber-state-readiness-check": barberStateEditorial,
+  "esthetician-state-readiness-check": estheticianStateEditorial,
+  "nail-technician-state-readiness-check": nailTechnicianStateEditorial,
+  "nha-ccma-readiness-check": nhaCcmaEditorial,
   "cdcp-readiness-check": cdcpMockEditorial,
   "cem-readiness-check": cemEditorial,
   "rbt-behavior-technician-readiness-check": rbtBehaviorTechnicianEditorial,
