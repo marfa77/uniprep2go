@@ -41,6 +41,10 @@ import { shrmCpEditorial } from "./shrm-cp-readiness-check";
 import { shrmScpEditorial } from "./shrm-scp-readiness-check";
 import { phrHrciEditorial } from "./phr-hrci-readiness-check";
 import { nbrcTmcEditorial } from "./nbrc-tmc-readiness-check";
+import { nyRealEstateEditorial } from "./ny-real-estate-readiness-check";
+import { medicalScribeEditorial } from "./medical-scribe-readiness-check";
+import { funeralServiceArtsEditorial } from "./funeral-service-arts-readiness-check";
+import { veterinaryAssistantEditorial } from "./veterinary-assistant-readiness-check";
 import { aceCptEditorial } from "./ace-cpt-readiness-check";
 import { rdExamEditorial } from "./rd-exam-readiness-check";
 import { leedApOmEditorial } from "./leed-ap-om-readiness-check";
@@ -127,6 +131,10 @@ const ENRICHMENT_SLUGS = [
   "shrm-scp-readiness-check",
   "phr-hrci-readiness-check",
   "nbrc-tmc-readiness-check",
+  "ny-real-estate-readiness-check",
+  "medical-scribe-readiness-check",
+  "funeral-service-arts-readiness-check",
+  "veterinary-assistant-readiness-check",
   "ace-cpt-readiness-check",
   "rd-exam-readiness-check",
   "leed-ap-om-readiness-check",
@@ -212,6 +220,10 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "shrm-scp-readiness-check": shrmScpEditorial,
   "phr-hrci-readiness-check": phrHrciEditorial,
   "nbrc-tmc-readiness-check": nbrcTmcEditorial,
+  "ny-real-estate-readiness-check": nyRealEstateEditorial,
+  "medical-scribe-readiness-check": medicalScribeEditorial,
+  "funeral-service-arts-readiness-check": funeralServiceArtsEditorial,
+  "veterinary-assistant-readiness-check": veterinaryAssistantEditorial,
   "ace-cpt-readiness-check": aceCptEditorial,
   "rd-exam-readiness-check": rdExamEditorial,
   "leed-ap-om-readiness-check": leedApOmEditorial,
