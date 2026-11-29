@@ -46,6 +46,7 @@ import { medicalScribeEditorial } from "./medical-scribe-readiness-check";
 import { funeralServiceArtsEditorial } from "./funeral-service-arts-readiness-check";
 import { veterinaryAssistantEditorial } from "./veterinary-assistant-readiness-check";
 import { aceCptEditorial } from "./ace-cpt-readiness-check";
+import { nbstsaCstEditorial } from "./nbstsa-cst-readiness-check";
 import { rdExamEditorial } from "./rd-exam-readiness-check";
 import { leedApOmEditorial } from "./leed-ap-om-readiness-check";
 import { cdcpMockEditorial } from "./cdcp-readiness-check";
@@ -141,6 +142,7 @@ const ENRICHMENT_SLUGS = [
   "funeral-service-arts-readiness-check",
   "veterinary-assistant-readiness-check",
   "ace-cpt-readiness-check",
+  "nbstsa-cst-readiness-check",
   "rd-exam-readiness-check",
   "leed-ap-om-readiness-check",
   "cdcp-readiness-check",
@@ -235,6 +237,7 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "funeral-service-arts-readiness-check": funeralServiceArtsEditorial,
   "veterinary-assistant-readiness-check": veterinaryAssistantEditorial,
   "ace-cpt-readiness-check": aceCptEditorial,
+  "nbstsa-cst-readiness-check": nbstsaCstEditorial,
   "rd-exam-readiness-check": rdExamEditorial,
   "leed-ap-om-readiness-check": leedApOmEditorial,
   "cdcp-readiness-check": cdcpMockEditorial,
