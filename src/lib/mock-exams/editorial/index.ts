@@ -58,6 +58,11 @@ import { vtneEditorial } from "./veterinary-technician-vtne-readiness-check";
 import { praxisCoreEditorial } from "./praxis-core-readiness-check";
 import { electricalJourneymanEditorial } from "./electrical-journeyman-readiness-check";
 import { nnaapCnaEditorial } from "./nnaap-cna-readiness-check";
+import { waterTreatmentOperatorEditorial } from "./water-treatment-operator-1-readiness-check";
+import { wastewaterOperatorEditorial } from "./wastewater-operator-1-readiness-check";
+import { medicationAideEditorial } from "./medication-aide-readiness-check";
+import { medicareCounselingEditorial } from "./medicare-counseling-readiness-check";
+import { physicalTherapyAideEditorial } from "./physical-therapy-aide-readiness-check";
 import { aswbMastersEditorial } from "./aswb-masters-readiness-check";
 import { cchtDialysisEditorial } from "./ccht-dialysis-readiness-check";
 import { cdlAirBrakesEditorial } from "./cdl-air-brakes-readiness-check";
@@ -154,6 +159,11 @@ const ENRICHMENT_SLUGS = [
   "praxis-core-readiness-check",
   "electrical-journeyman-readiness-check",
   "nnaap-cna-readiness-check",
+  "water-treatment-operator-1-readiness-check",
+  "wastewater-operator-1-readiness-check",
+  "medication-aide-readiness-check",
+  "medicare-counseling-readiness-check",
+  "physical-therapy-aide-readiness-check",
   "aswb-masters-readiness-check",
   "ccht-dialysis-readiness-check",
   "cdl-air-brakes-readiness-check",
@@ -249,6 +259,11 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "praxis-core-readiness-check": praxisCoreEditorial,
   "electrical-journeyman-readiness-check": electricalJourneymanEditorial,
   "nnaap-cna-readiness-check": nnaapCnaEditorial,
+  "water-treatment-operator-1-readiness-check": waterTreatmentOperatorEditorial,
+  "wastewater-operator-1-readiness-check": wastewaterOperatorEditorial,
+  "medication-aide-readiness-check": medicationAideEditorial,
+  "medicare-counseling-readiness-check": medicareCounselingEditorial,
+  "physical-therapy-aide-readiness-check": physicalTherapyAideEditorial,
   "aswb-masters-readiness-check": aswbMastersEditorial,
   "ccht-dialysis-readiness-check": cchtDialysisEditorial,
   "cdl-air-brakes-readiness-check": cdlAirBrakesEditorial,
