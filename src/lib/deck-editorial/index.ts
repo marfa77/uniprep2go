@@ -42,6 +42,10 @@ import { gaRealEstateDeckEditorial } from "./ga-real-estate-anki-deck";
 import { ilRealEstateDeckEditorial } from "./il-real-estate-anki-deck";
 import { ncRealEstateDeckEditorial } from "./nc-real-estate-anki-deck";
 import { coRealEstateDeckEditorial } from "./co-real-estate-anki-deck";
+import { azRealEstateDeckEditorial } from "./az-real-estate-anki-deck";
+import { maRealEstateDeckEditorial } from "./ma-real-estate-anki-deck";
+import { akRealEstateDeckEditorial } from "./ak-real-estate-anki-deck";
+import { alRealEstateDeckEditorial } from "./al-real-estate-anki-deck";
 import { txRealEstateDeckEditorial } from "./tx-real-estate-anki-deck";
 import { cchtDialysisDeckEditorial } from "./ccht-dialysis-anki-deck";
 import { asptPhlebotomyDeckEditorial } from "./aspt-phlebotomy-anki-deck";
@@ -100,6 +104,10 @@ const bundles: Record<string, DeckEditorialBundle> = {
   "il-real-estate-anki-deck": ilRealEstateDeckEditorial,
   "nc-real-estate-anki-deck": ncRealEstateDeckEditorial,
   "co-real-estate-anki-deck": coRealEstateDeckEditorial,
+  "az-real-estate-anki-deck": azRealEstateDeckEditorial,
+  "ma-real-estate-anki-deck": maRealEstateDeckEditorial,
+  "ak-real-estate-anki-deck": akRealEstateDeckEditorial,
+  "al-real-estate-anki-deck": alRealEstateDeckEditorial,
   "tx-real-estate-anki-deck": txRealEstateDeckEditorial,
   "ccht-dialysis-anki-deck": cchtDialysisDeckEditorial,
   "aspt-phlebotomy-anki-deck": asptPhlebotomyDeckEditorial,
