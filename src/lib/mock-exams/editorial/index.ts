@@ -6,6 +6,11 @@ import { sieFullMockEditorial } from "./sie-full-mock";
 import { cfaLevel1Editorial } from "./cfa-level-1-readiness-check";
 import { series7Editorial } from "./series-7-readiness-check";
 import { series63Editorial } from "./series-63-readiness-check";
+import { cdlSchoolBusEditorial } from "./cdl-school-bus-readiness-check";
+import { cdlTankersEditorial } from "./cdl-tankers-readiness-check";
+import { forkliftOperatorEditorial } from "./forklift-operator-readiness-check";
+import { danbGcEditorial } from "./danb-gc-readiness-check";
+import { danbIceEditorial } from "./danb-ice-readiness-check";
 import { lifeHealthInsuranceEditorial } from "./life-and-health-insurance-readiness-check";
 import { propertyCasualtyInsuranceEditorial } from "./property-casualty-insurance-readiness-check";
 import { pmpEditorial } from "./pmp-readiness-check";
@@ -67,6 +72,11 @@ const ENRICHMENT_SLUGS = [
   // Batch 2 (15 pages, one PR)
   "series-7-readiness-check",
   "series-63-readiness-check",
+  "cdl-school-bus-readiness-check",
+  "cdl-tankers-readiness-check",
+  "forklift-operator-readiness-check",
+  "danb-gc-readiness-check",
+  "danb-ice-readiness-check",
   "life-and-health-insurance-readiness-check",
   "property-casualty-insurance-readiness-check",
   "pmp-readiness-check",
@@ -127,6 +137,11 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "cfa-level-1-readiness-check": cfaLevel1Editorial,
   "series-7-readiness-check": series7Editorial,
   "series-63-readiness-check": series63Editorial,
+  "cdl-school-bus-readiness-check": cdlSchoolBusEditorial,
+  "cdl-tankers-readiness-check": cdlTankersEditorial,
+  "forklift-operator-readiness-check": forkliftOperatorEditorial,
+  "danb-gc-readiness-check": danbGcEditorial,
+  "danb-ice-readiness-check": danbIceEditorial,
   "life-and-health-insurance-readiness-check": lifeHealthInsuranceEditorial,
   "property-casualty-insurance-readiness-check": propertyCasualtyInsuranceEditorial,
   "pmp-readiness-check": pmpEditorial,
