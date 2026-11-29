@@ -1,6 +1,11 @@
 import type { MockEditorialBundle } from "./types";
 import { frmPart1Editorial } from "./frm-part-1-readiness-check";
 import { cfaLevel2Editorial } from "./cfa-level-2-readiness-check";
+import { series6Editorial } from "./series-6-readiness-check";
+import { series66Editorial } from "./series-66-readiness-check";
+import { series79Editorial } from "./series-79-readiness-check";
+import { series99Editorial } from "./series-99-readiness-check";
+import { realEstateAppraiserEditorial } from "./real-estate-appraiser-readiness-check";
 import { ptcbPharmacyEditorial } from "./ptcb-pharmacy-technician-mock";
 import { sieFullMockEditorial } from "./sie-full-mock";
 import { cfaLevel1Editorial } from "./cfa-level-1-readiness-check";
@@ -71,6 +76,11 @@ export { resolveWeightTableQuestions } from "./resolve-weight-table";
 const ENRICHMENT_SLUGS = [
   "frm-part-1-readiness-check",
   "cfa-level-2-readiness-check",
+  "series-6-readiness-check",
+  "series-66-readiness-check",
+  "series-79-readiness-check",
+  "series-99-readiness-check",
+  "real-estate-appraiser-readiness-check",
   "ptcb-pharmacy-technician-mock",
   "sie-full-mock",
   "cfa-level-1-readiness-check",
@@ -142,6 +152,11 @@ export type EnrichmentMockSlug = (typeof ENRICHMENT_SLUGS)[number];
 const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "frm-part-1-readiness-check": frmPart1Editorial,
   "cfa-level-2-readiness-check": cfaLevel2Editorial,
+  "series-6-readiness-check": series6Editorial,
+  "series-66-readiness-check": series66Editorial,
+  "series-79-readiness-check": series79Editorial,
+  "series-99-readiness-check": series99Editorial,
+  "real-estate-appraiser-readiness-check": realEstateAppraiserEditorial,
   "ptcb-pharmacy-technician-mock": ptcbPharmacyEditorial,
   "sie-full-mock": sieFullMockEditorial,
   "cfa-level-1-readiness-check": cfaLevel1Editorial,
