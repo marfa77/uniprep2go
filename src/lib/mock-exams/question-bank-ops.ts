@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { getQuestionBank } from "./question-bank";
 import type { MockQuestion } from "./types";
 
@@ -82,6 +83,22 @@ export async function getQuestionBankFromOps(examSlug: string): Promise<MockQues
   return questions;
 }
 
+async function readLiveOpsBank(examSlug: string): Promise<MockQuestion[]> {
+  try {
+    return await fetchLiveQuestionBankFromOps(examSlug);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * The cards and reveal routes are force-dynamic, which drops the fetch cache.
+ * Without this, every Show answer re-downloads the whole bank from Supabase.
+ */
+const readCachedLiveOpsBank = unstable_cache(readLiveOpsBank, ["live-mock-bank-v1"], {
+  revalidate: 3600,
+});
+
 /** Serve a ready ops bank; otherwise keep the git JSON runner. */
 export async function getLiveQuestionBank(examSlug: string): Promise<MockQuestion[]> {
   const hit = liveCache.get(examSlug);
@@ -90,9 +107,9 @@ export async function getLiveQuestionBank(examSlug: string): Promise<MockQuestio
   }
   let questions: MockQuestion[] = [];
   try {
-    questions = await fetchLiveQuestionBankFromOps(examSlug);
+    questions = await readCachedLiveOpsBank(examSlug);
   } catch {
-    questions = [];
+    questions = await readLiveOpsBank(examSlug);
   }
   if (questions.length === 0) {
     questions = getQuestionBank(examSlug);

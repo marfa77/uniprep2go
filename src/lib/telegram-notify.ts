@@ -335,6 +335,38 @@ export function toMockPassRedeemMessage(event: FunnelEvent, mock?: MockExamConfi
   ].join("\n");
 }
 
+export function toBankPassPaywallViewMessage(event: FunnelEvent, mock?: MockExamConfig) {
+  return [
+    "🧱 UniPrep2Go Bank Pass — carousel hit the wall",
+    "",
+    "Where: after the 9 free cards",
+    `Mock: ${mock?.title ?? "n/a"}`,
+    `Mock slug: ${mock?.slug ?? mockSlugFromSource(event.source) ?? "n/a"}`,
+    `Linked deck: ${mock?.linkedDeckSlug ?? event.deckSlug}`,
+    `Country: ${event.country ?? "n/a"}`,
+    `Region: ${event.region ?? "n/a"}`,
+    `City: ${event.city ?? "n/a"}`,
+    `Browser language: ${event.browserLanguage ?? event.acceptLanguage ?? "n/a"}`,
+    `Referrer: ${event.referrer ?? "direct"}`,
+    `Visitor: ${event.visitorId ?? "n/a"}`,
+    `Time: ${event.occurredAt}`,
+  ].join("\n");
+}
+
+export function toBankPassCheckoutClickMessage(event: FunnelEvent, mock?: MockExamConfig) {
+  return [
+    "💳 UniPrep2Go Bank Pass — pay click ($19)",
+    "",
+    `Mock: ${mock?.title ?? "n/a"}`,
+    `Mock slug: ${mock?.slug ?? mockSlugFromSource(event.source) ?? "n/a"}`,
+    `Linked deck: ${mock?.linkedDeckSlug ?? event.deckSlug}`,
+    `Destination: ${event.destinationUrl ?? "n/a"}`,
+    `Country: ${event.country ?? "n/a"}`,
+    `Visitor: ${event.visitorId ?? "n/a"}`,
+    `Time: ${event.occurredAt}`,
+  ].join("\n");
+}
+
 export function toBankPassRedeemMessage(event: FunnelEvent, mock?: MockExamConfig) {
   return [
     "✅ UniPrep2Go Bank Pass unlocked",
@@ -368,6 +400,14 @@ export async function notifyMockPassCheckoutClick(event: FunnelEvent, mock?: Moc
 
 export async function notifyMockPassRedeem(event: FunnelEvent, mock?: MockExamConfig) {
   return notify(toMockPassRedeemMessage(event, mock));
+}
+
+export async function notifyBankPassPaywallView(event: FunnelEvent, mock?: MockExamConfig) {
+  return notify(toBankPassPaywallViewMessage(event, mock));
+}
+
+export async function notifyBankPassCheckoutClick(event: FunnelEvent, mock?: MockExamConfig) {
+  return notify(toBankPassCheckoutClickMessage(event, mock));
 }
 
 export async function notifyBankPassRedeem(event: FunnelEvent, mock?: MockExamConfig) {

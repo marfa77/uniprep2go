@@ -4,7 +4,6 @@ import { BankCarousel } from "@/components/mock-exams/bank-carousel";
 import { SiteHeader } from "@/components/site-header";
 import { getPricedDeckBySlug } from "@/lib/checkout-pricing";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
-import { getLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -23,8 +22,6 @@ export default async function BankCarouselPage({ params }: PageProps) {
   const { slug } = await params;
   const config = getMockExamConfig(slug);
   if (!config || config.status === "coming_soon") notFound();
-  const questions = await getLiveQuestionBank(slug);
-  if (questions.length === 0) notFound();
   const pricedLinkedDeck = await getPricedDeckBySlug(config.linkedDeckSlug);
 
   return (

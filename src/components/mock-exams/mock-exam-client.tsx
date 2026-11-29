@@ -32,6 +32,7 @@ import {
 } from "@/lib/mock-exams/free-diagnostic";
 import { buildResultUpsell, type OfficialPassLine } from "@/lib/mock-exams/result-upsell";
 import { writeBankHandoff, readBankHandoff } from "./bank-carousel";
+import { writeBankWindow, type CachedBankWindow } from "./bank-window-cache";
 import { MockPassKeyForm, MockPassPaywallModal } from "./mock-pass-paywall";
 import { MockInterestCta } from "./mock-interest-cta";
 import { MockReportPanel } from "./mock-report";
@@ -40,9 +41,8 @@ import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import type { MockCompanionCheckout } from "./mock-companion-decks-panel";
 import { MockRunner } from "./mock-runner";
 import { trackMockEvent } from "./mock-analytics";
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { useSearchParams } from "next/navigation";
 import { parseMockSessionMode } from "@/lib/mock-exams/session-mode";
 import { getOrCreateVisitorId } from "@/lib/visitor-id";
 
@@ -160,10 +160,9 @@ export function MockExamClient({
   packPriceLabel,
   packSavingsNote,
 }: MockExamClientProps) {
-  const searchParams = useSearchParams();
-  const modeFromUrl = parseMockSessionMode(searchParams.get("mode"));
-  const resolvedInitialMode = initialMode === "learn" || modeFromUrl === "learn" ? "learn" : "exam";
+  const resolvedInitialMode = initialMode === "learn" ? "learn" : "exam";
   const [screen, setScreen] = useState<Screen>("landing");
+  const screenRef = useRef<Screen>("landing");
   const [selectedMode, setSelectedMode] = useState<MockSessionMode>(resolvedInitialMode);
   const [sessionMode, setSessionMode] = useState<MockSessionMode>(resolvedInitialMode);
   const [attemptSeed, setAttemptSeed] = useState<string>("");
@@ -182,26 +181,24 @@ export function MockExamClient({
   const cta = getMockCta(accessState);
 
   const refreshPassStatus = useCallback(async () => {
+    const [passResult, bankResult] = await Promise.all([
+      paywallEnabled
+        ? fetch("/api/mock-exams/pass/status", { cache: "no-store" })
+            .then(async (res) => (await res.json().catch(() => ({}))) as { hasPass?: boolean; remaining?: number })
+            .catch(() => null)
+        : Promise.resolve(null),
+      fetch("/api/mock-exams/bank-pass/status", { cache: "no-store" })
+        .then(async (res) => (await res.json().catch(() => ({}))) as { unlocked?: boolean })
+        .catch(() => null),
+    ]);
     if (paywallEnabled) {
-      try {
-        const res = await fetch("/api/mock-exams/pass/status", { cache: "no-store" });
-        const data = (await res.json().catch(() => ({}))) as { hasPass?: boolean; remaining?: number };
-        setPass({
-          loaded: true,
-          hasPass: Boolean(data.hasPass),
-          remaining: typeof data.remaining === "number" ? data.remaining : 0,
-        });
-      } catch {
-        setPass((current) => ({ ...current, loaded: true }));
-      }
+      setPass({
+        loaded: true,
+        hasPass: Boolean(passResult?.hasPass),
+        remaining: typeof passResult?.remaining === "number" ? passResult.remaining : 0,
+      });
     }
-    try {
-      const bankRes = await fetch("/api/mock-exams/bank-pass/status", { cache: "no-store" });
-      const bank = (await bankRes.json().catch(() => ({}))) as { unlocked?: boolean };
-      setBankUnlocked(Boolean(bank.unlocked));
-    } catch {
-      setBankUnlocked(false);
-    }
+    setBankUnlocked(Boolean(bankResult?.unlocked));
   }, [paywallEnabled]);
 
   useEffect(() => {
@@ -214,10 +211,56 @@ export function MockExamClient({
   }, [config.linkedDeckSlug, config.slug]);
 
   useEffect(() => {
+    screenRef.current = screen;
+  }, [screen]);
+
+  useEffect(() => {
+    const mode = parseMockSessionMode(new URLSearchParams(window.location.search).get("mode"));
+    if (mode === "learn") {
+      setSelectedMode("learn");
+      setSessionMode("learn");
+    }
+  }, []);
+
+  useEffect(() => {
     setFreeAttempt(readFreeAttempt(browserStorage()));
     setAccessHydrated(true);
     void refreshPassStatus();
   }, [refreshPassStatus]);
+
+  useEffect(() => {
+    if (screen !== "results" && !paywallOpen) return;
+    const handoff = readBankHandoff(config.slug);
+    void fetch(`/api/mock-exams/${config.slug}/cards`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        topicIds: handoff.repairTopicIds,
+        excludeIds: handoff.questionIds,
+        seenIds: handoff.questionIds,
+        offset: 0,
+        limit: 20,
+        focusTopicId: null,
+      }),
+    })
+      .then(async (res) => {
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          unlocked?: boolean;
+          bankSize?: number;
+          orderSize?: number;
+          cards?: CachedBankWindow["cards"];
+        };
+        if (!res.ok || !data.ok || !data.cards?.length) return;
+        writeBankWindow(config.slug, {
+          unlocked: Boolean(data.unlocked),
+          bankSize: data.bankSize ?? 0,
+          orderSize: data.orderSize ?? 0,
+          cards: data.cards,
+        });
+      })
+      .catch(() => undefined);
+  }, [config.slug, paywallOpen, screen]);
 
   useEffect(() => {
     const ids = readBankHandoff(config.slug).repairTopicIds;
@@ -249,6 +292,7 @@ export function MockExamClient({
       setReport(null);
       setPaywallOpen(false);
       setPendingStartMode(null);
+      screenRef.current = "exam";
       setScreen("exam");
       trackMockEvent({
         name: "mock_started",
@@ -306,30 +350,25 @@ export function MockExamClient({
     }
 
     if (decision === "free") {
-      setStartBusy(true);
-      try {
-        const res = await fetch("/api/mock-exams/free-start", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mockSlug: config.slug, mode }),
-        });
-        const data = (await res.json().catch(() => ({}))) as { code?: string };
-        if (interpretFreeStartHttp(res.status, data.code) === "paywall") {
-          const record: FreeAttemptRecord = { slug: config.slug, mode, at: new Date().toISOString() };
-          markFreeAttemptUsed(storage, record);
-          setFreeAttempt(record);
-          openPaywall(placement, mode);
-          return;
-        }
-      } catch {
-        // Store unreachable — keep the browser token. A second network still needs the server.
-      } finally {
-        setStartBusy(false);
-      }
       const record: FreeAttemptRecord = { slug: config.slug, mode, at: new Date().toISOString() };
       markFreeAttemptUsed(storage, record);
       setFreeAttempt(record);
       enterSession(mode, `mock:${config.slug}:start:${mode}:free`, true);
+      void fetch("/api/mock-exams/free-start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mockSlug: config.slug, mode }),
+      })
+        .then(async (res) => {
+          const data = (await res.json().catch(() => ({}))) as { code?: string };
+          if (interpretFreeStartHttp(res.status, data.code) !== "paywall") return;
+          if (screenRef.current !== "exam") return;
+          screenRef.current = "landing";
+          setScreen("landing");
+          setAttemptSeed("");
+          openPaywall(placement, mode);
+        })
+        .catch(() => undefined);
       return;
     }
 

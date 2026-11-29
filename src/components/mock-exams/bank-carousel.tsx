@@ -6,6 +6,7 @@ import { BANK_PASS_CHECKOUT_URL, BANK_PASS_PRICE_USD } from "@/lib/mock-exams/ba
 import type { PublicCarouselCard } from "@/lib/mock-exams/bank-carousel";
 import { isFormulaTable, FormulaContent } from "@/lib/mock-exams/formula-content";
 import { formulaBelongsOnFront } from "@/lib/mock-exams/formula-placement";
+import { readBankWindow, writeBankWindow } from "./bank-window-cache";
 import { trackMockEvent } from "./mock-analytics";
 import { TypesetFormula } from "./typeset-formula";
 
@@ -285,23 +286,43 @@ export function BankCarousel({
       });
       const data = (await res.json().catch(() => ({}))) as WindowResponse;
       if (!res.ok || !data.ok) {
-        setError(data.message || "The question bank did not load.");
         setLoading(false);
+        setCards((current) => {
+          if (current.length === 0) setError(data.message || "The question bank did not load.");
+          return current;
+        });
         return;
       }
+      const nextCards = data.cards ?? [];
       setUnlocked(Boolean(data.unlocked));
       setBankSize(data.bankSize ?? 0);
       setOrderSize(data.orderSize ?? 0);
-      setCards((current) => (replace ? data.cards ?? [] : [...current, ...(data.cards ?? [])]));
+      setCards((current) => (replace ? nextCards : [...current, ...nextCards]));
       setLoading(false);
       setError(null);
+      if (replace && offset === 0 && nextCards.length > 0) {
+        writeBankWindow(examSlug, {
+          unlocked: Boolean(data.unlocked),
+          bankSize: data.bankSize ?? 0,
+          orderSize: data.orderSize ?? 0,
+          cards: nextCards,
+        });
+      }
     },
     [examSlug],
   );
 
   useEffect(() => {
+    const cached = readBankWindow(examSlug);
+    if (cached) {
+      setCards(cached.cards);
+      setUnlocked(cached.unlocked);
+      setBankSize(cached.bankSize);
+      setOrderSize(cached.orderSize);
+      setLoading(false);
+    }
     const start = readIndex(examSlug);
-    setIndex(start);
+    setIndex(Math.min(start, Math.max(0, (cached?.cards.length ?? 1) - 1)));
     void load(0, null, true);
     trackMockEvent({
       name: "bank_carousel_view",

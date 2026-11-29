@@ -4,6 +4,9 @@ import { FUNNEL_EXCLUDE_COOKIE } from "@/lib/funnel-exclude";
 import { shouldRecordFunnelEvent } from "@/lib/funnel-filter";
 import { rememberFirstPageView, resetFirstPageViewsForTests } from "@/lib/visitor-first-view";
 
+const notifyBankPassCheckoutClick = vi.fn(async () => true);
+const notifyBankPassPaywallView = vi.fn(async () => true);
+const notifyBankPassRedeem = vi.fn(async () => true);
 const notifyCheckoutClick = vi.fn(async () => true);
 const notifyMockStarted = vi.fn(async () => true);
 const notifyMockPassCheckoutClick = vi.fn(async () => true);
@@ -19,6 +22,9 @@ const pricedDeck = {
 };
 
 vi.mock("@/lib/telegram-notify", () => ({
+  notifyBankPassCheckoutClick,
+  notifyBankPassPaywallView,
+  notifyBankPassRedeem,
   notifyCheckoutClick,
   notifyMockStarted,
   notifyMockPassCheckoutClick,
@@ -39,6 +45,9 @@ vi.mock("@/lib/decks", () => ({
 
 describe("POST /api/events", () => {
   beforeEach(() => {
+    notifyBankPassCheckoutClick.mockClear();
+    notifyBankPassPaywallView.mockClear();
+    notifyBankPassRedeem.mockClear();
     notifyCheckoutClick.mockClear();
     notifyMockStarted.mockClear();
     notifyMockPassCheckoutClick.mockClear();
@@ -101,6 +110,26 @@ describe("POST /api/events", () => {
     expect(response.status).toBe(204);
     expect(notifyMockPassPaywallView).toHaveBeenCalledTimes(1);
     expect(notifyMockPassCheckoutClick).not.toHaveBeenCalled();
+  });
+
+  it("sends a Telegram DM when the question bank hits the free wall", async () => {
+    const { POST } = await import("@/app/api/events/route");
+    const response = await POST(
+      new Request("https://uniprep2go.study/api/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-vercel-ip-country": "PT" },
+        body: JSON.stringify({
+          name: "bank_paywall_view",
+          deckSlug: "series-7-anki-deck",
+          source: "mock:series-7-readiness-check:bank-paywall",
+        }),
+      }),
+    );
+
+    expect(response.status).toBe(204);
+    expect(notifyBankPassPaywallView).toHaveBeenCalledTimes(1);
+    expect(notifyMockPassPaywallView).not.toHaveBeenCalled();
+    expect(notifyBankPassCheckoutClick).not.toHaveBeenCalled();
   });
 
   it("sends a Telegram DM when a visitor clicks Mock Pass checkout", async () => {

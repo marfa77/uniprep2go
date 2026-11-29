@@ -4,6 +4,7 @@ import { applyPriceRecordToDeck } from "./checkout-pricing";
 import { getCatalogDeckBySlug } from "./decks";
 import { getMockExamConfig } from "./mock-exams/configs";
 import {
+  toBankPassPaywallViewMessage,
   toCheckoutClickMessage,
   toDeckWaitlistMessage,
   toMockInterestMessage,
@@ -191,6 +192,23 @@ describe("telegram waitlist and mock interest alerts", () => {
 });
 
 describe("telegram mock pass alerts", () => {
+  it("formats the bank carousel wall", () => {
+    const mock = getMockExamConfig("series-7-readiness-check");
+    const text = toBankPassPaywallViewMessage(
+      createFunnelEvent({
+        name: "bank_paywall_view",
+        deckSlug: "series-7-anki-deck",
+        source: "mock:series-7-readiness-check:bank-paywall",
+        country: "PT",
+      }),
+      mock,
+    );
+    expect(text).toContain("carousel hit the wall");
+    expect(text).toContain("after the 9 free cards");
+    expect(text).toContain("Mock slug: series-7-readiness-check");
+    expect(text).toContain("Country: PT");
+  });
+
   it("formats Start → paywall modal opens (free used)", () => {
     const mock = getMockExamConfig("ptcb-pharmacy-technician-mock");
     const text = toMockPassPaywallViewMessage(
