@@ -86,6 +86,9 @@ import { nabcepAssociateEditorial } from "./nabcep-associate-readiness-check";
 import { neboshEditorial } from "./nebosh-readiness-check";
 import { californiaRealEstateEditorial } from "./california-real-estate-readiness-check";
 import { greEditorial } from "./gre-readiness-check";
+import { cfpsEditorial } from "./cfps-readiness-check";
+import { nateCoreEditorial } from "./nate-core-readiness-check";
+import { aboOpticianEditorial } from "./abo-optician-readiness-check";
 import { asptPhlebotomyEditorial } from "./aspt-phlebotomy-readiness-check";
 import { wellApEditorial } from "./well-ap-readiness-check";
 import { cdlDoublesTriplesEditorial } from "./cdl-doubles-triples-readiness-check";
@@ -182,6 +185,9 @@ const ENRICHMENT_SLUGS = [
   "nebosh-readiness-check",
   "california-real-estate-readiness-check",
   "gre-readiness-check",
+  "cfps-readiness-check",
+  "nate-core-readiness-check",
+  "abo-optician-readiness-check",
   "aspt-phlebotomy-readiness-check",
   "well-ap-readiness-check",
   "cdl-doubles-triples-readiness-check",
@@ -277,6 +283,9 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "nebosh-readiness-check": neboshEditorial,
   "california-real-estate-readiness-check": californiaRealEstateEditorial,
   "gre-readiness-check": greEditorial,
+  "cfps-readiness-check": cfpsEditorial,
+  "nate-core-readiness-check": nateCoreEditorial,
+  "abo-optician-readiness-check": aboOpticianEditorial,
   "aspt-phlebotomy-readiness-check": asptPhlebotomyEditorial,
   "well-ap-readiness-check": wellApEditorial,
   "cdl-doubles-triples-readiness-check": cdlDoublesTriplesEditorial,
