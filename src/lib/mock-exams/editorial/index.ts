@@ -36,6 +36,11 @@ import { nremtParamedicEditorial } from "./nremt-paramedic-readiness-check";
 import { nremtAemtEditorial } from "./nremt-aemt-readiness-check";
 import { homeHealthAideEditorial } from "./home-health-aide-readiness-check";
 import { aamaCmaEditorial } from "./aama-cma-readiness-check";
+import { aswbClinicalEditorial } from "./aswb-clinical-readiness-check";
+import { aswbBachelorsEditorial } from "./aswb-bachelors-readiness-check";
+import { amtRmaEditorial } from "./amt-rma-readiness-check";
+import { aapcCpcEditorial } from "./aapc-cpc-readiness-check";
+import { aapcCcsEditorial } from "./aapc-ccs-readiness-check";
 import { sieQuickDiagnosticEditorial } from "./sie-quick-diagnostic";
 import { cdlGeneralKnowledgeEditorial } from "./cdl-general-knowledge-readiness-check";
 import { leedApBdcEditorial } from "./leed-ap-bd-c-readiness-check";
@@ -92,6 +97,11 @@ const ENRICHMENT_SLUGS = [
   "nremt-aemt-readiness-check",
   "home-health-aide-readiness-check",
   "aama-cma-readiness-check",
+  "aswb-clinical-readiness-check",
+  "aswb-bachelors-readiness-check",
+  "amt-rma-readiness-check",
+  "aapc-cpc-readiness-check",
+  "aapc-ccs-readiness-check",
   "sie-quick-diagnostic",
   "cdl-general-knowledge-readiness-check",
   "leed-ap-bd-c-readiness-check",
@@ -147,6 +157,11 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "nremt-aemt-readiness-check": nremtAemtEditorial,
   "home-health-aide-readiness-check": homeHealthAideEditorial,
   "aama-cma-readiness-check": aamaCmaEditorial,
+  "aswb-clinical-readiness-check": aswbClinicalEditorial,
+  "aswb-bachelors-readiness-check": aswbBachelorsEditorial,
+  "amt-rma-readiness-check": amtRmaEditorial,
+  "aapc-cpc-readiness-check": aapcCpcEditorial,
+  "aapc-ccs-readiness-check": aapcCcsEditorial,
   "sie-quick-diagnostic": sieQuickDiagnosticEditorial,
   "cdl-general-knowledge-readiness-check": cdlGeneralKnowledgeEditorial,
   "leed-ap-bd-c-readiness-check": leedApBdcEditorial,
