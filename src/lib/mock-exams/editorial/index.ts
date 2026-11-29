@@ -28,6 +28,11 @@ import { cdcpMockEditorial } from "./cdcp-readiness-check";
 import { cemEditorial } from "./cem-readiness-check";
 import { electricalJourneymanEditorial } from "./electrical-journeyman-readiness-check";
 import { nnaapCnaEditorial } from "./nnaap-cna-readiness-check";
+import { aswbMastersEditorial } from "./aswb-masters-readiness-check";
+import { cchtDialysisEditorial } from "./ccht-dialysis-readiness-check";
+import { cdlAirBrakesEditorial } from "./cdl-air-brakes-readiness-check";
+import { cdlHazmatEditorial } from "./cdl-hazmat-readiness-check";
+import { cdlPassengerEditorial } from "./cdl-passenger-readiness-check";
 import { nasmCptEditorial } from "./nasm-cpt-readiness-check";
 import { cdaChildcareEditorial } from "./cda-childcare-readiness-check";
 import { precisionNutritionL1Editorial } from "./precision-nutrition-l1-readiness-check";
@@ -89,6 +94,11 @@ const ENRICHMENT_SLUGS = [
   "cem-readiness-check",
   "electrical-journeyman-readiness-check",
   "nnaap-cna-readiness-check",
+  "aswb-masters-readiness-check",
+  "ccht-dialysis-readiness-check",
+  "cdl-air-brakes-readiness-check",
+  "cdl-hazmat-readiness-check",
+  "cdl-passenger-readiness-check",
   "nasm-cpt-readiness-check",
   "cda-childcare-readiness-check",
   "precision-nutrition-l1-readiness-check",
@@ -149,6 +159,11 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "cem-readiness-check": cemEditorial,
   "electrical-journeyman-readiness-check": electricalJourneymanEditorial,
   "nnaap-cna-readiness-check": nnaapCnaEditorial,
+  "aswb-masters-readiness-check": aswbMastersEditorial,
+  "ccht-dialysis-readiness-check": cchtDialysisEditorial,
+  "cdl-air-brakes-readiness-check": cdlAirBrakesEditorial,
+  "cdl-hazmat-readiness-check": cdlHazmatEditorial,
+  "cdl-passenger-readiness-check": cdlPassengerEditorial,
   "nasm-cpt-readiness-check": nasmCptEditorial,
   "cda-childcare-readiness-check": cdaChildcareEditorial,
   "precision-nutrition-l1-readiness-check": precisionNutritionL1Editorial,
