@@ -18,6 +18,11 @@ import { gmatFocusEditorial } from "./gmat-focus-readiness-check";
 import { nclexRnEditorial } from "./nclex-rn-readiness-check";
 import { servsafeManagerEditorial } from "./servsafe-manager-mock";
 import { mricsEditorial } from "./mrics-readiness-check";
+import { mblexEditorial } from "./mblex-readiness-check";
+import { nclexPnEditorial } from "./nclex-pn-readiness-check";
+import { nremtEmrEditorial } from "./nremt-emr-readiness-check";
+import { nremtEmtEditorial } from "./nremt-emt-readiness-check";
+import { mortgageLoanOriginatorEditorial } from "./mortgage-loan-originator-readiness-check";
 import { mricsQsEditorial } from "./mrics-quantity-surveying-readiness-check";
 import { series65Editorial } from "./series-65-readiness-check";
 import { cscsEditorial } from "./cscs-nsca-readiness-check";
@@ -89,6 +94,11 @@ const ENRICHMENT_SLUGS = [
   "nclex-rn-readiness-check",
   "servsafe-manager-mock",
   "mrics-readiness-check",
+  "mblex-readiness-check",
+  "nclex-pn-readiness-check",
+  "nremt-emr-readiness-check",
+  "nremt-emt-readiness-check",
+  "mortgage-loan-originator-readiness-check",
   "mrics-quantity-surveying-readiness-check",
   "series-65-readiness-check",
   "cscs-nsca-readiness-check",
@@ -159,6 +169,11 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "nclex-rn-readiness-check": nclexRnEditorial,
   "servsafe-manager-mock": servsafeManagerEditorial,
   "mrics-readiness-check": mricsEditorial,
+  "mblex-readiness-check": mblexEditorial,
+  "nclex-pn-readiness-check": nclexPnEditorial,
+  "nremt-emr-readiness-check": nremtEmrEditorial,
+  "nremt-emt-readiness-check": nremtEmtEditorial,
+  "mortgage-loan-originator-readiness-check": mortgageLoanOriginatorEditorial,
   "mrics-quantity-surveying-readiness-check": mricsQsEditorial,
   "series-65-readiness-check": series65Editorial,
   "cscs-nsca-readiness-check": cscsEditorial,
