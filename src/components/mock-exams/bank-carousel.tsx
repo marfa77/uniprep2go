@@ -79,25 +79,25 @@ export function QuestionCardFace({
   const formulaText = revealed?.formula || card.formula;
   const placement = { prompt: card.prompt, formula: formulaText };
   return (
-    <article className="mt-5 rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 shadow-sm sm:p-8">
+    <article className="mt-2 rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-4 shadow-sm sm:mt-5 sm:rounded-3xl sm:p-8">
       <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-[#1F3A5F]">{card.topicLabel}</p>
-      <p className="mt-1 text-xs text-[#7a6e5a]">
+      <p className="mt-0.5 text-xs text-[#7a6e5a] sm:mt-1">
         {index + 1} of {orderSize}
         {unlocked ? "" : " · free"}
         {card.topicCount > 1 ? ` · ${card.topicIndex} of ${card.topicCount} in this topic` : ""}
       </p>
-      <h2 className="mt-4 text-xl font-semibold leading-8 tracking-tight text-balance text-[#18140f] sm:text-2xl">
+      <h2 className="mt-2 text-[1.0625rem] font-semibold leading-[1.4] tracking-tight text-[#18140f] sm:mt-4 sm:text-2xl sm:leading-8 sm:text-balance">
         {card.prompt}
       </h2>
       {formulaText && formulaBelongsOnFront(placement) ? <CardFormula text={formulaText} /> : null}
-      <ol className="mt-5 space-y-2">
+      <ol className="mt-3 space-y-1.5 sm:mt-5 sm:space-y-2">
         {card.options.map((option, optionIndex) => {
           const letter = String.fromCharCode(65 + optionIndex);
           const correct = revealed?.correctOptionId === option.id;
           const wrong = Boolean(revealed) && !correct;
           return (
             <li
-              className={`rounded-2xl border px-4 py-3 text-sm leading-6 ${
+              className={`rounded-xl border px-3 py-2.5 text-[0.9375rem] leading-[1.35] sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm sm:leading-6 ${
                 correct
                   ? "border-[#1F3A5F] bg-[#1F3A5F]/10 text-[#18140f]"
                   : wrong
@@ -123,25 +123,25 @@ export function QuestionCardFace({
         })}
       </ol>
       {revealed ? (
-        <div className="mt-5 rounded-2xl bg-[#f7f3ea] px-4 py-3 text-sm leading-6 text-[#18140f]">
+        <div className="mt-3 rounded-2xl bg-[#f7f3ea] px-4 py-3 text-sm leading-6 sm:mt-5 text-[#18140f]">
           {formulaText && !formulaBelongsOnFront(placement) ? <CardFormula text={formulaText} /> : null}
           <p>{revealed.explanation}</p>
         </div>
       ) : (
-        <p className="mt-5 text-sm text-[#7a6e5a]">No score on this card. Show the answer when you want it.</p>
+        <p className="mt-5 hidden text-sm text-[#7a6e5a] sm:block">No score on this card. Show the answer when you want it.</p>
       )}
       <div
-        className="fixed inset-x-0 z-20 border-t border-[#18140f]/10 bg-[#f7f3ea]/95 px-4 py-3 backdrop-blur"
+        className="fixed inset-x-0 z-20 border-t border-[#18140f]/10 bg-[#f7f3ea]/95 px-4 py-2 backdrop-blur sm:py-3"
         style={{ bottom: "var(--cookie-banner-offset, 0px)" }}
       >
-        <div className="mx-auto flex max-w-2xl flex-wrap gap-2">
-          <button className={navyBtn} disabled={Boolean(revealed)} onClick={onReveal} type="button">
+        <div className="mx-auto flex max-w-2xl gap-2 sm:flex-wrap">
+          <button className={`${navyBtn} flex-[1.4] whitespace-nowrap px-3 sm:flex-none sm:px-6`} disabled={Boolean(revealed)} onClick={onReveal} type="button">
             {revealed ? "Answer shown" : "Show answer"}
           </button>
-          <button className={ghostBtn} onClick={onNext} type="button">
+          <button className={`${ghostBtn} flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-6`} onClick={onNext} type="button">
             Next
           </button>
-          <button className={ghostBtn} disabled={index === 0} onClick={onBack} type="button">
+          <button className={`${ghostBtn} flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-6`} disabled={index === 0} onClick={onBack} type="button">
             Back
           </button>
         </div>
@@ -465,22 +465,50 @@ export function BankCarousel({
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-8 pb-28 sm:px-6 sm:py-12 sm:pb-28">
+    <div className="mx-auto w-full max-w-2xl px-3 py-2 pb-20 sm:px-6 sm:py-12 sm:pb-28">
+      <div className="flex items-center justify-between gap-3 text-xs sm:hidden">
+        <Link
+          className="shrink-0 font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
+          href={`/mock-exams/${examSlug}`}
+        >
+          ← Practice test
+        </Link>
+        <p className="min-w-0 truncate text-right text-[#4f493e]">
+          {examTitle}
+          {bankSize > 0 ? (
+            unlocked ? (
+              ` · ${bankSize} questions`
+            ) : (
+              <>
+                {" · "}
+                <a
+                  className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
+                  href={BANK_PASS_CHECKOUT_URL}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  9 free · Bank Pass ${BANK_PASS_PRICE_USD}
+                </a>
+              </>
+            )
+          ) : null}
+        </p>
+      </div>
       <Link
-        className="text-sm font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
+        className="hidden text-sm font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4 sm:inline"
         href={`/mock-exams/${examSlug}`}
       >
         Back to the practice test
       </Link>
-      <p className="mt-6 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[#1F3A5F]">Question bank</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance text-[#18140f] sm:text-4xl">{examTitle}</h1>
+      <p className="mt-6 hidden font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[#1F3A5F] sm:block">Question bank</p>
+      <h1 className="mt-2 hidden text-3xl font-semibold tracking-tight text-balance text-[#18140f] sm:block sm:text-4xl">{examTitle}</h1>
       {bankSize > 0 ? (
         unlocked ? (
-          <p className="mt-3 max-w-xl text-base leading-7 text-[#4f493e]">
+          <p className="mt-3 hidden max-w-xl text-base leading-7 text-[#4f493e] sm:block">
             {bankSize} questions. The full bank is open on this browser.
           </p>
         ) : (
-          <p className="mt-3 max-w-xl text-base leading-7 text-[#4f493e]">
+          <p className="mt-3 hidden max-w-xl text-base leading-7 text-[#4f493e] sm:block">
             {bankSize} questions. The first nine are free.{" "}
             <a
               className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
@@ -495,14 +523,14 @@ export function BankCarousel({
           </p>
         )
       ) : (
-        <p className="mt-3 max-w-xl text-base leading-7 text-[#4f493e]">Loading the bank.</p>
+        <p className="mt-3 max-w-xl text-sm leading-7 text-[#4f493e] sm:text-base">Loading the bank.</p>
       )}
       {topicLine.length > 0 ? (
-        <p className="mt-2 text-sm font-medium text-[#18140f]">From your misses: {topicLine.join(", ")}</p>
+        <p className="mt-1 truncate text-xs font-medium text-[#18140f] sm:mt-2 sm:whitespace-normal sm:text-sm">From your misses: {topicLine.join(", ")}</p>
       ) : null}
 
       {unlocked ? (
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-2 flex gap-2 overflow-x-auto sm:mt-5 sm:flex-wrap sm:overflow-visible">
           <button className={chipClass(focusTopicId === null)} onClick={() => void chooseTopic(null)} type="button">
             All topics
           </button>
@@ -519,7 +547,7 @@ export function BankCarousel({
         </div>
       ) : null}
 
-      <div className="mt-4 h-1 overflow-hidden rounded-full bg-[#18140f]/10">
+      <div className="mt-2 h-1 overflow-hidden rounded-full sm:mt-4 bg-[#18140f]/10">
         <div className="h-full rounded-full bg-[#1F3A5F] transition-[width]" style={{ width: `${progress}%` }} />
       </div>
 

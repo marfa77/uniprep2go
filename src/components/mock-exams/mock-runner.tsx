@@ -302,9 +302,9 @@ export function MockRunner({
         topicLabel={topicLabel}
       />
 
-      <div className="flex-1 px-4 py-4 sm:px-6 sm:py-6">
-      <div className="rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-4 sm:rounded-3xl sm:p-8">
-        <div className="text-lg font-semibold leading-7 text-[#18140f] sm:text-xl sm:leading-8">
+      <div className="flex-1 px-3 py-2 sm:px-6 sm:py-6">
+      <div className="rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-3 sm:rounded-3xl sm:p-8">
+        <div className="text-[1.0625rem] font-semibold leading-[1.4] text-[#18140f] sm:text-xl sm:leading-8">
           <QuestionContent text={currentQuestion.prompt} />
         </div>
         {formulaBelongsOnFront(currentQuestion) ? (
@@ -314,7 +314,7 @@ export function MockRunner({
         ) : null}
         <div
           aria-label="Answer choices"
-          className="mt-6 space-y-3"
+          className="mt-3 space-y-2 sm:mt-6 sm:space-y-3"
           role="radiogroup"
         >
           {currentQuestion.options.map((option) => {
@@ -333,7 +333,7 @@ export function MockRunner({
               <button
                 key={option.id}
                 aria-checked={selected}
-                className={`flex min-h-12 w-full items-start rounded-2xl border px-3 py-3.5 text-left text-sm leading-6 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] sm:px-4 sm:py-4 sm:leading-7 ${
+                className={`flex min-h-11 w-full items-start rounded-xl border px-3 py-2.5 text-left text-[0.9375rem] leading-[1.35] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] sm:min-h-12 sm:rounded-2xl sm:px-4 sm:py-4 sm:text-sm sm:leading-7 ${
                   isLearn
                     ? learnOptionClass(tone, selected)
                     : selected
@@ -345,7 +345,7 @@ export function MockRunner({
                 role="radio"
                 type="button"
               >
-                <span className="mr-3 inline-flex h-7 w-7 shrink-0 items-center justify-center border border-current/30 text-xs font-semibold uppercase">
+                <span className="mr-2 inline-flex h-6 w-6 shrink-0 sm:mr-3 sm:h-7 sm:w-7 items-center justify-center border border-current/30 text-xs font-semibold uppercase">
                   {option.id}
                 </span>
                 <span>

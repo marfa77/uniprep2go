@@ -26,12 +26,14 @@ export default async function BankCarouselPage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-[#f7f3ea] text-[#18140f]" id="main-content" tabIndex={-1}>
-      <SiteHeader
-        cta={{
-          href: `/mock-exams/${config.slug}`,
-          label: "Practice test",
-        }}
-      />
+      <div className="hidden sm:block">
+        <SiteHeader
+          cta={{
+            href: `/mock-exams/${config.slug}`,
+            label: "Practice test",
+          }}
+        />
+      </div>
       <BankCarousel
         deckForSale={Boolean(pricedLinkedDeck?.checkoutUrl)}
         deckSlug={config.linkedDeckSlug}
