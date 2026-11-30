@@ -20,6 +20,10 @@ import { lifeHealthInsuranceEditorial } from "./life-and-health-insurance-readin
 import { propertyCasualtyInsuranceEditorial } from "./property-casualty-insurance-readiness-check";
 import { pmpEditorial } from "./pmp-readiness-check";
 import { gmatFocusEditorial } from "./gmat-focus-readiness-check";
+import { nscaCptEditorial } from "./nsca-cpt-readiness-check";
+import { capmEditorial } from "./capm-readiness-check";
+import { ascpMlsEditorial } from "./ascp-mls-readiness-check";
+import { ascpMltEditorial } from "./ascp-mlt-readiness-check";
 import { nclexRnEditorial } from "./nclex-rn-readiness-check";
 import { servsafeManagerEditorial } from "./servsafe-manager-mock";
 import { mricsEditorial } from "./mrics-readiness-check";
@@ -130,6 +134,10 @@ const ENRICHMENT_SLUGS = [
   "property-casualty-insurance-readiness-check",
   "pmp-readiness-check",
   "gmat-focus-readiness-check",
+  "nsca-cpt-readiness-check",
+  "capm-readiness-check",
+  "ascp-mls-readiness-check",
+  "ascp-mlt-readiness-check",
   "nclex-rn-readiness-check",
   "servsafe-manager-mock",
   "mrics-readiness-check",
@@ -239,6 +247,10 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "property-casualty-insurance-readiness-check": propertyCasualtyInsuranceEditorial,
   "pmp-readiness-check": pmpEditorial,
   "gmat-focus-readiness-check": gmatFocusEditorial,
+  "nsca-cpt-readiness-check": nscaCptEditorial,
+  "capm-readiness-check": capmEditorial,
+  "ascp-mls-readiness-check": ascpMlsEditorial,
+  "ascp-mlt-readiness-check": ascpMltEditorial,
   "nclex-rn-readiness-check": nclexRnEditorial,
   "servsafe-manager-mock": servsafeManagerEditorial,
   "mrics-readiness-check": mricsEditorial,
