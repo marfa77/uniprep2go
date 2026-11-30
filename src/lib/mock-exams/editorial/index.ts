@@ -49,6 +49,7 @@ import { aceCptEditorial } from "./ace-cpt-readiness-check";
 import { nbstsaCstEditorial } from "./nbstsa-cst-readiness-check";
 import { rdExamEditorial } from "./rd-exam-readiness-check";
 import { leedApOmEditorial } from "./leed-ap-om-readiness-check";
+import { ashraeCertificationsEditorial } from "./ashrae-certifications-readiness-check";
 import { cdcpMockEditorial } from "./cdcp-readiness-check";
 import { cemEditorial } from "./cem-readiness-check";
 import { rbtBehaviorTechnicianEditorial } from "./rbt-behavior-technician-readiness-check";
@@ -145,6 +146,7 @@ const ENRICHMENT_SLUGS = [
   "nbstsa-cst-readiness-check",
   "rd-exam-readiness-check",
   "leed-ap-om-readiness-check",
+  "ashrae-certifications-readiness-check",
   "cdcp-readiness-check",
   "cem-readiness-check",
   "rbt-behavior-technician-readiness-check",
@@ -240,6 +242,7 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "nbstsa-cst-readiness-check": nbstsaCstEditorial,
   "rd-exam-readiness-check": rdExamEditorial,
   "leed-ap-om-readiness-check": leedApOmEditorial,
+  "ashrae-certifications-readiness-check": ashraeCertificationsEditorial,
   "cdcp-readiness-check": cdcpMockEditorial,
   "cem-readiness-check": cemEditorial,
   "rbt-behavior-technician-readiness-check": rbtBehaviorTechnicianEditorial,
