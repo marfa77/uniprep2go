@@ -39,6 +39,7 @@ import { vaRealEstateDeckEditorial } from "./va-real-estate-anki-deck";
 import { ohRealEstateDeckEditorial } from "./oh-real-estate-anki-deck";
 import { waRealEstateDeckEditorial } from "./wa-real-estate-anki-deck";
 import { gaRealEstateDeckEditorial } from "./ga-real-estate-anki-deck";
+import { miRealEstateDeckEditorial } from "./mi-real-estate-anki-deck";
 import { ilRealEstateDeckEditorial } from "./il-real-estate-anki-deck";
 import { ncRealEstateDeckEditorial } from "./nc-real-estate-anki-deck";
 import { coRealEstateDeckEditorial } from "./co-real-estate-anki-deck";
@@ -97,6 +98,7 @@ const bundles: Record<string, DeckEditorialBundle> = {
   "oh-real-estate-anki-deck": ohRealEstateDeckEditorial,
   "wa-real-estate-anki-deck": waRealEstateDeckEditorial,
   "ga-real-estate-anki-deck": gaRealEstateDeckEditorial,
+  "mi-real-estate-anki-deck": miRealEstateDeckEditorial,
   "il-real-estate-anki-deck": ilRealEstateDeckEditorial,
   "nc-real-estate-anki-deck": ncRealEstateDeckEditorial,
   "co-real-estate-anki-deck": coRealEstateDeckEditorial,

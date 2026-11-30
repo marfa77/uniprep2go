@@ -21,6 +21,8 @@ import { propertyCasualtyInsuranceEditorial } from "./property-casualty-insuranc
 import { pmpEditorial } from "./pmp-readiness-check";
 import { gmatFocusEditorial } from "./gmat-focus-readiness-check";
 import { nclexRnEditorial } from "./nclex-rn-readiness-check";
+import { pharmacyTechnicianExcptEditorial } from "./pharmacy-technician-excpt-readiness-check";
+import { paraproEditorial } from "./parapro-readiness-check";
 import { servsafeManagerEditorial } from "./servsafe-manager-mock";
 import { mricsEditorial } from "./mrics-readiness-check";
 import { mblexEditorial } from "./mblex-readiness-check";
@@ -117,6 +119,8 @@ const ENRICHMENT_SLUGS = [
   "pmp-readiness-check",
   "gmat-focus-readiness-check",
   "nclex-rn-readiness-check",
+  "pharmacy-technician-excpt-readiness-check",
+  "parapro-readiness-check",
   "servsafe-manager-mock",
   "mrics-readiness-check",
   "mblex-readiness-check",
@@ -212,6 +216,8 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "pmp-readiness-check": pmpEditorial,
   "gmat-focus-readiness-check": gmatFocusEditorial,
   "nclex-rn-readiness-check": nclexRnEditorial,
+  "pharmacy-technician-excpt-readiness-check": pharmacyTechnicianExcptEditorial,
+  "parapro-readiness-check": paraproEditorial,
   "servsafe-manager-mock": servsafeManagerEditorial,
   "mrics-readiness-check": mricsEditorial,
   "mblex-readiness-check": mblexEditorial,
