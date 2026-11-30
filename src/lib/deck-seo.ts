@@ -1,5 +1,9 @@
 import { mockQuestionPhrase } from "@/lib/mock-exams/free-diagnostic";
-import { withCatalogProductPrices } from "./catalog-price";
+import {
+  getCatalogListPriceUsd,
+  getDeckDisplayPriceLabel,
+  withCatalogProductPrices,
+} from "./catalog-price";
 import {
   formatDeckContentLabel,
   type CatalogAvailableDeck,
@@ -9,10 +13,6 @@ import {
 import { getAllMockExams } from "./mock-exams/configs";
 import { buildMockSeoTitle } from "./mock-exams/seo";
 import type { MockExamConfig } from "./mock-exams/types";
-import {
-  formatCatalogListPrice,
-  getCatalogListPriceUsd,
-} from "./catalog-price";
 import { fitMetaDescription, fitSeoTitle, SEO_META_DESCRIPTION_MAX, SEO_TITLE_MAX } from "./seo";
 import { absoluteUrl, siteConfig } from "./site";
 
@@ -1359,15 +1359,15 @@ function deckMetaHasPriceInLead(title: string, description: string): boolean {
 
 function withDeckSnippetPrice(deck: SeoDeck, description: string): string {
   const profile = getDeckSeoProfile(deck);
-  if (deckMetaHasPriceInLead(profile.title, description)) {
-    return description;
+  let out = description;
+  if (!deckMetaHasPriceInLead(profile.title, description)) {
+    const format = deck.format === "PDF" ? "PDF" : "apkg";
+    if (getCatalogListPriceUsd(deck.slug, format) > 0) {
+      const priceLabel = getDeckDisplayPriceLabel(deck, format);
+      out = `${priceLabel} one-time — ${description}`;
+    }
   }
-  const format = deck.format === "PDF" ? "PDF" : "apkg";
-  if (getCatalogListPriceUsd(deck.slug, format) <= 0) {
-    return description;
-  }
-  const priceLabel = formatCatalogListPrice(deck.slug, format);
-  return `${priceLabel} one-time — ${description}`;
+  return withCatalogProductPrices(out, deck.slug);
 }
 
 export function buildDeckSeoDescription(deck: SeoDeck) {

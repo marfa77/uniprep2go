@@ -2,14 +2,21 @@ import {
   fillProductPriceMentions,
   resolveDeckPriceLabel,
 } from "./checkout-pricing";
+import { withCatalogProductPrices } from "./catalog-price";
+import { isCatalogKeyEnabled } from "./catalog-key";
 import type { Deck } from "./decks";
 import { getDeckSeoProfile } from "./deck-seo";
 import { pitchOverrides, longDescriptionOverrides } from "./deck-money-page-content";
 
 /** Hero one-liner — distinct from audience and longDescription. */
+function fillDeckMarketingCopy(deck: Deck, raw: string): string {
+  if (isCatalogKeyEnabled()) return withCatalogProductPrices(raw, deck.slug);
+  return fillProductPriceMentions(raw, resolveDeckPriceLabel(deck));
+}
+
 export function getDeckShortPitch(deck: Deck): string {
   const raw = pitchOverrides[deck.slug] ?? deck.subtitle;
-  return fillProductPriceMentions(raw, resolveDeckPriceLabel(deck));
+  return fillDeckMarketingCopy(deck, raw);
 }
 
 /** Deck-page checkout name when the URL intent is narrower than the catalog shortName. */
@@ -24,7 +31,7 @@ export function getDeckPageCheckoutName(deck: Pick<Deck, "slug" | "shortName">):
 /** Overview block — 2–3 sentences; not repeated elsewhere on the page. */
 export function getDeckLongDescription(deck: Deck): string {
   const raw = longDescriptionOverrides[deck.slug] ?? getDeckSeoProfile(deck).intro;
-  return fillProductPriceMentions(raw, resolveDeckPriceLabel(deck));
+  return fillDeckMarketingCopy(deck, raw);
 }
 
 /** Short noun for CTAs and compare tables — PDF guides are not Anki decks. */

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getCatalogDeckBySlug, getDeckBySlug } from "./decks";
 import {
   buildDeckSeoDescription,
@@ -9,6 +9,14 @@ import {
 } from "./deck-seo";
 
 describe("deck SEO magnets", () => {
+  beforeEach(() => {
+    delete process.env.CATALOG_KEY;
+  });
+
+  afterEach(() => {
+    delete process.env.CATALOG_KEY;
+  });
+
   it("keeps acronyms and proper nouns cased in the default deck meta", () => {
     const pack = buildDeckSeoMetaDescription(getDeckBySlug("cfa-level-1-pass-pack")!);
     expect(pack).toContain("$29 one-time");
