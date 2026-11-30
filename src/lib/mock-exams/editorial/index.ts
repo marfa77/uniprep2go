@@ -10,6 +10,9 @@ import { ptcbPharmacyEditorial } from "./ptcb-pharmacy-technician-mock";
 import { sieFullMockEditorial } from "./sie-full-mock";
 import { cfaLevel1Editorial } from "./cfa-level-1-readiness-check";
 import { series7Editorial } from "./series-7-readiness-check";
+import { notaryPublicEditorial } from "./notary-public-readiness-check";
+import { medicalBillingSpecialistEditorial } from "./medical-billing-specialist-readiness-check";
+import { issaCptEditorial } from "./issa-cpt-readiness-check";
 import { series63Editorial } from "./series-63-readiness-check";
 import { cdlSchoolBusEditorial } from "./cdl-school-bus-readiness-check";
 import { cdlTankersEditorial } from "./cdl-tankers-readiness-check";
@@ -106,6 +109,9 @@ const ENRICHMENT_SLUGS = [
   "cfa-level-1-readiness-check",
   // Batch 2 (15 pages, one PR)
   "series-7-readiness-check",
+  "notary-public-readiness-check",
+  "medical-billing-specialist-readiness-check",
+  "issa-cpt-readiness-check",
   "series-63-readiness-check",
   "cdl-school-bus-readiness-check",
   "cdl-tankers-readiness-check",
@@ -201,6 +207,9 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "sie-full-mock": sieFullMockEditorial,
   "cfa-level-1-readiness-check": cfaLevel1Editorial,
   "series-7-readiness-check": series7Editorial,
+  "notary-public-readiness-check": notaryPublicEditorial,
+  "medical-billing-specialist-readiness-check": medicalBillingSpecialistEditorial,
+  "issa-cpt-readiness-check": issaCptEditorial,
   "series-63-readiness-check": series63Editorial,
   "cdl-school-bus-readiness-check": cdlSchoolBusEditorial,
   "cdl-tankers-readiness-check": cdlTankersEditorial,
