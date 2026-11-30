@@ -86,6 +86,10 @@ import { aswbBachelorsEditorial } from "./aswb-bachelors-readiness-check";
 import { amtRmaEditorial } from "./amt-rma-readiness-check";
 import { aapcCpcEditorial } from "./aapc-cpc-readiness-check";
 import { aapcCcsEditorial } from "./aapc-ccs-readiness-check";
+import { nhaCptPhlebotomyEditorial } from "./nha-cpt-phlebotomy-readiness-check";
+import { nhaCbcsEditorial } from "./nha-cbcs-readiness-check";
+import { nhaCmaaEditorial } from "./nha-cmaa-readiness-check";
+import { nhaCpctEditorial } from "./nha-cpct-readiness-check";
 import { sieQuickDiagnosticEditorial } from "./sie-quick-diagnostic";
 import { cdlGeneralKnowledgeEditorial } from "./cdl-general-knowledge-readiness-check";
 import { leedApBdcEditorial } from "./leed-ap-bd-c-readiness-check";
@@ -192,6 +196,10 @@ const ENRICHMENT_SLUGS = [
   "amt-rma-readiness-check",
   "aapc-cpc-readiness-check",
   "aapc-ccs-readiness-check",
+  "nha-cpt-phlebotomy-readiness-check",
+  "nha-cbcs-readiness-check",
+  "nha-cmaa-readiness-check",
+  "nha-cpct-readiness-check",
   "sie-quick-diagnostic",
   "cdl-general-knowledge-readiness-check",
   "leed-ap-bd-c-readiness-check",
@@ -297,6 +305,10 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "amt-rma-readiness-check": amtRmaEditorial,
   "aapc-cpc-readiness-check": aapcCpcEditorial,
   "aapc-ccs-readiness-check": aapcCcsEditorial,
+  "nha-cpt-phlebotomy-readiness-check": nhaCptPhlebotomyEditorial,
+  "nha-cbcs-readiness-check": nhaCbcsEditorial,
+  "nha-cmaa-readiness-check": nhaCmaaEditorial,
+  "nha-cpct-readiness-check": nhaCpctEditorial,
   "sie-quick-diagnostic": sieQuickDiagnosticEditorial,
   "cdl-general-knowledge-readiness-check": cdlGeneralKnowledgeEditorial,
   "leed-ap-bd-c-readiness-check": leedApBdcEditorial,
