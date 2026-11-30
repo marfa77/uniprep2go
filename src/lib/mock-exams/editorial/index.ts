@@ -73,6 +73,8 @@ import { servsafeFoodHandlerEditorial } from "./servsafe-food-handler-readiness-
 import { osha10GeneralEditorial } from "./osha-10-general-readiness-check";
 import { vtneEditorial } from "./veterinary-technician-vtne-readiness-check";
 import { praxisCoreEditorial } from "./praxis-core-readiness-check";
+import { praxisElementaryEducationEditorial } from "./praxis-elementary-education-readiness-check";
+import { praxisSpecialEducationEditorial } from "./praxis-special-education-readiness-check";
 import { electricalJourneymanEditorial } from "./electrical-journeyman-readiness-check";
 import { nnaapCnaEditorial } from "./nnaap-cna-readiness-check";
 import { waterTreatmentOperatorEditorial } from "./water-treatment-operator-1-readiness-check";
@@ -203,6 +205,8 @@ const ENRICHMENT_SLUGS = [
   "osha-10-general-readiness-check",
   "veterinary-technician-vtne-readiness-check",
   "praxis-core-readiness-check",
+  "praxis-elementary-education-readiness-check",
+  "praxis-special-education-readiness-check",
   "electrical-journeyman-readiness-check",
   "nnaap-cna-readiness-check",
   "water-treatment-operator-1-readiness-check",
@@ -332,6 +336,8 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "osha-10-general-readiness-check": osha10GeneralEditorial,
   "veterinary-technician-vtne-readiness-check": vtneEditorial,
   "praxis-core-readiness-check": praxisCoreEditorial,
+  "praxis-elementary-education-readiness-check": praxisElementaryEducationEditorial,
+  "praxis-special-education-readiness-check": praxisSpecialEducationEditorial,
   "electrical-journeyman-readiness-check": electricalJourneymanEditorial,
   "nnaap-cna-readiness-check": nnaapCnaEditorial,
   "water-treatment-operator-1-readiness-check": waterTreatmentOperatorEditorial,
