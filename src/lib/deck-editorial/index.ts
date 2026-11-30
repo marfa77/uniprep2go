@@ -63,6 +63,7 @@ import { leedApBdcDeckEditorial } from "./leed-ap-bd-c-anki-deck";
 import { mloDeckEditorial } from "./mortgage-loan-originator-anki-deck";
 import { wellApDeckEditorial } from "./well-ap-anki-deck";
 import { leedApOmDeckEditorial } from "./leed-ap-om-anki-deck";
+import { ashraeCertificationsDeckEditorial } from "./ashrae-certifications-anki-deck";
 import { series79DeckEditorial } from "./series-79-anki-deck";
 
 export type { DeckEditorialBundle } from "./types";
@@ -132,6 +133,7 @@ const bundles: Record<string, DeckEditorialBundle> = {
   "mortgage-loan-originator-anki-deck": mloDeckEditorial,
   "well-ap-anki-deck": wellApDeckEditorial,
   "leed-ap-om-anki-deck": leedApOmDeckEditorial,
+  "ashrae-certifications-anki-deck": ashraeCertificationsDeckEditorial,
   "series-79-anki-deck": series79DeckEditorial,
 };
 

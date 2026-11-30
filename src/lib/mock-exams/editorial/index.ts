@@ -66,6 +66,7 @@ import { barberStateEditorial } from "./barber-state-readiness-check";
 import { estheticianStateEditorial } from "./esthetician-state-readiness-check";
 import { nailTechnicianStateEditorial } from "./nail-technician-state-readiness-check";
 import { nhaCcmaEditorial } from "./nha-ccma-readiness-check";
+import { ashraeCertificationsEditorial } from "./ashrae-certifications-readiness-check";
 import { cdcpMockEditorial } from "./cdcp-readiness-check";
 import { flRealEstateEditorial } from "./fl-real-estate-readiness-check";
 import { firstAidCprEditorial } from "./first-aid-cpr-readiness-check";
@@ -201,6 +202,7 @@ const ENRICHMENT_SLUGS = [
   "esthetician-state-readiness-check",
   "nail-technician-state-readiness-check",
   "nha-ccma-readiness-check",
+  "ashrae-certifications-readiness-check",
   "cdcp-readiness-check",
   "fl-real-estate-readiness-check",
   "first-aid-cpr-readiness-check",
@@ -335,6 +337,7 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "esthetician-state-readiness-check": estheticianStateEditorial,
   "nail-technician-state-readiness-check": nailTechnicianStateEditorial,
   "nha-ccma-readiness-check": nhaCcmaEditorial,
+  "ashrae-certifications-readiness-check": ashraeCertificationsEditorial,
   "cdcp-readiness-check": cdcpMockEditorial,
   "fl-real-estate-readiness-check": flRealEstateEditorial,
   "first-aid-cpr-readiness-check": firstAidCprEditorial,
