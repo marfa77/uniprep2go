@@ -9,6 +9,7 @@ import { realEstateAppraiserEditorial } from "./real-estate-appraiser-readiness-
 import { ptcbPharmacyEditorial } from "./ptcb-pharmacy-technician-mock";
 import { sieFullMockEditorial } from "./sie-full-mock";
 import { cfaLevel1Editorial } from "./cfa-level-1-readiness-check";
+import { nbdheEditorial } from "./nbdhe-readiness-check";
 import { series7Editorial } from "./series-7-readiness-check";
 import { series63Editorial } from "./series-63-readiness-check";
 import { cdlSchoolBusEditorial } from "./cdl-school-bus-readiness-check";
@@ -137,6 +138,7 @@ const ENRICHMENT_SLUGS = [
   "ptcb-pharmacy-technician-mock",
   "sie-full-mock",
   "cfa-level-1-readiness-check",
+  "nbdhe-readiness-check",
   // Batch 2 (15 pages, one PR)
   "series-7-readiness-check",
   "series-63-readiness-check",
@@ -266,6 +268,7 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "ptcb-pharmacy-technician-mock": ptcbPharmacyEditorial,
   "sie-full-mock": sieFullMockEditorial,
   "cfa-level-1-readiness-check": cfaLevel1Editorial,
+  "nbdhe-readiness-check": nbdheEditorial,
   "series-7-readiness-check": series7Editorial,
   "series-63-readiness-check": series63Editorial,
   "cdl-school-bus-readiness-check": cdlSchoolBusEditorial,
