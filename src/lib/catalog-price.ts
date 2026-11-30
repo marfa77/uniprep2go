@@ -4,7 +4,8 @@
  * and marketing text (`{PRICE}` + legacy $9/$11/… mentions).
  */
 import catalogListPrices from "@/data/catalog-list-prices.json";
-import { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled } from "./catalog-key";
+import type { CatalogAvailableDeck } from "./decks";
+import { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled, isCatalogKeyFileSku } from "./catalog-key";
 
 export const PRICE_PLACEHOLDER = "{PRICE}";
 
@@ -51,6 +52,25 @@ export function getCatalogListPriceUsd(slug?: string, format: "apkg" | "PDF" = "
 
 export function formatCatalogListPrice(slug?: string, format: "apkg" | "PDF" = "apkg"): string {
   return formatCheckoutPrice(getCatalogListPriceUsd(slug, format));
+}
+
+/** SEO / marketing one-time file price — catalog key when enabled, else list override or default. */
+export function getDeckDisplayPriceLabel(
+  deck: {
+    slug: string;
+    format: CatalogAvailableDeck["format"];
+    status: string;
+    checkoutProvider?: CatalogAvailableDeck["checkoutProvider"];
+  },
+  format: "apkg" | "PDF" = "apkg",
+): string {
+  if (
+    isCatalogKeyEnabled() &&
+    isCatalogKeyFileSku(deck as Parameters<typeof isCatalogKeyFileSku>[0])
+  ) {
+    return formatCheckoutPrice(CATALOG_KEY_PRICE_USD);
+  }
+  return formatCatalogListPrice(deck.slug, format);
 }
 
 /** One-time list price for the $19 money Anki/PDF set. Other Gumroad decks stay on the default. */

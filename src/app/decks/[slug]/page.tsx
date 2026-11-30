@@ -60,6 +60,7 @@ import {
   type AvailableDeck,
   type Deck,
 } from "@/lib/decks";
+import { withCatalogProductPrices } from "@/lib/catalog-price";
 import { formatCompactUsdAmount, formatDeckPriceLabel, getDeckCheckoutCtaLabel, getPricedDeckBySlug } from "@/lib/checkout-pricing";
 import {
   buildDeckSeoDescription,
@@ -834,8 +835,10 @@ export default async function DeckPage({
 
         {deck.slug === "frm-part-1-anki-deck" ? (
           <p className="mt-10 max-w-3xl text-sm leading-6 text-[#4f493e]">
-            Compare this $9.99 Part 1 Anki file with AnkiWeb, Examius, Bionic Turtle, and
-            AnalystPrep:{" "}
+            {withCatalogProductPrices(
+              "Compare this $9.99 Part 1 Anki file with AnkiWeb, Examius, Bionic Turtle, and AnalystPrep:",
+              deck.slug,
+            )}{" "}
             <Link
               className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
               href="/frm-part-1-anki-compared"

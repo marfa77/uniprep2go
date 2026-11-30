@@ -24,7 +24,7 @@ export function MockProgressBar({ current, total, label }: MockProgressBarProps)
       aria-valuemax={total}
       aria-valuemin={0}
       aria-valuenow={current}
-      className="h-2 overflow-hidden rounded-full bg-[#18140f]/10 sm:h-2.5"
+      className="h-1 overflow-hidden rounded-full bg-[#18140f]/10 sm:h-2.5"
       role="progressbar"
     >
       <div
@@ -61,18 +61,18 @@ export function MockSessionChrome({
   const urgent = !isLearn && durationSeconds > 0 && remaining / durationSeconds <= 0.1;
 
   return (
-    <div className="sticky top-0 z-20 border-b border-line bg-paper px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:py-4">
+    <div className="sticky top-0 z-20 border-b border-line bg-paper px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-6 sm:py-4 sm:pt-[max(1rem,env(safe-area-inset-top))]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center border border-line bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-navy sm:px-3 sm:text-xs">
+            <span className="inline-flex items-center border border-line bg-white px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-navy sm:px-3 sm:text-xs">
               {isLearn ? "Learn" : "Exam"}
             </span>
             <span className="truncate font-mono text-[11px] uppercase tracking-[0.18em] text-[#5f5749] sm:text-xs sm:tracking-[0.2em]">
               {shortTitle}
             </span>
           </div>
-          <p className="mt-1.5 text-sm font-medium leading-5 text-[#18140f] sm:mt-2 sm:leading-6">
+          <p className="mt-1 text-xs font-medium leading-5 text-[#18140f] sm:mt-2 sm:text-sm sm:leading-6">
             Q{questionIndex + 1}/{questionCount}
             <span className="font-normal text-[#5f5749]">
               {" · "}
@@ -81,7 +81,7 @@ export function MockSessionChrome({
           </p>
         </div>
         <div
-          className={`shrink-0 rounded-full border px-3 py-1.5 font-mono text-xs tabular-nums sm:px-4 sm:py-2 sm:text-sm ${
+          className={`shrink-0 rounded-full border px-3 py-1 font-mono text-xs tabular-nums sm:px-4 sm:py-2 sm:text-sm ${
             urgent
               ? "border-[#7a2e2e]/40 bg-[#fff0f0] text-[#7a2e2e]"
               : "border-[#18140f]/15 bg-[#fffaf0] text-[#18140f]"
@@ -92,7 +92,7 @@ export function MockSessionChrome({
             : formatMockClock(remaining)}
         </div>
       </div>
-      <div className="mt-2.5 sm:mt-3">
+      <div className="mt-1.5 sm:mt-3">
         <MockProgressBar
           current={questionIndex + 1}
           label={`Question ${questionIndex + 1} of ${questionCount}`}
@@ -126,22 +126,22 @@ export function MockStickyToolbar({
   onPrimary,
 }: MockStickyToolbarProps) {
   const navButtonClass =
-    "inline-flex min-h-12 items-center justify-center rounded-md border border-line bg-white px-3 text-sm font-semibold text-ink transition hover:border-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-40 sm:px-5";
+    "inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-white px-3 text-sm font-semibold text-ink transition hover:border-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-40 sm:min-h-12 sm:px-5";
   const primaryButtonClass =
-    "inline-flex min-h-12 w-full items-center justify-center rounded-md bg-navy px-4 text-sm font-semibold text-white transition hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-40 sm:w-auto sm:px-6";
+    "inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-md bg-navy px-3 text-sm font-semibold text-white transition hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-40 sm:min-h-12 sm:w-auto sm:flex-none sm:px-6";
 
   return (
-    <div className="sticky bottom-0 z-20 border-t border-line bg-paper px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+    <div className="sticky bottom-0 z-20 border-t border-line bg-paper px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4 sm:pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="flex items-center gap-2 sm:justify-between sm:gap-3">
         <button
-          className="min-h-10 self-start rounded-full px-1 text-sm font-medium text-[#5f5749] underline-offset-4 transition hover:text-[#18140f] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] sm:min-h-12 sm:px-4"
+          className="min-h-10 shrink-0 rounded-full px-1 text-sm font-medium text-[#5f5749] underline-offset-4 transition hover:text-[#18140f] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] sm:min-h-12 sm:px-4"
           onClick={onExit}
           type="button"
         >
           Exit
         </button>
 
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end">
+        <div className="flex min-w-0 flex-1 gap-2 sm:flex-none sm:flex-wrap sm:items-center sm:justify-end">
           <button
             className={navButtonClass}
             disabled={previousDisabled}
@@ -161,7 +161,7 @@ export function MockStickyToolbar({
             </button>
           ) : null}
           <button
-            className={`${primaryButtonClass} ${onNext ? "col-span-2" : ""}`}
+            className={primaryButtonClass}
             disabled={primaryDisabled}
             onClick={onPrimary}
             type="button"

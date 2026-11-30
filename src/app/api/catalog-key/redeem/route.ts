@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { CATALOG_KEY_COOKIE, CATALOG_KEY_COOKIE_MAX_AGE, isCatalogKeyEnabled } from "@/lib/catalog-key";
+import { recordCatalogKeyRedemption } from "@/lib/catalog-key-redeem-store";
 import { verifyCatalogKeyLicense } from "@/lib/catalog-key-license";
 import { allowCatalogKeyAttempt } from "@/lib/catalog-key-rate";
 import { isCatalogKeyUnlockReady, signCatalogKeySession } from "@/lib/catalog-key-token";
@@ -30,6 +31,8 @@ export async function POST(request: Request) {
     if (!verified.ok) {
       return Response.json({ ok: false, message: verified.message }, { status: 400 });
     }
+
+    await recordCatalogKeyRedemption(licenseKey, { saleId: verified.saleId });
 
     const token = signCatalogKeySession(licenseKey);
     if (!token || !isCatalogKeyUnlockReady()) {

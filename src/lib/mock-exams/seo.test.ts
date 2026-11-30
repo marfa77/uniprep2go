@@ -1,9 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getMockExamConfig } from "./configs";
 import { buildMockExamFaqs, buildMockSeoDescription, buildMockSeoTitle, getMockSeoProfile } from "./seo";
 import { fitMetaDescription } from "../seo";
 
 describe("mock exam SEO", () => {
+  beforeEach(() => {
+    delete process.env.CATALOG_KEY;
+  });
+
+  afterEach(() => {
+    delete process.env.CATALOG_KEY;
+  });
+
   it("keeps exam specifics after the snippet lead instead of repeating the lead", () => {
     for (const slug of [
       "frm-part-1-readiness-check",
@@ -96,12 +104,16 @@ describe("mock exam SEO", () => {
     const nbrc = getMockExamConfig("nbrc-tmc-readiness-check");
     const unarmed = getMockExamConfig("unarmed-security-officer-readiness-check");
     const ptcb = getMockExamConfig("ptcb-pharmacy-technician-mock");
+    const cbcs = getMockExamConfig("nha-cbcs-readiness-check");
     expect(abo).toBeDefined();
     expect(nbrc).toBeDefined();
     expect(unarmed).toBeDefined();
     expect(ptcb).toBeDefined();
+    expect(cbcs).toBeDefined();
     expect(buildMockSeoTitle(abo!)).toContain("2027");
     expect(buildMockSeoTitle(nbrc!)).toContain("2027");
+    expect(buildMockSeoTitle(cbcs!)).toContain("2027");
+    expect(buildMockSeoTitle(cbcs!)).not.toContain("Practice Test 2026");
     expect(getMockSeoProfile(unarmed!).title).toContain("2026");
     expect(getMockSeoProfile(unarmed!).title).not.toContain("2027");
     expect(buildMockSeoTitle(ptcb!)).toContain("2026");

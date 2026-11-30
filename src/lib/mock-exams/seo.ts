@@ -1005,7 +1005,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "Unarmed Security Officer practice test",
   },
   "nha-cbcs-readiness-check": {
-    title: "Free NHA CBCS Practice Test 2026 | 60-Question Billing & Coding Mock",
+    title: "Free NHA CBCS Practice Test 2027 | 60-Question Billing & Coding Mock",
     description:
       "NHA CBCS practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness target, topic scoring — then waitlist for the planned 120-card Anki. Official CBCS is 100 scored + 25 pretest / 3 hours / scaled 390. Independent — not NHA material. Not AAPC CPC.",
     keywords: [
