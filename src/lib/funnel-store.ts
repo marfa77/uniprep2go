@@ -5,6 +5,7 @@ import {
   emptyAggregate,
   type FunnelAggregate,
 } from "./funnel-aggregates";
+import { dailyFunnelRedisOperations, recordDailyFunnelInMemory } from "./funnel-daily";
 import { getRedisClient } from "./redis";
 import { TRAFFIC_CHANNELS } from "./traffic-channel";
 import {
@@ -212,6 +213,11 @@ export async function recordFunnelEvent(event: FunnelEvent) {
     appendRecentEvent(state, event);
     recordDailyTrafficMetricsInMemory(event);
     recordVisitorMetricInMemory(event);
+    try {
+      recordDailyFunnelInMemory(event);
+    } catch (error) {
+      console.error("[funnel_store] daily memory record failed", error);
+    }
     return;
   }
 
@@ -230,6 +236,10 @@ export async function recordFunnelEvent(event: FunnelEvent) {
 
     for (const operation of visitorMetricRedisOperations(event, returnStatus)) {
       operation(pipeline);
+    }
+
+    for (const operation of dailyFunnelRedisOperations(event)) {
+      operation(pipeline as never);
     }
 
     await pipeline.exec();

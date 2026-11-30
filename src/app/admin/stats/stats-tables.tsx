@@ -3,147 +3,269 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
+  RANGE_LABELS,
+  computeRate,
   computeTotals,
   formatRate,
-  nextSort,
-  sortRows,
-  type SortDirection,
-  type SortKey,
+  isAllZero,
+  type BankFunnelRow,
+  type MockPassFunnelRow,
+  type RangeId,
   type StatsRow,
 } from "@/lib/admin-stats-shared";
+import { DataTable, type Column } from "./data-table";
 
-type RowSet = { mockRows: StatsRow[]; deckRows: StatsRow[] };
-type Sort = { key: SortKey; direction: SortDirection };
+export type RangeData = {
+  mockRows: StatsRow[];
+  deckRows: StatsRow[];
+  mockPassRows: MockPassFunnelRow[];
+  bankRows: BankFunnelRow[];
+  bankTotals: Array<{ name: string; label: string; count: number }>;
+  /** Shown when the window starts before daily tracking began, or all-time is unavailable. */
+  note: string | null;
+};
 
-const DEFAULT_SORT: Sort = { key: "views", direction: "desc" };
+export type PaymentCard = {
+  id: string;
+  label: string;
+  week: number;
+  month: number;
+  all: number;
+  priceUsd: number | null;
+};
 
-function StatsTable({
-  title,
-  rows,
-  labels,
-}: {
-  title: string;
-  rows: StatsRow[];
-  labels: { second: string; third: string; rate: string };
-}) {
-  const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
-  const sorted = sortRows(rows, sort.key, sort.direction);
-  const totals = computeTotals(rows);
+export type LatestRedemption = { key: string; date: string; ts: number; product: string; email: string };
 
-  const columns: Array<{ key: SortKey; label: string }> = [
-    { key: "views", label: "Views" },
-    { key: "second", label: labels.second },
-    { key: "third", label: labels.third },
-    { key: "rate", label: labels.rate },
+export type PaymentsData = {
+  cards: PaymentCard[];
+  latest: LatestRedemption[];
+  message: string | null;
+};
+
+const link = (row: { href: string; title: string }) => (
+  <Link href={row.href} className="underline" target="_blank">
+    {row.title}
+  </Link>
+);
+
+function mockColumns(): Column<StatsRow>[] {
+  return [
+    { key: "title", label: "Name", get: (r) => r.title, render: link, text: true },
+    { key: "views", label: "Views", get: (r) => r.views },
+    { key: "second", label: "Test starts", get: (r) => r.second },
+    { key: "bank", label: "Bank opens", get: (r) => r.bank ?? 0 },
+    { key: "engaged", label: "Engaged (test or bank)", get: (r) => r.engaged ?? 0 },
+    { key: "third", label: "Completions", get: (r) => r.third },
+    { key: "rate", label: "Start rate (test)", get: (r) => r.rate, render: (r) => formatRate(r.rate) },
+    { key: "engagedRate", label: "Engaged rate", get: (r) => r.engagedRate ?? null, render: (r) => formatRate(r.engagedRate ?? null) },
+    { key: "mockPassClicks", label: "Mock Pass checkout clicks", get: (r) => r.mockPassClicks ?? 0 },
   ];
+}
 
+function deckColumns(): Column<StatsRow>[] {
+  return [
+    { key: "title", label: "Name", get: (r) => r.title, render: link, text: true },
+    { key: "views", label: "Views", get: (r) => r.views },
+    { key: "second", label: "Checkout intents", get: (r) => r.second },
+    { key: "third", label: "Checkout clicks", get: (r) => r.third },
+    { key: "rate", label: "Checkout rate", get: (r) => r.rate, render: (r) => formatRate(r.rate) },
+  ];
+}
+
+function Cards({ payments, range }: { payments: PaymentsData; range: RangeId }) {
   return (
-    <section className="mt-8">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <div className="mt-2 overflow-x-auto border border-line bg-white">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-line text-left">
-              <th className="px-3 py-2">
-                <button type="button" onClick={() => setSort(nextSort(sort, "title"))}>
-                  Name{sort.key === "title" ? (sort.direction === "desc" ? " ▼" : " ▲") : ""}
-                </button>
-              </th>
-              {columns.map((column) => (
-                <th key={column.key} className="px-3 py-2 text-right">
-                  <button type="button" onClick={() => setSort(nextSort(sort, column.key))}>
-                    {column.label}
-                    {sort.key === column.key ? (sort.direction === "desc" ? " ▼" : " ▲") : ""}
-                  </button>
-                </th>
+    <div className="mt-2 grid gap-3 sm:grid-cols-3">
+      {payments.cards.map((card) => {
+        const cells: Array<[RangeId, string, number]> = [
+          ["week", "Last 7 days", card.week],
+          ["month", "Last 30 days", card.month],
+          ["all", "All time", card.all],
+        ];
+        const selected = card[range];
+        return (
+          <div key={card.id} className="border border-line bg-white p-4">
+            <h3 className="text-sm font-semibold">{card.label}</h3>
+            <p className="mt-2 text-3xl font-semibold">{selected}</p>
+            <p className="text-xs text-muted">
+              redeemed keys · {RANGE_LABELS[range]}
+              {card.priceUsd !== null ? ` · est. $${selected * card.priceUsd} (count × $${card.priceUsd})` : ""}
+            </p>
+            <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
+              {cells.map(([id, label, value]) => (
+                <div key={id} className={id === range ? "font-semibold" : "text-muted"}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
               ))}
-            </tr>
-            <tr className="border-b border-line bg-paper font-semibold">
-              <td className="px-3 py-2">Total ({rows.length})</td>
-              <td className="px-3 py-2 text-right">{totals.views}</td>
-              <td className="px-3 py-2 text-right">{totals.second}</td>
-              <td className="px-3 py-2 text-right">{totals.third}</td>
-              <td className="px-3 py-2 text-right">{formatRate(totals.rate)}</td>
-            </tr>
-          </thead>
-          <tbody>
-            {sorted.map((row) => (
-              <tr key={row.slug} className="border-b border-line last:border-0">
-                <td className="px-3 py-2">
-                  <Link href={row.href} className="underline" target="_blank">
-                    {row.title}
-                  </Link>
-                </td>
-                <td className="px-3 py-2 text-right">{row.views}</td>
-                <td className="px-3 py-2 text-right">{row.second}</td>
-                <td className="px-3 py-2 text-right">{row.third}</td>
-                <td className="px-3 py-2 text-right">{formatRate(row.rate)}</td>
-              </tr>
-            ))}
-            {sorted.length === 0 ? (
-              <tr>
-                <td className="px-3 py-4 text-muted" colSpan={5}>
-                  No data.
-                </td>
-              </tr>
-            ) : null}
-          </tbody>
-        </table>
-      </div>
-    </section>
+            </dl>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
-export function StatsTables({
-  period,
-  lifetime,
+export function StatsDashboard({
+  ranges,
+  payments,
   lifetimeAvailable,
 }: {
-  period: RowSet;
-  lifetime: RowSet;
+  ranges: Record<RangeId, RangeData>;
+  payments: PaymentsData;
   lifetimeAvailable: boolean;
 }) {
-  const [view, setView] = useState<"period" | "lifetime">("period");
-  const data = view === "period" ? period : lifetime;
+  const [range, setRange] = useState<RangeId>("all");
+  const data = ranges[range];
+
+  const mockTotals = computeTotals(data.mockRows);
+  const mockEngaged = data.mockRows.reduce((s, r) => s + (r.engaged ?? 0), 0);
+  const deckTotals = computeTotals(data.deckRows);
+  const mockPassSum = (key: "paywall" | "checkout" | "redeem") =>
+    data.mockPassRows.reduce((sum, r) => sum + r[key], 0);
+  const bankSum = (key: "carousel" | "flips" | "paywall" | "checkout" | "redeem") =>
+    data.bankRows.reduce((sum, r) => sum + r[key], 0);
 
   return (
     <div>
       <div className="mt-6 inline-flex border border-line" role="tablist">
-        {(
-          [
-            ["period", "Current period"],
-            ["lifetime", "All time"],
-          ] as const
-        ).map(([id, label]) => (
+        {(["all", "month", "week"] as const).map((id) => (
           <button
             key={id}
             type="button"
             role="tab"
-            aria-selected={view === id}
-            onClick={() => setView(id)}
-            className={`px-4 py-2 text-sm ${view === id ? "bg-navy text-white" : "bg-white"}`}
+            aria-selected={range === id}
+            onClick={() => setRange(id)}
+            className={`px-4 py-2 text-sm ${range === id ? "bg-navy text-white" : "bg-white"}`}
           >
-            {label}
+            {RANGE_LABELS[id]}
           </button>
         ))}
       </div>
-      {view === "lifetime" && !lifetimeAvailable ? (
+      {range === "all" && !lifetimeAvailable ? (
         <p className="mt-3 text-sm text-muted">
-          All-time numbers are unavailable in memory mode (no Redis configured).
+          Lifetime unique counts are unavailable in memory mode (no Redis); showing the in-memory period instead.
         </p>
       ) : null}
-      {/* key remounts tables so sort state resets per period */}
-      <StatsTable
-        key={`${view}-mocks`}
+      {data.note ? <p className="mt-3 text-sm text-muted">{data.note}</p> : null}
+
+      {/* Payments: always keyed to the redemption dates, so the cards ignore funnel storage gaps. */}
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold">Payments (license keys redeemed)</h2>
+        <p className="mt-1 text-xs text-muted">
+          A paid sale is counted when its license key is redeemed on the site. Unlimited/owner keys are excluded.
+          Catalog Key counting starts from the deploy of this change. Revenue is an estimate (count × list price).
+        </p>
+        {payments.message ? <p className="mt-2 text-sm text-red-700">{payments.message}</p> : null}
+        <Cards payments={payments} range={range} />
+        <DataTable
+          title="Latest 20 redemptions"
+          rows={payments.latest}
+          columns={[
+            { key: "ts", label: "Date", get: (r) => r.ts, render: (r) => r.date },
+            { key: "product", label: "Product", get: (r) => r.product, text: true },
+            { key: "email", label: "Email", get: (r) => r.email, text: true },
+          ]}
+          rowKey={(r) => r.key}
+          isZero={() => false}
+        />
+      </section>
+
+      <p className="mt-8 text-xs text-muted">
+        Bank opens / Engaged lifetime counting starts from the deploy of this change (Month/Week from the daily-tracking start). Funnel counts below are EVENT counts (not unique visitors) unless the column says otherwise; Views, Starts,
+        Completions and Checkout intents/clicks in the mock and deck tables are unique visitors.
+      </p>
+
+      <DataTable
+        key={`${range}-mocks`}
         title="Mock exams"
         rows={data.mockRows}
-        labels={{ second: "Starts", third: "Completions", rate: "Start rate" }}
+        columns={mockColumns()}
+        rowKey={(r) => r.slug}
+        isZero={isAllZero}
+        defaultKey="views"
+        footer={[
+          `Total (${data.mockRows.length})`,
+          mockTotals.views,
+          mockTotals.second,
+          data.mockRows.reduce((s, r) => s + (r.bank ?? 0), 0),
+          mockEngaged,
+          mockTotals.third,
+          formatRate(mockTotals.rate),
+          formatRate(computeRate(mockEngaged, mockTotals.views)),
+          data.mockRows.reduce((s, r) => s + (r.mockPassClicks ?? 0), 0),
+        ]}
       />
-      <StatsTable
-        key={`${view}-decks`}
-        title="Anki decks"
+
+      <DataTable
+        key={`${range}-mockpass`}
+        title="Mock Pass funnel per mock (events)"
+        rows={data.mockPassRows}
+        columns={[
+          { key: "title", label: "Mock", get: (r) => r.title, render: link, text: true },
+          { key: "checkout", label: "Checkout clicks", get: (r) => r.checkout },
+          { key: "paywall", label: "Paywall views", get: (r) => r.paywall },
+          { key: "redeem", label: "Redeems", get: (r) => r.redeem },
+        ]}
+        rowKey={(r) => r.slug}
+        isZero={(r) => r.checkout === 0 && r.paywall === 0 && r.redeem === 0}
+        defaultKey="checkout"
+        footer={["Total", mockPassSum("checkout"), mockPassSum("paywall"), mockPassSum("redeem")]}
+      />
+
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold">Flips: Bank Pass totals (events)</h2>
+        <dl className="mt-2 grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
+          {[...data.bankTotals]
+            .sort((a, b) => b.count - a.count)
+            .map((t) => (
+              <div key={t.name} className="border border-line bg-white p-3">
+                <dt className="text-xs text-muted">{t.label}</dt>
+                <dd className="text-xl font-semibold">{t.count}</dd>
+              </div>
+            ))}
+        </dl>
+      </section>
+
+      <DataTable
+        key={`${range}-bank`}
+        title="Flips per mock (events)"
+        rows={data.bankRows}
+        columns={[
+          { key: "title", label: "Mock", get: (r) => r.title, render: link, text: true },
+          { key: "flips", label: "Card flips", get: (r) => r.flips },
+          { key: "carousel", label: "Carousel views", get: (r) => r.carousel },
+          { key: "paywall", label: "Bank paywall views", get: (r) => r.paywall },
+          { key: "checkout", label: "Bank checkout clicks", get: (r) => r.checkout },
+          { key: "redeem", label: "Bank redeems", get: (r) => r.redeem },
+        ]}
+        rowKey={(r) => r.slug}
+        isZero={(r) => r.flips + r.carousel + r.paywall + r.checkout + r.redeem === 0}
+        defaultKey="flips"
+        footer={[
+          "Total",
+          bankSum("flips"),
+          bankSum("carousel"),
+          bankSum("paywall"),
+          bankSum("checkout"),
+          bankSum("redeem"),
+        ]}
+      />
+
+      <DataTable
+        key={`${range}-decks`}
+        title="Anki decks (all available decks)"
         rows={data.deckRows}
-        labels={{ second: "Checkout intents", third: "Checkout clicks", rate: "Checkout rate" }}
+        columns={deckColumns()}
+        rowKey={(r) => r.slug}
+        isZero={isAllZero}
+        defaultKey="views"
+        footer={[
+          `Total (${data.deckRows.length})`,
+          deckTotals.views,
+          deckTotals.second,
+          deckTotals.third,
+          formatRate(deckTotals.rate),
+        ]}
       />
     </div>
   );
