@@ -28,6 +28,12 @@ import { frmDeckEditorial } from "./frm-part-1-anki-deck";
 import { aceCptDeckEditorial } from "./ace-cpt-anki-deck";
 import { neboshDeckEditorial } from "./nebosh-anki-deck";
 import { series99DeckEditorial } from "./series-99-anki-deck";
+import { acsmCptDeckEditorial } from "./acsm-cpt-anki-deck";
+import { nhaCpctDeckEditorial } from "./nha-cpct-anki-deck";
+import { cfpsDeckEditorial } from "./cfps-anki-deck";
+import { aboOpticianDeckEditorial } from "./abo-optician-anki-deck";
+import { flRealEstateDeckEditorial } from "./fl-real-estate-anki-deck";
+import { bmsBuildingAutomationDeckEditorial } from "./bms-building-automation-anki-deck";
 import { arRealEstateDeckEditorial } from "./ar-real-estate-anki-deck";
 import { medicalScribeDeckEditorial } from "./medical-scribe-anki-deck";
 import { sixSigmaGreenBeltDeckEditorial } from "./six-sigma-green-belt-anki-deck";
@@ -39,9 +45,14 @@ import { vaRealEstateDeckEditorial } from "./va-real-estate-anki-deck";
 import { ohRealEstateDeckEditorial } from "./oh-real-estate-anki-deck";
 import { waRealEstateDeckEditorial } from "./wa-real-estate-anki-deck";
 import { gaRealEstateDeckEditorial } from "./ga-real-estate-anki-deck";
+import { miRealEstateDeckEditorial } from "./mi-real-estate-anki-deck";
 import { ilRealEstateDeckEditorial } from "./il-real-estate-anki-deck";
 import { ncRealEstateDeckEditorial } from "./nc-real-estate-anki-deck";
 import { coRealEstateDeckEditorial } from "./co-real-estate-anki-deck";
+import { azRealEstateDeckEditorial } from "./az-real-estate-anki-deck";
+import { maRealEstateDeckEditorial } from "./ma-real-estate-anki-deck";
+import { akRealEstateDeckEditorial } from "./ak-real-estate-anki-deck";
+import { alRealEstateDeckEditorial } from "./al-real-estate-anki-deck";
 import { txRealEstateDeckEditorial } from "./tx-real-estate-anki-deck";
 import { cchtDialysisDeckEditorial } from "./ccht-dialysis-anki-deck";
 import { asptPhlebotomyDeckEditorial } from "./aspt-phlebotomy-anki-deck";
@@ -52,6 +63,7 @@ import { leedApBdcDeckEditorial } from "./leed-ap-bd-c-anki-deck";
 import { mloDeckEditorial } from "./mortgage-loan-originator-anki-deck";
 import { wellApDeckEditorial } from "./well-ap-anki-deck";
 import { leedApOmDeckEditorial } from "./leed-ap-om-anki-deck";
+import { ashraeCertificationsDeckEditorial } from "./ashrae-certifications-anki-deck";
 import { series79DeckEditorial } from "./series-79-anki-deck";
 
 export type { DeckEditorialBundle } from "./types";
@@ -86,6 +98,12 @@ const bundles: Record<string, DeckEditorialBundle> = {
   "ace-cpt-anki-deck": aceCptDeckEditorial,
   "nebosh-anki-deck": neboshDeckEditorial,
   "series-99-anki-deck": series99DeckEditorial,
+  "acsm-cpt-anki-deck": acsmCptDeckEditorial,
+  "nha-cpct-anki-deck": nhaCpctDeckEditorial,
+  "cfps-anki-deck": cfpsDeckEditorial,
+  "abo-optician-anki-deck": aboOpticianDeckEditorial,
+  "fl-real-estate-anki-deck": flRealEstateDeckEditorial,
+  "bms-building-automation-anki-deck": bmsBuildingAutomationDeckEditorial,
   "ar-real-estate-anki-deck": arRealEstateDeckEditorial,
   "medical-scribe-anki-deck": medicalScribeDeckEditorial,
   "six-sigma-green-belt-anki-deck": sixSigmaGreenBeltDeckEditorial,
@@ -97,9 +115,14 @@ const bundles: Record<string, DeckEditorialBundle> = {
   "oh-real-estate-anki-deck": ohRealEstateDeckEditorial,
   "wa-real-estate-anki-deck": waRealEstateDeckEditorial,
   "ga-real-estate-anki-deck": gaRealEstateDeckEditorial,
+  "mi-real-estate-anki-deck": miRealEstateDeckEditorial,
   "il-real-estate-anki-deck": ilRealEstateDeckEditorial,
   "nc-real-estate-anki-deck": ncRealEstateDeckEditorial,
   "co-real-estate-anki-deck": coRealEstateDeckEditorial,
+  "az-real-estate-anki-deck": azRealEstateDeckEditorial,
+  "ma-real-estate-anki-deck": maRealEstateDeckEditorial,
+  "ak-real-estate-anki-deck": akRealEstateDeckEditorial,
+  "al-real-estate-anki-deck": alRealEstateDeckEditorial,
   "tx-real-estate-anki-deck": txRealEstateDeckEditorial,
   "ccht-dialysis-anki-deck": cchtDialysisDeckEditorial,
   "aspt-phlebotomy-anki-deck": asptPhlebotomyDeckEditorial,
@@ -110,6 +133,7 @@ const bundles: Record<string, DeckEditorialBundle> = {
   "mortgage-loan-originator-anki-deck": mloDeckEditorial,
   "well-ap-anki-deck": wellApDeckEditorial,
   "leed-ap-om-anki-deck": leedApOmDeckEditorial,
+  "ashrae-certifications-anki-deck": ashraeCertificationsDeckEditorial,
   "series-79-anki-deck": series79DeckEditorial,
 };
 

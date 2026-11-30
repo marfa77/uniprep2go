@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import DeckPage from "@/app/decks/[slug]/page";
+import DeckPage, { generateMetadata } from "@/app/decks/[slug]/page";
 import { getCatalogDeckBySlug } from "@/lib/decks";
 
 vi.mock("next/image", () => ({
@@ -25,6 +25,14 @@ async function page(slug: string) {
   return renderToStaticMarkup(element);
 }
 
+function documentTitle(title: unknown): string {
+  if (typeof title === "string") return title;
+  if (title && typeof title === "object" && "absolute" in title && typeof title.absolute === "string") {
+    return title.absolute;
+  }
+  return "";
+}
+
 describe("deck page with the catalog key and sample cards", () => {
   it("shows the sample cards and the old checkout while the flag is off", async () => {
     const deck = getCatalogDeckBySlug("cfa-level-1-anki-deck");
@@ -40,6 +48,9 @@ describe("deck page with the catalog key and sample cards", () => {
     expect(html).not.toContain("Catalog key from the Gumroad receipt");
     expect(html).not.toContain("/l/uniprep-deck");
     expect(html).toContain("$19");
+    const meta = await generateMetadata({ params: Promise.resolve({ slug: "cfa-level-1-anki-deck" }) });
+    expect(documentTitle(meta.title)).toContain("$19");
+    expect(documentTitle(meta.title)).not.toContain("$23");
   });
 
   it("keeps those sample cards and adds the key form when the flag is on", async () => {
@@ -55,6 +66,12 @@ describe("deck page with the catalog key and sample cards", () => {
     expect(html).toContain('id="catalog-key-cfa-level-1-anki-deck"');
     expect(html).toContain("Download with key");
     expect(html).toContain("$23");
+    const meta = await generateMetadata({ params: Promise.resolve({ slug: "cfa-level-1-anki-deck" }) });
+    const title = documentTitle(meta.title);
+    expect(title).toContain("348 Cards, $23");
+    expect(title).not.toContain("$19");
+    expect(meta.description).toContain("$23 one-time");
+    expect(meta.description).not.toContain("$19");
   });
 
   it("puts the key on the formula PDF page without dropping its previews", async () => {

@@ -12,6 +12,7 @@ Current per-SKU status + last-work date: `sku-status.md` (`npm run sku:status`).
 ## Done
 
 | Date | Mock slug | Deck slug | Gates | Content review | Cascade | Notes |
+| 2026-11-28 | — | `cfa-level-1-anki-deck` | Title test with the flag on | — | `llms:export` with `CATALOG_KEY=on` | Document title was $19 while the buy button was $23. File prices in titles, Flanders copy, ServSafe, and llms.txt follow the $23 key. Mock Pass and Bank Pass stay $19. |
 | 2026-11-28 | `cfa-level-1-readiness-check` | — | Bank Pass product live | — | Carousel formula is typeset. | Gumroad `uniprep-bank-pass` is $19. The first nine cards stay free. The key is not Mock Pass and does not download Anki. |
 | 2026-11-28 | — | `cfa-level-1-anki-deck` | Catalog key on | — | Zip paths for DELF Prim, CAT4, and the commodity pack. `llms:export` with the flag on. | One $23 Gumroad product `uniprep-deck` for every file SKU. Mock Pass stays $19. Old Gumroad products stay as they are. |
 | 2026-11-28 | `belgium-flanders-mo-readiness-check` | `belgium-flanders-mo-anki-deck` | audit 0 FAIL · 300 · keys 75/75/75/75 · ops ready | New items 056–075 only. Existing 220 were not rewritten. Wording tightened in all four topics. Keys unchanged. | Teaching CSV 220→300. Old fronts kept. `prep2go_Belgium_Flanders_MO_FULL.apkg` on Gumroad. Name is 300 Cards. $19. Samples stay the previous three cards. | Session stays 60 / 45 / 70%. Official standaardtest stays 41 digital MCQ / 120 minutes. Page copy is local until this ships. |

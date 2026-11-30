@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import { getMockExamConfig } from "../configs";
+import { buildMockExamPageJsonLd } from "../llm";
+import { getBlogPostBySlug } from "../../blog";
+import { getMockEditorialBundle } from "./index";
+
+const MOCKS = ["pest-control-applicator-readiness-check", "alcohol-server-readiness-check", "unarmed-security-officer-readiness-check", "armed-security-officer-readiness-check", "plumbing-journeyman-readiness-check"] as const;
+
+const text = (slug: string) => {
+  const b = getMockEditorialBundle(slug)!;
+  return [b.howToPrepare ?? "", ...b.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]), ...b.faqs.map((f) => f.answer)].join(" ");
+};
+const words = (slug: string) => {
+  const b = getMockEditorialBundle(slug)!;
+  return [b.howToPrepare ?? "", ...b.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.bullets ?? [])]), ...b.faqs.flatMap((f) => [f.question, f.answer])]
+    .join(" ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "").split(/\s+/).filter(Boolean).length;
+};
+
+describe("WP-A PR 21 — mock editorial", () => {
+  it.each(MOCKS)("%s: 650–850 words, FAQs in JSON-LD, headings without 2026, config-driven length", (slug) => {
+    const b = getMockEditorialBundle(slug)!;
+    expect(words(slug)).toBeGreaterThanOrEqual(650);
+    expect(words(slug)).toBeLessThanOrEqual(850);
+    expect(b.faqs.length).toBeGreaterThanOrEqual(6);
+    expect(b.sections.every((s) => !s.heading.includes("2026"))).toBe(true);
+    const config = getMockExamConfig(slug)!;
+    const ld = buildMockExamPageJsonLd(config);
+    const faq = ld["@graph"].find((n) => typeof n === "object" && n !== null && "@type" in n && n["@type"] === "FAQPage") as { mainEntity: Array<{ name: string }> } | undefined;
+    for (const f of b.faqs) expect(faq?.mainEntity.map((q) => q.name)).toContain(f.question);
+    expect(b.faqs.find((f) => /UniPrep2Go/.test(f.question))!.answer).toContain(`${config.questionCount} questions in ${config.durationMinutes} minutes`);
+  });
+
+  it.each(MOCKS)("%s links only to existing pages and labels state facts, no pass rates", (slug) => {
+    for (const [, href] of text(slug).matchAll(/\]\((\/[^)\s]+)\)/g)) {
+      const [, kind, target] = href.split("/");
+      if (kind === "mock-exams") expect(getMockExamConfig(target), href).toBeTruthy();
+      else if (kind === "blog") expect(getBlogPostBySlug(target), href).toBeTruthy();
+      else throw new Error(href);
+    }
+    expect(text(slug)).not.toMatch(/pass rate|% of candidates/i);
+  });
+
+  it.each(MOCKS)("%s is returned by the registry", (slug) => {
+    expect(getMockEditorialBundle(slug)?.slug).toBe(slug);
+  });
+
+  it("labels state facts", () => {
+    const a = text("alcohol-server-readiness-check");
+    expect(a).toContain("Texas");
+    expect(a).toContain("California");
+    expect(text("unarmed-security-officer-readiness-check")).toContain("California");
+    expect(text("armed-security-officer-readiness-check")).toContain("California");
+    expect(text("plumbing-journeyman-readiness-check")).toContain("Texas");
+    expect(text("pest-control-applicator-readiness-check")).toContain("40 CFR");
+  });
+});
