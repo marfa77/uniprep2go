@@ -72,6 +72,11 @@ import { nasmCptEditorial } from "./nasm-cpt-readiness-check";
 import { cdaChildcareEditorial } from "./cda-childcare-readiness-check";
 import { precisionNutritionL1Editorial } from "./precision-nutrition-l1-readiness-check";
 import { satEditorial } from "./sat-readiness-check";
+import { pestControlApplicatorEditorial } from "./pest-control-applicator-readiness-check";
+import { alcoholServerEditorial } from "./alcohol-server-readiness-check";
+import { unarmedSecurityOfficerEditorial } from "./unarmed-security-officer-readiness-check";
+import { armedSecurityOfficerEditorial } from "./armed-security-officer-readiness-check";
+import { plumbingJourneymanEditorial } from "./plumbing-journeyman-readiness-check";
 import { nremtParamedicEditorial } from "./nremt-paramedic-readiness-check";
 import { nremtAemtEditorial } from "./nremt-aemt-readiness-check";
 import { homeHealthAideEditorial } from "./home-health-aide-readiness-check";
@@ -173,6 +178,11 @@ const ENRICHMENT_SLUGS = [
   "cda-childcare-readiness-check",
   "precision-nutrition-l1-readiness-check",
   "sat-readiness-check",
+  "pest-control-applicator-readiness-check",
+  "alcohol-server-readiness-check",
+  "unarmed-security-officer-readiness-check",
+  "armed-security-officer-readiness-check",
+  "plumbing-journeyman-readiness-check",
   "nremt-paramedic-readiness-check",
   "nremt-aemt-readiness-check",
   "home-health-aide-readiness-check",
@@ -273,6 +283,11 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "cda-childcare-readiness-check": cdaChildcareEditorial,
   "precision-nutrition-l1-readiness-check": precisionNutritionL1Editorial,
   "sat-readiness-check": satEditorial,
+  "pest-control-applicator-readiness-check": pestControlApplicatorEditorial,
+  "alcohol-server-readiness-check": alcoholServerEditorial,
+  "unarmed-security-officer-readiness-check": unarmedSecurityOfficerEditorial,
+  "armed-security-officer-readiness-check": armedSecurityOfficerEditorial,
+  "plumbing-journeyman-readiness-check": plumbingJourneymanEditorial,
   "nremt-paramedic-readiness-check": nremtParamedicEditorial,
   "nremt-aemt-readiness-check": nremtAemtEditorial,
   "home-health-aide-readiness-check": homeHealthAideEditorial,
