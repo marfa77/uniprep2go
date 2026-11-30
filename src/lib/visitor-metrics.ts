@@ -118,6 +118,11 @@ type VisitorSetStore = {
   periodProductIntents: Map<string, Set<string>>;
   periodProductCompletions: Map<string, Set<string>>;
   periodProductConversions: Map<string, Set<string>>;
+  /** Optional: absent on older hot-reloaded shapes. */
+  lifetimeProductBank?: Map<string, Set<string>>;
+  lifetimeProductEngaged?: Map<string, Set<string>>;
+  periodProductBank?: Map<string, Set<string>>;
+  periodProductEngaged?: Map<string, Set<string>>;
   periodCountry: Map<string, Set<string>>;
   pathVisitors: Map<string, Set<string>>;
   /** Paths touched in the current period only — cleared on period reset. */
@@ -238,6 +243,8 @@ export function resetPeriodVisitorSets() {
   store.periodProductIntents.clear();
   store.periodProductCompletions.clear();
   store.periodProductConversions.clear();
+  store.periodProductBank?.clear();
+  store.periodProductEngaged?.clear();
   store.periodCountry.clear();
   store.periodPathVisitors.clear();
   store.periodThreads.clear();
@@ -439,6 +446,30 @@ function isConversionEvent(event: FunnelEvent) {
   );
 }
 
+export type ProductMetricName = "visitors" | "intents" | "completions" | "conversions" | "bank" | "engaged";
+
+/** Opened the question-bank carousel ("Flip the question bank" CTA). */
+export function isBankOpenEvent(event: FunnelEvent) {
+  return event.name === "bank_carousel_view";
+}
+
+/** Started the diagnostic OR opened the bank. */
+export function isEngagedEvent(event: FunnelEvent) {
+  return event.name === "mock_started" || isBankOpenEvent(event);
+}
+
+/** Which per-product unique metrics an event counts toward (same predicates as the lifetime/period sets). */
+export function productMetricsForEvent(event: FunnelEvent): ProductMetricName[] {
+  const metrics: ProductMetricName[] = [];
+  if (isVisitorTouchEvent(event)) metrics.push("visitors");
+  if (isIntentEvent(event)) metrics.push("intents");
+  if (isCompletionEvent(event)) metrics.push("completions");
+  if (isConversionEvent(event)) metrics.push("conversions");
+  if (isBankOpenEvent(event)) metrics.push("bank");
+  if (isEngagedEvent(event)) metrics.push("engaged");
+  return metrics;
+}
+
 export function recordDailyTrafficMetricsInMemory(event: FunnelEvent) {
   if (!isPageViewEvent(event)) {
     return;
@@ -518,6 +549,16 @@ export function recordVisitorMetricInMemory(event: FunnelEvent) {
   if (isConversionEvent(event)) {
     addToSetMap(store.lifetimeProductConversions, productKey, visitorId);
     addToSetMap(store.periodProductConversions, productKey, visitorId);
+  }
+
+  if (isBankOpenEvent(event)) {
+    addToSetMap((store.lifetimeProductBank ??= new Map()), productKey, visitorId);
+    addToSetMap((store.periodProductBank ??= new Map()), productKey, visitorId);
+  }
+
+  if (isEngagedEvent(event)) {
+    addToSetMap((store.lifetimeProductEngaged ??= new Map()), productKey, visitorId);
+    addToSetMap((store.periodProductEngaged ??= new Map()), productKey, visitorId);
   }
 
   if (isThreadsTaggedTouch(event.utmSource)) {
@@ -624,6 +665,15 @@ function pathsByChannelFromSets(
   return result;
 }
 
+/** Lifetime bank-open / engaged unique visitors per product from the memory fallback. */
+export function readLifetimeBankEngagedFromMemory(): Record<string, { bank: number; engaged: number }> {
+  const store = getMemoryVisitorSets();
+  const out: Record<string, { bank: number; engaged: number }> = {};
+  for (const [key, set] of store.lifetimeProductBank ?? []) (out[key] ??= { bank: 0, engaged: 0 }).bank = set.size;
+  for (const [key, set] of store.lifetimeProductEngaged ?? []) (out[key] ??= { bank: 0, engaged: 0 }).engaged = set.size;
+  return out;
+}
+
 export function readVisitorMetricsFromMemory(): VisitorMetrics {
   const store = getMemoryVisitorSets();
   const products = new Set([
@@ -722,6 +772,10 @@ export const VISITOR_REDIS_KEYS = {
   periodProductCompletions: (productKey: string) => `funnel:product:period:completions:${productKey}`,
   periodProductConversions: (productKey: string) => `funnel:product:period:conversions:${productKey}`,
   pathVisitors: (path: string) => `funnel:path:visitors:${encodeURIComponent(path)}`,
+  lifetimeProductBank: (productKey: string) => `funnel:product:lifetime:bank:${productKey}`,
+  lifetimeProductEngaged: (productKey: string) => `funnel:product:lifetime:engaged:${productKey}`,
+  periodProductBank: (productKey: string) => `funnel:product:period:bank:${productKey}`,
+  periodProductEngaged: (productKey: string) => `funnel:product:period:engaged:${productKey}`,
   productIndex: "funnel:product:index",
   pathIndex: "funnel:path:index",
   periodPathVisitors: (path: string) => `funnel:path:period:visitors:${encodeURIComponent(path)}`,
@@ -859,6 +913,22 @@ export function visitorMetricRedisOperations(
     ops.push((pipeline) => {
       pipeline.sadd(VISITOR_REDIS_KEYS.lifetimeProductConversions(productKey), visitorId);
       pipeline.sadd(VISITOR_REDIS_KEYS.periodProductConversions(productKey), visitorId);
+      pipeline.sadd(VISITOR_REDIS_KEYS.productIndex, productKey);
+    });
+  }
+
+  if (isBankOpenEvent(event)) {
+    ops.push((pipeline) => {
+      pipeline.sadd(VISITOR_REDIS_KEYS.lifetimeProductBank(productKey), visitorId);
+      pipeline.sadd(VISITOR_REDIS_KEYS.periodProductBank(productKey), visitorId);
+      pipeline.sadd(VISITOR_REDIS_KEYS.productIndex, productKey);
+    });
+  }
+
+  if (isEngagedEvent(event)) {
+    ops.push((pipeline) => {
+      pipeline.sadd(VISITOR_REDIS_KEYS.lifetimeProductEngaged(productKey), visitorId);
+      pipeline.sadd(VISITOR_REDIS_KEYS.periodProductEngaged(productKey), visitorId);
       pipeline.sadd(VISITOR_REDIS_KEYS.productIndex, productKey);
     });
   }
@@ -1273,6 +1343,8 @@ export function lifetimeProductRedisKeys(productKey: string) {
     VISITOR_REDIS_KEYS.lifetimeProductIntents(productKey),
     VISITOR_REDIS_KEYS.lifetimeProductCompletions(productKey),
     VISITOR_REDIS_KEYS.lifetimeProductConversions(productKey),
+    VISITOR_REDIS_KEYS.lifetimeProductBank(productKey),
+    VISITOR_REDIS_KEYS.lifetimeProductEngaged(productKey),
   ];
 }
 
@@ -1282,6 +1354,8 @@ export function periodProductRedisKeys(productKey: string) {
     VISITOR_REDIS_KEYS.periodProductIntents(productKey),
     VISITOR_REDIS_KEYS.periodProductCompletions(productKey),
     VISITOR_REDIS_KEYS.periodProductConversions(productKey),
+    VISITOR_REDIS_KEYS.periodProductBank(productKey),
+    VISITOR_REDIS_KEYS.periodProductEngaged(productKey),
   ];
 }
 

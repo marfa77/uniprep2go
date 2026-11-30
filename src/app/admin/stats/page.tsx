@@ -1,18 +1,26 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getAdminPassword, ADMIN_COOKIE_NAME, verifyAdminToken } from "@/lib/admin-auth";
-import { getAdminProductStats } from "@/lib/admin-stats";
+import { getRedemptions } from "@/lib/admin-redemptions";
+import { getAdminFunnelRanges, getAdminProductStats, type AdminRangeFunnel } from "@/lib/admin-stats";
 import {
-  buildDeckRow,
+  REDEMPTION_PRODUCTS,
+  bankEventTotals,
+  buildAllDeckRows,
+  buildBankRows,
+  buildMockPassRows,
   buildMockRow,
+  countRedemptions,
+  latestRedemptions,
+  parseMockFunnelSources,
   splitProductKeys,
-  type ProductCounts,
-  type StatsRow,
+  type RangeId,
 } from "@/lib/admin-stats-shared";
-import { getCatalogDeckBySlug, getDeckBySlug } from "@/lib/decks";
+import { windowPredatesTracking } from "@/lib/funnel-daily";
+import { catalogAvailableDecks } from "@/lib/decks";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { loginAction, logoutAction } from "./actions";
-import { StatsTables } from "./stats-tables";
+import { StatsDashboard, type PaymentsData, type RangeData } from "./stats-tables";
 
 export const dynamic = "force-dynamic";
 
@@ -21,15 +29,25 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-function buildRows(data: Record<string, ProductCounts>) {
-  const { mocks, decks } = splitProductKeys(Object.keys(data));
-  const mockRows: StatsRow[] = mocks.map((slug) =>
-    buildMockRow(slug, data[`mock:${slug}`], getMockExamConfig(slug)?.title),
-  );
-  const deckRows: StatsRow[] = decks.map((slug) =>
-    buildDeckRow(slug, data[slug], (getDeckBySlug(slug) ?? getCatalogDeckBySlug(slug))?.title),
-  );
-  return { mockRows, deckRows };
+const mockTitle = (slug: string) => getMockExamConfig(slug)?.title;
+
+function buildRange(funnel: AdminRangeFunnel, note: string | null): RangeData {
+  const parsed = parseMockFunnelSources(funnel.bySource);
+  const { mocks } = splitProductKeys(Object.keys(funnel.products));
+  const mockSlugs = [...new Set([...mocks, ...Object.keys(parsed.mockPass)])];
+  return {
+    mockRows: mockSlugs.map((slug) =>
+      buildMockRow(slug, funnel.products[`mock:${slug}`], mockTitle(slug), parsed.mockPass[slug]?.checkout ?? 0),
+    ),
+    deckRows: buildAllDeckRows(
+      catalogAvailableDecks.map((deck) => ({ slug: deck.slug, title: deck.title })),
+      funnel.products,
+    ),
+    mockPassRows: buildMockPassRows(parsed.mockPass, mockTitle),
+    bankRows: buildBankRows(parsed.bank, mockTitle),
+    bankTotals: bankEventTotals(funnel.byEvent),
+    note,
+  };
 }
 
 export default async function AdminStatsPage({
@@ -79,8 +97,35 @@ export default async function AdminStatsPage({
   }
 
   const stats = await getAdminProductStats();
-  const period = buildRows(stats.period);
-  const lifetime = buildRows(stats.lifetime);
+  const [funnel, redemptions] = await Promise.all([getAdminFunnelRanges(stats), getRedemptions()]);
+
+  const windowNote = (dates: string[]) =>
+    windowPredatesTracking(dates, funnel.all.dailyStartedOn)
+      ? `Daily tracking started ${funnel.all.dailyStartedOn ?? "(no daily data yet)"} — earlier days not included.`
+      : null;
+  const ranges: Record<RangeId, RangeData> = {
+    all: buildRange(funnel.all, null),
+    month: buildRange(funnel.month, windowNote(funnel.windows.month)),
+    week: buildRange(funnel.week, windowNote(funnel.windows.week)),
+  };
+
+  const labelOf = Object.fromEntries(REDEMPTION_PRODUCTS.map((p) => [p.id, p.label]));
+  const payments: PaymentsData = {
+    cards: REDEMPTION_PRODUCTS.map((p) => ({
+      id: p.id,
+      label: p.label,
+      priceUsd: p.priceUsd,
+      ...countRedemptions(redemptions.redemptions, p.id),
+    })),
+    latest: latestRedemptions(redemptions.redemptions, 20).map((r, i) => ({
+      key: `${r.redeemedAt}-${i}`,
+      ts: Date.parse(r.redeemedAt),
+      date: r.redeemedAt.slice(0, 16).replace("T", " "),
+      product: labelOf[r.product],
+      email: r.email ?? "—",
+    })),
+    message: redemptions.ok ? null : (redemptions.message ?? null),
+  };
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
@@ -95,11 +140,7 @@ export default async function AdminStatsPage({
       <p className="mt-1 text-sm text-muted">
         Storage: {stats.storage} · Updated {stats.updatedAt}
       </p>
-      <StatsTables
-        period={period}
-        lifetime={lifetime}
-        lifetimeAvailable={stats.lifetimeAvailable}
-      />
+      <StatsDashboard ranges={ranges} payments={payments} lifetimeAvailable={stats.lifetimeAvailable} />
     </main>
   );
 }
