@@ -253,6 +253,20 @@ Already in code (do not redo):
 
 ## Run log
 
+### 2026-11-30 — Weekly visibility automation ABORTED (missing OPENROUTER_API_KEY)
+
+**UTC date:** 2026-11-30  
+**Secrets:** OPENROUTER=no · TELEGRAM_BOT_TOKEN=no · TELEGRAM_CHAT_ID=no · GOOGLE_SERVICE_ACCOUNT_JSON=no · GSC_SITE_PROPERTY=no · INDEXNOW_KEY=no  
+**GSC:** unavailable (secrets missing) — no numbers invented  
+**Audits:** not run (blocked at secrets gate)  
+**Edits:** none (aborted)  
+**PR:** abort-log only  
+**IndexNow:** skipped  
+**Telegram:** skipped  
+**Recheck:** 2026-12-14  
+**Notes:** Stopped immediately per weekly visibility gate; no SEO point-edits, no invented GSC metrics. CFA L1/L2 pair lock remains active through 2026-12-19.
+
+
 ### 2026-10-24 — CFA pair becomes the only weekly push
 
 **Why:** 28d export 2026-10-18: CFA L1 mock 152 impr @ 14.1 and L2 mock 59 @ 23.3, both 0 clicks, on `cfa level 1 practice test` (pos 11.4) and `cfa level 2 practice exam` (pos 23.8). Series 63 and PTCB sit at pos 2–4 with 2 and 9 impressions.  
