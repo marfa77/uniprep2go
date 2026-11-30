@@ -24,6 +24,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        disallow: ["/admin"],
       },
       // Cut UTM catalog duplicates that flooded GSC after llms.txt was listed as Sitemap.
       // AI bots keep full Allow via their own rules below; /llms.txt stays crawlable.
