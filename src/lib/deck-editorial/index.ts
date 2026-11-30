@@ -30,6 +30,8 @@ import { neboshDeckEditorial } from "./nebosh-anki-deck";
 import { series99DeckEditorial } from "./series-99-anki-deck";
 import { acsmCptDeckEditorial } from "./acsm-cpt-anki-deck";
 import { nhaCpctDeckEditorial } from "./nha-cpct-anki-deck";
+import { cfpsDeckEditorial } from "./cfps-anki-deck";
+import { aboOpticianDeckEditorial } from "./abo-optician-anki-deck";
 import { arRealEstateDeckEditorial } from "./ar-real-estate-anki-deck";
 import { medicalScribeDeckEditorial } from "./medical-scribe-anki-deck";
 import { sixSigmaGreenBeltDeckEditorial } from "./six-sigma-green-belt-anki-deck";
@@ -90,6 +92,8 @@ const bundles: Record<string, DeckEditorialBundle> = {
   "series-99-anki-deck": series99DeckEditorial,
   "acsm-cpt-anki-deck": acsmCptDeckEditorial,
   "nha-cpct-anki-deck": nhaCpctDeckEditorial,
+  "cfps-anki-deck": cfpsDeckEditorial,
+  "abo-optician-anki-deck": aboOpticianDeckEditorial,
   "ar-real-estate-anki-deck": arRealEstateDeckEditorial,
   "medical-scribe-anki-deck": medicalScribeDeckEditorial,
   "six-sigma-green-belt-anki-deck": sixSigmaGreenBeltDeckEditorial,
