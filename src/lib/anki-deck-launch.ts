@@ -463,7 +463,7 @@ export function applyAnkiDeckLaunch(deck: Deck): Deck {
         : deck.slug === "luxembourg-vivre-ensemble-anki-deck"
           ? "2026-09-27"
           : deck.slug === "belgium-flanders-mo-anki-deck"
-            ? "2026-10-24"
+            ? "2026-11-28"
             : deck.slug === "ace-cpt-anki-deck"
               ? "2026-08-13"
               : deck.slug === "gre-anki-deck" ||

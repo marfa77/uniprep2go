@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
+  applyCatalogKeyFilePrices,
   fillProductPriceMentions,
   formatCatalogListPrice,
   getCatalogListPriceUsd,
@@ -11,6 +12,9 @@ import {
 import catalogListPrices from "@/data/catalog-list-prices.json";
 
 describe("catalog-price", () => {
+  afterEach(() => {
+    delete process.env.CATALOG_KEY;
+  });
   it("uses Gumroad default $9.99 from catalog-list-prices.json", () => {
     expect(getCatalogListPriceUsd()).toBe(9.99);
     expect(formatCatalogListPrice()).toBe("$9.99");
@@ -77,6 +81,32 @@ describe("catalog-price", () => {
     );
     expect(getCatalogListPriceUsd("ptcb-study-guide-2026")).toBe(14);
     expect(formatCatalogListPrice("ptcb-study-guide-2026")).toBe("$14");
+  });
+
+  it("moves file prices to $23 while the catalog key is on and leaves Mock Pass at $19", () => {
+    process.env.CATALOG_KEY = "on";
+    expect(withCatalogProductPrices("CFA Level 1 Anki Deck 2027 — 348 Cards, $19 | UniPrep2Go")).toBe(
+      "CFA Level 1 Anki Deck 2027 — 348 Cards, $23 | UniPrep2Go",
+    );
+    expect(withCatalogProductPrices("then drill the $9.99 / 300-card Anki")).toBe(
+      "then drill the $23 / 300-card Anki",
+    );
+    expect(withCatalogProductPrices("Spent $19,200 and tins $16.80")).toBe(
+      "Spent $19,200 and tins $16.80",
+    );
+    expect(withCatalogProductPrices("The file is $19.")).toBe("The file is $23.");
+    expect(withCatalogProductPrices("formula sheet ($19, 221 formulas)")).toBe(
+      "formula sheet ($23, 221 formulas)",
+    );
+    expect(withCatalogProductPrices("Packs are $14–$29 (Pass Pack $29, guide $24)")).toBe(
+      "Packs are $23 (Pass Pack $23, guide $23)",
+    );
+    expect(applyCatalogKeyFilePrices("Full mocks are $19 for unlimited attempts. The deck is $19.")).toBe(
+      "Full mocks are $19 for unlimited attempts. The deck is $23.",
+    );
+    expect(applyCatalogKeyFilePrices("Bank Pass is $19. The formula PDF is $19.")).toBe(
+      "Bank Pass is $19. The formula PDF is $23.",
+    );
   });
 
   it("does not rewrite live money/pack prices in multi-SKU LLM blobs", () => {
