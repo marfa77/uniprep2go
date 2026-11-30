@@ -416,6 +416,21 @@ export function MockExamClient({
     }
   }
 
+  // Hero and guide "Start free …" links point at #start-mock. With JS loaded they start the
+  // test at once instead of scrolling to the start button; without JS they still scroll.
+  useEffect(() => {
+    function onClick(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest?.('a[href="#start-mock"]');
+      if (!link || screen !== "landing" || startBusy || questions.length === 0) return;
+      event.preventDefault();
+      void startMock(selectedMode, "landing");
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  });
+
   function handleRedeemed(remaining: number) {
     setPass({ loaded: true, hasPass: true, remaining });
     setStartError(null);
