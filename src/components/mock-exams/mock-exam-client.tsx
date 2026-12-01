@@ -24,7 +24,6 @@ import {
   selectSessionQuestions,
   shuffleQuestions,
 } from "@/lib/mock-exams/scoring";
-import { TrackedCheckoutLink } from "@/components/funnel-tracker";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
   freeDiagnosticConfig,
@@ -646,7 +645,7 @@ export function MockExamClient({
               deckOffer={
                 linkedCheckout?.checkoutUrl && linkedDeckPriceLabel
                   ? {
-                      href: linkedCheckout.checkoutUrl,
+                      href: `/decks/${config.linkedDeckSlug}`,
                       label: ankiOfferLabel(
                         config.slug,
                         linkedDeckCardCount,
@@ -857,28 +856,21 @@ export function MockExamClient({
                     Flip the question bank
                   </Link>
                 ) : linkedCheckout?.checkoutUrl ? (
-                  <TrackedCheckoutLink
-                    className={deckButtonClass(false)}
-                    deckSlug={linkedCheckout.deckSlug}
-                    href={linkedCheckout.checkoutUrl}
-                    source={`mock:${config.slug}:landing:checkout`}
-                  >
+                  <Link className={deckButtonClass(false)} href={`/decks/${linkedCheckout.deckSlug}`}>
                     {linkedCheckout.ctaLabel}
-                  </TrackedCheckoutLink>
+                  </Link>
                 ) : null}
               </div>
               {questions.length > 0 ? (
                 <p className="text-sm leading-6 text-[#4f493e]">Nine cards are free. No Anki install.</p>
               ) : null}
               {questions.length > 0 && linkedCheckout?.checkoutUrl && linkedDeckPriceLabel ? (
-                <TrackedCheckoutLink
+                <Link
                   className="text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 hover:text-[#18140f]"
-                  deckSlug={linkedCheckout.deckSlug}
-                  href={linkedCheckout.checkoutUrl}
-                  source={`mock:${config.slug}:landing:checkout`}
+                  href={`/decks/${linkedCheckout.deckSlug}`}
                 >
                   {ankiOfferLabel(config.slug, linkedDeckCardCount, linkedDeckPriceLabel)}
-                </TrackedCheckoutLink>
+                </Link>
               ) : null}
 
               {lengthAlternate ? (

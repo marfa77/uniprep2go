@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { TrackedCheckoutLink } from "@/components/funnel-tracker";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
 import type { Deck } from "@/lib/decks";
 import { FREE_DIAGNOSTIC_QUESTIONS, hasShortFreeDiagnostic } from "@/lib/mock-exams/free-diagnostic";
@@ -68,14 +67,9 @@ export function MockHeroAccessCta({
           </Link>
         ) : null}
         {actions.showDeckCheckout && linkedCheckout ? (
-          <TrackedCheckoutLink
-            className={btnSecondary}
-            deckSlug={linkedCheckout.deckSlug}
-            href={linkedCheckout.checkoutUrl}
-            source={`mock:${config.slug}:hero:deck`}
-          >
+          <Link className={btnSecondary} href={`/decks/${linkedCheckout.deckSlug}`}>
             {linkedCheckout.ctaLabel}
-          </TrackedCheckoutLink>
+          </Link>
         ) : null}
         {actions.showMockPass ? (
           <a
@@ -97,14 +91,12 @@ export function MockHeroAccessCta({
         <p className="mt-3 text-sm leading-6 text-[#4f493e]">Nine cards are free. No Anki install.</p>
       ) : null}
       {actions.showDeckLine && linkedCheckout ? (
-        <TrackedCheckoutLink
+        <Link
           className="mt-2 inline-block text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 hover:text-[#18140f]"
-          deckSlug={linkedCheckout.deckSlug}
-          href={linkedCheckout.checkoutUrl}
-          source={`mock:${config.slug}:hero:deck`}
+          href={`/decks/${linkedCheckout.deckSlug}`}
         >
           {ankiLine(config.slug, deckCardCount, deckPriceLabel, linkedCheckout.ctaLabel)}
-        </TrackedCheckoutLink>
+        </Link>
       ) : null}
     </section>
   );

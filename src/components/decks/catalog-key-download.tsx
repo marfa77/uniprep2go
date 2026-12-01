@@ -54,7 +54,7 @@ export function CatalogKeyDownload({ slug }: { slug: string }) {
         </p>
       ) : (
         <p className="text-sm leading-6 text-[#5f5749]">
-          The same key downloads every Anki deck and PDF on this site.
+          Gumroad opens in a new tab. This page stays here. Paste the key from the receipt and the file downloads on this page. The same key works for every Anki deck and PDF on the site.
         </p>
       )}
     </form>

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { TrackedCheckoutLink } from "@/components/funnel-tracker";
 import type { ResultUpsell } from "@/lib/mock-exams/result-upsell";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import { trackMockEvent } from "./mock-analytics";
@@ -68,7 +67,6 @@ export function MockResultUpsell({
   const studyPrimary = packCheckout && upsell.packCtaLabel ? packCheckout : linkedCheckout;
   const studyPrimaryLabel =
     packCheckout && upsell.packCtaLabel ? upsell.packCtaLabel : upsell.deckCtaLabel;
-  const studyPrimarySlug = studyPrimary?.deckSlug ?? deckSlug;
 
   function MockCta({ className }: { className: string }) {
     if (mockPassCheckoutUrl) {
@@ -157,11 +155,18 @@ export function MockResultUpsell({
                 </Link>
               ) : null}
               {studyPrimary && studyPrimaryLabel ? (
-                <TrackedCheckoutLink
+                <Link
                   className={bankCarousel ? ghostLink : primaryBtn}
-                  deckSlug={studyPrimarySlug}
-                  href={studyPrimary.checkoutUrl}
-                  source={`mock_result:${mockSlug}:upsell:${packCheckout ? "pack" : "checkout"}`}
+                  href={deckPageUrl}
+                  onClick={() =>
+                    trackMockEvent({
+                      name: "mock_deck_cta_click",
+                      deckSlug,
+                      mockSlug,
+                      source: `mock_result:${mockSlug}:upsell:deck_page`,
+                      destinationUrl: deckPageUrl,
+                    })
+                  }
                 >
                   {bankCarousel
                     ? `Anki · ${studyPrimaryLabel.replace(/^(Lock it in|Drill weak topics|Fix gaps):\s*/, "")}`
@@ -169,20 +174,27 @@ export function MockResultUpsell({
                   {!bankCarousel && !packCheckout && upsell.deckCtaFullPrice ? (
                     <s className="ml-2 font-normal text-white/70">{upsell.deckCtaFullPrice}</s>
                   ) : null}
-                </TrackedCheckoutLink>
+                </Link>
               ) : null}
               {!packCheckout && upsell.deckOfferNote ? (
                 <p className="text-xs leading-5 text-[#4f493e]">{upsell.deckOfferNote}</p>
               ) : null}
               {packCheckout && linkedCheckout && upsell.deckCtaLabel ? (
-                <TrackedCheckoutLink
+                <Link
                   className={ghostLink}
-                  deckSlug={linkedCheckout.deckSlug}
-                  href={linkedCheckout.checkoutUrl}
-                  source={`mock_result:${mockSlug}:upsell:anki_only`}
+                  href={deckPageUrl}
+                  onClick={() =>
+                    trackMockEvent({
+                      name: "mock_deck_cta_click",
+                      deckSlug,
+                      mockSlug,
+                      source: `mock_result:${mockSlug}:upsell:anki_only`,
+                      destinationUrl: deckPageUrl,
+                    })
+                  }
                 >
                   {upsell.deckCtaLabel.replace(/^(Lock it in|Drill weak topics):\s*/, "Anki only — ")}
-                </TrackedCheckoutLink>
+                </Link>
               ) : null}
               {linkedCheckout ? (
                 <Link

@@ -238,8 +238,6 @@ export function MockPassPaywall({
           <a
             className="block text-center text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 hover:text-[#18140f]"
             href={deckOffer.href}
-            rel="noopener noreferrer"
-            target="_blank"
           >
             {deckOffer.label}
           </a>
