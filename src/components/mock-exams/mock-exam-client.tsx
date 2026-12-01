@@ -41,7 +41,7 @@ import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import type { MockCompanionCheckout } from "./mock-companion-decks-panel";
 import { MockRunner } from "./mock-runner";
 import { trackMockEvent } from "./mock-analytics";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { parseMockSessionMode } from "@/lib/mock-exams/session-mode";
 import { getOrCreateVisitorId } from "@/lib/visitor-id";
@@ -162,7 +162,6 @@ export function MockExamClient({
 }: MockExamClientProps) {
   const resolvedInitialMode = initialMode === "learn" ? "learn" : "exam";
   const [screen, setScreen] = useState<Screen>("landing");
-  const screenRef = useRef<Screen>("landing");
   const [selectedMode, setSelectedMode] = useState<MockSessionMode>(resolvedInitialMode);
   const [sessionMode, setSessionMode] = useState<MockSessionMode>(resolvedInitialMode);
   const [attemptSeed, setAttemptSeed] = useState<string>("");
@@ -209,10 +208,6 @@ export function MockExamClient({
       source: `mock:${config.slug}:landing`,
     });
   }, [config.linkedDeckSlug, config.slug]);
-
-  useEffect(() => {
-    screenRef.current = screen;
-  }, [screen]);
 
   useEffect(() => {
     const mode = parseMockSessionMode(new URLSearchParams(window.location.search).get("mode"));
@@ -292,7 +287,6 @@ export function MockExamClient({
       setReport(null);
       setPaywallOpen(false);
       setPendingStartMode(null);
-      screenRef.current = "exam";
       setScreen("exam");
       trackMockEvent({
         name: "mock_started",
@@ -350,25 +344,32 @@ export function MockExamClient({
     }
 
     if (decision === "free") {
+      setStartBusy(true);
+      let allowed = true;
+      try {
+        const res = await fetch("/api/mock-exams/free-start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mockSlug: config.slug, mode }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { code?: string };
+        if (interpretFreeStartHttp(res.status, data.code) === "paywall") {
+          allowed = false;
+          const record: FreeAttemptRecord = { slug: config.slug, mode, at: new Date().toISOString() };
+          markFreeAttemptUsed(storage, record);
+          setFreeAttempt(record);
+          openPaywall(placement, mode);
+        }
+      } catch {
+        // Store unreachable — keep the browser token. A second network still needs the server.
+      } finally {
+        setStartBusy(false);
+      }
+      if (!allowed) return;
       const record: FreeAttemptRecord = { slug: config.slug, mode, at: new Date().toISOString() };
       markFreeAttemptUsed(storage, record);
       setFreeAttempt(record);
       enterSession(mode, `mock:${config.slug}:start:${mode}:free`, true);
-      void fetch("/api/mock-exams/free-start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mockSlug: config.slug, mode }),
-      })
-        .then(async (res) => {
-          const data = (await res.json().catch(() => ({}))) as { code?: string };
-          if (interpretFreeStartHttp(res.status, data.code) !== "paywall") return;
-          if (screenRef.current !== "exam") return;
-          screenRef.current = "landing";
-          setScreen("landing");
-          setAttemptSeed("");
-          openPaywall(placement, mode);
-        })
-        .catch(() => undefined);
       return;
     }
 
