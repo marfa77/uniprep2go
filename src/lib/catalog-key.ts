@@ -29,7 +29,10 @@ export function isCatalogKeyEnabled(): boolean {
 }
 
 export function isCatalogKeyCheckoutUrl(url: string | undefined): boolean {
-  return Boolean(url && url.startsWith(CATALOG_KEY_PRODUCT_URL));
+  if (!url) return false;
+  if (url.startsWith(CATALOG_KEY_PRODUCT_URL)) return true;
+  if (isStripePayments() && url.includes("kind=catalog_key")) return true;
+  return false;
 }
 
 export function isCatalogKeyFileSku(
