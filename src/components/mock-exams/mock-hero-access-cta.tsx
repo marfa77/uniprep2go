@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
 import type { Deck } from "@/lib/decks";
 import { FREE_DIAGNOSTIC_QUESTIONS, hasShortFreeDiagnostic } from "@/lib/mock-exams/free-diagnostic";
-import { MOCK_PASS_CHECKOUT_URL, MOCK_PASS_OFFER } from "@/lib/mock-exams/mock-pass";
+import { MOCK_PASS_OFFER } from "@/lib/mock-exams/mock-pass";
+import { isStripePayments } from "@/lib/payments-provider";
+import { resolveMockPassCheckoutUrl } from "@/lib/stripe/checkout-url";
 import { mockFreeAccessPriceLabel } from "@/lib/mock-exams/pricing";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
@@ -74,9 +76,9 @@ export function MockHeroAccessCta({
         {actions.showMockPass ? (
           <a
             className={btnSecondary}
-            href={MOCK_PASS_CHECKOUT_URL}
-            rel="noopener noreferrer"
-            target="_blank"
+            href={resolveMockPassCheckoutUrl(`/mock-exams/${config.slug}`)}
+            rel={isStripePayments() ? undefined : "noopener noreferrer"}
+            target={isStripePayments() ? undefined : "_blank"}
           >
             Mock Pass · {MOCK_PASS_OFFER}
           </a>

@@ -4,12 +4,12 @@ import Link from "next/link";
 import type { MockAccessState, MockExamConfig, MockQuestion, MockReport } from "@/lib/mock-exams/types";
 import { getMockCta } from "@/lib/mock-exams/mock-cta";
 import {
-  MOCK_PASS_CHECKOUT_URL,
   MOCK_PASS_OFFER,
   MOCK_PASS_PRICE_USD,
   decideMockStart,
   isUnlimitedMockPassBalance,
 } from "@/lib/mock-exams/mock-pass";
+import { resolveMockPassCheckoutUrl } from "@/lib/stripe/checkout-url";
 import {
   browserStorage,
   markFreeAttemptUsed,
@@ -584,7 +584,9 @@ export function MockExamClient({
             linkedCheckout={resultCheckout}
             packCheckout={packCheckout}
             mockPassCheckoutUrl={
-              paywallEnabled && startDecision === "paywall" ? MOCK_PASS_CHECKOUT_URL : null
+              paywallEnabled && startDecision === "paywall"
+                ? resolveMockPassCheckoutUrl(`/mock-exams/${config.slug}`)
+                : null
             }
             mockSlug={config.slug}
             onMockCta={() => void startMock(sessionMode, "retake")}

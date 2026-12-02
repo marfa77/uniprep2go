@@ -105,7 +105,7 @@ export type DeckPrice = {
   currency: "USD";
 };
 
-export type CheckoutProvider = "Gumroad" | "Lemon Squeezy" | "App Store";
+export type CheckoutProvider = "Gumroad" | "Stripe" | "Lemon Squeezy" | "App Store";
 
 export type CatalogAvailableDeck = BaseDeck & {
   status: "available";

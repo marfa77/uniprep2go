@@ -1,0 +1,112 @@
+import { cookies } from "next/headers";
+import { getStripe } from "@/lib/stripe/client";
+import { isStripeConfigured } from "@/lib/stripe/config";
+import {
+  fulfillCheckoutSession,
+  isCheckoutSessionPaid,
+  mockPassLicenseHashFromStripeSession,
+} from "@/lib/stripe/fulfillment";
+import { issueStripeDownloadToken } from "@/lib/stripe/download-token";
+import { CATALOG_KEY_COOKIE, CATALOG_KEY_COOKIE_MAX_AGE } from "@/lib/catalog-key";
+import { signCatalogKeySession } from "@/lib/catalog-key-token";
+import { MOCK_PASS_COOKIE, MOCK_PASS_COOKIE_MAX_AGE, signMockPassSession } from "@/lib/mock-pass-token";
+import { isStripePayments } from "@/lib/payments-provider";
+import { stripeCatalogLicenseKey } from "@/lib/stripe/fulfillment-store";
+
+export const dynamic = "force-dynamic";
+
+/** Server-verifies the session, fulfills if needed, sets cookies, returns download token for decks. */
+export async function GET(request: Request) {
+  if (!isStripePayments()) {
+    return Response.json({ ok: false, message: "Stripe is not the active payments provider." }, { status: 404 });
+  }
+  if (!isStripeConfigured()) {
+    return Response.json({ ok: false, message: "Stripe is not configured." }, { status: 503 });
+  }
+
+  const sessionId = new URL(request.url).searchParams.get("session_id")?.trim() ?? "";
+  if (!sessionId) {
+    return Response.json({ ok: false, message: "Missing session_id." }, { status: 400 });
+  }
+
+  let session;
+  try {
+    session = await getStripe().checkout.sessions.retrieve(sessionId);
+  } catch (error) {
+    console.error("[stripe/complete] retrieve failed", error);
+    return Response.json({ ok: false, message: "Could not verify payment." }, { status: 400 });
+  }
+
+  if (!isCheckoutSessionPaid(session)) {
+    return Response.json(
+      { ok: false, message: "Payment is not complete yet.", paymentStatus: session.payment_status },
+      { status: 402 },
+    );
+  }
+
+  const fulfilled = await fulfillCheckoutSession(session);
+  if (!fulfilled.ok) {
+    return Response.json({ ok: false, message: fulfilled.reason }, { status: 400 });
+  }
+
+  const jar = await cookies();
+  let downloadToken = fulfilled.downloadToken;
+
+  if (fulfilled.kind === "mock_pass" && fulfilled.mockPassLicenseHash) {
+    const token = signMockPassSession(fulfilled.mockPassLicenseHash);
+    if (token) {
+      jar.set(MOCK_PASS_COOKIE, token, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: MOCK_PASS_COOKIE_MAX_AGE,
+      });
+    }
+  }
+
+  if (fulfilled.kind === "catalog_key") {
+    const licenseKey = fulfilled.catalogLicenseKey ?? stripeCatalogLicenseKey(sessionId);
+    const catalogToken = signCatalogKeySession(licenseKey);
+    if (catalogToken) {
+      jar.set(CATALOG_KEY_COOKIE, catalogToken, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: CATALOG_KEY_COOKIE_MAX_AGE,
+      });
+    }
+  }
+
+  if (fulfilled.kind === "deck" && fulfilled.deckSlug) {
+    if (!downloadToken) {
+      downloadToken = await issueStripeDownloadToken({
+        sessionId,
+        deckSlug: fulfilled.deckSlug,
+        email: fulfilled.email,
+      });
+    }
+  }
+
+  const returnPath =
+    typeof session.metadata?.return_path === "string" && session.metadata.return_path.startsWith("/")
+      ? session.metadata.return_path
+      : fulfilled.kind === "mock_pass"
+        ? "/mock-exams"
+        : fulfilled.deckSlug
+          ? `/decks/${fulfilled.deckSlug}`
+          : "/";
+
+  return Response.json({
+    ok: true,
+    kind: fulfilled.kind,
+    deckSlug: fulfilled.deckSlug,
+    downloadToken,
+    returnPath,
+    mockPassUnlocked: fulfilled.kind === "mock_pass",
+    catalogUnlocked: fulfilled.kind === "catalog_key",
+    licenseHash:
+      fulfilled.kind === "mock_pass" ? mockPassLicenseHashFromStripeSession(sessionId) : undefined,
+  });
+}

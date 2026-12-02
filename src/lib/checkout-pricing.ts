@@ -20,6 +20,8 @@ import {
   withCatalogProductPrices,
 } from "./catalog-price";
 import { isCatalogKeyEnabled, offerCatalogKey } from "./catalog-key";
+import { isStripePayments } from "./payments-provider";
+import { resolveDeckCheckoutUrl } from "./stripe/checkout-url";
 import { isPrep2GoAppDeckSlug, PREP2GO_APP_STORE_MONTHLY_PRICE } from "./prep2go-app-decks";
 import { getRedisClient } from "./redis";
 
@@ -546,11 +548,21 @@ function cachedPriceMatchesCheckoutProvider(
  * Live scrapes use `cache: "no-store"` and force every money page to `Cache-Control: no-store`.
  * Keep catalog list prices (+ in-memory sync cache) for HTML; syncAllCheckoutPrices for ops.
  */
+function withStripeCheckoutIfEnabled(deck: PricedDeck): PricedDeck {
+  if (!isStripePayments() || deck.status !== "available") return deck;
+  if (deck.checkoutProvider === "App Store" || deck.checkoutProvider === "Stripe") return deck;
+  return {
+    ...deck,
+    checkoutUrl: resolveDeckCheckoutUrl(deck.slug, deck.checkoutUrl, `/decks/${deck.slug}`),
+    checkoutProvider: "Stripe",
+  };
+}
+
 export function resolveDeckPriceForRender(deck: CatalogAvailableDeck): PricedDeck {
   if (isCatalogKeyEnabled()) {
     const offered = offerCatalogKey(deck);
     if (offered) {
-      return applyPriceRecordToDeck(offered.deck, offered.price);
+      return withStripeCheckoutIfEnabled(applyPriceRecordToDeck(offered.deck, offered.price));
     }
   }
 
@@ -560,27 +572,27 @@ export function resolveDeckPriceForRender(deck: CatalogAvailableDeck): PricedDec
 
   const memoryCached = getMemoryCache().get(deck.slug);
   if (memoryCached && cachedPriceMatchesCheckoutProvider(deck, memoryCached)) {
-    return applyPriceRecordToDeck(deck, preferCatalogOverrideOverSynced(deck, memoryCached));
+    return withStripeCheckoutIfEnabled(applyPriceRecordToDeck(deck, preferCatalogOverrideOverSynced(deck, memoryCached)));
   }
 
   const staticBuilding = getStaticBuildingDeckPriceRecord(deck.slug);
   if (staticBuilding) {
-    return applyPriceRecordToDeck(deck, staticBuilding);
+    return withStripeCheckoutIfEnabled(applyPriceRecordToDeck(deck, staticBuilding));
   }
 
   const catalogFallback = getCatalogListPriceRecord(deck);
   if (catalogFallback) {
-    return applyPriceRecordToDeck(deck, catalogFallback);
+    return withStripeCheckoutIfEnabled(applyPriceRecordToDeck(deck, catalogFallback));
   }
 
   if (isGumroadFailureCached(deck.slug)) {
     const buildingFallback = getBuildingGumroadFallbackPriceRecord(deck.slug);
     if (buildingFallback) {
-      return applyPriceRecordToDeck(deck, buildingFallback);
+      return withStripeCheckoutIfEnabled(applyPriceRecordToDeck(deck, buildingFallback));
     }
   }
 
-  return applyPendingPriceToDeck(deck);
+  return withStripeCheckoutIfEnabled(applyPendingPriceToDeck(deck));
 }
 
 export async function resolveDeckPrice(deck: CatalogAvailableDeck): Promise<PricedDeck> {

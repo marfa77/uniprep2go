@@ -1,5 +1,7 @@
 import type { CatalogAvailableDeck } from "./decks";
 import { isPrep2GoAppDeckSlug } from "./prep2go-app-decks";
+import { isStripePayments } from "./payments-provider";
+import { resolveDeckCheckoutUrl } from "./stripe/checkout-url";
 
 /** One Gumroad license. Paste it on any file SKU page to download that file. */
 export const CATALOG_KEY_PRICE_USD = 23;
@@ -99,11 +101,14 @@ export type CatalogKeyOffer = {
 /** Point a file SKU at the shared $23 checkout. Returns null when the flag is off or the SKU is not a file. */
 export function offerCatalogKey(deck: CatalogAvailableDeck): CatalogKeyOffer | null {
   if (!isCatalogKeyEnabled() || !isCatalogKeyFileSku(deck)) return null;
+  const checkoutUrl = isStripePayments()
+    ? resolveDeckCheckoutUrl(deck.slug, CATALOG_KEY_CHECKOUT_URL, `/decks/${deck.slug}`)
+    : CATALOG_KEY_CHECKOUT_URL;
   return {
     deck: {
       ...deck,
-      checkoutUrl: CATALOG_KEY_CHECKOUT_URL,
-      checkoutProvider: "Gumroad",
+      checkoutUrl,
+      checkoutProvider: isStripePayments() ? "Stripe" : "Gumroad",
       checkoutSeller: "PixID Studio",
       subtitle: rewritePackCopy(deck.subtitle),
       directAnswer: rewritePackCopy(deck.directAnswer),
