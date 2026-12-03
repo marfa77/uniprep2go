@@ -191,7 +191,7 @@ describe("integration: question bank from the first free card to the paid bank",
     if (!locked) throw new Error("expected a card behind the paywall");
     const blocked = await reveal(locked.id);
     expect(blocked.status).toBe(402);
-    expect(BANK_PASS_CHECKOUT_URL).toBe("https://pixidstudio.gumroad.com/l/uniprep-bank-pass?wanted=true");
+    expect(BANK_PASS_CHECKOUT_URL).toContain("/api/stripe/checkout");
 
     const wrongKey = await postBankRedeem(
       new Request("https://uniprep2go.study/api/mock-exams/bank-pass/redeem", {
@@ -222,14 +222,16 @@ describe("integration: question bank from the first free card to the paid bank",
 });
 
 describe("integration: deck page to a file download", () => {
-  it("sells the catalog key on the page, then the same key downloads a deck, a PDF, and a zip", async () => {
+  it("shows Stripe catalog checkout on the deck page; redeem API still unlocks downloads", async () => {
+    process.env.CATALOG_KEY = "on";
     const page = renderToStaticMarkup(
       await DeckPage({ params: Promise.resolve({ slug: "cfa-level-1-anki-deck" }) }),
     );
     expect(page).toContain('id="sample-cards"');
-    expect(page).toContain("https://pixidstudio.gumroad.com/l/uniprep-deck?wanted=true");
-    expect(page).toContain('id="catalog-key-cfa-level-1-anki-deck"');
-    expect(page).toContain("Download with key");
+    expect(page).toContain("kind=catalog_key");
+    expect(page).not.toContain("gumroad.com");
+    expect(page).not.toContain('id="catalog-key-cfa-level-1-anki-deck"');
+    expect(page).not.toContain("Download with key");
 
     const rejected = await postCatalogRedeem(
       new Request("https://uniprep2go.study/api/catalog-key/redeem", {

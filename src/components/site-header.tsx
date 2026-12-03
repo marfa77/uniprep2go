@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MobileSiteNav } from "@/components/mobile-site-nav";
+import { SiteAccessBadges } from "@/components/site-access-badges";
 import { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled } from "@/lib/catalog-key";
 import { btnFocus, btnLinkNav, btnPrimarySm, cx } from "@/lib/ui-button-classes";
 import { siteConfig } from "@/lib/site";
@@ -37,12 +38,13 @@ export function SiteHeader({ cta }: { cta?: SiteHeaderCta }) {
         >
           {siteConfig.name}
         </Link>
-        <div className="hidden items-center gap-6 sm:flex">
+        <div className="hidden items-center gap-4 sm:flex sm:gap-6">
           {headerLinks.map((link) => (
             <Link className={btnLinkNav} href={link.href} key={link.href}>
               {link.label}
             </Link>
           ))}
+          <SiteAccessBadges className="shrink-0" />
           <Link className={btnPrimarySm} href={resolved.href}>
             {resolved.label}
           </Link>

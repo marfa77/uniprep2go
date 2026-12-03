@@ -14,7 +14,7 @@ const ep = gaivotaEpisodes.find((e) => e.id === "06-liberal-revolution")!;
 const checkout = ep.gumroadCheckoutUrl ?? gaivotaSeries.gumroadCheckoutUrl;
 
 const directAnswer =
-  "Gaivota em Portugal Episode 6 — Liberal Revolution (Porto, 1820): a paid noir Portuguese history comic PDF ($5 on Gumroad). Includes a factual history brief, a complete 5-page story, and a 100-word PT→EN glossary. Episode 1 (1755) is free on this site.";
+  "Gaivota em Portugal Episode 6 — Liberal Revolution (Porto, 1820): a paid noir Portuguese history comic PDF ($5 on Prep2Go). Includes a factual history brief, a complete 5-page story, and a 100-word PT→EN glossary. Episode 1 (1755) is free on this site.";
 
 export const metadata: Metadata = withAiMetadata(
   {
@@ -45,7 +45,7 @@ export default function Ep06LiberalRevolutionPage() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 sm:px-8">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8b1f3d]">
-          Ep.06 · $5 · Gumroad
+          Ep.06 · $5 · paid PDF
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
           Revolução Liberal

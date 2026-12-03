@@ -57,7 +57,7 @@ describe("catalog key", () => {
     ]) {
       const deck = priced(slug);
       expect(deck.price.amount).toBe(CATALOG_KEY_PRICE_USD);
-      expect(deck.checkoutUrl).toBe(CATALOG_KEY_CHECKOUT_URL);
+      expect(deck.checkoutUrl).toContain("kind=catalog_key");
     }
 
     const pack = priced("cfa-level-1-pass-pack");
@@ -229,8 +229,8 @@ describe("catalog key", () => {
       if (!isCatalogKeyFileSku(deck)) continue;
       const offered = priced(deck.slug);
       expect(offered.price.amount).toBe(23);
-      expect(offered.checkoutUrl).toBe(CATALOG_KEY_CHECKOUT_URL);
-      expect(offered.facts.delivery).toBe("Download on this page with the $23 catalog key");
+      expect(offered.checkoutUrl).toContain("kind=catalog_key");
+      expect(offered.facts.delivery).toBe("Instant download on uniprep2go.study after Stripe checkout");
       const extension = catalogKeyDownloadExtension(deck.slug, deck.format);
       if (deck.format === ".apkg + PDF") {
         expect(extension).toBeNull();

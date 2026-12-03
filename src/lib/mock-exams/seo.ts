@@ -580,7 +580,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "sat-readiness-check": {
     title: "Free Digital SAT Practice Test | 49-Question Mock",
     description:
-      "Digital SAT practice: free 25-question diagnostic, full mock 49 timed questions across Reading and Writing and Math, 70 minutes, both section axes required. Live $9.99 / 160 unique Anki .apkg on Gumroad — not waitlist. Independent SAT prep — not College Board material.",
+      "Digital SAT practice: free 25-question diagnostic, full mock 49 timed questions across Reading and Writing and Math, 70 minutes, both section axes required. Live $9.99 / 160 unique Anki .apkg on uniprep2go.study — not waitlist. Independent SAT prep — not College Board material.",
     keywords: [
       "digital sat practice test",
       "sat mock exam",
@@ -1711,7 +1711,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "belgium-flanders-mo-readiness-check": {
     title: "Flanders MO Practice Test: 60Q, 25Q Free",
     description:
-      "Flanders MO Dutch diagnostic: free 25-question start, full mock 60 timed questions from a 300-question bank, topic scores. Official AgII standaardtest is 41 MCQ / 120 min after the MO course — this page is independent. Live 300-card Anki ($19) on Gumroad.",
+      "Flanders MO Dutch diagnostic: free 25-question start, full mock 60 timed questions from a 300-question bank, topic scores. Official AgII standaardtest is 41 MCQ / 120 min after the MO course — this page is independent. Live 300-card Anki ($19) on uniprep2go.study.",
     keywords: ["maatschappelijke oriëntatie", "Flanders MO", "inburgering Vlaanderen"],
     headline: "Belgium Flanders MO Readiness Check (60 Questions; Free 25-Question Version)",
     intro:
@@ -1723,7 +1723,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
       "nl-BE": {
         title: "MO-oefentest Vlaanderen: 60 vragen, 25 gratis",
         description:
-          "MO-oefentest Vlaanderen: gratis 25 vragen, volledige mock 60 getimede vragen uit 300. Officiële AgII-standaardtest = 41 MCQ / 120 min na de cursus — deze pagina is onafhankelijk. Live 300-card Anki ($19) op Gumroad.",
+          "MO-oefentest Vlaanderen: gratis 25 vragen, volledige mock 60 getimede vragen uit 300. Officiële AgII-standaardtest = 41 MCQ / 120 min na de cursus — deze pagina is onafhankelijk. Live 300-card Anki ($19) op uniprep2go.study.",
         intro:
           "Nederstalige oefentest voor maatschappelijke oriëntatie in Vlaanderen (300 unieke vragen). Officieel traject = ~60u MO-cursus + standaardtest van 41 vragen / 120 minuten (60% test / 40% proces) via Agentschap Integratie & Inburgering — deze pagina is extra oefening, geen AgII-materiaal.",
       },
@@ -2012,9 +2012,7 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
           },
           {
             question: `What do I get for $${MOCK_PASS_PRICE_USD}?`,
-            answer: `The ${MOCK_PASS_NAME}: unlimited full timed attempts on any ${siteConfig.name} mock, including the ${config.questionCount}-question ${config.shortTitle} session, in Exam or Learn mode. It is a one-time $${MOCK_PASS_PRICE_USD} ${
-              isStripePayments() ? "purchase on uniprep2go.study (activation key)" : "Gumroad license key"
-            } that works on any device — no subscription, no attempt counter. Every attempt ends with the full topic report and answer review.`,
+            answer: `The ${MOCK_PASS_NAME}: unlimited full timed attempts on any ${siteConfig.name} mock, including the ${config.questionCount}-question ${config.shortTitle} session, in Exam or Learn mode. It is a one-time $${MOCK_PASS_PRICE_USD} purchase on uniprep2go.study (activation key) that works on any device — no subscription, no attempt counter. Every attempt ends with the full topic report and answer review.`,
           },
         ]),
     {
@@ -2060,7 +2058,7 @@ export function buildMockExamFaqs(config: MockExamConfig) {
     {
       question: "What does the report show after the mock?",
       answer: deckIsBuyable
-        ? "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a repair plan that links to the paid Anki deck on Gumroad for weak-topic drilling."
+        ? "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a repair plan that links to the paid Anki deck on uniprep2go.study for weak-topic drilling."
         : "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a repair plan that links to the Anki deck waitlist for spaced-repetition practice when the .apkg ships.",
     },
     {

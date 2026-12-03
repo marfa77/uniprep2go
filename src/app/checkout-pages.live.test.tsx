@@ -32,10 +32,11 @@ afterEach(() => {
 });
 
 describe("live checkout pages", () => {
-  it("the Bank Pass button opens a $19 Gumroad checkout", async () => {
+  it("the Bank Pass button links to on-site Stripe checkout", async () => {
+    const stripeHref = "/api/stripe/checkout?kind=bank_pass&returnPath=%2Fmock-exams%2Fcfa-level-1-readiness-check%2Fcards";
     const html = renderToStaticMarkup(
       <BankPassWall
-        bankPassCheckoutUrl="https://pixidstudio.gumroad.com/l/uniprep-bank-pass?wanted=true"
+        bankPassCheckoutUrl={stripeHref}
         busy={false}
         deckForSale
         deckSlug="cfa-level-1-anki-deck"
@@ -45,27 +46,23 @@ describe("live checkout pages", () => {
         onBack={noop}
         onLicenseKey={noop}
         onUnlock={noop}
-        useStripeCheckout={false}
+        useStripeCheckout
       />,
     );
-    const href = hrefs(html).find((value) => value.includes("gumroad.com"));
-    if (!href) throw new Error("paywall has no checkout link");
-    const page = await checkout(href);
-    expect(page.status).toBe(302);
-    expect(page.location).toContain("id=uniprep-bank-pass");
-    expect(page.location).toContain("price=1900");
+    const href = hrefs(html)
+      .find((value) => value.includes("/api/stripe/checkout"))
+      ?.replaceAll("&amp;", "&");
+    expect(href).toBe(stripeHref);
+    expect(html).not.toContain("gumroad.com");
   });
 
-  it("the catalog key button on the deck page opens a $23 Gumroad checkout", async () => {
+  it("the catalog key button on the deck page links to Stripe catalog checkout", async () => {
     process.env.CATALOG_KEY = "on";
     const html = renderToStaticMarkup(
       await DeckPage({ params: Promise.resolve({ slug: "cfa-level-1-anki-deck" }) }),
     );
-    const href = hrefs(html).find((value) => value.includes("uniprep-deck"));
-    if (!href) throw new Error("deck page has no catalog checkout link");
-    const page = await checkout(href);
-    expect(page.status).toBe(302);
-    expect(page.location).toContain("id=uniprep-deck");
-    expect(page.location).toContain("price=2300");
+    const href = hrefs(html).find((value) => value.includes("kind=catalog_key"));
+    expect(href).toBeTruthy();
+    expect(html).not.toContain("pixidstudio.gumroad.com");
   });
 });

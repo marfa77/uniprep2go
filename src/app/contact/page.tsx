@@ -18,7 +18,7 @@ export const metadata: Metadata = withAiMetadata(
     },
   },
   {
-    aiDescription: `${contactDescription} Partner stack: founder QC, free timed mock from your deck, SEO/GEO publish, Gumroad checkout, 70% author share after fees.`,
+    aiDescription: `${contactDescription} Partner stack: founder QC, free timed mock from your deck, SEO/GEO publish, Stripe checkout on uniprep2go.study, 70% author share after fees.`,
     aiCategory: "support;partner-decks;contact",
     path: "/contact",
   },
@@ -54,12 +54,12 @@ export default function ContactPage() {
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-[#5f5749]">
             <li>
               Full launch stack: founder QC → free timed mock built from your deck → publish with SEO
-              + LLM/GEO citation pages → Gumroad checkout.
+              + LLM/GEO citation pages → Stripe checkout on uniprep2go.study.
             </li>
             <li>
               Any subject if quality clears QC. Retail price agreed with you before launch; you keep{" "}
               {siteConfig.partnerDeckInquiry.authorSharePercent}% of net (UniPrep{" "}
-              {siteConfig.partnerDeckInquiry.uniSharePercent}%) after Gumroad fees.
+              {siteConfig.partnerDeckInquiry.uniSharePercent}%) after payment processing fees.
             </li>
             <li>
               Telegram sales + funnel stats; monthly bank-to-bank payout from $

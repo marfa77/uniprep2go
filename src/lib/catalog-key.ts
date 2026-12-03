@@ -1,12 +1,15 @@
 import type { CatalogAvailableDeck } from "./decks";
 import { isPrep2GoAppDeckSlug } from "./prep2go-app-decks";
-import { isStripePayments } from "./payments-provider";
-import { resolveDeckCheckoutUrl } from "./stripe/checkout-url";
+import { stripeCheckoutStartPath } from "./stripe/checkout-url";
 
-/** One Gumroad license. Paste it on any file SKU page to download that file. */
+/** One catalog activation key unlocks every file SKU. Legacy Gumroad keys still redeem. */
 export const CATALOG_KEY_PRICE_USD = 23;
+/** Legacy Gumroad product id for license verify only — not shown on buyer UI. */
 export const CATALOG_KEY_PRODUCT_URL = "https://pixidstudio.gumroad.com/l/uniprep-deck";
-export const CATALOG_KEY_CHECKOUT_URL = `${CATALOG_KEY_PRODUCT_URL}?wanted=true`;
+export const CATALOG_KEY_CHECKOUT_URL = stripeCheckoutStartPath({
+  kind: "catalog_key",
+  returnPath: "/decks",
+});
 /** Published product id. Env overrides the constant. */
 export const CATALOG_KEY_PRODUCT_ID = "nxD2lplcC0FSf5EEbTpa0Q==";
 
@@ -31,7 +34,7 @@ export function isCatalogKeyEnabled(): boolean {
 export function isCatalogKeyCheckoutUrl(url: string | undefined): boolean {
   if (!url) return false;
   if (url.startsWith(CATALOG_KEY_PRODUCT_URL)) return true;
-  if (isStripePayments() && url.includes("kind=catalog_key")) return true;
+  if (url.includes("kind=catalog_key")) return true;
   return false;
 }
 
@@ -104,20 +107,22 @@ export type CatalogKeyOffer = {
 /** Point a file SKU at the shared $23 checkout. Returns null when the flag is off or the SKU is not a file. */
 export function offerCatalogKey(deck: CatalogAvailableDeck): CatalogKeyOffer | null {
   if (!isCatalogKeyEnabled() || !isCatalogKeyFileSku(deck)) return null;
-  const checkoutUrl = isStripePayments()
-    ? resolveDeckCheckoutUrl(deck.slug, CATALOG_KEY_CHECKOUT_URL, `/decks/${deck.slug}`)
-    : CATALOG_KEY_CHECKOUT_URL;
+  const checkoutUrl = stripeCheckoutStartPath({
+    kind: "catalog_key",
+    deckSlug: deck.slug,
+    returnPath: `/decks/${deck.slug}`,
+  });
   return {
     deck: {
       ...deck,
       checkoutUrl,
-      checkoutProvider: isStripePayments() ? "Stripe" : "Gumroad",
+      checkoutProvider: "Stripe",
       checkoutSeller: "PixID Studio",
       subtitle: rewritePackCopy(deck.subtitle),
       directAnswer: rewritePackCopy(deck.directAnswer),
       facts: {
         ...deck.facts,
-        delivery: "Download on this page with the $23 catalog key",
+        delivery: "Instant download on uniprep2go.study after Stripe checkout",
       },
     },
     price: {

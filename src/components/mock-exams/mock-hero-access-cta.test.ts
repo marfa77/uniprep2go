@@ -12,7 +12,7 @@ describe("heroAccessActions", () => {
       showCarousel: true,
       showDeckLine: true,
       showDeckCheckout: false,
-      showMockPass: false,
+      showMockPassCheckout: false,
       showWaitlist: false,
     });
   });
@@ -22,7 +22,7 @@ describe("heroAccessActions", () => {
       showCarousel: true,
       showDeckLine: false,
       showDeckCheckout: false,
-      showMockPass: false,
+      showMockPassCheckout: false,
       showWaitlist: false,
     });
   });
@@ -32,10 +32,12 @@ describe("heroAccessActions", () => {
       showCarousel: false,
       showDeckLine: false,
       showDeckCheckout: false,
-      showMockPass: true,
+      showMockPassCheckout: true,
       showWaitlist: true,
     });
-    expect(heroAccessActions({ linkedCheckout: null, linkedDeck: undefined, hasQuestionBank: false }).showMockPass).toBe(true);
+    expect(
+      heroAccessActions({ linkedCheckout: null, linkedDeck: undefined, hasQuestionBank: false }).showMockPassCheckout,
+    ).toBe(true);
   });
 
   it("keeps a live deck button when the exam has no question bank", () => {
@@ -43,7 +45,7 @@ describe("heroAccessActions", () => {
       showCarousel: false,
       showDeckLine: false,
       showDeckCheckout: true,
-      showMockPass: false,
+      showMockPassCheckout: false,
       showWaitlist: false,
     });
   });

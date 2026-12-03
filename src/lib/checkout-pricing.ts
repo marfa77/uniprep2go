@@ -21,6 +21,8 @@ import {
 } from "./catalog-price";
 import { isCatalogKeyEnabled, offerCatalogKey } from "./catalog-key";
 import { isStripePayments } from "./payments-provider";
+import { deckCheckoutButtonLabel } from "./mock-exams/checkout-cta-labels";
+import { scrubGumroadBuyWording } from "./public-buy-surfaces";
 import { resolveDeckCheckoutUrl } from "./stripe/checkout-url";
 import { isPrep2GoAppDeckSlug, PREP2GO_APP_STORE_MONTHLY_PRICE } from "./prep2go-app-decks";
 import { getRedisClient } from "./redis";
@@ -240,8 +242,8 @@ export function getCheckoutActionLabel(provider: CheckoutProvider) {
   if (provider === "App Store") {
     return "Open in App Store";
   }
-  if (provider === "Gumroad") {
-    return "Buy on Gumroad";
+  if (provider === "Gumroad" || provider === "Stripe") {
+    return "Buy now";
   }
   if (provider === "Lemon Squeezy") {
     return "Buy on Lemon Squeezy";
@@ -257,15 +259,22 @@ export function getDeckCheckoutCtaLabel(
     return getCheckoutActionLabel(deck.checkoutProvider);
   }
 
-  const priceSuffix = deck.pricePending || deck.price.amount <= 0 ? "" : ` — ${priceLabel}`;
+  if (deck.pricePending || deck.price.amount <= 0) {
+    if (deck.format === "PDF") return `Get ${deck.shortName} PDF`;
+    return "Get the deck";
+  }
+
+  if (deck.checkoutProvider === "Stripe" || deck.checkoutProvider === "Gumroad") {
+    return deckCheckoutButtonLabel(priceLabel);
+  }
 
   if (deck.format === "PDF") {
-    return `Get ${deck.shortName} PDF${priceSuffix}`;
+    return `Get ${deck.shortName} PDF — ${priceLabel}`;
   }
 
   const cardMatch = deck.facts.cards.match(/^\d+/);
   const cardPart = cardMatch ? `${cardMatch[0]}-Card ` : "";
-  return `Get ${cardPart}${deck.shortName} Deck${priceSuffix}`;
+  return `Get ${cardPart}${deck.shortName} Deck — ${priceLabel}`;
 }
 
 /** Extract " — $11" (or similar) from an existing checkout CTA for reuse on outcome labels. */
@@ -548,14 +557,35 @@ function cachedPriceMatchesCheckoutProvider(
  * Live scrapes use `cache: "no-store"` and force every money page to `Cache-Control: no-store`.
  * Keep catalog list prices (+ in-memory sync cache) for HTML; syncAllCheckoutPrices for ops.
  */
-function withStripeCheckoutIfEnabled(deck: PricedDeck): PricedDeck {
-  if (!isStripePayments() || deck.status !== "available") return deck;
-  if (deck.checkoutProvider === "App Store" || deck.checkoutProvider === "Stripe") return deck;
+function applyPublicBuyCopy(deck: PricedDeck): PricedDeck {
+  if (deck.checkoutProvider === "App Store" || deck.checkoutProvider === "Lemon Squeezy") {
+    return deck;
+  }
   return {
     ...deck,
-    checkoutUrl: resolveDeckCheckoutUrl(deck.slug, deck.checkoutUrl, `/decks/${deck.slug}`),
-    checkoutProvider: "Stripe",
+    directAnswer: scrubGumroadBuyWording(deck.directAnswer),
+    facts: { ...deck.facts, delivery: scrubGumroadBuyWording(deck.facts.delivery) },
+    faqs: deck.faqs.map((faq) => ({ ...faq, answer: scrubGumroadBuyWording(faq.answer) })),
+    checkoutProvider: deck.checkoutProvider === "Gumroad" ? "Stripe" : deck.checkoutProvider,
   };
+}
+
+function withStripeCheckoutIfEnabled(deck: PricedDeck): PricedDeck {
+  if (deck.status !== "available") {
+    return applyPublicBuyCopy(deck);
+  }
+  if (deck.checkoutProvider === "App Store" || deck.checkoutProvider === "Lemon Squeezy") {
+    return deck;
+  }
+  const withUrl =
+    deck.checkoutProvider === "Stripe" && deck.checkoutUrl.startsWith("/api/stripe/")
+      ? deck
+      : {
+          ...deck,
+          checkoutUrl: resolveDeckCheckoutUrl(deck.slug, deck.checkoutUrl, `/decks/${deck.slug}`),
+          checkoutProvider: "Stripe" as CheckoutProvider,
+        };
+  return applyPublicBuyCopy(withUrl);
 }
 
 export function resolveDeckPriceForRender(deck: CatalogAvailableDeck): PricedDeck {

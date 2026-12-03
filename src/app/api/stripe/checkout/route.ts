@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 import { isStripePayments } from "@/lib/payments-provider";
 import { resolveRequestOrigin } from "@/lib/stripe/checkout-origin";
 import { isStripeConfigured, type StripeCheckoutKind } from "@/lib/stripe/config";
@@ -9,15 +9,22 @@ import {
   STRIPE_PENDING_CHECKOUT_SESSION_MAX_AGE,
 } from "@/lib/stripe/session-cookie";
 
-async function rememberPendingCheckoutSession(sessionId: string) {
-  const jar = await cookies();
-  jar.set(STRIPE_PENDING_CHECKOUT_SESSION_COOKIE, sessionId, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: STRIPE_PENDING_CHECKOUT_SESSION_MAX_AGE,
-  });
+const pendingCookieOptions = {
+  httpOnly: true,
+  sameSite: "lax" as const,
+  secure: process.env.NODE_ENV === "production",
+  path: "/",
+  maxAge: STRIPE_PENDING_CHECKOUT_SESSION_MAX_AGE,
+};
+
+function redirectToCheckout(sessionUrl: string, sessionId: string) {
+  const response = NextResponse.redirect(sessionUrl, 303);
+  try {
+    response.cookies.set(STRIPE_PENDING_CHECKOUT_SESSION_COOKIE, sessionId, pendingCookieOptions);
+  } catch (error) {
+    console.warn("[stripe/checkout] could not set pending session cookie", error);
+  }
+  return response;
 }
 
 export const dynamic = "force-dynamic";
@@ -61,8 +68,7 @@ export async function GET(request: Request) {
     if (!session.url) {
       return Response.json({ ok: false, message: "Stripe did not return a checkout URL." }, { status: 502 });
     }
-    await rememberPendingCheckoutSession(session.id);
-    return Response.redirect(session.url, 303);
+    return redirectToCheckout(session.url, session.id);
   } catch (error) {
     console.error("[stripe/checkout] create failed", error);
     return Response.json({ ok: false, message: "Could not start checkout." }, { status: 500 });
@@ -104,8 +110,16 @@ export async function POST(request: Request) {
       customerEmail,
       checkoutOrigin,
     });
-    await rememberPendingCheckoutSession(session.id);
-    return Response.json({ ok: true, url: session.url, sessionId: session.id });
+    const json = Response.json({ ok: true, url: session.url, sessionId: session.id });
+    try {
+      json.headers.append(
+        "Set-Cookie",
+        `${STRIPE_PENDING_CHECKOUT_SESSION_COOKIE}=${encodeURIComponent(session.id)}; Path=/; Max-Age=${STRIPE_PENDING_CHECKOUT_SESSION_MAX_AGE}; HttpOnly; SameSite=Lax${process.env.NODE_ENV === "production" ? "; Secure" : ""}`,
+      );
+    } catch {
+      /* non-fatal */
+    }
+    return json;
   } catch (error) {
     console.error("[stripe/checkout] post failed", error);
     return Response.json({ ok: false, message: "Could not start checkout." }, { status: 500 });

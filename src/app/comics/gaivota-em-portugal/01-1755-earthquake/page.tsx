@@ -71,7 +71,7 @@ export default function Ep01TerramotoPage() {
             Series hub
           </Link>
           <a className={btnSecondary} href={gaivotaSeries.gumroadCheckoutUrl} rel="noreferrer">
-            Ep.02 on Gumroad — $5
+            Ep.02 on Prep2Go — $5
           </a>
         </div>
 

@@ -33,8 +33,8 @@ function documentTitle(title: unknown): string {
   return "";
 }
 
-describe("deck page with the catalog key and sample cards", () => {
-  it("shows the sample cards and the old checkout while the flag is off", async () => {
+describe("deck page with catalog checkout and sample cards", () => {
+  it("shows the sample cards and Stripe checkout while the flag is off", async () => {
     const deck = getCatalogDeckBySlug("cfa-level-1-anki-deck");
     if (deck?.status !== "available") throw new Error("cfa deck missing");
     const html = await page("cfa-level-1-anki-deck");
@@ -44,16 +44,16 @@ describe("deck page with the catalog key and sample cards", () => {
       expect(html).toContain(card.imageUrl);
       expect(html).toContain(card.question);
     }
-    expect(html).toContain("instant download via Gumroad");
-    expect(html).not.toContain("Catalog key from the Gumroad receipt");
-    expect(html).not.toContain("/l/uniprep-deck");
+    expect(html).not.toContain("gumroad.com");
+    expect(html).not.toContain("catalog-key-");
+    expect(html).not.toContain("Download with key");
     expect(html).toContain("$19");
     const meta = await generateMetadata({ params: Promise.resolve({ slug: "cfa-level-1-anki-deck" }) });
     expect(documentTitle(meta.title)).toContain("$19");
     expect(documentTitle(meta.title)).not.toContain("$23");
   });
 
-  it("keeps those sample cards and adds the key form when the flag is on", async () => {
+  it("keeps sample cards and Stripe catalog checkout without a key form when the flag is on", async () => {
     const deck = getCatalogDeckBySlug("cfa-level-1-anki-deck");
     if (deck?.status !== "available") throw new Error("cfa deck missing");
     const images = deck.sampleCards.map((card) => card.imageUrl);
@@ -61,10 +61,11 @@ describe("deck page with the catalog key and sample cards", () => {
     const html = await page("cfa-level-1-anki-deck");
     expect(html).toContain('id="sample-cards"');
     for (const imageUrl of images) expect(html).toContain(imageUrl);
-    expect(html).toContain("https://pixidstudio.gumroad.com/l/uniprep-deck?wanted=true");
-    expect(html).toContain("one $23 key downloads every Anki deck and PDF on this site");
-    expect(html).toContain('id="catalog-key-cfa-level-1-anki-deck"');
-    expect(html).toContain("Download with key");
+    expect(html).toContain("kind=catalog_key");
+    expect(html).not.toContain("gumroad.com");
+    expect(html).not.toContain("catalog-key-");
+    expect(html).not.toContain("Download with key");
+    expect(html).toContain("instant download");
     expect(html).toContain("$23");
     const meta = await generateMetadata({ params: Promise.resolve({ slug: "cfa-level-1-anki-deck" }) });
     const title = documentTitle(meta.title);
@@ -74,14 +75,15 @@ describe("deck page with the catalog key and sample cards", () => {
     expect(meta.description).not.toContain("$19");
   });
 
-  it("puts the key on the formula PDF page without dropping its previews", async () => {
+  it("does not show a key form on the formula PDF page", async () => {
     process.env.CATALOG_KEY = "on";
     const deck = getCatalogDeckBySlug("cfa-level-1-formula-reference-2026");
     if (deck?.status !== "available") throw new Error("formula deck missing");
     const html = await page("cfa-level-1-formula-reference-2026");
     expect(html).toContain('id="sample-cards"');
-    expect(html).toContain('id="catalog-key-cfa-level-1-formula-reference-2026"');
+    expect(html).not.toContain("catalog-key-");
     for (const card of deck.sampleCards) expect(html).toContain(card.imageUrl);
-    expect(html).toContain("/l/uniprep-deck?wanted=true");
+    expect(html).toContain("kind=catalog_key");
+    expect(html).not.toContain("gumroad.com");
   });
 });

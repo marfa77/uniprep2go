@@ -7,7 +7,7 @@ import { withAiMetadata } from "@/lib/llm-meta";
 import { siteConfig } from "@/lib/site";
 
 const directAnswer =
-  "To import the CFA Level 1 Anki deck, download the .apkg file from your Gumroad receipt, open the Anki desktop app, choose File then Import, and select the .apkg file. The deck appears in your deck list and you can sync it to AnkiDroid or AnkiMobile through a free AnkiWeb account.";
+  "To import the CFA Level 1 Anki deck, download the .apkg from your checkout confirmation page on uniprep2go.study, open the Anki desktop app, choose File then Import, and select the .apkg file. The deck appears in your deck list and you can sync it to AnkiDroid or AnkiMobile through a free AnkiWeb account.";
 
 export const metadata: Metadata = withAiMetadata(
   {

@@ -296,17 +296,67 @@ export default async function MockExamPage({
         {showHeroAccessCta ? (
           <MockHeroAccessCta
             config={config}
-            deckCardCount={linkedDeckCardCount}
             deckPriceLabel={linkedDeckPriceLabel}
             hasQuestionBank={questions.length > 0}
             linkedCheckout={heroDeckHidden ? null : linkedCheckout}
             linkedDeck={heroDeckHidden ? undefined : linkedDeck}
             mockPassCheckoutUrl={mockCheckoutLinks.mockPassCheckoutUrl}
+            paywallEnabled={isMockPaywallEnabled()}
             useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
           />
         ) : null}
+
+        <OfficialSourceTrustStrip
+          className="mt-4 max-w-3xl"
+          compact
+          certifier={official.certifier}
+          verifyAtUrl={official.verifyAtUrl}
+        />
+
+        <MockHeadTermBlock config={config} />
+        <MockQuestionCountBlock config={config} />
+
+        {citizenshipGuide ? (
+          <>
+            {showHeroAccessCta ? null : (
+              <MockCitizenshipGuideCtaBar
+                guide={citizenshipGuide}
+                linkedCheckout={linkedCheckout}
+                linkedDeck={linkedDeck}
+                variant="top"
+              />
+            )}
+            <MockCitizenshipGuideFormatTable guide={citizenshipGuide} />
+          </>
+        ) : null}
+
+        {/* Start CTA above enrichment — conversion bottleneck is view→start, not SEO depth. */}
+        {accessState ? (
+          <MockExamClientLoader
+            accessState={accessState}
+            config={config}
+            mockPassCheckoutUrl={mockCheckoutLinks.mockPassCheckoutUrl}
+            useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
+            paywallEnabled={isMockPaywallEnabled()}
+            linkedCheckout={linkedCheckout}
+            linkedDeckShortName={linkedDeck?.shortName}
+            officialPass={officialPassLineFromFacts(examFactsProfile?.exam_facts)}
+            linkedDeckCardCount={linkedDeckCardCount}
+            linkedDeckPriceLabel={linkedDeckPriceLabel}
+            linkedDeckOffer={linkedDeckOffer}
+            packCheckout={packCheckout}
+            packShortName={pricedPassPack?.shortName}
+            packPriceLabel={packPriceLabel}
+            packSavingsNote={packMeta?.savingsNote}
+            companionCheckouts={companionCheckouts}
+            questions={questions}
+            runnable={runnable}
+          />
+        ) : null}
+        <MockStartCountNote slug={config.slug} />
+
         {answerBlock ? (
-          <p className="mt-4 max-w-3xl text-base leading-7 text-[#18140f]" data-llm="answer" id="mock-answer">
+          <p className="mt-8 max-w-3xl text-base leading-7 text-[#18140f]" data-llm="answer" id="mock-answer">
             {answerBlock}
           </p>
         ) : null}
@@ -402,55 +452,6 @@ export default async function MockExamPage({
             .
           </p>
         ) : null}
-
-        <OfficialSourceTrustStrip
-          className="mt-4 max-w-3xl"
-          compact
-          certifier={official.certifier}
-          verifyAtUrl={official.verifyAtUrl}
-        />
-
-        <MockHeadTermBlock config={config} />
-        <MockQuestionCountBlock config={config} />
-
-        {citizenshipGuide ? (
-          <>
-            {showHeroAccessCta ? null : (
-              <MockCitizenshipGuideCtaBar
-                guide={citizenshipGuide}
-                linkedCheckout={linkedCheckout}
-                linkedDeck={linkedDeck}
-                variant="top"
-              />
-            )}
-            <MockCitizenshipGuideFormatTable guide={citizenshipGuide} />
-          </>
-        ) : null}
-
-        {/* Start CTA above enrichment — conversion bottleneck is view→start, not SEO depth. */}
-        {accessState ? (
-          <MockExamClientLoader
-            accessState={accessState}
-            config={config}
-            mockPassCheckoutUrl={mockCheckoutLinks.mockPassCheckoutUrl}
-            useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
-            paywallEnabled={isMockPaywallEnabled()}
-            linkedCheckout={linkedCheckout}
-            linkedDeckShortName={linkedDeck?.shortName}
-            officialPass={officialPassLineFromFacts(examFactsProfile?.exam_facts)}
-            linkedDeckCardCount={linkedDeckCardCount}
-            linkedDeckPriceLabel={linkedDeckPriceLabel}
-            linkedDeckOffer={linkedDeckOffer}
-            packCheckout={packCheckout}
-            packShortName={pricedPassPack?.shortName}
-            packPriceLabel={packPriceLabel}
-            packSavingsNote={packMeta?.savingsNote}
-            companionCheckouts={companionCheckouts}
-            questions={questions}
-            runnable={runnable}
-          />
-        ) : null}
-        <MockStartCountNote slug={config.slug} />
 
         <MockExamSnapshot config={config} />
         <MockMissCohortPanel config={config} cohort={missCohort} />

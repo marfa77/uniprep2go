@@ -137,7 +137,8 @@ export async function GET(request: Request) {
     deckSlug: fulfilled.deckSlug,
     downloadToken,
     downloadPath,
-    activationKey: fulfilled.activationKey,
+    activationKey:
+      fulfilled.kind === "mock_pass" || fulfilled.kind === "bank_pass" ? fulfilled.activationKey : null,
     returnPath,
     mockPassUnlocked: fulfilled.kind === "mock_pass",
     bankPassUnlocked: fulfilled.kind === "bank_pass",

@@ -1,8 +1,10 @@
-import { BANK_PASS_CHECKOUT_URL } from "@/lib/mock-exams/bank-pass";
-import { MOCK_PASS_CHECKOUT_URL } from "@/lib/mock-exams/mock-pass";
-import { isStripePayments } from "@/lib/payments-provider";
-import { absoluteUrl } from "@/lib/site";
-import { stripeCheckoutStartPath } from "@/lib/stripe/checkout-url";
+import {
+  publicBankPassCheckoutPath,
+  publicMockPassCheckoutPath,
+  publicMockPassCheckoutUrl,
+  publicMockPassScopeLine,
+  publicSiteCheckoutFooterLine,
+} from "@/lib/public-buy-surfaces";
 
 /** Pass from the server into client components — never read PAYMENTS_PROVIDER in the browser. */
 export type ClientPaymentsCheckout = {
@@ -18,43 +20,24 @@ export type BankPassCheckoutLinks = ClientPaymentsCheckout & {
 };
 
 export function resolveMockExamCheckoutLinks(mockSlug: string): MockExamCheckoutLinks {
-  const useStripeCheckout = isStripePayments();
   const returnPath = `/mock-exams/${mockSlug}`;
   return {
-    useStripeCheckout,
-    mockPassCheckoutUrl: useStripeCheckout
-      ? stripeCheckoutStartPath({ kind: "mock_pass", returnPath })
-      : MOCK_PASS_CHECKOUT_URL,
+    useStripeCheckout: true,
+    mockPassCheckoutUrl: publicMockPassCheckoutPath(returnPath),
   };
 }
 
 export function resolveBankPassCheckoutLinks(examSlug: string): BankPassCheckoutLinks {
-  const useStripeCheckout = isStripePayments();
   const returnPath = `/mock-exams/${examSlug}/cards`;
   return {
-    useStripeCheckout,
-    bankPassCheckoutUrl: useStripeCheckout
-      ? stripeCheckoutStartPath({ kind: "bank_pass", returnPath })
-      : BANK_PASS_CHECKOUT_URL,
+    useStripeCheckout: true,
+    bankPassCheckoutUrl: publicBankPassCheckoutPath(returnPath),
   };
 }
 
 /** Canonical mock-pass money URL for JSON-LD / llms facts (absolute). */
-export function mockPassPublicCheckoutUrl(): string {
-  if (!isStripePayments()) {
-    return "https://pixidstudio.gumroad.com/l/uniprep-mock-pass";
-  }
-  return absoluteUrl(stripeCheckoutStartPath({ kind: "mock_pass", returnPath: "/mock-exams" }));
-}
+export const mockPassPublicCheckoutUrl = publicMockPassCheckoutUrl;
 
-export function mockPassLicenseScopeLine(): string {
-  return isStripePayments()
-    ? "Any UniPrep2Go mock, Exam or Learn mode; activation key from checkout works on any device"
-    : "Any UniPrep2Go mock, Exam or Learn mode; Gumroad license key works on any device";
-}
+export const mockPassLicenseScopeLine = publicMockPassScopeLine;
 
-export function siteCheckoutProvidersFooterLine(): string {
-  return isStripePayments()
-    ? "Stripe on uniprep2go.study for Mock Pass, Bank Pass, decks, and catalog checkout. Legacy Gumroad license keys still unlock."
-    : "Gumroad, Lemon Squeezy, and the Prep2Go Immigration App Store";
-}
+export const siteCheckoutProvidersFooterLine = publicSiteCheckoutFooterLine;

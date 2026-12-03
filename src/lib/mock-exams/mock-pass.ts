@@ -36,7 +36,7 @@ export const MOCK_ACCESS_SHORT = `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question dia
 /** Canonical access rule for landings, FAQs and LLM-visible docs. */
 export const MOCK_ACCESS_RULE =
   `Your first UniPrep2Go attempt is free: a ${FREE_DIAGNOSTIC_QUESTIONS}-question timed diagnostic on any exam (Exam or Learn mode, no signup) with the full topic report. ` +
-  `Full-length mocks and retakes run on a $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (Gumroad license key): unlimited attempts on any mock.`;
+  `Full-length mocks and retakes run on a $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (activation key from Stripe checkout): unlimited attempts on any mock.`;
 
 export function isUnlimitedMockPassBalance(remaining: number): boolean {
   return remaining >= UNLIMITED_MOCK_PASS_ATTEMPTS;
@@ -68,10 +68,17 @@ export function decideMockStart(input: {
   paywallEnabled: boolean;
   freeAttemptUsed: boolean;
   remaining: number;
+  /** Session cookie present (pass/status `hasPass`). */
+  hasPassSession?: boolean;
+  /** Attempts granted when the key was redeemed (`granted` from pass/status). */
+  granted?: number;
 }): MockStartDecision {
   if (!input.paywallEnabled) return "open";
   // A key already on this browser runs the full mock, even if the free diagnostic is unused.
   if (input.remaining > 0) return "paid";
+  if (input.hasPassSession && typeof input.granted === "number" && isUnlimitedMockPassBalance(input.granted)) {
+    return "paid";
+  }
   if (!input.freeAttemptUsed) return "free";
   return "paywall";
 }

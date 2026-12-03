@@ -13,7 +13,7 @@ const pagePath = "/comics/gaivota-em-portugal/08-estado-novo";
 const ep = gaivotaEpisodes.find((e) => e.id === "08-estado-novo")!;
 const checkout = ep.gumroadCheckoutUrl ?? gaivotaSeries.gumroadCheckoutUrl;
 const directAnswer =
-  "Gaivota em Portugal Episode 8 — Estado Novo (mid-20th century atmosphere): a paid noir Portuguese history comic PDF ($5 on Gumroad). Human-scale school and home under censorship — no graphic violence. History brief + 5-page story + 100-word PT→EN glossary. Episode 1 is free on this site.";
+  "Gaivota em Portugal Episode 8 — Estado Novo (mid-20th century atmosphere): a paid noir Portuguese history comic PDF ($5 on Prep2Go). Human-scale school and home under censorship — no graphic violence. History brief + 5-page story + 100-word PT→EN glossary. Episode 1 is free on this site.";
 
 export const metadata: Metadata = withAiMetadata(
   {
@@ -39,7 +39,7 @@ export default function Ep08Page() {
     <div className="min-h-screen bg-[#ebe4d8] text-[#0e0e0e]">
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 sm:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8b1f3d]">Ep.08 · $5 · Gumroad</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8b1f3d]">Ep.08 · $5 · paid PDF</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Estado Novo</h1>
         <p className="mt-2 text-base text-[#5c574e] sm:text-lg">Mid-20th century · human-scale</p>
         <figure className="mt-8">

@@ -23,24 +23,9 @@ describe("MockPassPaywall server props", () => {
     );
     expect(html).toContain("/api/stripe/checkout?kind=mock_pass");
     expect(html).not.toContain("gumroad.com");
-    expect(html).toContain("Have an activation key?");
+    expect(html).toContain("Have a key?");
+    expect(html).toContain("Get Mock Pass — $19 · lifetime");
+    expect(html).not.toContain("Stripe checkout");
   });
 
-  it("renders gumroad href when server passes gumroad links", () => {
-    const gumroad = "https://pixidstudio.gumroad.com/l/uniprep-mock-pass?wanted=true";
-    const html = renderToStaticMarkup(
-      <MockPassPaywall
-        bankCarouselHref={null}
-        deckSlug="cfa-level-1-anki-deck"
-        freeAttempt={null}
-        mockPassCheckoutUrl={gumroad}
-        mockSlug="cfa-level-1-readiness-check"
-        onRedeemed={noop}
-        passExhausted={false}
-        placement="landing"
-        useStripeCheckout={false}
-      />,
-    );
-    expect(html).toContain(gumroad);
-  });
 });

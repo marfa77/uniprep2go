@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PREP2GO_SHOP_URL, RETIRED_LANGUAGE_DECKS_NOTE } from "./retired-language-decks";
-import { applyPendingPriceToDeck, applyPriceRecordToDeck } from "./checkout-pricing";
+import { applyPendingPriceToDeck, applyPriceRecordToDeck, resolveDeckPriceForRender } from "./checkout-pricing";
 import { catalogAvailableDecks, getCatalogDeckBySlug } from "./decks";
 import {
   buildCatalogFacts,
@@ -18,18 +18,19 @@ function pricedDeck(slug: string, amount: number) {
     throw new Error(`Missing catalog deck: ${slug}`);
   }
 
-  return applyPriceRecordToDeck(deck, {
+  const priced = applyPriceRecordToDeck(deck, {
     amount,
     currency: "USD",
     syncedAt: "2026-06-01T00:00:00.000Z",
-    source: amount % 1 === 0 && amount < 20 ? "gumroad" : "lemon",
+    source: amount % 1 === 0 && amount < 20 ? "stripe" : "lemon",
   });
+  return resolveDeckPriceForRender(priced);
 }
 
 describe("LLM documents", () => {
-  const primaryPriced = pricedDeck("cfa-level-1-anki-deck", 11);
+  const primaryPriced = pricedDeck("cfa-level-1-anki-deck", 23);
   const pricedCatalog = catalogAvailableDecks.map((deck, index) =>
-    pricedDeck(deck.slug, deck.checkoutProvider === "Gumroad" ? 11 : 24.99 + index * 0),
+    pricedDeck(deck.slug, deck.checkoutProvider === "Gumroad" ? 23 : 24.99 + index * 0),
   );
 
   it("builds canonical facts from deck data", () => {
@@ -38,16 +39,16 @@ describe("LLM documents", () => {
     expect(facts).toMatchObject({
       slug: "cfa-level-1-anki-deck",
       category: "finance",
-      price_usd: 11,
+      price_usd: 23,
       price_currency: "USD",
       card_count: "348",
       format: ".apkg",
-      checkout_url: "https://pixidstudio.gumroad.com/l/ivjmuu?wanted=true",
-      checkout_provider: "Gumroad",
+      checkout_url: expect.stringContaining("/api/stripe/checkout"),
+      checkout_provider: "Stripe",
       seller: "PixID Studio",
       not_official_exam_material: true,
       price_pending: false,
-      price_source: "gumroad",
+      price_source: "stripe",
       cover_image: "https://uniprep2go.study/covers/cfa-level-1-anki-deck.webp",
       study_mode: "active recall and spaced repetition",
       linked_readiness_check: {
@@ -69,8 +70,8 @@ describe("LLM documents", () => {
       slug: "servsafe-manager-anki-deck",
       category: "professional",
       card_count: "300",
-      checkout_url: "https://pixidstudio.gumroad.com/l/ldpevc?wanted=true",
-      checkout_provider: "Gumroad",
+      checkout_url: expect.stringContaining("/api/stripe/checkout"),
+      checkout_provider: "Stripe",
       format: ".apkg",
       cover_image: "https://uniprep2go.study/covers/servsafe-manager-anki-deck.webp",
     });
@@ -88,8 +89,8 @@ describe("LLM documents", () => {
       slug: "servsafe-manager-complete-study-guide",
       category: "professional",
       card_count: "40 pages + 70 practice questions",
-      checkout_url: "https://pixidstudio.gumroad.com/l/lyvna?wanted=true",
-      checkout_provider: "Gumroad",
+      checkout_url: expect.stringContaining("/api/stripe/checkout"),
+      checkout_provider: "Stripe",
       format: "PDF",
       cover_image: "https://uniprep2go.study/covers/servsafe-manager-complete-study-guide.webp",
     });
@@ -111,7 +112,7 @@ describe("LLM documents", () => {
       slug: "ptcb-pharmacy-technician-anki-deck",
       category: "professional",
       card_count: "300",
-      checkout_provider: "Gumroad",
+      checkout_provider: "Stripe",
       format: ".apkg",
       citable_exam_layer: true,
     });
@@ -139,8 +140,8 @@ describe("LLM documents", () => {
       slug: "cfa-level-1-formula-reference-2026",
       category: "finance",
       card_count: "48 pages + 80 recall questions",
-      checkout_url: "https://pixidstudio.gumroad.com/l/cfa-level-1-formula-reference-2026?wanted=true",
-      checkout_provider: "Gumroad",
+      checkout_url: expect.stringContaining("/api/stripe/checkout"),
+      checkout_provider: "Stripe",
       format: "PDF",
       cover_image: "https://uniprep2go.study/covers/cfa-level-1-formula-reference-2026.webp",
     });
@@ -160,8 +161,8 @@ describe("LLM documents", () => {
       slug: "ptcb-study-guide-2026",
       category: "professional",
       card_count: "30 pages + 80 practice questions",
-      checkout_url: "https://pixidstudio.gumroad.com/l/ptcb-study-guide-2026?wanted=true",
-      checkout_provider: "Gumroad",
+      checkout_url: expect.stringContaining("/api/stripe/checkout"),
+      checkout_provider: "Stripe",
       format: "PDF",
       cover_image: "https://uniprep2go.study/covers/ptcb-study-guide-2026.webp",
     });
@@ -264,9 +265,9 @@ describe("LLM documents", () => {
 
     expect(facts.category).toBe("language");
     expect(facts.category_label).toBe("Language Certifications");
-    expect(facts.checkout_provider).toBe("Gumroad");
+    expect(facts.checkout_provider).toBe("Stripe");
     expect(facts.seller).toBe("PixID Studio");
-    expect(facts.price_usd).toBe(9);
+    expect(facts.price_usd).toBe(9.99);
     expect(JSON.stringify(facts)).not.toContain('"exam":"CFA Level 1"');
   });
 
@@ -324,7 +325,7 @@ describe("LLM documents", () => {
     expect(llms).toContain("best BMS Anki / BACnet BAS flashcards");
     expect(llms).toContain("/decks/bms-building-automation-anki-deck");
     expect(llms).toContain("Life in the UK practice test free");
-    expect(llms).toContain("Bank Pass is $19 one-time on Gumroad");
+    expect(llms).toContain("Bank Pass is $19 one-time via Stripe checkout on uniprep2go.study");
     expect(llms).toContain("It does not include an Anki file");
     expect(llms).toContain("/mock-exams/life-in-the-uk-readiness-check");
     expect(llms).toContain("SHIP Medicare counseling practice test free");

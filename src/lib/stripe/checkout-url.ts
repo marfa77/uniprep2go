@@ -1,8 +1,9 @@
-import { isCatalogKeyCheckoutUrl, isCatalogKeyEnabled } from "@/lib/catalog-key";
 import { getCatalogDeckBySlug } from "@/lib/decks";
-import { isStripePayments } from "@/lib/payments-provider";
-import { BANK_PASS_CHECKOUT_URL } from "@/lib/mock-exams/bank-pass";
-import { MOCK_PASS_CHECKOUT_URL } from "@/lib/mock-exams/mock-pass";
+import {
+  publicBankPassCheckoutPath,
+  publicDeckCheckoutPath,
+  publicMockPassCheckoutPath,
+} from "@/lib/public-buy-surfaces";
 import type { StripeCheckoutKind } from "./config";
 
 export function stripeCheckoutStartPath(input: {
@@ -16,25 +17,28 @@ export function stripeCheckoutStartPath(input: {
   return `/api/stripe/checkout?${params.toString()}`;
 }
 
-/** Checkout href for UI: Stripe starts on-site; Gumroad stays external. */
+/** Checkout href for UI — always on-site Stripe (legacy Gumroad URLs are not exposed). */
 export function resolveMockPassCheckoutUrl(returnPath?: string): string {
-  if (!isStripePayments()) return MOCK_PASS_CHECKOUT_URL;
-  return stripeCheckoutStartPath({ kind: "mock_pass", returnPath: returnPath ?? "/mock-exams" });
+  return publicMockPassCheckoutPath(returnPath ?? "/mock-exams");
 }
 
 export function resolveBankPassCheckoutUrl(returnPath?: string): string {
-  if (!isStripePayments()) return BANK_PASS_CHECKOUT_URL;
-  return stripeCheckoutStartPath({ kind: "bank_pass", returnPath: returnPath ?? "/mock-exams" });
+  return publicBankPassCheckoutPath(returnPath ?? "/mock-exams");
 }
 
-export function resolveDeckCheckoutUrl(deckSlug: string, gumroadUrl: string, returnPath?: string): string {
-  if (!isStripePayments()) return gumroadUrl;
+export function resolveDeckCheckoutUrl(deckSlug: string, _legacyUrl: string, returnPath?: string): string {
   const deck = getCatalogDeckBySlug(deckSlug);
-  const path = returnPath ?? `/decks/${deckSlug}`;
-  if (isCatalogKeyEnabled() && deck && isCatalogKeyCheckoutUrl(gumroadUrl)) {
-    return stripeCheckoutStartPath({ kind: "catalog_key", deckSlug, returnPath: path });
+  if (!deck) {
+    return stripeCheckoutStartPath({ kind: "deck", deckSlug, returnPath: returnPath ?? `/decks/${deckSlug}` });
   }
-  return stripeCheckoutStartPath({ kind: "deck", deckSlug, returnPath: path });
+  if (deck.checkoutProvider === "App Store" || deck.checkoutProvider === "Lemon Squeezy") {
+    return deck.checkoutUrl;
+  }
+  return publicDeckCheckoutPath({
+    slug: deckSlug,
+    checkoutUrl: deck.checkoutUrl,
+    checkoutProvider: deck.checkoutProvider,
+  });
 }
 
 export function isInternalStripeCheckoutHref(href: string): boolean {
