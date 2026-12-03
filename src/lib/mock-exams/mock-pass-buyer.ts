@@ -23,7 +23,7 @@ export const MOCK_ACCESS_SHORT = `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question dia
 /** Canonical access rule for landings, FAQs and LLM-visible docs. */
 export const MOCK_ACCESS_RULE =
   `Your first UniPrep2Go attempt is free: a ${FREE_DIAGNOSTIC_QUESTIONS}-question timed diagnostic on any exam (Exam or Learn mode, no signup) with the full topic report. ` +
-  `Full-length mocks and retakes run on a $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (activation key from Stripe checkout): unlimited attempts on any mock.`;
+  `Full-length mocks and retakes run on a $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (one-time purchase, secure card payment): unlimited attempts on any mock.`;
 
 export function isUnlimitedMockPassBalance(remaining: number): boolean {
   return remaining >= UNLIMITED_MOCK_PASS_ATTEMPTS;

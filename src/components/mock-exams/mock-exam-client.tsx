@@ -725,7 +725,7 @@ export function MockExamClient({
             ? "Unlimited access active."
             : `Mock Pass active: ${pass.remaining} attempt${pass.remaining === 1 ? "" : "s"} left.`
           : needsPaywall
-            ? "Free diagnostic used on this browser. Start opens checkout for full mocks."
+            ? "Free diagnostic used on this browser. Full mocks need Mock Pass."
             : null;
   const startButtonClass = (primary: boolean) =>
     primary
@@ -873,6 +873,11 @@ export function MockExamClient({
                   <Link className={deckButtonClass(false)} href={`/decks/${linkedCheckout.deckSlug}`}>
                     {linkedCheckout.ctaLabel}
                   </Link>
+                ) : null}
+                {paywallEnabled && mockPassCheckoutUrl && startDecision === "paywall" ? (
+                  <a className={deckButtonClass(false)} href={mockPassCheckoutUrl}>
+                    {mockPassCheckoutButtonLabel}
+                  </a>
                 ) : null}
               </div>
               {lengthAlternate ? (

@@ -2012,7 +2012,7 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
           },
           {
             question: `What do I get for $${MOCK_PASS_PRICE_USD}?`,
-            answer: `The ${MOCK_PASS_NAME}: unlimited full timed attempts on any ${siteConfig.name} mock, including the ${config.questionCount}-question ${config.shortTitle} session, in Exam or Learn mode. It is a one-time $${MOCK_PASS_PRICE_USD} purchase on uniprep2go.study (activation key) that works on any device — no subscription, no attempt counter. Every attempt ends with the full topic report and answer review.`,
+            answer: `The ${MOCK_PASS_NAME}: unlimited full timed attempts on any ${siteConfig.name} mock, including the ${config.questionCount}-question ${config.shortTitle} session, in Exam or Learn mode. It is a one-time $${MOCK_PASS_PRICE_USD} purchase on uniprep2go.study (secure card payment) that works on any device — no subscription, no attempt counter. Every attempt ends with the full topic report and answer review.`,
           },
         ]),
     {

@@ -1,5 +1,6 @@
 import type { ExamFactsFields } from "../exam-facts";
-import { MOCK_PASS_OFFER, isUnlimitedMockPassBalance } from "./mock-pass";
+import { isUnlimitedMockPassBalance } from "./mock-pass-buyer";
+import { mockPassCheckoutButtonLabel } from "./checkout-cta-labels";
 import type { MockReport } from "./types";
 
 /** Official pass line shown on the result screen; only concrete published thresholds qualify. */
@@ -180,7 +181,7 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
       ? `${fullMockVerb} the full ${fullQuestionCount}-question mock`
       : input.passRemaining > 0
         ? `${fullMockVerb} the full ${fullQuestionCount}-question mock · ${input.passRemaining} attempt${input.passRemaining === 1 ? "" : "s"} left`
-        : `${fullMockVerb} the full ${fullQuestionCount}-question mock · ${MOCK_PASS_OFFER}`;
+        : mockPassCheckoutButtonLabel;
 
   return {
     tone: pass ? "pass" : isFreeDiagnostic || report.verdict === "BORDERLINE RISK" ? "risk" : "fail",

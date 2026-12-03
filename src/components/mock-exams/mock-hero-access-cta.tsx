@@ -97,7 +97,24 @@ export function MockHeroAccessCta({
         <a className={btnPrimary} href="#start-mock">
           {primaryLabel}
         </a>
-        {actions.showCarousel ? (
+        {actions.showCarousel && paywallEnabled && !mockPassActive ? (
+          <>
+            <a
+              className={btnSecondary}
+              href={mockPassCheckoutUrl}
+              rel={useStripeCheckout ? undefined : "noopener noreferrer"}
+              target={useStripeCheckout ? undefined : "_blank"}
+            >
+              {mockPassCheckoutButtonLabel}
+            </a>
+            <Link
+              className="text-center text-sm font-medium text-[#1f3a5f] underline decoration-[#1f3a5f]/30 underline-offset-4 sm:self-center"
+              href={`/mock-exams/${config.slug}/cards`}
+            >
+              Flip the question bank
+            </Link>
+          </>
+        ) : actions.showCarousel ? (
           <Link className={btnSecondary} href={`/mock-exams/${config.slug}/cards`}>
             Flip the question bank
           </Link>

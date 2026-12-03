@@ -10,7 +10,7 @@ fi
 
 REF="${VERCEL_GIT_COMMIT_REF:-}"
 if [[ -n "$REF" && "$REF" != "main" && "$REF" != "master" ]]; then
-  if [[ "$REF" == cursor/stripe-* || "$REF" == cursor/remove-gumroad-* ]]; then
+  if [[ "$REF" == cursor/stripe-* || "$REF" == cursor/remove-gumroad-* || "$REF" == cursor/buyer-cta-* ]]; then
     echo "▶ Building — payments/checkout preview branch '$REF'"
     exit 1
   fi

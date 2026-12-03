@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FooterCredit } from "@/components/footer-credit";
+import { PUBLIC_DECK_PRICE_USD } from "@/lib/public-buy-surfaces";
 import { legalLinks, siteConfig } from "@/lib/site";
 import { siteCheckoutProvidersFooterLine } from "@/lib/payments-client-checkout";
 
@@ -14,7 +15,7 @@ export function SiteFooter() {
           Practice tests
         </Link>
         <Link className="hover:text-ink" href="/decks/cfa-level-1-anki-deck">
-          CFA Level 1 deck · $19
+          CFA Level 1 deck · ${PUBLIC_DECK_PRICE_USD}
         </Link>
         <Link className="hover:text-ink" href="/decks">
           Decks

@@ -1,5 +1,5 @@
-import { BANK_PASS_PRICE_USD } from "./bank-pass";
-import { MOCK_PASS_PRICE_USD } from "./mock-pass";
+import { BANK_PASS_PRICE_USD } from "./bank-pass-buyer";
+import { MOCK_PASS_PRICE_USD } from "./mock-pass-buyer";
 
 export const mockPassCheckoutButtonLabel = `Get Mock Pass — $${MOCK_PASS_PRICE_USD} · lifetime`;
 export const bankPassCheckoutButtonLabel = `Get Bank Pass — $${BANK_PASS_PRICE_USD} · lifetime`;

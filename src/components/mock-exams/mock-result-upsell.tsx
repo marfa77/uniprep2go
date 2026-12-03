@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { bankPassCheckoutButtonLabel, mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import type { ResultUpsell } from "@/lib/mock-exams/result-upsell";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import { trackMockEvent } from "./mock-analytics";
@@ -87,7 +88,7 @@ export function MockResultUpsell({
           rel="noopener"
           target="_blank"
         >
-          {upsell.mockCtaLabel}
+          {mockPassCheckoutButtonLabel}
         </a>
       );
     }
@@ -115,8 +116,8 @@ export function MockResultUpsell({
       <p className="mt-3 max-w-3xl text-base leading-7">
         {bankCarousel
           ? linkedCheckout
-            ? "Flip those topics in the question bank. The first nine cards are free, then Bank Pass is $19. The Anki file stays a separate purchase."
-            : "Flip those topics in the question bank. The first nine cards are free, then Bank Pass is $19."
+            ? `Flip those topics in the question bank — ${bankPassCheckoutButtonLabel}. The Anki file stays a separate purchase.`
+            : `Flip those topics in the question bank — ${bankPassCheckoutButtonLabel}.`
           : upsell.close}
       </p>
 
@@ -142,7 +143,7 @@ export function MockResultUpsell({
             </p>
             <p className="mt-2 flex-1 text-sm leading-6 text-[#4f493e]">
               {bankCarousel
-                ? "Nine cards are free, then the rest of every exam."
+                ? "Same stems as the timed mock, flipped by topic."
                 : (upsell.packNote ?? "Spaced recall on the same topic map — then retake when the gaps are closed.")}
             </p>
             {bankCarousel?.topicLine ? (
@@ -151,7 +152,7 @@ export function MockResultUpsell({
             <div className="mt-4 flex flex-col gap-2">
               {bankCarousel ? (
                 <Link className={bankBtn} href={bankCarousel.href}>
-                  {bankCarousel.unlocked ? "Continue the question bank" : "Flip the question bank — $19"}
+                  {bankCarousel.unlocked ? "Continue the question bank" : bankPassCheckoutButtonLabel}
                 </Link>
               ) : null}
               {studyPrimary && studyPrimaryLabel ? (

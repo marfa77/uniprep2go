@@ -60,7 +60,8 @@ describe("formula on the card the buyer sees", () => {
     if (!item) throw new Error("missing compounding item");
 
     const hidden = face(item, "Quantitative Methods", false);
-    expect(hidden).toContain("1 of 9 · free · 1 of 9 in this topic");
+    expect(hidden).toContain("1 of 9 · 1 of 9 in this topic");
+    expect(hidden).not.toContain("· free");
     expect(hidden).toContain("$10,000");
     expect(hidden).toContain("Show answer");
     expect(hidden).not.toContain("katex");
