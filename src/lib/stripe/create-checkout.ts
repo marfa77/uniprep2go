@@ -34,9 +34,11 @@ function checkoutSessionParams(input: {
               name:
                 input.kind === "mock_pass"
                   ? "UniPrep2Go Mock Pass"
-                  : input.kind === "catalog_key"
-                    ? "UniPrep2Go catalog — all decks & PDFs"
-                    : `UniPrep2Go deck: ${input.deckSlug ?? "download"}`,
+                  : input.kind === "bank_pass"
+                    ? "UniPrep2Go Bank Pass"
+                    : input.kind === "catalog_key"
+                      ? "UniPrep2Go catalog — all decks & PDFs"
+                      : `UniPrep2Go deck: ${input.deckSlug ?? "download"}`,
             },
           },
           quantity: 1,

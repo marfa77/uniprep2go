@@ -1,9 +1,10 @@
 import { CATALOG_KEY_PRICE_USD } from "@/lib/catalog-key";
+import { BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass";
 import { MOCK_PASS_PRICE_USD } from "@/lib/mock-exams/mock-pass";
 
 export const STRIPE_DECK_PRICE_USD = 23;
 
-export type StripeCheckoutKind = "mock_pass" | "deck" | "catalog_key";
+export type StripeCheckoutKind = "mock_pass" | "bank_pass" | "deck" | "catalog_key";
 
 export function stripePublicSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.VERCEL_URL?.trim();
@@ -41,6 +42,8 @@ export function stripePriceIdForKind(kind: StripeCheckoutKind): string | null {
   switch (kind) {
     case "mock_pass":
       return process.env.STRIPE_PRICE_MOCK_PASS?.trim() || null;
+    case "bank_pass":
+      return process.env.STRIPE_PRICE_BANK_PASS?.trim() || null;
     case "deck":
     case "catalog_key":
       return process.env.STRIPE_PRICE_DECK?.trim() || null;
@@ -53,6 +56,8 @@ export function stripeUnitAmountCents(kind: StripeCheckoutKind): number {
   switch (kind) {
     case "mock_pass":
       return MOCK_PASS_PRICE_USD * 100;
+    case "bank_pass":
+      return BANK_PASS_PRICE_USD * 100;
     case "deck":
     case "catalog_key":
       return CATALOG_KEY_PRICE_USD * 100;

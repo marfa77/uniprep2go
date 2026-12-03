@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { verifyBankPassLicense } from "./gumroad-bank-pass-license";
 import { MOCK_PASS_PRODUCT_ID } from "./mock-exams/mock-pass";
+import { resetStripeActivationMemoryForTests, storeStripeActivationKey } from "./stripe/activation-key";
+import { resetStripePurchaseMemoryForTests, writeStripePurchase } from "./stripe/fulfillment-store";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -32,6 +34,27 @@ describe("Bank Pass license", () => {
     const result = await verifyBankPassLicense("BANK-KEY-REFUNDED");
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.message).toMatch(/refunded or disputed/);
+  });
+
+  it("accepts a fulfilled Stripe Bank Pass activation key", async () => {
+    resetStripeActivationMemoryForTests();
+    resetStripePurchaseMemoryForTests();
+    const key = "UNIPREP-BANK-AAA-BBB";
+    await storeStripeActivationKey({ licenseKey: key, sessionId: "cs_test_bank", kind: "bank_pass" });
+    await writeStripePurchase({
+      sessionId: "cs_test_bank",
+      kind: "bank_pass",
+      email: null,
+      deckSlug: null,
+      paymentStatus: "paid",
+      fulfilledAt: new Date().toISOString(),
+      activationKey: key,
+    });
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await verifyBankPassLicense(key);
+    expect(result.ok).toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("accepts an internal Bank Pass key without calling Gumroad", async () => {

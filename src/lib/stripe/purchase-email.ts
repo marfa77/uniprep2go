@@ -87,6 +87,27 @@ export async function sendStripeCatalogPurchaseEmail(input: {
   }
 }
 
+export async function sendStripeBankPassEmail(input: {
+  email: string;
+  sessionId: string;
+  checkoutOrigin?: string | null;
+  activationKey: string;
+}): Promise<void> {
+  const site = (input.checkoutOrigin?.trim() || stripePublicSiteUrl()).replace(/\/$/, "");
+  const completePage = orderPageUrl(input.sessionId, site);
+
+  const html = `
+    <p>Your UniPrep2Go Bank Pass unlocks the question-bank carousel on every live mock.</p>
+    <p><strong>Order page</strong>: <a href="${completePage}">${completePage}</a></p>
+    <p><strong>Activation key</strong> (paste on any mock carousel paywall): <code>${input.activationKey}</code></p>
+  `;
+
+  const sent = await sendHtmlEmail({ to: input.email, subject: "Your UniPrep2Go Bank Pass is ready", html });
+  if (!sent && process.env.NODE_ENV !== "production") {
+    console.info("[stripe] bank pass email skipped", completePage, input.activationKey);
+  }
+}
+
 export async function sendStripeMockPassEmail(input: {
   email: string;
   sessionId: string;

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BANK_PASS_CHECKOUT_URL, BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass";
+import { BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass";
+import { isStripePayments } from "@/lib/payments-provider";
+import { resolveBankPassCheckoutUrl } from "@/lib/stripe/checkout-url";
 import type { PublicCarouselCard } from "@/lib/mock-exams/bank-carousel";
 import { isFormulaTable, FormulaContent } from "@/lib/mock-exams/formula-content";
 import { formulaBelongsOnFront } from "@/lib/mock-exams/formula-placement";
@@ -150,6 +152,10 @@ export function QuestionCardFace({
   );
 }
 
+function bankPassCheckoutHref(examSlug: string): string {
+  return resolveBankPassCheckoutUrl(`/mock-exams/${examSlug}/cards`);
+}
+
 export function BankPassWall({
   deckForSale,
   deckSlug,
@@ -171,6 +177,8 @@ export function BankPassWall({
   onUnlock: () => void;
   onBack: () => void;
 }) {
+  const checkoutHref = bankPassCheckoutHref(examSlug);
+  const stripeCheckout = isStripePayments();
   return (
     <section className="mt-5 rounded-3xl border border-[#1F3A5F]/20 bg-[#fffaf0] p-6 shadow-sm sm:p-8">
       <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[#1F3A5F]">Bank Pass</p>
@@ -185,26 +193,28 @@ export function BankPassWall({
       ) : null}
       <a
         className={`${navyBtn} mt-6 w-full`}
-        href={BANK_PASS_CHECKOUT_URL}
+        href={checkoutHref}
         onClick={() =>
           trackMockEvent({
             name: "bank_pass_checkout_click",
             deckSlug,
             mockSlug: examSlug,
             source: `mock:${examSlug}:bank-pass:checkout`,
-            destinationUrl: BANK_PASS_CHECKOUT_URL,
+            destinationUrl: checkoutHref,
           })
         }
-        rel="noopener noreferrer"
-        target="_blank"
+        rel={stripeCheckout ? undefined : "noopener noreferrer"}
+        target={stripeCheckout ? undefined : "_blank"}
       >
         Get Bank Pass — ${BANK_PASS_PRICE_USD}
       </a>
       <p className="mt-3 text-xs leading-5 text-[#5f5749]">
-        Your license key appears on the Gumroad receipt and in the email. Paste it here — this page stays open.
+        {stripeCheckout
+          ? "After checkout you return here with an activation key on the order page. Paste it below — this carousel stays open."
+          : "Your license key appears on the Gumroad receipt and in the email. Paste it here — this page stays open."}
       </p>
       <label className="mt-4 block text-sm font-medium text-[#18140f]" htmlFor="bank-pass-key">
-        Have a key? Paste your Gumroad license key
+        {stripeCheckout ? "Have a key? Paste your activation key" : "Have a key? Paste your Gumroad license key"}
       </label>
       <div className="mt-2 flex flex-col gap-2 sm:flex-row">
         <input
@@ -267,6 +277,8 @@ export function BankCarousel({
   const [keyError, setKeyError] = useState<string | null>(null);
   const [keyBusy, setKeyBusy] = useState(false);
   const [handoffTopics, setHandoffTopics] = useState<string[]>([]);
+  const bankPassCheckoutUrl = useMemo(() => bankPassCheckoutHref(examSlug), [examSlug]);
+  const stripeCheckout = isStripePayments();
 
   const load = useCallback(
     async (offset: number, focus: string | null, replace: boolean) => {
@@ -483,9 +495,9 @@ export function BankCarousel({
                 {" · "}
                 <a
                   className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
-                  href={BANK_PASS_CHECKOUT_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
+                  href={bankPassCheckoutUrl}
+                  rel={stripeCheckout ? undefined : "noopener noreferrer"}
+                  target={stripeCheckout ? undefined : "_blank"}
                 >
                   9 free · Bank Pass ${BANK_PASS_PRICE_USD}
                 </a>
@@ -512,9 +524,9 @@ export function BankCarousel({
             {bankSize} questions. The first nine are free.{" "}
             <a
               className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
-              href={BANK_PASS_CHECKOUT_URL}
-              rel="noopener noreferrer"
-              target="_blank"
+              href={bankPassCheckoutUrl}
+              rel={stripeCheckout ? undefined : "noopener noreferrer"}
+              target={stripeCheckout ? undefined : "_blank"}
             >
               Bank Pass is ${BANK_PASS_PRICE_USD}
             </a>{" "}

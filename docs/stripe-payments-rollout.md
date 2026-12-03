@@ -11,6 +11,7 @@ Create these in the Stripe account above. Record only price IDs in Vercel env �
 | Product (name) | Type | Unit price (USD) | Suggested price lookup env var |
 | --- | --- | --- | --- |
 | UniPrep2Go Mock Pass | One-time | $19 | `STRIPE_PRICE_MOCK_PASS` |
+| UniPrep2Go Bank Pass | One-time | $19 | `STRIPE_PRICE_BANK_PASS` |
 | UniPrep2Go Anki Deck / PDF | One-time | $23 | `STRIPE_PRICE_DECK` |
 | UniPrep2Go Catalog (all decks & PDFs) | One-time | $23 | Reuse `STRIPE_PRICE_DECK` (metadata `kind=catalog_key`) |
 
@@ -34,6 +35,7 @@ On preview deployments, add a second endpoint (or Stripe CLI forward) pointing a
 | `STRIPE_SECRET_KEY` | Server-side Stripe API |
 | `STRIPE_WEBHOOK_SECRET` | Webhook signature verification |
 | `STRIPE_PRICE_MOCK_PASS` | Price ID for $19 Mock Pass |
+| `STRIPE_PRICE_BANK_PASS` | Price ID for $19 Bank Pass (question-bank carousel) |
 | `STRIPE_PRICE_DECK` | Price ID for $23 deck / catalog |
 | `STRIPE_DOWNLOAD_SECRET` | HMAC for short-lived download tokens (falls back to `MOCK_PASS_SECRET`) |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob — private `skus/{slug}.{ext}` objects |
@@ -47,6 +49,7 @@ Existing Gumroad vars stay for rollback (`GUMROAD_*`, license redeem routes).
 ## Fulfillment behavior
 
 - **Mock Pass**: fulfillment issues `UNIPREP-MOCK-…` activation key + unlimited pass (Redis) + httpOnly cookie on `/checkout/complete`. Key works in the existing Mock Pass redeem form (Gumroad keys still work).
+- **Bank Pass**: fulfillment issues `UNIPREP-BANK-…` activation key + `bankpass:meta` entitlement + Bank Pass httpOnly cookie on `/checkout/complete`. Key works in `/api/mock-exams/bank-pass/redeem` (Gumroad keys still work). Carousel buy CTAs use `/api/stripe/checkout?kind=bank_pass` when `PAYMENTS_PROVIDER=stripe`.
 - **Deck** (`kind=deck`): signed 15-minute download token → same-origin `GET /api/stripe/download?token=…` streams from Blob; order page shows the link and auto-starts download.
 - **Catalog** (`kind=catalog_key`): `UNIPREP-CAT-…` activation key + catalog cookie; legacy internal ref `stripe:{sessionId}` still verifies. Deck file download uses `/api/catalog-key/download` when checkout started from a deck page.
 

@@ -1,6 +1,7 @@
 import { isCatalogKeyCheckoutUrl, isCatalogKeyEnabled } from "@/lib/catalog-key";
 import { getCatalogDeckBySlug } from "@/lib/decks";
 import { isStripePayments } from "@/lib/payments-provider";
+import { BANK_PASS_CHECKOUT_URL } from "@/lib/mock-exams/bank-pass";
 import { MOCK_PASS_CHECKOUT_URL } from "@/lib/mock-exams/mock-pass";
 import type { StripeCheckoutKind } from "./config";
 
@@ -19,6 +20,11 @@ export function stripeCheckoutStartPath(input: {
 export function resolveMockPassCheckoutUrl(returnPath?: string): string {
   if (!isStripePayments()) return MOCK_PASS_CHECKOUT_URL;
   return stripeCheckoutStartPath({ kind: "mock_pass", returnPath: returnPath ?? "/mock-exams" });
+}
+
+export function resolveBankPassCheckoutUrl(returnPath?: string): string {
+  if (!isStripePayments()) return BANK_PASS_CHECKOUT_URL;
+  return stripeCheckoutStartPath({ kind: "bank_pass", returnPath: returnPath ?? "/mock-exams" });
 }
 
 export function resolveDeckCheckoutUrl(deckSlug: string, gumroadUrl: string, returnPath?: string): string {

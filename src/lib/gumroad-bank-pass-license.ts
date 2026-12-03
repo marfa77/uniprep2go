@@ -1,5 +1,6 @@
 import { bankPassProductId } from "@/lib/mock-exams/bank-pass";
 import { hashBankPassKey, unlimitedBankPassHashes } from "@/lib/bank-pass-store";
+import { isValidStripeActivationKey } from "@/lib/stripe/activation-key";
 
 export type BankPassVerifyResult =
   | { ok: true; email: string | null; saleId: string | null; test: boolean }
@@ -48,6 +49,17 @@ export async function verifyBankPassLicense(licenseKey: string): Promise<BankPas
 
   if (unlimitedBankPassHashes().has(hashBankPassKey(trimmed))) {
     return { ok: true, email: null, saleId: "internal", test: true };
+  }
+
+  if (/^uniprep-bank-/i.test(trimmed)) {
+    const stripeOk = await isValidStripeActivationKey(trimmed, "bank_pass");
+    if (stripeOk) {
+      return { ok: true, email: null, saleId: "stripe", test: false };
+    }
+    return {
+      ok: false,
+      message: "That Stripe activation key is not valid. Use the key shown on your order page after checkout.",
+    };
   }
 
   const productId = bankPassProductId();

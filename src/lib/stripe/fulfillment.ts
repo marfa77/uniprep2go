@@ -2,6 +2,7 @@ import type Stripe from "stripe";
 import { hashMockPassKey } from "@/lib/gumroad-mock-pass-license";
 import { getCatalogDeckBySlug } from "@/lib/decks";
 import { catalogKeyDownloadExtension, isCatalogKeyFileSku } from "@/lib/catalog-key";
+import { hashBankPassKey, rememberBankPass } from "@/lib/bank-pass-store";
 import { redeemMockPass } from "@/lib/mock-pass-store";
 import { UNLIMITED_MOCK_PASS_ATTEMPTS } from "@/lib/mock-exams/mock-pass";
 import type { StripeCheckoutKind } from "./config";
@@ -18,6 +19,7 @@ import {
 } from "./fulfillment-store";
 import { issueStripeDownloadToken } from "./download-token";
 import {
+  sendStripeBankPassEmail,
   sendStripeCatalogPurchaseEmail,
   sendStripeDeckPurchaseEmail,
   sendStripeMockPassEmail,
@@ -27,7 +29,7 @@ const PAID_STATUSES = new Set(["paid", "no_payment_required"]);
 
 export function parseCheckoutKind(raw: unknown): StripeCheckoutKind | null {
   const value = typeof raw === "string" ? raw.trim() : "";
-  if (value === "mock_pass" || value === "deck" || value === "catalog_key") return value;
+  if (value === "mock_pass" || value === "bank_pass" || value === "deck" || value === "catalog_key") return value;
   return null;
 }
 
@@ -48,6 +50,7 @@ export type FulfillCheckoutResult =
       deckSlug: string | null;
       downloadToken: string | null;
       mockPassLicenseHash: string | null;
+      bankPassLicenseHash: string | null;
       catalogLicenseKey: string | null;
       activationKey: string | null;
       email: string | null;
@@ -61,6 +64,11 @@ function mockPassHash(record: StripePurchaseRecord): string {
 
 function catalogKeyForRecord(record: StripePurchaseRecord): string {
   return record.activationKey ?? stripeCatalogLicenseKey(record.sessionId);
+}
+
+function bankPassHash(record: StripePurchaseRecord): string | null {
+  if (record.kind !== "bank_pass") return null;
+  return record.activationKey ? hashBankPassKey(record.activationKey) : null;
 }
 
 async function issueDeckDownloadToken(
@@ -86,6 +94,7 @@ async function resultFromExistingPurchase(
     deckSlug: record.deckSlug,
     downloadToken,
     mockPassLicenseHash: record.kind === "mock_pass" ? mockPassHash(record) : null,
+    bankPassLicenseHash: bankPassHash(record),
     catalogLicenseKey: record.kind === "catalog_key" ? catalogKeyForRecord(record) : null,
     activationKey: record.activationKey ?? null,
     email: record.email,
@@ -121,6 +130,7 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
   let activationKey: string | null = null;
   let downloadToken: string | null = null;
   let mockPassLicenseHash: string | null = null;
+  let bankPassLicenseHash: string | null = null;
   let catalogLicenseKey: string | null = null;
 
   if (kind === "mock_pass") {
@@ -135,6 +145,18 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
     });
     if (email) {
       await sendStripeMockPassEmail({ email, sessionId, checkoutOrigin, activationKey });
+    }
+  } else if (kind === "bank_pass") {
+    activationKey = formatStripeActivationKey("BANK");
+    bankPassLicenseHash = hashBankPassKey(activationKey);
+    await storeStripeActivationKey({ licenseKey: activationKey, sessionId, kind: "bank_pass" });
+    await rememberBankPass({
+      licenseHash: bankPassLicenseHash,
+      email,
+      saleId: sessionId,
+    });
+    if (email) {
+      await sendStripeBankPassEmail({ email, sessionId, checkoutOrigin, activationKey });
     }
   } else if (kind === "catalog_key") {
     activationKey = formatStripeActivationKey("CAT");
@@ -192,6 +214,7 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
     deckSlug,
     downloadToken,
     mockPassLicenseHash,
+    bankPassLicenseHash,
     catalogLicenseKey,
     activationKey,
     email,

@@ -5,6 +5,7 @@ import { fulfillCheckoutSession, isCheckoutSessionPaid } from "@/lib/stripe/fulf
 import { issueStripeDownloadToken } from "@/lib/stripe/download-token";
 import { CATALOG_KEY_COOKIE, CATALOG_KEY_COOKIE_MAX_AGE } from "@/lib/catalog-key";
 import { signCatalogKeySession } from "@/lib/catalog-key-token";
+import { BANK_PASS_COOKIE, BANK_PASS_COOKIE_MAX_AGE, signBankPassSession } from "@/lib/bank-pass-token";
 import { MOCK_PASS_COOKIE, MOCK_PASS_COOKIE_MAX_AGE, signMockPassSession } from "@/lib/mock-pass-token";
 import { isStripePayments } from "@/lib/payments-provider";
 import { hashMockPassKey } from "@/lib/gumroad-mock-pass-license";
@@ -79,6 +80,19 @@ export async function GET(request: Request) {
     }
   }
 
+  if (fulfilled.kind === "bank_pass" && fulfilled.bankPassLicenseHash) {
+    const bankToken = signBankPassSession(fulfilled.bankPassLicenseHash);
+    if (bankToken) {
+      jar.set(BANK_PASS_COOKIE, bankToken, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: BANK_PASS_COOKIE_MAX_AGE,
+      });
+    }
+  }
+
   if (fulfilled.kind === "catalog_key" && fulfilled.catalogLicenseKey) {
     const catalogToken = signCatalogKeySession(fulfilled.catalogLicenseKey);
     if (catalogToken) {
@@ -107,7 +121,7 @@ export async function GET(request: Request) {
   const returnPath =
     typeof session.metadata?.return_path === "string" && session.metadata.return_path.startsWith("/")
       ? session.metadata.return_path
-      : fulfilled.kind === "mock_pass"
+      : fulfilled.kind === "mock_pass" || fulfilled.kind === "bank_pass"
         ? "/mock-exams"
         : fulfilled.deckSlug
           ? `/decks/${fulfilled.deckSlug}`
@@ -126,6 +140,7 @@ export async function GET(request: Request) {
     activationKey: fulfilled.activationKey,
     returnPath,
     mockPassUnlocked: fulfilled.kind === "mock_pass",
+    bankPassUnlocked: fulfilled.kind === "bank_pass",
     catalogUnlocked: fulfilled.kind === "catalog_key",
     licenseHash:
       fulfilled.kind === "mock_pass" && fulfilled.activationKey

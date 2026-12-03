@@ -167,6 +167,11 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
           Your Mock Pass is active on this browser. Copy the activation key below for other devices, or paste it on any
           mock paywall.
         </p>
+      ) : state.kind === "bank_pass" ? (
+        <p className="text-sm leading-6 text-[#4f493e]">
+          Your Bank Pass is active on this browser. Copy the activation key below, or paste it on any question-bank
+          carousel paywall. Return to the carousel tab you had open or use the link below.
+        </p>
       ) : state.kind === "catalog_key" ? (
         <p className="text-sm leading-6 text-[#4f493e]">
           Your catalog purchase unlocks every Anki deck and PDF on this browser. Use the catalog activation key below on
@@ -182,7 +187,13 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
       {state.activationKey ? (
         <ActivationKeyBlock
           activationKey={state.activationKey}
-          label={state.kind === "mock_pass" ? "Mock Pass activation key" : "Catalog activation key"}
+          label={
+            state.kind === "mock_pass"
+              ? "Mock Pass activation key"
+              : state.kind === "bank_pass"
+                ? "Bank Pass activation key"
+                : "Catalog activation key"
+          }
         />
       ) : null}
 
@@ -200,6 +211,10 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
         {state.kind === "mock_pass" ? (
           <Link className={btnPrimary} href={state.returnPath || "/mock-exams"}>
             Open mock exams
+          </Link>
+        ) : state.kind === "bank_pass" ? (
+          <Link className={btnPrimary} href={state.returnPath || "/mock-exams"}>
+            Back to question bank
           </Link>
         ) : (
           <Link className={btnSecondary} href={state.returnPath || "/decks"}>

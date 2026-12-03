@@ -5,7 +5,9 @@ import {
   isCheckoutSessionPaid,
   mockPassLicenseHashFromStripeSession,
 } from "./fulfillment";
+import { resetBankPassMemoryForTests } from "@/lib/bank-pass-store";
 import { resetMockPassMemoryForTests } from "@/lib/mock-pass-store";
+import { resetStripeActivationMemoryForTests } from "./activation-key";
 import { resetStripePurchaseMemoryForTests } from "./fulfillment-store";
 import { resetStripeDownloadMemoryForTests } from "./download-token";
 
@@ -21,6 +23,8 @@ function session(partial: Partial<Stripe.Checkout.Session>): Stripe.Checkout.Ses
 
 beforeEach(() => {
   resetMockPassMemoryForTests();
+  resetBankPassMemoryForTests();
+  resetStripeActivationMemoryForTests();
   resetStripePurchaseMemoryForTests();
   resetStripeDownloadMemoryForTests();
   process.env.MOCK_PASS_SECRET = "test-secret";
@@ -46,6 +50,15 @@ describe("stripe fulfillment", () => {
     expect(second.ok).toBe(true);
     if (!second.ok) return;
     expect(second.alreadyFulfilled).toBe(true);
+  });
+
+  it("fulfills bank pass with activation key", async () => {
+    const first = await fulfillCheckoutSession(session({ metadata: { kind: "bank_pass" } }));
+    expect(first.ok).toBe(true);
+    if (!first.ok) return;
+    expect(first.kind).toBe("bank_pass");
+    expect(first.activationKey).toMatch(/^UNIPREP-BANK-/);
+    expect(first.bankPassLicenseHash).toHaveLength(64);
   });
 
   it("derives stable mock pass license hash", () => {
