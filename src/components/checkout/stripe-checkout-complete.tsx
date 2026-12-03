@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 type CompleteState =
@@ -83,6 +84,9 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
           mockPassUnlocked: Boolean(data.mockPassUnlocked),
           catalogUnlocked: Boolean(data.catalogUnlocked),
         });
+        if (data.kind === "mock_pass" || data.kind === "bank_pass") {
+          notifyProductAccessRefresh();
+        }
       } catch {
         if (!cancelled) setState({ status: "error", message: "Network error. Refresh this page to try again." });
       }
@@ -174,8 +178,8 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
         </p>
       ) : state.kind === "catalog_key" ? (
         <p className="text-sm leading-6 text-[#4f493e]">
-          Your catalog purchase unlocks every Anki deck and PDF on this browser. Use the catalog activation key below on
-          any deck page; your file download starts in a moment when you checked out from a deck page.
+          Payment confirmed. Your file download starts in a moment. This purchase unlocks every Anki deck and PDF on this
+          browser — open any deck page to download again.
         </p>
       ) : (
         <p className="text-sm leading-6 text-[#4f493e]">
@@ -184,16 +188,10 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
         </p>
       )}
 
-      {state.activationKey ? (
+      {state.activationKey && (state.kind === "mock_pass" || state.kind === "bank_pass") ? (
         <ActivationKeyBlock
           activationKey={state.activationKey}
-          label={
-            state.kind === "mock_pass"
-              ? "Mock Pass activation key"
-              : state.kind === "bank_pass"
-                ? "Bank Pass activation key"
-                : "Catalog activation key"
-          }
+          label={state.kind === "mock_pass" ? "Mock Pass activation key" : "Bank Pass activation key"}
         />
       ) : null}
 

@@ -842,8 +842,8 @@ describe("llm visibility", () => {
     expect(String(facts.access_mode)).not.toContain("demand");
     expect(String(facts.pricing_note).toLowerCase()).toContain("buy");
     expect(String(facts.pricing_note).toLowerCase()).not.toContain("validate demand");
-    expect(facts.linked_deck_checkout_url).toContain("gumroad.com");
-    expect(facts.funnel.linked_deck_checkout_url).toContain("gumroad.com");
+    expect(facts.linked_deck_checkout_url).toContain("/api/stripe/checkout");
+    expect(facts.funnel.linked_deck_checkout_url).toContain("/api/stripe/checkout");
     expect(facts.report_features).toContain("weighted topic diagnosis");
     expect(String(facts.question_source).length).toBeGreaterThan(20);
 
@@ -861,7 +861,7 @@ describe("llm visibility", () => {
 
     const faqs = buildMockExamFaqs(config!);
     const reportFaq = faqs.find((faq) => faq.question.includes("What does the report show"));
-    expect(reportFaq?.answer.toLowerCase()).toContain("gumroad");
+    expect(reportFaq?.answer.toLowerCase()).toContain("uniprep2go.study");
     expect(reportFaq?.answer.toLowerCase()).not.toContain("waitlist or deck when available");
   });
 
@@ -922,7 +922,7 @@ describe("llm visibility", () => {
       "BreadcrumbList",
     ]);
     expect(graph.some((node) => node["@type"] === "Course")).toBe(false);
-    expect(buildMockSeoDescription(config!)).toContain("60 questions, 90 minutes");
+    expect(buildMockSeoDescription(config!)).toContain("then 60 in 90 minutes");
     expect(breadcrumb).toMatchObject({
       itemListElement: expect.arrayContaining([
         expect.objectContaining({ position: 1, name: "Home" }),

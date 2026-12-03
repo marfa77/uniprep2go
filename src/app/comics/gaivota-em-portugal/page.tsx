@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 const directAnswer =
-  "Gaivota em Portugal is a free-to-start noir comic series about Portuguese history. Episode 1 (1755 Lisbon Earthquake) is free to read on this site. Later episodes cost $5 each on Gumroad. Each issue: history brief, 5-page artistic comic, 100 Portuguese words with English glossary.";
+  "Gaivota em Portugal is a free-to-start noir comic series about Portuguese history. Episode 1 (1755 Lisbon Earthquake) is free to read on this site. Later episodes cost $5 each on Prep2Go. Each issue: history brief, 5-page artistic comic, 100 Portuguese words with English glossary.";
 
 export const metadata: Metadata = withAiMetadata(
   {
@@ -104,7 +104,7 @@ export default function GaivotaHubPage() {
           <p className="mt-4 text-base leading-8 text-[#3a342c]">
             Every Gaivota issue is built for European Portuguese learners: a short English history
             brief, a five-page noir comic, and a 100-word PT→EN glossary. Episode 1 is free on this
-            site so you can test the format before buying later PDFs on Gumroad ($5 each). Use the
+            site so you can test the format before buying later PDFs on Prep2Go ($5 each). Use the
             comics for cultural context beside CIPLE / CAPLE Anki vocabulary — not as a substitute
             for official CAPLE exams.
           </p>

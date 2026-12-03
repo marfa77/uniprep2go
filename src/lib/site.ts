@@ -25,7 +25,7 @@ export const siteConfig = {
   partnerDeckInquiry: {
     title: "Sell your Anki deck on UniPrep",
     summary:
-      "Bring any Anki deck that clears quality review — UniPrep handles the rest: we build a free timed mock from your bank, publish deck + mock with SEO and LLM/GEO citation pages, sell on UniPrep/Gumroad at a price we agree with you, ping sales and funnel stats to your Telegram, and pay 70% of net (after Gumroad fees) monthly bank-to-bank once your accrued share hits $100.",
+      "Bring any Anki deck that clears quality review — UniPrep handles the rest: we build a free timed mock from your bank, publish deck + mock with SEO and LLM/GEO citation pages, sell via Stripe checkout on uniprep2go.study at a price we agree with you, ping sales and funnel stats to your Telegram, and pay 70% of net (after payment processing fees) monthly bank-to-bank once your accrued share hits $100.",
     instructions:
       "Email support@uniprep2go.study with topic/exam, card count, sample cards or a private .apkg, proof of rights, payout country, Telegram for stats, and your price ask. Any subject is welcome if quality passes; you do not build the mock — we do. No upload portal or author web dashboard — email intake only.",
     mailtoSubject: "Partner Anki deck submission",
@@ -35,10 +35,10 @@ export const siteConfig = {
     statsChannel: "Telegram",
     intentPath: "/sell-anki-deck",
   },
-  checkoutProviders: "Gumroad, Lemon Squeezy, and the Prep2Go Immigration App Store",
+  checkoutProviders: "Stripe on uniprep2go.study, Lemon Squeezy, and the Prep2Go Immigration App Store",
   checkoutSellers: "PixID Studio and Prep2Go",
   gumroadStoreUrl: "https://pixidstudio.gumroad.com",
-  starterDeckUrl: "https://pixidstudio.gumroad.com/l/ldpevc?wanted=true",
+  starterDeckUrl: "https://uniprep2go.study/api/stripe/checkout?kind=deck&deckSlug=sie-exam-anki-deck&returnPath=%2Fdecks%2Fsie-exam-anki-deck",
   lemonSqueezyStoreUrl: "https://prep2go.lemonsqueezy.com",
   googleAnalyticsId: "G-NDF8PVD7N3",
   ahrefsAnalyticsKey: "X11yI8gl/4QXmr55ol2GlA",

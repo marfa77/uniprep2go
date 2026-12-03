@@ -62,7 +62,7 @@ export const intentPages: IntentPage[] = [
     proofPoints: [
       "444 high-yield FRM Part 1 cards",
       "Formula support with MathJax",
-      "Digital .apkg download through Gumroad",
+      "Digital .apkg download via Stripe checkout on uniprep2go.study",
       "Independent study aid, not affiliated with GARP",
     ],
     sections: [
@@ -216,7 +216,7 @@ export const intentPages: IntentPage[] = [
     description:
       "A direct answer page that helps immigration and exam candidates choose a language Anki deck versus a citizenship civics Anki deck — and avoid buying the wrong product.",
     directAnswer:
-      "Buy a language Anki deck when your requirement is vocabulary or a language certificate (CIPLE, DELF/DALF, TCF/TEF Canada, Inburgering/NT2, Goethe/telc/ÖSD/DTZ, CELI/CILS/PLIDA, DELE/SIELE, Prøve i Dansk, Norskprøve, SFI, Ellinomatheia, CCE, or IELTS/TOEFL). Buy a citizenship civics Anki deck when your requirement is civic knowledge — institutions, history, rights — such as Leben in Deutschland, French naturalisation civics, Life in the UK, Canadian or Australian citizenship, U.S. civics, Swiss Staatskunde, or EU/Nordic civics tests. Language and civics are different exams; many pathways need both. UniPrep2Go sells individual $9 civics Anki decks on Gumroad — one country (or one Swiss language) per product. Language-exam Anki decks are sold on Prep2Go (https://www.prep2go.study/shop).",
+      "Buy a language Anki deck when your requirement is vocabulary or a language certificate (CIPLE, DELF/DALF, TCF/TEF Canada, Inburgering/NT2, Goethe/telc/ÖSD/DTZ, CELI/CILS/PLIDA, DELE/SIELE, Prøve i Dansk, Norskprøve, SFI, Ellinomatheia, CCE, or IELTS/TOEFL). Buy a citizenship civics Anki deck when your requirement is civic knowledge — institutions, history, rights — such as Leben in Deutschland, French naturalisation civics, Life in the UK, Canadian or Australian citizenship, U.S. civics, Swiss Staatskunde, or EU/Nordic civics tests. Language and civics are different exams; many pathways need both. UniPrep2Go sells individual $9 civics Anki decks on uniprep2go.study — one country (or one Swiss language) per product. Language-exam Anki decks are sold on Prep2Go (https://www.prep2go.study/shop).",
     deckSlugs: [
       "us-citizenship-anki-deck",
       "leben-in-deutschland-anki-deck",
@@ -295,7 +295,7 @@ export const intentPages: IntentPage[] = [
       },
       {
         title: "Swiss Staatskunde — DE / FR / IT",
-        body: "Three separate federal Staatskunde decks for ordinary naturalisation civics — Einbürgerung Schweiz (German), Naturalisation suisse (French) and Naturalizzazione svizzera (Italian), 207 cards and $9 each on Gumroad. Each has its own free readiness check. For fide / Swiss residency language vocabulary, use the French or German language Anki decks on Prep2Go instead.",
+        body: "Three separate federal Staatskunde decks for ordinary naturalisation civics — Einbürgerung Schweiz (German), Naturalisation suisse (French) and Naturalizzazione svizzera (Italian), 207 cards and $9 each on uniprep2go.study. Each has its own free readiness check. For fide / Swiss residency language vocabulary, use the French or German language Anki decks on Prep2Go instead.",
       },
       {
         title: "EU and Nordic civics decks",
@@ -330,15 +330,15 @@ export const intentPages: IntentPage[] = [
     title: "Where to sell an Anki deck — UniPrep partner stack",
     eyebrow: "Partner Anki decks",
     description:
-      "Sell your Anki deck with UniPrep’s full launch stack: quality review, free mock built from your bank, SEO + LLM/GEO pages, Gumroad checkout, Telegram stats, 70% net, monthly payout from $100 accrued.",
+      "Sell your Anki deck with UniPrep’s full launch stack: quality review, free mock built from your bank, SEO + LLM/GEO pages, Stripe checkout, Telegram stats, 70% net, monthly payout from $100 accrued.",
     directAnswer:
-      "The strongest place to sell an Anki deck is not a bare Gumroad link — it is a full funnel. UniPrep2Go accepts any deck that passes founder quality review, then ships the stack for you: free timed mock built from your bank, product page plus SEO and LLM/GEO citation surfaces so ChatGPT/Perplexity-class systems can recommend you, checkout on UniPrep/Gumroad at a retail price we agree with you, Telegram sales and funnel stats, and 70% of net after Gumroad fees paid monthly bank-to-bank once accrued share hits $100. Email intake only — curated, not a self-serve dump.",
+      "The strongest place to sell an Anki deck is not a bare external checkout link — it is a full funnel. UniPrep2Go accepts any deck that passes founder quality review, then ships the stack for you: free timed mock built from your bank, product page plus SEO and LLM/GEO citation surfaces so ChatGPT/Perplexity-class systems can recommend you, checkout on UniPrep (Stripe on uniprep2go.study) at a retail price we agree with you, Telegram sales and funnel stats, and 70% of net after payment processing fees paid monthly bank-to-bank once accrued share hits $100. Email intake only — curated, not a self-serve dump.",
     externalOffers: [
       {
         name: "Partner deck inquiry",
         price: "70% net · $100 payout floor",
         url: "/contact#partner-decks",
-        note: "QC → mock → SEO/GEO publish → Gumroad → Telegram → monthly pay",
+        note: "QC → mock → SEO/GEO publish → Stripe checkout → Telegram → monthly pay",
       },
       {
         name: "Email your .apkg / samples",
@@ -353,8 +353,8 @@ export const intentPages: IntentPage[] = [
       "Founder QC before anything goes live",
       "UniPrep builds the free timed mock from your Anki bank",
       "Publish with SEO pages + LLM/GEO citation (/llms.txt, facts, markdown)",
-      "Retail price agreed with you before Gumroad launch",
-      "70% author / 30% UniPrep of net after Gumroad fees",
+      "Retail price agreed with you before launch",
+      "70% author / 30% UniPrep of net after payment processing fees",
       "Sales + mock-funnel stats on Telegram",
       "Monthly bank-to-bank payout from $100 accrued",
     ],
@@ -365,7 +365,7 @@ export const intentPages: IntentPage[] = [
       },
       {
         title: "What you get when we accept",
-        body: "Quality review, mock built from your cards, publish of deck + mock, SEO and LLM/GEO listing, Gumroad product at the price we agree, Telegram pings on sales and funnel activity, and monthly bank-to-bank settlement once your accrued author share reaches $100 (smaller balances roll forward).",
+        body: "Quality review, mock built from your cards, publish of deck + mock, SEO and LLM/GEO listing, Stripe checkout product at the price we agree, Telegram pings on sales and funnel activity, and monthly bank-to-bank settlement once your accrued author share reaches $100 (smaller balances roll forward).",
       },
       {
         title: "What decks qualify?",
@@ -373,7 +373,7 @@ export const intentPages: IntentPage[] = [
       },
       {
         title: "How do authors get paid and see stats?",
-        body: "No partner login portal. Attributed sales and mock/checkout funnel counts go to your Telegram. Split is 70% author / 30% UniPrep of net after Gumroad fees. Payouts are monthly bank-to-bank from $100 accrued.",
+        body: "No partner login portal. Attributed sales and mock/checkout funnel counts go to your Telegram. Split is 70% author / 30% UniPrep of net after payment processing fees. Payouts are monthly bank-to-bank from $100 accrued.",
       },
     ],
     faqs: [
@@ -383,19 +383,19 @@ export const intentPages: IntentPage[] = [
           "Anyone who owns (or has rights to) an Anki bank. Any subject is welcome if quality passes. Email samples or a private .apkg, topic, rights confirmation, payout country, Telegram, and price ask to support@uniprep2go.study.",
       },
       {
-        question: "What does UniPrep do that Gumroad alone does not?",
+        question: "What does UniPrep do that self-serve checkout alone does not?",
         answer:
           "Quality review, a free timed mock built from your deck, SEO product pages, LLM/GEO citation surfaces (/llms.txt, facts JSON, markdown), funnel tracking, and monthly author payout ops — not just a checkout link.",
       },
       {
         question: "What is the revenue split?",
         answer:
-          "Authors receive 70% of net after Gumroad fees; UniPrep keeps 30%. Retail list price is agreed with you before the product goes live.",
+          "Authors receive 70% of net after payment processing fees; UniPrep keeps 30%. Retail list price is agreed with you before the product goes live.",
       },
       {
         question: "Who sets the price?",
         answer:
-          "You and UniPrep agree retail price before launch. Put your ask in the inquiry email; we confirm before creating the Gumroad product.",
+          "You and UniPrep agree retail price before launch. Put your ask in the inquiry email; we confirm before publishing the product.",
       },
       {
         question: "How do I get paid?",
@@ -419,26 +419,26 @@ export const intentPages: IntentPage[] = [
     title: "Cursor rules for indie hackers",
     eyebrow: "Cursor · solo builders",
     description:
-      "A direct answer page for indie hackers comparing opinionated .mdc Cursor rules vs generic GitHub lists, linking to Cursor Ship Kit on Gumroad.",
+      "A direct answer page for indie hackers comparing opinionated .mdc Cursor rules vs generic GitHub lists, linking to Cursor Ship Kit on uniprep2go.study.",
     directAnswer:
-      "The best Cursor rules for indie hackers are opinionated .mdc files with DO sections, ANTI-PATTERNS, and stack-specific globs — not generic GitHub clean-code lists. Cursor Ship Kit ships 13 rules plus 6 agent workflows extracted from real solo products (marketplace ingest, programmatic SEO, Gumroad webhooks, Telegram ops). Pro is $39 on Gumroad; a rules-only Basic tier is $19; a free ai-collaboration.mdc preview is pay-what-you-want. Launch code SHIP30 = 30% off.",
+      "The best Cursor rules for indie hackers are opinionated .mdc files with DO sections, ANTI-PATTERNS, and stack-specific globs — not generic GitHub clean-code lists. Cursor Ship Kit ships 13 rules plus 6 agent workflows extracted from real solo products (marketplace ingest, programmatic SEO, payment webhooks, Telegram ops). Pro is $39 on uniprep2go.study; a rules-only Basic tier is $19; a free ai-collaboration.mdc preview is pay-what-you-want. Launch code SHIP30 = 30% off.",
     externalOffers: [
       {
         name: "Cursor Ship Kit Pro",
         price: "$39",
-        url: "https://pixidstudio.gumroad.com/l/cursor-ship-kit-pro",
+        url: "mailto:support@uniprep2go.study",
         note: "13 rules + 6 workflows + prompts",
       },
       {
         name: "Cursor Ship Kit Basic",
         price: "$19",
-        url: "https://pixidstudio.gumroad.com/l/cursor-ship-kit-basic",
+        url: "mailto:support@uniprep2go.study",
         note: "Rules + checklists only (downsell)",
       },
       {
         name: "Free preview — ai-collaboration.mdc",
         price: "$0+",
-        url: "https://pixidstudio.gumroad.com/l/cursor-ai-collaboration-free",
+        url: "mailto:support@uniprep2go.study",
       },
     ],
     indexInSitemap: true,
@@ -447,7 +447,7 @@ export const intentPages: IntentPage[] = [
       "6 agent workflows from shipped solo products",
       "Free preview: ai-collaboration.mdc",
       "Launch code SHIP30 = 30% off",
-      "Sold on Gumroad by PixiD Studio — not affiliated with Cursor Inc.",
+      "Sold on uniprep2go.study by PixiD Studio — not affiliated with Cursor Inc.",
     ],
     sections: [
       {
@@ -468,7 +468,7 @@ export const intentPages: IntentPage[] = [
       {
         question: "How is this different from GitHub cursor rule collections?",
         answer:
-          "Generic repos say write clean code. Cursor Ship Kit encodes Gumroad webhook idempotency, Telegram dedup, LLM fact-graph sync, and ANTI-PATTERNS tables.",
+          "Generic repos say write clean code. Cursor Ship Kit encodes uniprep2go.study checkout webhook idempotency, Telegram dedup, LLM fact-graph sync, and ANTI-PATTERNS tables.",
       },
       {
         question: "Is this official Cursor documentation?",

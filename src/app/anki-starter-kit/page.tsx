@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { withAiMetadata } from "@/lib/llm-meta";
@@ -169,14 +170,9 @@ export default function AnkiStarterKitPage() {
                 >
                   Download the ServSafe Manager deck
                 </a>
-                <a
-                  className={btnSecondary}
-                  href="https://app.gumroad.com/library"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Open your purchased deck
-                </a>
+                <Link className={btnSecondary} href="/decks">
+                  Browse purchased decks
+                </Link>
               </div>
               <p className="mt-4 text-sm leading-6 text-[#6d6252]">
                 No separate Starter Kit deck is required. This guide is here to remove setup friction after
@@ -311,14 +307,9 @@ export default function AnkiStarterKitPage() {
               >
                 Download the ServSafe Manager deck
               </a>
-              <a
-                className={btnSecondary}
-                href="https://app.gumroad.com/library"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Open your purchased deck
-              </a>
+              <Link className={btnSecondary} href="/decks">
+                Browse purchased decks
+              </Link>
             </div>
           </div>
         </section>

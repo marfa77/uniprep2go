@@ -23,8 +23,8 @@ export function DeckApkgPendingNotice({ deck }: DeckApkgPendingNoticeProps) {
         Checkout open — .apkg ships after bank validation
       </h2>
       <p className="mt-2 text-sm leading-7 text-[#5f5749]">
-        You can buy on Gumroad now. Your receipt is issued immediately; the Anki .apkg download
-        appears in your Gumroad library once the deck is exported from the validated question bank
+        You can check out on uniprep2go.study now. Your order confirmation is immediate; the Anki .apkg download
+        unlocks on this site once the deck is exported from the validated question bank
         (same items as the free readiness check).
       </p>
       {mock ? (

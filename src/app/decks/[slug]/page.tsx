@@ -72,6 +72,7 @@ import {
 } from "@/lib/deck-seo";
 import { getDeckCoverUrl } from "@/lib/deck-media";
 import { buildDeckPageJsonLd } from "@/lib/product-jsonld";
+import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
 import {
   VISIBLE_FAQ_COUNT,
   VISIBLE_FAQ_COUNT_WITH_EXAM,
@@ -244,7 +245,7 @@ export default async function DeckPage({
   const showPracticeMockSection = practiceMock && shouldShowDeckPracticeMockSection(deck.slug);
   const deckExamVersion = buildDeckExamVersionModel(deck, examFactsProfile);
 
-  const jsonLd = availableDeck ? buildDeckPageJsonLd(availableDeck) : null;
+  const jsonLd = availableDeck ? deepScrubBuyerPayload(buildDeckPageJsonLd(availableDeck)) : null;
   const relatedStudyPaths = [
     ...(isBuildingCertDeckSlug(deck.slug)
       ? getBuildingClusterStudyPaths(deck.slug)
@@ -836,7 +837,7 @@ export default async function DeckPage({
         {deck.slug === "frm-part-1-anki-deck" ? (
           <p className="mt-10 max-w-3xl text-sm leading-6 text-[#4f493e]">
             {withCatalogProductPrices(
-              "Compare this $9.99 Part 1 Anki file with AnkiWeb, Examius, Bionic Turtle, and AnalystPrep:",
+              "Compare this $23 Part 1 Anki file with AnkiWeb, Examius, Bionic Turtle, and AnalystPrep:",
               deck.slug,
             )}{" "}
             <Link

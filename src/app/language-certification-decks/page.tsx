@@ -61,7 +61,7 @@ export default async function LanguageCertificationDecksPage() {
     {
       question: "What is the Citizenship & Naturalization bundle?",
       answer:
-        "A Gumroad download with separate civics decks for several countries — text-first recall, not language media decks.",
+        "A civics deck bundle with separate country decks — text-first recall, not language media decks.",
     },
   ];
   const hubFaqs = mergeHubFaqs(legacyFaqs, hubIntro.faqs);

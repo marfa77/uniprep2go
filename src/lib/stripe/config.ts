@@ -1,4 +1,4 @@
-import { CATALOG_KEY_PRICE_USD } from "@/lib/catalog-key";
+import { CATALOG_KEY_PRICE_USD } from "@/lib/catalog-key-pricing";
 import { BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass";
 import { MOCK_PASS_PRICE_USD } from "@/lib/mock-exams/mock-pass";
 

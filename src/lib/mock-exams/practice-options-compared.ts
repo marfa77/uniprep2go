@@ -397,7 +397,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go CDCP readiness check + Anki",
         href: "/mock-exams/cdcp-readiness-check",
         format: "25 free, no signup; full timed mock 40 questions / 60 minutes · 68% target · 5 topic scores",
-        access: "Free start; Mock Pass for retakes; $9.99 / 250-card deck on Gumroad",
+        access: "Free start; Mock Pass for retakes; $9.99 / 250-card deck on uniprep2go.study",
         notes:
           "250 unique MCQs in the bank (same as the Anki deck). Official form is 40Q/60m/68% — not a 100+ open bank.",
       },
@@ -443,7 +443,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
     heading: "Free kansalaisuuskoe practice options compared",
     checkedDate: "2026-11-07",
     lead:
-      "Finland’s official University of Helsinki learning package is still rolling out on migri.fi — third-party Finnish drills already compete on length and per-theme feedback. UniPrep2Go pairs a longer timed diagnostic (25 questions free with no signup, then 60 questions in 45 minutes from a 120-question bank with theme scores) with a matching 120-card Finnish Anki deck ($9 civic SKU when Gumroad checkout is live) — honest vs the Act’s valtaosa pass rule and provisional ~20–40 official MCQs.",
+      "Finland’s official University of Helsinki learning package is still rolling out on migri.fi — third-party Finnish drills already compete on length and per-theme feedback. UniPrep2Go pairs a longer timed diagnostic (25 questions free with no signup, then 60 questions in 45 minutes from a 120-question bank with theme scores) with a matching 120-card Finnish Anki deck ($9 civic SKU when Stripe checkout is live) — honest vs the Act’s valtaosa pass rule and provisional ~20–40 official MCQs.",
     rows: [
       {
         name: "UniPrep2Go kansalaisuuskoe readiness check",

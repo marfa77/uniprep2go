@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import { leafPageTitle } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-/** Series catalog for Gaivota em Portugal comics (HTML free + Gumroad paid). */
+/** Series catalog for Gaivota em Portugal comics (HTML free + paid PDFs on Prep2Go). */
 export const gaivotaSeries = {
   slug: "gaivota-em-portugal",
   title: "Gaivota em Portugal",
   subtitle: "Portuguese history comics — noir B&W, one event per episode",
   hubPath: "/comics/gaivota-em-portugal",
-  /** Gumroad store product for paid episodes (filled after create). */
-  gumroadPermalink: "gaivota-em-portugal-comics",
-  gumroadCheckoutUrl: "https://pixidstudio.gumroad.com/l/gaivota-em-portugal-comics?wanted=true",
+  paidHubUrl: "https://www.prep2go.study/comics/gaivota-em-portugal",
+  paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal",
   paidPriceUsd: 5,
 } as const;
 
@@ -25,8 +24,8 @@ export type GaivotaEpisode = {
   status: "live" | "coming";
   readerPath?: string;
   pagePath?: string;
-  /** Per-episode Gumroad checkout (paid episodes; one product per episode). */
-  gumroadCheckoutUrl?: string;
+  /** Prep2Go checkout for paid episodes. */
+  paidCheckoutUrl?: string;
 };
 
 export const gaivotaEpisodes: GaivotaEpisode[] = [
@@ -52,8 +51,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/02-25-de-abril",
-    gumroadCheckoutUrl:
-      "https://pixidstudio.gumroad.com/l/gaivota-em-portugal-comics?wanted=true",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/02-25-de-abril",
   },
   {
     id: "03-aljubarrota",
@@ -65,8 +63,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/03-aljubarrota",
-    gumroadCheckoutUrl:
-      "https://pixidstudio.gumroad.com/l/gaivota-ep03-aljubarrota?wanted=true",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/03-aljubarrota",
   },
   {
     id: "04-ceuta",
@@ -78,7 +75,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/04-ceuta",
-    gumroadCheckoutUrl: "https://pixidstudio.gumroad.com/l/gaivota-ep04-ceuta?wanted=true",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/04-ceuta",
   },
   {
     id: "05-vasco-da-gama",
@@ -90,8 +87,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/05-vasco-da-gama",
-    gumroadCheckoutUrl:
-      "https://pixidstudio.gumroad.com/l/gaivota-ep05-vasco-da-gama?wanted=true",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/05-vasco-da-gama",
   },
   {
     id: "06-liberal-revolution",
@@ -103,8 +99,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/06-liberal-revolution",
-    gumroadCheckoutUrl:
-      "https://pixidstudio.gumroad.com/l/gaivota-ep06-liberal-revolution?wanted=true",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/06-liberal-revolution",
   },
   {
     id: "07-republic",
@@ -116,7 +111,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/07-republic",
-    gumroadCheckoutUrl: "https://pixidstudio.gumroad.com/l/gaivota-ep07-republic?wanted=true",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/07-republic",
   },
   {
     id: "08-estado-novo",
@@ -128,7 +123,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/08-estado-novo",
-    gumroadCheckoutUrl: "https://pixidstudio.gumroad.com/l/gaivota-ep08-estado-novo?wanted=true",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/08-estado-novo",
   },
   {
     id: "09-treaty-of-windsor",
@@ -140,8 +135,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/09-treaty-of-windsor",
-    gumroadCheckoutUrl:
-      "https://pixidstudio.gumroad.com/l/gaivota-ep09-treaty-of-windsor?wanted=true",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/09-treaty-of-windsor",
   },
   {
     id: "10-eu-accession",
@@ -153,7 +147,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/10-eu-accession",
-    gumroadCheckoutUrl: "https://pixidstudio.gumroad.com/l/gaivota-ep10-eu-accession?wanted=true",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/10-eu-accession",
   },
 ];
 

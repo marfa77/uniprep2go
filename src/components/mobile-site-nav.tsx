@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { HeaderMockSearch } from "@/components/header-mock-search";
+import { SiteAccessBadges } from "@/components/site-access-badges";
 import { btnFocus, cx } from "@/lib/ui-button-classes";
 
 const navLinks = [
@@ -102,6 +103,7 @@ export function MobileSiteNav() {
             id={menuId}
           >
             <div className="px-2 pb-2 pt-1">
+              <SiteAccessBadges className="mb-2 px-1" layout="stack" />
               <HeaderMockSearch compact onSubmitted={() => setOpen(false)} />
             </div>
             {navLinks.map((link) => (

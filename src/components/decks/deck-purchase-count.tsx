@@ -1,6 +1,6 @@
 import { deckPurchaseCountCopy, publicDeckPurchaseCount } from "@/lib/deck-purchase-count";
 
-/** Server-rendered purchase social proof (floor today; wire real Gumroad sales later). */
+/** Server-rendered purchase social proof (floor today; wire real sales totals later). */
 export function DeckPurchaseCountNote({ slug }: { slug: string }) {
   const count = publicDeckPurchaseCount(slug);
   if (count == null) return null;

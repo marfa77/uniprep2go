@@ -17,7 +17,7 @@ import {
   getPricedDeckBySlug,
   type PricedDeck,
 } from "@/lib/checkout-pricing";
-import { MOCK_ACCESS_SHORT } from "@/lib/mock-exams/mock-pass";
+import { MOCK_ACCESS_SHORT } from "@/lib/mock-exams/mock-pass-buyer";
 import { getRetiredLanguageDeckRedirect } from "@/lib/retired-language-decks";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";

@@ -5,10 +5,11 @@ import type { MockAccessState, MockExamConfig, MockQuestion, MockReport } from "
 import { getMockCta } from "@/lib/mock-exams/mock-cta";
 import {
   MOCK_PASS_OFFER,
-  MOCK_PASS_PRICE_USD,
   decideMockStart,
   isUnlimitedMockPassBalance,
-} from "@/lib/mock-exams/mock-pass";
+} from "@/lib/mock-exams/mock-pass-buyer";
+import { mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import { fetchClientProductAccess, notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import {
   browserStorage,
@@ -32,7 +33,8 @@ import {
 import { buildResultUpsell, type OfficialPassLine } from "@/lib/mock-exams/result-upsell";
 import { writeBankHandoff, readBankHandoff } from "./bank-carousel";
 import { writeBankWindow, type CachedBankWindow } from "./bank-window-cache";
-import { MockPassKeyForm, MockPassPaywallModal } from "./mock-pass-paywall";
+import { MockPassKeyForm } from "./mock-pass-key-form";
+import { MockPassPaywallModal } from "./mock-pass-paywall";
 import { MockInterestCta } from "./mock-interest-cta";
 import { MockReportPanel } from "./mock-report";
 import { MockResultUpsell, type PassPackCheckout } from "./mock-result-upsell";
@@ -85,7 +87,7 @@ export type MockExamClientProps = {
   officialPass?: OfficialPassLine;
   linkedDeckCardCount?: number;
   linkedDeckPriceLabel?: string;
-  /** Result-screen-only deck discount (Gumroad offer code URL + discounted price). */
+  /** Result-screen-only deck discount (promo URL + discounted price). */
   linkedDeckOffer?: { checkoutUrl: string; priceLabel: string; percentOff: number };
   /** Anki + PDF Pass Pack checkout when sold for this exam. */
   packCheckout?: PassPackCheckout | null;
@@ -114,7 +116,7 @@ const learnBrief = [
   "Same full topic report when you finish",
 ] as const;
 
-type PassStatus = { loaded: boolean; hasPass: boolean; remaining: number };
+type PassStatus = { loaded: boolean; hasPass: boolean; remaining: number; granted: number };
 
 /** Sibling length options for the SIE pair (full vs quick). */
 const mockLengthAlternates: Partial<
@@ -170,7 +172,12 @@ export function MockExamClient({
   const [report, setReport] = useState<MockReport | null>(null);
   const [freeAttempt, setFreeAttempt] = useState<FreeAttemptRecord | null>(null);
   const [accessHydrated, setAccessHydrated] = useState(false);
-  const [pass, setPass] = useState<PassStatus>({ loaded: !paywallEnabled, hasPass: false, remaining: 0 });
+  const [pass, setPass] = useState<PassStatus>({
+    loaded: !paywallEnabled,
+    hasPass: false,
+    remaining: 0,
+    granted: 0,
+  });
   const [startBusy, setStartBusy] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
   const [paywallOpen, setPaywallOpen] = useState(false);
@@ -181,24 +188,16 @@ export function MockExamClient({
   const cta = getMockCta(accessState);
 
   const refreshPassStatus = useCallback(async () => {
-    const [passResult, bankResult] = await Promise.all([
-      paywallEnabled
-        ? fetch("/api/mock-exams/pass/status", { cache: "no-store" })
-            .then(async (res) => (await res.json().catch(() => ({}))) as { hasPass?: boolean; remaining?: number })
-            .catch(() => null)
-        : Promise.resolve(null),
-      fetch("/api/mock-exams/bank-pass/status", { cache: "no-store" })
-        .then(async (res) => (await res.json().catch(() => ({}))) as { unlocked?: boolean })
-        .catch(() => null),
-    ]);
+    const snapshot = await fetchClientProductAccess(paywallEnabled);
     if (paywallEnabled) {
       setPass({
-        loaded: true,
-        hasPass: Boolean(passResult?.hasPass),
-        remaining: typeof passResult?.remaining === "number" ? passResult.remaining : 0,
+        loaded: snapshot.loaded,
+        hasPass: snapshot.mockPassHasSession,
+        remaining: snapshot.mockPassRemaining,
+        granted: snapshot.mockPassGranted,
       });
     }
-    setBankUnlocked(Boolean(bankResult?.unlocked));
+    setBankUnlocked(snapshot.bankPassUnlocked);
   }, [paywallEnabled]);
 
   useEffect(() => {
@@ -312,11 +311,16 @@ export function MockExamClient({
     return shuffleQuestions(sessionQuestions, attemptSeed);
   }, [attemptSeed, sessionConfig, questions]);
 
-  const startDecision = decideMockStart({
-    paywallEnabled,
-    freeAttemptUsed: Boolean(freeAttempt),
-    remaining: pass.remaining,
-  });
+  const startDecision =
+    paywallEnabled && !pass.loaded
+      ? "free"
+      : decideMockStart({
+          paywallEnabled,
+          freeAttemptUsed: Boolean(freeAttempt),
+          remaining: pass.remaining,
+          hasPassSession: pass.hasPass,
+          granted: pass.granted,
+        });
   const needsPaywall = accessHydrated && pass.loaded && startDecision === "paywall";
 
   function openPaywall(placement: "landing" | "retake", mode?: MockSessionMode) {
@@ -395,7 +399,12 @@ export function MockExamClient({
       };
       if (res.ok && data.ok) {
         const remaining = typeof data.remaining === "number" ? data.remaining : 0;
-        setPass({ loaded: true, hasPass: true, remaining });
+        setPass({
+          loaded: true,
+          hasPass: true,
+          remaining,
+          granted: Math.max(remaining, pass.granted),
+        });
         trackMockEvent({
           name: "mock_pass_attempt_used",
           deckSlug: config.linkedDeckSlug,
@@ -406,7 +415,12 @@ export function MockExamClient({
         return;
       }
       if (res.status === 402) {
-        setPass((current) => ({ loaded: true, hasPass: current.hasPass || data.code === "no_attempts", remaining: 0 }));
+        setPass((current) => ({
+          loaded: true,
+          hasPass: current.hasPass || data.code === "no_attempts",
+          remaining: 0,
+          granted: current.granted,
+        }));
         openPaywall(placement, mode);
         return;
       }
@@ -434,7 +448,9 @@ export function MockExamClient({
   });
 
   function handleRedeemed(remaining: number) {
-    setPass({ loaded: true, hasPass: true, remaining });
+    const granted = Math.max(remaining, pass.granted);
+    setPass({ loaded: true, hasPass: true, remaining, granted });
+    notifyProductAccessRefresh();
     setStartError(null);
     setPaywallOpen(false);
     const mode = pendingStartMode ?? selectedMode;
@@ -627,15 +643,11 @@ export function MockExamClient({
           {cta?.interestCaptureEnabled && !hideInterestCta ? (
             <MockInterestCta config={config} cta={cta} report={report} />
           ) : null}
-          {paywallEnabled && startDecision !== "open" ? (
+          {paywallEnabled && startDecision !== "open" && startDecision !== "paid" ? (
             <p className="text-sm leading-6 text-[#5f5749]">
-              {startDecision === "paid"
-                ? isUnlimitedMockPassBalance(pass.remaining)
-                  ? "Mock Pass active — unlimited attempts, any mock, either mode."
-                  : `Mock Pass: ${pass.remaining} attempt${pass.remaining === 1 ? "" : "s"} left — any mock, either mode.`
-                : freeIsShort
-                  ? `Your free diagnostic is done. Full ${config.questionCount}-question mocks and retakes: ${MOCK_PASS_OFFER}.`
-                  : `Your free mock is done. Retakes and other mocks: ${MOCK_PASS_OFFER}.`}
+              {freeIsShort
+                ? `Your free diagnostic is done. Full ${config.questionCount}-question mocks and retakes: ${MOCK_PASS_OFFER}.`
+                : `Your free mock is done. Retakes and other mocks: ${MOCK_PASS_OFFER}.`}
             </p>
           ) : null}
           {paywallOpen ? (
@@ -683,39 +695,38 @@ export function MockExamClient({
   const sellDeckFirst =
     Boolean(linkedCheckout?.checkoutUrl) &&
     (config.slug === "sie-full-mock" || config.slug === "sie-quick-diagnostic");
-  const startBase = showFreeDiagnostic
-    ? `Start free ${landingConfig.questionCount}-question diagnostic`
-    : selectedMode === "learn"
-      ? "Start learn mode"
-      : config.questionCount <= 30
-        ? `Start diagnostic · ${config.questionCount} questions`
-        : "Start timed exam";
-  const startSuffix = !accessHydrated || showFreeDiagnostic
-    ? ""
-    : startDecision === "free"
-      ? " · first mock free"
-      : startDecision === "paid"
-        ? isUnlimitedMockPassBalance(pass.remaining)
-          ? ""
-          : ` · 1 of ${pass.remaining} attempts`
-        : needsPaywall
-          ? ` · Mock Pass $${MOCK_PASS_PRICE_USD}`
-          : "";
+  const unlimitedMockPass =
+    pass.loaded &&
+    (isUnlimitedMockPassBalance(pass.remaining) ||
+      (pass.hasPass && isUnlimitedMockPassBalance(pass.granted)));
+  const startBase = unlimitedMockPass
+    ? `Start full ${config.questionCount}-question mock`
+    : showFreeDiagnostic
+      ? `Start free ${landingConfig.questionCount}-question diagnostic`
+      : selectedMode === "learn"
+        ? "Start learn mode"
+        : config.questionCount <= 30
+          ? `Start diagnostic · ${config.questionCount} questions`
+          : "Start timed exam";
+  const startSuffix =
+    unlimitedMockPass || !accessHydrated || showFreeDiagnostic || startDecision === "paid"
+      ? ""
+      : startDecision === "free"
+        ? ""
+        : "";
   const startCtaLabel = `${startBase}${startSuffix}`;
   const accessNote =
     !paywallEnabled
       ? null
-      : startDecision === "paid"
-        ? isUnlimitedMockPassBalance(pass.remaining)
-          ? "Mock Pass active — unlimited attempts on any mock, Exam or Learn mode."
-          : `Mock Pass active: ${pass.remaining} attempt${pass.remaining === 1 ? "" : "s"} left — any mock, Exam or Learn mode.`
-        : needsPaywall
-          ? `Free diagnostic on this browser is used. Press Start to unlock full mocks — ${MOCK_PASS_OFFER}.`
-        : showFreeDiagnostic
-          ? `Free ${landingConfig.questionCount}-question diagnostic, no signup — same topic report. The full ${config.questionCount}-question / ${config.durationMinutes}-minute mock: ${MOCK_PASS_OFFER}.`
-          : freeIsShort
-            ? `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic on your first attempt. The full ${config.questionCount}-question mock and retakes: ${MOCK_PASS_OFFER}.`
-            : `First mock free — any exam, Exam or Learn mode, no signup. After that: ${MOCK_PASS_OFFER}.`;
+      : unlimitedMockPass
+        ? "Unlimited access active."
+        : startDecision === "paid"
+          ? isUnlimitedMockPassBalance(pass.remaining)
+            ? "Unlimited access active."
+            : `Mock Pass active: ${pass.remaining} attempt${pass.remaining === 1 ? "" : "s"} left.`
+          : needsPaywall
+            ? "Free diagnostic used on this browser. Start opens checkout for full mocks."
+            : null;
   const startButtonClass = (primary: boolean) =>
     primary
       ? "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#18140f] px-6 text-sm font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] disabled:opacity-50 sm:w-auto"
@@ -818,7 +829,7 @@ export function MockExamClient({
                 </p>
               ) : null}
 
-              {paywallEnabled && accessHydrated && startDecision === "free" ? (
+              {paywallEnabled && accessHydrated && startDecision === "free" && !unlimitedMockPass ? (
                 <MockPassKeyForm
                   deckSlug={config.linkedDeckSlug}
                   mockSlug={config.slug}
@@ -864,18 +875,6 @@ export function MockExamClient({
                   </Link>
                 ) : null}
               </div>
-              {questions.length > 0 ? (
-                <p className="text-sm leading-6 text-[#4f493e]">Nine cards are free. No Anki install.</p>
-              ) : null}
-              {questions.length > 0 && linkedCheckout?.checkoutUrl && linkedDeckPriceLabel ? (
-                <Link
-                  className="text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 hover:text-[#18140f]"
-                  href={`/decks/${linkedCheckout.deckSlug}`}
-                >
-                  {ankiOfferLabel(config.slug, linkedDeckCardCount, linkedDeckPriceLabel)}
-                </Link>
-              ) : null}
-
               {lengthAlternate ? (
                 <p className="text-sm leading-6 text-[#5f5749]">
                   <Link

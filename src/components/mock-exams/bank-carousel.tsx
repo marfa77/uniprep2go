@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass";
+import { BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass-buyer";
+import { bankPassCheckoutButtonLabel, oneTimeLifetimeAccessNote } from "@/lib/mock-exams/checkout-cta-labels";
+import { notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
+import { ActivationKeyCollapsible } from "./activation-key-collapsible";
 import type { BankPassCheckoutLinks } from "@/lib/payments-client-checkout";
 import type { PublicCarouselCard } from "@/lib/mock-exams/bank-carousel";
 import { isFormulaTable, FormulaContent } from "@/lib/mock-exams/formula-content";
@@ -199,41 +202,40 @@ export function BankPassWall({
             destinationUrl: checkoutHref,
           })
         }
-        rel={useStripeCheckout ? undefined : "noopener noreferrer"}
-        target={useStripeCheckout ? undefined : "_blank"}
+        rel={undefined}
+        target={undefined}
       >
-        Get Bank Pass — ${BANK_PASS_PRICE_USD}
+        {bankPassCheckoutButtonLabel}
       </a>
-      <p className="mt-3 text-xs leading-5 text-[#5f5749]">
-        {useStripeCheckout
-          ? "After checkout you return here with an activation key on the order page. Paste it below — this carousel stays open."
-          : "Your license key appears on the Gumroad receipt and in the email. Paste it here — this page stays open."}
-      </p>
-      <label className="mt-4 block text-sm font-medium text-[#18140f]" htmlFor="bank-pass-key">
-        {useStripeCheckout ? "Have an activation key? Paste your Bank Pass key" : "Have a key? Paste your Gumroad license key"}
-      </label>
-      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-        <input
-          autoComplete="off"
-          className="min-h-12 w-full rounded-xl border border-[#18140f]/15 bg-white px-4 font-mono text-sm text-[#18140f] outline-none focus-visible:border-[#1F3A5F]"
-          id="bank-pass-key"
-          onChange={(event) => onLicenseKey(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && licenseKey.trim() && !busy) onUnlock();
-          }}
-          placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
-          spellCheck={false}
-          value={licenseKey}
-        />
-        <button className={ghostBtn} disabled={busy || !licenseKey.trim()} onClick={onUnlock} type="button">
-          {busy ? "Checking…" : "Unlock"}
-        </button>
+      <p className="mt-3 text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
+      <div className="mt-4">
+        <ActivationKeyCollapsible id="bank-pass-key-wrap">
+          <div className="space-y-2">
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input
+                autoComplete="off"
+                className="min-h-11 w-full rounded-xl border border-[#18140f]/15 bg-white px-3 font-mono text-sm text-[#18140f] outline-none focus-visible:border-[#1F3A5F]"
+                id="bank-pass-key"
+                onChange={(event) => onLicenseKey(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && licenseKey.trim() && !busy) onUnlock();
+                }}
+                placeholder="Activation key"
+                spellCheck={false}
+                value={licenseKey}
+              />
+              <button className={ghostBtn} disabled={busy || !licenseKey.trim()} onClick={onUnlock} type="button">
+                {busy ? "Checking…" : "Unlock"}
+              </button>
+            </div>
+            {error ? (
+              <p className="text-sm text-[#7a2e2e]" role="alert">
+                {error}
+              </p>
+            ) : null}
+          </div>
+        </ActivationKeyCollapsible>
       </div>
-      {error ? (
-        <p className="mt-2 text-sm text-[#7a2e2e]" role="alert">
-          {error}
-        </p>
-      ) : null}
       <button className={`${ghostBtn} mt-4 w-full`} onClick={onBack} type="button">
         Back
       </button>
@@ -320,6 +322,13 @@ export function BankCarousel({
   );
 
   useEffect(() => {
+    void fetch("/api/mock-exams/bank-pass/status", { cache: "no-store" })
+      .then(async (res) => (await res.json().catch(() => ({}))) as { unlocked?: boolean })
+      .then((data) => {
+        if (data.unlocked) setUnlocked(true);
+      })
+      .catch(() => undefined);
+
     const cached = readBankWindow(examSlug);
     if (cached) {
       setCards(cached.cards);
@@ -450,6 +459,7 @@ export function BankCarousel({
         mockSlug: examSlug,
         source: `mock:${examSlug}:bank-pass:redeem`,
       });
+      notifyProductAccessRefresh();
       setKey("");
       setWall(false);
       setUnlocked(true);

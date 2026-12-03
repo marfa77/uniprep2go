@@ -18,7 +18,7 @@ export function mockFunnelNoticeForLinkedDeck(
   } | null,
 ): string {
   if (linkedDeck?.status === "available" && linkedDeck.checkoutUrl) {
-    return `${MOCK_ACCESS_RULE} After your score, buy the linked Anki deck on Gumroad to drill weak topics with spaced repetition.`;
+    return `${MOCK_ACCESS_RULE} After your score, buy the linked Anki deck on uniprep2go.study to drill weak topics with spaced repetition.`;
   }
 
   return `${MOCK_ACCESS_RULE} After your score, join the linked Anki deck waitlist for the .apkg when it ships.`;

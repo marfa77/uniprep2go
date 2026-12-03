@@ -1,17 +1,26 @@
+"use client";
+
 import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
-import type { Deck } from "@/lib/decks";
+import type { PublicLinkedDeckRef } from "@/lib/public-buyer-wire";
 import { FREE_DIAGNOSTIC_QUESTIONS, hasShortFreeDiagnostic } from "@/lib/mock-exams/free-diagnostic";
-import { MOCK_PASS_OFFER } from "@/lib/mock-exams/mock-pass";
+import { mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import {
+  PRODUCT_ACCESS_REFRESH_EVENT,
+  fetchClientProductAccess,
+  mockPassIsActive,
+  type ClientProductAccess,
+} from "@/lib/mock-exams/client-access";
+import { isUnlimitedMockPassBalance } from "@/lib/mock-exams/mock-pass-buyer";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
-import { mockFreeAccessPriceLabel } from "@/lib/mock-exams/pricing";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 /** The question bank is the second hero action. A live deck is a line under it. */
 export function heroAccessActions(input: {
   linkedCheckout: LinkedDeckCheckout | null;
-  linkedDeck: Deck | undefined;
+  linkedDeck: PublicLinkedDeckRef | undefined;
   hasQuestionBank: boolean;
 }) {
   const liveDeck = Boolean(input.linkedCheckout?.checkoutUrl);
@@ -20,87 +29,100 @@ export function heroAccessActions(input: {
     showCarousel: carousel,
     showDeckLine: carousel && liveDeck,
     showDeckCheckout: !carousel && liveDeck,
-    showMockPass: !carousel && !liveDeck,
+    showMockPassCheckout: !carousel && !liveDeck,
     showWaitlist: !carousel && !liveDeck && input.linkedDeck?.status === "planned",
   };
-}
-
-function ankiLine(slug: string, cardCount: number | undefined, price: string | undefined, fallback: string) {
-  if (!cardCount || !price) return fallback;
-  const cards =
-    slug === "belgium-flanders-mo-readiness-check" ? `${cardCount} Dutch cards` : `${cardCount} cards`;
-  return `Anki · ${cards} — ${price}`;
 }
 
 type MockHeroAccessCtaProps = {
   config: MockExamConfig;
   hasQuestionBank: boolean;
   linkedCheckout: LinkedDeckCheckout | null;
-  linkedDeck: Deck | undefined;
-  deckCardCount?: number;
+  linkedDeck: PublicLinkedDeckRef | undefined;
   deckPriceLabel?: string;
+  paywallEnabled?: boolean;
 } & MockExamCheckoutLinks;
 
-/** Above-the-fold access price. Free start stays first. The bank is the Anki alternative. */
+/** Above-the-fold hero: one value line, two CTAs, at most one footnote — access-aware on the client. */
 export function MockHeroAccessCta({
   config,
   hasQuestionBank,
   linkedCheckout,
   linkedDeck,
-  deckCardCount,
   deckPriceLabel,
   mockPassCheckoutUrl,
   useStripeCheckout,
+  paywallEnabled = true,
 }: MockHeroAccessCtaProps) {
   const actions = heroAccessActions({ linkedCheckout, linkedDeck, hasQuestionBank });
+  const [access, setAccess] = useState<ClientProductAccess>({
+    loaded: false,
+    paywallEnabled,
+    mockPassRemaining: 0,
+    mockPassGranted: 0,
+    mockPassHasSession: false,
+    bankPassUnlocked: false,
+  });
+
+  const refresh = useCallback(async () => {
+    setAccess(await fetchClientProductAccess(true));
+  }, []);
+
+  useEffect(() => {
+    void refresh();
+    window.addEventListener(PRODUCT_ACCESS_REFRESH_EVENT, refresh);
+    return () => window.removeEventListener(PRODUCT_ACCESS_REFRESH_EVENT, refresh);
+  }, [refresh]);
+
+  const mockPassActive = mockPassIsActive(access);
+  const unlimited =
+    access.loaded &&
+    (isUnlimitedMockPassBalance(access.mockPassRemaining) ||
+      (access.mockPassHasSession && isUnlimitedMockPassBalance(access.mockPassGranted)));
+
+  const valueLine = unlimited
+    ? "Unlimited access active"
+    : `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic · full topic report`;
+
+  const primaryLabel = unlimited
+    ? `Start full ${config.questionCount}-question mock`
+    : hasShortFreeDiagnostic(config)
+      ? `Start free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic`
+      : `Start free ${config.questionCount}-question mock`;
+
   return (
     <section aria-label="Mock access and question bank" className="mt-5" id="mock-hero-cta">
-      <p className="text-base font-semibold text-[#18140f]">
-        {mockFreeAccessPriceLabel} · no signup
-      </p>
+      <p className="text-base text-[#4f493e]">{valueLine}</p>
       <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a className={btnPrimary} href="#start-mock">
-          {hasShortFreeDiagnostic(config)
-            ? `Start free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic`
-            : `Start free ${config.questionCount}-question mock`}
+          {primaryLabel}
         </a>
         {actions.showCarousel ? (
           <Link className={btnSecondary} href={`/mock-exams/${config.slug}/cards`}>
             Flip the question bank
           </Link>
-        ) : null}
-        {actions.showDeckCheckout && linkedCheckout ? (
+        ) : actions.showDeckCheckout && linkedCheckout ? (
           <Link className={btnSecondary} href={`/decks/${linkedCheckout.deckSlug}`}>
-            {linkedCheckout.ctaLabel}
+            {deckPriceLabel ? `Get the deck — ${deckPriceLabel}` : "Get the deck"}
           </Link>
-        ) : null}
-        {actions.showMockPass ? (
+        ) : actions.showMockPassCheckout && !mockPassActive ? (
           <a
             className={btnSecondary}
             href={mockPassCheckoutUrl}
             rel={useStripeCheckout ? undefined : "noopener noreferrer"}
             target={useStripeCheckout ? undefined : "_blank"}
           >
-            Mock Pass · {MOCK_PASS_OFFER}
+            {mockPassCheckoutButtonLabel}
           </a>
-        ) : null}
-        {actions.showWaitlist && linkedDeck ? (
-          <Link className="self-center text-sm font-medium text-[#1f3a5f] underline decoration-[#1f3a5f]/30 underline-offset-4" href={`/decks/${linkedDeck.slug}`}>
-            {linkedDeck.shortName} Anki deck — join waitlist
+        ) : actions.showWaitlist && linkedDeck ? (
+          <Link
+            className={btnSecondary}
+            href={`/decks/${linkedDeck.slug}`}
+          >
+            Join {linkedDeck.shortName} waitlist
           </Link>
         ) : null}
       </div>
-      {actions.showCarousel ? (
-        <p className="mt-3 text-sm leading-6 text-[#4f493e]">Nine cards are free. No Anki install.</p>
-      ) : null}
-      {actions.showDeckLine && linkedCheckout ? (
-        <Link
-          className="mt-2 inline-block text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 hover:text-[#18140f]"
-          href={`/decks/${linkedCheckout.deckSlug}`}
-        >
-          {ankiLine(config.slug, deckCardCount, deckPriceLabel, linkedCheckout.ctaLabel)}
-        </Link>
-      ) : null}
     </section>
   );
 }

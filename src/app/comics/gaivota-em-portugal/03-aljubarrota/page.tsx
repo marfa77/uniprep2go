@@ -11,10 +11,10 @@ import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 const pagePath = "/comics/gaivota-em-portugal/03-aljubarrota";
 const ep03 = gaivotaEpisodes.find((e) => e.id === "03-aljubarrota")!;
-const checkout = ep03.gumroadCheckoutUrl ?? gaivotaSeries.gumroadCheckoutUrl;
+const checkout = ep03.paidCheckoutUrl ?? gaivotaSeries.paidCheckoutUrl;
 
 const directAnswer =
-  "Gaivota em Portugal Episode 3 — Aljubarrota (Battle of Aljubarrota, 1385): a paid noir Portuguese history comic PDF ($5 on Gumroad). Includes a factual history brief, a complete 5-page story, and a 100-word PT→EN glossary. Episode 1 (1755) is free on this site.";
+  "Gaivota em Portugal Episode 3 — Aljubarrota (Battle of Aljubarrota, 1385): a paid noir Portuguese history comic PDF ($5 on Prep2Go). Includes a factual history brief, a complete 5-page story, and a 100-word PT→EN glossary. Episode 1 (1755) is free on this site.";
 
 export const metadata: Metadata = withAiMetadata(
   {
@@ -45,7 +45,7 @@ export default function Ep03AljubarrotaPage() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 sm:px-8">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8b1f3d]">
-          Ep.03 · $5 · Gumroad
+          Ep.03 · $5 · paid PDF
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Aljubarrota</h1>
         <p className="mt-2 text-base text-[#5c574e] sm:text-lg">

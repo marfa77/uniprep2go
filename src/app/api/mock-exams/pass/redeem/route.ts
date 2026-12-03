@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const body = (await request.json().catch(() => ({}))) as { licenseKey?: unknown };
     const licenseKey = typeof body.licenseKey === "string" ? body.licenseKey.trim() : "";
     if (!licenseKey) {
-      return Response.json({ ok: false, message: "Paste the license key from your Gumroad receipt." }, { status: 400 });
+      return Response.json({ ok: false, message: "Paste your Mock Pass activation key." }, { status: 400 });
     }
 
     const verified = await verifyMockPassLicense(licenseKey);

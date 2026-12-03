@@ -28,7 +28,7 @@ export function DeckPassPackUpgradeSection({
         Upgrade → {passPack.shortName}
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4f493e]">
-        Two-file Gumroad download: {passPack.facts.cards} — {passPack.facts.formulas}. One checkout at{" "}
+        Two-file download: {passPack.facts.cards} — {passPack.facts.formulas}. One checkout at{" "}
         {priceLabel} ({savingsNote}).
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-3">

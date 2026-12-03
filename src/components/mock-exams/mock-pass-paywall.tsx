@@ -1,12 +1,19 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { MOCK_PASS_OFFER, MOCK_PASS_PRICE_USD } from "@/lib/mock-exams/mock-pass";
+import { useEffect, useId, useRef } from "react";
+import { MOCK_PASS_OFFER, MOCK_PASS_PRICE_USD } from "@/lib/mock-exams/mock-pass-buyer";
+import {
+  mockPassCheckoutButtonLabel,
+  oneTimeLifetimeAccessNote,
+} from "@/lib/mock-exams/checkout-cta-labels";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import type { FreeAttemptRecord } from "@/lib/mock-exams/free-attempt";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "@/lib/mock-exams/free-diagnostic";
 import { mockSessionModeLabel } from "@/lib/mock-exams/session-mode";
 import { trackMockEvent } from "./mock-analytics";
+import { MockPassKeyForm } from "./mock-pass-key-form";
+
+export { MockPassKeyForm } from "./mock-pass-key-form";
 
 type MockPassPaywallProps = {
   mockSlug: string;
@@ -34,100 +41,6 @@ function formatFreeAttempt(record: FreeAttemptRecord | null) {
       ? date.toLocaleDateString(undefined, { month: "short", day: "numeric" })
       : null;
   return `${mockSessionModeLabel(record.mode)} mode${when ? ` · ${when}` : ""}`;
-}
-
-export function MockPassKeyForm({
-  placement,
-  mockSlug,
-  deckSlug,
-  onRedeemed,
-  useStripeCheckout,
-}: {
-  placement: "landing" | "retake" | "start";
-  mockSlug: string;
-  deckSlug: string;
-  onRedeemed: (remaining: number) => void;
-  useStripeCheckout: boolean;
-}) {
-  const [licenseKey, setLicenseKey] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function redeem() {
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/mock-exams/pass/redeem", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ licenseKey }),
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        message?: string;
-        remaining?: number;
-        alreadyRedeemed?: boolean;
-      };
-      if (!res.ok || !data.ok) {
-        setError(data.message || "Could not unlock with this key.");
-        return;
-      }
-      const remaining = typeof data.remaining === "number" ? data.remaining : 0;
-      if (remaining <= 0) {
-        setError("This key is valid, but all its attempts are already used. Get a new Mock Pass to continue.");
-        return;
-      }
-      setLicenseKey("");
-      trackMockEvent({
-        name: "mock_pass_redeem_success",
-        deckSlug,
-        mockSlug,
-        source: `mock:${mockSlug}:pass:redeem:${data.alreadyRedeemed ? "existing" : "new"}:left:${remaining}`,
-      });
-      onRedeemed(remaining);
-    } catch {
-      setError("Network error. Try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <div className="space-y-2">
-      <label className="block text-sm font-medium text-[#18140f]" htmlFor={`mock-pass-key-${placement}`}>
-        {useStripeCheckout
-          ? "Have an activation key? Paste your Mock Pass key"
-          : "Have a key? Paste your Mock Pass license key (Gumroad or legacy)"}
-      </label>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <input
-          autoComplete="off"
-          className="min-h-12 w-full rounded-xl border border-[#18140f]/15 bg-[#fffaf0] px-4 font-mono text-sm text-[#18140f] outline-none focus-visible:border-[#1f3a5f] focus-visible:ring-2 focus-visible:ring-[#1f3a5f]/25"
-          id={`mock-pass-key-${placement}`}
-          onChange={(event) => setLicenseKey(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && licenseKey.trim() && !busy) void redeem();
-          }}
-          placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
-          spellCheck={false}
-          value={licenseKey}
-        />
-        <button
-          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-[#18140f]/20 bg-[#fffaf0] px-5 text-sm font-semibold transition hover:border-[#18140f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] disabled:opacity-50"
-          disabled={busy || !licenseKey.trim()}
-          onClick={() => void redeem()}
-          type="button"
-        >
-          {busy ? "Checking…" : "Unlock attempts"}
-        </button>
-      </div>
-      {error ? (
-        <p className="text-sm text-[#7a2e2e]" role="alert">
-          {error}
-        </p>
-      ) : null}
-    </div>
-  );
 }
 
 export function MockPassPaywall({
@@ -176,7 +89,7 @@ export function MockPassPaywall({
               ? `Paste the same key again to switch it to unlimited access, or get ${MOCK_PASS_OFFER}.`
               : `The first attempt is a free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic — one on any exam, in either mode${
                   freeAttemptLabel ? ` (yours: ${freeAttemptLabel})` : ""
-                }. Full-length mocks and retakes are ${MOCK_PASS_OFFER}.`}
+                }. Full-length mocks and retakes need Mock Pass.`}
           </p>
         </div>
         {onClose ? (
@@ -193,10 +106,10 @@ export function MockPassPaywall({
 
       <div className="space-y-3">
         <a
-          className="flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl bg-[#18140f] px-5 py-4 text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
+          className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-[#18140f] px-5 py-3 text-base font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
           href={mockPassCheckoutUrl}
-          rel={useStripeCheckout ? undefined : "noopener noreferrer"}
-          target={useStripeCheckout ? undefined : "_blank"}
+          rel={undefined}
+          target={undefined}
           onClick={() =>
             trackMockEvent({
               name: "mock_pass_checkout_click",
@@ -207,23 +120,10 @@ export function MockPassPaywall({
             })
           }
         >
-          <span className="text-left">
-            <span className="block text-base font-semibold">
-              {questionCount ? `Take the full ${questionCount}-question mock` : "Get unlimited mocks"}
-            </span>
-            <span className="mt-0.5 block text-xs text-[#fffaf0]/80">
-              Unlimited attempts on any exam · {useStripeCheckout ? "Stripe checkout" : "Gumroad"}
-            </span>
-          </span>
-          <span className="text-2xl font-bold tabular-nums tracking-tight">${MOCK_PASS_PRICE_USD}</span>
+          {mockPassCheckoutButtonLabel}
         </a>
 
-        <p className="text-xs leading-5 text-[#5f5749]">
-          {useStripeCheckout
-            ? "After checkout you return with an activation key on the order page. This browser unlocks automatically — save that link. Email only sends when Resend is configured."
-            : "Your Mock Pass key appears on the Gumroad receipt page and in the receipt email. Paste it below — this tab stays open."}{" "}
-          Legacy Gumroad keys still work — paste below.
-        </p>
+        <p className="text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
         <MockPassKeyForm
           deckSlug={deckSlug}
           mockSlug={mockSlug}
@@ -240,10 +140,9 @@ export function MockPassPaywall({
             >
               Flip the question bank
             </a>
-            <p className="text-center text-sm leading-6 text-[#4f493e]">
-              {bankTopicLine ? `${bankTopicLine}. ` : ""}
-              Nine cards are free. No price until those nine are done.
-            </p>
+            {bankTopicLine ? (
+              <p className="text-center text-sm leading-6 text-[#4f493e]">{bankTopicLine}.</p>
+            ) : null}
           </div>
         ) : null}
 

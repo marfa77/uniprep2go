@@ -18,7 +18,7 @@ export const gaivotaEpisodeSeo: Record<string, GaivotaEpisodeSeo> = {
       {
         question: "Is Episode 1 really free?",
         answer:
-          "Yes. O Terramoto (1755) is free to read on UniPrep2Go. Later Gaivota episodes are sold individually on Gumroad for $5 PDF downloads.",
+          "Yes. O Terramoto (1755) is free to read on UniPrep2Go. Later Gaivota episodes are sold individually on uniprep2go.study for $5 PDF downloads.",
       },
       {
         question: "Is this official history curriculum?",
@@ -36,12 +36,12 @@ export const gaivotaEpisodeSeo: Record<string, GaivotaEpisodeSeo> = {
     historyBrief:
       "25 April 1974 — the Carnation Revolution ended Estado Novo dictatorship with a nearly bloodless military uprising in Lisbon. Carnations in rifle barrels became the global symbol. This Gaivota episode retells the morning of the revolution as a noir comic with glossary support for intermediate Portuguese learners.",
     howToUse:
-      "Buy the $5 PDF on Gumroad, print or read on tablet, then study the 100-word glossary. Discuss why the revolution matters for modern Portuguese identity before CIPLE civics-adjacent culture topics.",
+      "Buy the $5 PDF on uniprep2go.study, print or read on tablet, then study the 100-word glossary. Discuss why the revolution matters for modern Portuguese identity before CIPLE civics-adjacent culture topics.",
     faqs: [
       {
         question: "What do I get for $5?",
         answer:
-          "A printable PDF episode: history brief, 5-page comic, and PT→EN glossary — delivered instantly via Gumroad by PixID Studio.",
+          "A printable PDF episode: history brief, 5-page comic, and PT→EN glossary — delivered instantly via Stripe checkout by PixID Studio.",
       },
       {
         question: "Should I read Episode 1 first?",
@@ -74,7 +74,7 @@ export const gaivotaEpisodeSeo: Record<string, GaivotaEpisodeSeo> = {
       {
         question: "Where do I buy it?",
         answer:
-          "On Gumroad via the checkout button on this page — $5 instant PDF download.",
+          "on uniprep2go.study via the checkout button on this page — $5 instant PDF download.",
       },
     ],
   },
@@ -97,7 +97,7 @@ export const gaivotaEpisodeSeo: Record<string, GaivotaEpisodeSeo> = {
       {
         question: "Can I print the PDF?",
         answer:
-          "Yes — the Gumroad file is designed for print or tablet reading.",
+          "Yes — the PDF file is designed for print or tablet reading.",
       },
     ],
   },
@@ -120,7 +120,7 @@ export const gaivotaEpisodeSeo: Record<string, GaivotaEpisodeSeo> = {
       {
         question: "How do I get Episode 5?",
         answer:
-          "Purchase the $5 PDF on Gumroad from the button on this page.",
+          "Purchase the $5 PDF on uniprep2go.study from the button on this page.",
       },
     ],
   },
@@ -138,7 +138,7 @@ export const gaivotaEpisodeSeo: Record<string, GaivotaEpisodeSeo> = {
       {
         question: "Is Episode 6 free?",
         answer:
-          "No — paid $5 PDF on Gumroad. Episode 1 remains the free sample on this site.",
+          "No — paid $5 PDF on uniprep2go.study. Episode 1 remains the free sample on this site.",
       },
       {
         question: "Do I need earlier episodes?",
@@ -161,12 +161,12 @@ export const gaivotaEpisodeSeo: Record<string, GaivotaEpisodeSeo> = {
       {
         question: "What file format do I receive?",
         answer:
-          "A printable PDF comic pack via Gumroad after checkout.",
+          "A printable PDF comic pack via Stripe checkout after checkout.",
       },
       {
         question: "Can classrooms use it?",
         answer:
-          "Yes as a short cultural warm-up — purchase covers personal/classroom use per Gumroad license terms.",
+          "Yes as a short cultural warm-up — purchase covers personal/classroom use per order terms.",
       },
     ],
   },
@@ -189,7 +189,7 @@ export const gaivotaEpisodeSeo: Record<string, GaivotaEpisodeSeo> = {
       {
         question: "Where is checkout?",
         answer:
-          "Use the Gumroad button on this page for the $5 PDF.",
+          "Use the uniprep2go.study checkout button on this page for the $5 PDF.",
       },
     ],
   },
@@ -211,7 +211,7 @@ export const gaivotaEpisodeSeo: Record<string, GaivotaEpisodeSeo> = {
       },
       {
         question: "How much does it cost?",
-        answer: "$5 USD via Gumroad instant download.",
+        answer: "$5 USD via Stripe checkout instant download.",
       },
     ],
   },
@@ -224,7 +224,7 @@ export const gaivotaEpisodeSeo: Record<string, GaivotaEpisodeSeo> = {
       {
         question: "Is this the last episode?",
         answer:
-          "It is Episode 10 in the published Season 1 lineup on UniPrep2Go / Gumroad.",
+          "It is Episode 10 in the published Season 1 lineup on UniPrep2Go.",
       },
       {
         question: "Do I need every episode?",

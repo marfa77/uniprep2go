@@ -13,6 +13,7 @@ import { getMockOfficialResources } from "./official-resources";
 import { isMockExamRunnable } from "./question-bank";
 import { getVerticalDefinition } from "./taxonomy";
 import { shouldIndexMockExam } from "../seo";
+import { deepScrubBuyerPayload } from "../public-buyer-wire";
 import { mockFreeAccessPriceLabel, mockFunnelNoticeForLinkedDeck } from "./pricing";
 import {
   MOCK_PASS_OFFER,
@@ -24,7 +25,7 @@ import {
   mockPassLicenseScopeLine,
   mockPassPublicCheckoutUrl,
 } from "@/lib/payments-client-checkout";
-import { isStripePayments } from "@/lib/payments-provider";
+import { publicDeckCheckoutBySlug } from "@/lib/public-buy-surfaces";
 import { absoluteUrl, siteConfig } from "../site";
 import {
   buildExamFactsMarkdownSection,
@@ -43,7 +44,7 @@ export function publicMockAccessMode(accessMode: MockAccessMode): string {
     case "free_demand_test":
       return "free_timed_mock";
     case "gumroad_license":
-      return "gumroad_license";
+      return "paid_activation_key";
     case "coming_soon":
       return "coming_soon";
   }
@@ -71,7 +72,7 @@ export function buildMockExamFacts(config: MockExamConfig) {
     seller: linkedDeck?.checkoutSeller ?? "PixID Studio",
     linked_deck_slug: config.linkedDeckSlug,
     linked_deck_url: absoluteUrl(`/decks/${config.linkedDeckSlug}`),
-    linked_deck_checkout_url: linkedDeck?.checkoutUrl ?? null,
+    linked_deck_checkout_url: publicDeckCheckoutBySlug(config.linkedDeckSlug),
     linked_deck_status: catalogDeck?.status ?? (linkedDeck ? "available" : "planned"),
     status: config.status,
     index_status: seoIndexed ? "indexed" : "noindex",
@@ -109,7 +110,7 @@ export function buildMockExamFacts(config: MockExamConfig) {
       step_3: "linked_deck_remediation",
       linked_deck_slug: config.linkedDeckSlug,
       linked_deck_product_url: absoluteUrl(`/decks/${config.linkedDeckSlug}`),
-      linked_deck_checkout_url: linkedDeck?.checkoutUrl ?? null,
+      linked_deck_checkout_url: publicDeckCheckoutBySlug(config.linkedDeckSlug),
       linked_deck_status: catalogDeck?.status ?? (linkedDeck ? "available" : "planned"),
     },
     report_features: [
@@ -316,9 +317,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
                 {
                   "@type": "Offer",
                   name: `${MOCK_PASS_NAME} — unlimited attempts`,
-                  description: isStripePayments()
-                    ? `Unlimited attempts on any UniPrep2Go mock, Exam or Learn mode, via a one-time $${MOCK_PASS_PRICE_USD} Mock Pass (Stripe checkout on uniprep2go.study).`
-                    : `Unlimited attempts on any UniPrep2Go mock, Exam or Learn mode, via a one-time $${MOCK_PASS_PRICE_USD} Gumroad license key.`,
+                  description: `Unlimited attempts on any UniPrep2Go mock, Exam or Learn mode, via a one-time $${MOCK_PASS_PRICE_USD} Mock Pass (Stripe checkout on uniprep2go.study).`,
                   price: MOCK_PASS_PRICE_USD,
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock",
@@ -340,7 +339,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
     ...(official.verifyAtUrl ? { url: official.verifyAtUrl, sameAs: official.verifyAtUrl } : {}),
   };
 
-  return {
+  return deepScrubBuyerPayload({
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -416,7 +415,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
         ],
       },
     ],
-  };
+  });
 }
 
 export function getMockExamBySlug(slug: string) {

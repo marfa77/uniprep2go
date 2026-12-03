@@ -868,7 +868,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       exam_name: "Multi-country citizenship civics prep (bundle)",
       administered_by:
         "Official exams administered separately by BAMF, French authorities, UK Home Office, IRCC, Australian Home Affairs, and USCIS",
-      delivery: "Six .apkg Anki decks via Gumroad after free UniPrep2Go readiness checks",
+      delivery: "Six .apkg Anki decks via Stripe checkout after free UniPrep2Go readiness checks",
       verify_at_url: "https://uniprep2go.study/decks/citizenship-naturalization-anki-bundle",
     },
     official_sources: [
@@ -896,7 +896,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     candidate_qa: [
       {
         q: "Which countries are in the Citizenship & Naturalization Anki Bundle?",
-        a: "Germany (Leben in Deutschland), France, the UK (Life in the UK), Canada, Australia, and the United States — six separate .apkg decks in one Gumroad download.",
+        a: "Germany (Leben in Deutschland), France, the UK (Life in the UK), Canada, Australia, and the United States — six separate .apkg decks in one download.",
       },
       {
         q: "Does this bundle include Swiss citizenship?",
@@ -1447,7 +1447,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Does UniPrep2Go sell a Digital SAT Anki deck?",
-        a: "Yes. The Digital SAT Anki Deck is a live $11 Gumroad .apkg with 160 unique cards (88 Reading and Writing + 72 Math) from the same validated bank as the 49-question / 70-minute readiness check (free 25-question version). It is not a waitlist product. Bluebook remains the official adaptive full-length practice.",
+        a: "Yes. The Digital SAT Anki Deck is a live $11 uniprep2go.study checkout .apkg with 160 unique cards (88 Reading and Writing + 72 Math) from the same validated bank as the 49-question / 70-minute readiness check (free 25-question version). It is not a waitlist product. Bluebook remains the official adaptive full-length practice.",
       },
     ],
     trademark_note:
@@ -3268,7 +3268,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s CPCT readiness check the official NHA exam?",
-        a: "No. The 120-question / 120-minute check (free 25-question version) is an independent diagnostic drawn from a 240-item bank. The matching Anki deck is a $9.99 / 240-card .apkg on Gumroad. Not NHA material.",
+        a: "No. The 120-question / 120-minute check (free 25-question version) is an independent diagnostic drawn from a 240-item bank. The matching Anki deck is a $9.99 / 240-card .apkg on uniprep2go.study. Not NHA material.",
       },
     ],
     trademark_note:
@@ -3341,7 +3341,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s CBCS readiness check the official NHA exam?",
-        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent diagnostic. The matching Anki deck is planned (waitlist) — not a live Gumroad SKU yet. Not NHA material.",
+        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent diagnostic. The matching Anki deck is planned (waitlist) — not a live live deck SKU yet. Not NHA material.",
       },
     ],
     trademark_note:
@@ -3399,7 +3399,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "NHA exams in the candidate handbook use a 200–500 scale with a passing scaled score of 390.",
       "Communication/professionalism and patient encounter are the heaviest domains (21 scored each); billing is only 11 — do not treat CMAA as a coding exam.",
       "CMAA is front-office admin — not NHA CCMA, not CBCS, and not AAPC CPC.",
-      "UniPrep2Go’s check is a 60-question / 50-minute diagnostic (free 25-question version); the matching Anki deck is planned (waitlist), not a live Gumroad SKU.",
+      "UniPrep2Go’s check is a 60-question / 50-minute diagnostic (free 25-question version); the matching Anki deck is planned (waitlist), not a live live deck SKU.",
     ],
     candidate_qa: [
       {
@@ -3726,7 +3726,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s medical scribe check the official exam?",
-        a: "No. The 60-question / 75-minute / 70% check (free 25-question version) is an independent multiple-choice diagnostic with topic scoring, drawn from a 120 unique bank. The matching Anki deck is $9.99 / 120 cards on Gumroad. Not AHDPG, ACMSS, or employer material.",
+        a: "No. The 60-question / 75-minute / 70% check (free 25-question version) is an independent multiple-choice diagnostic with topic scoring, drawn from a 120 unique bank. The matching Anki deck is $9.99 / 120 cards on uniprep2go.study. Not AHDPG, ACMSS, or employer material.",
       },
       {
         q: "Is a scribe exam the same as CCMA or CMA?",
@@ -3854,7 +3854,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s SAFE MLO check the official NMLS exam?",
-        a: "No. It is an independent diagnostic. The matching Anki deck is a live $9.99 / 240-card .apkg on Gumroad. Not NMLS material.",
+        a: "No. It is an independent diagnostic. The matching Anki deck is a live $9.99 / 240-card .apkg on uniprep2go.study. Not NMLS material.",
       },
     ],
     trademark_note:
@@ -3961,7 +3961,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s SPI check the official ARDMS exam?",
-        a: "No. The 60-question check (free 25-question version) is independent text/physics practice. The matching Anki deck is a live $9.99 / 120-card .apkg on Gumroad. Not ARDMS/Inteleos material.",
+        a: "No. The 60-question check (free 25-question version) is independent text/physics practice. The matching Anki deck is a live $9.99 / 120-card .apkg on uniprep2go.study. Not ARDMS/Inteleos material.",
       },
       {
         q: "Does SPI include ABD or OB image items?",

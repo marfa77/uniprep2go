@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { legacyCheckoutHost } from "@/lib/test-forbidden-checkout-host";
 import { BankPassWall } from "./bank-carousel";
 
 const noop = () => undefined;
@@ -24,6 +25,6 @@ describe("BankPassWall server props", () => {
       />,
     );
     expect(html).toContain("/api/stripe/checkout?kind=bank_pass");
-    expect(html).not.toContain("gumroad.com");
+    expect(html).not.toContain(legacyCheckoutHost());
   });
 });

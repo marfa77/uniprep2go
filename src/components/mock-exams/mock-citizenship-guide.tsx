@@ -2,16 +2,19 @@ import Link from "next/link";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
 import { TrackedCheckoutLink } from "@/components/funnel-tracker";
 import type { CitizenshipGuideContent } from "@/lib/mock-exams/citizenship-guide-content";
-import type { Deck } from "@/lib/decks";
+import type { PublicLinkedDeckRef } from "@/lib/public-buyer-wire";
 
 type GuideCtaBarProps = {
   guide: CitizenshipGuideContent;
   linkedCheckout: LinkedDeckCheckout | null;
-  linkedDeck: Deck | undefined;
+  linkedDeck: PublicLinkedDeckRef | undefined;
   variant: "top" | "bottom";
 };
 
-function deckSecondaryLabel(linkedDeck: Deck | undefined, linkedCheckout: LinkedDeckCheckout | null) {
+function deckSecondaryLabel(
+  linkedDeck: PublicLinkedDeckRef | undefined,
+  linkedCheckout: LinkedDeckCheckout | null,
+) {
   if (linkedCheckout?.ctaLabel) {
     return linkedCheckout.ctaLabel;
   }

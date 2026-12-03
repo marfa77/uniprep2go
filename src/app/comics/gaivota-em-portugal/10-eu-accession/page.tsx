@@ -11,9 +11,9 @@ import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 const pagePath = "/comics/gaivota-em-portugal/10-eu-accession";
 const ep = gaivotaEpisodes.find((e) => e.id === "10-eu-accession")!;
-const checkout = ep.gumroadCheckoutUrl ?? gaivotaSeries.gumroadCheckoutUrl;
+const checkout = ep.paidCheckoutUrl ?? gaivotaSeries.paidCheckoutUrl;
 const directAnswer =
-  "Gaivota em Portugal Episode 10 — EU Accession (1986): a paid noir Portuguese history comic PDF ($5 on Gumroad). Portugal joins the European Communities — history brief + 5-page story + 100-word PT→EN glossary. Episode 1 is free on this site.";
+  "Gaivota em Portugal Episode 10 — EU Accession (1986): a paid noir Portuguese history comic PDF ($5 on Prep2Go). Portugal joins the European Communities — history brief + 5-page story + 100-word PT→EN glossary. Episode 1 is free on this site.";
 
 export const metadata: Metadata = withAiMetadata(
   {
@@ -39,7 +39,7 @@ export default function Ep10Page() {
     <div className="min-h-screen bg-[#ebe4d8] text-[#0e0e0e]">
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 sm:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8b1f3d]">Ep.10 · $5 · Gumroad</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8b1f3d]">Ep.10 · $5 · paid PDF</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Adesão à Europa</h1>
         <p className="mt-2 text-base text-[#5c574e] sm:text-lg">1 January 1986 · EEC accession</p>
         <figure className="mt-8">
