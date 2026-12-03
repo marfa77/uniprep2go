@@ -1,9 +1,14 @@
 import type { CatalogAvailableDeck } from "./decks";
-import { isPrep2GoAppDeckSlug } from "./prep2go-app-decks";
-import { stripeCheckoutStartPath } from "./stripe/checkout-url";
+import {
+  CATALOG_KEY_PRICE_USD,
+  isCatalogKeyEnabled,
+  isCatalogKeyFileSku,
+} from "./catalog-key-pricing";
+import { stripeCheckoutStartPath } from "./stripe/checkout-start-path";
+
+export { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled, isCatalogKeyFileSku } from "./catalog-key-pricing";
 
 /** One catalog activation key unlocks every file SKU. Legacy Gumroad keys still redeem. */
-export const CATALOG_KEY_PRICE_USD = 23;
 /** Legacy Gumroad product id for license verify only — not shown on buyer UI. */
 export const CATALOG_KEY_PRODUCT_URL = "https://pixidstudio.gumroad.com/l/uniprep-deck";
 export const CATALOG_KEY_CHECKOUT_URL = stripeCheckoutStartPath({
@@ -25,31 +30,11 @@ export function catalogKeyProductId(): string {
   return process.env.GUMROAD_CATALOG_KEY_PRODUCT_ID?.trim() || CATALOG_KEY_PRODUCT_ID;
 }
 
-/** On when CATALOG_KEY is on, 1, or true. */
-export function isCatalogKeyEnabled(): boolean {
-  const value = process.env.CATALOG_KEY?.trim().toLowerCase();
-  return value === "on" || value === "1" || value === "true";
-}
-
 export function isCatalogKeyCheckoutUrl(url: string | undefined): boolean {
   if (!url) return false;
   if (url.startsWith(CATALOG_KEY_PRODUCT_URL)) return true;
   if (url.includes("kind=catalog_key")) return true;
   return false;
-}
-
-export function isCatalogKeyFileSku(
-  deck: Pick<CatalogAvailableDeck, "status" | "format" | "slug" | "checkoutProvider">,
-): boolean {
-  if (deck.status !== "available") return false;
-  if (deck.checkoutProvider === "App Store") return false;
-  if (isPrep2GoAppDeckSlug(deck.slug)) return false;
-  return (
-    deck.format === ".apkg" ||
-    deck.format === "PDF" ||
-    deck.format === ".csv" ||
-    deck.format === ".apkg + PDF"
-  );
 }
 
 export type CatalogFileExtension = "apkg" | "pdf" | "csv" | "zip";

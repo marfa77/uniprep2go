@@ -1,6 +1,6 @@
 import deckSampleShots from "@/data/deck-sample-shots.json";
 import civicCatalog from "@/data/gumroad/civic-anki-decks.json";
-import { PRICE_PLACEHOLDER } from "./catalog-price";
+import { PRICE_PLACEHOLDER } from "./catalog-price-constants";
 import type { CatalogAvailableDeck } from "./decks";
 
 const sampleShots = deckSampleShots as Record<string, { question: string; answer: string }[]>;

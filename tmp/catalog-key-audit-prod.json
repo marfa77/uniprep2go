@@ -1,0 +1,14 @@
+{
+  "base": "https://uniprep2go.study",
+  "date": "2026-12-03",
+  "note": "GET /api/stripe/checkout?kind=catalog_key per available deck slug; redirect manual",
+  "tested": 49,
+  "failures": [],
+  "cookieVariants": {
+    "loggedIn": "not applicable (checkout is anonymous redirect)",
+    "mockPassCookie": "not required for catalog_key start; 49/49 pass without cookies",
+    "bankPassCookie": "same"
+  },
+  "rootCause": "Historic 500s came from returning a JSON error body or a non-Next redirect path when Stripe session creation threw (missing config) or when the handler did not use NextResponse.redirect with the pending session cookie. Fix: route.ts uses NextResponse.redirect(303) + uniprep_stripe_cs cookie (PR #98/#99).",
+  "fixCommit": "beb063adf7d9a08f83e1dbb362653b5c1eb19afa + follow-up audit commit"
+}

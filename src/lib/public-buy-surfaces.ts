@@ -3,7 +3,7 @@ import { getCatalogDeckBySlug, type CatalogAvailableDeck } from "@/lib/decks";
 import { BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass";
 import { MOCK_PASS_PRICE_USD } from "@/lib/mock-exams/mock-pass";
 import { absoluteUrl } from "@/lib/site";
-import { stripeCheckoutStartPath } from "@/lib/stripe/checkout-url";
+import { stripeCheckoutStartPath } from "@/lib/stripe/checkout-start-path";
 
 /** Site policy (2026-12-03): buyer-facing checkout is on-site Stripe only. */
 export const PUBLIC_DECK_PRICE_USD = 23;

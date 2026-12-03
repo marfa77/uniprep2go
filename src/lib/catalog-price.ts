@@ -5,9 +5,14 @@
  */
 import catalogListPrices from "@/data/catalog-list-prices.json";
 import type { CatalogAvailableDeck } from "./decks";
-import { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled, isCatalogKeyFileSku } from "./catalog-key";
+import {
+  CATALOG_KEY_PRICE_USD,
+  isCatalogKeyEnabled,
+  isCatalogKeyFileSku,
+} from "./catalog-key-pricing";
+import { PRICE_PLACEHOLDER } from "./catalog-price-constants";
 
-export const PRICE_PLACEHOLDER = "{PRICE}";
+export { PRICE_PLACEHOLDER } from "./catalog-price-constants";
 
 type CatalogListPriceConfig = {
   defaults: {
