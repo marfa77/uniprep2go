@@ -32,6 +32,7 @@ import { ReportLayoutPreview } from "@/components/mock-exams/report-layout-previ
 import { MockStartCountNote } from "@/components/mock-exams/mock-start-count";
 import { MockHeroAccessCta } from "@/components/mock-exams/mock-hero-access-cta";
 import { resolveMockExamCheckoutLinks } from "@/lib/payments-client-checkout";
+import { deepScrubBuyerPayload, toPublicLinkedDeckRef } from "@/lib/public-buyer-wire";
 import { getPublicMissCohort } from "@/lib/mock-exams/miss-cohort-store";
 import {
   MockCitizenshipGuideCtaBar,
@@ -176,8 +177,9 @@ export default async function MockExamPage({
     notFound();
   }
 
-  const mockCheckoutLinks = resolveMockExamCheckoutLinks(slug);
-  const accessState = getMockAccessState(slug);
+  const mockCheckoutLinks = deepScrubBuyerPayload(resolveMockExamCheckoutLinks(slug));
+  const accessState = deepScrubBuyerPayload(getMockAccessState(slug));
+  const clientConfig = deepScrubBuyerPayload(config);
   const questions = await getLiveQuestionBank(slug);
   const runnable = isMockExamRunnableFromQuestions(slug, questions);
   const jsonLd = buildMockExamPageJsonLd(config);
@@ -185,12 +187,25 @@ export default async function MockExamPage({
   const nicheLead = getNicheGooglePageLead(config.slug);
   const showSampleQuestions =
     runnable && questions.length > 0 && shouldIndexMockExam(config.slug);
-  const linkedDeck = getCatalogDeckBySlug(config.linkedDeckSlug);
+  const linkedDeckCatalog = getCatalogDeckBySlug(config.linkedDeckSlug);
   const examFactsProfile = getExamFactsProfileForDeck(config.linkedDeckSlug);
   const mockExamVersion = buildMockExamVersionModel(config, examFactsProfile);
   const official = getMockOfficialResources(config);
   const pricedLinkedDeck = await getPricedDeckBySlug(config.linkedDeckSlug);
-  const linkedCheckout: LinkedDeckCheckout | null =
+  const linkedDeck = toPublicLinkedDeckRef(linkedDeckCatalog);
+  const linkedDeckForFacts = deepScrubBuyerPayload(
+    pricedLinkedDeck
+      ? {
+          slug: pricedLinkedDeck.slug,
+          title: pricedLinkedDeck.title,
+          shortName: pricedLinkedDeck.shortName,
+          checkoutUrl: pricedLinkedDeck.checkoutUrl,
+        }
+      : linkedDeck
+        ? { ...linkedDeck, title: linkedDeckCatalog?.title ?? linkedDeck.shortName, checkoutUrl: undefined }
+        : null,
+  );
+  const linkedCheckout: LinkedDeckCheckout | null = deepScrubBuyerPayload(
     pricedLinkedDeck?.checkoutUrl
       ? {
           deckSlug: pricedLinkedDeck.slug,
@@ -200,7 +215,8 @@ export default async function MockExamPage({
             formatDeckPriceLabel(pricedLinkedDeck),
           ),
         }
-      : null;
+      : null,
+  );
   const linkedDeckCardCount = Number(pricedLinkedDeck?.facts.cards.match(/^\d+/)?.[0]) || undefined;
   const linkedDeckPriceLabel =
     pricedLinkedDeck && !pricedLinkedDeck.pricePending && pricedLinkedDeck.price.amount > 0
@@ -285,7 +301,7 @@ export default async function MockExamPage({
         tabIndex={-1}
         className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"
       >
-        <MockExamBreadcrumb config={config} />
+        <MockExamBreadcrumb config={clientConfig} />
 
         <p className="mt-5 font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">
           {mockEyebrow(config)}
@@ -295,7 +311,7 @@ export default async function MockExamPage({
         </h1>
         {showHeroAccessCta ? (
           <MockHeroAccessCta
-            config={config}
+            config={clientConfig}
             deckPriceLabel={linkedDeckPriceLabel}
             hasQuestionBank={questions.length > 0}
             linkedCheckout={heroDeckHidden ? null : linkedCheckout}
@@ -313,8 +329,8 @@ export default async function MockExamPage({
           verifyAtUrl={official.verifyAtUrl}
         />
 
-        <MockHeadTermBlock config={config} />
-        <MockQuestionCountBlock config={config} />
+        <MockHeadTermBlock config={clientConfig} />
+        <MockQuestionCountBlock config={clientConfig} />
 
         {citizenshipGuide ? (
           <>
@@ -334,7 +350,7 @@ export default async function MockExamPage({
         {accessState ? (
           <MockExamClientLoader
             accessState={accessState}
-            config={config}
+            config={clientConfig}
             mockPassCheckoutUrl={mockCheckoutLinks.mockPassCheckoutUrl}
             useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
             paywallEnabled={isMockPaywallEnabled()}
@@ -453,22 +469,22 @@ export default async function MockExamPage({
           </p>
         ) : null}
 
-        <MockExamSnapshot config={config} />
-        <MockMissCohortPanel config={config} cohort={missCohort} />
+        <MockExamSnapshot config={clientConfig} />
+        <MockMissCohortPanel config={clientConfig} cohort={missCohort} />
         {mockExamVersion ? <DeckExamVersionBlock model={mockExamVersion} /> : null}
 
-        <MockOfficialResourcesPanel config={config} resources={official} />
+        <MockOfficialResourcesPanel config={clientConfig} resources={official} />
 
         <LlmFactsStrip
-          config={config}
-          linkedDeck={linkedDeck}
+          config={clientConfig}
+          linkedDeck={linkedDeckForFacts}
           profile={examFactsProfile}
           variant="mock"
         />
 
         {showSampleQuestions ? (
           <MockSampleQuestionsSection
-            config={config}
+            config={clientConfig}
             heading={
               config.slug === "cfa-level-1-readiness-check"
                 ? "CFA Level 1 practice test questions"
@@ -501,23 +517,23 @@ export default async function MockExamPage({
           </>
         ) : null}
 
-        <MockExamWhatIsSection config={config} />
-        <MockExamWhoForSection config={config} />
+        <MockExamWhatIsSection config={clientConfig} />
+        <MockExamWhoForSection config={clientConfig} />
         {editorialBundle?.howToPrepare ? null : (
-          <MockExamHowToPrepareSection config={config} />
+          <MockExamHowToPrepareSection config={clientConfig} />
         )}
         {editorialBundle ? (
-          <MockExamEditorialSection bundle={editorialBundle} config={config} />
+          <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
         ) : null}
         {config.slug === "cfa-level-1-readiness-check" ? (
           <ReportLayoutPreview />
         ) : (
-          <MockExamTopicOutlineSection config={config} />
+          <MockExamTopicOutlineSection config={clientConfig} />
         )}
         {practiceOptionsCompared ? (
           <PracticeOptionsComparedSection table={practiceOptionsCompared} />
         ) : null}
-        <MockExamAboutVisibleSection config={config} />
+        <MockExamAboutVisibleSection config={clientConfig} />
 
         {examFactsProfile ? (
           <section className="mt-10" id="mock-exam-facts">
@@ -546,17 +562,17 @@ export default async function MockExamPage({
           </section>
         ) : null}
 
-        <MockExamFeaturedFaqSection config={config} limit={6} />
+        <MockExamFeaturedFaqSection config={clientConfig} limit={6} />
 
         <CollapsibleDetails
           hint="Additional format, scoring, and disclaimer questions"
           id="mock-faq"
           summary="More FAQ"
         >
-          <MockExamFaqSection config={config} skip={6} />
+          <MockExamFaqSection config={clientConfig} skip={6} />
         </CollapsibleDetails>
 
-        <MockRelatedExamsSection config={config} />
+        <MockRelatedExamsSection config={clientConfig} />
         <RelatedExamGuidesSection
           heading="Guides for this exam"
           mockSlug={config.slug}

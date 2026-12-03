@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Deck } from "@/lib/decks";
-import { MOCK_ACCESS_SHORT } from "@/lib/mock-exams/mock-pass";
+import { MOCK_ACCESS_SHORT } from "@/lib/mock-exams/mock-pass-buyer";
 import { getDeckLongDescription, formatExamFocusedContent } from "@/lib/deck-page-copy";
 import { getDeckLinkedMock, getDeckLinkedMocks } from "@/lib/deck-seo";
 import { getDeckSeoProfile } from "@/lib/deck-seo";

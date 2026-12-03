@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import { MOCK_PASS_OFFER, MOCK_PASS_PRICE_USD } from "@/lib/mock-exams/mock-pass";
+import { MOCK_PASS_OFFER, MOCK_PASS_PRICE_USD } from "@/lib/mock-exams/mock-pass-buyer";
 import {
   mockPassCheckoutButtonLabel,
   oneTimeLifetimeAccessNote,

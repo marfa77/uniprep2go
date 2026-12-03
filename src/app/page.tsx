@@ -18,6 +18,7 @@ import { getAllMockExams, getMockExamConfig } from "@/lib/mock-exams/configs";
 import { buildFeaturedMockItemListJsonLd } from "@/lib/mock-exams/llm";
 import { isPrep2GoAppDeckSlug } from "@/lib/prep2go-app-decks";
 import { formatMockStatLine } from "@/lib/mock-exams/mock-labels";
+import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
 import { siteConfig } from "@/lib/site";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { btnPrimary, btnPrimarySm, btnSecondary, ledgerCard, ledgerList } from "@/lib/ui-button-classes";
@@ -132,7 +133,7 @@ export default async function HomePage() {
     { selector: "#how-it-works", name: "catalog_view" as const },
   ];
 
-  const jsonLd = {
+  const jsonLd = deepScrubBuyerPayload({
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -160,7 +161,7 @@ export default async function HomePage() {
         })),
       },
     ],
-  };
+  });
 
   return (
     <>

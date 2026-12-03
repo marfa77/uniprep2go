@@ -7,7 +7,7 @@ import {
   MOCK_PASS_OFFER,
   decideMockStart,
   isUnlimitedMockPassBalance,
-} from "@/lib/mock-exams/mock-pass";
+} from "@/lib/mock-exams/mock-pass-buyer";
 import { mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import { fetchClientProductAccess, notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";

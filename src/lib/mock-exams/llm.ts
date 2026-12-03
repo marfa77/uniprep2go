@@ -13,6 +13,7 @@ import { getMockOfficialResources } from "./official-resources";
 import { isMockExamRunnable } from "./question-bank";
 import { getVerticalDefinition } from "./taxonomy";
 import { shouldIndexMockExam } from "../seo";
+import { deepScrubBuyerPayload } from "../public-buyer-wire";
 import { mockFreeAccessPriceLabel, mockFunnelNoticeForLinkedDeck } from "./pricing";
 import {
   MOCK_PASS_OFFER,
@@ -43,7 +44,7 @@ export function publicMockAccessMode(accessMode: MockAccessMode): string {
     case "free_demand_test":
       return "free_timed_mock";
     case "gumroad_license":
-      return "gumroad_license";
+      return "paid_activation_key";
     case "coming_soon":
       return "coming_soon";
   }
@@ -338,7 +339,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
     ...(official.verifyAtUrl ? { url: official.verifyAtUrl, sameAs: official.verifyAtUrl } : {}),
   };
 
-  return {
+  return deepScrubBuyerPayload({
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -414,7 +415,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
         ],
       },
     ],
-  };
+  });
 }
 
 export function getMockExamBySlug(slug: string) {

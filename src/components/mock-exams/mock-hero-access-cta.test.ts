@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { heroAccessActions } from "./mock-hero-access-cta";
-import type { Deck } from "@/lib/decks";
+import type { PublicLinkedDeckRef } from "@/lib/public-buyer-wire";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 
 const checkout = { checkoutUrl: "/api/stripe/checkout?kind=deck&deckSlug=example", deckSlug: "example", ctaLabel: "Get the deck" } as LinkedDeckCheckout;
-const planned = { status: "planned", shortName: "Example", slug: "example" } as Deck;
+const planned = { status: "planned", shortName: "Example", slug: "example" } as PublicLinkedDeckRef;
 
 describe("heroAccessActions", () => {
   it("puts the question bank second and keeps a live deck as a line", () => {

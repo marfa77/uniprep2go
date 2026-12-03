@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass";
+import { BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass-buyer";
 import { bankPassCheckoutButtonLabel, oneTimeLifetimeAccessNote } from "@/lib/mock-exams/checkout-cta-labels";
 import { notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import { ActivationKeyCollapsible } from "./activation-key-collapsible";

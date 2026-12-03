@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
-import type { Deck } from "@/lib/decks";
+import type { PublicLinkedDeckRef } from "@/lib/public-buyer-wire";
 import { FREE_DIAGNOSTIC_QUESTIONS, hasShortFreeDiagnostic } from "@/lib/mock-exams/free-diagnostic";
 import { mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import {
@@ -12,7 +12,7 @@ import {
   mockPassIsActive,
   type ClientProductAccess,
 } from "@/lib/mock-exams/client-access";
-import { isUnlimitedMockPassBalance } from "@/lib/mock-exams/mock-pass";
+import { isUnlimitedMockPassBalance } from "@/lib/mock-exams/mock-pass-buyer";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
@@ -20,7 +20,7 @@ import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 /** The question bank is the second hero action. A live deck is a line under it. */
 export function heroAccessActions(input: {
   linkedCheckout: LinkedDeckCheckout | null;
-  linkedDeck: Deck | undefined;
+  linkedDeck: PublicLinkedDeckRef | undefined;
   hasQuestionBank: boolean;
 }) {
   const liveDeck = Boolean(input.linkedCheckout?.checkoutUrl);
@@ -38,7 +38,7 @@ type MockHeroAccessCtaProps = {
   config: MockExamConfig;
   hasQuestionBank: boolean;
   linkedCheckout: LinkedDeckCheckout | null;
-  linkedDeck: Deck | undefined;
+  linkedDeck: PublicLinkedDeckRef | undefined;
   deckPriceLabel?: string;
   paywallEnabled?: boolean;
 } & MockExamCheckoutLinks;

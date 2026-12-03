@@ -22,6 +22,7 @@ import {
 import { isCatalogKeyEnabled, offerCatalogKey } from "./catalog-key";
 import { isStripePayments } from "./payments-provider";
 import { deckCheckoutButtonLabel } from "./mock-exams/checkout-cta-labels";
+import { deepScrubBuyerPayload } from "./public-buyer-wire";
 import { scrubLegacyBuyCopy } from "./public-buy-surfaces";
 import { resolveDeckCheckoutUrl } from "./stripe/checkout-url";
 import { isPrep2GoAppDeckSlug, PREP2GO_APP_STORE_MONTHLY_PRICE } from "./prep2go-app-decks";
@@ -559,15 +560,17 @@ function cachedPriceMatchesCheckoutProvider(
  */
 function applyPublicBuyCopy(deck: PricedDeck): PricedDeck {
   if (deck.checkoutProvider === "App Store" || deck.checkoutProvider === "Lemon Squeezy") {
-    return deck;
+    return deepScrubBuyerPayload(deck);
   }
-  return {
+  const scrubbed: PricedDeck = {
     ...deck,
     directAnswer: scrubLegacyBuyCopy(deck.directAnswer),
     facts: { ...deck.facts, delivery: scrubLegacyBuyCopy(deck.facts.delivery) },
     faqs: deck.faqs.map((faq) => ({ ...faq, answer: scrubLegacyBuyCopy(faq.answer) })),
     checkoutProvider: deck.checkoutProvider === "Gumroad" ? "Stripe" : deck.checkoutProvider,
+    ...(deck.priceSource === "gumroad" ? { priceSource: undefined } : {}),
   };
+  return deepScrubBuyerPayload(scrubbed);
 }
 
 function withStripeCheckoutIfEnabled(deck: PricedDeck): PricedDeck {
