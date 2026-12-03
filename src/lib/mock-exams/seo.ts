@@ -11,6 +11,7 @@ import {
 } from "./free-diagnostic";
 import {
   mockAccessRuleFor,
+  MOCK_ACCESS_RULE,
   MOCK_PASS_NAME,
   MOCK_PASS_OFFER,
   MOCK_PASS_PRICE_USD,
