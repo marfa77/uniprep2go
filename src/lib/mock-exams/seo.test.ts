@@ -49,7 +49,9 @@ describe("mock exam SEO", () => {
     expect(servSafe).toBeDefined();
     expect(sie).toBeDefined();
 
-    expect(buildMockSeoTitle(servSafe!)).toContain("ServSafe Manager Practice Test");
+    expect(buildMockSeoTitle(servSafe!)).toBe(
+      "ServSafe Manager Practice Test 2027 | 25Q Free, 90Q Mock",
+    );
     expect(buildMockSeoDescription(servSafe!)).toContain("90 timed questions");
     expect(buildMockSeoDescription(servSafe!)).toContain("70%");
     expect(buildMockSeoDescription(servSafe!)).toContain("75%");

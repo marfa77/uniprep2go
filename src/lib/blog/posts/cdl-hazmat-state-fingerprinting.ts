@@ -62,9 +62,9 @@ export const cdlHazmatStateFingerprintingPost: BlogPostDraft = {
         {
           type: "p",
           text:
-            "The $88.25 fee rose effective **1 October 2026** after the FBI increased its fingerprint and name-based check fees by $3 ([TSA HazMat endorsement](https://www.tsa.gov/for-industry/hazmat-endorsement), checked " +
+            "The **$88.25** HME security threat assessment fee is effective **1 October 2026**, after the FBI raised its fingerprint-based CHRI check fee by **$3** and its name-based check fee by **$0.75** (91 FR 34655; [TSA HazMat endorsement](https://www.tsa.gov/for-industry/hazmat-endorsement), checked " +
             CHECKED +
-            "). The fee is non-refundable and covers a threat assessment valid for **five years**; your state sets the HazMat endorsement expiry on the CDL. State CDL and endorsement fees are separate.",
+            "). The **$41** reduced rate for a valid TWIC in a qualifying state did not change. The fee is non-refundable and covers a threat assessment valid for **five years**; your state sets the HazMat endorsement expiry on the CDL. State CDL and endorsement fees are separate.",
         },
       ],
     },
@@ -201,7 +201,7 @@ export const cdlHazmatStateFingerprintingPost: BlogPostDraft = {
     {
       question: "How much does the TSA HazMat endorsement cost?",
       answer:
-        "$88.25 for new and renewing applicants (fee rose 1 October 2026 when FBI check fees increased by $3), or $41 with qualifying TWIC full or partial comparability, or no STA fee in the 16 states that issue a no-cost HME to valid TWIC holders (TSA, checked " +
+        "$88.25 for new and renewing applicants (effective 1 October 2026 after FBI fingerprint-based CHRI +$3 and name-based check +$0.75 per 91 FR 34655; TWIC reduced rate $41 unchanged), or $41 with qualifying TWIC full or partial comparability, or no STA fee in the 16 states that issue a no-cost HME to valid TWIC holders (TSA, checked " +
         CHECKED +
         "). State fees are extra.",
     },
