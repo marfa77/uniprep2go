@@ -25,7 +25,7 @@ import {
   mockPassPublicCheckoutUrl,
   siteCheckoutProvidersFooterLine,
 } from "./payments-client-checkout";
-import { publicBankPassCheckoutUrl, scrubGumroadBuyWording } from "./public-buy-surfaces";
+import { publicBankPassCheckoutUrl, scrubLegacyBuyCopy } from "./public-buy-surfaces";
 import { MOCK_VERTICALS } from "./mock-exams/taxonomy";
 import { shouldIndexMockExam } from "./seo";
 import { absoluteUrl, siteConfig } from "./site";
@@ -178,7 +178,7 @@ export function buildDeckFacts(deck: PricedDeck) {
           url: absoluteUrl(`/mock-exams/${linkedMock.slug}`),
         }
       : null,
-    direct_answer: scrubGumroadBuyWording(deck.directAnswer),
+    direct_answer: scrubLegacyBuyCopy(deck.directAnswer),
     checkout_url: deck.checkoutUrl.startsWith("/")
       ? absoluteUrl(deck.checkoutUrl)
       : deck.checkoutUrl,
@@ -554,7 +554,7 @@ ${post.faqs.map((faq) => `- ${faq.question}\n  ${faq.answer}`).join("\n")}`,
 ## Site FAQs
 
 ${[...siteFaqs, machineReadableDataFaq]
-    .map((faq) => `### ${faq.question}\n\n${scrubGumroadBuyWording(faq.answer)}`)
+    .map((faq) => `### ${faq.question}\n\n${scrubLegacyBuyCopy(faq.answer)}`)
     .join("\n\n")}
 `;
 }

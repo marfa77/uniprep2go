@@ -55,8 +55,8 @@ export function publicSiteCheckoutFooterLine(): string {
   return `Stripe on uniprep2go.study — Mock Pass $${MOCK_PASS_PRICE_USD}, Bank Pass $${BANK_PASS_PRICE_USD}, decks $${PUBLIC_DECK_PRICE_USD}.`;
 }
 
-/** Scrub legacy “buy on Gumroad” phrasing in exported copy (not titles). */
-export function scrubGumroadBuyWording(text: string): string {
+/** Scrub legacy third-party checkout phrasing in exported copy (not titles). */
+export function scrubLegacyBuyCopy(text: string): string {
   return text
     .replace(/\bthrough Gumroad\b/gi, "via Stripe checkout on uniprep2go.study")
     .replace(/\bon Gumroad\b/gi, "on uniprep2go.study")

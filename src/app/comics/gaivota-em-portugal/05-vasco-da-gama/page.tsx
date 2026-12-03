@@ -11,7 +11,7 @@ import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 const pagePath = "/comics/gaivota-em-portugal/05-vasco-da-gama";
 const ep05 = gaivotaEpisodes.find((e) => e.id === "05-vasco-da-gama")!;
-const checkout = ep05.gumroadCheckoutUrl ?? gaivotaSeries.gumroadCheckoutUrl;
+const checkout = ep05.paidCheckoutUrl ?? gaivotaSeries.paidCheckoutUrl;
 
 const directAnswer =
   "Gaivota em Portugal Episode 5 — Vasco da Gama (reaches India / Calicut, 1498): a paid noir Portuguese history comic PDF ($5 on Prep2Go). Includes a factual history brief, a complete 5-page story, and a 100-word PT→EN glossary. Episode 1 (1755) is free on this site.";

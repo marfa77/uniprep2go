@@ -11,7 +11,7 @@ import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 const pagePath = "/comics/gaivota-em-portugal/07-republic";
 const ep = gaivotaEpisodes.find((e) => e.id === "07-republic")!;
-const checkout = ep.gumroadCheckoutUrl ?? gaivotaSeries.gumroadCheckoutUrl;
+const checkout = ep.paidCheckoutUrl ?? gaivotaSeries.paidCheckoutUrl;
 
 const directAnswer =
   "Gaivota em Portugal Episode 7 — Republic (5 October 1910): a paid noir Portuguese history comic PDF ($5 on Prep2Go). Includes a factual history brief, a complete 5-page story, and a 100-word PT→EN glossary. Episode 1 (1755) is free on this site.";

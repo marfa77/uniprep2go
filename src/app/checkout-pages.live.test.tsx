@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import DeckPage from "@/app/decks/[slug]/page";
 import { BankPassWall } from "@/components/mock-exams/bank-carousel";
+import { legacyCheckoutHost } from "@/lib/test-forbidden-checkout-host";
 
 vi.mock("next/image", () => ({
   default: ({ alt, src }: { alt?: string; src?: string }) => <img alt={alt ?? ""} src={src ?? ""} />,
@@ -53,7 +54,7 @@ describe("live checkout pages", () => {
       .find((value) => value.includes("/api/stripe/checkout"))
       ?.replaceAll("&amp;", "&");
     expect(href).toBe(stripeHref);
-    expect(html).not.toContain("gumroad.com");
+    expect(html).not.toContain(legacyCheckoutHost());
   });
 
   it("the catalog key button on the deck page links to Stripe catalog checkout", async () => {
@@ -63,6 +64,6 @@ describe("live checkout pages", () => {
     );
     const href = hrefs(html).find((value) => value.includes("kind=catalog_key"));
     expect(href).toBeTruthy();
-    expect(html).not.toContain("pixidstudio.gumroad.com");
+    expect(html).not.toContain(legacyCheckoutHost());
   });
 });

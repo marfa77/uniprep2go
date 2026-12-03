@@ -9,7 +9,7 @@ export const gaivotaSeries = {
   subtitle: "Portuguese history comics — noir B&W, one event per episode",
   hubPath: "/comics/gaivota-em-portugal",
   paidHubUrl: "https://www.prep2go.study/comics/gaivota-em-portugal",
-  gumroadCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal",
+  paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal",
   paidPriceUsd: 5,
 } as const;
 
@@ -25,7 +25,7 @@ export type GaivotaEpisode = {
   readerPath?: string;
   pagePath?: string;
   /** Prep2Go checkout for paid episodes. */
-  gumroadCheckoutUrl?: string;
+  paidCheckoutUrl?: string;
 };
 
 export const gaivotaEpisodes: GaivotaEpisode[] = [
@@ -51,7 +51,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/02-25-de-abril",
-    gumroadCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/02-25-de-abril",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/02-25-de-abril",
   },
   {
     id: "03-aljubarrota",
@@ -63,7 +63,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/03-aljubarrota",
-    gumroadCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/03-aljubarrota",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/03-aljubarrota",
   },
   {
     id: "04-ceuta",
@@ -75,7 +75,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/04-ceuta",
-    gumroadCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/04-ceuta",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/04-ceuta",
   },
   {
     id: "05-vasco-da-gama",
@@ -87,7 +87,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/05-vasco-da-gama",
-    gumroadCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/05-vasco-da-gama",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/05-vasco-da-gama",
   },
   {
     id: "06-liberal-revolution",
@@ -99,7 +99,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/06-liberal-revolution",
-    gumroadCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/06-liberal-revolution",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/06-liberal-revolution",
   },
   {
     id: "07-republic",
@@ -111,7 +111,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/07-republic",
-    gumroadCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/07-republic",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/07-republic",
   },
   {
     id: "08-estado-novo",
@@ -123,7 +123,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/08-estado-novo",
-    gumroadCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/08-estado-novo",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/08-estado-novo",
   },
   {
     id: "09-treaty-of-windsor",
@@ -135,7 +135,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/09-treaty-of-windsor",
-    gumroadCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/09-treaty-of-windsor",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/09-treaty-of-windsor",
   },
   {
     id: "10-eu-accession",
@@ -147,7 +147,7 @@ export const gaivotaEpisodes: GaivotaEpisode[] = [
     price: 5,
     status: "live",
     pagePath: "/comics/gaivota-em-portugal/10-eu-accession",
-    gumroadCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/10-eu-accession",
+    paidCheckoutUrl: "https://www.prep2go.study/comics/gaivota-em-portugal/10-eu-accession",
   },
 ];
 

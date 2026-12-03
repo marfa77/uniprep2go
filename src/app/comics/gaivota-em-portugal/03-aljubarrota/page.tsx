@@ -11,7 +11,7 @@ import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 const pagePath = "/comics/gaivota-em-portugal/03-aljubarrota";
 const ep03 = gaivotaEpisodes.find((e) => e.id === "03-aljubarrota")!;
-const checkout = ep03.gumroadCheckoutUrl ?? gaivotaSeries.gumroadCheckoutUrl;
+const checkout = ep03.paidCheckoutUrl ?? gaivotaSeries.paidCheckoutUrl;
 
 const directAnswer =
   "Gaivota em Portugal Episode 3 — Aljubarrota (Battle of Aljubarrota, 1385): a paid noir Portuguese history comic PDF ($5 on Prep2Go). Includes a factual history brief, a complete 5-page story, and a 100-word PT→EN glossary. Episode 1 (1755) is free on this site.";

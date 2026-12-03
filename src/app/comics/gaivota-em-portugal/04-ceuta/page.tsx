@@ -11,7 +11,7 @@ import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 const pagePath = "/comics/gaivota-em-portugal/04-ceuta";
 const ep04 = gaivotaEpisodes.find((e) => e.id === "04-ceuta")!;
-const checkout = ep04.gumroadCheckoutUrl ?? gaivotaSeries.gumroadCheckoutUrl;
+const checkout = ep04.paidCheckoutUrl ?? gaivotaSeries.paidCheckoutUrl;
 
 const directAnswer =
   "Gaivota em Portugal Episode 4 — Ceuta (Conquest of Ceuta, 1415): a paid noir Portuguese history comic PDF ($5 on Prep2Go). Includes a factual history brief, a complete 5-page story, and a 100-word PT→EN glossary. Episode 1 (1755) is free on this site.";

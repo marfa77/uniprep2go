@@ -11,7 +11,7 @@ import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 const pagePath = "/comics/gaivota-em-portugal/08-estado-novo";
 const ep = gaivotaEpisodes.find((e) => e.id === "08-estado-novo")!;
-const checkout = ep.gumroadCheckoutUrl ?? gaivotaSeries.gumroadCheckoutUrl;
+const checkout = ep.paidCheckoutUrl ?? gaivotaSeries.paidCheckoutUrl;
 const directAnswer =
   "Gaivota em Portugal Episode 8 — Estado Novo (mid-20th century atmosphere): a paid noir Portuguese history comic PDF ($5 on Prep2Go). Human-scale school and home under censorship — no graphic violence. History brief + 5-page story + 100-word PT→EN glossary. Episode 1 is free on this site.";
 

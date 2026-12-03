@@ -402,7 +402,7 @@ export default async function MockExamPage({
               className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
               href="/decks/frm-part-1-anki-deck"
             >
-              FRM Part 1 Anki deck ($9.99)
+              FRM Part 1 Anki deck ($23)
             </Link>
             . Compare Anki and Q-bank options on{" "}
             <Link

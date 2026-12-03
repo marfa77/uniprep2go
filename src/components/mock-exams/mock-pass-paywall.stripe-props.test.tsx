@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { legacyCheckoutHost } from "@/lib/test-forbidden-checkout-host";
 import { MockPassPaywall } from "./mock-pass-paywall";
 
 const noop = () => undefined;
@@ -22,7 +23,7 @@ describe("MockPassPaywall server props", () => {
       />,
     );
     expect(html).toContain("/api/stripe/checkout?kind=mock_pass");
-    expect(html).not.toContain("gumroad.com");
+    expect(html).not.toContain(legacyCheckoutHost());
     expect(html).toContain("Have a key?");
     expect(html).toContain("Get Mock Pass — $19 · lifetime");
     expect(html).not.toContain("Stripe checkout");

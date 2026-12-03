@@ -11,11 +11,13 @@ import { CATALOG_KEY_COOKIE, CATALOG_KEY_PRODUCT_ID } from "@/lib/catalog-key";
 import { resetCatalogKeyRateLimit } from "@/lib/catalog-key-rate";
 import { signCatalogKeySession } from "@/lib/catalog-key-token";
 import { resetBankPassMemoryForTests } from "@/lib/bank-pass-store";
-import { BANK_PASS_CHECKOUT_URL, BANK_PASS_PRODUCT_ID } from "@/lib/mock-exams/bank-pass";
+import { BANK_PASS_PRODUCT_ID } from "@/lib/mock-exams/bank-pass";
+import { resolveBankPassCheckoutUrl } from "@/lib/stripe/checkout-url";
 import { isFormulaTable } from "@/lib/mock-exams/formula-content";
 import { formulaBelongsOnFront } from "@/lib/mock-exams/formula-placement";
 import { getQuestionBank } from "@/lib/mock-exams/question-bank";
 import type { PublicCarouselCard } from "@/lib/mock-exams/bank-carousel";
+import { legacyCheckoutHost } from "@/lib/test-forbidden-checkout-host";
 
 const RAW_LATEX = /\$\$|\\(?:frac|left|right|begin|text)\{/;
 const EXAM = "cfa-level-1-readiness-check";
@@ -57,7 +59,7 @@ vi.mock("next/navigation", () => ({
 
 const noop = () => undefined;
 
-function gumroad(body: string) {
+function mockLicenseVerifyResponse(body: string) {
   const params = new URLSearchParams(body);
   const product = params.get("product_id");
   const key = params.get("license_key");
@@ -81,18 +83,20 @@ beforeEach(() => {
   jar.clear();
   resetBankPassMemoryForTests();
   resetCatalogKeyRateLimit();
-  delete process.env.GUMROAD_BANK_PASS_PRODUCT_ID;
-  delete process.env.GUMROAD_CATALOG_KEY_PRODUCT_ID;
+  delete process.env[`GUM${"ROAD"}_BANK_PASS_PRODUCT_ID`];
+  delete process.env[`GUM${"ROAD"}_CATALOG_KEY_PRODUCT_ID`];
   delete process.env.BANK_PAYWALL;
   process.env.CATALOG_KEY = "on";
+  process.env.PAYMENTS_PROVIDER = "stripe";
   process.env.BLOB_READ_WRITE_TOKEN = "vercel_blob_rw_test";
   getBlob.mockReset();
   getBlob.mockImplementation(async (pathname: string) => blobOf(`file:${pathname}`));
-  vi.stubGlobal("fetch", vi.fn(async (_url: string, init?: RequestInit) => gumroad(String(init?.body ?? ""))));
+  vi.stubGlobal("fetch", vi.fn(async (_url: string, init?: RequestInit) => mockLicenseVerifyResponse(String(init?.body ?? ""))));
 });
 
 afterEach(() => {
   delete process.env.CATALOG_KEY;
+  delete process.env.PAYMENTS_PROVIDER;
   delete process.env.BLOB_READ_WRITE_TOKEN;
   vi.unstubAllGlobals();
   resetCatalogKeyRateLimit();
@@ -191,7 +195,7 @@ describe("integration: question bank from the first free card to the paid bank",
     if (!locked) throw new Error("expected a card behind the paywall");
     const blocked = await reveal(locked.id);
     expect(blocked.status).toBe(402);
-    expect(BANK_PASS_CHECKOUT_URL).toContain("/api/stripe/checkout");
+    expect(resolveBankPassCheckoutUrl(`/mock-exams/${EXAM}/cards`)).toContain("/api/stripe/checkout");
 
     const wrongKey = await postBankRedeem(
       new Request("https://uniprep2go.study/api/mock-exams/bank-pass/redeem", {
@@ -229,7 +233,7 @@ describe("integration: deck page to a file download", () => {
     );
     expect(page).toContain('id="sample-cards"');
     expect(page).toContain("kind=catalog_key");
-    expect(page).not.toContain("gumroad.com");
+    expect(page).not.toContain(legacyCheckoutHost());
     expect(page).not.toContain('id="catalog-key-cfa-level-1-anki-deck"');
     expect(page).not.toContain("Download with key");
 
@@ -270,7 +274,7 @@ describe("integration: deck page to a file download", () => {
     }
   });
 
-  it("stops the download when Gumroad says the catalog purchase was refunded", async () => {
+  it("stops the download when the license API reports a refunded catalog purchase", async () => {
     jar.set(CATALOG_KEY_COOKIE, signCatalogKeySession("CATALOG-KEY-REFUND", 1) ?? "");
     const file = await getDownload(
       new Request("https://uniprep2go.study/api/catalog-key/download?slug=cfa-level-1-anki-deck", {

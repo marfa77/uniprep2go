@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import DeckPage, { generateMetadata } from "@/app/decks/[slug]/page";
 import { getCatalogDeckBySlug } from "@/lib/decks";
+import { legacyCheckoutHost } from "@/lib/test-forbidden-checkout-host";
 
 vi.mock("next/image", () => ({
   default: ({ alt, src }: { alt?: string; src?: string }) => <img alt={alt ?? ""} src={src ?? ""} />,
@@ -44,7 +45,7 @@ describe("deck page with catalog checkout and sample cards", () => {
       expect(html).toContain(card.imageUrl);
       expect(html).toContain(card.question);
     }
-    expect(html).not.toContain("gumroad.com");
+    expect(html).not.toContain(legacyCheckoutHost());
     expect(html).not.toContain("catalog-key-");
     expect(html).not.toContain("Download with key");
     expect(html).toContain("$19");
@@ -62,7 +63,7 @@ describe("deck page with catalog checkout and sample cards", () => {
     expect(html).toContain('id="sample-cards"');
     for (const imageUrl of images) expect(html).toContain(imageUrl);
     expect(html).toContain("kind=catalog_key");
-    expect(html).not.toContain("gumroad.com");
+    expect(html).not.toContain(legacyCheckoutHost());
     expect(html).not.toContain("catalog-key-");
     expect(html).not.toContain("Download with key");
     expect(html).toContain("instant download");
@@ -84,6 +85,6 @@ describe("deck page with catalog checkout and sample cards", () => {
     expect(html).not.toContain("catalog-key-");
     for (const card of deck.sampleCards) expect(html).toContain(card.imageUrl);
     expect(html).toContain("kind=catalog_key");
-    expect(html).not.toContain("gumroad.com");
+    expect(html).not.toContain(legacyCheckoutHost());
   });
 });

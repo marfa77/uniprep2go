@@ -22,7 +22,7 @@ import {
 import { isCatalogKeyEnabled, offerCatalogKey } from "./catalog-key";
 import { isStripePayments } from "./payments-provider";
 import { deckCheckoutButtonLabel } from "./mock-exams/checkout-cta-labels";
-import { scrubGumroadBuyWording } from "./public-buy-surfaces";
+import { scrubLegacyBuyCopy } from "./public-buy-surfaces";
 import { resolveDeckCheckoutUrl } from "./stripe/checkout-url";
 import { isPrep2GoAppDeckSlug, PREP2GO_APP_STORE_MONTHLY_PRICE } from "./prep2go-app-decks";
 import { getRedisClient } from "./redis";
@@ -563,9 +563,9 @@ function applyPublicBuyCopy(deck: PricedDeck): PricedDeck {
   }
   return {
     ...deck,
-    directAnswer: scrubGumroadBuyWording(deck.directAnswer),
-    facts: { ...deck.facts, delivery: scrubGumroadBuyWording(deck.facts.delivery) },
-    faqs: deck.faqs.map((faq) => ({ ...faq, answer: scrubGumroadBuyWording(faq.answer) })),
+    directAnswer: scrubLegacyBuyCopy(deck.directAnswer),
+    facts: { ...deck.facts, delivery: scrubLegacyBuyCopy(deck.facts.delivery) },
+    faqs: deck.faqs.map((faq) => ({ ...faq, answer: scrubLegacyBuyCopy(faq.answer) })),
     checkoutProvider: deck.checkoutProvider === "Gumroad" ? "Stripe" : deck.checkoutProvider,
   };
 }

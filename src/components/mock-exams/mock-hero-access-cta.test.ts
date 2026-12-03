@@ -3,7 +3,7 @@ import { heroAccessActions } from "./mock-hero-access-cta";
 import type { Deck } from "@/lib/decks";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 
-const checkout = { checkoutUrl: "https://gumroad.com/l/example", deckSlug: "example", ctaLabel: "Get the deck" } as LinkedDeckCheckout;
+const checkout = { checkoutUrl: "/api/stripe/checkout?kind=deck&deckSlug=example", deckSlug: "example", ctaLabel: "Get the deck" } as LinkedDeckCheckout;
 const planned = { status: "planned", shortName: "Example", slug: "example" } as Deck;
 
 describe("heroAccessActions", () => {

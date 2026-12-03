@@ -87,7 +87,7 @@ export type MockExamClientProps = {
   officialPass?: OfficialPassLine;
   linkedDeckCardCount?: number;
   linkedDeckPriceLabel?: string;
-  /** Result-screen-only deck discount (Gumroad offer code URL + discounted price). */
+  /** Result-screen-only deck discount (promo URL + discounted price). */
   linkedDeckOffer?: { checkoutUrl: string; priceLabel: string; percentOff: number };
   /** Anki + PDF Pass Pack checkout when sold for this exam. */
   packCheckout?: PassPackCheckout | null;

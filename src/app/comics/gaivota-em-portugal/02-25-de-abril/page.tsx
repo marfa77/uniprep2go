@@ -63,7 +63,7 @@ export default function Ep0225DeAbrilPage() {
         </figure>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a className={btnPrimary} href={gaivotaSeries.gumroadCheckoutUrl} rel="noreferrer">
+          <a className={btnPrimary} href={gaivotaSeries.paidCheckoutUrl} rel="noreferrer">
             Buy Ep.02 PDF — $5
           </a>
           <Link className={btnSecondary} href="/comics/gaivota-em-portugal/01-1755-earthquake">

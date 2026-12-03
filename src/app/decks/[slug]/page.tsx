@@ -836,7 +836,7 @@ export default async function DeckPage({
         {deck.slug === "frm-part-1-anki-deck" ? (
           <p className="mt-10 max-w-3xl text-sm leading-6 text-[#4f493e]">
             {withCatalogProductPrices(
-              "Compare this $9.99 Part 1 Anki file with AnkiWeb, Examius, Bionic Turtle, and AnalystPrep:",
+              "Compare this $23 Part 1 Anki file with AnkiWeb, Examius, Bionic Turtle, and AnalystPrep:",
               deck.slug,
             )}{" "}
             <Link

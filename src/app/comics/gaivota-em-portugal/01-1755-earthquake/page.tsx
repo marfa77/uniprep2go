@@ -70,7 +70,7 @@ export default function Ep01TerramotoPage() {
           <Link className={btnSecondary} href={gaivotaSeries.hubPath}>
             Series hub
           </Link>
-          <a className={btnSecondary} href={gaivotaSeries.gumroadCheckoutUrl} rel="noreferrer">
+          <a className={btnSecondary} href={gaivotaSeries.paidCheckoutUrl} rel="noreferrer">
             Ep.02 on Prep2Go — $5
           </a>
         </div>
