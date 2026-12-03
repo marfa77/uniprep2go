@@ -1,4 +1,5 @@
 import { catalogKeyProductId } from "./catalog-key";
+import { isValidStripeActivationKey } from "./stripe/activation-key";
 import { isStripeCatalogLicenseKey, readStripePurchase } from "./stripe/fulfillment-store";
 
 export type CatalogKeyVerifyResult =
@@ -33,6 +34,17 @@ export async function verifyCatalogKeyLicense(
       return { ok: false, message: "This Stripe purchase is not an active catalog license." };
     }
     return { ok: true, saleId: sessionId, test: false };
+  }
+
+  if (/^uniprep-cat-/i.test(trimmed)) {
+    const stripeOk = await isValidStripeActivationKey(trimmed, "catalog_key");
+    if (stripeOk) {
+      return { ok: true, saleId: "stripe", test: false };
+    }
+    return {
+      ok: false,
+      message: "That Stripe catalog key is not valid. Use the key shown on your order page after checkout.",
+    };
   }
 
   const productId = catalogKeyProductId();

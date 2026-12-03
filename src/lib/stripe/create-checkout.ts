@@ -1,12 +1,6 @@
 import type Stripe from "stripe";
 import { getStripe } from "./client";
-import {
-  stripeCheckoutCancelUrl,
-  stripeCheckoutSuccessUrl,
-  stripePriceIdForKind,
-  stripeUnitAmountCents,
-  type StripeCheckoutKind,
-} from "./config";
+import { stripePriceIdForKind, stripeUnitAmountCents, type StripeCheckoutKind } from "./config";
 import {
   isStripeIdempotencyError,
   newCheckoutAttemptNonce,
@@ -18,10 +12,15 @@ function checkoutSessionParams(input: {
   deckSlug?: string;
   returnPath: string;
   customerEmail?: string;
+  checkoutOrigin: string;
 }): Stripe.Checkout.SessionCreateParams {
-  const metadata: Record<string, string> = { kind: input.kind };
+  const origin = input.checkoutOrigin.replace(/\/$/, "");
+  const metadata: Record<string, string> = {
+    kind: input.kind,
+    return_path: input.returnPath,
+    checkout_origin: origin,
+  };
   if (input.deckSlug) metadata.deck_slug = input.deckSlug;
-  metadata.return_path = input.returnPath;
 
   const priceId = stripePriceIdForKind(input.kind);
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = priceId
@@ -44,11 +43,13 @@ function checkoutSessionParams(input: {
         },
       ];
 
+  const cancelPath = input.returnPath.startsWith("/") ? input.returnPath : `/${input.returnPath}`;
+
   return {
     mode: "payment",
     line_items: lineItems,
-    success_url: stripeCheckoutSuccessUrl(),
-    cancel_url: stripeCheckoutCancelUrl(input.returnPath),
+    success_url: `${origin}/checkout/complete?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}${cancelPath}`,
     allow_promotion_codes: true,
     customer_email: input.customerEmail,
     metadata,
@@ -75,6 +76,7 @@ export async function createStripeCheckoutSession(input: {
   deckSlug?: string;
   returnPath?: string;
   customerEmail?: string;
+  checkoutOrigin: string;
 }): Promise<Stripe.Checkout.Session> {
   const returnPath = input.returnPath?.startsWith("/") ? input.returnPath : `/${input.returnPath ?? "/"}`;
   const params = checkoutSessionParams({ ...input, returnPath });

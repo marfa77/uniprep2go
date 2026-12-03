@@ -5,6 +5,7 @@ import {
   clampMockPassQuantity,
   mockPassAttemptsForQuantity,
 } from "@/lib/mock-exams/mock-pass";
+import { isValidStripeActivationKey } from "@/lib/stripe/activation-key";
 
 export { UNLIMITED_MOCK_PASS_ATTEMPTS };
 
@@ -95,6 +96,25 @@ export async function verifyMockPassLicense(licenseKey: string): Promise<MockPas
       quantity: 1,
       attempts: UNLIMITED_MOCK_PASS_ATTEMPTS,
       unlimited: true,
+    };
+  }
+
+  if (/^uniprep-mock-/i.test(trimmed)) {
+    const stripeOk = await isValidStripeActivationKey(trimmed, "mock_pass");
+    if (stripeOk) {
+      return {
+        ok: true,
+        email: null,
+        saleId: "stripe",
+        test: false,
+        quantity: 1,
+        attempts: UNLIMITED_MOCK_PASS_ATTEMPTS,
+        unlimited: true,
+      };
+    }
+    return {
+      ok: false,
+      message: "That Stripe activation key is not valid. Use the key shown on your order page after checkout.",
     };
   }
 

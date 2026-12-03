@@ -40,6 +40,7 @@ describe("stripe fulfillment", () => {
     if (!first.ok) return;
     expect(first.kind).toBe("mock_pass");
     expect(first.alreadyFulfilled).toBe(false);
+    expect(first.activationKey).toMatch(/^UNIPREP-MOCK-/);
 
     const second = await fulfillCheckoutSession(session({}));
     expect(second.ok).toBe(true);

@@ -1,19 +1,29 @@
 import { cookies } from "next/headers";
 import { getStripe } from "@/lib/stripe/client";
 import { isStripeConfigured } from "@/lib/stripe/config";
-import {
-  fulfillCheckoutSession,
-  isCheckoutSessionPaid,
-  mockPassLicenseHashFromStripeSession,
-} from "@/lib/stripe/fulfillment";
+import { fulfillCheckoutSession, isCheckoutSessionPaid } from "@/lib/stripe/fulfillment";
 import { issueStripeDownloadToken } from "@/lib/stripe/download-token";
 import { CATALOG_KEY_COOKIE, CATALOG_KEY_COOKIE_MAX_AGE } from "@/lib/catalog-key";
 import { signCatalogKeySession } from "@/lib/catalog-key-token";
 import { MOCK_PASS_COOKIE, MOCK_PASS_COOKIE_MAX_AGE, signMockPassSession } from "@/lib/mock-pass-token";
 import { isStripePayments } from "@/lib/payments-provider";
-import { stripeCatalogLicenseKey } from "@/lib/stripe/fulfillment-store";
+import { hashMockPassKey } from "@/lib/gumroad-mock-pass-license";
+import {
+  STRIPE_PENDING_CHECKOUT_SESSION_COOKIE,
+  resolveCheckoutSessionId,
+} from "@/lib/stripe/session-cookie";
 
 export const dynamic = "force-dynamic";
+
+function clearPendingCheckoutCookie(jar: Awaited<ReturnType<typeof cookies>>) {
+  jar.set(STRIPE_PENDING_CHECKOUT_SESSION_COOKIE, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
+}
 
 /** Server-verifies the session, fulfills if needed, sets cookies, returns download token for decks. */
 export async function GET(request: Request) {
@@ -24,7 +34,12 @@ export async function GET(request: Request) {
     return Response.json({ ok: false, message: "Stripe is not configured." }, { status: 503 });
   }
 
-  const sessionId = new URL(request.url).searchParams.get("session_id")?.trim() ?? "";
+  const url = new URL(request.url);
+  const jar = await cookies();
+  const sessionId = resolveCheckoutSessionId(
+    url.searchParams.get("session_id") ?? undefined,
+    jar.get(STRIPE_PENDING_CHECKOUT_SESSION_COOKIE)?.value,
+  );
   if (!sessionId) {
     return Response.json({ ok: false, message: "Missing session_id." }, { status: 400 });
   }
@@ -49,7 +64,6 @@ export async function GET(request: Request) {
     return Response.json({ ok: false, message: fulfilled.reason }, { status: 400 });
   }
 
-  const jar = await cookies();
   let downloadToken = fulfilled.downloadToken;
 
   if (fulfilled.kind === "mock_pass" && fulfilled.mockPassLicenseHash) {
@@ -65,9 +79,8 @@ export async function GET(request: Request) {
     }
   }
 
-  if (fulfilled.kind === "catalog_key") {
-    const licenseKey = fulfilled.catalogLicenseKey ?? stripeCatalogLicenseKey(sessionId);
-    const catalogToken = signCatalogKeySession(licenseKey);
+  if (fulfilled.kind === "catalog_key" && fulfilled.catalogLicenseKey) {
+    const catalogToken = signCatalogKeySession(fulfilled.catalogLicenseKey);
     if (catalogToken) {
       jar.set(CATALOG_KEY_COOKIE, catalogToken, {
         httpOnly: true,
@@ -89,6 +102,8 @@ export async function GET(request: Request) {
     }
   }
 
+  clearPendingCheckoutCookie(jar);
+
   const returnPath =
     typeof session.metadata?.return_path === "string" && session.metadata.return_path.startsWith("/")
       ? session.metadata.return_path
@@ -98,15 +113,23 @@ export async function GET(request: Request) {
           ? `/decks/${fulfilled.deckSlug}`
           : "/";
 
+  const downloadPath = downloadToken
+    ? `/api/stripe/download?token=${encodeURIComponent(downloadToken)}`
+    : null;
+
   return Response.json({
     ok: true,
     kind: fulfilled.kind,
     deckSlug: fulfilled.deckSlug,
     downloadToken,
+    downloadPath,
+    activationKey: fulfilled.activationKey,
     returnPath,
     mockPassUnlocked: fulfilled.kind === "mock_pass",
     catalogUnlocked: fulfilled.kind === "catalog_key",
     licenseHash:
-      fulfilled.kind === "mock_pass" ? mockPassLicenseHashFromStripeSession(sessionId) : undefined,
+      fulfilled.kind === "mock_pass" && fulfilled.activationKey
+        ? hashMockPassKey(fulfilled.activationKey)
+        : undefined,
   });
 }

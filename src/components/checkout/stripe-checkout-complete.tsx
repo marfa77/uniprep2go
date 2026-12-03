@@ -12,10 +12,37 @@ type CompleteState =
       kind: string;
       deckSlug: string | null;
       downloadToken: string | null;
+      downloadPath: string | null;
+      activationKey: string | null;
       returnPath: string;
       mockPassUnlocked: boolean;
       catalogUnlocked: boolean;
     };
+
+function ActivationKeyBlock({ activationKey, label }: { activationKey: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(activationKey);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* ignore */
+    }
+  };
+  return (
+    <div className="space-y-2 rounded-xl border border-[#1f3a5f]/25 bg-white/80 p-4">
+      <p className="text-xs font-medium uppercase tracking-wide text-[#1f3a5f]">{label}</p>
+      <p className="break-all font-mono text-sm text-[#18140f]">{activationKey}</p>
+      <button className={btnSecondary} onClick={() => void copy()} type="button">
+        {copied ? "Copied" : "Copy key"}
+      </button>
+      <p className="text-xs leading-5 text-[#5f5749]">
+        Save this key — paste it on any mock paywall or deck page if you sign in on another device.
+      </p>
+    </div>
+  );
+}
 
 export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
   const [state, setState] = useState<CompleteState>({ status: "loading" });
@@ -34,6 +61,8 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
           kind?: string;
           deckSlug?: string | null;
           downloadToken?: string | null;
+          downloadPath?: string | null;
+          activationKey?: string | null;
           returnPath?: string;
           mockPassUnlocked?: boolean;
           catalogUnlocked?: boolean;
@@ -48,6 +77,8 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
           kind: data.kind ?? "deck",
           deckSlug: data.deckSlug ?? null,
           downloadToken: data.downloadToken ?? null,
+          downloadPath: data.downloadPath ?? null,
+          activationKey: data.activationKey ?? null,
           returnPath: data.returnPath ?? "/",
           mockPassUnlocked: Boolean(data.mockPassUnlocked),
           catalogUnlocked: Boolean(data.catalogUnlocked),
@@ -63,20 +94,27 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
 
   useEffect(() => {
     if (state.status !== "ready" || downloadTriggered) return;
-    if (state.kind === "deck" && state.downloadToken) {
-      setDownloadTriggered(true);
-      window.location.assign(`/api/stripe/download?token=${encodeURIComponent(state.downloadToken)}`);
-    }
-    if (state.kind === "catalog_key" && state.deckSlug) {
-      setDownloadTriggered(true);
-      window.location.assign(`/api/catalog-key/download?slug=${encodeURIComponent(state.deckSlug)}`);
-    }
-    if (state.kind === "mock_pass" && state.mockPassUnlocked) {
-      const t = window.setTimeout(() => {
-        window.location.assign(state.returnPath || "/mock-exams");
-      }, 1200);
-      return () => window.clearTimeout(t);
-    }
+
+    const triggerDeckDownload = () => {
+      if (state.kind === "deck" && state.downloadPath) {
+        setDownloadTriggered(true);
+        window.setTimeout(() => {
+          window.location.assign(state.downloadPath!);
+        }, 400);
+      }
+    };
+
+    const triggerCatalogDeckDownload = () => {
+      if (state.kind === "catalog_key" && state.deckSlug) {
+        setDownloadTriggered(true);
+        window.setTimeout(() => {
+          window.location.assign(`/api/catalog-key/download?slug=${encodeURIComponent(state.deckSlug!)}`);
+        }, 600);
+      }
+    };
+
+    triggerDeckDownload();
+    triggerCatalogDeckDownload();
   }, [state, downloadTriggered]);
 
   if (state.status === "loading") {
@@ -96,9 +134,15 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
     );
   }
 
+  const downloadHref =
+    state.downloadPath ??
+    (state.kind === "catalog_key" && state.deckSlug
+      ? `/api/catalog-key/download?slug=${encodeURIComponent(state.deckSlug)}`
+      : null);
+
   const downloadAgain = () => {
-    if (state.kind === "deck" && state.downloadToken) {
-      window.location.assign(`/api/stripe/download?token=${encodeURIComponent(state.downloadToken)}`);
+    if (state.downloadPath) {
+      window.location.assign(state.downloadPath);
       return;
     }
     if (state.kind === "catalog_key" && state.deckSlug) {
@@ -107,10 +151,11 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
     }
     void fetch(`/api/stripe/complete?session_id=${encodeURIComponent(sessionId)}`, { cache: "no-store" })
       .then((res) => res.json())
-      .then((data: { downloadToken?: string }) => {
-        if (data.downloadToken) {
-          window.location.assign(`/api/stripe/download?token=${encodeURIComponent(data.downloadToken)}`);
-        }
+      .then((data: { downloadPath?: string; downloadToken?: string }) => {
+        const path =
+          data.downloadPath ??
+          (data.downloadToken ? `/api/stripe/download?token=${encodeURIComponent(data.downloadToken)}` : null);
+        if (path) window.location.assign(path);
       });
   };
 
@@ -119,27 +164,39 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
       <h1 className="text-2xl font-semibold text-[#18140f]">Thank you</h1>
       {state.kind === "mock_pass" ? (
         <p className="text-sm leading-6 text-[#4f493e]">
-          Your Mock Pass is active on this browser. Bookmark this page — it is your proof of purchase if email is not
-          configured.
+          Your Mock Pass is active on this browser. Copy the activation key below for other devices, or paste it on any
+          mock paywall.
         </p>
       ) : state.kind === "catalog_key" ? (
         <p className="text-sm leading-6 text-[#4f493e]">
-          Your catalog purchase unlocks every Anki deck and PDF on this browser. The file should download automatically;
-          use Download again if it did not start. Bookmark this order page.
+          Your catalog purchase unlocks every Anki deck and PDF on this browser. Use the catalog activation key below on
+          any deck page; your file download starts in a moment when you checked out from a deck page.
         </p>
       ) : (
         <p className="text-sm leading-6 text-[#4f493e]">
-          Payment confirmed. Your file should download automatically. Bookmark this order page for Download again — email
-          is only sent when Resend is configured.
+          Payment confirmed. Use the download link below — your file should start automatically in a moment. Bookmark
+          this order page for a fresh link.
         </p>
       )}
 
+      {state.activationKey ? (
+        <ActivationKeyBlock
+          activationKey={state.activationKey}
+          label={state.kind === "mock_pass" ? "Mock Pass activation key" : "Catalog activation key"}
+        />
+      ) : null}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        {(state.kind === "deck" || state.kind === "catalog_key") && (
-          <button className={btnPrimary} onClick={downloadAgain} type="button">
+        {downloadHref ? (
+          <a className={btnPrimary} href={downloadHref}>
+            Download now
+          </a>
+        ) : null}
+        {(state.kind === "deck" || state.kind === "catalog_key") && downloadHref ? (
+          <button className={btnSecondary} onClick={downloadAgain} type="button">
             Download again
           </button>
-        )}
+        ) : null}
         {state.kind === "mock_pass" ? (
           <Link className={btnPrimary} href={state.returnPath || "/mock-exams"}>
             Open mock exams
@@ -150,10 +207,12 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
           </Link>
         )}
       </div>
-      <p className="text-xs leading-5 text-[#5f5749]">
-        Download links expire after 15 minutes for security. Open this page again or use the email we sent to get a new
-        link.
-      </p>
+      {state.kind === "deck" && state.downloadPath ? (
+        <p className="text-xs leading-5 text-[#5f5749]">
+          Download links expire after 15 minutes for security. Refresh this page to issue a new signed link on the same
+          origin as checkout.
+        </p>
+      ) : null}
     </div>
   );
 }

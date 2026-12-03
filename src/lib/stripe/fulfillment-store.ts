@@ -8,6 +8,8 @@ export type StripePurchaseRecord = {
   deckSlug: string | null;
   paymentStatus: string;
   fulfilledAt: string;
+  activationKey?: string | null;
+  checkoutOrigin?: string | null;
 };
 
 type DevMem = typeof globalThis & {
@@ -52,6 +54,12 @@ export async function writeStripePurchase(record: StripePurchaseRecord): Promise
   if (client) {
     try {
       const created = await client.set(purchaseKey(record.sessionId), record, { nx: true });
+      if (!created) {
+        const existing = await client.get<StripePurchaseRecord>(purchaseKey(record.sessionId));
+        if (existing) {
+          await client.set(purchaseKey(record.sessionId), { ...existing, ...record });
+        }
+      }
       return { created: Boolean(created) };
     } catch (error) {
       console.error("[stripe] purchase write failed", error);
@@ -65,11 +73,13 @@ export async function writeStripePurchase(record: StripePurchaseRecord): Promise
   const exists = store.has(record.sessionId);
   if (!exists) {
     store.set(record.sessionId, record);
+  } else {
+    store.set(record.sessionId, { ...store.get(record.sessionId)!, ...record });
   }
   return { created: !exists };
 }
 
-/** Synthetic Gumroad-style key prefix for Stripe-set catalog sessions. */
+/** Legacy internal catalog reference — prefer activationKey on the purchase record. */
 export function stripeCatalogLicenseKey(sessionId: string): string {
   return `stripe:${sessionId}`;
 }
