@@ -38,8 +38,8 @@ On preview deployments, add a second endpoint (or Stripe CLI forward) pointing a
 | `STRIPE_DOWNLOAD_SECRET` | HMAC for short-lived download tokens (falls back to `MOCK_PASS_SECRET`) |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob — private `skus/{slug}.{ext}` objects |
 | `MOCK_PASS_SECRET` | Mock Pass + catalog session cookies (existing) |
-| `RESEND_API_KEY` | Optional — purchase email with download links |
-| `STRIPE_PURCHASE_EMAIL_FROM` | Optional — Resend From header |
+| `RESEND_API_KEY` | **Not set in prod today.** Optional — if added later, purchase email is sent via Resend. Without it, buyers rely on **`/checkout/complete?session_id=…`** (bookmark / Stripe receipt link). |
+| `STRIPE_PURCHASE_EMAIL_FROM` | Optional Resend `From` header when `RESEND_API_KEY` exists |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL for Checkout return URLs (preview should set this) |
 
 Existing Gumroad vars stay for rollback (`GUMROAD_*`, license redeem routes).

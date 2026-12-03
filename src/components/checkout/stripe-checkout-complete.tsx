@@ -119,16 +119,18 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
       <h1 className="text-2xl font-semibold text-[#18140f]">Thank you</h1>
       {state.kind === "mock_pass" ? (
         <p className="text-sm leading-6 text-[#4f493e]">
-          Your Mock Pass is active on this browser. We also emailed your receipt with a link back here.
+          Your Mock Pass is active on this browser. Bookmark this page — it is your proof of purchase if email is not
+          configured.
         </p>
       ) : state.kind === "catalog_key" ? (
         <p className="text-sm leading-6 text-[#4f493e]">
-          Your catalog purchase unlocks every Anki deck and PDF on UniPrep2Go on this browser. The file should download
-          automatically; use Download again if it did not start.
+          Your catalog purchase unlocks every Anki deck and PDF on this browser. The file should download automatically;
+          use Download again if it did not start. Bookmark this order page.
         </p>
       ) : (
         <p className="text-sm leading-6 text-[#4f493e]">
-          Payment confirmed. Your file should download automatically. We also emailed a fresh download link.
+          Payment confirmed. Your file should download automatically. Bookmark this order page for Download again — email
+          is only sent when Resend is configured.
         </p>
       )}
 

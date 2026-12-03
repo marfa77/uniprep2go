@@ -3,6 +3,9 @@ import { stripeSecretKey } from "./config";
 
 let stripeSingleton: Stripe | null = null;
 
+/** Managed Payments requires 2025-03-31.basil or newer (not 2025-02-24.acacia). */
+export const STRIPE_API_VERSION = "2025-03-31.basil" as const;
+
 export function getStripe(): Stripe {
   const key = stripeSecretKey();
   if (!key) {
@@ -10,7 +13,8 @@ export function getStripe(): Stripe {
   }
   if (!stripeSingleton) {
     stripeSingleton = new Stripe(key, {
-      apiVersion: "2025-02-24.acacia",
+      // Runtime must be >= 2025-03-31.basil for Managed Payments; types pin the npm default.
+      apiVersion: STRIPE_API_VERSION as Stripe.LatestApiVersion,
       typescript: true,
     });
   }

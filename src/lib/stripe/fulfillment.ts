@@ -11,7 +11,11 @@ import {
   writeStripePurchase,
 } from "./fulfillment-store";
 import { issueStripeDownloadToken } from "./download-token";
-import { sendStripeDeckPurchaseEmail, sendStripeMockPassEmail } from "./purchase-email";
+import {
+  sendStripeCatalogPurchaseEmail,
+  sendStripeDeckPurchaseEmail,
+  sendStripeMockPassEmail,
+} from "./purchase-email";
 
 const PAID_STATUSES = new Set(["paid", "no_payment_required"]);
 
@@ -122,14 +126,8 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
     }
   } else if (kind === "catalog_key") {
     catalogLicenseKey = stripeCatalogLicenseKey(sessionId);
-    if (email && deckSlug) {
-      const deck = getCatalogDeckBySlug(deckSlug);
-      await sendStripeDeckPurchaseEmail({
-        email,
-        deckSlug,
-        sessionId,
-        productTitle: "UniPrep2Go catalog (all decks & PDFs)",
-      });
+    if (email) {
+      await sendStripeCatalogPurchaseEmail({ email, sessionId, deckSlug });
     }
   } else if (kind === "deck") {
     if (!deckSlug) {

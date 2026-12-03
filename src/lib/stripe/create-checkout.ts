@@ -7,22 +7,23 @@ import {
   stripeUnitAmountCents,
   type StripeCheckoutKind,
 } from "./config";
-import { stripeCheckoutIdempotencyKey } from "./idempotency";
+import {
+  isStripeIdempotencyError,
+  newCheckoutAttemptNonce,
+  stripeCheckoutIdempotencyKey,
+} from "./idempotency";
 
-export async function createStripeCheckoutSession(input: {
+function checkoutSessionParams(input: {
   kind: StripeCheckoutKind;
   deckSlug?: string;
-  returnPath?: string;
+  returnPath: string;
   customerEmail?: string;
-}): Promise<Stripe.Checkout.Session> {
-  const stripe = getStripe();
-  const priceId = stripePriceIdForKind(input.kind);
-  const returnPath = input.returnPath?.startsWith("/") ? input.returnPath : `/${input.returnPath ?? "/"}`;
-
+}): Stripe.Checkout.SessionCreateParams {
   const metadata: Record<string, string> = { kind: input.kind };
   if (input.deckSlug) metadata.deck_slug = input.deckSlug;
-  metadata.return_path = returnPath;
+  metadata.return_path = input.returnPath;
 
+  const priceId = stripePriceIdForKind(input.kind);
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = priceId
     ? [{ price: priceId, quantity: 1 }]
     : [
@@ -43,26 +44,56 @@ export async function createStripeCheckoutSession(input: {
         },
       ];
 
+  return {
+    mode: "payment",
+    line_items: lineItems,
+    success_url: stripeCheckoutSuccessUrl(),
+    cancel_url: stripeCheckoutCancelUrl(input.returnPath),
+    allow_promotion_codes: true,
+    customer_email: input.customerEmail,
+    metadata,
+    payment_intent_data: {
+      metadata,
+    },
+  };
+}
+
+async function createSessionOnce(
+  params: Stripe.Checkout.SessionCreateParams,
+  requestOptions?: Stripe.RequestOptions,
+): Promise<Stripe.Checkout.Session> {
+  const stripe = getStripe();
+  const session = await stripe.checkout.sessions.create(params, requestOptions);
+  if (!session.url && session.status === "complete") {
+    throw new Error("checkout_session_already_paid_without_url");
+  }
+  return session;
+}
+
+export async function createStripeCheckoutSession(input: {
+  kind: StripeCheckoutKind;
+  deckSlug?: string;
+  returnPath?: string;
+  customerEmail?: string;
+}): Promise<Stripe.Checkout.Session> {
+  const returnPath = input.returnPath?.startsWith("/") ? input.returnPath : `/${input.returnPath ?? "/"}`;
+  const params = checkoutSessionParams({ ...input, returnPath });
+  const attemptNonce = newCheckoutAttemptNonce();
   const idempotencyKey = stripeCheckoutIdempotencyKey({
     kind: input.kind,
     deckSlug: input.deckSlug,
     returnPath,
     customerEmail: input.customerEmail,
+    attemptNonce,
   });
 
-  return stripe.checkout.sessions.create(
-    {
-      mode: "payment",
-      line_items: lineItems,
-      success_url: stripeCheckoutSuccessUrl(),
-      cancel_url: stripeCheckoutCancelUrl(returnPath),
-      allow_promotion_codes: true,
-      customer_email: input.customerEmail,
-      metadata,
-      payment_intent_data: {
-        metadata,
-      },
-    },
-    { idempotencyKey },
-  );
+  try {
+    return await createSessionOnce(params, { idempotencyKey });
+  } catch (error) {
+    if (isStripeIdempotencyError(error)) {
+      console.warn("[stripe/checkout] idempotency conflict — retrying without idempotency key");
+      return createSessionOnce(params);
+    }
+    throw error;
+  }
 }

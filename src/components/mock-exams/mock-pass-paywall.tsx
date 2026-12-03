@@ -94,7 +94,7 @@ export function MockPassKeyForm({
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium text-[#18140f]" htmlFor={`mock-pass-key-${placement}`}>
-        Have a key? Paste your Gumroad license key
+        Have a key? Paste your Mock Pass license key (Gumroad or legacy)
       </label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
@@ -215,20 +215,13 @@ export function MockPassPaywall({
           <span className="text-2xl font-bold tabular-nums tracking-tight">${MOCK_PASS_PRICE_USD}</span>
         </a>
 
-        {!stripeCheckout ? (
-          <>
-            <p className="text-xs leading-5 text-[#5f5749]">
-              Your Mock Pass key appears on the Gumroad receipt page and in the receipt email. Paste it below —
-              this tab stays open. That key opens full mocks. It does not open the question bank.
-            </p>
-            <MockPassKeyForm deckSlug={deckSlug} mockSlug={mockSlug} onRedeemed={onRedeemed} placement={placement} />
-          </>
-        ) : (
-          <p className="text-xs leading-5 text-[#5f5749]">
-            After Stripe checkout you return here with Mock Pass already unlocked on this browser. We also email a
-            link to open mock exams from another device.
-          </p>
-        )}
+        <p className="text-xs leading-5 text-[#5f5749]">
+          {stripeCheckout
+            ? "After Stripe checkout you return here with Mock Pass unlocked on this browser. Save your order page link from the receipt — we do not send email unless Resend is configured."
+            : "Your Mock Pass key appears on the Gumroad receipt page and in the receipt email. Paste it below — this tab stays open."}{" "}
+          Gumroad license keys bought before the Stripe switch still work — paste below.
+        </p>
+        <MockPassKeyForm deckSlug={deckSlug} mockSlug={mockSlug} onRedeemed={onRedeemed} placement={placement} />
 
         {bankCarouselHref ? (
           <div className="space-y-2 border-t border-[#18140f]/10 pt-4">
