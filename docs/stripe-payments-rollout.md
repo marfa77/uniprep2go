@@ -46,9 +46,11 @@ Existing Gumroad vars stay for rollback (`GUMROAD_*`, license redeem routes).
 
 ## Fulfillment behavior
 
-- **Mock Pass**: `checkout.session.completed` when `payment_status` is `paid` or `no_payment_required` → grant unlimited pass (Redis) + httpOnly cookie on `/checkout/complete`. Idempotent per `session.id`.
-- **Deck** (`kind=deck`): signed 15-minute download token → `GET /api/stripe/download?token=…` streams from Blob.
-- **Catalog** (`kind=catalog_key`): catalog cookie `stripe:{sessionId}` + download via existing `/api/catalog-key/download`.
+- **Mock Pass**: fulfillment issues `UNIPREP-MOCK-…` activation key + unlimited pass (Redis) + httpOnly cookie on `/checkout/complete`. Key works in the existing Mock Pass redeem form (Gumroad keys still work).
+- **Deck** (`kind=deck`): signed 15-minute download token → same-origin `GET /api/stripe/download?token=…` streams from Blob; order page shows the link and auto-starts download.
+- **Catalog** (`kind=catalog_key`): `UNIPREP-CAT-…` activation key + catalog cookie; legacy internal ref `stripe:{sessionId}` still verifies. Deck file download uses `/api/catalog-key/download` when checkout started from a deck page.
+
+Checkout sets httpOnly cookie `uniprep_stripe_cs` with the real `session.id` when redirecting to Stripe, for 100% promo returns where `session_id` may be the literal `{CHECKOUT_SESSION_ID}`. Success/cancel URLs and optional Resend email order links use `metadata.checkout_origin` (preview vs production).
 
 Checkout creation uses Stripe **Idempotency-Key** = SHA-256 fingerprint of `{ kind, deckSlug, returnPath, customerEmail }`.
 
