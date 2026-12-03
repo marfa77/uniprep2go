@@ -1,5 +1,6 @@
 import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
-import { MOCK_ACCESS_RULE, MOCK_PASS_OFFER } from "./mock-pass";
+import { MOCK_ACCESS_RULE, MOCK_PASS_OFFER, mockAccessRuleFor } from "./mock-pass";
+import type { MockExamConfig } from "./types";
 
 /** Public price label for timed mocks: short free diagnostic, then Mock Pass for full length. */
 export const mockFreeAccessPriceLabel = `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic, then ${MOCK_PASS_OFFER}`;
@@ -16,12 +17,14 @@ export function mockFunnelNoticeForLinkedDeck(
     status?: "available" | "planned";
     checkoutUrl?: string;
   } | null,
+  config?: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">,
 ): string {
+  const accessRule = config ? mockAccessRuleFor(config) : MOCK_ACCESS_RULE;
   if (linkedDeck?.status === "available" && linkedDeck.checkoutUrl) {
-    return `${MOCK_ACCESS_RULE} After your score, buy the linked Anki deck on uniprep2go.study to drill weak topics with spaced repetition.`;
+    return `${accessRule} After your score, buy the linked Anki deck on uniprep2go.study to drill weak topics with spaced repetition.`;
   }
 
-  return `${MOCK_ACCESS_RULE} After your score, join the linked Anki deck waitlist for the .apkg when it ships.`;
+  return `${accessRule} After your score, join the linked Anki deck waitlist for the .apkg when it ships.`;
 }
 
 /** @deprecated Prefer mockFunnelNoticeForLinkedDeck. */

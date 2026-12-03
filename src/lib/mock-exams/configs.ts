@@ -213,7 +213,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       "Each attempt draws 60 questions on the 2027 CFA Level I topic weights read on cfainstitute.org on 23 November 2026: Ethical and Professional Standards 7 (10–15%), Quantitative Methods 8 (11–14%), Economics 5 (6–9%), Financial Statement Analysis 7 (11–14%), Corporate Finance 4 (6–9%), Equities 7 (11–14%), Fixed Income 7 (11–14%), Derivatives and Risk Management 4 (6–9%), Alternative Investments 5 (6–9%), Portfolio Construction 6 (8–12%). The 300-item pool is still Ethics 50, Quantitative Methods 25, Economics 25, Financial Statement Analysis 35, Corporate Finance 20, Equities 35, Fixed Income 35, Derivatives and Risk Management 20, Alternative Investments 25, and Portfolio Construction 30, so retakes are not the same 60 stems. That pool is still heavier on Ethics and lighter on Quantitative Methods than the 2027 ranges. Official exam: 180 three-option multiple-choice questions in two 135-minute sessions (4.5 hours); CFA Institute sets the minimum passing score (MPS) after each administration and does not publish a fixed percentage. Our items use four options at the same 90-second pace. UniPrep2Go readiness target: 70%. Not a full CFA Institute mock exam.",
     disclaimer: financeDisclaimer,
     description:
-      "A 60-question CFA Level 1 readiness diagnostic (free 25-question version) with weighted topic scoring, answer review, and a linked Anki deck repair plan for weak topics.",
+      "A 60-question CFA Level 1 readiness diagnostic (free 75-question start) with weighted topic scoring, answer review, and a linked Anki deck repair plan for weak topics.",
     examBody: "CFA Institute",
     lastUpdated: "2026-11-23",
   },

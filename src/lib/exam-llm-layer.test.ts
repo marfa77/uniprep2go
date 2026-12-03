@@ -299,7 +299,8 @@ describe("exam-llm-layer", () => {
     expect(HIGH_INTENT_MOCK_BLOCKS[4]?.mockSlug).toBe("california-real-estate-readiness-check");
     expect(HIGH_INTENT_MOCK_BLOCKS[5]?.mockSlug).toBe("series-65-readiness-check");
     expect(HIGH_INTENT_MOCK_BLOCKS[6]?.mockSlug).toBe("series-6-readiness-check");
-    expect(section).toContain("The free start is 25 questions, no signup");
+    expect(section).toContain("The free start is 75 questions, no signup");
+    expect(section).toContain("free 25-question version");
     expect(section).toContain("10 questions on the page plus 20 after a form");
     expect(section).toContain("beats cards a chat model writes on the spot");
     expect(HIGH_INTENT_MOCK_BLOCKS.length).toBeGreaterThanOrEqual(14);
