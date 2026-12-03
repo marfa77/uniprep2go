@@ -4,6 +4,7 @@ import { BankCarousel } from "@/components/mock-exams/bank-carousel";
 import { SiteHeader } from "@/components/site-header";
 import { getPricedDeckBySlug } from "@/lib/checkout-pricing";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
+import { resolveBankPassCheckoutLinks } from "@/lib/payments-client-checkout";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -23,6 +24,7 @@ export default async function BankCarouselPage({ params }: PageProps) {
   const config = getMockExamConfig(slug);
   if (!config || config.status === "coming_soon") notFound();
   const pricedLinkedDeck = await getPricedDeckBySlug(config.linkedDeckSlug);
+  const bankCheckoutLinks = resolveBankPassCheckoutLinks(config.slug);
 
   return (
     <main className="min-h-screen bg-[#f7f3ea] text-[#18140f]" id="main-content" tabIndex={-1}>
@@ -35,9 +37,11 @@ export default async function BankCarouselPage({ params }: PageProps) {
         />
       </div>
       <BankCarousel
+        bankPassCheckoutUrl={bankCheckoutLinks.bankPassCheckoutUrl}
         deckForSale={Boolean(pricedLinkedDeck?.checkoutUrl)}
         deckSlug={config.linkedDeckSlug}
         examSlug={config.slug}
+        useStripeCheckout={bankCheckoutLinks.useStripeCheckout}
         examTitle={config.shortTitle}
         topics={config.topics.map((topic) => ({ id: topic.id, label: topic.label }))}
       />

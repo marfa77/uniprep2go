@@ -35,6 +35,7 @@ describe("live checkout pages", () => {
   it("the Bank Pass button opens a $19 Gumroad checkout", async () => {
     const html = renderToStaticMarkup(
       <BankPassWall
+        bankPassCheckoutUrl="https://pixidstudio.gumroad.com/l/uniprep-bank-pass?wanted=true"
         busy={false}
         deckForSale
         deckSlug="cfa-level-1-anki-deck"
@@ -44,6 +45,7 @@ describe("live checkout pages", () => {
         onBack={noop}
         onLicenseKey={noop}
         onUnlock={noop}
+        useStripeCheckout={false}
       />,
     );
     const href = hrefs(html).find((value) => value.includes("gumroad.com"));

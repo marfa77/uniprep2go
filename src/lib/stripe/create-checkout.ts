@@ -7,6 +7,13 @@ import {
   stripeCheckoutIdempotencyKey,
 } from "./idempotency";
 
+/** Avoid `//` when returnPath is missing (was `/${"/"}`). */
+export function normalizeCheckoutReturnPath(returnPath?: string): string {
+  const raw = returnPath?.trim();
+  if (!raw || raw === "/") return "/";
+  return raw.startsWith("/") ? raw : `/${raw}`;
+}
+
 function checkoutSessionParams(input: {
   kind: StripeCheckoutKind;
   deckSlug?: string;
@@ -15,6 +22,7 @@ function checkoutSessionParams(input: {
   checkoutOrigin: string;
 }): Stripe.Checkout.SessionCreateParams {
   const origin = input.checkoutOrigin.replace(/\/$/, "");
+  const cancelPath = normalizeCheckoutReturnPath(input.returnPath);
   const metadata: Record<string, string> = {
     kind: input.kind,
     return_path: input.returnPath,
@@ -44,8 +52,6 @@ function checkoutSessionParams(input: {
           quantity: 1,
         },
       ];
-
-  const cancelPath = input.returnPath.startsWith("/") ? input.returnPath : `/${input.returnPath}`;
 
   return {
     mode: "payment",
@@ -80,7 +86,7 @@ export async function createStripeCheckoutSession(input: {
   customerEmail?: string;
   checkoutOrigin: string;
 }): Promise<Stripe.Checkout.Session> {
-  const returnPath = input.returnPath?.startsWith("/") ? input.returnPath : `/${input.returnPath ?? "/"}`;
+  const returnPath = normalizeCheckoutReturnPath(input.returnPath);
   const params = checkoutSessionParams({ ...input, returnPath });
   const attemptNonce = newCheckoutAttemptNonce();
   const idempotencyKey = stripeCheckoutIdempotencyKey({

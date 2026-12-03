@@ -38,7 +38,7 @@ function ActivationKeyBlock({ activationKey, label }: { activationKey: string; l
         {copied ? "Copied" : "Copy key"}
       </button>
       <p className="text-xs leading-5 text-[#5f5749]">
-        Save this key — paste it on any mock paywall or deck page if you sign in on another device.
+        Save this key — paste it on another browser or device when prompted on the mock paywall or question bank.
       </p>
     </div>
   );

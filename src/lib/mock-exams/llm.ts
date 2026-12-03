@@ -18,9 +18,13 @@ import {
   MOCK_PASS_OFFER,
   MOCK_PASS_NAME,
   MOCK_PASS_PRICE_USD,
-  MOCK_PASS_PRODUCT_URL,
   isMockPaywallEnabled,
 } from "./mock-pass";
+import {
+  mockPassLicenseScopeLine,
+  mockPassPublicCheckoutUrl,
+} from "@/lib/payments-client-checkout";
+import { isStripePayments } from "@/lib/payments-provider";
 import { absoluteUrl, siteConfig } from "../site";
 import {
   buildExamFactsMarkdownSection,
@@ -85,8 +89,8 @@ export function buildMockExamFacts(config: MockExamConfig) {
       name: MOCK_PASS_NAME,
       price_usd: MOCK_PASS_PRICE_USD,
       attempts: "unlimited",
-      scope: "Any UniPrep2Go mock, Exam or Learn mode; Gumroad license key works on any device",
-      checkout_url: MOCK_PASS_PRODUCT_URL,
+      scope: mockPassLicenseScopeLine(),
+      checkout_url: mockPassPublicCheckoutUrl(),
     },
     exam_body: config.examBody,
     certifier: official.certifier,
@@ -197,7 +201,7 @@ ${officialLinks}
 - Pass threshold: ${config.passRule.passPercent}%
 - Price: ${mockFreeAccessPriceLabel}
 - Pricing note: ${facts.pricing_note}
-- Mock Pass: ${MOCK_PASS_OFFER} on any mock — ${MOCK_PASS_PRODUCT_URL}
+- Mock Pass: ${MOCK_PASS_OFFER} on any mock — ${mockPassPublicCheckoutUrl()}
 - Exam body: ${config.examBody}
 - Search aliases: ${(config.searchAliases ?? []).join(", ") || "n/a"}
 - Landing page: ${absoluteUrl(`/mock-exams/${config.slug}`)}
@@ -312,11 +316,13 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
                 {
                   "@type": "Offer",
                   name: `${MOCK_PASS_NAME} — unlimited attempts`,
-                  description: `Unlimited attempts on any UniPrep2Go mock, Exam or Learn mode, via a one-time $${MOCK_PASS_PRICE_USD} Gumroad license key.`,
+                  description: isStripePayments()
+                    ? `Unlimited attempts on any UniPrep2Go mock, Exam or Learn mode, via a one-time $${MOCK_PASS_PRICE_USD} Mock Pass (Stripe checkout on uniprep2go.study).`
+                    : `Unlimited attempts on any UniPrep2Go mock, Exam or Learn mode, via a one-time $${MOCK_PASS_PRICE_USD} Gumroad license key.`,
                   price: MOCK_PASS_PRICE_USD,
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock",
-                  url: MOCK_PASS_PRODUCT_URL,
+                  url: mockPassPublicCheckoutUrl(),
                 },
               ]
             : []),

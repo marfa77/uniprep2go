@@ -9,7 +9,7 @@ import {
   decideMockStart,
   isUnlimitedMockPassBalance,
 } from "@/lib/mock-exams/mock-pass";
-import { resolveMockPassCheckoutUrl } from "@/lib/stripe/checkout-url";
+import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import {
   browserStorage,
   markFreeAttemptUsed,
@@ -92,7 +92,7 @@ export type MockExamClientProps = {
   packShortName?: string;
   packPriceLabel?: string;
   packSavingsNote?: string;
-};
+} & MockExamCheckoutLinks;
 
 function formatDuration(minutes: number) {
   return `${minutes} minutes`;
@@ -158,6 +158,8 @@ export function MockExamClient({
   packShortName,
   packPriceLabel,
   packSavingsNote,
+  mockPassCheckoutUrl,
+  useStripeCheckout,
 }: MockExamClientProps) {
   const resolvedInitialMode = initialMode === "learn" ? "learn" : "exam";
   const [screen, setScreen] = useState<Screen>("landing");
@@ -583,11 +585,7 @@ export function MockExamClient({
             isFreeDiagnostic={isFreeDiagnostic}
             linkedCheckout={resultCheckout}
             packCheckout={packCheckout}
-            mockPassCheckoutUrl={
-              paywallEnabled && startDecision === "paywall"
-                ? resolveMockPassCheckoutUrl(`/mock-exams/${config.slug}`)
-                : null
-            }
+            mockPassCheckoutUrl={paywallEnabled && startDecision === "paywall" ? mockPassCheckoutUrl : null}
             mockSlug={config.slug}
             onMockCta={() => void startMock(sessionMode, "retake")}
             startBusy={startBusy}
@@ -644,6 +642,8 @@ export function MockExamClient({
             <MockPassPaywallModal
               bankCarouselHref={questions.length > 0 ? `/mock-exams/${config.slug}/cards` : null}
               bankTopicLine={report.repairPlan.map((item) => item.topicLabel).filter(Boolean).join(", ")}
+              mockPassCheckoutUrl={mockPassCheckoutUrl}
+              useStripeCheckout={useStripeCheckout}
               deckOffer={
                 linkedCheckout?.checkoutUrl && linkedDeckPriceLabel
                   ? {
@@ -824,6 +824,7 @@ export function MockExamClient({
                   mockSlug={config.slug}
                   onRedeemed={handleRedeemed}
                   placement="start"
+                  useStripeCheckout={useStripeCheckout}
                 />
               ) : null}
 
@@ -926,6 +927,8 @@ export function MockExamClient({
         <MockPassPaywallModal
           bankCarouselHref={questions.length > 0 ? `/mock-exams/${config.slug}/cards` : null}
           bankTopicLine={bankTopicLine}
+          mockPassCheckoutUrl={mockPassCheckoutUrl}
+          useStripeCheckout={useStripeCheckout}
           deckOffer={
             linkedCheckout?.checkoutUrl && linkedDeckPriceLabel
               ? {
