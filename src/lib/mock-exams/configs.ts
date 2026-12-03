@@ -184,6 +184,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     linkedDeckSlug: "cfa-level-1-anki-deck",
     status: "live",
     accessMode: "free_demand_test",
+    freeQuestionCount: 75,
     durationMinutes: 90,
     questionCount: 60,
     passRule: {

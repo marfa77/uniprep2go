@@ -380,8 +380,9 @@ export default async function MockExamPage({
         {config.slug === "cfa-level-1-readiness-check" ? (
           <>
             <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
-              This is a free CFA Level 1 practice test: 25 questions, no signup, then 60
-              questions in 90 minutes with topic scores. After the report, drill weak topics
+              This is a free CFA Level 1 practice test: 75 questions, no signup, on 2027 topic
+              weights with topic scores. Mock Pass runs 60-question / 90-minute timed sessions for
+              pacing and retakes. After the report, drill weak topics
               in the{" "}
               <Link
                 className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"

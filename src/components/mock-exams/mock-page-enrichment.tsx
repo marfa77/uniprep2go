@@ -1,5 +1,5 @@
 import {
-  FREE_DIAGNOSTIC_QUESTIONS,
+  resolveFreeQuestionCount,
   freeAccessClause,
   freeDiagnosticMinutes,
   hasShortFreeDiagnostic,
@@ -75,7 +75,7 @@ export function MockExamSnapshot({ config }: { config: MockExamConfig }) {
     {
       label: waitlist ? "Planned questions" : "Questions",
       value: shortFree
-        ? `${FREE_DIAGNOSTIC_QUESTIONS} free · ${config.questionCount} full`
+        ? `${resolveFreeQuestionCount(config)} free · ${config.questionCount} full`
         : String(config.questionCount),
     },
     {

@@ -7,6 +7,7 @@ import {
   freeAccessClause,
   freeDiagnosticMinutes,
   hasShortFreeDiagnostic,
+  resolveFreeQuestionCount,
 } from "./free-diagnostic";
 import {
   MOCK_ACCESS_RULE,
@@ -236,14 +237,14 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "CFA Level 1 Practice Test",
     intro:
-      "This CFA Level 1 practice test starts free: 25 questions, no signup, then 60 questions in 90 minutes across all 10 topics, with topic scores and full answer review. The official Level I exam is 180 questions in two 135-minute sessions, three choices, and CFA Institute sets the minimum passing score after each sitting rather than publishing a fixed percentage. CFA Institute’s public sample is 10 questions on the page plus 20 after a form, not a timed mock. This page is that shorter diagnostic. Close weak topics with the linked Anki deck ($19, 348 cards), the formula PDF, or the CFA Level 1 Pass Pack ($29) that includes both files. Not CFA Institute material.",
+      "This CFA Level 1 practice test starts free: 75 questions, no signup, drawn from the 300-item bank on 2027 topic weights, with topic scores and full answer review. Mock Pass runs the 60-question / 90-minute timed session for pacing practice and unlimited retakes. The official Level I exam is 180 questions in two 135-minute sessions, three choices, and CFA Institute sets the minimum passing score after each sitting rather than publishing a fixed percentage. CFA Institute’s public sample is 10 questions on the page plus 20 after a form, not a timed mock. Close weak topics with the linked Anki deck ($19, 348 cards), the formula PDF, or the CFA Level 1 Pass Pack ($29) that includes both files. Not CFA Institute material.",
     audience: "CFA Level 1 candidates who want a free topic-scored practice test before a full-length mock.",
     practiceTestLabel: "CFA Level 1 practice test",
     examFaqs: [
       {
         question: "Is this the full CFA Level 1 exam?",
         answer:
-          "No. The official Level I exam is 180 multiple-choice questions in two 135-minute sessions, with three answer choices, and CFA Institute sets the minimum passing score after each sitting. This CFA Level 1 practice test is 60 questions in 90 minutes; the free start is 25 questions, no signup, with topic scores.",
+          "No. The official Level I exam is 180 multiple-choice questions in two 135-minute sessions, with three answer choices, and CFA Institute sets the minimum passing score after each sitting. This CFA Level 1 practice test is 60 questions in 90 minutes on Mock Pass; the free start is 75 questions, no signup, with topic scores.",
       },
     ],
   },
@@ -1986,7 +1987,7 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
       answer: waitlist
         ? `A free ${profile.practiceTestLabel} is coming soon on ${siteConfig.name}: planned ${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% pass target, and topic scoring. Use Notify me when this launches on this page.`
         : hasShortFreeDiagnostic(config)
-          ? `Yes — your first ${siteConfig.name} attempt is free, and it can be this one: a ${FREE_DIAGNOSTIC_QUESTIONS}-question / ${freeDiagnosticMinutes(config)}-minute timed diagnostic drawn by the same topic weights, a ${config.passRule.passPercent}% readiness target, topic scoring, and a full answer review report. No signup, Exam or Learn mode. The full ${config.questionCount}-question / ${config.durationMinutes}-minute mock runs on the $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (unlimited attempts on any mock).`
+          ? `Yes — your first ${siteConfig.name} attempt is free, and it can be this one: a ${resolveFreeQuestionCount(config)}-question / ${freeDiagnosticMinutes(config)}-minute timed diagnostic drawn by the same topic weights, a ${config.passRule.passPercent}% readiness target, topic scoring, and a full answer review report. No signup, Exam or Learn mode. The full ${config.questionCount}-question / ${config.durationMinutes}-minute mock runs on the $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (unlimited attempts on any mock).`
           : `Yes — your first ${siteConfig.name} mock is free, and it can be this one: ${config.questionCount} timed questions, ${config.durationMinutes} minutes, a ${config.passRule.passPercent}% pass target, topic scoring, and a full answer review report. The free attempt covers any one mock in Exam or Learn mode, with no signup; after that, the $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} unlocks unlimited attempts on any mock.`,
     },
     ...(waitlist
@@ -2001,14 +2002,17 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
       question: `How many questions are on this free ${profile.practiceTestLabel}?`,
       answer: waitlist
         ? `The planned UniPrep2Go readiness check will have ${config.questionCount} multiple-choice questions timed against a ${config.durationMinutes}-minute target. ${config.officialSourceNote}`
-        : `This UniPrep2Go ${config.status === "live" ? "practice test" : "readiness check"} has ${config.questionCount} multiple-choice questions timed against a ${config.durationMinutes}-minute target.${hasShortFreeDiagnostic(config) ? ` The free first attempt is a ${FREE_DIAGNOSTIC_QUESTIONS}-question / ${freeDiagnosticMinutes(config)}-minute diagnostic with the same topic weights; the full session runs on Mock Pass.` : ""} ${config.officialSourceNote}`,
+        : `This UniPrep2Go ${config.status === "live" ? "practice test" : "readiness check"} has ${config.questionCount} multiple-choice questions timed against a ${config.durationMinutes}-minute target.${hasShortFreeDiagnostic(config) ? ` The free first attempt is a ${resolveFreeQuestionCount(config)}-question / ${freeDiagnosticMinutes(config)}-minute diagnostic with the same topic weights; the full session runs on Mock Pass.` : ""} ${config.officialSourceNote}`,
     },
     ...(waitlist || !hasShortFreeDiagnostic(config)
       ? []
       : [
           {
-            question: `Why is the free ${profile.practiceTestLabel} ${FREE_DIAGNOSTIC_QUESTIONS} questions?`,
-            answer: `It is a diagnostic: ${FREE_DIAGNOSTIC_QUESTIONS} questions drawn by the same topic weights as the full ${config.questionCount}-question mock — enough to rank your weakest topics, short enough to finish in ${freeDiagnosticMinutes(config)} minutes in one sitting. With 1–6 questions per topic it is a quick read, not a verdict; for a full-length timed score, run the ${config.questionCount}-question / ${config.durationMinutes}-minute mock.`,
+            question: `Why is the free ${profile.practiceTestLabel} ${resolveFreeQuestionCount(config)} questions?`,
+            answer:
+              resolveFreeQuestionCount(config) > config.questionCount
+                ? `The free first attempt is ${resolveFreeQuestionCount(config)} questions on the same topic weights as this check — a longer baseline than most free CFA mocks so you see more weak topics in one sitting. It finishes in about ${freeDiagnosticMinutes(config)} minutes at the same pace as the ${config.questionCount}-question / ${config.durationMinutes}-minute Mock Pass session used for pacing and retakes.`
+                : `It is a diagnostic: ${resolveFreeQuestionCount(config)} questions drawn by the same topic weights as the full ${config.questionCount}-question mock — enough to rank your weakest topics, short enough to finish in ${freeDiagnosticMinutes(config)} minutes in one sitting. With 1–6 questions per topic it is a quick read, not a verdict; for a full-length timed score, run the ${config.questionCount}-question / ${config.durationMinutes}-minute mock.`,
           },
           {
             question: `What do I get for $${MOCK_PASS_PRICE_USD}?`,
@@ -2083,7 +2087,8 @@ export function buildMockAnswerBlock(config: MockExamConfig) {
   if (!hasShortFreeDiagnostic(config)) {
     return `${siteConfig.name}'s free ${label} is a ${config.questionCount}-question, ${config.durationMinutes}-minute timed mock with a free topic report and answer review — no email, no account.`;
   }
-  return `${siteConfig.name}'s free ${label} is a ${FREE_DIAGNOSTIC_QUESTIONS}-question, ${freeDiagnosticMinutes(config)}-minute timed diagnostic with a free topic report and answer review — no email, no account. The full mock is ${config.questionCount} questions / ${config.durationMinutes} minutes on the $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (unlimited attempts on any mock).`;
+  const freeCount = resolveFreeQuestionCount(config);
+  return `${siteConfig.name}'s free ${label} is a ${freeCount}-question, ${freeDiagnosticMinutes(config)}-minute timed diagnostic with a free topic report and answer review — no email, no account. The full mock is ${config.questionCount} questions / ${config.durationMinutes} minutes on the $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (unlimited attempts on any mock).`;
 }
 
 export function buildMockSeoPageCopy(config: MockExamConfig) {
