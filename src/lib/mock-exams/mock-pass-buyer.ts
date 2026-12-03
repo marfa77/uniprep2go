@@ -2,7 +2,12 @@
  * Mock Pass constants safe for client bundles — no legacy checkout hostnames in source.
  */
 
-import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
+import {
+  FREE_DIAGNOSTIC_QUESTIONS,
+  freeDiagnosticMinutes,
+  resolveFreeQuestionCount,
+} from "./free-diagnostic";
+import type { MockExamConfig } from "./types";
 
 export const MOCK_PASS_NAME = "UniPrep2Go Mock Pass";
 export const MOCK_PASS_PRICE_USD = 19;
@@ -24,6 +29,20 @@ export const MOCK_ACCESS_SHORT = `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question dia
 export const MOCK_ACCESS_RULE =
   `Your first UniPrep2Go attempt is free: a ${FREE_DIAGNOSTIC_QUESTIONS}-question timed diagnostic on any exam (Exam or Learn mode, no signup) with the full topic report. ` +
   `Full-length mocks and retakes run on a $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (one-time purchase, secure card payment): unlimited attempts on any mock.`;
+
+/** Per-mock access copy when the free diagnostic count differs from the global default. */
+export function mockAccessRuleFor(
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">,
+): string {
+  const freeCount = resolveFreeQuestionCount(config);
+  if (freeCount === FREE_DIAGNOSTIC_QUESTIONS) {
+    return MOCK_ACCESS_RULE;
+  }
+  return (
+    `Your first UniPrep2Go attempt is free: a ${freeCount}-question / ${freeDiagnosticMinutes(config)}-minute timed diagnostic on this mock (Exam or Learn mode, no signup) with the full topic report. ` +
+    `Full-length mocks and retakes run on a $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (one-time purchase, secure card payment): unlimited attempts on any mock.`
+  );
+}
 
 export function isUnlimitedMockPassBalance(remaining: number): boolean {
   return remaining >= UNLIMITED_MOCK_PASS_ATTEMPTS;

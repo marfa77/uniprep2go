@@ -166,7 +166,7 @@ export function MockExamAboutSection({ config }: { config: MockExamConfig }) {
         </li>
       </ul>
       {!waitlist ? (
-        <p className="text-[#5f5749]">{mockFunnelNoticeForLinkedDeck(linkedDeck)}</p>
+        <p className="text-[#5f5749]">{mockFunnelNoticeForLinkedDeck(linkedDeck, config)}</p>
       ) : null}
       <Link
         className="inline-flex font-semibold text-[#1f3a5f] underline-offset-4 hover:underline"

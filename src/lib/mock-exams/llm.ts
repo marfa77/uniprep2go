@@ -62,6 +62,7 @@ export function buildMockExamFacts(config: MockExamConfig) {
       (catalogDeck
         ? { status: catalogDeck.status, checkoutUrl: catalogDeck.checkoutUrl }
         : null),
+    config,
   );
 
   return {

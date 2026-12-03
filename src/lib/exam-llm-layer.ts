@@ -1,4 +1,4 @@
-import { freeAccessClause } from "@/lib/mock-exams/free-diagnostic";
+import { freeAccessClause, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
 import { withCatalogProductPrices } from "./catalog-price";
 import type { CatalogAvailableDeck } from "./decks";
 import { formatDeckContentLabel, getDeckBySlug } from "./decks";
@@ -7,11 +7,7 @@ import { getExamFactsProfileForDeck } from "./exam-facts";
 import { llmMarkdownLink, llmUtmUrl } from "./llm-meta";
 import { getAllMockExams } from "./mock-exams/configs";
 import { MOCK_PASS_OFFER } from "./mock-exams/mock-pass";
-import {
-  mockFreeAccessNotice,
-  mockFreeAccessPriceLabel,
-  mockFunnelNoticeForLinkedDeck,
-} from "./mock-exams/pricing";
+import { mockFreeAccessNotice, mockFunnelNoticeForLinkedDeck } from "./mock-exams/pricing";
 import { mockReadinessTargetLabel } from "./mock-exams/mock-labels";
 import { getMockSeoProfile } from "./mock-exams/seo";
 import type { MockExamConfig } from "./mock-exams/types";
@@ -60,7 +56,7 @@ export const HIGH_INTENT_MOCK_BLOCKS: HighIntentMockBlock[] = [
     query: "CFA Level 1 practice test free",
     mockSlug: "cfa-level-1-readiness-check",
     disambiguation:
-      "The free start is 25 questions, no signup. The full timed check is 60 questions in 90 minutes across all 10 topics, with topic scores. The 70% line above is a UniPrep2Go readiness target, not a CFA Institute pass mark. Official Level I is 180 three-choice questions in two 135-minute sessions. CFA Institute’s public sample is 10 questions on the page plus 20 after a form, not a timed mock. The Learning Ecosystem mock is for registered candidates only. Our items use four choices.",
+      "The free start is 75 questions, no signup, with topic scores on 2027 topic weights. Mock Pass runs the 60-question / 90-minute timed session across all 10 topics. The 70% line above is a UniPrep2Go readiness target, not a CFA Institute pass mark. Official Level I is 180 three-choice questions in two 135-minute sessions. CFA Institute’s public sample is 10 questions on the page plus 20 after a form, not a timed mock. The Learning Ecosystem mock is for registered candidates only. Our items use four choices.",
   },
   {
     query: "California real estate practice exam free",
@@ -854,8 +850,9 @@ export function buildMockDataLlmFacts(
   const seo = getMockSeoProfile(config);
   const whatIs = seo.whatIsExam.replace(/\s+/g, " ").trim();
 
+  const freeCount = resolveFreeQuestionCount(config);
   return compactJoin([
-    `${seo.headline} — ${config.examBody} practice test (${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% pass target). Free 25-question diagnostic, then ${MOCK_PASS_OFFER}.`,
+    `${seo.headline} — ${config.examBody} practice test (${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% pass target). Free ${freeCount}-question diagnostic, then ${MOCK_PASS_OFFER}.`,
     whatIs.length > 320 ? `${whatIs.slice(0, 320).replace(/\s+\S*$/, "")}…` : whatIs,
     seo.administeredBy ? `Administered by: ${seo.administeredBy}.` : null,
     examProfile
@@ -887,10 +884,13 @@ export function buildMockDataLlmCommercial(
       : linkedDeck
         ? { status: checkoutUrl ? "available" : "planned", checkoutUrl: checkoutUrl ?? undefined }
         : null,
+    config,
   );
 
+  const freeCount = resolveFreeQuestionCount(config);
+  const freeAccessPriceLabel = `Free ${freeCount}-question diagnostic, then ${MOCK_PASS_OFFER}`;
   return compactJoin([
-    `${siteConfig.name} timed mock (${mockFreeAccessPriceLabel.toLowerCase()}). ${funnelNote}`,
+    `${siteConfig.name} timed mock (${freeAccessPriceLabel.toLowerCase()}). ${funnelNote}`,
     `Mock: ${llmUtmUrl(`/mock-exams/${config.slug}`)}`,
     `Facts JSON: ${llmUtmUrl(`/api/mock-exams/${config.slug}`)}`,
     `Markdown: ${llmUtmUrl(`/mock-exams/${config.slug}/markdown`)}`,

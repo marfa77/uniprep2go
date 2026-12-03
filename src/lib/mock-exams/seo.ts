@@ -10,7 +10,7 @@ import {
   resolveFreeQuestionCount,
 } from "./free-diagnostic";
 import {
-  MOCK_ACCESS_RULE,
+  mockAccessRuleFor,
   MOCK_PASS_NAME,
   MOCK_PASS_OFFER,
   MOCK_PASS_PRICE_USD,
@@ -1995,7 +1995,7 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
       : [
           {
             question: `How many free attempts do I get on this ${profile.practiceTestLabel}?`,
-            answer: `One. ${MOCK_ACCESS_RULE} Every attempt ends with the full topic report and answer review — the report itself is never paywalled.`,
+            answer: `One. ${mockAccessRuleFor(config)} Every attempt ends with the full topic report and answer review — the report itself is never paywalled.`,
           },
         ]),
     {
