@@ -87,7 +87,6 @@ export function QuestionCardFace({
       <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-[#1F3A5F]">{card.topicLabel}</p>
       <p className="mt-0.5 text-xs text-[#7a6e5a] sm:mt-1">
         {index + 1} of {orderSize}
-        {unlocked ? "" : " · free"}
         {card.topicCount > 1 ? ` · ${card.topicIndex} of ${card.topicCount} in this topic` : ""}
       </p>
       <h2 className="mt-2 text-[1.0625rem] font-semibold leading-[1.4] tracking-tight text-[#18140f] sm:mt-4 sm:text-2xl sm:leading-8 sm:text-balance">
@@ -504,7 +503,7 @@ export function BankCarousel({
                   rel={useStripeCheckout ? undefined : "noopener noreferrer"}
                   target={useStripeCheckout ? undefined : "_blank"}
                 >
-                  9 free · Bank Pass ${BANK_PASS_PRICE_USD}
+                  {bankPassCheckoutButtonLabel}
                 </a>
               </>
             )
@@ -526,16 +525,15 @@ export function BankCarousel({
           </p>
         ) : (
           <p className="mt-3 hidden max-w-xl text-base leading-7 text-[#4f493e] sm:block">
-            {bankSize} questions. The first nine are free.{" "}
+            {bankSize} questions across every topic in this exam.{" "}
             <a
               className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
               href={bankPassCheckoutUrl}
               rel={useStripeCheckout ? undefined : "noopener noreferrer"}
               target={useStripeCheckout ? undefined : "_blank"}
             >
-              Bank Pass is ${BANK_PASS_PRICE_USD}
-            </a>{" "}
-            for the rest of every live exam.
+              {bankPassCheckoutButtonLabel}
+            </a>
             {deckForSale ? " The Anki file is a separate purchase." : ""}
           </p>
         )

@@ -169,7 +169,8 @@ describe("integration: question bank from the first free card to the paid bank",
 
     const card = first.cards[0]!;
     const hidden = renderCard(card, null);
-    expect(hidden).toContain("1 of 9 · free");
+    expect(hidden).toContain("1 of 9");
+    expect(hidden).not.toContain("· free");
     expect(hidden).toContain("Show answer");
     expect(hidden).not.toMatch(RAW_LATEX);
     if (card.formula && !formulaBelongsOnFront(card)) expect(hidden).not.toContain("katex");

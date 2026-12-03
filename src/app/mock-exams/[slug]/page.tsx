@@ -387,7 +387,7 @@ export default async function MockExamPage({
                 className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
                 href="/decks/cfa-level-1-anki-deck"
               >
-                348-card CFA L1 Anki deck ($19)
+                348-card CFA L1 Anki deck ($23)
               </Link>{" "}
               or get both the deck and the formula PDF in the{" "}
               <Link

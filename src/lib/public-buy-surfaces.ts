@@ -48,7 +48,7 @@ export function publicDeckCheckoutBySlug(slug: string): string | null {
 }
 
 export function publicMockPassScopeLine(): string {
-  return "Any UniPrep2Go mock, Exam or Learn mode; activation key from checkout works on any device";
+  return "Any UniPrep2Go mock, Exam or Learn mode; one purchase works on any device";
 }
 
 export function publicSiteCheckoutFooterLine(): string {
@@ -62,7 +62,9 @@ export function scrubLegacyBuyCopy(text: string): string {
     .replace(/\bon Gumroad\b/gi, "on uniprep2go.study")
     .replace(/\bGumroad checkout\b/gi, "Stripe checkout")
     .replace(/https:\/\/pixidstudio\.gumroad\.com\/[^\s)\]"']+/gi, "uniprep2go.study checkout")
-    .replace(/\bGumroad license key\b/gi, "activation key")
+    .replace(/\bGumroad license key\b/gi, "order confirmation")
+    .replace(/\bactivation key from Stripe checkout\b/gi, "secure card payment")
+    .replace(/\bactivation key from checkout\b/gi, "secure card payment")
     .replace(/\bGumroad receipt\b/gi, "order confirmation")
     .replace(/\bGumroad\b/gi, "Stripe checkout on uniprep2go.study")
     .replace(/\bgumroad\.com\b/gi, "uniprep2go.study");
