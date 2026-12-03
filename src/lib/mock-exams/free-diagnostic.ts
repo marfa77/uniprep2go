@@ -3,28 +3,43 @@ import type { MockExamConfig } from "./types";
 /** The free first attempt is a short diagnostic; Mock Pass attempts run the full session. */
 export const FREE_DIAGNOSTIC_QUESTIONS = 25;
 
-export function hasShortFreeDiagnostic(config: Pick<MockExamConfig, "questionCount">) {
-  return config.questionCount > FREE_DIAGNOSTIC_QUESTIONS;
+type FreeCountConfig = Pick<MockExamConfig, "questionCount" | "freeQuestionCount">;
+
+/** Per-mock free count when set; otherwise the global 25 (capped to session length). */
+export function resolveFreeQuestionCount(config: FreeCountConfig): number {
+  if (config.freeQuestionCount != null) {
+    return config.freeQuestionCount;
+  }
+  return Math.min(FREE_DIAGNOSTIC_QUESTIONS, config.questionCount);
 }
 
-export function freeDiagnosticMinutes(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
+export function hasShortFreeDiagnostic(config: FreeCountConfig) {
+  return resolveFreeQuestionCount(config) !== config.questionCount;
+}
+
+export function freeDiagnosticMinutes(
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">,
+) {
+  const freeCount = resolveFreeQuestionCount(config);
   if (!hasShortFreeDiagnostic(config)) return config.durationMinutes;
   return Math.max(
     10,
-    Math.round((config.durationMinutes * FREE_DIAGNOSTIC_QUESTIONS) / config.questionCount),
+    Math.round((config.durationMinutes * freeCount) / config.questionCount),
   );
 }
 
 /** Single source for the free first attempt; every template, API and llms line reads these. */
-export function freeSessionFacts(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
+export function freeSessionFacts(
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">,
+) {
   return {
-    freeQuestionCount: Math.min(FREE_DIAGNOSTIC_QUESTIONS, config.questionCount),
+    freeQuestionCount: resolveFreeQuestionCount(config),
     freeDurationMinutes: freeDiagnosticMinutes(config),
   };
 }
 
 /** Catalog/markdown line: "free 25-question / 35-minute diagnostic (1 attempt, no signup); full 75-question mock on Mock Pass". */
-export function freeVersionLine(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
+export function freeVersionLine(config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   return hasShortFreeDiagnostic(config)
     ? `free ${freeQuestionCount}-question / ${freeDurationMinutes}-minute diagnostic (1 attempt, no signup); full ${config.questionCount}-question mock on Mock Pass`
@@ -32,7 +47,7 @@ export function freeVersionLine(config: Pick<MockExamConfig, "questionCount" | "
 }
 
 /** Card/stat line: "Free 25-question diagnostic · 35 min · full 75Q on Mock Pass". */
-export function freeMockStatLine(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
+export function freeMockStatLine(config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   return hasShortFreeDiagnostic(config)
     ? `Free ${freeQuestionCount}-question diagnostic · ${freeDurationMinutes} min · full ${config.questionCount}Q on Mock Pass`
@@ -40,44 +55,60 @@ export function freeMockStatLine(config: Pick<MockExamConfig, "questionCount" | 
 }
 
 /** "Free 25-question diagnostic · full 60Q timed mock" — short note for cross-link cards. */
-export function freeMockLinkNote(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
+export function freeMockLinkNote(config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">) {
+  const { freeQuestionCount } = freeSessionFacts(config);
   return hasShortFreeDiagnostic(config)
-    ? `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic · full ${config.questionCount}Q timed mock`
+    ? `Free ${freeQuestionCount}-question diagnostic · full ${config.questionCount}Q timed mock`
     : `Free ${config.questionCount}-question timed mock`;
 }
 
 /** LLM/doc template: "75-question / 105 min timed mock (free 25-question / 35-min version)". */
-export function mockLengthPhrase(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
+export function mockLengthPhrase(config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">) {
+  const { freeQuestionCount } = freeSessionFacts(config);
   return hasShortFreeDiagnostic(config)
-    ? `${config.questionCount}-question / ${config.durationMinutes} min timed mock (free ${FREE_DIAGNOSTIC_QUESTIONS}-question / ${freeDiagnosticMinutes(config)}-min version)`
+    ? `${config.questionCount}-question / ${config.durationMinutes} min timed mock (free ${freeQuestionCount}-question / ${freeDiagnosticMinutes(config)}-min version)`
     : `free ${config.questionCount}-question / ${config.durationMinutes} min timed mock`;
 }
 
 /** Short form: "60Q mock (free 25-question version)". */
-export function mockLengthShort(config: Pick<MockExamConfig, "questionCount">) {
-  return config.questionCount > FREE_DIAGNOSTIC_QUESTIONS
-    ? `${config.questionCount}Q mock (free ${FREE_DIAGNOSTIC_QUESTIONS}-question version)`
+export function mockLengthShort(config: Pick<MockExamConfig, "questionCount" | "freeQuestionCount">) {
+  const freeCount = resolveFreeQuestionCount(config);
+  return hasShortFreeDiagnostic(config)
+    ? `${config.questionCount}Q mock (free ${freeCount}-question version)`
     : `free ${config.questionCount}-question mock`;
 }
 
 /** Short clause for meta/FAQ copy: what the free first attempt is on this mock. */
-export function freeAccessClause(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
+export function freeAccessClause(
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">,
+) {
+  const freeCount = resolveFreeQuestionCount(config);
   return hasShortFreeDiagnostic(config)
-    ? `free ${FREE_DIAGNOSTIC_QUESTIONS}-question / ${freeDiagnosticMinutes(config)}-minute diagnostic`
+    ? `free ${freeCount}-question / ${freeDiagnosticMinutes(config)}-minute diagnostic`
     : "first mock free";
 }
 
 /** "free 60-question practice test" is no longer true past 25 Q: "60-question practice test (free 25-question version)". */
-export function mockQuestionPhrase(questionCount: number, noun: string) {
-  return questionCount > FREE_DIAGNOSTIC_QUESTIONS
-    ? `${questionCount}-question ${noun} (free ${FREE_DIAGNOSTIC_QUESTIONS}-question version)`
+export function mockQuestionPhrase(
+  questionCount: number,
+  noun: string,
+  freeQuestionCount?: number,
+) {
+  const freeCount = freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS;
+  return hasShortFreeDiagnostic({ questionCount, freeQuestionCount: freeQuestionCount ?? undefined })
+    ? `${questionCount}-question ${noun} (free ${freeCount}-question version)`
     : `free ${questionCount}-question ${noun}`;
 }
 
 /** Button copy for the free entry point of a mock. */
-export function freeMockStartLabel(questionCount: number, noun = "practice test") {
-  return questionCount > FREE_DIAGNOSTIC_QUESTIONS
-    ? `free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic`
+export function freeMockStartLabel(
+  questionCount: number,
+  noun = "practice test",
+  freeQuestionCount?: number,
+) {
+  const freeCount = freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS;
+  return hasShortFreeDiagnostic({ questionCount, freeQuestionCount: freeQuestionCount ?? undefined })
+    ? `free ${freeCount}-question diagnostic`
     : `free ${questionCount}-question ${noun}`;
 }
 
@@ -108,18 +139,19 @@ export function allocateByWeight(weights: number[], total: number): number[] {
 }
 
 /**
- * Session config for the free attempt: 25 questions, time scaled to the same pace,
- * topic quotas scaled to the same blueprint weights.
+ * Session config for the free attempt: topic quotas scaled to blueprint weights,
+ * at the per-mock free question count and matching pace.
  */
 export function freeDiagnosticConfig(config: MockExamConfig): MockExamConfig {
   if (!hasShortFreeDiagnostic(config)) return config;
 
+  const freeCount = resolveFreeQuestionCount(config);
   const counted = config.topics.every((topic) => typeof topic.questionCount === "number");
   const topics = counted
     ? (() => {
         const counts = allocateByWeight(
           config.topics.map((topic) => topic.questionCount ?? 0),
-          FREE_DIAGNOSTIC_QUESTIONS,
+          freeCount,
         );
         return config.topics.map((topic, index) => ({ ...topic, questionCount: counts[index]! }));
       })()
@@ -127,7 +159,7 @@ export function freeDiagnosticConfig(config: MockExamConfig): MockExamConfig {
 
   return {
     ...config,
-    questionCount: FREE_DIAGNOSTIC_QUESTIONS,
+    questionCount: freeCount,
     durationMinutes: freeDiagnosticMinutes(config),
     topics,
   };

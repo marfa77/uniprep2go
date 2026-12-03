@@ -27,6 +27,7 @@ type MockPassPaywallProps = {
   /** Optional close control when rendered as a modal. */
   onClose?: () => void;
   questionCount?: number;
+  freeQuestionCount?: number;
   bankCarouselHref?: string | null;
   /** Repair-plan topic names, when this browser already has a result. */
   bankTopicLine?: string | null;
@@ -52,6 +53,7 @@ export function MockPassPaywall({
   onRedeemed,
   onClose,
   questionCount,
+  freeQuestionCount = FREE_DIAGNOSTIC_QUESTIONS,
   bankCarouselHref = null,
   bankTopicLine = null,
   deckOffer = null,
@@ -87,9 +89,9 @@ export function MockPassPaywall({
           <p className="mt-2 text-sm leading-6 text-[#4f493e]">
             {passExhausted
               ? `Paste the same key again to switch it to unlimited access, or get ${MOCK_PASS_OFFER}.`
-              : `The first attempt is a free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic — one on any exam, in either mode${
-                  freeAttemptLabel ? ` (yours: ${freeAttemptLabel})` : ""
-                }. Full-length mocks and retakes need Mock Pass.`}
+              : `The first attempt on this mock was a free ${freeQuestionCount}-question diagnostic (one free start per browser, Exam or Learn mode${
+                  freeAttemptLabel ? `; yours: ${freeAttemptLabel}` : ""
+                }). Full-length mocks and retakes need Mock Pass.`}
           </p>
         </div>
         {onClose ? (

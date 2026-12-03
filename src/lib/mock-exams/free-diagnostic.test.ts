@@ -7,6 +7,7 @@ import {
   freeDiagnosticConfig,
   freeVersionLine,
   hasShortFreeDiagnostic,
+  resolveFreeQuestionCount,
 } from "./free-diagnostic";
 import { buildMockExamFacts, buildMockExamMarkdown } from "./llm";
 import { getCatalogDeckBySlug } from "../decks";
@@ -22,18 +23,23 @@ describe("free diagnostic", () => {
     expect(allocateByWeight([1, 1, 98], 25)).toEqual([1, 1, 23]);
   });
 
-  it("scales every long mock to 25 questions at the same pace", () => {
+  it("scales every long mock to its free question count at the same pace", () => {
     for (const config of getAllMockExams()) {
+      const freeCount = resolveFreeQuestionCount(config);
       const free = freeDiagnosticConfig(config);
       if (!hasShortFreeDiagnostic(config)) {
         expect(free).toBe(config);
         continue;
       }
-      expect(free.questionCount).toBe(FREE_DIAGNOSTIC_QUESTIONS);
+      expect(free.questionCount).toBe(freeCount);
       expect(free.durationMinutes).toBeGreaterThanOrEqual(10);
-      expect(free.durationMinutes).toBeLessThanOrEqual(config.durationMinutes);
+      if (freeCount <= config.questionCount) {
+        expect(free.durationMinutes).toBeLessThanOrEqual(config.durationMinutes);
+      }
       if (config.topics.every((topic) => typeof topic.questionCount === "number")) {
-        expect(free.topics.reduce((sum, topic) => sum + (topic.questionCount ?? 0), 0)).toBe(25);
+        expect(free.topics.reduce((sum, topic) => sum + (topic.questionCount ?? 0), 0)).toBe(
+          freeCount,
+        );
       }
     }
   });
@@ -50,12 +56,21 @@ describe("free diagnostic", () => {
   it("exposes free session facts on every mock in the API and markdown", () => {
     for (const config of getAllMockExams()) {
       const facts = buildMockExamFacts(config);
-      expect(facts.free_question_count).toBe(Math.min(25, config.questionCount));
+      expect(facts.free_question_count).toBe(resolveFreeQuestionCount(config));
       expect(facts.free_duration_minutes).toBe(freeDiagnosticConfig(config).durationMinutes);
       expect(buildMockExamMarkdown(config)).toContain(`- Free version: ${freeVersionLine(config)}`);
     }
-    expect(buildMockExamFacts(getMockExamConfig("cfa-level-1-readiness-check")!).free_duration_minutes).toBe(38);
+    expect(buildMockExamFacts(getMockExamConfig("cfa-level-1-readiness-check")!).free_question_count).toBe(75);
+    expect(buildMockExamFacts(getMockExamConfig("cfa-level-1-readiness-check")!).free_duration_minutes).toBe(113);
     expect(buildMockExamFacts(getMockExamConfig("sie-full-mock")!).free_duration_minutes).toBe(35);
+  });
+
+  it("draws 75 stratified questions for the CFA Level 1 free diagnostic", () => {
+    const config = getMockExamConfig("cfa-level-1-readiness-check")!;
+    const bank = getQuestionBank(config.slug);
+    const session = selectSessionQuestions(bank, freeDiagnosticConfig(config), createAttemptSeed());
+    expect(session).toHaveLength(75);
+    expect(new Set(session.map((q) => q.topicId)).size).toBe(config.topics.length);
   });
 
   it("keeps hard-coded deck prices in mock copy equal to the linked deck price", () => {

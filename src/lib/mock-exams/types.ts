@@ -89,6 +89,8 @@ export type MockExamConfig = {
   questionSourceNote?: string;
   /** Total cards in linked Anki deck when bank size differs from topics × 50 */
   ankiDeckCardCount?: number;
+  /** Override free first-attempt question count (default: 25, capped to questionCount unless explicitly higher). */
+  freeQuestionCount?: number;
 };
 
 /** Config authoring shape — taxonomy may be filled from the slug registry. */

@@ -26,9 +26,9 @@ import {
   shuffleQuestions,
 } from "@/lib/mock-exams/scoring";
 import {
-  FREE_DIAGNOSTIC_QUESTIONS,
   freeDiagnosticConfig,
   hasShortFreeDiagnostic,
+  resolveFreeQuestionCount,
 } from "@/lib/mock-exams/free-diagnostic";
 import { buildResultUpsell, type OfficialPassLine } from "@/lib/mock-exams/result-upsell";
 import { writeBankHandoff, readBankHandoff } from "./bank-carousel";
@@ -679,6 +679,7 @@ export function MockExamClient({
               passExhausted={pass.hasPass}
               placement={paywallPlacement}
               questionCount={config.questionCount}
+              freeQuestionCount={resolveFreeQuestionCount(config)}
             />
           ) : null}
         </div>
@@ -956,6 +957,7 @@ export function MockExamClient({
           passExhausted={pass.hasPass}
           placement={paywallPlacement}
           questionCount={config.questionCount}
+          freeQuestionCount={resolveFreeQuestionCount(config)}
         />
       ) : null}
     </div>

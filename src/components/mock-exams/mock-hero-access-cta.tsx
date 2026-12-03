@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
 import type { PublicLinkedDeckRef } from "@/lib/public-buyer-wire";
-import { FREE_DIAGNOSTIC_QUESTIONS, hasShortFreeDiagnostic } from "@/lib/mock-exams/free-diagnostic";
+import { hasShortFreeDiagnostic, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
 import { mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import {
   PRODUCT_ACCESS_REFRESH_EVENT,
@@ -80,14 +80,15 @@ export function MockHeroAccessCta({
     (isUnlimitedMockPassBalance(access.mockPassRemaining) ||
       (access.mockPassHasSession && isUnlimitedMockPassBalance(access.mockPassGranted)));
 
+  const freeCount = resolveFreeQuestionCount(config);
   const valueLine = unlimited
     ? "Unlimited access active"
-    : `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic · full topic report`;
+    : `Free ${freeCount}-question diagnostic · full topic report`;
 
   const primaryLabel = unlimited
     ? `Start full ${config.questionCount}-question mock`
     : hasShortFreeDiagnostic(config)
-      ? `Start free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic`
+      ? `Start free ${freeCount}-question diagnostic`
       : `Start free ${config.questionCount}-question mock`;
 
   return (
