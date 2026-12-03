@@ -8,7 +8,7 @@ import {
   topicLabel,
 } from "./config-copy";
 
-const CHECKED = "23 Nov 2026";
+const CHECKED = "3 Dec 2026";
 const SLUG = "servsafe-manager-mock";
 const config = requireMockConfig(SLUG);
 const target = config.passRule.passPercent;
@@ -74,7 +74,9 @@ export const servsafeManagerEditorial: MockEditorialBundle = {
     {
       question: "How many questions are on the ServSafe Manager exam?",
       answer:
-        "90 multiple-choice questions, of which 10 are unscored pilot questions, so 80 count toward your score (ServSafe FAQ, checked 23 Nov 2026).",
+        "90 multiple-choice questions, of which 80 are scored and 10 are unscored pilot items; you have 2 hours and need 70% (56 of 80) to pass (ServSafe Exam Development FAQs, Aug 2019; [ServSafe Manager online exam](https://www.servsafe.com/access/ss/catalog/productdetail/ssonlinex), checked " +
+        CHECKED +
+        ").",
     },
     {
       question: "What score do I need to pass ServSafe Manager?",

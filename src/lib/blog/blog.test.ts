@@ -555,6 +555,20 @@ describe("overnight WP2/WP3 blog rewrites", () => {
     expect(body).not.toMatch(/Seventeen states|Illinois, Indiana|30–45 days|\$150–\$275/);
   });
 
+  it("CDL HazMat post lists TWIC reduced-rate states and no-cost HME FAQ", () => {
+    const post = getBlogPostBySlug("cdl-hazmat-endorsement-state-fingerprinting-background-check")!;
+    expect(post.sections.map((s) => s.heading)).toContain(
+      "Do TWIC holders pay less for a HazMat endorsement?",
+    );
+    expect(post.faqs.map((f) => f.question)).toContain("Can I get a HazMat endorsement free with a TWIC?");
+    expect(post.faqs.map((f) => f.question)).toContain(
+      "Which states accept TWIC for the $41 HME rate?",
+    );
+    const body = text(post.slug);
+    expect(body).toContain("1 October 2026");
+    expect(body).toContain("tsa.gov/for-industry/hazmat-endorsement");
+  });
+
   it("CFA vs FRM post drops pass rates and unsourced estimates", () => {
     const body = text("cfa-level-1-vs-frm-part-1-which-to-choose");
     expect(body).not.toMatch(/pass rate|~36|~45|estimated ~|\$5,000|1,500 hours/i);
