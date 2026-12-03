@@ -1,6 +1,6 @@
 import type { BlogPostDraft } from "../types";
 
-const CHECKED = "23 Nov 2026";
+const CHECKED = "3 Dec 2026";
 
 export const cdlHazmatStateFingerprintingPost: BlogPostDraft = {
   slug: "cdl-hazmat-endorsement-state-fingerprinting-background-check",
@@ -9,7 +9,7 @@ export const cdlHazmatStateFingerprintingPost: BlogPostDraft = {
   metaDescription:
     "New or renewing CDL HazMat HME applicants pay $88.25 to TSA ($41 with a valid TWIC). Fingerprints are required at enrollment and each 5-year renewal — agent states use TSA centers.",
   publishedAt: "2026-07-27",
-  contentUpdated: "2026-11-23",
+  contentUpdated: "2026-12-03",
   eyebrow: "CDL HazMat · TSA & DMV fingerprinting",
   clusterId: "cdl-hazmat",
   relatedSlugs: [
@@ -61,7 +61,50 @@ export const cdlHazmatStateFingerprintingPost: BlogPostDraft = {
         },
         {
           type: "p",
-          text: "The fee is non-refundable and covers a threat assessment valid for five years. TSA lists the states that accept a TWIC for the reduced fee; some need at least one year left on the TWIC threat assessment and others at least four years, so check your state on TSA's page before paying the lower rate. Your state's own CDL and endorsement fees are separate and set by the state.",
+          text:
+            "The $88.25 fee rose effective **1 October 2026** after the FBI increased its fingerprint and name-based check fees by $3 ([TSA HazMat endorsement](https://www.tsa.gov/for-industry/hazmat-endorsement), checked " +
+            CHECKED +
+            "). The fee is non-refundable and covers a threat assessment valid for **five years**; your state sets the HazMat endorsement expiry on the CDL. State CDL and endorsement fees are separate.",
+        },
+      ],
+    },
+    {
+      heading: "Do TWIC holders pay less for a HazMat endorsement?",
+      blocks: [
+        {
+          type: "p",
+          text:
+            "Yes — but the rate depends on TWIC comparability and your state. TSA’s enrollment page and [HME program guidance](https://tsaenrollmentbyidemia.tsa.dhs.gov/programs/hme) list full versus partial comparability and states that can issue a **no-cost** HazMat endorsement when you already hold a valid TWIC ([TSA — Streamlining Act actions](https://www.tsa.gov/for-industry/surface/twicr/messaging-streamlining-act-tsa-actions), checked " +
+            CHECKED +
+            "). A lost, stolen or cancelled TWIC cannot be used.",
+        },
+        {
+          type: "table",
+          caption:
+            "TWIC-based HME fees (TSA HazMat endorsement + enrollment programs, checked " + CHECKED + ")",
+          headers: ["Rate", "Fee", "When it applies"],
+          rows: [
+            [
+              "Standard",
+              "$88.25",
+              "New or renewing applicant without a qualifying TWIC comparability path.",
+            ],
+            [
+              "Reduced (full comparability)",
+              "$41",
+              "Valid TWIC with **at least one year** left on the threat assessment and a CDL from Arizona, California, Delaware, District of Columbia, Hawaii, Missouri, North Carolina, Nebraska, New Mexico, Nevada, Oregon, South Dakota, Utah, Virginia, Washington, West Virginia or Wyoming. HME expiry aligns with the TWIC.",
+            ],
+            [
+              "Reduced (partial comparability)",
+              "$41",
+              "Valid TWIC with **at least four years** left and a CDL from Alabama, Colorado, Kansas, Minnesota, Montana, North Dakota, New Jersey, Ohio, Oklahoma or Vermont. HME expiry aligns with the TWIC.",
+            ],
+            [
+              "No-cost (participating states)",
+              "$0 STA fee",
+              "Under Section 1978 of the TSA Modernization Act (Public Law 115-254), a state may issue an HME without a security-threat-assessment fee when it verifies a valid TWIC and notifies TSA; HME expiry may not exceed the TWIC’s. TSA lists **16 participating states**: Alabama, Alaska, California, Hawaii, Iowa, Idaho, Illinois, Kentucky, Louisiana, Maryland, South Dakota, Utah, Virginia, Washington, Wisconsin, Wyoming.",
+            ],
+          ],
         },
       ],
     },
@@ -158,7 +201,23 @@ export const cdlHazmatStateFingerprintingPost: BlogPostDraft = {
     {
       question: "How much does the TSA HazMat endorsement cost?",
       answer:
-        "$88.25 for new and renewing applicants, or $41 if you hold a valid TWIC and are licensed in a state that accepts the TWIC threat assessment (TSA, checked 23 Nov 2026). State fees are extra.",
+        "$88.25 for new and renewing applicants (fee rose 1 October 2026 when FBI check fees increased by $3), or $41 with qualifying TWIC full or partial comparability, or no STA fee in the 16 states that issue a no-cost HME to valid TWIC holders (TSA, checked " +
+        CHECKED +
+        "). State fees are extra.",
+    },
+    {
+      question: "Can I get a HazMat endorsement free with a TWIC?",
+      answer:
+        "In the 16 participating states (Alabama, Alaska, California, Hawaii, Iowa, Idaho, Illinois, Kentucky, Louisiana, Maryland, South Dakota, Utah, Virginia, Washington, Wisconsin, Wyoming), the state may issue a HazMat endorsement without an STA fee when it verifies your valid TWIC and notifies TSA under Section 1978 of the TSA Modernization Act. The endorsement cannot expire later than the TWIC. A cancelled or invalid TWIC does not qualify (TSA Streamlining Act page, checked " +
+        CHECKED +
+        ").",
+    },
+    {
+      question: "Which states accept TWIC for the $41 HME rate?",
+      answer:
+        "Full comparability ($41, at least one year left on the TWIC): Arizona, California, Delaware, District of Columbia, Hawaii, Missouri, North Carolina, Nebraska, New Mexico, Nevada, Oregon, South Dakota, Utah, Virginia, Washington, West Virginia, Wyoming. Partial comparability ($41, at least four years left): Alabama, Colorado, Kansas, Minnesota, Montana, North Dakota, New Jersey, Ohio, Oklahoma, Vermont (TSA HazMat endorsement + HME enrollment, checked " +
+        CHECKED +
+        ").",
     },
     {
       question: "Which states do HazMat fingerprinting at the DMV instead of a TSA center?",

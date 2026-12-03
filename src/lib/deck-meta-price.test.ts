@@ -109,6 +109,14 @@ describe("deck meta prices with CATALOG_KEY=on", () => {
     }
   });
 
+  it("does not duplicate the catalog price in CFA L2 formula meta", () => {
+    const deck = getCatalogDeckBySlug("cfa-level-2-formula-reference-2026");
+    expect(deck).toBeDefined();
+    const meta = buildDeckSeoMetaDescription(deck!);
+    const priceHits = meta.match(/\$23/g) ?? [];
+    expect(priceHits.length).toBe(1);
+  });
+
   it("never emits literal $9.99 in any deck meta field", () => {
     for (const deck of availableDecks) {
       if (deck.status !== "available") continue;
