@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FooterCredit } from "@/components/footer-credit";
 import { legalLinks, siteConfig } from "@/lib/site";
+import { siteCheckoutProvidersFooterLine } from "@/lib/payments-client-checkout";
 
 export function SiteFooter() {
   return (
@@ -34,8 +35,8 @@ export function SiteFooter() {
             <p>{siteConfig.footerDisclaimer.independence}</p>
             <p>{siteConfig.footerDisclaimer.trademarks}</p>
             <p>
-              Checkout and payment processing are provided by {siteConfig.checkoutProviders}. Digital
-              products are licensed for personal study use only.
+              Checkout and payment processing: {siteCheckoutProvidersFooterLine()}. Digital products are
+              licensed for personal study use only.
             </p>
             <p>
               Need something not in the catalog?{" "}

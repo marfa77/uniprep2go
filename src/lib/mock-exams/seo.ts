@@ -20,6 +20,7 @@ import { getDeckBySlug } from "../decks";
 import { headTermFaqForSchema } from "./head-term-program";
 import { questionCountFaqForSchema } from "./mock-question-count-aeo";
 import { fitMetaDescription, fitSeoTitle, SEO_META_DESCRIPTION_MAX, SEO_TITLE_MAX } from "../seo";
+import { isStripePayments } from "../payments-provider";
 import { absoluteUrl, siteConfig } from "../site";
 import {
   getMockEditorialDropFaqQuestions,
@@ -2011,7 +2012,9 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
           },
           {
             question: `What do I get for $${MOCK_PASS_PRICE_USD}?`,
-            answer: `The ${MOCK_PASS_NAME}: unlimited full timed attempts on any ${siteConfig.name} mock, including the ${config.questionCount}-question ${config.shortTitle} session, in Exam or Learn mode. It is a one-time $${MOCK_PASS_PRICE_USD} Gumroad license key that works on any device — no subscription, no attempt counter. Every attempt ends with the full topic report and answer review.`,
+            answer: `The ${MOCK_PASS_NAME}: unlimited full timed attempts on any ${siteConfig.name} mock, including the ${config.questionCount}-question ${config.shortTitle} session, in Exam or Learn mode. It is a one-time $${MOCK_PASS_PRICE_USD} ${
+              isStripePayments() ? "purchase on uniprep2go.study (activation key)" : "Gumroad license key"
+            } that works on any device — no subscription, no attempt counter. Every attempt ends with the full topic report and answer review.`,
           },
         ]),
     {

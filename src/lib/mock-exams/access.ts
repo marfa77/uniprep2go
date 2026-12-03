@@ -1,4 +1,5 @@
 import { getDeckBySlug } from "../decks";
+import { isStripePayments } from "../payments-provider";
 import { getMockExamConfig } from "./configs";
 import { mockFunnelNoticeForLinkedDeck } from "./pricing";
 import type { MockAccessState } from "./types";
@@ -34,8 +35,10 @@ export function getMockAccessState(mockSlug: string): MockAccessState | null {
         accessMode: config.accessMode,
         fullReportUnlocked: false,
         interestCaptureEnabled: false,
-        ctaLabel: "Redeem Gumroad license key",
-        ctaDescription: "Enter your Gumroad license key to unlock the full readiness report.",
+        ctaLabel: isStripePayments() ? "Have an activation key?" : "Redeem Gumroad license key",
+        ctaDescription: isStripePayments()
+          ? "Enter your activation key (Stripe or legacy Gumroad) to unlock the full readiness report."
+          : "Enter your Gumroad license key to unlock the full readiness report.",
       };
     case "coming_soon":
       return {

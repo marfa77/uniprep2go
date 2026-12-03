@@ -31,6 +31,7 @@ import { MockMissCohortPanel } from "@/components/mock-exams/mock-miss-cohort";
 import { ReportLayoutPreview } from "@/components/mock-exams/report-layout-preview";
 import { MockStartCountNote } from "@/components/mock-exams/mock-start-count";
 import { MockHeroAccessCta } from "@/components/mock-exams/mock-hero-access-cta";
+import { resolveMockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import { getPublicMissCohort } from "@/lib/mock-exams/miss-cohort-store";
 import {
   MockCitizenshipGuideCtaBar,
@@ -175,6 +176,7 @@ export default async function MockExamPage({
     notFound();
   }
 
+  const mockCheckoutLinks = resolveMockExamCheckoutLinks(slug);
   const accessState = getMockAccessState(slug);
   const questions = await getLiveQuestionBank(slug);
   const runnable = isMockExamRunnableFromQuestions(slug, questions);
@@ -299,6 +301,8 @@ export default async function MockExamPage({
             hasQuestionBank={questions.length > 0}
             linkedCheckout={heroDeckHidden ? null : linkedCheckout}
             linkedDeck={heroDeckHidden ? undefined : linkedDeck}
+            mockPassCheckoutUrl={mockCheckoutLinks.mockPassCheckoutUrl}
+            useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
           />
         ) : null}
         {answerBlock ? (
@@ -428,6 +432,8 @@ export default async function MockExamPage({
           <MockExamClientLoader
             accessState={accessState}
             config={config}
+            mockPassCheckoutUrl={mockCheckoutLinks.mockPassCheckoutUrl}
+            useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
             paywallEnabled={isMockPaywallEnabled()}
             linkedCheckout={linkedCheckout}
             linkedDeckShortName={linkedDeck?.shortName}

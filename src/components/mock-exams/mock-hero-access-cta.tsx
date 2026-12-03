@@ -3,8 +3,7 @@ import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-han
 import type { Deck } from "@/lib/decks";
 import { FREE_DIAGNOSTIC_QUESTIONS, hasShortFreeDiagnostic } from "@/lib/mock-exams/free-diagnostic";
 import { MOCK_PASS_OFFER } from "@/lib/mock-exams/mock-pass";
-import { isStripePayments } from "@/lib/payments-provider";
-import { resolveMockPassCheckoutUrl } from "@/lib/stripe/checkout-url";
+import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import { mockFreeAccessPriceLabel } from "@/lib/mock-exams/pricing";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
@@ -40,7 +39,7 @@ type MockHeroAccessCtaProps = {
   linkedDeck: Deck | undefined;
   deckCardCount?: number;
   deckPriceLabel?: string;
-};
+} & MockExamCheckoutLinks;
 
 /** Above-the-fold access price. Free start stays first. The bank is the Anki alternative. */
 export function MockHeroAccessCta({
@@ -50,6 +49,8 @@ export function MockHeroAccessCta({
   linkedDeck,
   deckCardCount,
   deckPriceLabel,
+  mockPassCheckoutUrl,
+  useStripeCheckout,
 }: MockHeroAccessCtaProps) {
   const actions = heroAccessActions({ linkedCheckout, linkedDeck, hasQuestionBank });
   return (
@@ -76,9 +77,9 @@ export function MockHeroAccessCta({
         {actions.showMockPass ? (
           <a
             className={btnSecondary}
-            href={resolveMockPassCheckoutUrl(`/mock-exams/${config.slug}`)}
-            rel={isStripePayments() ? undefined : "noopener noreferrer"}
-            target={isStripePayments() ? undefined : "_blank"}
+            href={mockPassCheckoutUrl}
+            rel={useStripeCheckout ? undefined : "noopener noreferrer"}
+            target={useStripeCheckout ? undefined : "_blank"}
           >
             Mock Pass · {MOCK_PASS_OFFER}
           </a>
