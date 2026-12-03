@@ -10,6 +10,10 @@ fi
 
 REF="${VERCEL_GIT_COMMIT_REF:-}"
 if [[ -n "$REF" && "$REF" != "main" && "$REF" != "master" ]]; then
+  if [[ "$REF" == cursor/stripe-* ]]; then
+    echo "▶ Building — Stripe payments preview branch '$REF'"
+    exit 1
+  fi
   echo "⏭ Skipping build — preview branch '$REF'"
   exit 0
 fi

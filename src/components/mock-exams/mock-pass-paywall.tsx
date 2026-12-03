@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import {
-  MOCK_PASS_CHECKOUT_URL,
-  MOCK_PASS_OFFER,
-  MOCK_PASS_PRICE_USD,
-} from "@/lib/mock-exams/mock-pass";
+import { MOCK_PASS_OFFER, MOCK_PASS_PRICE_USD } from "@/lib/mock-exams/mock-pass";
+import { isStripePayments } from "@/lib/payments-provider";
+import { resolveMockPassCheckoutUrl } from "@/lib/stripe/checkout-url";
 import type { FreeAttemptRecord } from "@/lib/mock-exams/free-attempt";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "@/lib/mock-exams/free-diagnostic";
 import { mockSessionModeLabel } from "@/lib/mock-exams/session-mode";
@@ -96,7 +94,7 @@ export function MockPassKeyForm({
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium text-[#18140f]" htmlFor={`mock-pass-key-${placement}`}>
-        Have a key? Paste your Gumroad license key
+        Have a key? Paste your Mock Pass license key (Gumroad or legacy)
       </label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
@@ -143,6 +141,8 @@ export function MockPassPaywall({
   deckOffer = null,
 }: MockPassPaywallProps) {
   const titleId = useId();
+  const mockPassCheckoutUrl = resolveMockPassCheckoutUrl(`/mock-exams/${mockSlug}`);
+  const stripeCheckout = isStripePayments();
   useEffect(() => {
     trackMockEvent({
       name: "mock_paywall_view",
@@ -191,16 +191,16 @@ export function MockPassPaywall({
       <div className="space-y-3">
         <a
           className="flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl bg-[#18140f] px-5 py-4 text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
-          href={MOCK_PASS_CHECKOUT_URL}
-          rel="noopener noreferrer"
-          target="_blank"
+          href={mockPassCheckoutUrl}
+          rel={stripeCheckout ? undefined : "noopener noreferrer"}
+          target={stripeCheckout ? undefined : "_blank"}
           onClick={() =>
             trackMockEvent({
               name: "mock_pass_checkout_click",
               deckSlug,
               mockSlug,
               source: `mock:${mockSlug}:pass:checkout:${placement}`,
-              destinationUrl: MOCK_PASS_CHECKOUT_URL,
+              destinationUrl: mockPassCheckoutUrl,
             })
           }
         >
@@ -208,14 +208,18 @@ export function MockPassPaywall({
             <span className="block text-base font-semibold">
               {questionCount ? `Take the full ${questionCount}-question mock` : "Get unlimited mocks"}
             </span>
-            <span className="mt-0.5 block text-xs text-[#fffaf0]/80">Unlimited attempts on any exam · Gumroad</span>
+            <span className="mt-0.5 block text-xs text-[#fffaf0]/80">
+              Unlimited attempts on any exam · {stripeCheckout ? "Stripe" : "Gumroad"}
+            </span>
           </span>
           <span className="text-2xl font-bold tabular-nums tracking-tight">${MOCK_PASS_PRICE_USD}</span>
         </a>
 
         <p className="text-xs leading-5 text-[#5f5749]">
-          Your Mock Pass key appears on the Gumroad receipt page and in the receipt email. Paste it below —
-          this tab stays open. That key opens full mocks. It does not open the question bank.
+          {stripeCheckout
+            ? "After Stripe checkout you return here with Mock Pass unlocked on this browser. Save your order page link from the receipt — we do not send email unless Resend is configured."
+            : "Your Mock Pass key appears on the Gumroad receipt page and in the receipt email. Paste it below — this tab stays open."}{" "}
+          Gumroad license keys bought before the Stripe switch still work — paste below.
         </p>
         <MockPassKeyForm deckSlug={deckSlug} mockSlug={mockSlug} onRedeemed={onRedeemed} placement={placement} />
 

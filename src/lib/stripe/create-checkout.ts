@@ -1,0 +1,103 @@
+import type Stripe from "stripe";
+import { getStripe } from "./client";
+import { stripePriceIdForKind, stripeUnitAmountCents, type StripeCheckoutKind } from "./config";
+import {
+  isStripeIdempotencyError,
+  newCheckoutAttemptNonce,
+  stripeCheckoutIdempotencyKey,
+} from "./idempotency";
+
+function checkoutSessionParams(input: {
+  kind: StripeCheckoutKind;
+  deckSlug?: string;
+  returnPath: string;
+  customerEmail?: string;
+  checkoutOrigin: string;
+}): Stripe.Checkout.SessionCreateParams {
+  const origin = input.checkoutOrigin.replace(/\/$/, "");
+  const metadata: Record<string, string> = {
+    kind: input.kind,
+    return_path: input.returnPath,
+    checkout_origin: origin,
+  };
+  if (input.deckSlug) metadata.deck_slug = input.deckSlug;
+
+  const priceId = stripePriceIdForKind(input.kind);
+  const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = priceId
+    ? [{ price: priceId, quantity: 1 }]
+    : [
+        {
+          price_data: {
+            currency: "usd",
+            unit_amount: stripeUnitAmountCents(input.kind),
+            product_data: {
+              name:
+                input.kind === "mock_pass"
+                  ? "UniPrep2Go Mock Pass"
+                  : input.kind === "bank_pass"
+                    ? "UniPrep2Go Bank Pass"
+                    : input.kind === "catalog_key"
+                      ? "UniPrep2Go catalog — all decks & PDFs"
+                      : `UniPrep2Go deck: ${input.deckSlug ?? "download"}`,
+            },
+          },
+          quantity: 1,
+        },
+      ];
+
+  const cancelPath = input.returnPath.startsWith("/") ? input.returnPath : `/${input.returnPath}`;
+
+  return {
+    mode: "payment",
+    line_items: lineItems,
+    success_url: `${origin}/checkout/complete?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}${cancelPath}`,
+    allow_promotion_codes: true,
+    customer_email: input.customerEmail,
+    metadata,
+    payment_intent_data: {
+      metadata,
+    },
+  };
+}
+
+async function createSessionOnce(
+  params: Stripe.Checkout.SessionCreateParams,
+  requestOptions?: Stripe.RequestOptions,
+): Promise<Stripe.Checkout.Session> {
+  const stripe = getStripe();
+  const session = await stripe.checkout.sessions.create(params, requestOptions);
+  if (!session.url && session.status === "complete") {
+    throw new Error("checkout_session_already_paid_without_url");
+  }
+  return session;
+}
+
+export async function createStripeCheckoutSession(input: {
+  kind: StripeCheckoutKind;
+  deckSlug?: string;
+  returnPath?: string;
+  customerEmail?: string;
+  checkoutOrigin: string;
+}): Promise<Stripe.Checkout.Session> {
+  const returnPath = input.returnPath?.startsWith("/") ? input.returnPath : `/${input.returnPath ?? "/"}`;
+  const params = checkoutSessionParams({ ...input, returnPath });
+  const attemptNonce = newCheckoutAttemptNonce();
+  const idempotencyKey = stripeCheckoutIdempotencyKey({
+    kind: input.kind,
+    deckSlug: input.deckSlug,
+    returnPath,
+    customerEmail: input.customerEmail,
+    attemptNonce,
+  });
+
+  try {
+    return await createSessionOnce(params, { idempotencyKey });
+  } catch (error) {
+    if (isStripeIdempotencyError(error)) {
+      console.warn("[stripe/checkout] idempotency conflict — retrying without idempotency key");
+      return createSessionOnce(params);
+    }
+    throw error;
+  }
+}

@@ -1,0 +1,222 @@
+import type Stripe from "stripe";
+import { hashMockPassKey } from "@/lib/gumroad-mock-pass-license";
+import { getCatalogDeckBySlug } from "@/lib/decks";
+import { catalogKeyDownloadExtension, isCatalogKeyFileSku } from "@/lib/catalog-key";
+import { hashBankPassKey, rememberBankPass } from "@/lib/bank-pass-store";
+import { redeemMockPass } from "@/lib/mock-pass-store";
+import { UNLIMITED_MOCK_PASS_ATTEMPTS } from "@/lib/mock-exams/mock-pass";
+import type { StripeCheckoutKind } from "./config";
+import { checkoutOriginFromSession } from "./checkout-origin";
+import {
+  formatStripeActivationKey,
+  storeStripeActivationKey,
+} from "./activation-key";
+import {
+  readStripePurchase,
+  stripeCatalogLicenseKey,
+  writeStripePurchase,
+  type StripePurchaseRecord,
+} from "./fulfillment-store";
+import { issueStripeDownloadToken } from "./download-token";
+import {
+  sendStripeBankPassEmail,
+  sendStripeCatalogPurchaseEmail,
+  sendStripeDeckPurchaseEmail,
+  sendStripeMockPassEmail,
+} from "./purchase-email";
+
+const PAID_STATUSES = new Set(["paid", "no_payment_required"]);
+
+export function parseCheckoutKind(raw: unknown): StripeCheckoutKind | null {
+  const value = typeof raw === "string" ? raw.trim() : "";
+  if (value === "mock_pass" || value === "bank_pass" || value === "deck" || value === "catalog_key") return value;
+  return null;
+}
+
+export function mockPassLicenseHashFromStripeSession(sessionId: string): string {
+  return hashMockPassKey(`stripe-session:${sessionId}`);
+}
+
+export function isCheckoutSessionPaid(session: Stripe.Checkout.Session): boolean {
+  const status = session.payment_status ?? "";
+  return PAID_STATUSES.has(status);
+}
+
+export type FulfillCheckoutResult =
+  | {
+      ok: true;
+      alreadyFulfilled: boolean;
+      kind: StripeCheckoutKind;
+      deckSlug: string | null;
+      downloadToken: string | null;
+      mockPassLicenseHash: string | null;
+      bankPassLicenseHash: string | null;
+      catalogLicenseKey: string | null;
+      activationKey: string | null;
+      email: string | null;
+    }
+  | { ok: false; reason: string };
+
+function mockPassHash(record: StripePurchaseRecord): string {
+  if (record.activationKey) return hashMockPassKey(record.activationKey);
+  return mockPassLicenseHashFromStripeSession(record.sessionId);
+}
+
+function catalogKeyForRecord(record: StripePurchaseRecord): string {
+  return record.activationKey ?? stripeCatalogLicenseKey(record.sessionId);
+}
+
+function bankPassHash(record: StripePurchaseRecord): string | null {
+  if (record.kind !== "bank_pass") return null;
+  return record.activationKey ? hashBankPassKey(record.activationKey) : null;
+}
+
+async function issueDeckDownloadToken(
+  record: StripePurchaseRecord,
+): Promise<string | null> {
+  if (record.kind !== "deck" || !record.deckSlug) return null;
+  return issueStripeDownloadToken({
+    sessionId: record.sessionId,
+    deckSlug: record.deckSlug,
+    email: record.email,
+  });
+}
+
+async function resultFromExistingPurchase(
+  record: StripePurchaseRecord,
+  alreadyFulfilled: boolean,
+): Promise<FulfillCheckoutResult> {
+  const downloadToken = record.kind === "deck" ? await issueDeckDownloadToken(record) : null;
+  return {
+    ok: true,
+    alreadyFulfilled,
+    kind: record.kind,
+    deckSlug: record.deckSlug,
+    downloadToken,
+    mockPassLicenseHash: record.kind === "mock_pass" ? mockPassHash(record) : null,
+    bankPassLicenseHash: bankPassHash(record),
+    catalogLicenseKey: record.kind === "catalog_key" ? catalogKeyForRecord(record) : null,
+    activationKey: record.activationKey ?? null,
+    email: record.email,
+  };
+}
+
+export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): Promise<FulfillCheckoutResult> {
+  if (!isCheckoutSessionPaid(session)) {
+    return { ok: false, reason: `payment_status_${session.payment_status ?? "unknown"}` };
+  }
+
+  const sessionId = session.id;
+  const checkoutOrigin = checkoutOriginFromSession(session);
+  const existing = await readStripePurchase(sessionId);
+  if (existing) {
+    return resultFromExistingPurchase(existing, true);
+  }
+
+  const kind = parseCheckoutKind(session.metadata?.kind);
+  if (!kind) {
+    return { ok: false, reason: "missing_kind_metadata" };
+  }
+
+  const deckSlug =
+    typeof session.metadata?.deck_slug === "string" && session.metadata.deck_slug.trim()
+      ? session.metadata.deck_slug.trim()
+      : null;
+  const email =
+    session.customer_details?.email?.trim() ||
+    (typeof session.customer_email === "string" ? session.customer_email.trim() : null) ||
+    null;
+
+  let activationKey: string | null = null;
+  let downloadToken: string | null = null;
+  let mockPassLicenseHash: string | null = null;
+  let bankPassLicenseHash: string | null = null;
+  let catalogLicenseKey: string | null = null;
+
+  if (kind === "mock_pass") {
+    activationKey = formatStripeActivationKey("MOCK");
+    mockPassLicenseHash = hashMockPassKey(activationKey);
+    await storeStripeActivationKey({ licenseKey: activationKey, sessionId, kind: "mock_pass" });
+    await redeemMockPass({
+      licenseHash: mockPassLicenseHash,
+      attempts: UNLIMITED_MOCK_PASS_ATTEMPTS,
+      email,
+      saleId: sessionId,
+    });
+    if (email) {
+      await sendStripeMockPassEmail({ email, sessionId, checkoutOrigin, activationKey });
+    }
+  } else if (kind === "bank_pass") {
+    activationKey = formatStripeActivationKey("BANK");
+    bankPassLicenseHash = hashBankPassKey(activationKey);
+    await storeStripeActivationKey({ licenseKey: activationKey, sessionId, kind: "bank_pass" });
+    await rememberBankPass({
+      licenseHash: bankPassLicenseHash,
+      email,
+      saleId: sessionId,
+    });
+    if (email) {
+      await sendStripeBankPassEmail({ email, sessionId, checkoutOrigin, activationKey });
+    }
+  } else if (kind === "catalog_key") {
+    activationKey = formatStripeActivationKey("CAT");
+    catalogLicenseKey = activationKey;
+    await storeStripeActivationKey({ licenseKey: activationKey, sessionId, kind: "catalog_key" });
+    if (email) {
+      await sendStripeCatalogPurchaseEmail({ email, sessionId, deckSlug, checkoutOrigin, activationKey });
+    }
+  } else if (kind === "deck") {
+    if (!deckSlug) {
+      return { ok: false, reason: "missing_deck_slug" };
+    }
+    const deck = getCatalogDeckBySlug(deckSlug);
+    if (!deck || !isCatalogKeyFileSku(deck)) {
+      return { ok: false, reason: "invalid_deck_slug" };
+    }
+    const ext = catalogKeyDownloadExtension(deck.slug, deck.format);
+    if (!ext) {
+      return { ok: false, reason: "deck_not_downloadable" };
+    }
+    downloadToken = await issueStripeDownloadToken({ sessionId, deckSlug, email });
+    if (email) {
+      await sendStripeDeckPurchaseEmail({
+        email,
+        deckSlug,
+        sessionId,
+        productTitle: deck.title,
+        checkoutOrigin,
+        downloadToken,
+      });
+    }
+  }
+
+  const record: StripePurchaseRecord = {
+    sessionId,
+    kind,
+    email,
+    deckSlug,
+    paymentStatus: session.payment_status ?? "paid",
+    fulfilledAt: new Date().toISOString(),
+    activationKey,
+    checkoutOrigin,
+  };
+
+  const { created } = await writeStripePurchase(record);
+  if (!created) {
+    const raced = await readStripePurchase(sessionId);
+    if (raced) return resultFromExistingPurchase(raced, true);
+  }
+
+  return {
+    ok: true,
+    alreadyFulfilled: false,
+    kind,
+    deckSlug,
+    downloadToken,
+    mockPassLicenseHash,
+    bankPassLicenseHash,
+    catalogLicenseKey,
+    activationKey,
+    email,
+  };
+}

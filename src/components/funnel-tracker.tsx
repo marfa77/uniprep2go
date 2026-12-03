@@ -12,6 +12,7 @@ import {
   resolveAttributionReferrer,
 } from "@/lib/traffic-attribution";
 import { CHECKOUT_MIN_ACTION_MS, shouldSendCheckoutEvent } from "@/lib/checkout-guard";
+import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import { getOrCreateVisitorId } from "@/lib/visitor-id";
 
 const FIRST_VIEW_KEY = "uniprep2go:first-view-at";
@@ -207,6 +208,7 @@ export function TrackedCheckoutLink({
   href: string;
   source: string;
 }>) {
+  const stripeInternal = isInternalStripeCheckoutHref(href);
   return (
     <a
       className={className}
@@ -215,8 +217,8 @@ export function TrackedCheckoutLink({
         trackFunnelEvent({ name: "checkout_intent", deckSlug, source });
         trackFunnelEvent({ name: "checkout_click", deckSlug, source, destinationUrl: href });
       }}
-      rel="noopener noreferrer"
-      target="_blank"
+      rel={stripeInternal ? undefined : "noopener noreferrer"}
+      target={stripeInternal ? undefined : "_blank"}
     >
       {children}
     </a>
