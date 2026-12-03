@@ -165,7 +165,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "FINRA SIE practice test",
   },
   "servsafe-manager-mock": {
-    title: "Free ServSafe Manager Practice 2027 | 25Q Free, 90Q Mock",
+    title: "ServSafe Manager Practice Test 2027 | 25Q Free, 90Q Mock",
     description:
       "ServSafe Manager practice test — free 25-question diagnostic, no signup; full mock: 90 timed questions, 120 minutes, official pass 70% (56/80 scored) · 75% UniPrep2Go readiness target, food-safety topic scoring — then repair with the linked 300-card Anki deck. Official form is 90Q (80 scored + 10 pilot) / 2 hours. Independent — not NRA/ServSafe material.",
     keywords: [
