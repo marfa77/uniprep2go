@@ -225,9 +225,9 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "NHA ExCPT practice test",
   },
   "cfa-level-1-readiness-check": {
-    title: "CFA Level 1 Practice Test | 25Q Free, 60Q Timed",
+    title: "CFA Level 1 Practice Test | 75Q Free, 60Q Timed",
     description:
-      "Free CFA Level 1 practice test: 25 questions, no signup, then 60 in 90 minutes with topic scores. Official exam: 180 questions, two 135-minute sessions.",
+      "Free CFA Level 1 practice test: 75 questions, no signup, then 60 in 90 minutes with topic scores. Official exam: 180 questions, two 135-minute sessions.",
     keywords: [
       "cfa level 1 practice test",
       "cfa practice test",
