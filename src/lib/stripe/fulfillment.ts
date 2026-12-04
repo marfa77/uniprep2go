@@ -24,6 +24,7 @@ import {
   sendStripeDeckPurchaseEmail,
   sendStripeMockPassEmail,
 } from "./purchase-email";
+import { notifyStripePurchaseCompleted } from "@/lib/telegram-notify";
 
 const PAID_STATUSES = new Set(["paid", "no_payment_required"]);
 
@@ -205,6 +206,16 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
   if (!created) {
     const raced = await readStripePurchase(sessionId);
     if (raced) return resultFromExistingPurchase(raced, true);
+  }
+
+  try {
+    await notifyStripePurchaseCompleted(session, {
+      kind,
+      deckSlug,
+      fulfilledAt: record.fulfilledAt,
+    });
+  } catch (error) {
+    console.error("[stripe/fulfillment] telegram purchase notify failed", error);
   }
 
   return {

@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach } from "vitest";
+import { describe, expect, it, beforeEach, vi } from "vitest";
 import type Stripe from "stripe";
 import {
   fulfillCheckoutSession,
@@ -10,6 +10,14 @@ import { resetMockPassMemoryForTests } from "@/lib/mock-pass-store";
 import { resetStripeActivationMemoryForTests } from "./activation-key";
 import { resetStripePurchaseMemoryForTests } from "./fulfillment-store";
 import { resetStripeDownloadMemoryForTests } from "./download-token";
+
+const { notifyStripePurchaseCompletedMock } = vi.hoisted(() => ({
+  notifyStripePurchaseCompletedMock: vi.fn(async () => true),
+}));
+vi.mock("@/lib/telegram-notify", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/telegram-notify")>();
+  return { ...actual, notifyStripePurchaseCompleted: notifyStripePurchaseCompletedMock };
+});
 
 function session(partial: Partial<Stripe.Checkout.Session>): Stripe.Checkout.Session {
   return {
@@ -27,6 +35,7 @@ beforeEach(() => {
   resetStripeActivationMemoryForTests();
   resetStripePurchaseMemoryForTests();
   resetStripeDownloadMemoryForTests();
+  notifyStripePurchaseCompletedMock.mockClear();
   process.env.MOCK_PASS_SECRET = "test-secret";
   process.env.STRIPE_DOWNLOAD_SECRET = "test-download-secret";
 });
@@ -45,11 +54,13 @@ describe("stripe fulfillment", () => {
     expect(first.kind).toBe("mock_pass");
     expect(first.alreadyFulfilled).toBe(false);
     expect(first.activationKey).toMatch(/^UNIPREP-MOCK-/);
+    expect(notifyStripePurchaseCompletedMock).toHaveBeenCalledTimes(1);
 
     const second = await fulfillCheckoutSession(session({}));
     expect(second.ok).toBe(true);
     if (!second.ok) return;
     expect(second.alreadyFulfilled).toBe(true);
+    expect(notifyStripePurchaseCompletedMock).toHaveBeenCalledTimes(1);
   });
 
   it("fulfills bank pass with activation key", async () => {

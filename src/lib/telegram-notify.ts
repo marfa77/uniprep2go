@@ -1,3 +1,5 @@
+import type Stripe from "stripe";
+import type { StripeCheckoutKind } from "./stripe/config";
 import type { FunnelEvent } from "./analytics";
 import type { CheckoutClickObservation } from "./checkout-click-count-store";
 import type { AvailableDeck, CatalogAvailableDeck } from "./decks";
@@ -412,4 +414,113 @@ export async function notifyBankPassCheckoutClick(event: FunnelEvent, mock?: Moc
 
 export async function notifyBankPassRedeem(event: FunnelEvent, mock?: MockExamConfig) {
   return notify(toBankPassRedeemMessage(event, mock));
+}
+
+const TELEGRAM_PURCHASE_NOTIFY_TIMEOUT_MS = 4_000;
+
+function formatStripeCheckoutCents(amountCents: number | null | undefined, currency: string | null | undefined) {
+  if (amountCents == null || Number.isNaN(amountCents)) return "n/a";
+  const code = (currency ?? "usd").toUpperCase();
+  try {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: code }).format(amountCents / 100);
+  } catch {
+    return `${(amountCents / 100).toFixed(2)} ${code}`;
+  }
+}
+
+export function shortStripeSessionId(sessionId: string) {
+  const trimmed = sessionId.trim();
+  if (trimmed.length <= 14) return trimmed;
+  return `…${trimmed.slice(-10)}`;
+}
+
+function stripePurchasePromoLabel(session: Stripe.Checkout.Session): string | null {
+  const subtotal = session.amount_subtotal ?? null;
+  const discount = session.total_details?.amount_discount ?? 0;
+  const paid = session.amount_total ?? 0;
+  const fullPromo =
+    paid === 0 ||
+    (subtotal != null && subtotal > 0 && discount >= subtotal);
+  if (fullPromo) return "TEST / $0 promo";
+  return null;
+}
+
+export function formatLisbonTimestamp(iso?: string) {
+  const date = iso ? new Date(iso) : new Date();
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Lisbon",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+}
+
+function stripeProductLines(kind: StripeCheckoutKind, deckSlug: string | null): string[] {
+  const lines = [`Product kind: ${kind}`];
+  if (kind === "deck" || kind === "catalog_key") {
+    lines.push(`Deck slug: ${deckSlug ?? "n/a"}`);
+  } else if (deckSlug) {
+    lines.push(`Deck slug: ${deckSlug}`);
+  }
+  return lines;
+}
+
+export function toStripePurchaseCompletedMessage(
+  session: Stripe.Checkout.Session,
+  purchase: { kind: StripeCheckoutKind; deckSlug: string | null; fulfilledAt?: string },
+) {
+  const subtotal = formatStripeCheckoutCents(session.amount_subtotal, session.currency);
+  const paid = formatStripeCheckoutCents(session.amount_total, session.currency);
+  const promo = stripePurchasePromoLabel(session);
+
+  const lines = [
+    "💳 UniPrep2Go · Stripe purchase completed",
+    "",
+    "Site: UniPrep2Go (uniprep2go.study)",
+    ...stripeProductLines(purchase.kind, purchase.deckSlug),
+    "",
+    `Subtotal: ${subtotal}`,
+    `Paid: ${paid}`,
+    `Currency: ${(session.currency ?? "usd").toUpperCase()}`,
+  ];
+
+  if (promo) {
+    lines.push(`Label: ${promo}`);
+  }
+
+  lines.push(
+    `Session: ${shortStripeSessionId(session.id)}`,
+    `Time (Lisbon): ${formatLisbonTimestamp(purchase.fulfilledAt)}`,
+  );
+
+  return lines.join("\n");
+}
+
+async function sendTelegramMessageWithTimeout(chatId: string | number, text: string) {
+  try {
+    const result = await Promise.race([
+      sendTelegramMessage(chatId, text),
+      new Promise<false>((resolve) => {
+        setTimeout(() => resolve(false), TELEGRAM_PURCHASE_NOTIFY_TIMEOUT_MS);
+      }),
+    ]);
+    if (result === false) {
+      console.warn("[telegram_notify] stripe purchase notify timed out or failed");
+    }
+    return result;
+  } catch (error) {
+    console.error("[telegram_notify] stripe purchase notify error", error);
+    return false;
+  }
+}
+
+export async function notifyStripePurchaseCompleted(
+  session: Stripe.Checkout.Session,
+  purchase: { kind: StripeCheckoutKind; deckSlug: string | null; fulfilledAt?: string },
+) {
+  const chatId = await getTelegramNotifyChatId();
+  if (!chatId) {
+    console.warn("[telegram_notify] no chat id configured; send /stats once or set TELEGRAM_CHAT_ID");
+    return false;
+  }
+  return sendTelegramMessageWithTimeout(chatId, toStripePurchaseCompletedMessage(session, purchase));
 }
