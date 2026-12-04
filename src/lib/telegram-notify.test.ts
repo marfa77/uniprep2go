@@ -12,7 +12,53 @@ import {
   toMockPassPaywallViewMessage,
   toMockPassRedeemMessage,
   toMockStartedMessage,
+  toStripePurchaseCompletedMessage,
+  shortStripeSessionId,
 } from "./telegram-notify";
+
+describe("telegram stripe purchase alerts", () => {
+  it("formats paid purchases without customer PII", () => {
+    const text = toStripePurchaseCompletedMessage(
+      {
+        id: "cs_live_a1b2c3d4e5f6g7h8i9j0",
+        amount_subtotal: 1900,
+        amount_total: 1900,
+        currency: "usd",
+        livemode: true,
+      } as import("stripe").Stripe.Checkout.Session,
+      { kind: "mock_pass", deckSlug: null, fulfilledAt: "2026-12-04T10:15:00.000Z" },
+    );
+
+    expect(text).toContain("UniPrep2Go · Stripe purchase completed");
+    expect(text).toContain("Site: UniPrep2Go");
+    expect(text).toContain("Product kind: mock_pass");
+    expect(text).toContain("Subtotal: $19.00");
+    expect(text).toContain("Paid: $19.00");
+    expect(text).toContain(`Session: ${shortStripeSessionId("cs_live_a1b2c3d4e5f6g7h8i9j0")}`);
+    expect(text).not.toContain("@");
+    expect(text).not.toContain("email");
+    expect(text).not.toContain("Label: TEST / $0 promo");
+  });
+
+  it("labels full promo checkouts", () => {
+    const text = toStripePurchaseCompletedMessage(
+      {
+        id: "cs_test_promo",
+        amount_subtotal: 1900,
+        amount_total: 0,
+        currency: "usd",
+        total_details: { amount_discount: 1900 },
+        livemode: false,
+      } as import("stripe").Stripe.Checkout.Session,
+      { kind: "deck", deckSlug: "cfa-level-1-anki-deck" },
+    );
+
+    expect(text).toContain("Product kind: deck");
+    expect(text).toContain("Deck slug: cfa-level-1-anki-deck");
+    expect(text).toContain("Label: TEST / $0 promo");
+    expect(text).toContain("Paid: $0.00");
+  });
+});
 
 describe("telegram checkout alerts", () => {
   it("formats Gumroad checkout click messages with deck facts", () => {
