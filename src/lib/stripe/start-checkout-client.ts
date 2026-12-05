@@ -1,0 +1,27 @@
+import { parseStripeCheckoutStartPath } from "./parse-checkout-start";
+
+export async function postStripeCheckoutAndRedirect(checkoutPath: string): Promise<void> {
+  const parsed = parseStripeCheckoutStartPath(checkoutPath);
+  if (!parsed) {
+    throw new Error("Invalid Stripe checkout path.");
+  }
+
+  const response = await fetch("/api/stripe/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(parsed),
+    credentials: "same-origin",
+  });
+
+  const data = (await response.json().catch(() => ({}))) as {
+    ok?: boolean;
+    url?: string;
+    message?: string;
+  };
+
+  if (!response.ok || !data.url) {
+    throw new Error(data.message ?? "Could not start checkout.");
+  }
+
+  window.location.assign(data.url);
+}

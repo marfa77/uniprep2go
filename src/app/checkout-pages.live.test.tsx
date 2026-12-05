@@ -23,17 +23,12 @@ function hrefs(html: string) {
   return [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
 }
 
-async function checkout(url: string) {
-  const response = await fetch(url, { redirect: "manual" });
-  return { status: response.status, location: response.headers.get("location") ?? "" };
-}
-
 afterEach(() => {
   delete process.env.CATALOG_KEY;
 });
 
 describe("live checkout pages", () => {
-  it("the Bank Pass button links to on-site Stripe checkout", async () => {
+  it("the Bank Pass button does not expose a crawlable GET checkout href", async () => {
     const stripeHref = "/api/stripe/checkout?kind=bank_pass&returnPath=%2Fmock-exams%2Fcfa-level-1-readiness-check%2Fcards";
     const html = renderToStaticMarkup(
       <BankPassWall
@@ -50,20 +45,16 @@ describe("live checkout pages", () => {
         useStripeCheckout
       />,
     );
-    const href = hrefs(html)
-      .find((value) => value.includes("/api/stripe/checkout"))
-      ?.replaceAll("&amp;", "&");
-    expect(href).toBe(stripeHref);
+    expect(hrefs(html).some((value) => value.includes("/api/stripe/checkout"))).toBe(false);
     expect(html).not.toContain(legacyCheckoutHost());
   });
 
-  it("the catalog key button on the deck page links to Stripe catalog checkout", async () => {
+  it("the catalog key button on the deck page avoids crawlable GET checkout hrefs", async () => {
     process.env.CATALOG_KEY = "on";
     const html = renderToStaticMarkup(
       await DeckPage({ params: Promise.resolve({ slug: "cfa-level-1-anki-deck" }) }),
     );
-    const href = hrefs(html).find((value) => value.includes("kind=catalog_key"));
-    expect(href).toBeTruthy();
+    expect(hrefs(html).some((value) => value.includes("kind=catalog_key"))).toBe(false);
     expect(html).not.toContain(legacyCheckoutHost());
   });
 });

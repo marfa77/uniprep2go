@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
+import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import { getMockRepairCheckoutCtaLabel, extractCheckoutPriceSuffix } from "@/lib/checkout-pricing";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import { trackMockEvent } from "./mock-analytics";
@@ -72,22 +74,39 @@ export function MockMidSessionCta({
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {linkedCheckout?.checkoutUrl ? (
-          <a
-            className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#18140f] px-4 text-xs font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f]"
-            href={linkedCheckout.checkoutUrl}
-            onClick={() => {
-              trackMockEvent({
-                name: "mock_deck_cta_click",
-                deckSlug,
-                mockSlug,
-                source: `mock:${mockSlug}:mid_session:checkout`,
-              });
-            }}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {checkoutLabel}
-          </a>
+          isInternalStripeCheckoutHref(linkedCheckout.checkoutUrl) ? (
+            <InternalStripeCheckoutCta
+              checkoutPath={linkedCheckout.checkoutUrl}
+              className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#18140f] px-4 text-xs font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f]"
+              onActivate={() => {
+                trackMockEvent({
+                  name: "mock_deck_cta_click",
+                  deckSlug,
+                  mockSlug,
+                  source: `mock:${mockSlug}:mid_session:checkout`,
+                });
+              }}
+            >
+              {checkoutLabel}
+            </InternalStripeCheckoutCta>
+          ) : (
+            <a
+              className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#18140f] px-4 text-xs font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f]"
+              href={linkedCheckout.checkoutUrl}
+              onClick={() => {
+                trackMockEvent({
+                  name: "mock_deck_cta_click",
+                  deckSlug,
+                  mockSlug,
+                  source: `mock:${mockSlug}:mid_session:checkout`,
+                });
+              }}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {checkoutLabel}
+            </a>
+          )
         ) : (
           <Link
             className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#18140f] px-4 text-xs font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f]"

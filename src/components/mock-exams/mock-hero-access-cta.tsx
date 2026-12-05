@@ -5,7 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
 import type { PublicLinkedDeckRef } from "@/lib/public-buyer-wire";
 import { hasShortFreeDiagnostic, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
-import { mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
+import { deckCheckoutButtonLabel, mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import {
   PRODUCT_ACCESS_REFRESH_EVENT,
   fetchClientProductAccess,
@@ -100,14 +101,9 @@ export function MockHeroAccessCta({
         </a>
         {actions.showCarousel && paywallEnabled && !mockPassActive ? (
           <>
-            <a
-              className={btnSecondary}
-              href={mockPassCheckoutUrl}
-              rel={useStripeCheckout ? undefined : "noopener noreferrer"}
-              target={useStripeCheckout ? undefined : "_blank"}
-            >
+            <InternalStripeCheckoutCta checkoutPath={mockPassCheckoutUrl} className={btnSecondary}>
               {mockPassCheckoutButtonLabel}
-            </a>
+            </InternalStripeCheckoutCta>
             <Link
               className="text-center text-sm font-medium text-[#1f3a5f] underline decoration-[#1f3a5f]/30 underline-offset-4 sm:self-center"
               href={`/mock-exams/${config.slug}/cards`}
@@ -121,17 +117,12 @@ export function MockHeroAccessCta({
           </Link>
         ) : actions.showDeckCheckout && linkedCheckout ? (
           <Link className={btnSecondary} href={`/decks/${linkedCheckout.deckSlug}`}>
-            {deckPriceLabel ? `Get the deck — ${deckPriceLabel}` : "Get the deck"}
+            {deckCheckoutButtonLabel(deckPriceLabel ?? "")}
           </Link>
         ) : actions.showMockPassCheckout && !mockPassActive ? (
-          <a
-            className={btnSecondary}
-            href={mockPassCheckoutUrl}
-            rel={useStripeCheckout ? undefined : "noopener noreferrer"}
-            target={useStripeCheckout ? undefined : "_blank"}
-          >
+          <InternalStripeCheckoutCta checkoutPath={mockPassCheckoutUrl} className={btnSecondary}>
             {mockPassCheckoutButtonLabel}
-          </a>
+          </InternalStripeCheckoutCta>
         ) : actions.showWaitlist && linkedDeck ? (
           <Link
             className={btnSecondary}

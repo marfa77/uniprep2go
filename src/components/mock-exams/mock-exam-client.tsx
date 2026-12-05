@@ -8,6 +8,7 @@ import {
   decideMockStart,
   isUnlimitedMockPassBalance,
 } from "@/lib/mock-exams/mock-pass-buyer";
+import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import { fetchClientProductAccess, notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
@@ -876,9 +877,12 @@ export function MockExamClient({
                   </Link>
                 ) : null}
                 {paywallEnabled && mockPassCheckoutUrl && startDecision === "paywall" ? (
-                  <a className={deckButtonClass(false)} href={mockPassCheckoutUrl}>
+                  <InternalStripeCheckoutCta
+                    checkoutPath={mockPassCheckoutUrl}
+                    className={deckButtonClass(false)}
+                  >
                     {mockPassCheckoutButtonLabel}
-                  </a>
+                  </InternalStripeCheckoutCta>
                 ) : null}
               </div>
               {lengthAlternate ? (

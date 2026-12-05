@@ -7,7 +7,13 @@ export const bankPassCheckoutButtonLabel = `Get Bank Pass — $${BANK_PASS_PRICE
 /** Primary deck buy button on money pages (Stripe catalog). */
 export function deckCheckoutButtonLabel(priceLabel: string): string {
   const trimmed = priceLabel.trim();
-  return trimmed ? `Get the deck — ${trimmed}` : "Get the deck";
+  if (!trimmed) return "Get Deck";
+  return `Get Deck — ${trimmed} · lifetime`;
+}
+
+/** Site chrome / header CTA when price is a compact USD string like $23. */
+export function headerDeckCtaLabel(compactPrice: string): string {
+  return `Get Deck — ${compactPrice} · lifetime`;
 }
 
 export const oneTimeLifetimeAccessNote = "One-time payment, lifetime access.";

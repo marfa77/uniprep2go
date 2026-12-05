@@ -62,6 +62,7 @@ import {
 } from "@/lib/decks";
 import { withCatalogProductPrices } from "@/lib/catalog-price";
 import { formatCompactUsdAmount, formatDeckPriceLabel, getDeckCheckoutCtaLabel, getPricedDeckBySlug } from "@/lib/checkout-pricing";
+import { headerDeckCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import {
   buildDeckSeoDescription,
   buildDeckSeoHeadline,
@@ -303,7 +304,7 @@ export default async function DeckPage({
           availableDeck && !availableDeck.pricePending && availableDeck.price.amount > 0
             ? {
                 href: `/decks/${deck.slug}`,
-                label: `Get Deck — ${formatCompactUsdAmount(availableDeck.price.amount)}`,
+                label: headerDeckCtaLabel(formatCompactUsdAmount(availableDeck.price.amount)),
               }
             : { href: `/decks/${deck.slug}`, label: "View this deck" }
         }
