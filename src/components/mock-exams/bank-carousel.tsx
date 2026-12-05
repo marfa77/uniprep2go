@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
+import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import { BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass-buyer";
 import { bankPassCheckoutButtonLabel, oneTimeLifetimeAccessNote } from "@/lib/mock-exams/checkout-cta-labels";
 import { notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
@@ -189,10 +191,10 @@ export function BankPassWall({
       {deckForSale ? (
         <p className="mt-2 text-sm leading-6 text-[#5f5749]">The Anki file stays a separate purchase.</p>
       ) : null}
-      <a
+      <InternalStripeCheckoutCta
+        checkoutPath={checkoutHref}
         className={`${navyBtn} mt-6 w-full`}
-        href={checkoutHref}
-        onClick={() =>
+        onActivate={() =>
           trackMockEvent({
             name: "bank_pass_checkout_click",
             deckSlug,
@@ -201,11 +203,9 @@ export function BankPassWall({
             destinationUrl: checkoutHref,
           })
         }
-        rel={undefined}
-        target={undefined}
       >
         {bankPassCheckoutButtonLabel}
-      </a>
+      </InternalStripeCheckoutCta>
       <p className="mt-3 text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
       <div className="mt-4">
         <ActivationKeyCollapsible id="bank-pass-key-wrap">
@@ -497,14 +497,24 @@ export function BankCarousel({
             ) : (
               <>
                 {" · "}
-                <a
-                  className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
-                  href={bankPassCheckoutUrl}
-                  rel={useStripeCheckout ? undefined : "noopener noreferrer"}
-                  target={useStripeCheckout ? undefined : "_blank"}
-                >
-                  {bankPassCheckoutButtonLabel}
-                </a>
+                {isInternalStripeCheckoutHref(bankPassCheckoutUrl) ? (
+                  <InternalStripeCheckoutCta
+                    checkoutPath={bankPassCheckoutUrl}
+                    className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
+                    variant="inline-link"
+                  >
+                    {bankPassCheckoutButtonLabel}
+                  </InternalStripeCheckoutCta>
+                ) : (
+                  <a
+                    className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
+                    href={bankPassCheckoutUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {bankPassCheckoutButtonLabel}
+                  </a>
+                )}
               </>
             )
           ) : null}
@@ -526,14 +536,24 @@ export function BankCarousel({
         ) : (
           <p className="mt-3 hidden max-w-xl text-base leading-7 text-[#4f493e] sm:block">
             {bankSize} questions across every topic in this exam.{" "}
-            <a
-              className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
-              href={bankPassCheckoutUrl}
-              rel={useStripeCheckout ? undefined : "noopener noreferrer"}
-              target={useStripeCheckout ? undefined : "_blank"}
-            >
-              {bankPassCheckoutButtonLabel}
-            </a>
+            {isInternalStripeCheckoutHref(bankPassCheckoutUrl) ? (
+              <InternalStripeCheckoutCta
+                checkoutPath={bankPassCheckoutUrl}
+                className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
+                variant="inline-link"
+              >
+                {bankPassCheckoutButtonLabel}
+              </InternalStripeCheckoutCta>
+            ) : (
+              <a
+                className="font-medium text-[#1F3A5F] underline decoration-[#1F3A5F]/30 underline-offset-4"
+                href={bankPassCheckoutUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {bankPassCheckoutButtonLabel}
+              </a>
+            )}
             {deckForSale ? " The Anki file is a separate purchase." : ""}
           </p>
         )

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { bankPassCheckoutButtonLabel, mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import type { ResultUpsell } from "@/lib/mock-exams/result-upsell";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import { trackMockEvent } from "./mock-analytics";
@@ -71,23 +73,29 @@ export function MockResultUpsell({
 
   function MockCta({ className }: { className: string }) {
     if (mockPassCheckoutUrl) {
+      const onActivate = () => {
+        trackMockEvent({
+          name: "mock_pass_checkout_click",
+          deckSlug,
+          mockSlug,
+          source: `mock_result:${mockSlug}:upsell:mock_pass`,
+          destinationUrl: mockPassCheckoutUrl,
+        });
+        onMockCta();
+      };
+      if (isInternalStripeCheckoutHref(mockPassCheckoutUrl)) {
+        return (
+          <InternalStripeCheckoutCta
+            checkoutPath={mockPassCheckoutUrl}
+            className={className}
+            onActivate={onActivate}
+          >
+            {mockPassCheckoutButtonLabel}
+          </InternalStripeCheckoutCta>
+        );
+      }
       return (
-        <a
-          className={className}
-          href={mockPassCheckoutUrl}
-          onClick={() => {
-            trackMockEvent({
-              name: "mock_pass_checkout_click",
-              deckSlug,
-              mockSlug,
-              source: `mock_result:${mockSlug}:upsell:mock_pass`,
-              destinationUrl: mockPassCheckoutUrl,
-            });
-            onMockCta();
-          }}
-          rel="noopener"
-          target="_blank"
-        >
+        <a className={className} href={mockPassCheckoutUrl} onClick={onActivate} rel="noopener" target="_blank">
           {mockPassCheckoutButtonLabel}
         </a>
       );

@@ -12,6 +12,7 @@ import {
   resolveAttributionReferrer,
 } from "@/lib/traffic-attribution";
 import { CHECKOUT_MIN_ACTION_MS, shouldSendCheckoutEvent } from "@/lib/checkout-guard";
+import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import { getOrCreateVisitorId } from "@/lib/visitor-id";
 
@@ -209,6 +210,20 @@ export function TrackedCheckoutLink({
   source: string;
 }>) {
   const stripeInternal = isInternalStripeCheckoutHref(href);
+  if (stripeInternal) {
+    return (
+      <InternalStripeCheckoutCta
+        checkoutPath={href}
+        className={className}
+        onActivate={() => {
+          trackFunnelEvent({ name: "checkout_intent", deckSlug, source });
+          trackFunnelEvent({ name: "checkout_click", deckSlug, source, destinationUrl: href });
+        }}
+      >
+        {children}
+      </InternalStripeCheckoutCta>
+    );
+  }
   return (
     <a
       className={className}
@@ -217,8 +232,8 @@ export function TrackedCheckoutLink({
         trackFunnelEvent({ name: "checkout_intent", deckSlug, source });
         trackFunnelEvent({ name: "checkout_click", deckSlug, source, destinationUrl: href });
       }}
-      rel={stripeInternal ? undefined : "noopener noreferrer"}
-      target={stripeInternal ? undefined : "_blank"}
+      rel="noopener noreferrer"
+      target="_blank"
     >
       {children}
     </a>

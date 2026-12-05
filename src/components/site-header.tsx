@@ -3,6 +3,7 @@ import { MobileSiteNav } from "@/components/mobile-site-nav";
 import { SiteAccessBadges } from "@/components/site-access-badges";
 import { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled } from "@/lib/catalog-key";
 import { btnFocus, btnLinkNav, btnPrimarySm, cx } from "@/lib/ui-button-classes";
+import { headerDeckCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import { siteConfig } from "@/lib/site";
 
 const headerLinks = [
@@ -21,7 +22,7 @@ function defaultHeaderCta(): SiteHeaderCta {
   const amount = isCatalogKeyEnabled() ? CATALOG_KEY_PRICE_USD : 19;
   return {
     href: "/decks/cfa-level-1-anki-deck",
-    label: `Get Deck — $${amount}`,
+    label: headerDeckCtaLabel(`$${amount}`),
   };
 }
 

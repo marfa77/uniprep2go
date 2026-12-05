@@ -1,87 +1,44 @@
 import { NextResponse } from "next/server";
 import { isStripePayments } from "@/lib/payments-provider";
+import { applyStripeApiRobotsHeaders, stripeApiJson } from "@/lib/stripe/api-robots";
 import { resolveRequestOrigin } from "@/lib/stripe/checkout-origin";
 import { isStripeConfigured, type StripeCheckoutKind } from "@/lib/stripe/config";
 import { createStripeCheckoutSession } from "@/lib/stripe/create-checkout";
 import { parseCheckoutKind } from "@/lib/stripe/fulfillment";
 import {
+  parseStripeCheckoutStartPath,
+  stripeCheckoutFallbackPath,
+} from "@/lib/stripe/parse-checkout-start";
+import {
   STRIPE_PENDING_CHECKOUT_SESSION_COOKIE,
   STRIPE_PENDING_CHECKOUT_SESSION_MAX_AGE,
 } from "@/lib/stripe/session-cookie";
 
-const pendingCookieOptions = {
-  httpOnly: true,
-  sameSite: "lax" as const,
-  secure: process.env.NODE_ENV === "production",
-  path: "/",
-  maxAge: STRIPE_PENDING_CHECKOUT_SESSION_MAX_AGE,
-};
-
-function redirectToCheckout(sessionUrl: string, sessionId: string) {
-  const response = NextResponse.redirect(sessionUrl, 303);
-  try {
-    response.cookies.set(STRIPE_PENDING_CHECKOUT_SESSION_COOKIE, sessionId, pendingCookieOptions);
-  } catch (error) {
-    console.warn("[stripe/checkout] could not set pending session cookie", error);
-  }
-  return response;
-}
-
 export const dynamic = "force-dynamic";
 
 function badRequest(message: string) {
-  return Response.json({ ok: false, message }, { status: 400 });
+  return stripeApiJson({ ok: false, message }, { status: 400 });
 }
 
-/** GET redirects the browser to Stripe Checkout (linked from deck/mock CTAs). */
+/** GET must not create Stripe sessions (crawlers were opening ~140/day). Send users back to the product page. */
 export async function GET(request: Request) {
-  if (!isStripePayments()) {
-    return Response.json({ ok: false, message: "Stripe checkout is not enabled." }, { status: 404 });
-  }
-  if (!isStripeConfigured()) {
-    return Response.json({ ok: false, message: "Stripe is not configured." }, { status: 503 });
-  }
-
   const url = new URL(request.url);
-  const kind = parseCheckoutKind(url.searchParams.get("kind"));
-  if (!kind) {
-    return badRequest("Missing or invalid checkout kind.");
-  }
+  const parsed = parseStripeCheckoutStartPath(`${url.pathname}${url.search}`);
+  const fallbackPath = parsed ? stripeCheckoutFallbackPath(parsed) : "/mock-exams";
 
-  const deckSlug = url.searchParams.get("deckSlug")?.trim() || undefined;
-  const returnPath = url.searchParams.get("returnPath")?.trim() || undefined;
-  const customerEmail = url.searchParams.get("email")?.trim() || undefined;
-
-  if ((kind === "deck" || kind === "catalog_key") && !deckSlug) {
-    return badRequest("deckSlug is required for deck checkout.");
-  }
-
-  try {
-    const checkoutOrigin = resolveRequestOrigin(request);
-    const session = await createStripeCheckoutSession({
-      kind: kind as StripeCheckoutKind,
-      deckSlug,
-      returnPath,
-      customerEmail,
-      checkoutOrigin,
-    });
-    if (!session.url) {
-      return Response.json({ ok: false, message: "Stripe did not return a checkout URL." }, { status: 502 });
-    }
-    return redirectToCheckout(session.url, session.id);
-  } catch (error) {
-    console.error("[stripe/checkout] create failed", error);
-    return Response.json({ ok: false, message: "Could not start checkout." }, { status: 500 });
-  }
+  const origin = resolveRequestOrigin(request);
+  const redirect = NextResponse.redirect(new URL(fallbackPath, origin), 303);
+  applyStripeApiRobotsHeaders(redirect.headers);
+  return redirect;
 }
 
-/** POST returns JSON { url } for programmatic starts. */
+/** POST creates a Checkout session after a real click (JSON body from the site UI). */
 export async function POST(request: Request) {
   if (!isStripePayments()) {
-    return Response.json({ ok: false, message: "Stripe checkout is not enabled." }, { status: 404 });
+    return stripeApiJson({ ok: false, message: "Stripe checkout is not enabled." }, { status: 404 });
   }
   if (!isStripeConfigured()) {
-    return Response.json({ ok: false, message: "Stripe is not configured." }, { status: 503 });
+    return stripeApiJson({ ok: false, message: "Stripe is not configured." }, { status: 503 });
   }
 
   const body = (await request.json().catch(() => ({}))) as {
@@ -110,7 +67,11 @@ export async function POST(request: Request) {
       customerEmail,
       checkoutOrigin,
     });
-    const json = Response.json({ ok: true, url: session.url, sessionId: session.id });
+    if (!session.url) {
+      return stripeApiJson({ ok: false, message: "Stripe did not return a checkout URL." }, { status: 502 });
+    }
+
+    const json = stripeApiJson({ ok: true, url: session.url, sessionId: session.id });
     try {
       json.headers.append(
         "Set-Cookie",
@@ -122,6 +83,6 @@ export async function POST(request: Request) {
     return json;
   } catch (error) {
     console.error("[stripe/checkout] post failed", error);
-    return Response.json({ ok: false, message: "Could not start checkout." }, { status: 500 });
+    return stripeApiJson({ ok: false, message: "Could not start checkout." }, { status: 500 });
   }
 }

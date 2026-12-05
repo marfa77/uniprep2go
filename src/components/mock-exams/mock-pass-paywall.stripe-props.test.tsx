@@ -3,10 +3,14 @@ import { describe, expect, it } from "vitest";
 import { legacyCheckoutHost } from "@/lib/test-forbidden-checkout-host";
 import { MockPassPaywall } from "./mock-pass-paywall";
 
+function hrefs(html: string) {
+  return [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+}
+
 const noop = () => undefined;
 
 describe("MockPassPaywall server props", () => {
-  it("renders stripe checkout href when server passes stripe links", () => {
+  it("uses a POST checkout button instead of a crawlable stripe href", () => {
     const stripeUrl =
       "/api/stripe/checkout?kind=mock_pass&returnPath=%2Fmock-exams%2Fcfa-level-1-readiness-check";
     const html = renderToStaticMarkup(
@@ -22,7 +26,7 @@ describe("MockPassPaywall server props", () => {
         useStripeCheckout
       />,
     );
-    expect(html).toContain("/api/stripe/checkout?kind=mock_pass");
+    expect(hrefs(html).some((value) => value.includes("/api/stripe/checkout"))).toBe(false);
     expect(html).not.toContain(legacyCheckoutHost());
     expect(html).toContain("Have a key?");
     expect(html).toContain("Get Mock Pass — $19 · lifetime");

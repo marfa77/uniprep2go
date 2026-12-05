@@ -5,6 +5,7 @@ import {
   FUNNEL_EXCLUDE_QUERY,
   FUNNEL_INCLUDE_QUERY,
 } from "./lib/funnel-exclude";
+import { STRIPE_API_X_ROBOTS } from "./lib/stripe/api-robots";
 import { siteConfig } from "./lib/site";
 
 const EXCLUDE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365 * 5;
@@ -26,6 +27,10 @@ export function middleware(request: NextRequest) {
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+
+  if (request.nextUrl.pathname.startsWith("/api/stripe/")) {
+    response.headers.set("X-Robots-Tag", STRIPE_API_X_ROBOTS);
+  }
 
   if (search.includes(FUNNEL_INCLUDE_QUERY)) {
     response.cookies.delete(FUNNEL_EXCLUDE_COOKIE);

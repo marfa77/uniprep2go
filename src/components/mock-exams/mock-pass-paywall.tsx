@@ -11,6 +11,8 @@ import type { FreeAttemptRecord } from "@/lib/mock-exams/free-attempt";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "@/lib/mock-exams/free-diagnostic";
 import { mockSessionModeLabel } from "@/lib/mock-exams/session-mode";
 import { trackMockEvent } from "./mock-analytics";
+import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
+import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import { MockPassKeyForm } from "./mock-pass-key-form";
 
 export { MockPassKeyForm } from "./mock-pass-key-form";
@@ -107,23 +109,41 @@ export function MockPassPaywall({
       </div>
 
       <div className="space-y-3">
-        <a
-          className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-[#18140f] px-5 py-3 text-base font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
-          href={mockPassCheckoutUrl}
-          rel={undefined}
-          target={undefined}
-          onClick={() =>
-            trackMockEvent({
-              name: "mock_pass_checkout_click",
-              deckSlug,
-              mockSlug,
-              source: `mock:${mockSlug}:pass:checkout:${placement}`,
-              destinationUrl: mockPassCheckoutUrl,
-            })
-          }
-        >
-          {mockPassCheckoutButtonLabel}
-        </a>
+        {isInternalStripeCheckoutHref(mockPassCheckoutUrl) ? (
+          <InternalStripeCheckoutCta
+            checkoutPath={mockPassCheckoutUrl}
+            className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-[#18140f] px-5 py-3 text-base font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
+            onActivate={() =>
+              trackMockEvent({
+                name: "mock_pass_checkout_click",
+                deckSlug,
+                mockSlug,
+                source: `mock:${mockSlug}:pass:checkout:${placement}`,
+                destinationUrl: mockPassCheckoutUrl,
+              })
+            }
+          >
+            {mockPassCheckoutButtonLabel}
+          </InternalStripeCheckoutCta>
+        ) : (
+          <a
+            className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-[#18140f] px-5 py-3 text-base font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
+            href={mockPassCheckoutUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+            onClick={() =>
+              trackMockEvent({
+                name: "mock_pass_checkout_click",
+                deckSlug,
+                mockSlug,
+                source: `mock:${mockSlug}:pass:checkout:${placement}`,
+                destinationUrl: mockPassCheckoutUrl,
+              })
+            }
+          >
+            {mockPassCheckoutButtonLabel}
+          </a>
+        )}
 
         <p className="text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
         <MockPassKeyForm
@@ -149,12 +169,13 @@ export function MockPassPaywall({
         ) : null}
 
         {deckOffer ? (
-          <a
+          <InternalStripeCheckoutCta
+            checkoutPath={deckOffer.href}
             className="block text-center text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 hover:text-[#18140f]"
-            href={deckOffer.href}
+            variant="inline-link"
           >
             {deckOffer.label}
-          </a>
+          </InternalStripeCheckoutCta>
         ) : null}
       </div>
     </section>
