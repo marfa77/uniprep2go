@@ -5,8 +5,12 @@ import { useCallback, useEffect, useState } from "react";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
 import type { PublicLinkedDeckRef } from "@/lib/public-buyer-wire";
 import { hasShortFreeDiagnostic, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
-import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
-import { deckCheckoutButtonLabel, mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import {
+  ExamPassCheckoutCta,
+  examPassAccessLabel,
+  type ExamPassAccessUi,
+} from "@/components/checkout/exam-pass-access-cta";
+import { deckCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import {
   PRODUCT_ACCESS_REFRESH_EVENT,
   fetchClientProductAccess,
@@ -63,11 +67,15 @@ export function MockHeroAccessCta({
     mockPassGranted: 0,
     mockPassHasSession: false,
     bankPassUnlocked: false,
+    examPassUnlocked: false,
+    skuFullyOwned: false,
+    showExamPassCheckout: true,
+    partialLegacyNote: null,
   });
 
   const refresh = useCallback(async () => {
-    setAccess(await fetchClientProductAccess(true));
-  }, []);
+    setAccess(await fetchClientProductAccess(paywallEnabled, config.slug));
+  }, [config.slug, paywallEnabled]);
 
   useEffect(() => {
     void refresh();
@@ -82,9 +90,13 @@ export function MockHeroAccessCta({
       (access.mockPassHasSession && isUnlimitedMockPassBalance(access.mockPassGranted)));
 
   const freeCount = resolveFreeQuestionCount(config);
-  const valueLine = unlimited
-    ? "Unlimited access active"
-    : `Free ${freeCount}-question diagnostic · full topic report`;
+  const accessUi: ExamPassAccessUi = { examPassActive: access.examPassUnlocked };
+  const activeLabel = examPassAccessLabel(accessUi);
+  const valueLine = activeLabel
+    ? `${activeLabel} — start a full mock or flip the bank`
+    : unlimited
+      ? "Unlimited access active"
+      : `Free ${freeCount}-question diagnostic · full topic report`;
 
   const primaryLabel = unlimited
     ? `Start full ${config.questionCount}-question mock`
@@ -99,11 +111,13 @@ export function MockHeroAccessCta({
         <a className={btnPrimary} href="#start-mock">
           {primaryLabel}
         </a>
-        {actions.showCarousel && paywallEnabled && !mockPassActive ? (
+        {actions.showCarousel && paywallEnabled && !access.examPassUnlocked ? (
           <>
-            <InternalStripeCheckoutCta checkoutPath={mockPassCheckoutUrl} className={btnSecondary}>
-              {mockPassCheckoutButtonLabel}
-            </InternalStripeCheckoutCta>
+            <ExamPassCheckoutCta
+              access={accessUi}
+              checkoutPath={mockPassCheckoutUrl}
+              className={btnSecondary}
+            />
             <Link
               className="text-center text-sm font-medium text-[#1f3a5f] underline decoration-[#1f3a5f]/30 underline-offset-4 sm:self-center"
               href={`/mock-exams/${config.slug}/cards`}
@@ -119,10 +133,12 @@ export function MockHeroAccessCta({
           <Link className={btnSecondary} href={`/decks/${linkedCheckout.deckSlug}`}>
             {deckCheckoutButtonLabel(deckPriceLabel ?? "")}
           </Link>
-        ) : actions.showMockPassCheckout && !mockPassActive ? (
-          <InternalStripeCheckoutCta checkoutPath={mockPassCheckoutUrl} className={btnSecondary}>
-            {mockPassCheckoutButtonLabel}
-          </InternalStripeCheckoutCta>
+        ) : actions.showMockPassCheckout && !access.examPassUnlocked ? (
+          <ExamPassCheckoutCta
+            access={accessUi}
+            checkoutPath={mockPassCheckoutUrl}
+            className={btnSecondary}
+          />
         ) : actions.showWaitlist && linkedDeck ? (
           <Link
             className={btnSecondary}

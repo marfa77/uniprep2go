@@ -94,17 +94,20 @@ import { finalize, fitMetaDescription, leafPageTitle, mockExamRobots, shouldInde
 import { absoluteUrl } from "@/lib/site";
 import {
   FLANDERS_MO_CHECKOUT_CURRENCY_NOTE,
+  FLANDERS_MO_DECK_SLUG,
   FLANDERS_MO_EN_HERO_LINE,
-  FLANDERS_MO_HERO_PASS_LINE,
   FLANDERS_MO_LANGUAGE_NOTE,
   FLANDERS_MO_INTEGRATION_LABEL,
   FLANDERS_MO_MOCK_EYEBROW,
-  FLANDERS_MO_MOCK_PASS_INCLUDES,
   FLANDERS_MO_NL_HERO_LINE,
   FLANDERS_MO_TRUST_STRIP,
   FLANDERS_MO_UNOFFICIAL_NOTE,
+  buildFlandersMoHeroPassLine,
+  buildFlandersMoMockPassIncludes,
   isFlandersMoMockSlug,
 } from "@/lib/flanders-mo-purchase-path";
+import { resolveDeckCardCount } from "@/lib/deck-card-count";
+import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 
 export const revalidate = 3600;
 
@@ -193,7 +196,23 @@ export default async function MockExamPage({
     notFound();
   }
 
-  const mockCheckoutLinks = deepScrubBuyerPayload(resolveMockExamCheckoutLinks(slug));
+  const examSkuAccess = await snapshotExamSkuAccess(slug);
+  const mockCheckoutLinks = deepScrubBuyerPayload({
+    ...resolveMockExamCheckoutLinks(slug),
+    skuFullyOwned: examSkuAccess.examPassActive,
+  });
+  const flandersDeckCardCount =
+    resolveDeckCardCount(FLANDERS_MO_DECK_SLUG) ?? config.ankiDeckCardCount ?? null;
+  const flandersHeroPassLine = isFlandersMoMockSlug(config.slug)
+    ? buildFlandersMoHeroPassLine({
+        questionCount: config.questionCount,
+        durationMinutes: config.durationMinutes,
+        deckCardCount: flandersDeckCardCount ?? 0,
+      })
+    : null;
+  const flandersMockPassIncludes = isFlandersMoMockSlug(config.slug)
+    ? buildFlandersMoMockPassIncludes(config.questionCount)
+    : null;
   const accessState = deepScrubBuyerPayload(getMockAccessState(slug));
   const clientConfig = deepScrubBuyerPayload(config);
   const questions = await getLiveQuestionBank(slug);
@@ -339,20 +358,19 @@ export default async function MockExamPage({
         ) : null}
         {showHeroAccessCta ? (
           <MockHeroAccessCta
+            {...mockCheckoutLinks}
             config={clientConfig}
             deckPriceLabel={linkedDeckPriceLabel}
             hasQuestionBank={questions.length > 0}
             linkedCheckout={heroDeckHidden ? null : linkedCheckout}
             linkedDeck={heroDeckHidden ? undefined : linkedDeck}
-            mockPassCheckoutUrl={mockCheckoutLinks.mockPassCheckoutUrl}
             paywallEnabled={isMockPaywallEnabled()}
-            useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
           />
         ) : null}
         {isFlandersMoMockSlug(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
-            <p className="text-sm leading-6 text-[#4f493e]">{FLANDERS_MO_HERO_PASS_LINE}</p>
-            <p className="text-sm leading-6 text-[#5f5749]">{FLANDERS_MO_MOCK_PASS_INCLUDES}</p>
+            <p className="text-sm leading-6 text-[#4f493e]">{flandersHeroPassLine}</p>
+            <p className="text-sm leading-6 text-[#5f5749]">{flandersMockPassIncludes}</p>
             <p className="text-sm leading-6 text-[#5f5749]">
               {FLANDERS_MO_CHECKOUT_CURRENCY_NOTE} {FLANDERS_MO_UNOFFICIAL_NOTE}{" "}
               <a
@@ -393,10 +411,9 @@ export default async function MockExamPage({
         {/* Start CTA above enrichment — conversion bottleneck is view→start, not SEO depth. */}
         {accessState ? (
           <MockExamClientLoader
+            {...mockCheckoutLinks}
             accessState={accessState}
             config={clientConfig}
-            mockPassCheckoutUrl={mockCheckoutLinks.mockPassCheckoutUrl}
-            useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
             paywallEnabled={isMockPaywallEnabled()}
             linkedCheckout={linkedCheckout}
             linkedDeckShortName={linkedDeck?.shortName}

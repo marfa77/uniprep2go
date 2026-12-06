@@ -104,8 +104,52 @@ export function publicSiteCheckoutFooterLine(): string {
 }
 
 /** Scrub legacy third-party checkout phrasing in exported copy (not titles). */
+/** Remove public $19 / $23 product offers (Exam Pass is $25 per SKU). Keeps exam fees like $19,200. */
+export function scrubLegacyPublicOfferPrices(text: string): string {
+  if (!text) return text;
+  const p = String(PUBLIC_EXAM_PASS_PRICE_USD);
+  let out = text;
+  out = out.replace(/\bMock Pass \$19\b/gi, `Exam Pass $${p}`);
+  out = out.replace(/\bBank Pass \$19\b/gi, `Exam Pass $${p}`);
+  out = out.replace(/\*\*\$23\*\*/g, `**$${p} Exam Pass**`);
+  out = out.replace(/\*\*\$19\*\*/g, `**$${p} Exam Pass**`);
+  out = out.replace(/\$23 \/ (\d[\d,]*)/g, `$${p} Exam Pass · $1`);
+  out = out.replace(/\$19 \/ (\d[\d,]*)/g, `$${p} Exam Pass · $1`);
+  out = out.replace(/\bAnki deck is \$23\b/gi, `Exam Pass is $${p} (includes Anki)`);
+  out = out.replace(/\bThe (\d+-card )?Anki deck is \$23\b/gi, `Exam Pass is $${p} (includes the Anki deck)`);
+  out = out.replace(/(\d+-card [^($\n]+)\(\$19\)/gi, `$1(Exam Pass $${p})`);
+  out = out.replace(/(\d+-card [^($\n]+)\(\$23\)/gi, `$1(Exam Pass $${p})`);
+  out = out.replace(/\bfor \$23\b/gi, `for $${p} Exam Pass`);
+  out = out.replace(/\bfor \$19\b/gi, `for $${p} Exam Pass`);
+  out = out.replace(/\bdeck \(\$23\)/gi, `Exam Pass ($${p})`);
+  out = out.replace(/\bdeck \(\$19\)/gi, `Exam Pass ($${p})`);
+  out = out.replace(/\$23 catalog key/gi, `$${p} catalog key`);
+  out = out.replace(/\$19 unlimited Mock Pass/gi, `Exam Pass $${p}`);
+  out = out.replace(/\bmore mock attempts via the \$19/gi, `more mock attempts via the $${p} Exam Pass`);
+  out = out.replace(/\[(\d+-card [^\]]+)\]\(\$19\)/gi, `[$1](Exam Pass $${p})`);
+  out = out.replace(/\[(\d+-card [^\]]+)\]\(\$23\)/gi, `[$1](Exam Pass $${p})`);
+  out = out.replace(/\bAnki \(\$19\)/gi, `Exam Pass ($${p})`);
+  out = out.replace(/\bAnki \(\$23\)/gi, `Exam Pass ($${p})`);
+  out = out.replace(/\bthe Anki \(\$19\)/gi, `the Exam Pass ($${p})`);
+  out = out.replace(/\bthe Anki \(\$23\)/gi, `the Exam Pass ($${p})`);
+  out = out.replace(/\bBuying the Anki \(\$19\)/gi, `Buying the Exam Pass ($${p})`);
+  out = out.replace(/\bBuying the Anki \(\$23\)/gi, `Buying the Exam Pass ($${p})`);
+  out = out.replace(/\bAnki deck \(\$19\)/gi, `Exam Pass ($${p})`);
+  out = out.replace(/\bAnki deck \(\$23\)/gi, `Exam Pass ($${p})`);
+  out = out.replace(/ \(\$19\)(?![,\d])/g, ` (Exam Pass $${p})`);
+  out = out.replace(/ \(\$23\)(?![,\d])/g, ` (Exam Pass $${p})`);
+  out = out.replace(/\$19 USD/g, `$${p} USD Exam Pass`);
+  out = out.replace(/\$23 USD/g, `$${p} USD Exam Pass`);
+  out = out.replace(/\b19 USD\b/g, `${p} USD Exam Pass`);
+  out = out.replace(/\b23 USD\b/g, `${p} USD Exam Pass`);
+  out = out.replace(/formula sheet \(\$19,/gi, `formula sheet (Exam Pass $${p},`);
+  out = out.replace(/typically \$23\)/gi, `typically Exam Pass $${p})`);
+  return out;
+}
+
 export function scrubLegacyBuyCopy(text: string): string {
-  return text
+  return scrubLegacyPublicOfferPrices(
+    text
     .replace(/\bthrough Gumroad\b/gi, "via Stripe checkout on uniprep2go.study")
     .replace(/\bon Gumroad\b/gi, "on uniprep2go.study")
     .replace(/\bGumroad checkout\b/gi, "Stripe checkout")
@@ -119,5 +163,6 @@ export function scrubLegacyBuyCopy(text: string): string {
     .replace(/\bMock Pass \$19\b/gi, `Exam Pass $${PUBLIC_EXAM_PASS_PRICE_USD}`)
     .replace(/\bBank Pass \$19\b/gi, `Exam Pass $${PUBLIC_EXAM_PASS_PRICE_USD}`)
     .replace(/\bUniPrep2Go Mock Pass\b/gi, "UniPrep2Go Exam Pass")
-    .replace(/\bUniPrep2Go Bank Pass\b/gi, "UniPrep2Go Exam Pass");
+    .replace(/\bUniPrep2Go Bank Pass\b/gi, "UniPrep2Go Exam Pass"),
+  );
 }

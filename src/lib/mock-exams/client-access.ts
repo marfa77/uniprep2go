@@ -9,6 +9,8 @@ export type ClientProductAccess = {
   bankPassUnlocked: boolean;
   examPassUnlocked: boolean;
   skuFullyOwned: boolean;
+  showExamPassCheckout: boolean;
+  partialLegacyNote: string | null;
 };
 
 export function mockPassIsActive(
@@ -79,7 +81,18 @@ export async function fetchClientProductAccess(
       .catch(() => null),
     examSlug
       ? fetch(`/api/exam-sku/access?examSlug=${encodeURIComponent(examSlug)}`, { cache: "no-store" })
-          .then(async (res) => (await res.json().catch(() => ({}))) as { skuFullyOwned?: boolean; examPassActive?: boolean })
+          .then(
+            async (res) =>
+              (await res.json().catch(() => ({}))) as {
+                skuFullyOwned?: boolean;
+                examPassActive?: boolean;
+                showExamPassCheckout?: boolean;
+                partialLegacyNote?: string | null;
+                mockUnlocked?: boolean;
+                bankUnlocked?: boolean;
+                deckPurchased?: boolean;
+              },
+          )
           .catch(() => null)
       : Promise.resolve(null),
   ]);
@@ -90,6 +103,9 @@ export async function fetchClientProductAccess(
     examAccess?.examPassActive ?? passResult?.examPassUnlocked ?? bankResult?.examPassUnlocked,
   );
 
+  const skuFullyOwned = examPassUnlocked;
+  const showExamPassCheckout = !examPassUnlocked;
+
   return {
     loaded: true,
     paywallEnabled: paywallEnabled && Boolean(passResult?.paywallEnabled ?? paywallEnabled),
@@ -98,6 +114,8 @@ export async function fetchClientProductAccess(
     mockPassHasSession: Boolean(passResult?.hasPass),
     bankPassUnlocked: Boolean(bankResult?.unlocked) || examPassUnlocked,
     examPassUnlocked,
-    skuFullyOwned: Boolean(examAccess?.skuFullyOwned),
+    skuFullyOwned,
+    showExamPassCheckout,
+    partialLegacyNote: null,
   };
 }

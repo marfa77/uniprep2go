@@ -1,18 +1,23 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
-import { MOCK_PASS_OFFER, MOCK_PASS_PRICE_USD } from "@/lib/mock-exams/mock-pass-buyer";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
 import {
-  mockPassCheckoutButtonLabel,
-  oneTimeLifetimeAccessNote,
-} from "@/lib/mock-exams/checkout-cta-labels";
+  EXAM_PASS_SCOPE_LINE,
+  EXAM_PASS_OFFER,
+} from "@/lib/mock-exams/exam-pass-buyer";
+import { oneTimeLifetimeAccessNote } from "@/lib/mock-exams/checkout-cta-labels";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import type { FreeAttemptRecord } from "@/lib/mock-exams/free-attempt";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "@/lib/mock-exams/free-diagnostic";
 import { mockSessionModeLabel } from "@/lib/mock-exams/session-mode";
 import { trackMockEvent } from "./mock-analytics";
-import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
-import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
+import {
+  ExamPassCheckoutCta,
+  examPassAccessLabel,
+  type ExamPassAccessUi,
+} from "@/components/checkout/exam-pass-access-cta";
+import { fetchClientProductAccess } from "@/lib/mock-exams/client-access";
 import { MockPassKeyForm } from "./mock-pass-key-form";
 
 export { MockPassKeyForm } from "./mock-pass-key-form";
@@ -63,6 +68,16 @@ export function MockPassPaywall({
   useStripeCheckout,
 }: MockPassPaywallProps) {
   const titleId = useId();
+  const [accessUi, setAccessUi] = useState<ExamPassAccessUi>({});
+
+  useEffect(() => {
+    void fetchClientProductAccess(Boolean(mockPassCheckoutUrl), mockSlug).then((access) => {
+      setAccessUi({ examPassActive: access.examPassUnlocked });
+    });
+  }, [mockPassCheckoutUrl, mockSlug]);
+
+  const activeLabel = examPassAccessLabel(accessUi);
+
   useEffect(() => {
     trackMockEvent({
       name: "mock_paywall_view",
@@ -85,17 +100,19 @@ export function MockPassPaywall({
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">Next step</p>
           <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#18140f]" id={titleId}>
             {passExhausted
-              ? `All attempts on your Mock Pass are used`
+              ? `All attempts on your pass are used`
               : `Your free ${freeQuestionCount} questions are used`}
           </h3>
           <p className="mt-2 text-sm leading-6 text-[#4f493e]">
             {passExhausted
-              ? `Paste the same key again to switch it to unlimited access, or get ${MOCK_PASS_OFFER}.`
-              : `Get the Mock Pass for the full ${
-                  questionCount ?? 60
-                }-question mock and unlimited retakes on this and every UniPrep2Go mock${
-                  freeAttemptLabel ? ` (your free start: ${freeAttemptLabel})` : ""
-                }.`}
+              ? `Paste the same activation key again to switch it to unlimited access, or get ${EXAM_PASS_OFFER} for this exam.`
+              : activeLabel
+                ? `${activeLabel} — start the full ${questionCount ?? 60}-question mock or flip the question bank.`
+                : `Get ${EXAM_PASS_OFFER} for the full ${
+                    questionCount ?? 60
+                  }-question mock, unlimited retakes, on-site flips, and the linked deck when included${
+                    freeAttemptLabel ? ` (your free start: ${freeAttemptLabel})` : ""
+                  }.`}
           </p>
         </div>
         {onClose ? (
@@ -111,8 +128,13 @@ export function MockPassPaywall({
       </div>
 
       <div className="space-y-3">
-        {isInternalStripeCheckoutHref(mockPassCheckoutUrl) ? (
-          <InternalStripeCheckoutCta
+        {activeLabel ? (
+          <p className="rounded-2xl border border-[#1f3a5f]/20 bg-[#fffaf0] px-4 py-3 text-sm font-medium text-[#1f3a5f]">
+            {activeLabel}
+          </p>
+        ) : (
+          <ExamPassCheckoutCta
+            access={accessUi}
             checkoutPath={mockPassCheckoutUrl}
             className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-[#18140f] px-5 py-3 text-base font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
             onActivate={() =>
@@ -124,33 +146,10 @@ export function MockPassPaywall({
                 destinationUrl: mockPassCheckoutUrl,
               })
             }
-          >
-            {mockPassCheckoutButtonLabel}
-          </InternalStripeCheckoutCta>
-        ) : (
-          <a
-            className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-[#18140f] px-5 py-3 text-base font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
-            href={mockPassCheckoutUrl}
-            rel="noopener noreferrer"
-            target="_blank"
-            onClick={() =>
-              trackMockEvent({
-                name: "mock_pass_checkout_click",
-                deckSlug,
-                mockSlug,
-                source: `mock:${mockSlug}:pass:checkout:${placement}`,
-                destinationUrl: mockPassCheckoutUrl,
-              })
-            }
-          >
-            {mockPassCheckoutButtonLabel}
-          </a>
+          />
         )}
 
-        <p className="text-sm leading-6 text-[#4f493e]">
-          Mock Pass: full-length timed mocks, unlimited retakes, and answer review after each attempt
-          on any UniPrep2Go mock.
-        </p>
+        <p className="text-sm leading-6 text-[#4f493e]">{EXAM_PASS_SCOPE_LINE}</p>
         <p className="text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
         <MockPassKeyForm
           deckSlug={deckSlug}
@@ -175,14 +174,13 @@ export function MockPassPaywall({
           </div>
         ) : null}
 
-        {deckOffer ? (
-          <InternalStripeCheckoutCta
-            checkoutPath={deckOffer.href}
+        {deckOffer && !activeLabel ? (
+          <Link
             className="block text-center text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 hover:text-[#18140f]"
-            variant="inline-link"
+            href={deckOffer.href}
           >
             {deckOffer.label}
-          </InternalStripeCheckoutCta>
+          </Link>
         ) : null}
       </div>
     </section>

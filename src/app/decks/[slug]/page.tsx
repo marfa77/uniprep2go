@@ -74,6 +74,8 @@ import {
 import { getDeckCoverUrl } from "@/lib/deck-media";
 import { buildDeckPageJsonLd } from "@/lib/product-jsonld";
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
+import { publicDeckCheckoutPath } from "@/lib/public-buy-surfaces";
+import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 import {
   VISIBLE_FAQ_COUNT,
   VISIBLE_FAQ_COUNT_WITH_EXAM,
@@ -197,6 +199,15 @@ export default async function DeckPage({
     : "Notify me when Anki launches";
   const linkedMock = getDeckLinkedMock(deck.slug);
   const practiceMock = getDeckPracticeMock(deck.slug);
+  const examAccessSnap = practiceMock
+    ? await snapshotExamSkuAccess(practiceMock.slug)
+    : null;
+  const examAccessUi = examAccessSnap ? { examPassActive: examAccessSnap.examPassActive } : null;
+  const deckCheckoutPath =
+    availableDeck && availableDeck.checkoutProvider !== "App Store"
+      ? publicDeckCheckoutPath(availableDeck)
+      : null;
+  const hideDeckBuyCta = Boolean(examAccessUi?.examPassActive);
   const mockFirst = isMockFirstDeckPage(deck.slug);
   const companionDeck = getCompanionDeck(deck.slug);
   const pricedCompanionDeck =
@@ -431,7 +442,9 @@ export default async function DeckPage({
             {availableDeck && availableDeck.checkoutProvider !== "App Store" ? (
               <DeckHeroBuyBlock
                 checkoutCtaLabel={checkoutCtaLabel}
+                checkoutPath={deckCheckoutPath ?? availableDeck.checkoutUrl}
                 deck={availableDeck}
+                examAccess={examAccessUi}
                 practiceMock={practiceMock}
                 secondaryLink={practiceMock ? undefined : secondaryCta}
               />
@@ -468,27 +481,39 @@ export default async function DeckPage({
                       >
                         Try the {freeMockStartLabel(practiceMock.questionCount)}
                       </Link>
-                      <TrackedCheckoutLink
-                        aria-label={`${checkoutCtaLabel} on ${availableDeck!.checkoutProvider}`}
-                        className={btnSecondary}
-                        deckSlug={deck.slug}
-                        href={availableDeck!.checkoutUrl}
-                        source="deck_page_cta"
-                      >
-                        {checkoutCtaLabel}
-                      </TrackedCheckoutLink>
+                      {hideDeckBuyCta ? (
+                        <span className={`${btnSecondary} pointer-events-none opacity-90`} role="status">
+                          Exam Pass · active
+                        </span>
+                      ) : (
+                        <TrackedCheckoutLink
+                          aria-label={`${checkoutCtaLabel} on ${availableDeck!.checkoutProvider}`}
+                          className={btnSecondary}
+                          deckSlug={deck.slug}
+                          href={availableDeck!.checkoutUrl}
+                          source="deck_page_cta"
+                        >
+                          {checkoutCtaLabel}
+                        </TrackedCheckoutLink>
+                      )}
                     </>
                   ) : (
                     <>
-                      <TrackedCheckoutLink
-                        aria-label={`${checkoutCtaLabel} on ${availableDeck!.checkoutProvider}`}
-                        className={btnPrimary}
-                        deckSlug={deck.slug}
-                        href={availableDeck!.checkoutUrl}
-                        source="deck_page_cta"
-                      >
-                        {checkoutCtaLabel}
-                      </TrackedCheckoutLink>
+                      {hideDeckBuyCta ? (
+                        <span className={`${btnPrimary} pointer-events-none opacity-90`} role="status">
+                          Exam Pass · active
+                        </span>
+                      ) : (
+                        <TrackedCheckoutLink
+                          aria-label={`${checkoutCtaLabel} on ${availableDeck!.checkoutProvider}`}
+                          className={btnPrimary}
+                          deckSlug={deck.slug}
+                          href={availableDeck!.checkoutUrl}
+                          source="deck_page_cta"
+                        >
+                          {checkoutCtaLabel}
+                        </TrackedCheckoutLink>
+                      )}
                       {practiceMock ? (
                         <Link
                           aria-label={`Try the ${freeMockStartLabel(practiceMock.questionCount, `${deck.shortName} practice test`)}`}
@@ -682,14 +707,20 @@ export default async function DeckPage({
               Instant {deck.format === "PDF" ? "PDF" : ".apkg"} download after {availableDeck.checkoutProvider}{" "}
               checkout.
             </p>
-            <TrackedCheckoutLink
-              className={`mt-4 ${btnPrimary}`}
-              deckSlug={deck.slug}
-              href={availableDeck.checkoutUrl}
-              source="deck_page_post_samples"
-            >
-              {checkoutCtaLabel}
-            </TrackedCheckoutLink>
+            {hideDeckBuyCta ? (
+              <p className="mt-4 text-sm font-medium text-[#1f3a5f]" role="status">
+                Exam Pass · active
+              </p>
+            ) : (
+              <TrackedCheckoutLink
+                className={`mt-4 ${btnPrimary}`}
+                deckSlug={deck.slug}
+                href={availableDeck.checkoutUrl}
+                source="deck_page_post_samples"
+              >
+                {checkoutCtaLabel}
+              </TrackedCheckoutLink>
+            )}
           </section>
         ) : null}
 
@@ -903,8 +934,11 @@ export default async function DeckPage({
 
       <DeckStickyCheckoutBar
         checkoutCtaLabel={isPlanned ? undefined : checkoutCtaLabel}
+        checkoutPath={isPlanned ? undefined : deckCheckoutPath ?? availableDeck?.checkoutUrl}
         checkoutUrl={isPlanned ? undefined : availableDeck?.checkoutUrl}
         deckSlug={deck.slug}
+        examAccess={examAccessUi}
+        practiceMockSlug={practiceMock?.slug}
         practiceMockHref={
           practiceMock ? `/mock-exams/${practiceMock.slug}` : undefined
         }

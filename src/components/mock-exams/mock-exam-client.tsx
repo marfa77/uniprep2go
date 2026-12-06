@@ -10,8 +10,12 @@ import {
   isUnlimitedMockPassBalance,
 } from "@/lib/mock-exams/mock-pass-buyer";
 import { fireFreeTestStartGtag } from "@/lib/gtag";
-import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
-import { mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import {
+  ExamPassCheckoutCta,
+  examPassAccessLabel,
+  type ExamPassAccessUi,
+} from "@/components/checkout/exam-pass-access-cta";
+import { EXAM_PASS_OFFER } from "@/lib/mock-exams/exam-pass-buyer";
 import { fetchClientProductAccess, notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import {
@@ -164,8 +168,16 @@ export function MockExamClient({
   packPriceLabel,
   packSavingsNote,
   mockPassCheckoutUrl,
+  examPassCheckoutUrl,
+  skuFullyOwned: initialExamPassOwned,
   useStripeCheckout,
 }: MockExamClientProps) {
+  const mockCheckoutLinks = {
+    mockPassCheckoutUrl,
+    examPassCheckoutUrl,
+    skuFullyOwned: initialExamPassOwned,
+    useStripeCheckout,
+  };
   const resolvedInitialMode = initialMode === "learn" ? "learn" : "exam";
   const [screen, setScreen] = useState<Screen>("landing");
   const [selectedMode, setSelectedMode] = useState<MockSessionMode>(resolvedInitialMode);
@@ -185,8 +197,7 @@ export function MockExamClient({
   const [startError, setStartError] = useState<string | null>(null);
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [bankUnlocked, setBankUnlocked] = useState(false);
-  const [examPassUnlocked, setExamPassUnlocked] = useState(false);
-  const [skuFullyOwned, setSkuFullyOwned] = useState(false);
+  const [examPassUnlocked, setExamPassUnlocked] = useState(Boolean(initialExamPassOwned));
   const [bankTopicLine, setBankTopicLine] = useState("");
   const [paywallPlacement, setPaywallPlacement] = useState<"landing" | "retake">("landing");
   const [pendingStartMode, setPendingStartMode] = useState<MockSessionMode | null>(null);
@@ -208,8 +219,9 @@ export function MockExamClient({
     }
     setBankUnlocked(snapshot.bankPassUnlocked);
     setExamPassUnlocked(snapshot.examPassUnlocked);
-    setSkuFullyOwned(snapshot.skuFullyOwned);
   }, [config.slug, paywallEnabled]);
+
+  const examPassAccessUi: ExamPassAccessUi = { examPassActive: examPassUnlocked };
 
   useEffect(() => {
     trackMockEvent({
@@ -668,16 +680,15 @@ export function MockExamClient({
           {paywallEnabled && startDecision !== "open" && startDecision !== "paid" ? (
             <p className="text-sm leading-6 text-[#5f5749]">
               {freeIsShort
-                ? `Your free diagnostic is done. Full ${config.questionCount}-question mocks and retakes: ${MOCK_PASS_OFFER}.`
-                : `Your free mock is done. Retakes and other mocks: ${MOCK_PASS_OFFER}.`}
+                ? `Your free diagnostic is done. Full ${config.questionCount}-question mocks and retakes: ${EXAM_PASS_OFFER}.`
+                : `Your free mock is done. Retakes for this exam: ${EXAM_PASS_OFFER}.`}
             </p>
           ) : null}
           {paywallOpen ? (
             <MockPassPaywallModal
+              {...mockCheckoutLinks}
               bankCarouselHref={questions.length > 0 ? `/mock-exams/${config.slug}/cards` : null}
               bankTopicLine={report.repairPlan.map((item) => item.topicLabel).filter(Boolean).join(", ")}
-              mockPassCheckoutUrl={mockPassCheckoutUrl}
-              useStripeCheckout={useStripeCheckout}
               deckOffer={
                 linkedCheckout?.checkoutUrl && linkedDeckPriceLabel
                   ? {
@@ -741,15 +752,17 @@ export function MockExamClient({
   const accessNote =
     !paywallEnabled
       ? null
-      : unlimitedMockPass
-        ? "Unlimited access active."
-        : startDecision === "paid"
-          ? isUnlimitedMockPassBalance(pass.remaining)
-            ? "Unlimited access active."
-            : `Mock Pass active: ${pass.remaining} attempt${pass.remaining === 1 ? "" : "s"} left.`
-          : needsPaywall
-            ? "Free diagnostic used on this browser. Full mocks need Mock Pass."
-            : null;
+      : examPassUnlocked
+        ? (examPassAccessLabel(examPassAccessUi) ?? "Exam Pass · active")
+        : unlimitedMockPass
+          ? "Unlimited access active."
+          : startDecision === "paid"
+            ? isUnlimitedMockPassBalance(pass.remaining)
+              ? "Unlimited access active."
+              : `Pass active: ${pass.remaining} attempt${pass.remaining === 1 ? "" : "s"} left.`
+            : needsPaywall
+              ? `Free diagnostic used on this browser. Full mocks need ${EXAM_PASS_OFFER}.`
+              : null;
   const startButtonClass = (primary: boolean) =>
     primary
       ? "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#18140f] px-6 text-sm font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] disabled:opacity-50 sm:w-auto"
@@ -897,13 +910,16 @@ export function MockExamClient({
                     {linkedCheckout.ctaLabel}
                   </Link>
                 ) : null}
-                {paywallEnabled && mockPassCheckoutUrl && startDecision === "paywall" ? (
-                  <InternalStripeCheckoutCta
+                {examPassUnlocked ? (
+                  <span className={`${deckButtonClass(false)} pointer-events-none opacity-90`} role="status">
+                    {examPassAccessLabel(examPassAccessUi) ?? "Exam Pass · active"}
+                  </span>
+                ) : paywallEnabled && mockPassCheckoutUrl && startDecision === "paywall" ? (
+                  <ExamPassCheckoutCta
+                    access={examPassAccessUi}
                     checkoutPath={mockPassCheckoutUrl}
                     className={deckButtonClass(false)}
-                  >
-                    {mockPassCheckoutButtonLabel}
-                  </InternalStripeCheckoutCta>
+                  />
                 ) : null}
               </div>
               {lengthAlternate ? (
@@ -955,10 +971,9 @@ export function MockExamClient({
 
       {paywallOpen ? (
         <MockPassPaywallModal
+          {...mockCheckoutLinks}
           bankCarouselHref={questions.length > 0 ? `/mock-exams/${config.slug}/cards` : null}
           bankTopicLine={bankTopicLine}
-          mockPassCheckoutUrl={mockPassCheckoutUrl}
-          useStripeCheckout={useStripeCheckout}
           deckOffer={
             linkedCheckout?.checkoutUrl && linkedDeckPriceLabel
               ? {

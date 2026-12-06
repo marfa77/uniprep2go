@@ -37,11 +37,10 @@ export default async function BankCarouselPage({ params }: PageProps) {
         />
       </div>
       <BankCarousel
-        bankPassCheckoutUrl={bankCheckoutLinks.bankPassCheckoutUrl}
+        {...bankCheckoutLinks}
         deckForSale={Boolean(pricedLinkedDeck?.checkoutUrl)}
         deckSlug={config.linkedDeckSlug}
         examSlug={config.slug}
-        useStripeCheckout={bankCheckoutLinks.useStripeCheckout}
         examTitle={config.shortTitle}
         topics={config.topics.map((topic) => ({ id: topic.id, label: topic.label }))}
       />

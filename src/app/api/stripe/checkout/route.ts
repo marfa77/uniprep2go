@@ -45,6 +45,7 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as {
     kind?: unknown;
     deckSlug?: unknown;
+    examSlug?: unknown;
     returnPath?: unknown;
     email?: unknown;
     visitorId?: unknown;

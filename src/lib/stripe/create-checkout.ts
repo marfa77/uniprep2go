@@ -1,7 +1,9 @@
 import type Stripe from "stripe";
 import { getStripe } from "./client";
 import { stripePriceIdForKind, stripeUnitAmountCents, type StripeCheckoutKind } from "./config";
+import { formatDeckCardCountLabel } from "@/lib/deck-card-count";
 import { resolveExamSkuFromDeckSlug, resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
+import { isFlandersMoDeckSlug } from "@/lib/flanders-mo-purchase-path";
 import { attributionStripeMetadata, type AttributionFields } from "@/lib/attribution-fields";
 import {
   isStripeIdempotencyError,
@@ -30,8 +32,9 @@ export function stripeCheckoutProductDisplayName(
   if (kind === "catalog_key") {
     return "UniPrep2Go catalog — all decks & PDFs";
   }
-  if (deckSlug === "belgium-flanders-mo-anki-deck") {
-    return "Belgium Flanders MO — 300 Dutch Anki flashcards (.apkg)";
+  if (deckSlug && isFlandersMoDeckSlug(deckSlug)) {
+    const cards = formatDeckCardCountLabel(deckSlug, "Dutch") ?? "Anki";
+    return `Belgium Flanders MO — ${cards} flashcards (.apkg)`;
   }
   return `UniPrep2Go deck: ${deckSlug ?? "download"}`;
 }
@@ -43,7 +46,8 @@ export function normalizeCheckoutReturnPath(returnPath?: string): string {
   return raw.startsWith("/") ? raw : `/${raw}`;
 }
 
-function checkoutSessionParams(input: {
+/** Builds Stripe Checkout session params (Price ID when configured, else inline price_data). */
+export function buildStripeCheckoutSessionParams(input: {
   kind: StripeCheckoutKind;
   deckSlug?: string;
   examSlug?: string;
@@ -115,7 +119,7 @@ export async function createStripeCheckoutSession(input: {
   attribution?: AttributionFields & { visitorId?: string };
 }): Promise<Stripe.Checkout.Session> {
   const returnPath = normalizeCheckoutReturnPath(input.returnPath);
-  const params = checkoutSessionParams({ ...input, returnPath });
+  const params = buildStripeCheckoutSessionParams({ ...input, returnPath });
   const attemptNonce = newCheckoutAttemptNonce();
   const idempotencyKey = stripeCheckoutIdempotencyKey({
     kind: input.kind,

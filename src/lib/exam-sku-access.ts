@@ -1,4 +1,8 @@
 import { cookies } from "next/headers";
+import { CATALOG_KEY_COOKIE } from "@/lib/catalog-key";
+import { readCatalogKeySession } from "@/lib/catalog-key-token";
+import { isCatalogKeyFileSku } from "@/lib/catalog-key-pricing";
+import { getCatalogDeckBySlug } from "@/lib/decks";
 import { bankPassIsActive } from "@/lib/bank-pass-store";
 import { BANK_PASS_COOKIE, verifyBankPassSession } from "@/lib/bank-pass-token";
 import { examPassIsActive } from "@/lib/exam-pass-store";
@@ -18,7 +22,10 @@ export type ExamSkuAccessSnapshot = {
   mockUnlocked: boolean;
   bankUnlocked: boolean;
   deckPurchased: boolean;
+  /** True when this browser has Exam Pass for this exam slug (buy CTA hidden). */
   skuFullyOwned: boolean;
+  showExamPassCheckout: boolean;
+  partialLegacyNote: null;
 };
 
 async function globalMockUnlocked(licenseHash: string): Promise<boolean> {
@@ -55,10 +62,21 @@ export async function snapshotExamSkuAccess(examSlug: string): Promise<ExamSkuAc
   const examPassActive = Boolean(examPassHash);
   const mockUnlocked = !mockPaywall || globalMock || examPassActive;
   const bankUnlocked = !bankPaywall || globalBank || examPassActive;
-  const deckPurchased = !sku?.hasDeck || examPassActive;
 
-  const skuFullyOwned =
-    examPassActive || (mockUnlocked && bankUnlocked && (!sku?.hasDeck || deckPurchased));
+  const catalogSession = readCatalogKeySession(jar.get(CATALOG_KEY_COOKIE)?.value);
+  const catalogDeckOk =
+    sku?.deckSlug &&
+    (() => {
+      const deck = getCatalogDeckBySlug(sku.deckSlug!);
+      return deck && isCatalogKeyFileSku(deck);
+    })();
+  const catalogGrantsDeck = Boolean(catalogSession && catalogDeckOk);
+
+  const deckPurchased =
+    !sku?.hasDeck || examPassActive || catalogGrantsDeck;
+
+  const skuFullyOwned = examPassActive;
+  const showExamPassCheckout = !examPassActive;
 
   return {
     examSlug,
@@ -67,6 +85,8 @@ export async function snapshotExamSkuAccess(examSlug: string): Promise<ExamSkuAc
     bankUnlocked,
     deckPurchased,
     skuFullyOwned,
+    showExamPassCheckout,
+    partialLegacyNote: null,
   };
 }
 

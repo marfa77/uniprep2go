@@ -2,6 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  ExamPassCheckoutCta,
+  type ExamPassAccessUi,
+} from "@/components/checkout/exam-pass-access-cta";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import {
@@ -10,7 +14,7 @@ import {
   oneTimeLifetimeAccessNote,
 } from "@/lib/mock-exams/checkout-cta-labels";
 import { EXAM_PASS_SCOPE_LINE } from "@/lib/mock-exams/exam-pass-buyer";
-import { notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
+import { fetchClientProductAccess, notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import { ActivationKeyCollapsible } from "./activation-key-collapsible";
 import type { BankPassCheckoutLinks } from "@/lib/payments-client-checkout";
 import type { PublicCarouselCard } from "@/lib/mock-exams/bank-carousel";
@@ -179,6 +183,14 @@ export function BankPassWall({
   onBack: () => void;
 } & BankPassCheckoutLinks) {
   const checkoutHref = bankPassCheckoutUrl;
+  const [accessUi, setAccessUi] = useState<ExamPassAccessUi>({});
+
+  useEffect(() => {
+    void fetchClientProductAccess(true, examSlug).then((access) => {
+      setAccessUi({ examPassActive: access.examPassUnlocked });
+    });
+  }, [examSlug]);
+
   return (
     <section className="mt-5 rounded-3xl border border-[#1F3A5F]/20 bg-[#fffaf0] p-6 shadow-sm sm:p-8">
       <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[#1F3A5F]">Exam Pass</p>
@@ -189,7 +201,8 @@ export function BankPassWall({
         {formatExamPassPriceLabel()} · lifetime · this exam only · no subscription · no account
       </p>
       <p className="mt-2 text-sm leading-6 text-[#5f5749]">{EXAM_PASS_SCOPE_LINE}</p>
-      <InternalStripeCheckoutCta
+      <ExamPassCheckoutCta
+        access={accessUi}
         checkoutPath={checkoutHref}
         className={`${navyBtn} mt-6 w-full`}
         onActivate={() =>
@@ -201,9 +214,7 @@ export function BankPassWall({
             destinationUrl: checkoutHref,
           })
         }
-      >
-        {bankPassCheckoutButtonLabel}
-      </InternalStripeCheckoutCta>
+      />
       <p className="mt-3 text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
       <div className="mt-4">
         <ActivationKeyCollapsible id="bank-pass-key-wrap">
@@ -252,6 +263,8 @@ export function BankCarousel({
   deckForSale = false,
   topics,
   bankPassCheckoutUrl,
+  examPassCheckoutUrl: _examPassCheckoutUrl,
+  skuFullyOwned: _skuFullyOwned,
   useStripeCheckout,
 }: {
   examSlug: string;
@@ -595,6 +608,8 @@ export function BankCarousel({
       ) : wall ? (
         <BankPassWall
           bankPassCheckoutUrl={bankPassCheckoutUrl}
+          examPassCheckoutUrl={_examPassCheckoutUrl}
+          skuFullyOwned={_skuFullyOwned}
           busy={keyBusy}
           deckForSale={deckForSale}
           deckSlug={deckSlug}

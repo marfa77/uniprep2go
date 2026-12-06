@@ -576,7 +576,7 @@ function applyPublicBuyCopy(deck: PricedDeck): PricedDeck {
 }
 
 function applyExamPassStripePrice(deck: PricedDeck): PricedDeck {
-  if (deck.status !== "available" || !isStripePayments()) return deck;
+  if (deck.status !== "available") return deck;
   if (deck.checkoutProvider === "App Store" || deck.checkoutProvider === "Lemon Squeezy") return deck;
   if (!resolveExamSkuFromDeckSlug(deck.slug)) return deck;
   return {
