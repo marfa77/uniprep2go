@@ -28,12 +28,22 @@ function hasFlag(name) {
 }
 
 const fromWave = hasFlag("from-wave");
+const fromMock = hasFlag("from-mock");
 const slug = arg("slug");
 const csvPath = arg("csv");
 const title = arg("title");
+const mockSlugArg = arg("mock-slug");
+const limitArg = arg("limit");
 
 if (!slug) {
-  console.error("usage: --slug <deck-slug> with --from-wave OR --csv <file> --title <title>");
+  console.error(
+    "usage: --slug <deck-slug> with --from-wave | --from-mock | --csv <file> --title <title>",
+  );
+  process.exit(1);
+}
+
+if ([fromWave, fromMock, Boolean(csvPath)].filter(Boolean).length !== 1) {
+  console.error("pick exactly one of --from-wave, --from-mock, or --csv");
   process.exit(1);
 }
 
@@ -151,6 +161,59 @@ function buildFromWave(deckSlug) {
   };
 }
 
+function mockItemsToCards(deckSlug, items, topics, deckTitle) {
+  const cards = [];
+  for (const item of items) {
+    const prompt = stripHtml(item.prompt);
+    if (!prompt) continue;
+    const correctId = item.correctOptionId;
+    const correct = (item.options ?? []).find((o) => o.id === correctId);
+    const back = stripHtml(correct?.text);
+    if (!back) continue;
+    const topicId = item.topicId ?? "general";
+    const topic = topics[topicId] ?? topicId.replace(/-/g, " ");
+    const explanation = stripHtml(item.explanation);
+    const card = {
+      id: String(item.id ?? `${deckSlug}-${cards.length + 1}`),
+      topic,
+      front: prompt,
+      back,
+    };
+    if (explanation) card.example = explanation;
+    cards.push(card);
+  }
+  return {
+    slug: deckSlug,
+    title: deckTitle ?? deckSlug,
+    cards,
+  };
+}
+
+function buildFromMock(deckSlug) {
+  const spec = loadSpec(deckSlug);
+  const mockSlug = mockSlugArg ?? spec?.mockSlug;
+  if (!mockSlug) {
+    console.error(`--from-mock needs mock bank (--mock-slug or wave spec)`);
+    process.exit(1);
+  }
+  const bankPath = path.join(root, `src/data/mock-exams/${mockSlug}.json`);
+  if (!fs.existsSync(bankPath)) {
+    console.error(`mock bank missing: ${bankPath}`);
+    process.exit(1);
+  }
+  const bank = JSON.parse(fs.readFileSync(bankPath, "utf8"));
+  const limit = limitArg ? Number(limitArg) : bank.length;
+  if (!Number.isFinite(limit) || limit < 1) {
+    console.error(`invalid --limit ${limitArg}`);
+    process.exit(1);
+  }
+  const use = bank.slice(0, Math.min(limit, bank.length));
+  const topics = spec?.topics ?? {};
+  const deckTitle =
+    title ?? spec?.deckName ?? spec?.shortTitle ?? deckSlug.replace(/-anki-deck$/, "");
+  return mockItemsToCards(deckSlug, use, topics, deckTitle);
+}
+
 function buildFromCsv(deckSlug, csvFile, deckTitle) {
   if (!csvFile || !deckTitle) {
     console.error("CSV mode needs --csv and --title");
@@ -198,7 +261,11 @@ function buildFromCsv(deckSlug, csvFile, deckTitle) {
   return { slug: deckSlug, title: deckTitle, cards };
 }
 
-const deck = fromWave ? buildFromWave(slug) : buildFromCsv(slug, csvPath, title);
+const deck = fromWave
+  ? buildFromWave(slug)
+  : fromMock
+    ? buildFromMock(slug)
+    : buildFromCsv(slug, csvPath, title);
 
 const outDir = path.join(root, "src/data/study");
 fs.mkdirSync(outDir, { recursive: true });
