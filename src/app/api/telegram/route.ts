@@ -27,6 +27,7 @@ import {
   toTelegramSyncMessage,
 } from "@/lib/telegram-stats";
 import { sendTelegramMessage } from "@/lib/telegram-client";
+import { sendStudyInvite } from "@/lib/study/bot";
 
 export const maxDuration = 300;
 
@@ -34,6 +35,7 @@ type TelegramUpdate = {
   message?: AdminBotMessage & {
     chat?: {
       id?: number | string;
+      type?: string;
     };
   };
 };
@@ -50,6 +52,7 @@ const ADMIN_HELP = [
   "/partner_paid <partnerId> <YYYY-MM> <reference> — отметить выплату",
   "/reset-stats, /reset-all-stats — сбросить статистику",
   "/new — очистить контекст диалога с ассистентом",
+  "/study — кнопка мини-аппа с карточками (как видят ученики)",
 ].join("\n");
 
 function isAdminChat(chatId: number | string) {
@@ -64,6 +67,11 @@ async function handleAdminMessage(chatId: number | string, message: AdminBotMess
   if (command === "/new") {
     await clearAdminBotHistory(key);
     await sendTelegramMessage(chatId, "Контекст диалога очищен.");
+    return;
+  }
+
+  if (command === "/study") {
+    await sendStudyInvite(chatId);
     return;
   }
 
@@ -110,10 +118,17 @@ export async function POST(request: Request) {
     return Response.json({ ok: true });
   }
 
-  if (!text) {
-    if (isAdminChat(chatId)) {
-      await handleAdminMessage(chatId, message);
+  // Everyone except the admin chat is a learner: they only get the flashcards Mini App.
+  // Admin commands (/stats, /sync, resets, partner payouts) never run for them.
+  if (!isAdminChat(chatId)) {
+    if (message.chat?.type === "private") {
+      await sendStudyInvite(chatId);
     }
+    return Response.json({ ok: true });
+  }
+
+  if (!text) {
+    await handleAdminMessage(chatId, message);
     return Response.json({ ok: true });
   }
 
@@ -136,9 +151,7 @@ export async function POST(request: Request) {
     !wantsPartnerPayouts &&
     !wantsPartnerPaid
   ) {
-    if (isAdminChat(chatId)) {
-      await handleAdminMessage(chatId, message);
-    }
+    await handleAdminMessage(chatId, message);
     return Response.json({ ok: true });
   }
 
@@ -152,7 +165,7 @@ export async function POST(request: Request) {
   await rememberTelegramNotifyChatId(chatId);
 
   const report: ReportKey | null = wantsStats ? "stats" : wantsPartnerPayouts ? "partner_payouts" : null;
-  if (report && !builtIn && isAdminChat(chatId)) {
+  if (report && !builtIn) {
     const settings = await loadSettings().catch(() => null);
     if (settings?.reports[report]) {
       await sendTelegramMessage(chatId, `⏳ Собираю /${report} в твоём формате…`);

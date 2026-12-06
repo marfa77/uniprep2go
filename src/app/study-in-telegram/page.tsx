@@ -5,82 +5,112 @@ import { SiteHeader } from "@/components/site-header";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { leafPageTitle } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
-import { btnPrimary, btnSecondary, cx, btnFocus } from "@/lib/ui-button-classes";
-import { StudyBotDemo } from "./study-bot-demo";
+import {
+  btnPrimary,
+  btnSecondary,
+  cx,
+  btnFocus,
+} from "@/lib/ui-button-classes";
+import deckData from "@/data/study/cfa-level-1-anki-deck.json";
+import { PREVIEW_CARDS_PER_TOPIC } from "@/lib/study/deck-store";
+import {
+  NEW_CARDS_PER_DAY,
+  MASTERED_INTERVAL_DAYS,
+} from "@/lib/study/scheduler";
+import { MiniAppDemo } from "./mini-app-demo";
+import { MiniAppFrame } from "./mini-app-frame";
 import "./study.css";
 
 const BOT_HANDLE = "@uniprep2go_bot";
 const BOT_URL = "https://t.me/uniprep2go_bot";
 
-const directAnswer =
-  "UniPrep2Go buyers can study their deck as flashcards inside Telegram with @uniprep2go_bot. No Anki setup, no laptop and no paid iPhone app: the bot shows each card, you rate how well you knew it, and spaced repetition schedules the next review. We keep the cards updated.";
+const deck = deckData as {
+  title: string;
+  cards: { topic: string; formula?: string }[];
+};
+const TOTAL = deck.cards.length;
+const topicCounts = [
+  ...deck.cards.reduce(
+    (m, c) => m.set(c.topic, (m.get(c.topic) ?? 0) + 1),
+    new Map<string, number>(),
+  ),
+];
+const PREVIEW_TOTAL = topicCounts.length * PREVIEW_CARDS_PER_TOPIC;
+const FORMULA_CARDS = deck.cards.filter((c) => c.formula).length;
 
-const ankiPath = [
-  { step: "Install Anki on a laptop and import the .apkg file", time: "7 min" },
-  { step: "Create a free AnkiWeb account and sync", time: "5 min" },
-  { step: "Install the phone app: AnkiMobile is paid on iPhone, AnkiDroid is free", time: "3 min" },
-  { step: "When the deck is updated, download and import it again", time: "each update" },
-] as const;
+const directAnswer = `Study the UniPrep2Go CFA Level 1 deck (${TOTAL} cards, ${topicCounts.length} topics) as flashcards inside Telegram. Open @uniprep2go_bot and tap Open flashcards: tap a card to see the answer, swipe right if you knew it and left to see it again. Spaced repetition schedules each review, and progress is saved to your Telegram account.`;
 
 const botPath = [
   { step: `Open ${BOT_HANDLE} in Telegram and press Start`, time: "10 s" },
-  { step: "Connect your purchase once. Your decks appear in the chat", time: "30 s" },
-  { step: "Updates arrive on their own, and your progress stays", time: "automatic" },
+  {
+    step: "Tap Open flashcards. The cards open inside Telegram",
+    time: "instant",
+  },
+  {
+    step: "Progress saves to your Telegram account, on phone and desktop",
+    time: "automatic",
+  },
 ] as const;
 
 const intervals = [
-  { when: "Today", what: "You see the card for the first time and rate yourself." },
+  {
+    when: "Today",
+    what: "First time you see the card. You swipe right: you knew it.",
+  },
   { when: "Tomorrow", what: "It comes back once, while it is still fresh." },
-  { when: "Day 4", what: "Answered well, so the gap gets longer." },
-  { when: "Day 11", what: "Longer again. Weak cards would have come back sooner." },
-  { when: "Day 30", what: "By now the answer is in long-term memory." },
+  { when: "Day 4", what: "Known again, so the gap grows to three days." },
+  {
+    when: "Day 12",
+    what: "Eight days later. A miss would have reset it to minutes.",
+  },
+  {
+    when: "Day 32",
+    what: `Twenty days. From ${MASTERED_INTERVAL_DAYS} days on, the card counts as mastered.`,
+  },
 ] as const;
 
 const faqs = [
   {
-    question: "Do I need to know what Anki is?",
-    answer:
-      "No. Anki is an app that shows flashcards at growing intervals so you remember them longer. The bot uses the same method. You only see a question, tap Show answer and say how well you knew it.",
+    question: "Which decks can I study in Telegram?",
+    answer: `CFA Level 1 for now: ${TOTAL} cards across ${topicCounts.length} topics, the same cards as in the downloadable deck. More decks will follow.`,
   },
   {
-    question: "Is the bot included with my deck?",
-    answer:
-      "Yes. If you bought a UniPrep2Go deck, you can study the same cards in the bot. You keep your .apkg file as well, so you can still use Anki if you prefer it.",
+    question: "What can I study for free?",
+    answer: `${PREVIEW_TOTAL} cards, ${PREVIEW_CARDS_PER_TOPIC} from each topic, so you can try the format before buying. Buyers of the deck get all ${TOTAL}.`,
   },
   {
-    question: "Which decks are in the bot?",
+    question: "What happens when I swipe left?",
     answer:
-      "The decks you bought. Each one appears as a separate course in the chat, with its own daily reviews and progress.",
+      "The card comes back a few cards later in the same session and again in about 10 minutes. Cards you miss grow their intervals more slowly afterwards, so weak spots get more reviews.",
   },
   {
-    question: "What happens when a deck is updated?",
-    answer:
-      "Changed cards are replaced in the bot automatically and your progress on the other cards stays. In Anki you would download the new file and import it again.",
+    question: "How long is a session?",
+    answer: `A session holds every card that is due plus up to ${NEW_CARDS_PER_DAY} new ones. That is usually 5 to 15 minutes. When it ends you can stop or take the next batch.`,
   },
   {
-    question: "How long does a daily session take?",
+    question: "What happens when the deck is updated?",
     answer:
-      "Usually 5 to 15 minutes. The bot tells you how many cards are due and roughly how long they will take before you start, and you choose the time of the daily reminder.",
+      "The app loads the current cards each time you open it, so you always study the latest version. Progress is stored per card, so it stays where it was.",
   },
   {
-    question: "Can I use Anki and the bot at the same time?",
+    question: "I already study the .apkg file in Anki. Can I use both?",
     answer:
       "Yes, but progress is tracked separately in each one. Most people pick one and stay with it.",
   },
   {
-    question: "What does the bot know about me?",
+    question: "What does the app know about me?",
     answer:
-      "Your Telegram name, which decks you bought and how you answered the cards. It does not read your other chats.",
+      "Telegram passes your account id and name so we can check the request really comes from you. Your review history is kept in Telegram’s cloud storage for the bot. The app cannot read your chats.",
   },
 ] as const;
 
 export const metadata: Metadata = withAiMetadata(
   {
-    title: leafPageTitle("Study Your Deck in Telegram | Flashcards Without Anki Setup"),
+    title: leafPageTitle("CFA Level 1 Flashcards in Telegram | Swipe to Study"),
     description: directAnswer,
     alternates: { canonical: "/study-in-telegram" },
     openGraph: {
-      title: "Study the deck you bought, right in Telegram",
+      title: "CFA Level 1 flashcards, right in Telegram",
       description: directAnswer,
       url: "/study-in-telegram",
       type: "article",
@@ -88,7 +118,7 @@ export const metadata: Metadata = withAiMetadata(
   },
   {
     aiDescription: directAnswer,
-    aiCategory: "flashcards;telegram;spaced-repetition",
+    aiCategory: "flashcards;telegram;spaced-repetition;cfa",
     path: "/study-in-telegram",
   },
 );
@@ -106,40 +136,13 @@ const jsonLd = {
 
 const botBtn = cx(btnPrimary, "gap-2");
 
-function BotChrome({ time, children, short = true }: { time: string; children: React.ReactNode; short?: boolean }) {
-  return (
-    <div className={cx("tg-phone", short && "tg-short")} role="img" aria-label="Telegram bot screen">
-      <div className="tg-screen">
-        <div className="tg-status">
-          <span>{time}</span>
-          <span className="tg-status-icons" aria-hidden="true">
-            <i className="tg-sig"><b /><b /><b /><b /></i>
-            <i className="tg-bat" />
-          </span>
-        </div>
-        <div className="tg-head">
-          <span className="tg-back" aria-hidden="true" />
-          <span className="tg-ava" aria-hidden="true">U</span>
-          <span>
-            <span className="tg-name">UniPrep2Go</span>
-            <span className="tg-sub">bot</span>
-          </span>
-        </div>
-        <div className="tg-chat">{children}</div>
-        <div className="tg-input" aria-hidden="true">
-          <span className="tg-circle" />
-          <span className="tg-field">Message</span>
-          <span className="tg-circle" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function StudyInTelegramPage() {
   return (
     <main className="min-h-screen bg-paper text-ink">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SiteHeader cta={{ href: BOT_URL, label: "Open the bot" }} />
 
       <article id="main-content" tabIndex={-1}>
@@ -148,15 +151,20 @@ export default function StudyInTelegramPage() {
           <div className="mx-auto grid max-w-6xl gap-12 px-6 py-14 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
             <div>
               <h1 className="max-w-[13em] text-4xl leading-[1.08] text-balance sm:text-5xl lg:text-[3.6rem]">
-                Study the deck you bought, right in Telegram.
+                CFA Level 1 flashcards, right in Telegram.
               </h1>
               <p className="mt-6 max-w-[34em] text-lg leading-8 text-muted">
-                No Anki setup, no laptop, no paid iPhone app. Open the bot, and your cards are waiting in the
-                chat. Tap to see the answer, say how well you knew it, and the bot decides when to show the card
-                again. We keep the deck current, so you never re-download anything.
+                Open the bot and the cards open inside Telegram. Tap a card to
+                see the answer, swipe right if you knew it and left if you
+                didn’t. The app works out when each card should come back.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a className={botBtn} href={BOT_URL} rel="noopener noreferrer" target="_blank">
+                <a
+                  className={botBtn}
+                  href={BOT_URL}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
                   Open {BOT_HANDLE}
                 </a>
                 <a className={btnSecondary} href="#how">
@@ -164,61 +172,48 @@ export default function StudyInTelegramPage() {
                 </a>
               </div>
               <p className="mt-5 text-sm leading-6 text-muted">
-                Included with every UniPrep2Go deck. You keep the .apkg file too.
+                {TOTAL} cards in {topicCounts.length} topics. Try{" "}
+                {PREVIEW_TOTAL} of them free; buyers of the deck get all of them
+                and keep the .apkg file too.
               </p>
             </div>
 
             <div>
-              <StudyBotDemo />
+              <MiniAppDemo />
               <p className="mt-4 text-center text-sm text-muted">
-                Try it here: tap Show answer, then rate yourself.
+                Real cards from the deck. Tap the card, then swipe it or use the
+                buttons.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Two paths */}
+        {/* Start */}
         <section id="how" className="border-b border-line bg-white">
-          <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10 lg:py-20">
-            <h2 className="max-w-2xl text-3xl leading-tight text-balance sm:text-4xl">
-              Same cards, two ways to get to the first one
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
-              Anki is excellent, but getting it running takes a laptop, two accounts and a paid app on iPhone.
-              The bot skips all of that.
-            </p>
-
-            <div className="mt-10 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-2">
-              <div className="bg-paper p-6 sm:p-8">
-                <h3 className="text-xl">With the Anki app</h3>
-                <ol className="mt-6 divide-y divide-line border-y border-line">
-                  {ankiPath.map((item) => (
-                    <li className="flex items-baseline justify-between gap-6 py-3.5" key={item.step}>
-                      <span className="leading-6">{item.step}</span>
-                      <span className="shrink-0 text-sm text-muted">{item.time}</span>
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-6 text-sm leading-6 text-muted">
-                  About 15 minutes and a laptop before the first card. AnkiMobile costs $24.99 on the US App
-                  Store.
-                </p>
-              </div>
-              <div className="bg-white p-6 sm:p-8">
-                <h3 className="text-xl">In the Telegram bot</h3>
-                <ol className="mt-6 divide-y divide-line border-y border-line">
-                  {botPath.map((item) => (
-                    <li className="flex items-baseline justify-between gap-6 py-3.5" key={item.step}>
-                      <span className="leading-6">{item.step}</span>
-                      <span className="shrink-0 text-sm font-semibold text-navy">{item.time}</span>
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-6 text-sm leading-6 text-muted">
-                  Under a minute, on the phone you already have. Nothing to install.
-                </p>
-              </div>
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
+            <div>
+              <h2 className="text-3xl leading-tight text-balance sm:text-4xl">
+                From the bot to the first card in seconds
+              </h2>
+              <p className="mt-4 text-lg leading-8 text-muted">
+                Nothing to install and no account to create. It runs inside the
+                Telegram you already have, on phone and desktop.
+              </p>
             </div>
+            <ol className="divide-y divide-line border-y border-line">
+              {botPath.map((item, i) => (
+                <li
+                  className="grid grid-cols-[2rem_1fr_auto] items-baseline gap-4 py-4"
+                  key={item.step}
+                >
+                  <span className="font-serif text-xl text-navy">{i + 1}</span>
+                  <span className="text-lg leading-7">{item.step}</span>
+                  <span className="shrink-0 text-sm font-semibold text-navy">
+                    {item.time}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -227,135 +222,257 @@ export default function StudyInTelegramPage() {
           <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10 lg:py-20">
             <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
               <h2 className="text-3xl leading-tight text-balance sm:text-4xl">
-                Never used flashcards like this? You don’t need to learn anything.
+                Never used flashcards like this? You don’t need to learn
+                anything.
               </h2>
               <p className="text-lg leading-8 text-muted">
-                The method is called spaced repetition. Each card comes back just before you would forget it.
-                Know it well, and the gap grows. Miss it, and it returns sooner. You spend your time on what you
-                don’t know yet.
+                The method is called spaced repetition. Each card comes back
+                just before you would forget it. Swipe right and the gap grows.
+                Swipe left and the card returns in minutes. You spend your time
+                on what you don’t know yet.
               </p>
             </div>
 
-            <div className="sr-track mt-14" aria-label="Example review schedule for one card">
+            <div
+              className="sr-track mt-14"
+              aria-label="Example review schedule for one card"
+            >
               {intervals.map((item, i) => (
-                <div className={cx("sr-step", i === 0 && "sr-now")} key={item.when}>
+                <div
+                  className={cx("sr-step", i === 0 && "sr-now")}
+                  key={item.when}
+                >
                   <p className="font-serif text-xl">{item.when}</p>
-                  <p className="mt-1 text-[15px] leading-6 text-muted">{item.what}</p>
+                  <p className="mt-1 text-[15px] leading-6 text-muted">
+                    {item.what}
+                  </p>
                 </div>
               ))}
             </div>
-            <p className="mt-6 text-sm text-muted">One card’s schedule when you answer Good each time. Intervals vary by card.</p>
+            <p className="mt-6 text-sm text-muted">
+              One card’s schedule when you swipe right each time. Cards you have
+              missed before grow more slowly.
+            </p>
           </div>
         </section>
 
-        {/* A day with the bot */}
+        {/* Screens */}
         <section className="border-b border-line bg-white">
           <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10 lg:py-20">
             <h2 className="max-w-2xl text-3xl leading-tight text-balance sm:text-4xl">
-              A few minutes a day, at a time you pick
+              Three screens, nothing to configure
             </h2>
             <div className="mt-12 grid gap-12 lg:grid-cols-3">
               <figure>
-                <BotChrome time="8:00">
-                  <div className="tg-msg in">
-                    Good morning. <strong>CFA Level 1</strong>: 14 cards due, about 7 minutes.
-                    <span className="tg-time">8:00</span>
+                <MiniAppFrame
+                  short
+                  label="Study app home screen with cards due and progress by topic"
+                >
+                  <div className="sa-home">
+                    <div className="sa-kicker">Flashcards</div>
+                    <div className="sa-title">CFA Level 1</div>
+                    <div className="sa-stats">
+                      <div>
+                        <b>12</b>
+                        <span>Due now</span>
+                      </div>
+                      <div>
+                        <b>214</b>
+                        <span>New</span>
+                      </div>
+                      <div>
+                        <b>41</b>
+                        <span>Mastered</span>
+                      </div>
+                    </div>
+                    <div className="sa-section">Topics</div>
+                    <div className="sa-list">
+                      {[
+                        ["Ethics", 44, 21],
+                        ["Quantitative Methods", 18, 7],
+                        ["Economics", 11, 4],
+                        ["Financial Statement Analysis", 20, 6],
+                        ["Corporate Issuers", 9, 3],
+                      ].map(([name, seen, mastered]) => {
+                        const total =
+                          topicCounts.find(([t]) => t === name)?.[1] ?? 1;
+                        return (
+                          <div className="sa-topic" key={name}>
+                            <div className="sa-topic-row">
+                              <span>{name}</span>
+                              <span>
+                                {seen} / {total}
+                              </span>
+                            </div>
+                            <div className="sa-bar">
+                              <i
+                                className="seen"
+                                style={{
+                                  width: `${(Number(seen) / total) * 100}%`,
+                                }}
+                              />
+                              <i
+                                className="mastered"
+                                style={{
+                                  width: `${(Number(mastered) / total) * 100}%`,
+                                }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                  <div className="tg-kb tg-kb-2">
-                    <span>Start now</span>
-                    <span>Remind me at 13:00</span>
+                  <div className="sa-cta">
+                    <span className="sa-btn ma-fake-btn">
+                      Start session · 27 cards
+                    </span>
                   </div>
-                </BotChrome>
+                </MiniAppFrame>
                 <figcaption className="mt-5">
-                  <span className="block font-semibold">A reminder, not a nag</span>
+                  <span className="block font-semibold">What’s due today</span>
                   <span className="mt-1 block text-[15px] leading-6 text-muted">
-                    One message at the time you choose, with how many cards are due and how long they take.
+                    Cards due for review, new cards left and how far you are in
+                    each of the {topicCounts.length} topics.
                   </span>
                 </figcaption>
               </figure>
 
               <figure>
-                <BotChrome time="8:01">
-                  <div className="tg-card-wrap">
-                    <div className="tg-msg in tg-card">
-                      <span className="tg-topic">
-                        <span>Ethics</span>
-                        <span>3 of 14</span>
-                      </span>
-                      <span className="tg-front">How many Standards of Professional Conduct are there?</span>
-                      <span className="tg-back-side">Seven, from I Professionalism to VII Responsibilities as a CFA Institute Member or CFA Candidate.</span>
-                      <span className="tg-time">8:01</span>
+                <MiniAppFrame
+                  short
+                  label="A card with the answer shown and the Again and Know buttons"
+                >
+                  <div className="sa-top">
+                    <div className="sa-progress">
+                      <i style={{ width: "30%" }} />
                     </div>
-                    <div className="tg-kb tg-kb-4">
-                      <span>Again</span>
-                      <span>Hard</span>
-                      <span>Good</span>
-                      <span>Easy</span>
+                    <span className="sa-left">9 / 27</span>
+                  </div>
+                  <div className="sa-stage">
+                    <div
+                      className="sa-card flipped"
+                      style={{ transform: "translateX(26px) rotate(1.2deg)" }}
+                    >
+                      <div className="sa-stamp know" style={{ opacity: 0.85 }}>
+                        Know
+                      </div>
+                      <div className="sa-card-head">
+                        <span>Fixed Income</span>
+                        <span>Review</span>
+                      </div>
+                      <div className="sa-card-body">
+                        <div className="sa-front">
+                          A 5-year bond pays a 6% annual coupon. The market
+                          discount rate is 5%. Why is it above par?
+                        </div>
+                        <div className="sa-answer">
+                          Its coupon (6%) exceeds the market discount rate (5%),
+                          so investors pay a premium: 104.33 per 100 of par.
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </BotChrome>
+                  <div className="sa-actions">
+                    <span className="sa-act again">Again</span>
+                    <span className="sa-act know">Know</span>
+                  </div>
+                </MiniAppFrame>
                 <figcaption className="mt-5">
-                  <span className="block font-semibold">One card at a time</span>
+                  <span className="block font-semibold">
+                    One card at a time
+                  </span>
                   <span className="mt-1 block text-[15px] leading-6 text-muted">
-                    Question first. Answer when you’re ready. Four buttons tell the bot how well you knew it.
+                    Question first. Tap for the answer, the formula, an example
+                    and the common mistake. Then swipe.
                   </span>
                 </figcaption>
               </figure>
 
               <figure>
-                <BotChrome time="Sun">
-                  <div className="tg-msg in" style={{ maxWidth: "94%" }}>
-                    <strong>Your week in CFA Level 1</strong>
-                    <br />
-                    96 reviews on 6 of 7 days. 41 days until your exam.
-                    <div className="tg-bars">
-                      <div><span>Ethics</span><span>82%</span><s style={{ "--w": "82%" } as React.CSSProperties} /></div>
-                      <div><span>Quantitative Methods</span><span>64%</span><s style={{ "--w": "64%" } as React.CSSProperties} /></div>
-                      <div><span>Fixed Income</span><span>47%</span><s style={{ "--w": "47%" } as React.CSSProperties} /></div>
-                      <div><span>Derivatives</span><span>21%</span><s style={{ "--w": "21%" } as React.CSSProperties} /></div>
+                <MiniAppFrame short label="Session summary">
+                  <div className="sa-center">
+                    <h2>Session done</h2>
+                    <p>
+                      Next review in 10 min. Cards you knew come back later, so
+                      short daily sessions work best.
+                    </p>
+                    <div className="sa-sum">
+                      <div>
+                        <b>22</b>
+                        <span>Knew</span>
+                      </div>
+                      <div>
+                        <b>5</b>
+                        <span>Again</span>
+                      </div>
+                      <div>
+                        <b>15</b>
+                        <span>New cards</span>
+                      </div>
                     </div>
-                    <span className="tg-time">19:00</span>
                   </div>
-                </BotChrome>
+                  <div className="sa-cta">
+                    <span className="sa-btn ma-fake-btn">Done</span>
+                  </div>
+                </MiniAppFrame>
                 <figcaption className="mt-5">
-                  <span className="block font-semibold">Progress by topic</span>
+                  <span className="block font-semibold">A clear end</span>
                   <span className="mt-1 block text-[15px] leading-6 text-muted">
-                    A short weekly summary shows which topics you have under control and which need time.
+                    Each session has due reviews plus up to {NEW_CARDS_PER_DAY}{" "}
+                    new cards, then stops. Take another batch if you have time.
                   </span>
                 </figcaption>
               </figure>
             </div>
-            <p className="mt-10 text-sm text-muted">Screens show an example study week. Numbers are illustrative.</p>
+            <p className="mt-10 text-sm text-muted">
+              Screens from the app. Progress numbers are an example. Inside
+              Telegram the app follows your light or dark theme.
+            </p>
           </div>
         </section>
 
-        {/* Updates */}
+        {/* What's in the deck */}
         <section className="border-b border-line">
-          <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:px-10 lg:grid-cols-2 lg:items-center lg:py-20">
+          <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:px-10 lg:grid-cols-2 lg:items-start lg:py-20">
             <div>
               <h2 className="text-3xl leading-tight text-balance sm:text-4xl">
-                Always the current version of your deck
+                What’s in the CFA Level 1 deck
               </h2>
               <p className="mt-4 text-lg leading-8 text-muted">
-                Exam outlines change, and we revise cards when they do. In the bot, revised cards replace the old
-                ones automatically and your progress on everything else stays where it was. No new file, no
-                re-import, no duplicates.
+                {TOTAL} cards across all {topicCounts.length} Level 1 topics,
+                written as short exam-style questions. {FORMULA_CARDS} of them
+                include the formula, typeset properly, plus a worked example and
+                the mistake candidates make most often.
+              </p>
+              <p className="mt-4 text-lg leading-8 text-muted">
+                Start with {PREVIEW_TOTAL} free cards, {PREVIEW_CARDS_PER_TOPIC}{" "}
+                from each topic. Buyers of the{" "}
+                <Link
+                  className={cx(
+                    "text-navy underline underline-offset-4",
+                    btnFocus,
+                  )}
+                  href="/decks/cfa-level-1-anki-deck"
+                >
+                  CFA Level 1 deck
+                </Link>{" "}
+                study all {TOTAL}.
               </p>
             </div>
             <div className="rounded-md border border-line bg-white">
               <div className="flex items-baseline justify-between gap-4 border-b border-line px-5 py-4">
-                <p className="font-semibold">Deck updated</p>
-                <p className="text-sm text-muted">Example message</p>
+                <p className="font-semibold">Topics</p>
+                <p className="text-sm text-muted">Cards</p>
               </div>
               <ul className="divide-y divide-line px-5 text-[15px]">
-                <li className="flex justify-between gap-4 py-3"><span>Cards revised for the new exam outline</span><span className="text-muted">12</span></li>
-                <li className="flex justify-between gap-4 py-3"><span>New cards added</span><span className="text-muted">8</span></li>
-                <li className="flex justify-between gap-4 py-3"><span>Cards retired</span><span className="text-muted">3</span></li>
-                <li className="flex justify-between gap-4 py-3"><span>Your progress on other cards</span><span className="font-semibold text-navy">Kept</span></li>
+                {topicCounts.map(([name, count]) => (
+                  <li className="flex justify-between gap-4 py-3" key={name}>
+                    <span>{name}</span>
+                    <span className="text-muted">{count}</span>
+                  </li>
+                ))}
               </ul>
-              <p className="border-t border-line px-5 py-4 text-sm leading-6 text-muted">
-                Revised cards come back as new so you learn the current version.
-              </p>
             </div>
           </div>
         </section>
@@ -368,7 +485,9 @@ export default function StudyInTelegramPage() {
               {faqs.map((faq) => (
                 <div className="py-5" key={faq.question}>
                   <dt className="text-lg font-semibold">{faq.question}</dt>
-                  <dd className="mt-2 max-w-[40em] leading-7 text-muted">{faq.answer}</dd>
+                  <dd className="mt-2 max-w-[40em] leading-7 text-muted">
+                    {faq.answer}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -380,12 +499,19 @@ export default function StudyInTelegramPage() {
           <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-16 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:py-20">
             <div>
               <h2 className="max-w-[18em] text-3xl leading-tight text-balance text-white sm:text-4xl">
-                Bought a deck? Your first card is one tap away.
+                Your first card is one tap away.
               </h2>
               <p className="mt-4 max-w-[36em] text-lg leading-8 text-white/75">
-                Open the bot, press Start and connect your purchase. Haven’t picked a deck yet?{" "}
-                <Link className={cx("underline underline-offset-4 hover:text-white", btnFocus)} href="/decks">
-                  Browse the decks
+                Open the bot, press Start and tap Open flashcards. Want the full
+                deck?{" "}
+                <Link
+                  className={cx(
+                    "underline underline-offset-4 hover:text-white",
+                    btnFocus,
+                  )}
+                  href="/decks/cfa-level-1-anki-deck"
+                >
+                  See the CFA Level 1 deck
                 </Link>
                 .
               </p>

@@ -204,3 +204,46 @@
   .sr-track::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
   .sr-step { padding: 0 0 26px 34px; }
 }
+
+/* Telegram Mini App frame around the real /tg study UI */
+.ma-phone { height: 640px; }
+.ma-phone.ma-short { height: 560px; }
+.ma-phone .tg-screen { background: #f1f2f4; }
+.ma-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 6px 14px 10px;
+  background: #f1f2f4;
+  font-size: 15px;
+}
+.ma-close { color: #3390ec; }
+.ma-title { text-align: center; font-weight: 600; line-height: 1.15; }
+.ma-title small { display: block; font-size: 12px; font-weight: 400; color: #8a959e; }
+.ma-more { justify-self: end; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #3390ec; position: relative; }
+.ma-more::before { content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: #3390ec; box-shadow: -6px 0 #3390ec, 6px 0 #3390ec; }
+.ma-app.sa { flex: 1; min-height: 0; height: auto; font-size: 15px; }
+.ma-app .sa-home { padding: 8px 12px 12px; }
+.ma-app .sa-title { font-size: 24px; }
+.ma-app .sa-stats { margin-top: 14px; }
+.ma-app .sa-stats b { font-size: 21px; }
+.ma-app .sa-section { margin-top: 18px; }
+.ma-app .sa-topic { padding: 9px 12px; }
+.ma-app .sa-topic-row { font-size: 14px; }
+.ma-app .sa-stage { margin: 4px 12px 0; }
+.ma-app .sa-front { font-size: 17px; }
+.ma-app .sa-card:not(.flipped) .sa-front { font-size: 19px; }
+.ma-app .sa-answer, .ma-app .sa-extra p { font-size: 14px; }
+.ma-app .sa-card-body { padding: 12px 14px 14px; }
+.ma-app .sa-card-head { padding: 12px 14px 0; }
+.ma-app .sa-actions { padding: 10px 12px 18px; }
+.ma-app .sa-cta { padding: 10px 12px 18px; }
+.ma-app .sa-act, .ma-app .sa-btn { min-height: 46px; font-size: 15px; }
+.ma-app .sa-center h2 { font-size: 23px; }
+.ma-log { margin-top: 18px; background: #fff; border-radius: 12px; text-align: left; font-size: 14px; }
+.ma-log div { display: flex; justify-content: space-between; gap: 10px; padding: 11px 12px; }
+.ma-log div + div { border-top: 1px solid rgba(20, 23, 26, .1); }
+.ma-log .know { color: #2e7d4f; font-weight: 600; }
+.ma-log .again { color: #c0392b; font-weight: 600; }
+.ma-fake-btn { display: flex; align-items: center; justify-content: center; cursor: default; }
+.ma-app .sa-card.flipped .sa-card-body { overflow: hidden; }

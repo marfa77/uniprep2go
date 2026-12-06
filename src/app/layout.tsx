@@ -37,6 +37,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // The Telegram Mini App (/tg) and its SDK set attributes on <html> before hydration.
+      suppressHydrationWarning
       className={`${literata.variable} ${sourceSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
