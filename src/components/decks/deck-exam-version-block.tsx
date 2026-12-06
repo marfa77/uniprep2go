@@ -39,7 +39,7 @@ export function DeckExamVersionBlock({ model }: DeckExamVersionBlockProps) {
         className="mt-2 text-lg font-semibold tracking-tight text-[#18140f] sm:text-xl"
         id="deck-exam-version-heading"
       >
-        {model.examName} — what this product is (and isn&apos;t)
+        {`${model.examName} — what this product is (and isn't)`}
       </h2>
       <dl className="mt-4 space-y-3 text-sm leading-6">
         {rows.map(({ term, detail }) => (
