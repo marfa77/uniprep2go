@@ -118,7 +118,8 @@ export async function POST(request: Request) {
   }
 
   const builtIn = /\sdefault$/i.test(text.trim());
-  const wantsStats = shouldReturnStats(text) || /^\/stats(@mariccol_bot)?\s+default$/i.test(text.trim());
+  const wantsStats =
+    shouldReturnStats(text) || /^\/stats(@(mariccol_bot|uniprep2go_bot))?\s+default$/i.test(text.trim());
   const wantsReset = shouldResetStats(text);
   const wantsResetAll = shouldResetAllStats(text);
   const wantsSync = shouldSyncPrices(text);
