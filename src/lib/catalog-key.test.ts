@@ -202,7 +202,7 @@ describe("catalog key", () => {
       "cfa-level-2-anki-deck": 25,
       "cfa-level-1-formula-reference-2026": 19,
       "ptcb-study-guide-2026": 14,
-      "portuguese-survival-anki-deck": 15,
+      "portuguese-survival-anki-deck": 25,
       "nebosh-anki-deck": 25,
       "belgium-flanders-mo-anki-deck": 25,
       "cfa-level-1-pass-pack": 29,

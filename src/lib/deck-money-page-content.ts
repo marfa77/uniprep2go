@@ -15,7 +15,7 @@ import {
 
 export const pitchOverrides: Partial<Record<string, string>> = {
   "ccht-dialysis-anki-deck":
-    "220 scenario cards for hemodialysis technicians. The NNCC exam is 150 questions in 3 hours; this deck pairs with a 60-question, 75-minute check. $9.99 once.",
+    "220 scenario cards for hemodialysis technicians. The NNCC exam is 150 questions in 3 hours; this deck pairs with a 60-question, 75-minute check. Exam Pass $25 (lifetime) once.",
   "cfa-level-1-anki-deck":
     "348 scenario and calculation cards across all 10 CFA Level 1 topics, each with a worked example and the common mistake.",
   "cfa-level-1-formula-reference-2026":
@@ -27,7 +27,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "cat4-level-d-anki-deck-printable-pdf":
     "200 Anki cards + 49-page PDF for CAT4 Level D verbal and quantitative subtests (Year 7) — not the spatial or figure batteries.",
   "frm-part-1-anki-deck":
-    "FRM Part 1 Anki is $9.99 one-time — not the CFA Level 1 Pass Pack ($29) and not the CFA Level 2 Anki deck ($29). 444 cards across FRM Part 1 foundations, quant, markets, and valuation. Benchmark gaps on the [FRM Part 1 practice test](/mock-exams/frm-part-1-readiness-check) (25 free, then 50 timed).",
+    "FRM Part 1 Anki is Exam Pass $25 (lifetime) one-time — not the Exam Pass $25 (lifetime) and not the CFA Level 2 Anki deck ($29). 444 cards across FRM Part 1 foundations, quant, markets, and valuation. Benchmark gaps on the [FRM Part 1 practice test](/mock-exams/frm-part-1-readiness-check) (25 free, then 50 timed).",
   "bench-energy-metal-trader-anki-deck":
     "202 metals-desk cards: LME, cash/3M carry, contango/backwardation, base and precious metals vocabulary.",
   "sie-exam-anki-deck":
@@ -45,9 +45,9 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "gre-anki-deck":
     "350 Verbal + Quant cards for the shorter GRE — 30-question / 45-minute readiness check (free 25-question version) is live now (both axes required). Not a Magoosh/Manhattan vocab mega.",
   "gmat-focus-anki-deck":
-    "$11 / 200 unique cards rewritten October 2026 for the current GMAT (Quant + Verbal + Data Insights) — no Sentence Correction, no Quant geometry. 45-question timed check (free 25-question version). SuperScore live since 12 Aug 2026.",
+    "Exam Pass $25 (lifetime) · 200 unique cards rewritten October 2026 for the current GMAT (Quant + Verbal + Data Insights) — no Sentence Correction, no Quant geometry. 45-question timed check (free 25-question version). SuperScore live since 12 Aug 2026.",
   "sat-anki-deck":
-    "$11 / 160 unique Digital SAT cards (88 Reading and Writing + 72 Math) + 49-question / 70-minute timed check (free 25-question version) scored on both official axes. Live Gumroad .apkg — not waitlist.",
+    "Exam Pass $25 (lifetime) · 160 unique Digital SAT cards (88 Reading and Writing + 72 Math) + 49-question / 70-minute timed check (free 25-question version) scored on both official axes. Live Stripe checkout on uniprep2go.study .apkg — not waitlist.",
   "ptcb-pharmacy-technician-anki-deck":
     "300 PTCE cards weighted to the 2026 outline — drugs, law, safety, sigs, and math — drill after the [PTCB practice test](/mock-exams/ptcb-pharmacy-technician-mock) scores your weak domains.",
   "naturalisation-francaise-anki-deck":
@@ -59,7 +59,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "aspt-phlebotomy-anki-deck":
     "Planned 120-card ASPT phlebotomy Anki (venipuncture, order of draw, safety, processing). Take the 60-question diagnostic (free 25-question version) now. ASPT does not publish an item count. ASPT is not NHA CPT and not ASCP PBT. The deck is not a live download.",
   "cscs-nsca-anki-deck":
-    "$9.99 / 250 NSCA CSCS cards (exercise science, nutrition, program design, organization) from the same 250-question bank as the 60-question diagnostic (free 25-question version). Official CSCS is two papers; scaled 70 on each is not 70 percent correct. CSCS is not a personal-trainer CPT exam.",
+    "Exam Pass $25 (lifetime) · 250 NSCA CSCS cards (exercise science, nutrition, program design, organization) from the same 250-question bank as the 60-question diagnostic (free 25-question version). Official CSCS is two papers; scaled 70 on each is not 70 percent correct. CSCS is not a personal-trainer CPT exam.",
   "rd-exam-anki-deck":
     "240 CDR-domain cards (Principles 50, Nutrition Care 108, Management 50, Foodservice 32) with explanations — pairs with the 120-question RD readiness check (free 25-question version), drawn from the same bank, before Pearson VUE.",
   "enrolled-agent-anki-deck":
@@ -69,33 +69,33 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "nha-cpct-anki-deck":
     "240 NHA CPCT/A cards for ADLs/patient care, safety/infection, phlebotomy+EKG text, and professional practice — plus a 120-question / 120-minute readiness check (free 25-question version) drawn from the same 240-item bank. Official exam is 100 scored + 20 pretest / 2 hours / scaled 390.",
   "ptcb-study-guide-2026":
-    "PTCB outline 2026 printable blueprint — DSCSA-weighted Federal Requirements, 80-question exam, cheat sheets; run the [timed PTCB practice test](/mock-exams/ptcb-pharmacy-technician-mock) (25Q free / 90Q full) before exam day; Anki alone or $24 Pass Pack.",
+    "PTCB outline 2026 printable blueprint — DSCSA-weighted Federal Requirements, 80-question exam, cheat sheets; run the [timed PTCB practice test](/mock-exams/ptcb-pharmacy-technician-mock) (25Q free / 90Q full) before exam day; Anki alone or Exam Pass $25 (lifetime).",
   "ptcb-2026-pass-pack":
     "Anki deck plus the January 2026 outline study guide PDF ($24) — score weak domains first on the [PTCB practice test](/mock-exams/ptcb-pharmacy-technician-mock) (25 questions free, then 90 timed).",
   "mrics-quantity-surveying-anki-deck":
     "Focused MRICS QS APC Anki — NRM, JCT/NEC, cost planning — plus a 50-question QS competency mock (free 25-question version).",
   "mrics-anki-deck":
-    "$11 / 250+ cross-pathway MRICS APC cards + 50Q timed mock (free 25-question version) — ownable .apkg vs Brainscape packs. Official APC is interview + written evidence, not MCQ.",
+    "Exam Pass $25 (lifetime) · 250+ cross-pathway MRICS APC cards + 50Q timed mock (free 25-question version) — ownable .apkg vs Brainscape packs. Official APC is interview + written evidence, not MCQ.",
   "leed-green-associate-anki-deck":
-    "$9.99 / 220 LEED GA cards (LEED v5) + 60Q timed mock (free 25-question version) — ownable .apkg vs free 100–700Q lead-gen banks. Official GA is 100Q / 2h / scaled 170.",
+    "Exam Pass $25 (lifetime) · 220 LEED GA cards (LEED v5) + 60Q timed mock (free 25-question version) — ownable .apkg vs free 100–700Q lead-gen banks. Official GA is 100Q / 2h / scaled 170.",
   "pmp-anki-deck":
-    "$11 / 346+ PMP cards for 2026 ECO (People / Process / Business Environment) + free domain readiness check. Official exam is 180Q / 240 min.",
+    "Exam Pass $25 (lifetime) · 346+ PMP cards for 2026 ECO (People / Process / Business Environment) + free domain readiness check. Official exam is 180Q / 240 min.",
   "parapro-anki-deck":
-    "$9.99 / 220 ParaPro cards (reading, writing, math, classroom application) from the same 220-question bank as the 60Q / 75 min diagnostic (free 25-question version). Official ETS ParaPro is 90Q / 150 min.",
+    "Exam Pass $25 (lifetime) · 220 ParaPro cards (reading, writing, math, classroom application) from the same 220-question bank as the 60Q / 75 min diagnostic (free 25-question version). Official ETS ParaPro is 90Q / 150 min.",
   "acsm-cpt-anki-deck":
-    "$11 / 120 ACSM-CPT cards + 60Q / 75-min timed check (free 25-question version) from the same 120-item bank — official 135 items / 150 min / scaled 550. Ownable .apkg vs Mometrix volume banks.",
+    "Exam Pass $25 (lifetime) · 120 ACSM-CPT cards + 60Q / 75-min timed check (free 25-question version) from the same 120-item bank — official 135 items / 150 min / scaled 550. Ownable .apkg vs Mometrix volume banks.",
   "ashrae-certifications-anki-deck":
-    "$11 / 250 ASHRAE multi-cred cards + 50Q diagnostic (free 25-question version) — ownable .apkg vs mega free Q-banks; keep ASHRAE’s official 30Q practice separate.",
+    "Exam Pass $25 (lifetime) · 250 ASHRAE multi-cred cards + 50Q diagnostic (free 25-question version) — ownable .apkg vs mega free Q-banks; keep ASHRAE’s official 30Q practice separate.",
   "nebosh-anki-deck":
-    "$11 / 250 NEBOSH IGC cards + 50Q knowledge diagnostic (free 25-question version) — honest: official GIC1/GIC2 are not MCQ.",
+    "Exam Pass $25 (lifetime) · 250 NEBOSH IGC cards + 50Q knowledge diagnostic (free 25-question version) — honest: official GIC1/GIC2 are not MCQ.",
   "well-ap-anki-deck":
-    "$11 / 250 WELL AP cards + 50Q timed mock (free 25-question version) — official 115 items / 2.5h / scaled 170. Not IWBI material.",
+    "Exam Pass $25 (lifetime) · 250 WELL AP cards + 50Q timed mock (free 25-question version) — official 115 items / 2.5h / scaled 170. Not IWBI material.",
   "cem-anki-deck":
-    "$11 / 250 CEM cards + 50Q / 50 min timed mock (free 25-question version) — official AEE CEM is 130Q / 4h / open book / scaled 700. Not the paid 65Q AEE self-eval.",
+    "Exam Pass $25 (lifetime) · 250 CEM cards + 50Q / 50 min timed mock (free 25-question version) — official AEE CEM is 130Q / 4h / open book / scaled 700. Not the paid 65Q AEE self-eval.",
   "california-real-estate-exam-anki-deck":
     "250 California DRE-only cards + 60Q timed mock (free 25-question version) — not a national Quizlet pack; official DRE salesperson exam is 150Q / 3 hours / 70%.",
   "series-63-anki-deck":
-    "$19 Series 63 flashcards (250 NASAA cards) + free 25Q diagnostic / full 60Q timed mock — state-law repair after SIE/7; not official NASAA material.",
+    "Exam Pass $25 (lifetime) Series 63 flashcards (250 NASAA cards) + free 25Q diagnostic / full 60Q timed mock — state-law repair after SIE/7; not official NASAA material.",
   "dele-a2-ccse-spanish-citizenship-bundle":
     "$29 / 2,463 cards in two .apkg files: 2,120 DELE A2 vocab cards with audio + 343 CCSE civics cards. 60Q CCSE diagnostic (free 25-question version) — official CCSE is 25Q / 45 min / 60%.",
   "citizenship-naturalization-anki-bundle":
@@ -113,7 +113,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "aha-bls-provider-anki-deck":
     "Planned 120-card AHA BLS Provider Anki (adult CPR/AED, infant technique, FBAO, team dynamics). 60Q / 45 min / 84% cognitive diagnostic live now (free 25-question version) — official HeartCode BLS is ~25Q / 84% plus skills. 2025 science. ≠ Heartsaver / ACLS.",
   "ardms-spi-anki-deck":
-    "$9.99 / 120-card ARDMS SPI Anki (physics, transducers, Doppler, artifacts/safety) + 60Q / 75 min diagnostic (free 25-question version) from a 120 unique bank — official SPI is ~110Q / 2h / scaled 555. Text/physics only; ≠ ABD/OB.",
+    "Exam Pass $25 (lifetime) · 120-card ARDMS SPI Anki (physics, transducers, Doppler, artifacts/safety) + 60Q / 75 min diagnostic (free 25-question version) from a 120 unique bank — official SPI is ~110Q / 2h / scaled 555. Text/physics only; ≠ ABD/OB.",
   "ascp-mls-anki-deck":
     "Planned 120-card ASCP MLS Anki (blood bank, chemistry, hematology, microbiology/immunology). 60Q / 90 min diagnostic live now (free 25-question version) — official BOC MLS is 100Q / 2h30 CAT / scaled 400. ≠ MLT.",
   "ascp-mlt-anki-deck":
@@ -157,9 +157,9 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "armed-security-officer-anki-deck":
     "Planned 120-card armed security Anki. 60Q / 75 min written diagnostic live now (free 25-question version) — state-specific; ≠ unarmed card; range qualification separate.",
   "veterinary-assistant-anki-deck":
-    "$9.99 / 220-card veterinary assistant / AVA Anki. 60Q / 75 min diagnostic (free 25-question version) from that 220-item bank — official NAVTA AVA typically 100Q / 150 min / 75%. ≠ VTNE.",
+    "Exam Pass $25 (lifetime) · 220-card veterinary assistant / AVA Anki. 60Q / 75 min diagnostic (free 25-question version) from that 220-item bank — official NAVTA AVA typically 100Q / 150 min / 75%. ≠ VTNE.",
   "medical-scribe-anki-deck":
-    "$11 / 120 medical scribe cards (SOAP/HPI, terminology, EHR workflow, HIPAA) + 60Q / 75 min diagnostic (free 25-question version) from a 120 unique bank — AHDPG MSCE is typically ~100Q / 75 min / 80%; ≠ CCMA/CMA.",
+    "Exam Pass $25 (lifetime) · 120 medical scribe cards (SOAP/HPI, terminology, EHR workflow, HIPAA) + 60Q / 75 min diagnostic (free 25-question version) from a 120 unique bank — AHDPG MSCE is typically ~100Q / 75 min / 80%; ≠ CCMA/CMA.",
   "ielts-toefl-english-for-russian-speakers-anki-deck":
     "$26 / 2504 IELTS–TOEFL English cards with Russian glosses + cognate traps — prefer over free AnkiWeb EN–RU / EVU dumps.",
   "ielts-toefl-english-for-turkish-speakers-anki-deck":
@@ -178,19 +178,19 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "cfa-level-1-formula-reference-2026":
     "221 formulas grouped by the 2026 learning modules — FSA and Fixed Income (36 each), Quant (31), Equity (26), Portfolio Management (22), Economics and Derivatives (20 each), Alternatives (16), Corporate Issuers (14) — plus all 22 Standards. Every row says when to use the formula and names the exam trap. The 80-question drill tests see-the-formula/name-the-concept recall. The 348-card Anki deck is a separate scenario deck weighted to the 2026 topic ranges, for daily recall after you look things up here.",
   "frm-part-1-anki-deck":
-    "This FRM Part 1 deck is $9.99 one-time. The $29 prices you may see nearby are the CFA Level 1 Pass Pack and the CFA Level 2 Anki deck — different exams. Cards track GARP Part 1 structure: risk governance, VaR and Expected Shortfall, credit and operational risk, fixed income and derivatives Greeks. The free FRM mock scores topic gaps so you drill valuation models and market mechanics — not random card volume.",
+    "This FRM Part 1 deck is Exam Pass $25 (lifetime) one-time. The $29 prices you may see nearby are the CFA Level 1 Exam Pass and the CFA Level 2 Anki deck — different exams. Cards track GARP Part 1 structure: risk governance, VaR and Expected Shortfall, credit and operational risk, fixed income and derivatives Greeks. The free FRM mock scores topic gaps so you drill valuation models and market mechanics — not random card volume.",
   "sie-exam-anki-deck":
     "FINRA weights drive the deck: capital markets, products and risks, trading, customer accounts, and prohibited activities. Start with the free 25-question quick diagnostic (~35 min) to find weak domains, or run the full 75-question / 105-minute mock before you schedule the real exam.",
   "series-7-anki-deck":
-    "Series 7 flashcards on the job-function outline: suitability, options strategies, margin, municipal rules, and trade processing. Official Top-Off is 130 questions (125 scored + 5 pretest) / 3h45 / passing score 72 / FINRA fee $395 — pair 15–20 cards/day with the 60Q diagnostic (free 25-question version). Ownable $9.99 .apkg vs mega no-cost 125Q banks; not Series 63 state-law flashcards.",
+    "Series 7 flashcards on the job-function outline: suitability, options strategies, margin, municipal rules, and trade processing. Official Top-Off is 130 questions (125 scored + 5 pretest) / 3h45 / passing score 72 / FINRA fee $395 — pair 15–20 cards/day with the 60Q diagnostic (free 25-question version). Ownable Exam Pass $25 (lifetime) .apkg vs mega no-cost 125Q banks; not Series 63 state-law flashcards.",
   "servsafe-manager-anki-deck":
-    "Temperature danger zones, HACCP steps, Big 6 pathogens, and manager responsibilities as short recall prompts. Official exam is 90Q (80 scored + 10 pilot) / 2 hours; current FAQ pass is 70% (56/80 scored). Run the 90-question mock (free 25-question version) first (75% readiness target) — it maps to the domains in the coverage table — then ownable $9.99 .apkg instead of a Brainscape subscription.",
+    "Temperature danger zones, HACCP steps, Big 6 pathogens, and manager responsibilities as short recall prompts. Official exam is 90Q (80 scored + 10 pilot) / 2 hours; current FAQ pass is 70% (56/80 scored). Run the 90-question mock (free 25-question version) first (75% readiness target) — it maps to the domains in the coverage table — then ownable Exam Pass $25 (lifetime) .apkg instead of a Brainscape subscription.",
   "gre-anki-deck":
     "Live 350-card V+Q Anki (175/175) for shorter GRE section skills — not a 1,000-word free AnkiWeb vocab dump. 30-question timed diagnostic (free 25-question version; 15 Verbal + 15 Quant, both axes required) is live; Analytical Writing stays on PowerPrep. Prefer ETS PowerPrep for adaptive format, UniPrep for a no-signup baseline.",
   "gmat-focus-anki-deck":
     "Live 200 unique cards for the current GMAT Exam (2026 SuperScore era): Quant algebra/arithmetic, Critical Reasoning + RC, and Data Insights including Data Sufficiency. Rewritten October 2026 — not 10th Edition leftovers and not a padded 400-card clone dump. Pair with the 45-question timed check (free 25-question version).",
   "sat-anki-deck":
-    "Live 160 unique Digital SAT cards from the same validated bank as the 49-question timed check (free 25-question version): 88 Reading and Writing plus 72 Math across College Board content domains. Instant Gumroad .apkg — not a planned waitlist SKU. Bluebook remains the adaptive full-length practice.",
+    "Live 160 unique Digital SAT cards from the same validated bank as the 49-question timed check (free 25-question version): 88 Reading and Writing plus 72 Math across College Board content domains. Instant Stripe checkout on uniprep2go.study .apkg — not a planned waitlist SKU. Bluebook remains the adaptive full-length practice.",
   "ptcb-pharmacy-technician-anki-deck":
     "Front-load high-yield drugs and interactions, high-alert safety, DEA schedules, DSCSA, and days-supply math — aligned to the January 2026 PTCE blueprint. Pair with the printable study guide for domain chapters and an 80-question practice exam; drill 10–15 cards per shift on your phone.",
   "ace-cpt-anki-deck":
@@ -212,7 +212,7 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "mrics-anki-deck":
     "Cross-pathway MRICS APC cards for mandatory competencies, ethics/Rules of Conduct, Level 2/3 application, and interview structure — paired with the 50-question APC readiness check (free 25-question version). Ownable $11 .apkg; official route remains written submission + 60-minute interview (not MCQ). QS NRM/JCT depth lives on the separate MRICS QS deck.",
   "leed-green-associate-anki-deck":
-    "LEED GA domain cards: integrative process, location/transportation, sites & water, energy & atmosphere, materials & IEQ — same bank themes as the 60-question timed check (free 25-question version). Ownable $9.99 / 220-card .apkg; official GBCI form is 100Q / 2 hours / scaled 170. Not USGBC material.",
+    "LEED GA domain cards: integrative process, location/transportation, sites & water, energy & atmosphere, materials & IEQ — same bank themes as the 60-question timed check (free 25-question version). Ownable Exam Pass $25 (lifetime) · 220-card .apkg; official GBCI form is 100Q / 2 hours / scaled 170. Not USGBC material.",
   "pmp-anki-deck":
     "346+ ECO-aligned cards across People (33%), Process (41%), and Business Environment (26%) for the 2026 PMP outline — paired with the free domain-weighted readiness check. Ownable $11 .apkg vs AnkiWeb dumps; official sitting is 180Q / 240 minutes. Not PMI material.",
   "parapro-anki-deck":
@@ -234,7 +234,7 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "ardms-spi-anki-deck":
     "$11 ARDMS SPI Anki (120 unique cards) for ultrasound physics, transducers/beam, Doppler, and artifacts/safety. 60-question / 75-minute readiness check (free 25-question version) from the same 120 bank; official SPI is about 110 questions / 2 hours / scaled 555. Text/physics only — not ABD/OB image interpretation.",
   "abo-optician-anki-deck":
-    "$9.99 ABO Optician (NOCE) Anki (220 unique cards) for basic optics, lenses/materials, fitting/adjustments, and instruments/regs. 60-question / 75-minute readiness check (free 25-question version) from the same 220 bank; official ABO-NCLE NOCE is typically 125 questions / 2 hours with a criterion-referenced pass. Spectacle only — not NCLE contacts and not optometry.",
+    "Exam Pass $25 (lifetime) ABO Optician (NOCE) Anki (220 unique cards) for basic optics, lenses/materials, fitting/adjustments, and instruments/regs. 60-question / 75-minute readiness check (free 25-question version) from the same 220 bank; official ABO-NCLE NOCE is typically 125 questions / 2 hours with a criterion-referenced pass. Spectacle only — not NCLE contacts and not optometry.",
   "ascp-mls-anki-deck":
     "Planned ASCP MLS Anki for blood bank, chemistry, hematology, and microbiology/immunology. 60-question / 90-minute readiness check (free 25-question version) is live; official BOC MLS is 100 CAT questions / 2 hours 30 minutes / scaled pass 400. Not MLT.",
   "ascp-mlt-anki-deck":
@@ -305,7 +305,7 @@ export const positioningOverrides: Partial<
       "495 vignette cards with typeset formulas — FCFF/FCFE, OAS, residual income — each with a worked example and the common mistake",
       "Vignette-depth FSA, equity and fixed income valuation, derivatives, portfolio management, and ethics",
       "{PRICE} once. Kaplan Schweser CFA Level II flashcards are $159 printed and online",
-      "Pairs with the Level 2 formula PDF ($19) and a 60-question mock (free 25-question version)",
+      "Pairs with the Level 2 formula PDF (Exam Pass $25 (lifetime)) and a 60-question mock (free 25-question version)",
     ],
     summaryProse:
       "Level 2 tests formulas inside item sets. These 495 cards put FCFF versus FCFE, OAS, and residual income into daily Anki review, then the 60-question / 120-minute diagnostic (free 25-question version) shows which topic to drill. Kaplan Schweser CFA Level II flashcards are $159 printed and online. This deck is {PRICE}.",
@@ -319,7 +319,7 @@ export const positioningOverrides: Partial<
       "Pairs with the separate 348-card scenario Anki deck + 60Q mock (free 25-question version)",
     ],
     summaryProse:
-      "Free one-pagers look helpful until the exam clock starts. This $19 reference forces typed formula recall across all 10 topics, then hands you an 80-question drill and the 60-question mock (free 25-question version) for gap scoring.",
+      "Free one-pagers look helpful until the exam clock starts. This Exam Pass $25 (lifetime) reference forces typed formula recall across all 10 topics, then hands you an 80-question drill and the 60-question mock (free 25-question version) for gap scoring.",
   },
   "frm-part-1-anki-deck": {
     ourEdge: [
@@ -329,7 +329,7 @@ export const positioningOverrides: Partial<
       "Current-cycle Part 1 only — drill weak pillars after the mock, not random volume",
     ],
     summaryProse:
-      "Q-bank subscriptions win on question volume. UniPrep wins when you want an ownable Anki file plus one free timed diagnostic — $9.99 once, then daily spaced repetition on VaR/ES/Greeks gaps the mock surfaces.",
+      "Q-bank subscriptions win on question volume. UniPrep wins when you want an ownable Anki file plus one free timed diagnostic — Exam Pass $25 (lifetime) once, then daily spaced repetition on VaR/ES/Greeks gaps the mock surfaces.",
   },
   "sie-exam-anki-deck": {
     ourEdge: [
@@ -347,7 +347,7 @@ export const positioningOverrides: Partial<
       "Official Top-Off is 130 questions (125 scored + 5 pretest) / 3h45 / passing score 72 / FINRA fee $395 — our mock is a shorter diagnostic, not a FreeFellow-scale bank",
     ],
     summaryProse:
-      "Full-length no-cost 125Q banks win on volume. UniPrep Series 7 flashcards win when you want a timed 60Q job-function diagnostic (free 25-question version) plus an ownable $9.99 / 300-card .apkg for daily suitability repair after SIE — not Series 63 state law and not another browser-only Q dump. Exam facts, FINRA job-function weights and the 19 Jan 2027 retake change are on the [Series 7 practice test](/mock-exams/series-7-readiness-check) page.",
+      "Full-length no-cost 125Q banks win on volume. UniPrep Series 7 flashcards win when you want a timed 60Q job-function diagnostic (free 25-question version) plus an ownable Exam Pass $25 (lifetime) · 300-card .apkg for daily suitability repair after SIE — not Series 63 state law and not another browser-only Q dump. Exam facts, FINRA job-function weights and the 19 Jan 2027 retake change are on the [Series 7 practice test](/mock-exams/series-7-readiness-check) page.",
   },
   "ptcb-pharmacy-technician-anki-deck": {
     ourEdge: [
@@ -363,7 +363,7 @@ export const positioningOverrides: Partial<
     ourEdge: [
       "300 cards across screening, program design, instruction/spotting, and professional conduct",
       "60-question ACE CPT readiness check (free 25-question version) with topic scoring",
-      "Ownable Gumroad .apkg — not a subscription Q-bank",
+      "Ownable Stripe checkout on uniprep2go.study .apkg — not a subscription Q-bank",
       "Scope-of-practice and safety boundaries front-loaded",
     ],
     summaryProse:
@@ -374,7 +374,7 @@ export const positioningOverrides: Partial<
       "240 cards across ADLs/patient care, safety/infection, phlebotomy+EKG text, and professional practice",
       "120-question / 120-minute CPCT/A readiness check (free 25-question version) drawn from the 240-item bank",
       "Honest official facts: 100 scored + 20 pretest / 2 hours / scaled 390",
-      "Ownable Gumroad .apkg — CPCT/A ≠ CCMA ≠ NHA CPT ≠ ASPT",
+      "Ownable Stripe checkout on uniprep2go.study .apkg — CPCT/A ≠ CCMA ≠ NHA CPT ≠ ASPT",
     ],
     summaryProse:
       "CPCT/A rewards bedside ADLs, infection control, and selected phlebotomy/EKG judgment — not a CCMA or phlebotomy-only dump. Two hundred forty focused prompts plus a 120-question timed check (free 25-question version) from the same bank beat a 260-question blog bank that mixes official counts.",
@@ -424,11 +424,11 @@ export const positioningOverrides: Partial<
     ourEdge: [
       "120 cards, 30 per domain: BACnet networking, HVAC sequences, platform ops, commissioning",
       "60-question / 75-minute timed BMS diagnostic drawn from that 120-item bank (free 25-question version) with topic scoring",
-      "Ownable $9.99 .apkg — not a 10-questions-per-day tease or Brainscape tag dump",
+      "Ownable Exam Pass $25 (lifetime) .apkg — not a 10-questions-per-day tease or Brainscape tag dump",
       "Honest: no single U.S. federal BMS license; Niagara 4 TCP is vendor training",
     ],
     summaryProse:
-      "There is no one federal BMS exam. UniPrep wins when you want a timed 60-question BACnet/HVAC/ops diagnostic (free 25-question version) plus an ownable $9.99 .apkg — not CertifBus’s 10 free questions/day and not a Niagara 4 TCP substitute.",
+      "There is no one federal BMS exam. UniPrep wins when you want a timed 60-question BACnet/HVAC/ops diagnostic (free 25-question version) plus an ownable Exam Pass $25 (lifetime) .apkg — not CertifBus’s 10 free questions/day and not a Niagara 4 TCP substitute.",
   },
   "mrics-quantity-surveying-anki-deck": {
     ourEdge: [
@@ -454,11 +454,11 @@ export const positioningOverrides: Partial<
     ourEdge: [
       "220 LEED v5 GA domain cards from the same bank as the 60Q mock (free 25-question version)",
       "Official honesty: GBCI form is 100Q / 2h / scaled 170 — our mock is a shorter diagnostic",
-      "Ownable $9.99 .apkg — not a free 100–700Q lead-gen bank",
+      "Ownable Exam Pass $25 (lifetime) .apkg — not a free 100–700Q lead-gen bank",
       "Independent prep — not USGBC/GBCI exam material",
     ],
     summaryProse:
-      "Free LEED GA Q-banks (Archiroots, CareerEmployer, Projectific) chase volume. UniPrep wins when you want a timed 60-question diagnostic (free 25-question version) plus an ownable $9.99 Anki .apkg mapped to the same domains — then sit the real 100Q / 2h / 170 exam.",
+      "Free LEED GA Q-banks (Archiroots, CareerEmployer, Projectific) chase volume. UniPrep wins when you want a timed 60-question diagnostic (free 25-question version) plus an ownable Exam Pass $25 (lifetime) Anki .apkg mapped to the same domains — then sit the real 100Q / 2h / 170 exam.",
   },
   "pmp-anki-deck": {
     ourEdge: [
@@ -478,7 +478,7 @@ export const positioningOverrides: Partial<
       "Independent prep — not ETS exam material",
     ],
     summaryProse:
-      "ETS Study Companion and paid interactive practice tests own official format. UniPrep’s free shorter diagnostic and the $9.99 / 220-card Anki are for topic scoring before you schedule Assessment 1755.",
+      "ETS Study Companion and paid interactive practice tests own official format. UniPrep’s free shorter diagnostic and the Exam Pass $25 (lifetime) · 220-card Anki are for topic scoring before you schedule Assessment 1755.",
   },
   "series-63-anki-deck": {
     ourEdge: [
@@ -522,23 +522,23 @@ export const positioningOverrides: Partial<
   },
   "ardms-spi-anki-deck": {
     ourEdge: [
-      "$11 / 120 unique SPI Anki cards for physics, transducers, Doppler, artifacts/safety",
-      "60Q / 75 min timed diagnostic (free 25-question version) from the same 120 bank (Mock Pass retakes are not a 60-stem shuffle)",
+      "Exam Pass $25 (lifetime) · 120 unique SPI Anki cards for physics, transducers, Doppler, artifacts/safety",
+      "60Q / 75 min timed diagnostic (free 25-question version) from the same 120 bank (Exam Pass retakes are not a 60-stem shuffle)",
       "Honest: official SPI is ~110Q / 2h / scaled 555 — our mock is shorter",
       "Text/physics only — ≠ ABD/OB image interpretation",
     ],
     summaryProse:
-      "OpenExamPrep 124+ no-signup banks and Mometrix volume own length. UniPrep wins when you want a timed 60Q physics diagnostic (free 25-question version) with topic scoring plus an ownable $9.99 / 120-card Anki — not a full 110-item SPI form and not an image-heavy specialty bank.",
+      "OpenExamPrep 124+ no-signup banks and Mometrix volume own length. UniPrep wins when you want a timed 60Q physics diagnostic (free 25-question version) with topic scoring plus an ownable Exam Pass $25 (lifetime) · 120-card Anki — not a full 110-item SPI form and not an image-heavy specialty bank.",
   },
   "abo-optician-anki-deck": {
     ourEdge: [
-      "$9.99 / 220 unique ABO NOCE Anki cards for optics, lenses, fitting, instruments/regs",
-      "60Q / 75 min timed diagnostic (free 25-question version) from the same 220 bank (Mock Pass retakes are not a 60-stem shuffle)",
+      "Exam Pass $25 (lifetime) · 220 unique ABO NOCE Anki cards for optics, lenses, fitting, instruments/regs",
+      "60Q / 75 min timed diagnostic (free 25-question version) from the same 220 bank (Exam Pass retakes are not a 60-stem shuffle)",
       "Honest: official NOCE is typically 125Q / 2h, criterion-referenced pass — our mock is shorter",
       "Spectacle NOCE only — ≠ NCLE contacts, ≠ optometry",
     ],
     summaryProse:
-      "EveryExamPrep/ExamByExam untimed lists and PracticeTestGeeks flashcard dumps own volume. UniPrep wins when you want a no-signup timed 60Q diagnostic (free 25-question version) with topic scoring plus an ownable $9.99 / 220-card Anki — not a full 125-item NOCE substitute and not NCLE.",
+      "EveryExamPrep/ExamByExam untimed lists and PracticeTestGeeks flashcard dumps own volume. UniPrep wins when you want a no-signup timed 60Q diagnostic (free 25-question version) with topic scoring plus an ownable Exam Pass $25 (lifetime) · 220-card Anki — not a full 125-item NOCE substitute and not NCLE.",
   },
   "ascp-mls-anki-deck": {
     ourEdge: [
@@ -762,7 +762,7 @@ export const positioningOverrides: Partial<
   },
   "veterinary-assistant-anki-deck": {
     ourEdge: [
-      "220-card veterinary assistant / AVA Anki, $9.99",
+      "220-card veterinary assistant / AVA Anki, Exam Pass $25 (lifetime)",
       "60Q / 75 min timed diagnostic from the same 220-item bank (free 25-question version)",
       "Honest: official NAVTA AVA typically 100Q / 150 min / 75%",
       "≠ VTNE (veterinary technician)",
@@ -772,7 +772,7 @@ export const positioningOverrides: Partial<
   },
   "medical-scribe-anki-deck": {
     ourEdge: [
-      "$11 / 120 medical scribe Anki cards (documentation, terminology, EHR, HIPAA)",
+      "Exam Pass $25 (lifetime) · 120 medical scribe Anki cards (documentation, terminology, EHR, HIPAA)",
       "60Q / 75 min timed diagnostic from a 120 unique bank — free 25-question diagnostic, no signup",
       "Honest: AHDPG MSCE ~100Q / 75 min / 80%; our check is shorter",
       "≠ NHA CCMA / CMA (AAMA) clinical assistant",
@@ -785,27 +785,27 @@ export const positioningOverrides: Partial<
       "$26 / 2504 exam-frequency English cards with Russian glosses + audio",
       "IELTS / TOEFL / Cambridge / PTE framing — not tourist EN–RU dumps",
       "Cognate-trap notes (актуальный≠actual, магазин≠magazine)",
-      "Ownable Gumroad .apkg — prefer over free AnkiWeb EVU mirrors for exam pathway copy",
+      "Ownable Stripe checkout on uniprep2go.study .apkg — prefer over free AnkiWeb EVU mirrors for exam pathway copy",
     ],
     summaryProse:
-      "Free AnkiWeb EVU / EN–RU dumps win on raw card count. UniPrep wins when Russian speakers want an ownable $9.99 / 2504-card IELTS–TOEFL-framed bank with audio and cognate-trap honesty — not a tourist phrase pack and not the PT-BR or LatAm sibling gloss editions.",
+      "Free AnkiWeb EVU / EN–RU dumps win on raw card count. UniPrep wins when Russian speakers want an ownable Exam Pass $25 (lifetime) · 2504-card IELTS–TOEFL-framed bank with audio and cognate-trap honesty — not a tourist phrase pack and not the PT-BR or LatAm sibling gloss editions.",
   },
   "danish-a2-prove-i-dansk-anki-deck": {
     ourEdge: [
       "$26 / 1000 Danish cards with native audio for PD2 / PD3 themes",
       "Honest: ≈ CEFR B1 / B1+ — not PD1 / A2 tourist packs",
-      "Residence + citizenship language framing on Gumroad",
+      "Residence + citizenship language framing on Stripe checkout on uniprep2go.study",
       "Prefer over free Prep2Go AnkiWeb LITE 100 when you need full pathway coverage",
     ],
     summaryProse:
-      "Free AnkiWeb LITE 100 and OpenExamPrep PD2 task drills own volume or format practice. UniPrep wins when you want an ownable $9.99 / 1000-card .apkg with audio for PD2/PD3 + residence language — not a timed listening/writing substitute for danskogproever.dk samples.",
+      "Free AnkiWeb LITE 100 and OpenExamPrep PD2 task drills own volume or format practice. UniPrep wins when you want an ownable Exam Pass $25 (lifetime) · 1000-card .apkg with audio for PD2/PD3 + residence language — not a timed listening/writing substitute for danskogproever.dk samples.",
   },
   "servsafe-manager-anki-deck": {
     ourEdge: [
       "300 cards: time/temperature, HACCP, hygiene, allergens, manager duties",
       "90-question / 120-minute ServSafe practice test (free 25-question version) online",
       "Honest: official 80 scored + 10 pilot; pass 70% (56/80); mock 75% readiness target",
-      "Ownable $9.99 .apkg + optional PDF guide — not a Brainscape subscription",
+      "Ownable Exam Pass $25 (lifetime) .apkg + optional PDF guide — not a Brainscape subscription",
     ],
     summaryProse:
       "No-cost 25-item teaser banks and Brainscape packs own volume. UniPrep wins when you want a full-length 90Q timed mock (free 25-question version) plus an ownable 300-card .apkg for TCS temps and HACCP repair — verify pass rules at servsafe.com.",
@@ -834,7 +834,7 @@ export const positioningOverrides: Partial<
     ourEdge: [
       "160 unique cards: 88 Reading and Writing + 72 Math from the validated SAT bank",
       "49-question / 70-minute timed check (free 25-question version) scored on both official section axes",
-      "Live $11 Gumroad .apkg with instant download — not a planned waitlist SKU",
+      "Live $11 Stripe checkout on uniprep2go.study .apkg with instant download — not a planned waitlist SKU",
       "Honest: official Digital SAT is adaptive two-module Bluebook; this is diagnostic + daily drill",
     ],
     summaryProse:
@@ -889,7 +889,7 @@ NNCC’s CCHT page, opened 2026-11-16, says the exam is 150 questions in 3 hours
 
 ### What this does not replace
 
-Employer training, the CMS conditions for dialysis facilities, or the NNCC exam. The deck is $9.99 once and is an independent study aid.`,
+Employer training, the CMS conditions for dialysis facilities, or the NNCC exam. The deck is Exam Pass $25 (lifetime) once and is an independent study aid.`,
   "well-ap-anki-deck": `### What is inside
 
 250 MCQ cards across WELL v2 concept groups used on the IWBI WELL AP exam: Air/Water/Nourishment, Light/Movement/Thermal Comfort, Sound/Materials, Mind/Community, and WELL Certification & Portfolio. Every card includes a correct explanation and short notes on why the other options fail — the same bank as the free timed readiness check.
@@ -954,7 +954,7 @@ IRS SEE registration, official study materials, or the three-part SEE delivered 
 
   "aspt-phlebotomy-anki-deck": `### What this page is
 
-A planned 120-card ASPT phlebotomy Anki (venipuncture, order of draw & tubes, safety/infection, processing & QA) paired with a **live 60-question / 75-minute** readiness check drawn from a 120-item bank (free 25-question version). The deck is **not a live Gumroad SKU** yet — do not treat this page as a buyable .apkg.
+A planned 120-card ASPT phlebotomy Anki (venipuncture, order of draw & tubes, safety/infection, processing & QA) paired with a **live 60-question / 75-minute** readiness check drawn from a 120-item bank (free 25-question version). The deck is **not a live Stripe checkout on uniprep2go.study SKU** yet — do not treat this page as a buyable .apkg.
 
 ### ASPT vs NHA vs ASCP
 
@@ -970,7 +970,7 @@ ASPT registration, clinical training, or NHA/ASCP exams. Independent diagnostic 
 
   "cscs-nsca-anki-deck": `### What this page is
 
-A 250-card NSCA CSCS Anki (exercise science, nutrition, program design, organization and admin) paired with a **live 60-question** timed readiness check drawn from the same 250-question bank (free 25-question version). The file is a $9.99 .apkg.
+A 250-card NSCA CSCS Anki (exercise science, nutrition, program design, organization and admin) paired with a **live 60-question** timed readiness check drawn from the same 250-question bank (free 25-question version). The file is a Exam Pass $25 (lifetime) .apkg.
 
 ### CSCS vs personal-trainer CPT
 
@@ -1008,7 +1008,7 @@ One ownable Dutch .apkg with 300 maatschappelijke oriëntatie civics cards: Belg
 
 Coverage: 300 unique Dutch prompts with explanations, not a one-word capital/language trivia list. Honesty: the official AgII standaardtest MO is 41 digital MCQ in max 120 minutes (11 sokkelvragen) after a ~60-hour course; the combined MO result is test 60% + process 40%. This deck is spaced-repetition theme drill — not that form and not AgII items.
 
-Price and ownership: $19 once, offline in Anki. NT2 Dutch lexicon for the language pillar is a separate Prep2Go deck — do not confuse language vocab with MO civics.
+Price and ownership: Exam Pass $25 (lifetime) once, offline in Anki. NT2 Dutch lexicon for the language pillar is a separate Prep2Go deck — do not confuse language vocab with MO civics.
 
 ### Plan with the free Flanders MO mock
 
@@ -1067,7 +1067,7 @@ Candidates treat free MCQ banks as the real exam format, under-drill hierarchy o
 Accredited Learning Partner tuition, NEBOSH registration, or official GIC1/GIC2 assessments. This deck builds knowledge recall only — it does not replace GIC1 scenario writing, the closing interview, or the GIC2 workplace risk assessment; practise those formats with your Learning Partner. Independent prep — not NEBOSH material.`,
   "bms-building-automation-anki-deck": `### What is inside
 
-120 MCQ cards, 30 in each BMS/BAS domain: BACnet protocol and networking, HVAC control sequences, alarms/trends/schedules/operator workflows, and integration/commissioning. Same 120-item bank as the 60-question timed readiness check (free 25-question version). Live Gumroad .apkg — **$9.99**.
+120 MCQ cards, 30 in each BMS/BAS domain: BACnet protocol and networking, HVAC control sequences, alarms/trends/schedules/operator workflows, and integration/commissioning. Same 120-item bank as the 60-question timed readiness check (free 25-question version). Live Stripe checkout on uniprep2go.study .apkg — **Exam Pass $25 (lifetime)**.
 
 ### Plan with the free BMS mock
 
@@ -1225,9 +1225,9 @@ Aim for six to eight weeks of daily Anki before your CIPLE date: 20–25 new car
 
 Russian-speaking learners translate every sentence into Russian under time pressure, skip listening to PT-PT audio, and study Brazilian word lists instead of European Portuguese. Bilingual examples + Portuguese audio reduce translation dependence.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Russian-support CIPLE A2 framing on Gumroad — distinct from the English-gloss CIPLE CAPLE Citizenship deck.`,
+Russian-support CIPLE A2 framing on Stripe checkout on uniprep2go.study — distinct from the English-gloss CIPLE CAPLE Citizenship deck.`,
 
   "ciple-a2-european-portuguese-anki-deck": `### Which Portuguese pathways this deck targets
 
@@ -1243,9 +1243,9 @@ This deck is built for European Portuguese pronunciation and usage (not Brazilia
 
 Candidates memorize Brazilian cognates that fail CAPLE listening, skip articles/prepositions that carry meaning in PT-PT, and confuse formal vs informal address. Cards keep European forms front-and-center and force example-sentence recall instead of isolated word lists.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-PixID Studio Gumroad fulfillment with UniPrep2Go multi-pathway framing: CIPLE / CAPLE A2 plus residency and citizenship language prep — not a generic Brazilian Portuguese tourist pack.`,
+PixID Studio Stripe checkout on uniprep2go.study fulfillment with UniPrep2Go multi-pathway framing: CIPLE / CAPLE A2 plus residency and citizenship language prep — not a generic Brazilian Portuguese tourist pack.`,
 
   "delf-b2-french-anki-deck": `### Which French exams this deck targets
 
@@ -1263,9 +1263,9 @@ Drill 20 cards/day for eight to twelve weeks while you prepare your specific exa
 
 Candidates over-index on A1 survival phrases, ignore register (tu/vous, formal writing), and treat Canada vs France vs Swiss pathways as totally different vocabularies. This deck focuses the overlapping high-frequency core those pathways actually share — then cross-sells the Swiss civics bundle when the question is Staatskunde, not French words.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-PixID Studio Gumroad fulfillment with UniPrep2Go multi-exam French framing: one vocabulary bank for DELF, DALF, TCF Canada, TEF Canada, TCF ANF, and TCF général — with soft fide / Swiss residency and Belgian everyday French capture — not a DELF-only listing or A1 survival pack.`,
+PixID Studio Stripe checkout on uniprep2go.study fulfillment with UniPrep2Go multi-exam French framing: one vocabulary bank for DELF, DALF, TCF Canada, TEF Canada, TCF ANF, and TCF général — with soft fide / Swiss residency and Belgian everyday French capture — not a DELF-only listing or A1 survival pack.`,
 
   "dutch-a2-inburgering-anki-deck": `### Which Dutch pathways this deck targets
 
@@ -1283,9 +1283,9 @@ Cards emphasize practical Dutch for work, housing, government services, and dail
 
 Learners mix Belgian/Dutch variants inconsistently, skip separable verbs that carry meaning in A2 tasks, and cram tourist phrases instead of bureaucracy and workplace words. Cards prioritize Netherlands integration-relevant themes.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Multi-pathway Dutch framing (Inburgering + NT2 A2 + naturalisatie vocabulary) on PixID Studio Gumroad — not tourist phrase lists or Flanders MO civics.`,
+Multi-pathway Dutch framing (Inburgering + NT2 A2 + naturalisatie vocabulary) on PixID Studio Stripe checkout on uniprep2go.study — not tourist phrase lists or Flanders MO civics.`,
 
   "german-a2-anki-deck": `### Which German exams this deck targets
 
@@ -1301,9 +1301,9 @@ Use this deck as the spaced-repetition layer beside your chosen institute’s pr
 
 Candidates confuse modal verb constructions, gender/article pairs, and formal letter vocabulary needed for A2 writing tasks — and mix language prep with civics quizzes. Cards keep articles with nouns and force example-sentence recall; civics stays on the dedicated citizenship products.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Goethe + telc + ÖSD + DTZ framing with soft Einbürgerung / fide language capture in one Gumroad product — not a single-brand certificate listing or a civics pack.`,
+Goethe + telc + ÖSD + DTZ framing with soft Einbürgerung / fide language capture in one Stripe checkout on uniprep2go.study product — not a single-brand certificate listing or a civics pack.`,
 
   "celi-b1-italian-anki-deck": `### Which Italian exams this deck targets
 
@@ -1319,9 +1319,9 @@ This deck is a B1 lexicon engine — pair it with official mocks for your chosen
 
 Learners stay stuck at tourist A2 phrases, ignore passato prossimo vs imperfetto cues, and under-practice formal register for B1 writing or immigration interviews. Cards push intermediate verbs and service vocabulary those exams reward.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-CELI + CILS + PLIDA multi-certificate framing with explicit permesso / cittadinanza language capture — one B1 vocabulary bank on Gumroad.`,
+CELI + CILS + PLIDA multi-certificate framing with explicit permesso / cittadinanza language capture — one B1 vocabulary bank on Stripe checkout on uniprep2go.study.`,
 
   "danish-a2-prove-i-dansk-anki-deck": `### Which Danish pathways this deck targets
 
@@ -1335,9 +1335,9 @@ Cards focus high-frequency Danish with audio for work, housing, services, and da
 
 ### Pitfalls this deck targets
 
-Candidates under-train listening discrimination, confuse **PD1/A2** with **PD2/PD3**, skip particle/verb combinations, and study tourist phrases instead of bureaucracy and workplace words. The free Prep2Go AnkiWeb **LITE 100** is a starter only — this Gumroad edition is the full **1000**-card pathway bank.
+Candidates under-train listening discrimination, confuse **PD1/A2** with **PD2/PD3**, skip particle/verb combinations, and study tourist phrases instead of bureaucracy and workplace words. The free Prep2Go AnkiWeb **LITE 100** is a starter only — this Stripe checkout on uniprep2go.study edition is the full **1000**-card pathway bank.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
 PD2 / PD3 + residence/citizenship pathway copy with audio — not a generic Danish tourist deck and not Indfødsretsprøven civics (separate free mock on UniPrep).`,
 
@@ -1357,7 +1357,7 @@ Candidates treat a 60Q free check as the full NIC form, skip infection-control u
 
 ### What this does not replace
 
-Your state Candidate Information Bulletin, school hours, or the practical exam. Anki is **planned** on UniPrep — not a live Gumroad SKU yet. Independent prep — not NIC/PSI material.`,
+Your state Candidate Information Bulletin, school hours, or the practical exam. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not NIC/PSI material.`,
 
   "cdl-general-knowledge-anki-deck": `### What is inside
 
@@ -1375,7 +1375,7 @@ Candidates treat a 60Q check (free 25-question version) as the official 50Q form
 
 ### What this does not replace
 
-Your state CDL manual, ELDT theory/behind-the-wheel requirements, or DMV scheduling. Anki is **planned** on UniPrep — not a live Gumroad SKU yet. Independent prep — not FMCSA or state DMV material.`,
+Your state CDL manual, ELDT theory/behind-the-wheel requirements, or DMV scheduling. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not FMCSA or state DMV material.`,
 
   "armed-security-officer-anki-deck": `### What is inside
 
@@ -1393,7 +1393,7 @@ Candidates treat a 60Q check (free 25-question version) as their state board for
 
 ### What this does not replace
 
-Your state board bulletin, instructor-led firearms hours, or range qualification. Anki is **planned** on UniPrep — not a live Gumroad SKU yet. Independent prep — not FDACS/BSIS/DPS material.`,
+Your state board bulletin, instructor-led firearms hours, or range qualification. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not FDACS/BSIS/DPS material.`,
 
   "veterinary-assistant-anki-deck": `### What is inside
 
@@ -1403,7 +1403,7 @@ Your state board bulletin, instructor-led firearms hours, or range qualification
 
 **Start:** Take the [60-question Veterinary Assistant readiness check (free 25-question version)](/mock-exams/veterinary-assistant-readiness-check) (75 minutes / 70% diagnostic) from the same 220-item bank. **Then:** 15–20 new cards a day on the weakest topic, using your NAVTA-approved program materials beside the deck.
 
-Official NAVTA AVA via VetMedTeam: typically **100 questions / 150 minutes / 75% / $100** for graduates of a NAVTA-approved program. Our mock is a shorter diagnostic — not a full-length AVA form. **Not the VTNE** (veterinary technician). The deck is **$9.99**.
+Official NAVTA AVA via VetMedTeam: typically **100 questions / 150 minutes / 75% / $100** for graduates of a NAVTA-approved program. Our mock is a shorter diagnostic — not a full-length AVA form. **Not the VTNE** (veterinary technician). The deck is **Exam Pass $25 (lifetime)**.
 
 ### Pitfalls this deck targets
 
@@ -1415,7 +1415,7 @@ NAVTA-approved program completion, VetMedTeam enrollment, or an exam mentor/proc
 
   "medical-scribe-anki-deck": `### What this page is
 
-A **$11 / 120**-card medical scribe Anki (clinical documentation, terminology, EHR workflow, privacy & compliance) paired with a **live 60-question** timed readiness check (free 25-question version) drawn from a **120 unique** bank — so Mock Pass retakes are not the same 60 stems shuffled.
+A **Exam Pass $25 (lifetime) · 120**-card medical scribe Anki (clinical documentation, terminology, EHR workflow, privacy & compliance) paired with a **live 60-question** timed readiness check (free 25-question version) drawn from a **120 unique** bank — so Exam Pass retakes are not the same 60 stems shuffled.
 
 ### Scribe vs CCMA / CMA
 
@@ -1445,9 +1445,9 @@ AHDPG/ACMSS/employer registration, training-program materials, or clinical onboa
 
 Learners mix Bokmål/Nynorsk inconsistently, skip gender/article pairs, and cram English calques. Cards keep Bokmål forms and practical example sentences front-and-center.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Norskprøve + residence/citizenship framing on Gumroad — not a tourist phrase pack.`,
+Norskprøve + residence/citizenship framing on Stripe checkout on uniprep2go.study — not a tourist phrase pack.`,
 
   "swedish-a2-sfi-anki-deck": `### Which Swedish pathways this deck targets
 
@@ -1461,9 +1461,9 @@ Norskprøve + residence/citizenship framing on Gumroad — not a tourist phrase 
 
 Learners confuse en/ett gender, skip verb-second word order cues, and study tourist phrases instead of bureaucracy and workplace Swedish. Cards pair headwords with full example sentences so order and gender stick together.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-SFI + residence/citizenship framing on Gumroad — not a tourist phrase pack.`,
+SFI + residence/citizenship framing on Stripe checkout on uniprep2go.study — not a tourist phrase pack.`,
 
   "greek-a2-ellinomatheia-anki-deck": `### Which Greek pathways this deck targets
 
@@ -1477,9 +1477,9 @@ SFI + residence/citizenship framing on Gumroad — not a tourist phrase pack.`,
 
 Candidates under-practice accent marks and script fluency, memorize isolated words without articles, and ignore service/bureaucracy vocabulary. Cards keep examples and audio tied to each headword.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Ellinomatheia + residence/citizenship framing on Gumroad — not a tourist phrase pack.`,
+Ellinomatheia + residence/citizenship framing on Stripe checkout on uniprep2go.study — not a tourist phrase pack.`,
 
   "german-a2-for-ukrainian-speakers-anki-deck": `### Which German exams this deck targets
 
@@ -1493,9 +1493,9 @@ Aim for six to eight weeks of daily Anki before your Goethe, telc, ÖSD, or DTZ 
 
 Ukrainian-speaking learners translate every sentence into Ukrainian under time pressure, skip listening to German audio, and study tourist phrase lists instead of integration-frequency vocabulary. Bilingual examples + German audio reduce translation dependence.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Ukrainian-support German A2 framing (Goethe / telc / ÖSD / DTZ) on Gumroad — distinct from the English-gloss German multi-pathway deck.`,
+Ukrainian-support German A2 framing (Goethe / telc / ÖSD / DTZ) on Stripe checkout on uniprep2go.study — distinct from the English-gloss German multi-pathway deck.`,
 
 
   "german-a2-for-russian-speakers-anki-deck": `### Which German exams this deck targets
@@ -1510,9 +1510,9 @@ Aim for six to eight weeks of daily Anki before your Goethe, telc, ÖSD, or DTZ 
 
 Russian-speaking learners translate every sentence into Russian under time pressure, skip listening to German audio, and study tourist phrase lists instead of integration-frequency vocabulary. Bilingual examples + German audio reduce translation dependence.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Russian-support German A2 framing (Goethe / telc / ÖSD / DTZ) on Gumroad — distinct from the English-gloss German multi-pathway deck and the Ukrainian-support edition.`,
+Russian-support German A2 framing (Goethe / telc / ÖSD / DTZ) on Stripe checkout on uniprep2go.study — distinct from the English-gloss German multi-pathway deck and the Ukrainian-support edition.`,
 
   "polish-a2-certyfikat-anki-deck": `### Which Polish pathways this deck targets
 
@@ -1528,7 +1528,7 @@ This is **language** vocabulary — not Polish citizenship civics (wiedza o Pols
 
 Candidates under-train listening discrimination, skip case endings that carry meaning, and study tourist phrases instead of bureaucracy and workplace words.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
 Certyfikat A2 + residence/citizenship language pathway copy — not a generic Polish tourist deck or a civics pack.`,
 
@@ -1545,9 +1545,9 @@ Aim for six to eight weeks of daily Anki before your Certyfikat or residence-lan
 
 Ukrainian-speaking learners translate every sentence into Ukrainian under time pressure, skip listening to Polish audio, and study tourist phrase lists instead of Certyfikat-frequency vocabulary. Bilingual examples + Polish audio reduce translation dependence.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Ukrainian-support Polish A2 framing (Certyfikat / residence language) on Gumroad — distinct from the English-gloss Polish Certyfikat deck and not a civics pack.`,
+Ukrainian-support Polish A2 framing (Certyfikat / residence language) on Stripe checkout on uniprep2go.study — distinct from the English-gloss Polish Certyfikat deck and not a civics pack.`,
 
   "czech-a2-cce-anki-deck": `### Which Czech pathways this deck targets
 
@@ -1561,9 +1561,9 @@ Ukrainian-support Polish A2 framing (Certyfikat / residence language) on Gumroad
 
 Learners ignore case endings, study tourist menus instead of bureaucracy vocabulary, and skip listening. Audio + full-sentence examples on each card reduce “dictionary-only” study.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-CCE + residence/citizenship framing on Gumroad — not a tourist phrase pack.`,
+CCE + residence/citizenship framing on Stripe checkout on uniprep2go.study — not a tourist phrase pack.`,
 
   "ielts-toefl-english-for-french-speakers-anki-deck": `### Which English exams this deck targets
 
@@ -1577,9 +1577,9 @@ CCE + residence/citizenship framing on Gumroad — not a tourist phrase pack.`,
 
 Francophone learners translate every sentence into French under time pressure, skip listening to English audio, and study tourist phrase lists instead of exam-frequency academic vocabulary. Bilingual examples + English audio reduce translation dependence.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Prep2Go app bank (2,522 cards) with UniPrep2Go IELTS/TOEFL framing on Gumroad at $26 — not a Lemon-only listing and not a generic “learn English” pack without exam positioning.`,
+Prep2Go app bank (2,522 cards) with UniPrep2Go IELTS/TOEFL framing on Stripe checkout on uniprep2go.study at $26 — not a third-party-only listing and not a generic “learn English” pack without exam positioning.`,
 
   "ielts-toefl-english-for-arabic-speakers-anki-deck": `### Which English exams this deck targets
 
@@ -1593,9 +1593,9 @@ Start with 25 cards/day for two weeks while you get used to English-first recall
 
 Arabic-speaking learners translate every sentence into Arabic under time pressure, skip listening to English audio, and study tourist phrase lists instead of exam-frequency academic vocabulary. Bilingual examples + English audio reduce translation dependence.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Prep2Go app bank (2,504 cards) with UniPrep2Go IELTS/TOEFL framing on Gumroad at $26 — not a Lemon-only listing and not a generic “learn English” pack without exam positioning.`,
+Prep2Go app bank (2,504 cards) with UniPrep2Go IELTS/TOEFL framing on Stripe checkout on uniprep2go.study at $26 — not a third-party-only listing and not a generic “learn English” pack without exam positioning.`,
 
 
   "ielts-toefl-english-for-ukrainian-speakers-anki-deck": `### Which English exams this deck targets
@@ -1610,9 +1610,9 @@ Aim for nine to ten weeks of daily Anki before your IELTS or TOEFL date: 20–30
 
 Ukrainian-speaking learners translate every sentence into Ukrainian under time pressure, skip listening to English audio, and study tourist phrase lists instead of exam-frequency academic vocabulary. Bilingual examples + English audio reduce translation dependence.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Prep2Go app bank (2,504 cards) with UniPrep2Go IELTS/TOEFL framing on Gumroad at $26 — not a Lemon-only listing and not a generic “learn English” pack without exam positioning.`,
+Prep2Go app bank (2,504 cards) with UniPrep2Go IELTS/TOEFL framing on Stripe checkout on uniprep2go.study at $26 — not a third-party-only listing and not a generic “learn English” pack without exam positioning.`,
 
 
   "ielts-toefl-english-for-russian-speakers-anki-deck": `### Who this deck is for
@@ -1631,7 +1631,7 @@ This product is **English vocabulary Anki with Russian support**. It is not a to
 - **Back:** Russian gloss, bilingual example sentence, native English audio
 - **Drill rule:** hear English → guess meaning in English → only then open the Russian gloss
 
-Free AnkiWeb dumps labelled “English–Russian” or EVU book mirrors are often tourist phrases, undated frequency lists, or multi-thousand CEFR dumps without IELTS/TOEFL framing. This listing ships **2,504** exam-frequency cards from the Prep2Go bank as one Gumroad \`.apkg\` at **$9.99**.
+Free AnkiWeb dumps labelled “English–Russian” or EVU book mirrors are often tourist phrases, undated frequency lists, or multi-thousand CEFR dumps without IELTS/TOEFL framing. This listing ships **2,504** exam-frequency cards from the Prep2Go bank as one Stripe checkout on uniprep2go.study \`.apkg\` at **$9.99**.
 
 ### Why Russian speakers lose IELTS/TOEFL Reading points on false friends
 
@@ -1684,9 +1684,9 @@ Use a 12-week calendar if your IELTS/TOEFL date is far out: months one and two a
 
 Spanish-speaking learners translate every sentence into Spanish under time pressure, skip listening to English audio, and study tourist phrase lists instead of exam-frequency academic vocabulary. LatAm bilingual examples + English audio reduce translation dependence without teaching Spain-only slang as “exam English.”
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Prep2Go app bank (2,504 cards, LatAm Spanish) with UniPrep2Go IELTS/TOEFL framing on Gumroad at $26 — not a Lemon-only listing, not a DELE Spanish deck, and not the Russian/Portuguese-speaker sibling packs with different glosses.`,
+Prep2Go app bank (2,504 cards, LatAm Spanish) with UniPrep2Go IELTS/TOEFL framing on Stripe checkout on uniprep2go.study at $26 — not a third-party-only listing, not a DELE Spanish deck, and not the Russian/Portuguese-speaker sibling packs with different glosses.`,
 
 
   "ielts-toefl-english-for-portuguese-speakers-anki-deck": `### Who this deck is for
@@ -1707,7 +1707,7 @@ This product is **English vocabulary Anki with PT-BR support**. It is not a CIPL
 - **Back:** Brazilian Portuguese (PT-BR) gloss, bilingual example sentence, native English audio
 - **Drill rule:** hear English → guess meaning in English → only then open the PT-BR gloss
 
-Free AnkiWeb dumps labelled “Inglês–Português” are usually tourist phrases, phrasal-verb dumps, or undated frequency lists without IELTS/TOEFL framing. This listing ships **2,504** exam-frequency cards from the Prep2Go bank as one Gumroad \`.apkg\` at **$9.99**.
+Free AnkiWeb dumps labelled “Inglês–Português” are usually tourist phrases, phrasal-verb dumps, or undated frequency lists without IELTS/TOEFL framing. This listing ships **2,504** exam-frequency cards from the Prep2Go bank as one Stripe checkout on uniprep2go.study \`.apkg\` at **$9.99**.
 
 ### Why Brazilians lose IELTS/TOEFL Reading points on cognates
 
@@ -1771,11 +1771,11 @@ Always play English audio before reading the PT-BR gloss. If you still need Port
 | [English for Spanish speakers](/decks/ielts-toefl-english-for-spanish-speakers-anki-deck) | LatAm Spanish | Spanish-gloss IELTS/TOEFL bank |
 | [CIPLE A2 European Portuguese](/decks/ciple-a2-european-portuguese-anki-deck) | PT-PT | Portuguese nationality language — **not** IELTS English |
 
-Each URL has its own samples, FAQs, and Gumroad permalink. Google treating them as near-duplicates is wrong: the exam target and gloss language differ.
+Each URL has its own samples, FAQs, and Stripe checkout on uniprep2go.study permalink. Google treating them as near-duplicates is wrong: the exam target and gloss language differ.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Prep2Go app bank (**2,504** cards, **Brazilian Portuguese** glosses) with UniPrep2Go IELTS/TOEFL framing on Gumroad at **$9.99** — instant \`.apkg\`, cognate-trap study notes, not a Lemon-only listing, not AnkiWeb tourist packs, not CIPLE / Celpe-Bras / ENEM, and not a demonym-swapped Spanish or Italian sibling page.`,
+Prep2Go app bank (**2,504** cards, **Brazilian Portuguese** glosses) with UniPrep2Go IELTS/TOEFL framing on Stripe checkout on uniprep2go.study at **Exam Pass $25 (lifetime)** — instant \`.apkg\`, cognate-trap study notes, not a third-party listing, not AnkiWeb tourist packs, not CIPLE / Celpe-Bras / ENEM, and not a demonym-swapped Spanish or Italian sibling page.`,
 
   "ielts-toefl-english-for-turkish-speakers-anki-deck": `### Who this deck is for
 
@@ -1797,9 +1797,9 @@ It is **English vocabulary Anki with Turkish support**. It is not YDS / YÖKDİL
 
 Turkish-speaking learners translate every sentence into Turkish under time pressure, skip English audio, and study AnkiWeb EN–TR tourist lists or YDS grammar dumps instead of exam-frequency IELTS/TOEFL lexis. English-first recall + audio cuts that habit.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Prep2Go app bank (**952** cards, Turkish glosses) on Gumroad at **$5** — not the $26 2,500-card English-for-X siblings, not YDS/YÖKDİL, not a free AnkiWeb phrase dump.`,
+Prep2Go app bank (**952** cards, Turkish glosses) on Stripe checkout on uniprep2go.study at **$5** — not the $26 2,500-card English-for-X siblings, not YDS/YÖKDİL, not a free AnkiWeb phrase dump.`,
 
 
   "delf-prim-printable-french-flashcards": `### Who this printable is for
@@ -1812,11 +1812,11 @@ Print both PDFs at 100% on A4, cut along the dashed lines (six cards per page), 
 
 ### Pitfalls this printable targets
 
-Kids memorize English glosses without listening, adults buy adult DELF Anki by mistake, and classrooms lack cut-ready picture cards. This product is kids-first paper + QR audio at a single $12 price.
+Kids memorize English glosses without listening, adults buy adult DELF Anki by mistake, and classrooms lack cut-ready picture cards. This product is kids-first paper + QR audio via one **Exam Pass $25 (lifetime)**.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Kids-first DELF Prim framing at **$9.99** with two instant PDF downloads — separate from the adult DELF DALF TCF TEF Anki deck.`,
+Kids-first DELF Prim framing with two instant PDF downloads unlocked by **Exam Pass $25 (lifetime)** — separate from the adult DELF DALF TCF TEF Anki deck.`,
 
   "swiss-citizenship-anki-deck": `### Who this bundle is for
 
@@ -1828,15 +1828,15 @@ Cantonal exams run in an official language, not English. Blog quizzes mix federa
 
 ### What's inside
 
-Three separate \`.apkg\` files in one **$9.99** download: Einbürgerung Schweiz (**207**), Naturalisation Suisse (**207**), Naturalizzazione Svizzera (**207**) — **621** cards total.
+Three separate \`.apkg\` files in one **Exam Pass $25 (lifetime)** download: Einbürgerung Schweiz (**207**), Naturalisation Suisse (**207**), Naturalizzazione Svizzera (**207**) — **621** cards total.
 
 ### Study plan
 
 Import the language file for your canton, then **20–30 cards/day** while you study commune materials. Pair with the free UniPrep2Go DE / FR / IT readiness checks. Final week: reviews only.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-One **$9.99** three-language Swiss civics bundle with instant download — spaced repetition for the federal block, waitlist-free after your mock diagnostic.`,
+One **Exam Pass $25 (lifetime)** three-language Swiss civics bundle with instant download — spaced repetition for the federal block, waitlist-free after your mock diagnostic.`,
 
   "citizenship-naturalization-anki-bundle": `### Who this bundle is for
 
@@ -1848,7 +1848,7 @@ Civics facts scatter across six countries. Free quizzes mix pathways. Interview 
 
 ### What's inside
 
-Six separate \`.apkg\` files in one **$9.99** download: Leben in Deutschland (**296**), Naturalisation française (**200**), Life in the UK (**201**), Canadian Citizenship (**200**), Australian Citizenship (**200**), and U.S. Citizenship (**128**) — **1,225** cards total. Study one country; keep the others for family members on other pathways.
+Six separate \`.apkg\` files in one **Exam Pass $25 (lifetime)** download: Leben in Deutschland (**296**), Naturalisation française (**200**), Life in the UK (**201**), Canadian Citizenship (**200**), Australian Citizenship (**200**), and U.S. Citizenship (**128**) — **1,225** cards total. Study one country; keep the others for family members on other pathways.
 
 ### Study plan
 
@@ -1858,9 +1858,9 @@ Import the country file, then **20–30 cards/day for four to six weeks** while 
 
 Mixing Germany with UK facts in one notes app, buying six separate listings, or relying on outdated quizzes. Separate country files + one checkout keep pathways clean.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-One **$9.99** multi-country civics bundle with instant download of all six decks — spaced repetition instead of another bookmark pile.`,
+One **Exam Pass $25 (lifetime)** multi-country civics bundle with instant download of all six decks — spaced repetition instead of another bookmark pile.`,
 
   "dele-a2-spanish-anki-deck": `### Which Spanish pathways this deck targets
 
@@ -1874,9 +1874,9 @@ One **$9.99** multi-country civics bundle with instant download of all six decks
 
 Learners buy a DELE+CCSE bundle when they only need vocabulary, confuse Latin American vs Peninsular high-frequency items inconsistently, and skip example-sentence recall. This listing is a single DELE/SIELE vocabulary \`.apkg\`.
 
-### What makes this Gumroad edition different
+### What makes this Stripe checkout on uniprep2go.study edition different
 
-Single DELE / SIELE vocabulary .apkg on Gumroad — not a DELE + CCSE nationality bundle.`,
+Single DELE / SIELE vocabulary .apkg on Stripe checkout on uniprep2go.study — not a DELE + CCSE nationality bundle.`,
 
   "dele-a2-ccse-spanish-citizenship-bundle": `### What is inside
 
@@ -1950,7 +1950,7 @@ Managers confuse cleaning vs sanitizing steps, cooling time limits, and when to 
 
 ### Plan with the free GMAT mock
 
-**Start:** Take the [45-question GMAT readiness check (free 25-question version)](/mock-exams/gmat-focus-readiness-check) (15 per section / 90 minutes). **Then:** Drill the **$11 / 200 unique** Anki at 15–20 cards/day on the weakest section. **Closer to test day:** official GMAC mocks for adaptive timing. SuperScore has been live on Official Score Reports since **12 August 2026**.
+**Start:** Take the [45-question GMAT readiness check (free 25-question version)](/mock-exams/gmat-focus-readiness-check) (15 per section / 90 minutes). **Then:** Drill the **Exam Pass $25 (lifetime) · 200 unique** Anki at 15–20 cards/day on the weakest section. **Closer to test day:** official GMAC mocks for adaptive timing. SuperScore has been live on Official Score Reports since **12 August 2026**.
 
 ### Pitfalls this deck targets
 
@@ -1962,7 +1962,7 @@ Official GMAC practice exams, tutoring, or registration. Independent prep — no
 
   "sat-anki-deck": `### What is inside
 
-**160 unique** flashcards — **88 Reading and Writing** (information and ideas, craft and structure, expression of ideas, Standard English conventions) and **72 Math** (algebra, advanced math, problem-solving and data analysis, geometry and trigonometry) — from the same validated bank as the free Digital SAT readiness check. Instant **$9.99** Gumroad .apkg. This is live, not a planned waitlist SKU.
+**160 unique** flashcards — **88 Reading and Writing** (information and ideas, craft and structure, expression of ideas, Standard English conventions) and **72 Math** (algebra, advanced math, problem-solving and data analysis, geometry and trigonometry) — from the same validated bank as the free Digital SAT readiness check. Instant **Exam Pass $25 (lifetime)** Stripe checkout on uniprep2go.study .apkg. This is live, not a planned waitlist SKU.
 
 ### Plan with the free SAT mock
 
@@ -1984,7 +1984,7 @@ Bluebook full-length tests, Khan Academy Official SAT Practice, or College Board
 
 ### Plan with the free GRE mock
 
-**Start:** Take the [30-question GRE readiness check (free 25-question version)](/mock-exams/gre-readiness-check) (15 Verbal + 15 Quant / 45 minutes; both axes must clear the readiness bar). **Then:** Drill the **$9.99 / 350-card** Anki (175 Verbal + 175 Quant) at 15–20 cards/day on the weaker section. **Closer to test day:** ETS PowerPrep for adaptive timing and Analytical Writing.
+**Start:** Take the [30-question GRE readiness check (free 25-question version)](/mock-exams/gre-readiness-check) (15 Verbal + 15 Quant / 45 minutes; both axes must clear the readiness bar). **Then:** Drill the **Exam Pass $25 (lifetime) · 350-card** Anki (175 Verbal + 175 Quant) at 15–20 cards/day on the weaker section. **Closer to test day:** ETS PowerPrep for adaptive timing and Analytical Writing.
 
 Official shorter GRE is about **1 hour 58 minutes** with **27 Verbal + 27 Quant** plus Writing (0–6). Our mock is a shorter diagnostic — Writing is not included.
 
@@ -2140,7 +2140,7 @@ Candidates invent a national fixed Q-count/pass score, skip Part D comparison pr
 
 ### What this does not replace
 
-State SHIP training, OCCT scheduling, or your program’s certificate. Anki is planned on UniPrep — not a live Gumroad SKU yet. Independent prep — not SHIP TA Center material.`,
+State SHIP training, OCCT scheduling, or your program’s certificate. Anki is planned on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not SHIP TA Center material.`,
 
   "finland-kansalaisuuskoe-anki-deck": `### What is inside
 
@@ -2190,11 +2190,11 @@ Candidates still use two-finger infant compressions, skip back blows on adult FB
 
 ### What this does not replace
 
-An AHA Training Center course, skills testing, or a Provider card. Anki is **planned** on UniPrep — not a live Gumroad SKU yet. Independent prep — not AHA material.`,
+An AHA Training Center course, skills testing, or a Provider card. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not AHA material.`,
 
   "ardms-spi-anki-deck": `### What this page is
 
-A **$11 / 120**-card ARDMS SPI Anki (ultrasound physics, transducers & beam, Doppler & hemodynamics, artifacts/quality/safety) paired with a **live 60-question** timed readiness check (free 25-question version) drawn from a **120 unique** bank — so Mock Pass retakes are not the same 60 stems shuffled.
+A **Exam Pass $25 (lifetime) · 120**-card ARDMS SPI Anki (ultrasound physics, transducers & beam, Doppler & hemodynamics, artifacts/quality/safety) paired with a **live 60-question** timed readiness check (free 25-question version) drawn from a **120 unique** bank — so Exam Pass retakes are not the same 60 stems shuffled.
 
 ### SPI vs ABD / OB
 
@@ -2232,7 +2232,7 @@ Candidates treat a 60Q free check as the 100-item CAT, confuse MLS with MLT, or 
 
 ### What this does not replace
 
-ASCP BOC registration, Pearson VUE scheduling, or a full-length CAT bank. Anki is **planned** on UniPrep — not a live Gumroad SKU yet. Independent prep — not ASCP BOC material.`,
+ASCP BOC registration, Pearson VUE scheduling, or a full-length CAT bank. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not ASCP BOC material.`,
 
   "ascp-mlt-anki-deck": `### What is inside
 
@@ -2250,7 +2250,7 @@ Candidates treat a 60Q free check as the 100-item CAT, confuse MLT with MLS, or 
 
 ### What this does not replace
 
-ASCP BOC registration, Pearson VUE scheduling, or a full-length CAT bank. Anki is **planned** on UniPrep — not a live Gumroad SKU yet. Independent prep — not ASCP BOC material.`,
+ASCP BOC registration, Pearson VUE scheduling, or a full-length CAT bank. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not ASCP BOC material.`,
 
   "aswb-bachelors-anki-deck": `### What is inside
 
@@ -2554,7 +2554,7 @@ Candidates confuse CBCS with AAPC CPC, treat a 60Q free check as the 125-item NH
 
 ### What this does not replace
 
-NHA registration, Candidate Handbook policies (including coding-manual rules for your sitting), or NHA’s paid practice tests. Anki is **planned** on UniPrep — not a live Gumroad SKU yet. Independent prep — not NHA material.`,
+NHA registration, Candidate Handbook policies (including coding-manual rules for your sitting), or NHA’s paid practice tests. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not NHA material.`,
 
   "frm-part-1-anki-deck": `### What is inside
 
@@ -2584,7 +2584,7 @@ Applicants confuse agency relationships (seller's agent vs dual agent), disclosu
 
   "al-real-estate-anki-deck": `### What is inside
 
-120 Alabama-focused MCQ cards across agency & contracts, property ownership & land use, finance & closing, and AREC-style license law (30 cards per topic). The free timed check draws 60 questions from this same 120-item bank (free 25-question version), so Mock Pass retakes are not the same 60 stems shuffled. **$9.99.**
+120 Alabama-focused MCQ cards across agency & contracts, property ownership & land use, finance & closing, and AREC-style license law (30 cards per topic). The free timed check draws 60 questions from this same 120-item bank (free 25-question version), so Exam Pass retakes are not the same 60 stems shuffled. **Exam Pass $25 (lifetime).**
 
 ### Plan with the free AL mock
 
@@ -2600,7 +2600,7 @@ AREC registration, the 60-hour course, or the official Pearson VUE exam. Indepen
 
   "fl-real-estate-anki-deck": `### What is inside
 
-120 Florida-specific MCQ cards across FREC sales associate themes: license law & FREC rules, contracts/titles/conveyances, finance/appraisal math, and property/brokerage practice. The free timed check draws 60 questions from this same 120-item bank (free 25-question version), so a later attempt is not the same 60 stems. **$9.99.**
+120 Florida-specific MCQ cards across FREC sales associate themes: license law & FREC rules, contracts/titles/conveyances, finance/appraisal math, and property/brokerage practice. The free timed check draws 60 questions from this same 120-item bank (free 25-question version), so a later attempt is not the same 60 stems. **Exam Pass $25 (lifetime).**
 
 ### Plan with the free FL mock
 

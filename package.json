@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run admin-bot:knowledge && npm run check:boilerplate && next build",
+    "build": "npm run admin-bot:knowledge && npm run check:boilerplate && npm run check:exam-product-copy && next build",
+    "check:exam-product-copy": "node scripts/check-exam-product-copy.mjs",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",

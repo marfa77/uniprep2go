@@ -468,7 +468,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "IELTS / TOEFL English for Russian Speakers — 2504 Cards",
     studyLabel: "IELTS TOEFL English Anki for Russian speakers",
     description:
-      "Russians: 2,504 IELTS/TOEFL Anki cards with Russian glosses + актуально≠actual traps. Not AnkiWeb EVU dumps, not tourist EN–RU lists. Gumroad $26.",
+      "Russians: 2,504 IELTS/TOEFL Anki cards with Russian glosses + актуально≠actual traps. Not AnkiWeb EVU dumps, not tourist EN–RU lists. Stripe checkout on uniprep2go.study $26.",
     keywords: [
       "english for russian speakers anki",
       "ielts vocabulary russian speakers",
@@ -562,7 +562,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
   },
 
   "belgium-flanders-mo-anki-deck": {
-    title: "Flanders MO Anki | 300 Dutch Cards + Free 60Q Mock",
+    title: "Flanders MO Anki | 300 Dutch Cards + Free 25Q Diagnostic",
     headline: "Belgium Flanders MO — 300 Dutch Civics Flashcards",
     studyLabel: "Flanders MO Anki",
     description:
@@ -617,7 +617,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "IELTS / TOEFL English for Brazilians (PT-BR) — 2504 Cards · Not CIPLE",
     studyLabel: "IELTS TOEFL English Anki for Brazilians (PT-BR glosses)",
     description:
-      "Brazilians: 2,504 IELTS/TOEFL Anki cards with PT-BR glosses + atual≠actual traps. Not CIPLE, not Celpe-Bras, not the Spanish-gloss sibling. Gumroad $26.",
+      "Brazilians: 2,504 IELTS/TOEFL Anki cards with PT-BR glosses + atual≠actual traps. Not CIPLE, not Celpe-Bras, not the Spanish-gloss sibling. Stripe checkout on uniprep2go.study $26.",
     keywords: [
       "english for brazilian portuguese speakers anki",
       "ielts vocabulary for brazilians",
@@ -702,7 +702,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Swiss Citizenship Anki Bundle — DE / FR / IT · 621 Cards",
     studyLabel: "Swiss citizenship Staatskunde exam prep",
     description:
-      "Swiss citizenship Anki bundle: 621 federal Staatskunde flashcards in three .apkg decks (German, French, Italian). Free DE / FR / IT readiness checks funnel into this $12 Gumroad download. Independent study aid — not SEM material.",
+      "Swiss citizenship Anki bundle: 621 federal Staatskunde flashcards in three .apkg decks (German, French, Italian). Free DE / FR / IT readiness checks funnel into this $12 Stripe checkout on uniprep2go.study download. Independent study aid — not SEM material.",
     keywords: [
       "swiss citizenship anki",
       "einbürgerung anki",
@@ -771,11 +771,11 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "DELF / DALF diploma candidates, Canada immigration applicants (TCF Canada / TEF Canada), French naturalization (TCF ANF), French university applicants (TCF général), and fide / Swiss residency French language learners.",
   },
   "cfa-level-1-anki-deck": {
-    title: "CFA Level 1 Anki Deck 2027 — 348 Cards, $19 | UniPrep2Go",
+    title: "CFA Level 1 Anki Deck 2027 — 348 Cards, Exam Pass $25 (lifetime) | UniPrep2Go",
     headline: "CFA Level 1 Anki Deck — 348 Flashcards + Free Mock",
     studyLabel: "CFA Level 1 exam prep",
     description:
-      "CFA Level 1 Anki deck: 348 scenario cards weighted to all 10 CFA Level I topic ranges, worked example on every card, $19 one-time. Plus a 60-question timed mock (free 25-question version). Not CFA Institute material.",
+      "CFA Level 1 Anki deck: 348 scenario cards weighted to all 10 CFA Level I topic ranges, worked example on every card, Exam Pass $25 (lifetime) one-time. Plus a 60-question timed mock (free 25-question version). Not CFA Institute material.",
     keywords: [
       "best cfa level 1 anki deck",
       "cfa level 1 anki deck",
@@ -825,7 +825,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Best CFA Level 1 Formula Sheet PDF 2026 — 221 Formulas + 80Q Drill",
     studyLabel: "CFA Level 1 exam prep",
     description:
-      "Best CFA Level 1 formula sheet PDF for 2026: 221 typeset formulas with exam traps, all 22 Standards, 80-question recall drill, 48 print pages — not a free one-page cheat sheet. Pairs with 348-card Anki ($19) and 60Q mock (free 25-question version). Not CFA Institute curriculum.",
+      "Best CFA Level 1 formula sheet PDF for 2026: 221 typeset formulas with exam traps, all 22 Standards, 80-question recall drill, 48 print pages — not a free one-page cheat sheet. Pairs with 348-card Anki (Exam Pass $25 (lifetime)) and 60Q mock (free 25-question version). Not CFA Institute curriculum.",
     keywords: [
       "best cfa level 1 formula sheet",
       "cfa level 1 formula sheet pdf",
@@ -841,7 +841,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Best FRM Part 1 Anki — 444 Cards + Free Timed Mock",
     studyLabel: "FRM Part 1 exam prep",
     description:
-      "Best independent FRM Part 1 Anki: ownable 444-card .apkg (VaR, ES, Greeks, credit), $9.99. The free start is 25 questions. The full timed mock is 50 questions. Cheaper than AnalystPrep/Bionic Turtle 12-month packages when you want spaced repetition plus one diagnostic. Not GARP material.",
+      "Best independent FRM Part 1 Anki: ownable 444-card .apkg (VaR, ES, Greeks, credit), Exam Pass $25 (lifetime). The free start is 25 questions. The full timed mock is 50 questions. Cheaper than AnalystPrep/Bionic Turtle 12-month packages when you want spaced repetition plus one diagnostic. Not GARP material.",
     keywords: [
       "best frm part 1 anki deck",
       "frm part 1 anki deck",
@@ -891,7 +891,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Series 63 Flashcards — 250 NASAA Cards + Free Timed Mock",
     studyLabel: "Series 63 flashcards",
     description:
-      "Series 63 flashcards for NASAA Uniform Securities Act: 250 Anki cards weighted to ethics, communications, agents, and BDs — plus a free 25-question diagnostic and full 60Q timed mock with topic readiness scoring. $19 .apkg. Not NASAA material.",
+      "Series 63 flashcards for NASAA Uniform Securities Act: 250 Anki cards weighted to ethics, communications, agents, and BDs — plus a free 25-question diagnostic and full 60Q timed mock with topic readiness scoring. Exam Pass $25 (lifetime) .apkg. Not NASAA material.",
     keywords: [
       "series 63 flashcards",
       "series 63 anki",
@@ -926,19 +926,19 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "food safety manager study guide",
     ],
     intro:
-      "Food-service managers need TCS temperature and HACCP recall under the clock — use the 90-question timed mock (free 25-question version), then drill weak domains in the $9.99 / 300-card Anki (PDF guide sold separately).",
+      "Food-service managers need TCS temperature and HACCP recall under the clock — use the 90-question timed mock (free 25-question version), then drill weak domains in the Exam Pass $25 (lifetime) · 300-card Anki (PDF guide sold separately).",
   },
   "ptcb-2026-pass-pack": {
-    title: "PTCB 2026 Pass Pack — 300 Anki + Outline Study Guide PDF",
-    headline: "PTCB 2026 Pass Pack — Anki + Outline Study Guide",
-    studyLabel: "PTCB 2026 Pass Pack",
+    title: "PTCB 2026 Exam Pass — 300 Anki + Outline Study Guide PDF",
+    headline: "PTCB 2026 Exam Pass — Anki + Outline Study Guide",
+    studyLabel: "PTCB 2026 Exam Pass",
   },
   "ptcb-pharmacy-technician-anki-deck": {
-    title: "PTCB Anki Deck 2026 — 300 PTCE Flashcards, $19",
+    title: "PTCB Anki Deck 2026 — 300 PTCE Flashcards, Exam Pass $25 (lifetime)",
     headline: "PTCB Anki Deck — 300 PTCE Flashcards + Free Practice Test",
     studyLabel: "PTCB / PTCE exam prep",
     description:
-      "PTCB Anki deck for the 2026 PTCE: 300 flashcards on drugs, law, DSCSA, safety, sigs and days-supply math. $19 one-time + 90-question mock (free 25-question version).",
+      "PTCB Anki deck for the 2026 PTCE: 300 flashcards on drugs, law, DSCSA, safety, sigs and days-supply math. Exam Pass $25 (lifetime) one-time + 90-question mock (free 25-question version).",
     keywords: [
       "ptcb exam prep",
       "ptcb anki deck",
@@ -965,7 +965,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "ptcb cheat sheet",
     ],
     intro:
-      "Looking up the PTCB outline 2026? This printable blueprint maps January domain weights (DSCSA in Federal Requirements; compounding/alligation gone), adds an 80-question exam and cheat sheets, then points you to the free 25-question online diagnostic before you buy Anki or the $24 Pass Pack.",
+      "Looking up the PTCB outline 2026? This printable blueprint maps January domain weights (DSCSA in Federal Requirements; compounding/alligation gone), adds an 80-question exam and cheat sheets, then points you to the free 25-question online diagnostic before you buy Anki or the Exam Pass $25 (lifetime).",
   },
   "california-real-estate-exam-anki-deck": {
     title: "CA Real Estate Salesperson Anki | 250 DRE Cards + Free Mock",
@@ -1132,7 +1132,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     title: "CEM Exam Prep | 250 Cards + 50Q Mock (25Q Free)",
     headline: "Certified Energy Manager Anki — 250 Cards + Free Mock",
     description:
-      "Independent AEE CEM Anki: $11 / 250 cards across five Body of Knowledge groups plus a 50-question / 50-minute timed diagnostic (free 25-question version). Official CEM is 130Q / 4h / open book / scaled 700. Not AEE’s paid 65Q self-eval and not AEE exam material.",
+      "Independent AEE CEM Anki: Exam Pass $25 (lifetime) · 250 cards across five Body of Knowledge groups plus a 50-question / 50-minute timed diagnostic (free 25-question version). Official CEM is 130Q / 4h / open book / scaled 700. Not AEE’s paid 65Q self-eval and not AEE exam material.",
     keywords: [
       "cem anki",
       "certified energy manager flashcards",
@@ -1160,7 +1160,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "MRICS / APC Prep — 250 Anki Cards + Free Mock",
     studyLabel: "MRICS APC interview and competency prep",
     description:
-      "Best independent MRICS APC Anki: $11 / 250 cards for mandatory competencies, ethics, Level 2/3 advice, and interview structure — plus a 50-question timed diagnostic (free 25-question version). Ownable .apkg vs Brainscape packs. Official APC is written evidence + 60-min interview, not MCQ. QS NRM/JCT depth is a separate SKU.",
+      "Best independent MRICS APC Anki: Exam Pass $25 (lifetime) · 250 cards for mandatory competencies, ethics, Level 2/3 advice, and interview structure — plus a 50-question timed diagnostic (free 25-question version). Ownable .apkg vs Brainscape packs. Official APC is written evidence + 60-min interview, not MCQ. QS NRM/JCT depth is a separate SKU.",
     keywords: [
       "best mrics anki deck",
       "rics apc anki",
@@ -1287,7 +1287,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "free veterinary assistant practice test",
     ],
     intro:
-      "VA students who want a free timed AVA-style diagnostic before VetMedTeam’s official exam — then a $9.99 / 220-card .apkg. Not the VTNE technician pathway.",
+      "VA students who want a free timed AVA-style diagnostic before VetMedTeam’s official exam — then a Exam Pass $25 (lifetime) · 220-card .apkg. Not the VTNE technician pathway.",
   },
   "medical-scribe-anki-deck": {
     title: "Medical Scribe Anki | 120 Cards + 60Q Mock (25Q Free)",
@@ -1456,7 +1456,7 @@ export function buildDeckSearchFaqs(deck: SeoDeck) {
     faqs.push({
       question: "Where does the free PTCB mock fit with this outline guide?",
       answer:
-        "Take the free 25-question PTCB diagnostic (or the full 90Q session on the PTCB Exam Pass) at /mock-exams/ptcb-pharmacy-technician-mock for timed domain readiness first. This PDF’s 80-question exam is for outline reading; the separate 300-card Anki (or $24 Pass Pack with both) is for weak-topic remediation.",
+        "Take the free 25-question PTCB diagnostic (or the full 90Q session on the PTCB Exam Pass) at /mock-exams/ptcb-pharmacy-technician-mock for timed domain readiness first. This PDF’s 80-question exam is for outline reading; the separate 300-card Anki (or Exam Pass $25 (lifetime) with both) is for weak-topic remediation.",
     });
     faqs.push({
       question: "What is the PTCB outline 2026 / January PTCE blueprint?",

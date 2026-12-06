@@ -20,8 +20,8 @@ describe("catalog-price", () => {
     expect(formatCatalogListPrice()).toBe("$9.99");
   });
 
-  it("honors slug overrides (delf-prim → $9.99)", () => {
-    expect(getCatalogListPriceUsd("delf-prim-printable-french-flashcards")).toBe(9.99);
+  it("honors slug overrides (delf-prim → $25 Exam Pass)", () => {
+    expect(getCatalogListPriceUsd("delf-prim-printable-french-flashcards")).toBe(25);
   });
 
   it("fills {PRICE} and legacy UniPrep product prices", () => {

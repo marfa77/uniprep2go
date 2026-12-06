@@ -111,7 +111,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       },
     ],
     officialSourceNote:
-      "Official SIE: 80 items (75 scored + 5 unscored pretest), 105 minutes, passing score 70 on FINRA's equated scale. This 75-question diagnostic mirrors the scored portion with a UniPrep2Go readiness target of 70%. Each attempt draws 75 questions in FINRA's section mix (12 / 33 / 23 / 7) from a 250-question original bank, so Mock Pass retakes see new questions.",
+      "Official SIE: 80 items (75 scored + 5 unscored pretest), 105 minutes, passing score 70 on FINRA's equated scale. This 75-question diagnostic mirrors the scored portion with a UniPrep2Go readiness target of 70%. Each attempt draws 75 questions in FINRA's section mix (12 / 33 / 23 / 7) from a 250-question original bank, so Exam Pass retakes see new questions.",
     disclaimer: financeDisclaimer,
     description:
       "A timed 75-question SIE diagnostic drawn from a 250-question bank, with topic-weighted scoring, full question review, and a readiness verdict aligned to the official outline.",
@@ -209,7 +209,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       { id: "portfolio", label: "Portfolio Construction", questionCount: 6, weightPercent: 9, targetPercent: 70 },
     ],
     officialSourceNote:
-      "Each attempt draws 60 questions on the 2027 CFA Level I topic weights read on cfainstitute.org on 23 November 2026: Ethical and Professional Standards 7 (10–15%), Quantitative Methods 8 (11–14%), Economics 5 (6–9%), Financial Statement Analysis 7 (11–14%), Corporate Finance 4 (6–9%), Equities 7 (11–14%), Fixed Income 7 (11–14%), Derivatives and Risk Management 4 (6–9%), Alternative Investments 5 (6–9%), Portfolio Construction 6 (8–12%). The 300-item pool is still Ethics 50, Quantitative Methods 25, Economics 25, Financial Statement Analysis 35, Corporate Finance 20, Equities 35, Fixed Income 35, Derivatives and Risk Management 20, Alternative Investments 25, and Portfolio Construction 30, so retakes are not the same 60 stems. That pool is still heavier on Ethics and lighter on Quantitative Methods than the 2027 ranges. Official exam: 180 three-option multiple-choice questions in two 135-minute sessions (4.5 hours); CFA Institute sets the minimum passing score (MPS) after each administration and does not publish a fixed percentage. Our items use four options at the same 90-second pace. UniPrep2Go readiness target: 70%. Not a full CFA Institute mock exam.",
+      "Each attempt draws 60 questions on the 2027 CFA Level I topic weights read on cfainstitute.org on 23 November 2026: Ethical and Professional Standards 7 (10–15%), Quantitative Methods 8 (11–14%), Economics 5 (6–9%), Financial Statement Analysis 7 (11–14%), Corporate Finance 4 (6–9%), Equities 7 (11–14%), Fixed Income 7 (11–14%), Derivatives and Risk Management 4 (6–9%), Alternative Investments 5 (6–9%), Portfolio Construction 6 (8–12%). The 300-item bank is distributed across those ten topics (Ethics 50, Quantitative Methods 25, Economics 25, Financial Statement Analysis 35, Corporate Finance 20, Equities 35, Fixed Income 35, Derivatives and Risk Management 20, Alternative Investments 25, and Portfolio Construction 30), so retakes are not the same 60 stems shuffled. Official exam: 180 three-option multiple-choice questions in two 135-minute sessions (4.5 hours); CFA Institute sets the minimum passing score (MPS) after each administration and does not publish a fixed percentage. Our items use four options at the same 90-second pace. UniPrep2Go readiness target: 70%. Not a full CFA Institute mock exam.",
     disclaimer: financeDisclaimer,
     description:
       "A 60-question CFA Level 1 readiness diagnostic (free 25-question start) with weighted topic scoring, answer review, and a linked Anki deck repair plan for weak topics.",
@@ -283,7 +283,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       "Independent MCQ diagnostic on USCIS civics themes. Official naturalization civics is an oral interview: the 2025 test (N-400 filed on or after Oct 20, 2025) asks up to 20 of 128 questions, pass at 12; earlier filers take the 2008 test (up to 10 of 100, pass at 6). This page is 30 timed MCQs / 30 minutes / 80% — not the oral USCIS interview format.",
     disclaimer: citizenshipDisclaimer,
     description:
-      "A 30-question U.S. citizenship civics readiness check covering government, history, and geography — pairs with the $9.99 U.S. Citizenship Anki deck. Independent prep — not USCIS material.",
+      "A 30-question U.S. citizenship civics readiness check covering government, history, and geography — pairs with the Exam Pass $25 (lifetime) U.S. Citizenship Anki deck. Independent prep — not USCIS material.",
     examBody: "USCIS",
     lastUpdated: "2026-11-22",
     questionSourceNote:
@@ -350,7 +350,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       { id: "s7-f4", label: "Obtains and Verifies Customer Instructions", questionCount: 8, weightPercent: 11, targetPercent: 72 },
     ],
     officialSourceNote:
-      "Each attempt draws 60 questions weighted like FINRA's Series 7 outline (4 Seeks Business / 6 Opens Accounts / 42 Investment Recommendations / 8 Customer Instructions) from a 250-question bank of original scenario and calculation items, so Mock Pass retakes see new questions. Every wrong answer has a teaching note. Official Series 7 Top-Off: 130 questions (125 scored + 5 unscored pretest), 3 hours 45 minutes, passing score 72 on FINRA's equated scale, FINRA fee $395. UniPrep2Go readiness target: 72%. Not a full official FINRA practice exam.",
+      "Each attempt draws 60 questions weighted like FINRA's Series 7 outline (4 Seeks Business / 6 Opens Accounts / 42 Investment Recommendations / 8 Customer Instructions) from a 250-question bank of original scenario and calculation items, so Exam Pass retakes see new questions. Every wrong answer has a teaching note. Official Series 7 Top-Off: 130 questions (125 scored + 5 unscored pretest), 3 hours 45 minutes, passing score 72 on FINRA's equated scale, FINRA fee $395. UniPrep2Go readiness target: 72%. Not a full official FINRA practice exam.",
     disclaimer: financeDisclaimer,
     description:
       "A 60-question Series 7 readiness diagnostic (free 25-question version) drawn from a 250-question bank: options, muni, margin, tax and Reg BI scenarios weighted by FINRA job function, with answer review and a linked Anki deck repair plan.",
@@ -718,7 +718,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     examBody: "College Board",
     lastUpdated: "2026-10-04",
     questionSourceNote:
-      "Original UniPrep2Go questions authored for the Digital SAT readiness check (88 Reading and Writing + 72 Math unique cards in the live Anki bank; 49-question timed session). The matching Digital SAT Anki deck is a live $9.99 Gumroad .apkg, not a waitlist product.",
+      "Original UniPrep2Go questions authored for the Digital SAT readiness check (88 Reading and Writing + 72 Math unique cards in the live Anki bank; 49-question timed session). The matching Digital SAT Anki deck is a live Exam Pass $25 .apkg, not a waitlist product.",
     ankiDeckCardCount: 160,
   },
   {

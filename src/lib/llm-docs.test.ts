@@ -82,7 +82,7 @@ describe("LLM documents", () => {
   });
 
   it("exposes the ServSafe Manager PDF guide as a printable practice product", () => {
-    const deck = pricedDeck("servsafe-manager-complete-study-guide", 11);
+    const deck = pricedDeck("servsafe-manager-complete-study-guide", 25);
     const facts = buildDeckFacts(deck);
     const markdown = buildDeckMarkdown(deck);
 
@@ -180,7 +180,7 @@ describe("LLM documents", () => {
   });
 
   it("exposes the CAT4 bundle without duplicating cards in SERP copy", () => {
-    const deck = pricedDeck("cat4-level-d-anki-deck-printable-pdf", 11);
+    const deck = pricedDeck("cat4-level-d-anki-deck-printable-pdf", 25);
     const facts = buildDeckFacts(deck);
     const markdown = buildDeckMarkdown(deck);
 
@@ -261,19 +261,19 @@ describe("LLM documents", () => {
   });
 
   it("builds deck-specific facts for non-CFA decks", () => {
-    const deck = pricedDeck("portuguese-survival-anki-deck", 15);
+    const deck = pricedDeck("portuguese-survival-anki-deck", 25);
     const facts = buildDeckFacts(deck);
 
     expect(facts.category).toBe("language");
     expect(facts.category_label).toBe("Language Certifications");
     expect(facts.checkout_provider).toBe("Stripe");
     expect(facts.seller).toBe("PixID Studio");
-    expect(facts.price_usd).toBe(15);
+    expect(facts.price_usd).toBe(25);
     expect(JSON.stringify(facts)).not.toContain('"exam":"CFA Level 1"');
   });
 
   it("builds markdown for any available deck slug", () => {
-    const deck = pricedDeck("bench-energy-oil-trader-anki-deck", 19);
+    const deck = pricedDeck("bench-energy-oil-trader-anki-deck", 25);
     const markdown = buildDeckMarkdown(deck);
 
     expect(markdown).toContain("# Oil Trader Anki Deck — 211 Commodity Flashcards");
@@ -330,7 +330,9 @@ describe("LLM documents", () => {
     expect(llms).toContain("/decks/bms-building-automation-anki-deck");
     expect(llms).toContain("Life in the UK practice test free");
     expect(llms).toContain("$25 Exam Pass");
-    expect(llms).toContain("Stripe checkout on uniprep2go.study");
+    expect(llms).toMatch(
+      /Stripe on uniprep2go\.study|secure card payment on uniprep2go\.study/,
+    );
     expect(llms).not.toMatch(/Mock Pass|Bank Pass keys still work/i);
     expect(llms).toContain("$25 Exam Pass");
     expect(llms).toContain("/mock-exams/life-in-the-uk-readiness-check");

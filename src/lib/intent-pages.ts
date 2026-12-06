@@ -103,15 +103,15 @@ export const intentPages: IntentPage[] = [
     title: "FRM Part 1 Anki Compared: UniPrep, AnkiWeb, Examius, Bionic Turtle, AnalystPrep",
     eyebrow: "FRM Part 1 comparison",
     description:
-      "Compare FRM Part 1 Anki and study options: UniPrep2Go $9.99 / 444-card .apkg, AnkiWeb’s 40-card UniPrep LITE sample, Examius flashcards, Bionic Turtle, and AnalystPrep. Prices and formats checked 13 November 2026.",
+      "Compare FRM Part 1 Anki and study options: UniPrep2Go Exam Pass $25 (lifetime) · 444-card .apkg, AnkiWeb’s 40-card UniPrep LITE sample, Examius flashcards, Bionic Turtle, and AnalystPrep. Prices and formats checked 13 November 2026.",
     directAnswer:
-      "If you want an ownable FRM Part 1 Anki file, UniPrep2Go’s deck is $9.99 one-time for 444 Part 1 cards, with a free 25-question start and a 50-question timed mock. That $9.99 is not the CFA Level 1 Pass Pack ($29) or the CFA Level 2 Anki deck ($29). AnkiWeb hosts a free UniPrep LITE sample of 40 cards, updated 13 October 2026. Examius lists 443 flashcards across 8 subjects covering Part 1 and Part 2; the free tier is one exam plus cards, and the Pro price is a one-time in-app purchase not listed on examius.com. Bionic Turtle’s Part 1 packages are not Anki: Foundation is $519.00 and Mastery is $949.00 for one year. AnalystPrep’s FRM Part 1 packages are Practice $349, Learn + Practice $499, and Unlimited I+II $799, typically 12 months, with no standalone Anki deck. Facts checked 13 November 2026. We do not invent AnkiWeb card counts or quote an Examius dollar price that the official site does not publish.",
+      "If you want FRM Part 1 prep on UniPrep2Go, one Exam Pass $25 (lifetime) unlocks the 444-card Part 1 Anki file, unlimited 50-question timed mocks, on-site question flips, and the free 25-question diagnostic start. AnkiWeb hosts a free UniPrep LITE sample of 40 cards, updated 13 October 2026. Examius lists 443 flashcards across 8 subjects covering Part 1 and Part 2; the free tier is one exam plus cards, and the Pro price is a one-time in-app purchase not listed on examius.com. Bionic Turtle’s Part 1 packages are not Anki: Foundation is $519.00 and Mastery is $949.00 for one year. AnalystPrep’s FRM Part 1 packages are Practice $349, Learn + Practice $499, and Unlimited I+II $799, typically 12 months, with no standalone Anki deck. Facts checked 13 November 2026. We do not invent AnkiWeb card counts or quote an Examius dollar price that the official site does not publish.",
     deckSlugs: ["frm-part-1-anki-deck"],
     primaryDeckSlug: "frm-part-1-anki-deck",
     mockSlug: "frm-part-1-readiness-check",
     indexInSitemap: true,
     proofPoints: [
-      "UniPrep FRM Part 1 Anki: $9.99, 444 cards, Part 1 only",
+      "UniPrep FRM Part 1 Anki: Exam Pass $25 (lifetime), 444 cards, Part 1 only",
       "Free 25-question start, then a 50-question timed mock",
       "AnkiWeb UniPrep LITE sample: 40 cards, updated 13 October 2026",
       "Competitor prices below are from official pages on 13 November 2026",
@@ -124,10 +124,10 @@ export const intentPages: IntentPage[] = [
           name: "UniPrep2Go FRM Part 1 Anki",
           href: "/decks/frm-part-1-anki-deck",
           cells: [
-            "$9.99 one-time",
+            "Exam Pass $25 (lifetime) one-time",
             "Anki .apkg, 444 cards",
             "Part 1 only",
-            "Free 25-question start, then a 50-question timed mock. Not the CFA L1 Pass Pack ($29).",
+            "Free 25-question start, then a 50-question timed mock on Exam Pass $25 (lifetime) for this exam.",
           ],
         },
         {
@@ -175,22 +175,22 @@ export const intentPages: IntentPage[] = [
     sections: [
       {
         title: "When UniPrep is the better fit",
-        body: "Choose the $9.99 UniPrep .apkg when you want daily spaced repetition on Part 1 formulas and definitions, plus one free timed diagnostic. Q-bank subscriptions still win if you need thousands of practice items or a full video course.",
+        body: "Choose the Exam Pass $25 (lifetime) UniPrep .apkg when you want daily spaced repetition on Part 1 formulas and definitions, plus one free timed diagnostic. Q-bank subscriptions still win if you need thousands of practice items or a full video course.",
       },
       {
         title: "Prices we will not invent",
         body: "Examius Pro is sold as an in-app purchase and examius.com does not list a dollar price — so this page does not invent one. Community AnkiWeb decks other than the 40-card UniPrep LITE sample are not given card counts here unless we loaded the deck. AnalystPrep question counts conflict on the same official page, so both figures are left aside.",
       },
       {
-        title: "The $29 confusion",
-        body: "UniPrep’s FRM Part 1 Anki is $9.99. The $29 prices on the site are the CFA Level 1 Pass Pack (Anki + formula PDF) and the CFA Level 2 Anki deck. Those are different exams.",
+        title: "One price per exam",
+        body: "Each live exam SKU on UniPrep2Go uses one Exam Pass $25 (lifetime) checkout — mocks, on-site flips, and the downloadable Anki deck when this exam ships one.",
       },
     ],
     faqs: [
       {
-        question: "Is the UniPrep FRM Part 1 Anki deck $29?",
+        question: "How much is the UniPrep FRM Part 1 Exam Pass?",
         answer:
-          "No. It is $9.99 one-time for 444 Part 1 cards. The $29 products are the CFA Level 1 Pass Pack and the CFA Level 2 Anki deck.",
+          "Exam Pass $25 (lifetime) for the FRM Part 1 exam SKU — 444-card Anki, unlimited full mocks, and on-site question flips.",
       },
       {
         question: "Does Examius cost $8.99?",

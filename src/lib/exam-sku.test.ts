@@ -24,6 +24,15 @@ describe("exam sku resolution", () => {
     expect(sku?.examSlug).toBe(FLANDERS_MO_MOCK_SLUG);
   });
 
+  it("resolves standalone trader deck without a linked mock", () => {
+    const sku = resolveExamSkuFromDeckSlug("bench-energy-metal-trader-anki-deck");
+    expect(sku?.examSlug).toBe("bench-energy-metal-trader-anki-deck");
+    expect(sku?.mockSlug).toBeNull();
+    expect(sku?.deckSlug).toBe("bench-energy-metal-trader-anki-deck");
+    expect(sku?.hasDeck).toBe(true);
+    expect(sku?.productTitle).toContain("Exam Pass");
+  });
+
   it("lists with/without decks without overlap on mock slugs", () => {
     const withDecks = new Set(listExamSkusWithDecks().map((s) => s.examSlug));
     const without = listExamSkusWithoutDecks();

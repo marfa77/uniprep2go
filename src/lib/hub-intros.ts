@@ -61,7 +61,7 @@ Silence notifications during Series timers so suitability judgment mirrors proct
 
 ## Mocks, decks, retakes
 
-The licensing hub path on /mock-exams/v/licensing is a menu, not a marathon: sit one timed mock, export the topic report, and import the SIE Anki deck. Candidates who miss options disclosure twice usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; licensing hub flashcards still checkout separately on uniprep2go.study. Verify FINRA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/licensing before you pay an official vendor.
+The licensing hub path on /mock-exams/v/licensing is a menu, not a marathon: sit one timed mock, export the topic report, and import the SIE Anki deck. Candidates who miss options disclosure twice usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; licensing hub flashcards still checkout separately on uniprep2go.study. Verify FINRA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/licensing before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -92,7 +92,7 @@ Charter and admissions exams punish fatigue; schedule CFA or GMAT mocks when men
 
 ## Mocks, decks, retakes
 
-The finance hub path on /mock-exams/v/finance is a menu, not a marathon: sit one timed mock, export the topic report, and import the Level I deck. Candidates who fail ethics bands twice usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; finance hub flashcards still checkout separately on uniprep2go.study. Verify CFA Institute fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/finance before you pay an official vendor.
+The finance hub path on /mock-exams/v/finance is a menu, not a marathon: sit one timed mock, export the topic report, and import the Level I deck. Candidates who fail ethics bands twice usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; finance hub flashcards still checkout separately on uniprep2go.study. Verify CFA Institute fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/finance before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -117,7 +117,7 @@ Mortgage math belongs on scratch paper with the same calculator your state bulle
 
 ## Mocks, decks, retakes
 
-The real estate hub path on /mock-exams/v/real-estate is a menu, not a marathon: sit one timed mock, export the topic report, and import the state deck. Candidates who miss license-law items usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; real estate hub flashcards still checkout separately on uniprep2go.study. Verify state commission fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/real-estate before you pay an official vendor.
+The real estate hub path on /mock-exams/v/real-estate is a menu, not a marathon: sit one timed mock, export the topic report, and import the state deck. Candidates who miss license-law items usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; real estate hub flashcards still checkout separately on uniprep2go.study. Verify state commission fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/real-estate before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -142,7 +142,7 @@ Read endorsement charts aloud once a week; auditory review helps when yard shift
 
 ## Mocks, decks, retakes
 
-The CDL hub path on /mock-exams/v/transport is a menu, not a marathon: sit one timed mock, export the topic report, and drill endorsement cards manually. Candidates who fail air-brake stems usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; CDL hub flashcards still checkout separately on uniprep2go.study. Verify FMCSA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/transport before you pay an official vendor.
+The CDL hub path on /mock-exams/v/transport is a menu, not a marathon: sit one timed mock, export the topic report, and drill endorsement cards manually. Candidates who fail air-brake stems usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; CDL hub flashcards still checkout separately on uniprep2go.study. Verify FMCSA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/transport before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -171,7 +171,7 @@ Clinical shifts shorten study blocks; run high-value mocks after work when memor
 
 ## Mocks, decks, retakes
 
-The allied-health hub path on /mock-exams/v/allied-health is a menu, not a marathon: sit one timed mock, export the topic report, and import the CCMA deck. Candidates who miss clinical safety usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; allied-health hub flashcards still checkout separately on uniprep2go.study. Verify NHA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/allied-health before you pay an official vendor.
+The allied-health hub path on /mock-exams/v/allied-health is a menu, not a marathon: sit one timed mock, export the topic report, and import the CCMA deck. Candidates who miss clinical safety usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; allied-health hub flashcards still checkout separately on uniprep2go.study. Verify NHA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/allied-health before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -206,7 +206,7 @@ Rotate cardio and trauma mocks to mirror NREMT cluster rotation. Hydrate before 
 
 ## Mocks, decks, retakes
 
-The EMS hub path on /mock-exams/v/ems is a menu, not a marathon: sit one timed mock, export the topic report, and study airway flashcards. Candidates who miss cardiology clusters usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; EMS hub flashcards still checkout separately on uniprep2go.study. Verify NREMT fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/ems before you pay an official vendor.
+The EMS hub path on /mock-exams/v/ems is a menu, not a marathon: sit one timed mock, export the topic report, and study airway flashcards. Candidates who miss cardiology clusters usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; EMS hub flashcards still checkout separately on uniprep2go.study. Verify NREMT fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/ems before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -237,7 +237,7 @@ Sit BLS mocks sitting upright as if at a computer kiosk, not lying in bed. Sched
 
 ## Mocks, decks, retakes
 
-The CPR hub path on /mock-exams/v/cpr is a menu, not a marathon: sit one timed mock, export the topic report, and rehearse megacode steps. Candidates who miss AED prompts usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; CPR hub flashcards still checkout separately on uniprep2go.study. Verify AHA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/cpr before you pay an official vendor.
+The CPR hub path on /mock-exams/v/cpr is a menu, not a marathon: sit one timed mock, export the topic report, and rehearse megacode steps. Candidates who miss AED prompts usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; CPR hub flashcards still checkout separately on uniprep2go.study. Verify AHA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/cpr before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -268,7 +268,7 @@ Alternate pharmacology and safety mocks weekly so PN and RN sittings stay balanc
 
 ## Mocks, decks, retakes
 
-The nursing hub path on /mock-exams/v/nursing is a menu, not a marathon: sit one timed mock, export the topic report, and import PN or RN decks. Candidates who miss pharmacology usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; nursing hub flashcards still checkout separately on uniprep2go.study. Verify NCSBN fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/nursing before you pay an official vendor.
+The nursing hub path on /mock-exams/v/nursing is a menu, not a marathon: sit one timed mock, export the topic report, and import PN or RN decks. Candidates who miss pharmacology usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; nursing hub flashcards still checkout separately on uniprep2go.study. Verify NCSBN fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/nursing before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -299,7 +299,7 @@ Code guideline mocks deserve a quiet desk with printed tab markers just like aud
 
 ## Mocks, decks, retakes
 
-The coding hub path on /mock-exams/v/health-admin is a menu, not a marathon: sit one timed mock, export the topic report, and tab ICD guidelines. Candidates who miss E/M logic usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; coding hub flashcards still checkout separately on uniprep2go.study. Verify AAPC fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/health-admin before you pay an official vendor.
+The coding hub path on /mock-exams/v/health-admin is a menu, not a marathon: sit one timed mock, export the topic report, and tab ICD guidelines. Candidates who miss E/M logic usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; coding hub flashcards still checkout separately on uniprep2go.study. Verify AAPC fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/health-admin before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -330,7 +330,7 @@ Anatomy mocks benefit from palpation practice between sessions.
 
 ## Mocks, decks, retakes
 
-The bodywork hub path on /mock-exams/v/bodywork is a menu, not a marathon: sit one timed mock, export the topic report, and revisit anatomy decks. Candidates who miss kinesiology usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; bodywork hub flashcards still checkout separately on uniprep2go.study. Verify FSMTB fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/bodywork before you pay an official vendor.
+The bodywork hub path on /mock-exams/v/bodywork is a menu, not a marathon: sit one timed mock, export the topic report, and revisit anatomy decks. Candidates who miss kinesiology usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; bodywork hub flashcards still checkout separately on uniprep2go.study. Verify FSMTB fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/bodywork before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -363,7 +363,7 @@ Sanitation drills should follow salon mock days while scent and workflow cues ar
 
 ## Mocks, decks, retakes
 
-The beauty hub path on /mock-exams/v/beauty is a menu, not a marathon: sit one timed mock, export the topic report, and review sanitation flashcards. Candidates who miss chemical safety usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; beauty hub flashcards still checkout separately on uniprep2go.study. Verify state board fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/beauty before you pay an official vendor.
+The beauty hub path on /mock-exams/v/beauty is a menu, not a marathon: sit one timed mock, export the topic report, and review sanitation flashcards. Candidates who miss chemical safety usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; beauty hub flashcards still checkout separately on uniprep2go.study. Verify state board fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/beauty before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -394,7 +394,7 @@ Program design mocks pair well with video review of your own client sessions.
 
 ## Mocks, decks, retakes
 
-The fitness hub path on /mock-exams/v/fitness is a menu, not a marathon: sit one timed mock, export the topic report, and import CPT cards. Candidates who miss program design usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; fitness hub flashcards still checkout separately on uniprep2go.study. Verify NASM fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/fitness before you pay an official vendor.
+The fitness hub path on /mock-exams/v/fitness is a menu, not a marathon: sit one timed mock, export the topic report, and import CPT cards. Candidates who miss program design usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; fitness hub flashcards still checkout separately on uniprep2go.study. Verify NASM fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/fitness before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -425,7 +425,7 @@ Infection control mocks deserve the same PPE mindset you use in clinic.
 
 ## Mocks, decks, retakes
 
-The dental hub path on /mock-exams/v/dental is a menu, not a marathon: sit one timed mock, export the topic report, and drill infection control. Candidates who miss ICE stems usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; dental hub flashcards still checkout separately on uniprep2go.study. Verify DANB fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/dental before you pay an official vendor.
+The dental hub path on /mock-exams/v/dental is a menu, not a marathon: sit one timed mock, export the topic report, and drill infection control. Candidates who miss ICE stems usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; dental hub flashcards still checkout separately on uniprep2go.study. Verify DANB fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/dental before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -458,7 +458,7 @@ Sterile technique flashcards should be reviewed beside tray photos from your hos
 
 ## Mocks, decks, retakes
 
-The surgical hub path on /mock-exams/v/surgical is a menu, not a marathon: sit one timed mock, export the topic report, and review sterile technique. Candidates who miss tray setup usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; surgical hub flashcards still checkout separately on uniprep2go.study. Verify NBSTSA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/surgical before you pay an official vendor.
+The surgical hub path on /mock-exams/v/surgical is a menu, not a marathon: sit one timed mock, export the topic report, and review sterile technique. Candidates who miss tray setup usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; surgical hub flashcards still checkout separately on uniprep2go.study. Verify NBSTSA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/surgical before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -491,7 +491,7 @@ Sketch transducer diagrams after SPI mocks to cement beam geometry.
 
 ## Mocks, decks, retakes
 
-The imaging hub path on /mock-exams/v/imaging is a menu, not a marathon: sit one timed mock, export the topic report, and import SPI decks. Candidates who miss transducer physics usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; imaging hub flashcards still checkout separately on uniprep2go.study. Verify ARDMS fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/imaging before you pay an official vendor.
+The imaging hub path on /mock-exams/v/imaging is a menu, not a marathon: sit one timed mock, export the topic report, and import SPI decks. Candidates who miss transducer physics usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; imaging hub flashcards still checkout separately on uniprep2go.study. Verify ARDMS fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/imaging before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -524,7 +524,7 @@ Bank specimen mocks deserve bench cleanup rituals before each retake.
 
 ## Mocks, decks, retakes
 
-The laboratory hub path on /mock-exams/v/lab is a menu, not a marathon: sit one timed mock, export the topic report, and repeat hematology cards. Candidates who miss banked specimens usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; laboratory hub flashcards still checkout separately on uniprep2go.study. Verify ASCP fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/lab before you pay an official vendor.
+The laboratory hub path on /mock-exams/v/lab is a menu, not a marathon: sit one timed mock, export the topic report, and repeat hematology cards. Candidates who miss banked specimens usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; laboratory hub flashcards still checkout separately on uniprep2go.study. Verify ASCP fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/lab before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -557,7 +557,7 @@ Clinical calculation mocks work best with kitchen scale drills nearby.
 
 ## Mocks, decks, retakes
 
-The nutrition hub path on /mock-exams/v/nutrition is a menu, not a marathon: sit one timed mock, export the topic report, and import RD decks. Candidates who miss clinical calculations usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; nutrition hub flashcards still checkout separately on uniprep2go.study. Verify CDR fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/nutrition before you pay an official vendor.
+The nutrition hub path on /mock-exams/v/nutrition is a menu, not a marathon: sit one timed mock, export the topic report, and import RD decks. Candidates who miss clinical calculations usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; nutrition hub flashcards still checkout separately on uniprep2go.study. Verify CDR fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/nutrition before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -590,7 +590,7 @@ Ethics scenarios deserve reflection journaling after each timed run.
 
 ## Mocks, decks, retakes
 
-The social-work hub path on /mock-exams/v/social-work is a menu, not a marathon: sit one timed mock, export the topic report, and review ethics scenarios. Candidates who miss treatment planning usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; social-work hub flashcards still checkout separately on uniprep2go.study. Verify ASWB fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/social-work before you pay an official vendor.
+The social-work hub path on /mock-exams/v/social-work is a menu, not a marathon: sit one timed mock, export the topic report, and review ethics scenarios. Candidates who miss treatment planning usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; social-work hub flashcards still checkout separately on uniprep2go.study. Verify ASWB fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/social-work before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -623,7 +623,7 @@ Praxis math mocks need the calculator policy your state bulletin lists.
 
 ## Mocks, decks, retakes
 
-The education hub path on /mock-exams/v/education is a menu, not a marathon: sit one timed mock, export the topic report, and drill Praxis math. Candidates who miss reading clusters usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; education hub flashcards still checkout separately on uniprep2go.study. Verify ETS fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/education before you pay an official vendor.
+The education hub path on /mock-exams/v/education is a menu, not a marathon: sit one timed mock, export the topic report, and drill Praxis math. Candidates who miss reading clusters usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; education hub flashcards still checkout separately on uniprep2go.study. Verify ETS fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/education before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -656,7 +656,7 @@ Electrical mocks benefit from code tabs pre-flagged like exam day.
 
 ## Mocks, decks, retakes
 
-The trades hub path on /mock-exams/v/trades is a menu, not a marathon: sit one timed mock, export the topic report, and tab NEC articles. Candidates who miss load math usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; trades hub flashcards still checkout separately on uniprep2go.study. Verify state board fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/trades before you pay an official vendor.
+The trades hub path on /mock-exams/v/trades is a menu, not a marathon: sit one timed mock, export the topic report, and tab NEC articles. Candidates who miss load math usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; trades hub flashcards still checkout separately on uniprep2go.study. Verify state board fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/trades before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -687,7 +687,7 @@ Pharmacology mocks should follow clinic caseload review.
 
 ## Mocks, decks, retakes
 
-The veterinary hub path on /mock-exams/v/veterinary is a menu, not a marathon: sit one timed mock, export the topic report, and review pharmacology. Candidates who miss anesthesia usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; veterinary hub flashcards still checkout separately on uniprep2go.study. Verify AVMA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/veterinary before you pay an official vendor.
+The veterinary hub path on /mock-exams/v/veterinary is a menu, not a marathon: sit one timed mock, export the topic report, and review pharmacology. Candidates who miss anesthesia usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; veterinary hub flashcards still checkout separately on uniprep2go.study. Verify AVMA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/veterinary before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -720,7 +720,7 @@ Civics mocks deserve the same spoken practice you use for interviews.
 
 ## Mocks, decks, retakes
 
-The citizenship hub path on /mock-exams/v/citizenship is a menu, not a marathon: sit one timed mock, export the topic report, and import civics decks. Candidates who miss history items usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; citizenship hub flashcards still checkout separately on uniprep2go.study. Verify USCIS fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/citizenship before you pay an official vendor.
+The citizenship hub path on /mock-exams/v/citizenship is a menu, not a marathon: sit one timed mock, export the topic report, and import civics decks. Candidates who miss history items usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; citizenship hub flashcards still checkout separately on uniprep2go.study. Verify USCIS fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/citizenship before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -755,7 +755,7 @@ LEED mocks benefit from handbook tabs for each credit category.
 
 ## Mocks, decks, retakes
 
-The building hub path on /mock-exams/v/building is a menu, not a marathon: sit one timed mock, export the topic report, and import LEED decks. Candidates who miss credits usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; building hub flashcards still checkout separately on uniprep2go.study. Verify USGBC fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/building before you pay an official vendor.
+The building hub path on /mock-exams/v/building is a menu, not a marathon: sit one timed mock, export the topic report, and import LEED decks. Candidates who miss credits usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; building hub flashcards still checkout separately on uniprep2go.study. Verify USGBC fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/building before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -888,7 +888,7 @@ Finance deck imports deserve custom study groups per credential to avoid mixing 
 
 ## Mocks, decks, retakes
 
-The finance deck index path on /finance-anki-decks is a menu, not a marathon: sit one timed mock, export the topic report, and sync Series decks. Candidates who retry securities mocks usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; finance deck index flashcards still checkout separately on uniprep2go.study. Verify FINRA fee tables, ID documents, and scheduling windows referenced on /finance-anki-decks before you pay an official vendor.
+The finance deck index path on /finance-anki-decks is a menu, not a marathon: sit one timed mock, export the topic report, and sync Series decks. Candidates who retry securities mocks usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; finance deck index flashcards still checkout separately on uniprep2go.study. Verify FINRA fee tables, ID documents, and scheduling windows referenced on /finance-anki-decks before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -935,7 +935,7 @@ Building deck reviews should respect refrigerant safety breaks between EPA sessi
 
 ## Mocks, decks, retakes
 
-The building deck index path on /building-certification-anki-decks is a menu, not a marathon: sit one timed mock, export the topic report, and sync LEED decks. Candidates who retry EPA mocks usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; building deck index flashcards still checkout separately on uniprep2go.study. Verify EPA fee tables, ID documents, and scheduling windows referenced on /building-certification-anki-decks before you pay an official vendor.
+The building deck index path on /building-certification-anki-decks is a menu, not a marathon: sit one timed mock, export the topic report, and sync LEED decks. Candidates who retry EPA mocks usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; building deck index flashcards still checkout separately on uniprep2go.study. Verify EPA fee tables, ID documents, and scheduling windows referenced on /building-certification-anki-decks before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -982,7 +982,7 @@ Language deck audio drills deserve quiet headphones and spoken repetition.
 
 ## Mocks, decks, retakes
 
-The language deck index path on /language-certification-decks is a menu, not a marathon: sit one timed mock, export the topic report, and study survival cards. Candidates who retry civics mocks usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; language deck index flashcards still checkout separately on uniprep2go.study. Verify immigration office fee tables, ID documents, and scheduling windows referenced on /language-certification-decks before you pay an official vendor.
+The language deck index path on /language-certification-decks is a menu, not a marathon: sit one timed mock, export the topic report, and study survival cards. Candidates who retry civics mocks usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; language deck index flashcards still checkout separately on uniprep2go.study. Verify immigration office fee tables, ID documents, and scheduling windows referenced on /language-certification-decks before you pay an official vendor.
 
 ## Handbooks stay primary
 

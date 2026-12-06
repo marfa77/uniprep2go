@@ -34,7 +34,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go CFA Level 1 practice test",
         href: "/mock-exams/cfa-level-1-readiness-check",
         format: "25 free, no signup; Exam Pass timed mock 60 questions / 90 minutes with topic scores",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Independent diagnostic across all 10 Level I topics. Official Level I is 180 questions in two 135-minute sessions, three choices.",
       },
@@ -127,7 +127,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go CFA Level 2 practice exam",
         href: "/mock-exams/cfa-level-2-readiness-check",
         format: "25 free, no signup; full timed exam 60 vignette questions / 120 minutes with topic scores",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Independent diagnostic across all 10 Level II topics. Official Level II is 88 items / 22 vignettes / 4 hours 24 minutes.",
       },
@@ -184,7 +184,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go SIE full mock",
         href: "/mock-exams/sie-full-mock",
         format: "25Q free diagnostic; full timed mock 75Q / 105 min with topic scores",
-        access: "Free start (no signup for the 25Q); Mock Pass for retakes",
+        access: "Free start (no signup for the 25Q); Exam Pass for retakes",
         notes:
           "Independent diagnostic. Official SIE is 75 scored (+5 pretest) / 1h45 / pass 70 equated.",
       },
@@ -238,7 +238,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go PTCE practice test",
         href: "/mock-exams/ptcb-pharmacy-technician-mock",
         format: "25 free, no signup; full timed mock 90 questions / 110 minutes with domain scores",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Independent diagnostic on the January 2026 outline, drawn from a 180-item bank. Readiness target is 70%. Official pass is scaled 1,400.",
       },
@@ -280,7 +280,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go Series 7 practice test",
         href: "/mock-exams/series-7-readiness-check",
         format: "25 free, no signup; full timed mock 60 questions / 90 minutes with job-function scores",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Independent diagnostic drawn from a 120-item bank. Shorter than the 130-question sitting. Readiness target is 72.",
       },
@@ -339,7 +339,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go ServSafe Manager practice test",
         href: "/mock-exams/servsafe-manager-mock",
         format: "25 free, no signup; full timed mock 90 questions / 120 minutes with topic scores",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Independent diagnostic drawn from a 180-item bank. Official pass on the current ServSafe FAQ is 70% (56 of 80 scored); this mock uses a 75% UniPrep2Go readiness target. The older Examinee Handbook PDF still prints 75%.",
       },
@@ -397,7 +397,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go CDCP readiness check + Anki",
         href: "/mock-exams/cdcp-readiness-check",
         format: "25 free, no signup; full timed mock 40 questions / 60 minutes · 68% target · 5 topic scores",
-        access: "Free start; Mock Pass for retakes; $9.99 / 250-card deck on uniprep2go.study",
+        access: "Free start; Exam Pass for retakes; Exam Pass $25 (lifetime) · 250-card deck on uniprep2go.study",
         notes:
           "250 unique MCQs in the bank (same as the Anki deck). Official form is 40Q/60m/68% — not a 100+ open bank.",
       },
@@ -449,7 +449,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go kansalaisuuskoe readiness check",
         href: "/mock-exams/finland-kansalaisuuskoe-readiness-check",
         format: "25 free, no signup; full timed mock 60 questions / 45 minutes with four theme scores",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Finnish stems; 120 unique questions (30 per theme); same bank as the 120-card Anki deck. Independent — not Migri material.",
       },
@@ -513,7 +513,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go Life in the UK readiness check",
         href: "/mock-exams/life-in-the-uk-readiness-check",
         format: "25 free, no signup; full check 60 questions / 45 minutes with topic scores",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Independent handbook-theme diagnostic. Longer than the official 24-question test. 75% readiness target is ours.",
       },
@@ -542,7 +542,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go Series 63 practice test",
         href: "/mock-exams/series-63-readiness-check",
         format: "25 free, no signup; full timed mock 60 questions / 75 minutes in NASAA’s scored area mix",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Independent diagnostic drawn from a 120-item bank. Readiness target is 72%, matching 43 of 60. The 5 pretest items are not in this session.",
       },
@@ -597,7 +597,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go Series 65 practice test",
         href: "/mock-exams/series-65-readiness-check",
         format: "25 free, no signup; full timed mock 120 questions / 120 minutes with topic scores",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Independent diagnostic drawn from a 240-item bank. Shorter than the 140-item sitting. Readiness target is 70%, which is ours, not the 92-correct line.",
       },
@@ -653,7 +653,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go PMP practice test",
         href: "/mock-exams/pmp-readiness-check",
         format: "25 free, no signup; full timed mock 51 questions / 70 minutes, all three domains must hit 70%",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Independent diagnostic in the 33/41/26 mix. The 70% line is ours. The linked deck is the separate 346-card product.",
       },
@@ -709,7 +709,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         name: "UniPrep2Go LEED Green Associate practice test",
         href: "/mock-exams/leed-green-associate-readiness-check",
         format: "25 free, no signup; full timed mock 60 questions / 75 minutes from a 220-item bank",
-        access: "Free start; Mock Pass for retakes",
+        access: "Free start; Exam Pass for retakes",
         notes:
           "Independent diagnostic. The 70% readiness target is ours, not 170 out of 200. The linked deck is the separate 220-card product.",
       },
