@@ -444,20 +444,6 @@ export default async function MockExamPage({
         ) : null}
         <p className="mt-4 max-w-3xl text-lg leading-8 text-[#4f493e]">{heroLead}</p>
         {config.slug === "cfa-level-1-readiness-check" ? (
-          <>
-            <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
-              This is a free CFA Level 1 practice test: 25 questions, no signup, on 2027 topic
-              weights with topic scores. A $25 Exam Pass (lifetime) unlocks 60-question / 90-minute
-              timed sessions, on-site flips, and the 348-card CFA L1 Anki deck. After the report,
-              drill weak topics in the{" "}
-              <Link
-                className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-                href="/decks/cfa-level-1-anki-deck"
-              >
-                CFA Level 1 Anki deck
-              </Link>
-              .
-            </p>
             <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
               Already through Level I? Sit the{" "}
               <Link
@@ -468,7 +454,6 @@ export default async function MockExamPage({
               </Link>
               .
             </p>
-          </>
         ) : null}
         {config.slug === "frm-part-1-readiness-check" ? (
           <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
@@ -497,18 +482,6 @@ export default async function MockExamPage({
             is a different exam, not this FRM mock.
           </p>
         ) : null}
-        {config.slug === "ptcb-pharmacy-technician-mock" ? (
-          <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
-            Drill weak domains with the{" "}
-            <Link
-              className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-              href="/decks/ptcb-pharmacy-technician-anki-deck"
-            >
-              PTCB Anki deck
-            </Link>{" "}
-            after your report.
-          </p>
-        ) : null}
         {config.slug === "cfa-level-2-readiness-check" ? (
           <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
             Still on Level I? Start with the{" "}
@@ -522,18 +495,12 @@ export default async function MockExamPage({
           </p>
         ) : null}
 
-        <MockExamSnapshot config={clientConfig} />
-        <MockMissCohortPanel config={clientConfig} cohort={missCohort} />
-        {mockExamVersion ? <DeckExamVersionBlock model={mockExamVersion} /> : null}
-
-        <MockOfficialResourcesPanel config={clientConfig} resources={official} />
-
-        <LlmFactsStrip
-          config={clientConfig}
-          linkedDeck={linkedDeckForFacts}
-          profile={examFactsProfile}
-          variant="mock"
-        />
+        {/* What the free run gives you is the main reason to start, so it sits right under the start block. */}
+        {config.slug === "cfa-level-1-readiness-check" ? (
+          <ReportLayoutPreview freeQuestionCount={resolveFreeQuestionCount(config)} />
+        ) : (
+          <MockExamTopicOutlineSection config={clientConfig} />
+        )}
 
         {showSampleQuestions ? (
           <MockSampleQuestionsSection
@@ -570,50 +537,16 @@ export default async function MockExamPage({
           </>
         ) : null}
 
-        <MockExamWhatIsSection config={clientConfig} />
-        <MockExamWhoForSection config={clientConfig} />
-        {editorialBundle?.howToPrepare ? null : (
-          <MockExamHowToPrepareSection config={clientConfig} />
-        )}
-        {editorialBundle ? (
-          <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
-        ) : null}
-        {config.slug === "cfa-level-1-readiness-check" ? (
-          <ReportLayoutPreview freeQuestionCount={resolveFreeQuestionCount(config)} />
-        ) : (
-          <MockExamTopicOutlineSection config={clientConfig} />
-        )}
-        {practiceOptionsCompared ? (
-          <PracticeOptionsComparedSection table={practiceOptionsCompared} />
-        ) : null}
-        <MockExamAboutVisibleSection config={clientConfig} />
+        <MockExamSnapshot config={clientConfig} />
+        <MockMissCohortPanel config={clientConfig} cohort={missCohort} />
+        {mockExamVersion ? <DeckExamVersionBlock model={mockExamVersion} /> : null}
 
-        {examFactsProfile ? (
-          <section className="mt-10" id="mock-exam-facts">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Official {examFactsProfile.exam_facts.exam_name} facts
-            </h2>
-            <p className="mt-2 text-sm leading-7 text-[#5f5749]">
-              Structure and domain weights candidates verify against the certifying body before exam
-              day.
-            </p>
-            <div className="mt-5">
-              <DeckExamFactsSection
-                profile={examFactsProfile}
-                compact
-                hideDomainWeights={Boolean(editorialBundle?.replaceExamFactsDomainWeights)}
-                sessionQuestions={
-                  config.slug === "cfa-level-1-readiness-check"
-                    ? config.topics.map((topic) => ({
-                        domain: topic.label,
-                        questions: topic.questionCount ?? 0,
-                      }))
-                    : undefined
-                }
-              />
-            </div>
-          </section>
-        ) : null}
+        <LlmFactsStrip
+          config={clientConfig}
+          linkedDeck={linkedDeckForFacts}
+          profile={examFactsProfile}
+          variant="mock"
+        />
 
         <MockExamFeaturedFaqSection config={clientConfig} limit={6} />
 
@@ -623,6 +556,56 @@ export default async function MockExamPage({
           summary="More FAQ"
         >
           <MockExamFaqSection config={clientConfig} skip={6} />
+        </CollapsibleDetails>
+
+        {/* Exam reference, editorial and comparisons stay in the DOM for search and LLM crawlers but
+            behind one toggle, so the page after the start block is short. */}
+        <CollapsibleDetails
+          hint="What it is, who it is for, how to prepare, official facts and sources"
+          id="about-exam"
+          summary={`About the ${examFactsProfile?.exam_facts.exam_name ?? config.shortTitle} exam`}
+        >
+          <div className="space-y-10 [&_aside]:!mt-0 [&_section]:!mt-0">
+            <MockOfficialResourcesPanel config={clientConfig} resources={official} />
+            <MockExamWhatIsSection config={clientConfig} />
+            <MockExamWhoForSection config={clientConfig} />
+            {editorialBundle?.howToPrepare ? null : (
+              <MockExamHowToPrepareSection config={clientConfig} />
+            )}
+            {editorialBundle ? (
+              <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
+            ) : null}
+            {practiceOptionsCompared ? (
+              <PracticeOptionsComparedSection table={practiceOptionsCompared} />
+            ) : null}
+            <MockExamAboutVisibleSection config={clientConfig} />
+            {examFactsProfile ? (
+              <section className="mt-10" id="mock-exam-facts">
+                <h2 className="text-2xl font-semibold tracking-tight">
+                  Official {examFactsProfile.exam_facts.exam_name} facts
+                </h2>
+                <p className="mt-2 text-sm leading-7 text-[#5f5749]">
+                  Structure and domain weights candidates verify against the certifying body before exam
+                  day.
+                </p>
+                <div className="mt-5">
+                  <DeckExamFactsSection
+                    profile={examFactsProfile}
+                    compact
+                    hideDomainWeights={Boolean(editorialBundle?.replaceExamFactsDomainWeights)}
+                    sessionQuestions={
+                      config.slug === "cfa-level-1-readiness-check"
+                        ? config.topics.map((topic) => ({
+                            domain: topic.label,
+                            questions: topic.questionCount ?? 0,
+                          }))
+                        : undefined
+                    }
+                  />
+                </div>
+              </section>
+            ) : null}
+          </div>
         </CollapsibleDetails>
 
         <MockRelatedExamsSection config={clientConfig} />
