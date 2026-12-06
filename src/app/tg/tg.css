@@ -28,6 +28,19 @@ html[data-tg-app], html[data-tg-app] body { background: var(--tg-theme-secondary
   -webkit-user-select: none;
 }
 .sa button { font: inherit; color: inherit; }
+.sa-deck-pick { width: 100%; text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; }
+.sa-redeem-label { margin: 0 0 6px; font-size: 14px; }
+.sa-redeem-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--sep);
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+}
 .sa :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- Home ---------- */

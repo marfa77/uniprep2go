@@ -5,7 +5,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import {
   EXAM_PASS_SCOPE_LINE,
   EXAM_PASS_OFFER,
+  EXAM_PASS_TELEGRAM_FLASHCARDS_LINE,
 } from "@/lib/mock-exams/exam-pass-buyer";
+import { isDeckLoadedInStudyBot } from "@/lib/study/deck-manifest";
 import { oneTimeLifetimeAccessNote } from "@/lib/mock-exams/checkout-cta-labels";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import type { FreeAttemptRecord } from "@/lib/mock-exams/free-attempt";
@@ -150,6 +152,9 @@ export function MockPassPaywall({
         )}
 
         <p className="text-sm leading-6 text-[#4f493e]">{EXAM_PASS_SCOPE_LINE}</p>
+        {isDeckLoadedInStudyBot(deckSlug) ? (
+          <p className="text-sm leading-6 text-[#4f493e]">{EXAM_PASS_TELEGRAM_FLASHCARDS_LINE}</p>
+        ) : null}
         <p className="text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
         <MockPassKeyForm
           deckSlug={deckSlug}

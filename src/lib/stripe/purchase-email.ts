@@ -115,18 +115,24 @@ export async function sendStripeExamPassEmail(input: {
   activationKey: string;
   productTitle: string;
   deckSlug: string | null;
+  examSlug: string;
+  telegramStudyUrl?: string | null;
 }): Promise<void> {
   const site = (input.checkoutOrigin?.trim() || stripePublicSiteUrl()).replace(/\/$/, "");
   const completePage = orderPageUrl(input.sessionId, site);
   const deckLine = input.deckSlug
     ? `<p>Your Anki deck download is on the order page. Deck: <a href="${site}/decks/${input.deckSlug}">${site}/decks/${input.deckSlug}</a></p>`
-  : "<p>This exam pass unlocks mocks and on-site question flips only — no Anki deck is included.</p>";
+    : "<p>This exam pass unlocks mocks and on-site question flips only — no Anki deck is included.</p>";
+  const telegramLine = input.telegramStudyUrl
+    ? `<p><a href="${input.telegramStudyUrl}">Study in Telegram</a> — link this Exam Pass to @uniprep2go_bot (expires in about 7 days, one use).</p>`
+    : "";
 
   const html = `
     <p>Your <strong>${input.productTitle}</strong> is active on UniPrep2Go.</p>
     <p><strong>Order page</strong>: <a href="${completePage}">${completePage}</a></p>
-    <p><strong>Activation key</strong> (paste on the mock paywall or question-bank carousel): <code>${input.activationKey}</code></p>
+    <p><strong>Activation key</strong> (paste on the mock paywall, question-bank carousel, or in @uniprep2go_bot): <code>${input.activationKey}</code></p>
     ${deckLine}
+    ${telegramLine}
   `;
 
   const sent = await sendHtmlEmail({

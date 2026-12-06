@@ -28,11 +28,14 @@ import {
 } from "@/lib/telegram-stats";
 import { sendTelegramMessage } from "@/lib/telegram-client";
 import { sendStudyInvite } from "@/lib/study/bot";
+import { isAdminTelegramChat } from "@/lib/study/telegram-admin";
+import { handleLearnerPrivateMessage } from "@/lib/study/telegram-learner";
 
 export const maxDuration = 300;
 
 type TelegramUpdate = {
   message?: AdminBotMessage & {
+    from?: { id?: number };
     chat?: {
       id?: number | string;
       type?: string;
@@ -56,8 +59,7 @@ const ADMIN_HELP = [
 ].join("\n");
 
 function isAdminChat(chatId: number | string) {
-  const allowed = process.env.TELEGRAM_CHAT_ID?.trim();
-  return Boolean(allowed) && String(chatId) === allowed;
+  return isAdminTelegramChat(chatId);
 }
 
 async function handleAdminMessage(chatId: number | string, message: AdminBotMessage) {
@@ -121,8 +123,12 @@ export async function POST(request: Request) {
   // Everyone except the admin chat is a learner: they only get the flashcards Mini App.
   // Admin commands (/stats, /sync, resets, partner payouts) never run for them.
   if (!isAdminChat(chatId)) {
-    if (message.chat?.type === "private") {
-      await sendStudyInvite(chatId);
+    if (message.chat?.type === "private" && message.from?.id) {
+      await handleLearnerPrivateMessage({
+        chatId,
+        text: message.text,
+        telegramUserId: message.from.id,
+      });
     }
     return Response.json({ ok: true });
   }

@@ -28,6 +28,7 @@ import {
   sendStripeMockPassEmail,
 } from "./purchase-email";
 import { notifyStripePurchaseCompleted } from "@/lib/telegram-notify";
+import { issueTelegramStudyStartLink } from "@/lib/study/issue-telegram-study-link";
 
 const PAID_STATUSES = new Set(["paid", "no_payment_required"]);
 
@@ -184,6 +185,15 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
     if (sku.deckSlug) {
       downloadToken = await issueStripeDownloadToken({ sessionId, deckSlug: sku.deckSlug, email });
     }
+    let telegramStudyUrl: string | null = null;
+    if (activationKey) {
+      telegramStudyUrl = await issueTelegramStudyStartLink({
+        examSlug: sku.examSlug,
+        deckSlug: sku.deckSlug,
+        activationKey,
+        saleId: sessionId,
+      }).catch(() => null);
+    }
     if (email) {
       await sendStripeExamPassEmail({
         email,
@@ -192,6 +202,8 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
         activationKey,
         productTitle: sku.productTitle,
         deckSlug: sku.deckSlug,
+        examSlug: sku.examSlug,
+        telegramStudyUrl,
       });
     }
   } else if (kind === "mock_pass") {

@@ -13,6 +13,8 @@ import {
   mergeExamPassSession,
 } from "@/lib/exam-pass-token";
 import { hashExamPassKey } from "@/lib/exam-pass-store";
+import { issueTelegramStudyStartLink } from "@/lib/study/issue-telegram-study-link";
+import { isDeckLoadedInStudyBot } from "@/lib/study/deck-manifest";
 import { isStripePayments } from "@/lib/payments-provider";
 import { hashMockPassKey } from "@/lib/gumroad-mock-pass-license";
 import {
@@ -165,6 +167,21 @@ export async function GET(request: Request) {
       ? session.currency.trim().toUpperCase()
       : "USD";
 
+  let telegramStudyUrl: string | null = null;
+  if (
+    fulfilled.kind === "exam_pass" &&
+    fulfilled.activationKey &&
+    fulfilled.examSlug &&
+    isDeckLoadedInStudyBot(fulfilled.deckSlug)
+  ) {
+    telegramStudyUrl = await issueTelegramStudyStartLink({
+      examSlug: fulfilled.examSlug,
+      deckSlug: fulfilled.deckSlug,
+      activationKey: fulfilled.activationKey,
+      saleId: sessionId,
+    }).catch(() => null);
+  }
+
   return Response.json({
     ok: true,
     kind: fulfilled.kind,
@@ -177,6 +194,7 @@ export async function GET(request: Request) {
       fulfilled.kind === "exam_pass"
         ? fulfilled.activationKey
         : null,
+    telegramStudyUrl,
     returnPath,
     examSlug: fulfilled.examSlug,
     mockPassUnlocked: fulfilled.kind === "mock_pass",
