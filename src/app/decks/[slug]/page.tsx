@@ -72,7 +72,9 @@ import {
   buildDeckSeoMetaDescription,
   buildDeckSeoTitle,
   getDeckLinkedMock,
+  getDeckSeoProfile,
 } from "@/lib/deck-seo";
+import { buildFrExamenCiviqueDeckPageJsonLd } from "@/lib/fr-examen-civique-jsonld";
 import { getDeckCoverUrl } from "@/lib/deck-media";
 import { buildDeckPageJsonLd } from "@/lib/product-jsonld";
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
@@ -106,6 +108,7 @@ import {
   FR_EXAMEN_CIVIQUE_HEADER_CTA,
   FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL,
   FR_EXAMEN_CIVIQUE_MOCK_SLUG,
+  FR_EXAMEN_CIVIQUE_EXAM_CYCLE,
   FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE,
   isFrExamenCiviqueDeckSlug,
 } from "@/lib/fr-examen-civique-purchase-path";
@@ -146,6 +149,8 @@ export async function generateMetadata({
   const examProfile = getExamFactsProfileForDeck(deck.slug);
   const linkedMockForMeta = getDeckLinkedMock(deck.slug);
   const robots = deckRobots(deck);
+  const frDeck = isFrExamenCiviqueDeckSlug(deck.slug);
+  const frLocaleMeta = frDeck ? getDeckSeoProfile(deck).localeMeta?.["fr-FR"] : null;
 
   return withAiMetadata(
     finalize({
@@ -155,16 +160,15 @@ export async function generateMetadata({
       ...(robots ? { robots } : {}),
       alternates: {
         canonical: `/decks/${deck.slug}`,
-        ...(isFrExamenCiviqueDeckSlug(deck.slug)
-          ? { languages: { "fr-FR": `/decks/${deck.slug}` } }
-          : {}),
+        ...(frDeck ? { languages: { "fr-FR": `/decks/${deck.slug}` } } : {}),
       },
       ...buildSocialMetadata({
-        title: seoTitle,
-        description,
+        title: frLocaleMeta?.title ?? seoTitle,
+        description: frLocaleMeta?.description ?? description,
         path: `/decks/${deck.slug}`,
         image,
-        imageAlt: `${deck.shortName} exam prep preview`,
+        imageAlt: frDeck ? "Aperçu deck examen civique" : `${deck.shortName} exam prep preview`,
+        ...(frDeck ? { locale: "fr_FR" } : {}),
       }),
     }),
     {
@@ -283,7 +287,11 @@ export default async function DeckPage({
   const productNoun = formatProductNoun(deck);
   const deckExamVersion = buildDeckExamVersionModel(deck, examFactsProfile);
 
-  const jsonLd = availableDeck ? deepScrubBuyerPayload(buildDeckPageJsonLd(availableDeck)) : null;
+  const jsonLd = availableDeck
+    ? isFrExamenCiviqueDeckSlug(availableDeck.slug)
+      ? buildFrExamenCiviqueDeckPageJsonLd(availableDeck)
+      : deepScrubBuyerPayload(buildDeckPageJsonLd(availableDeck))
+    : null;
   const relatedStudyPaths = [
     ...(isBuildingCertDeckSlug(deck.slug)
       ? getBuildingClusterStudyPaths(deck.slug)
@@ -675,20 +683,33 @@ export default async function DeckPage({
         ) : null}
 
         <section id="facts" className="mt-12">
-          <h2 className="text-2xl font-semibold tracking-tight">Product facts</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">
+            {isFrExamenCiviqueDeckSlug(deck.slug) ? "Fiche produit" : "Product facts"}
+          </h2>
           <dl className="mt-4 grid gap-px overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#18140f]/10 sm:grid-cols-2">
-            {[
-              [deck.format === "PDF" ? "Contents" : "Cards", deck.facts.cards],
-              ["Coverage", deck.facts.topics],
-              ["Format", deck.format],
-              ["Price", priceLabel],
-              ["Checkout", isPlanned ? "Waitlist" : availableDeck?.checkoutProvider],
-              [
-                "Exam cycle",
-                isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_EXAM_CYCLE : deck.facts.examYear,
-              ],
-              ["Delivery", deck.facts.delivery],
-            ].map(([label, value]) => (
+            {(isFrExamenCiviqueDeckSlug(deck.slug)
+              ? [
+                  ["Cartes", deck.facts.cards],
+                  ["Thèmes", deck.facts.topics],
+                  ["Format", deck.format],
+                  ["Prix", priceLabel],
+                  ["Paiement", isPlanned ? "Liste d’attente" : "Paiement sécurisé"],
+                  ["Format officiel", FR_EXAMEN_CIVIQUE_EXAM_CYCLE],
+                  ["Livraison", "Deck .apkg + mocks sur uniprep2go.study"],
+                ]
+              : [
+                  [deck.format === "PDF" ? "Contents" : "Cards", deck.facts.cards],
+                  ["Coverage", deck.facts.topics],
+                  ["Format", deck.format],
+                  ["Price", priceLabel],
+                  ["Checkout", isPlanned ? "Waitlist" : availableDeck?.checkoutProvider],
+                  [
+                    "Exam cycle",
+                    isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_EXAM_CYCLE : deck.facts.examYear,
+                  ],
+                  ["Delivery", deck.facts.delivery],
+                ]
+            ).map(([label, value]) => (
               <div className="bg-[#fffaf0] px-5 py-4" key={label}>
                 <dt className="font-mono text-xs uppercase tracking-[0.18em] text-[#7a6e5a]">
                   {label}

@@ -16,6 +16,7 @@ import {
   type ExamPassAccessUi,
 } from "@/components/checkout/exam-pass-access-cta";
 import { EXAM_PASS_OFFER } from "@/lib/mock-exams/exam-pass-buyer";
+import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
 import { fetchClientProductAccess, notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import {
@@ -915,6 +916,7 @@ export function MockExamClient({
                 ) : paywallEnabled && mockPassCheckoutUrl && startDecision === "paywall" ? (
                   <ExamPassCheckoutCta
                     access={examPassAccessUi}
+                    checkoutLabel={examPassCheckoutButtonLabelForMock(config.slug)}
                     checkoutPath={mockPassCheckoutUrl}
                     className={deckButtonClass(false)}
                   />

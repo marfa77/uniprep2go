@@ -14,10 +14,29 @@ import { pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-que
 import frBank from "@/data/mock-exams/naturalisation-francaise-readiness-check.json";
 import type { MockQuestion } from "@/lib/mock-exams/types";
 import { FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS } from "@/lib/fr-examen-civique-purchase-path";
+import { isMockExamRunnable } from "@/lib/mock-exams/question-bank";
+import { shouldIndexMockExam } from "@/lib/seo";
+import { buildMockExamPageJsonLd } from "@/lib/mock-exams/llm";
+import { htmlLangForPathname } from "@/lib/html-lang";
 
 describe("French examen civique surfaces", () => {
   const mock = getMockExamConfig("naturalisation-francaise-readiness-check");
   const deck = getDeckBySlug("naturalisation-francaise-anki-deck");
+
+  it("loads a runnable git bank for the live mock slug", () => {
+    expect(isMockExamRunnable("naturalisation-francaise-readiness-check")).toBe(true);
+    expect(shouldIndexMockExam("naturalisation-francaise-readiness-check")).toBe(true);
+  });
+
+  it("uses French document lang and JSON-LD on FR money URLs", () => {
+    expect(htmlLangForPathname("/mock-exams/naturalisation-francaise-readiness-check")).toBe("fr");
+    expect(htmlLangForPathname("/decks/naturalisation-francaise-anki-deck")).toBe("fr");
+    expect(mock).toBeDefined();
+    const ld = JSON.stringify(buildMockExamPageJsonLd(mock!));
+    expect(ld).toMatch(/fr-FR/);
+    expect(ld).not.toMatch(/Stripe checkout/i);
+    expect(ld).toMatch(/paiement sécurisé/i);
+  });
 
   it("uses official 40/45/80 mock config", () => {
     expect(mock?.questionCount).toBe(40);
