@@ -80,3 +80,11 @@ export function stripeUnitAmountCents(kind: StripeCheckoutKind): number {
 export function isStripeConfigured(): boolean {
   return Boolean(stripeSecretKey());
 }
+
+/**
+ * Product tax code for Checkout `price_data.product_data` when no Stripe Price ID is configured.
+ * Required on accounts with Stripe Managed Payments — must match the tax code on the
+ * dashboard Product used for `STRIPE_PRICE_DECK` / digital download SKUs (`txcd_10000000`:
+ * General - Electronically Supplied Services).
+ */
+export const STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE = "txcd_10000000";

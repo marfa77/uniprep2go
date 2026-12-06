@@ -12,8 +12,11 @@ Create these in the Stripe account above. Record only price IDs in Vercel env �
 | --- | --- | --- | --- |
 | UniPrep2Go Mock Pass | One-time | $19 | `STRIPE_PRICE_MOCK_PASS` |
 | UniPrep2Go Bank Pass | One-time | $19 | `STRIPE_PRICE_BANK_PASS` |
+| UniPrep2Go Exam Pass (per live exam SKU) | One-time | $25 | `STRIPE_PRICE_EXAM_PASS` |
 | UniPrep2Go Anki Deck / PDF | One-time | $23 | `STRIPE_PRICE_DECK` |
 | UniPrep2Go Catalog (all decks & PDFs) | One-time | $23 | Reuse `STRIPE_PRICE_DECK` (metadata `kind=catalog_key`) |
+
+Inline `price_data` (when a price ID env var is unset) must set `product_data.tax_code` to **`txcd_10000000`** (same as the digital Product in Dashboard) — required for Managed Payments.
 
 Optional: separate Stripe Product for the catalog SKU with its own price ID if reporting should split deck vs catalog; otherwise one $23 price ID is enough.
 
@@ -36,7 +39,8 @@ On preview deployments, add a second endpoint (or Stripe CLI forward) pointing a
 | `STRIPE_WEBHOOK_SECRET` | Webhook signature verification |
 | `STRIPE_PRICE_MOCK_PASS` | Price ID for $19 Mock Pass |
 | `STRIPE_PRICE_BANK_PASS` | Price ID for $19 Bank Pass (question-bank carousel) |
-| `STRIPE_PRICE_DECK` | Price ID for $23 deck / catalog |
+| `STRIPE_PRICE_EXAM_PASS` | Price ID for $25 Exam Pass (per exam SKU) |
+| `STRIPE_PRICE_DECK` | Price ID for $23 deck / catalog / Pass Pack file SKUs (`kind=deck`) |
 | `STRIPE_DOWNLOAD_SECRET` | HMAC for short-lived download tokens (falls back to `MOCK_PASS_SECRET`) |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob — private `skus/{slug}.{ext}` objects |
 | `MOCK_PASS_SECRET` | Mock Pass + catalog session cookies (existing) |
