@@ -1549,7 +1549,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "australian-citizenship-readiness-check": {
     title: "Free Australian Citizenship Practice Test | 60 Questions",
     description:
-      "Australian citizenship practice: free 25-question diagnostic, full mock 60 timed questions (45 min, 75%). Official test is 20 questions, 45 minutes, 15 of 20, and all 5 values questions correct. This diagnostic uses one 75% mark. Citizenship Anki deck $9.99.",
+      "Australian citizenship practice: free 25-question diagnostic, then 60 timed questions drawn from a 199-question bank (45 min, 75%). Official test is 20 questions, 45 minutes, 15 of 20, and all 5 values questions correct. This diagnostic uses one 75% mark. Citizenship Anki deck $9.99.",
     keywords: ["Australian citizenship practice test", "Aussie citizenship quiz", "citizenship test Australia"],
     headline: "Free Australian Citizenship Readiness Check",
     intro:
@@ -1561,7 +1561,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "ccse-espana-readiness-check": {
     title: "Free CCSE Practice Test (España) | 60 Questions",
     description:
-      "CCSE España practice: free 25-question diagnostic, full mock 60 timed questions (45 min, 60%). Official Cervantes CCSE is 25 items / 45 min / 15/25 — this page is longer. Then repair with the 343-card CCSE Anki deck (or the DELE A2 + CCSE bundle).",
+      "CCSE España practice: free 25-question diagnostic, then 60 timed questions drawn from a 299-question bank (45 min, 60%). Official Cervantes CCSE is 25 items / 45 min / 15/25. Then repair with the 343-card CCSE Anki deck and the free Cervantes manual.",
     keywords: [
       "CCSE practice test",
       "prueba CCSE gratis",
@@ -1572,7 +1572,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Free CCSE (España) Readiness Check",
     intro:
-      "Timed CCSE diagnostic for Spanish nationality civics — then drill weak themes in the linked 343-card CCSE España Anki deck. Official Cervantes exam: 25 questions in 5 tasks, 45 minutes, 15 of 25, wrong answers not subtracted. This check is 60 questions in 45 minutes at the same 60% mark. DELE A2 is a different exam.",
+      "Timed CCSE diagnostic for Spanish nationality civics — then drill weak themes in the linked 343-card CCSE España Anki deck. Official Cervantes exam: 25 questions in 5 tasks, 45 minutes, 15 of 25, wrong answers not subtracted. This check draws 60 questions from a 299-question bank, 45 minutes, at the same 60% mark. DELE A2 is a different exam.",
     audience:
       "Applicants preparing CCSE for nacionalidad española (DELE A2 separate).",
     practiceTestLabel: "CCSE practice test",
@@ -1580,7 +1580,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "swiss-citizenship-readiness-check": {
     title: "Einbürgerung Schweiz Practice Test: 60Q, 25Q Free",
     description:
-      "German Swiss Staatskunde diagnostic: free 25-question start, full mock 60 timed questions drawn from a 120-item bank. No single federal MCQ — canton/commune tests vary. Live $9.99 Einbürgerung Schweiz Anki (207). Independent — not SEM material.",
+      "German Swiss Staatskunde diagnostic: free 25-question start, full mock 60 timed questions drawn from a 300-question bank. No single federal MCQ — canton/commune tests vary. Live $9.99 Einbürgerung Schweiz Anki (207). Independent — not SEM material.",
     keywords: [
       "Einbürgerung Schweiz üben",
       "Staatskunde Schweiz Test",
@@ -1597,7 +1597,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "naturalisation-suisse-readiness-check": {
     title: "Naturalisation Suisse Practice Test: 60Q, 25Q Free",
     description:
-      "French Swiss naturalisation diagnostic: free 25-question start, full mock 60 timed questions drawn from a 120-item bank. No single federal MCQ — canton/commune vary. Live $9.99 Naturalisation suisse Anki (207). Independent prep.",
+      "French Swiss naturalisation diagnostic: free 25-question start, full mock 60 timed questions drawn from a 220-item bank. No single federal MCQ — canton/commune vary. Live $9.99 Naturalisation suisse Anki (207). Independent prep.",
     keywords: [
       "naturalisation suisse test",
       "examen naturalisation suisse",
@@ -1614,7 +1614,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "naturalizzazione-svizzera-readiness-check": {
     title: "Naturalizzazione Svizzera Practice Test: 60Q, 25Q Free",
     description:
-      "Italian Swiss naturalisation diagnostic: free 25-question start, full mock 60 timed questions drawn from a 120-item bank. No single federal MCQ — canton/commune vary. Live $9.99 Naturalizzazione svizzera Anki (207). Independent prep.",
+      "Italian Swiss naturalisation diagnostic: free 25-question start, full mock 60 timed questions drawn from a 220-item bank. No single federal MCQ — canton/commune vary. Live $9.99 Naturalizzazione svizzera Anki (207). Independent prep.",
     keywords: [
       "naturalizzazione svizzera test",
       "esame cittadinanza svizzera",
@@ -1631,7 +1631,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "czech-citizenship-readiness-check": {
     title: "Free Czech Reálie Practice Test | 60-Question Diagnostic",
     description:
-      "Czech citizenship / zkouška z reálií practice: free 25-question diagnostic, full mock 60 timed questions (45 min, 70% diagnostic), then drill weak topics with the live Czech Citizenship Anki deck. Official exam is 30Q/30min/60% from the NPI ~300-item pool — drill that model test for format. Independent — not MV ČR material.",
+      "Czech reálie practice: free 25-question start, then 60 timed questions drawn from a 201-question bank (45 min, 70%). Live 169-card Anki. Official exam is 30Q/30min/60% from the NPI pool. Independent — not MV ČR material.",
     keywords: [
       "Czech citizenship practice test",
       "občanství ČR test",
@@ -1643,7 +1643,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Free Czech Citizenship / Reálie Readiness Check",
     intro:
-      "Timed Czech-language diagnostic for citizenship reálie themes — then repair weak topics with the linked live Anki deck. Format note: official zkouška z reálií is 30 questions / 30 minutes / 60% from the published NPI databank; this check is 60 / 45 / 70% to surface weak topics. Prefer this free timed diagnostic + official model test over third-party “100+ AI” banks that skip the NPI format. Permanent residence usually needs language (A2), not reálie.",
+      "Each attempt draws 60 questions in 45 minutes from a 201-question bank, with a 70% target, then repair weak topics with the live 169-card Anki deck. Official zkouška z reálií is 30 questions / 30 minutes / 60% from the NPI databank. Permanent residence usually needs language (A2), not reálie.",
     audience:
       "Citizenship applicants preparing zkouška z českých reálií (plus B1 language) — not a substitute for the official NPI 30-question sitting.",
     practiceTestLabel: "Czech reálie / citizenship practice test",
@@ -1651,7 +1651,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "polish-citizenship-readiness-check": {
     title: "Free Polish Citizenship Practice Test | Proposed Civics",
     description:
-      "Poland has no official citizenship civics exam yet. 60-question Polish readiness check (free 25-question version) on proposed wiedza o Polsce / test obywatelski themes — state, history, EU, society. PaF B1 is today’s language hurdle. Independent prep — not government material.",
+      "Poland has no official citizenship civics exam yet. 60-question Polish readiness check (free 25-question version) drawn from a 205-question bank on proposed wiedza o Polsce themes. PaF B1 is today’s language hurdle. Live 170-card Anki. Independent prep.",
     keywords: [
       "Polish citizenship practice test",
       "obywatelstwo polskie test",
@@ -1661,7 +1661,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Free Polish Citizenship Readiness Check",
     intro:
-      "Poland does not require a citizenship knowledge MCQ today. This timed Polish-language check drills proposed civics themes while PaF B1 remains the live exam bottleneck.",
+      "Each attempt draws 60 questions in 45 minutes from a 205-question bank. Poland does not require a citizenship knowledge MCQ today; PaF B1 remains the live exam bottleneck.",
     audience:
       "Applicants under current PaF B1 rules who want civic literacy — or future-proofing if a test obywatelski is enacted.",
     practiceTestLabel: "Polish citizenship (proposed civics) practice test",
@@ -1669,11 +1669,11 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "denmark-indfoedsretsproeven-readiness-check": {
     title: "Free Denmark Indfødsretsprøven Practice Test | 60 Questions",
     description:
-      "Indfødsretsprøven practice: free 25-question diagnostic, full mock 60 timed questions. Official exam is 45Q/45min with 36/45 plus values dual-gate — this diagnostic is longer theme practice. Live Anki deck. Independent prep.",
+      "Indfødsretsprøven practice: free 25-question start, then 60 timed questions drawn from a 206-question bank. Official exam is 45Q/45min with 36/45 plus values dual-gate. Live 191-card Anki. Independent prep.",
     keywords: ["Indfødsretsprøven", "Danish citizenship test", "Denmark citizenship practice"],
     headline: "Free Denmark Indfødsretsprøven Readiness Check",
     intro:
-      "Timed Danish civics diagnostic for Indfødsretsprøven. Format note: official test is 45 questions / 45 minutes / 80% plus ≥4/5 values; this check is 60 / 45 / 70% without that dual-gate. Language (Prøve i Dansk) is separate.",
+      "Each attempt draws 60 questions in 45 minutes from a 206-question bank, with a 70% target and no values dual-gate. Official Indfødsretsprøven is 45 questions / 45 minutes / 80% plus ≥4/5 values. Language (Prøve i Dansk) is separate.",
     audience:
       "Applicants preparing the Danish Indfødsretsprøven civics exam.",
     practiceTestLabel: "Indfødsretsprøven practice test",
@@ -1681,11 +1681,11 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "portugal-nacionalidade-readiness-check": {
     title: "Free Portugal Nacionalidade Practice Test | 60 Questions",
     description:
-      "Portugal nationality civic practice: free 25-question diagnostic, full mock 60 timed questions on the five legal themes. Official Q/time/pass still pending regulation — independent diagnostic, not IRN. Live Anki deck.",
+      "Portugal nationality civic practice: free 25-question diagnostic, full mock 60 timed questions drawn from a 220-question bank. Official Q/time/pass still pending regulation — independent diagnostic, not IRN. Live 220-card Anki deck.",
     keywords: ["nacionalidade portuguesa", "conhecimento cívico", "Portugal citizenship test"],
     headline: "Free Portugal Nacionalidade Readiness Check",
     intro:
-      "Timed Portuguese civic diagnostic for the 2026 nationality knowledge requirement. Official exam format was still pending implementing rules — treat this as theme practice, not an official IRN paper. A2 language is separate (CPLP language exemption does not waive civics).",
+      "Timed Portuguese civic diagnostic drawn from 220 questions. Each attempt is 60 questions, 45 minutes, 70%. Official exam format was still pending implementing rules — theme practice, not an official IRN paper. A2 language is separate (CPLP language exemption does not waive civics).",
     audience:
       "Applicants preparing Portuguese nationality civic knowledge under the 2026 law.",
     practiceTestLabel: "Portugal nacionalidade practice test",
@@ -1693,11 +1693,11 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "norway-statsborgerproven-readiness-check": {
     title: "Free Norway Statsborgerprøven Practice Test | 60 Questions",
     description:
-      "Statsborgerprøven practice: free 25-question diagnostic, full mock 60 timed questions. Official HK-dir exam is 36Q (32 scored) / 60 min / 75% — this page is a different-length diagnostic. Live Anki deck. Independent prep.",
+      "Statsborgerprøven practice: free 25-question start, then 60 timed questions drawn from a 179-question bank. Official HK-dir exam is 36Q (32 scored) / 60 min / 75%. Live 170-card Anki. Independent prep.",
     keywords: ["Statsborgerprøven", "Norwegian citizenship test", "statsborgerskap"],
     headline: "Free Norway Statsborgerprøven Readiness Check",
     intro:
-      "Timed Norwegian samfunnskunnskap diagnostic. Format note: official Statsborgerprøven is 36 questions / 60 minutes / 24/32; this check is 60 / 45 / 70%. B1 Norwegian is a separate requirement.",
+      "Each attempt draws 60 questions in 45 minutes from a 179-question bank, with a 70% target. Official Statsborgerprøven is 36 questions / 60 minutes / 24 of 32. B1 Norwegian is a separate requirement.",
     audience:
       "Applicants preparing the Norwegian Statsborgerprøven.",
     practiceTestLabel: "Statsborgerprøven practice test",
@@ -1705,11 +1705,11 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "sweden-medborgarskapsprov-readiness-check": {
     title: "Free Sweden Medborgarskapsprov Practice Test | 60 Questions",
     description:
-      "Medborgarskapsprov society-knowledge practice: free 25-question diagnostic, full mock 60 timed questions. Official format may still be settling (new 2026 test) — independent Samhällskunskap diagnostic + live Anki deck.",
+      "Medborgarskapsprov practice: free 25-question start, then 60 timed questions drawn from a 203-question bank. Official format may still be settling. Live 170-card Anki. Independent prep.",
     keywords: ["Medborgarskapsprov", "Swedish citizenship test", "medborgarskap"],
     headline: "Free Sweden Medborgarskapsprov Readiness Check",
     intro:
-      "Timed Swedish society-knowledge diagnostic for the new Medborgarskapsprov path. Confirm current UHR/Migrationsverket format before exam day — this page is independent theme practice, not an official sample.",
+      "Each attempt draws 60 questions in 45 minutes from a 203-question bank, with a 70% target. Confirm the current UHR/Migrationsverket format before exam day — this page is independent theme practice.",
     audience:
       "Applicants preparing Sweden’s new citizenship society-knowledge requirement.",
     practiceTestLabel: "Medborgarskapsprov practice test",
@@ -1738,11 +1738,11 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "belgium-wallonie-citoyennete-readiness-check": {
     title: "Free Belgium Wallonie Citoyenneté Practice Test | 60 Questions",
     description:
-      "Wallonie citoyenneté theme practice: free 25-question diagnostic, full mock 60 timed questions from a 120-question bank. No official Walloon civics QCM. The free parcours includes 60 hours of citizenship training and French classes unless a placement test shows A2. Live 165-card Anki deck. Independent prep.",
+      "Wallonie citoyenneté theme practice: free 25-question diagnostic, full mock 60 timed questions from a 166-question bank. No official Walloon civics QCM. The free parcours includes 60 hours of citizenship training and French classes unless a placement test shows A2. Live 165-card Anki deck. Independent prep.",
     keywords: ["citoyenneté Wallonie", "parcours d'intégration", "Belgium Wallonia citizenship"],
     headline: "Free Belgium Wallonie Citoyenneté Readiness Check",
     intro:
-      "Timed French-language Wallonia citoyenneté diagnostic: 60 questions drawn from a 120-question bank. Honesty note: Wallonia has no civics MCQ. The free parcours (pages read 22 Nov 2026) includes at least 60 hours of citizenship training and at least 400 hours of French unless a placement test shows A2. wallonie.be, updated 23 July 2026, says 18 months from the residence-permit order, extendable. The CRI site also shows 36 months on its diagram, so confirm the deadline with the CRI.",
+      "Timed French-language Wallonia citoyenneté diagnostic: 60 questions drawn from a 166-question bank. Honesty note: Wallonia has no civics MCQ. The free parcours (pages read 22 Nov 2026) includes at least 60 hours of citizenship training and at least 400 hours of French unless a placement test shows A2. wallonie.be, updated 23 July 2026, says 18 months from the residence-permit order, extendable. The CRI site also shows 36 months on its diagram, so confirm the deadline with the CRI.",
     audience:
       "Applicants preparing Wallonia integration / citoyenneté themes (not a substitute for DELF/TCF A2).",
     practiceTestLabel: "Wallonie citoyenneté practice test",
@@ -1754,7 +1754,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     keywords: ["Vivre ensemble Luxembourg", "Luxembourg citizenship test", "nationalité luxembourgeoise"],
     headline: "Luxembourg Vivre ensemble Exam Simulation (40 Questions, 60 Minutes; Free 25-Question Version)",
     intro:
-      "Same format as the official exam: 40 French multiple-choice questions in 60 minutes — 10 on fundamental rights, 20 on state and communal institutions, 10 on history and European integration — drawn from a 168-question bank checked against the 2023 Constitution. You get a score per module and an explanation for every wrong option. Target 28/40 (the figure prep sites cite; the regulation publishes none). Sproochentest is separate.",
+      "Same format as the official exam: 40 French multiple-choice questions in 60 minutes — 10 on fundamental rights, 20 on state and communal institutions, 10 on history and European integration — drawn from a 220-question bank checked against the 2023 Constitution. You get a score per module and an explanation for every wrong option. Target 28/40 (the figure prep sites cite; the regulation publishes none). Sproochentest is separate.",
     audience:
       "Applicants preparing Luxembourg Vivre ensemble / nationality civics.",
     practiceTestLabel: "Vivre ensemble practice test",
@@ -1762,11 +1762,11 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "finland-kansalaisuuskoe-readiness-check": {
     title: "Free Finland Kansalaisuuskoe Practice Test | 60 Questions (Finnish)",
     description:
-      "Finnish kansalaisuuskoe practice: free 25-question diagnostic, full mock 60 timed questions from a 120-question bank, scored by theme. Pairs with a 120-card Anki deck. For applications from 1 Mar 2027 (ages 18–64); official bank not published yet.",
+      "Finnish kansalaisuuskoe practice: free 25-question diagnostic, full mock 60 timed questions from a 220-question bank, scored by theme. Pairs with a 120-card Anki deck. For applications from 1 Mar 2027 (ages 18–64); official bank not published yet.",
     keywords: ["kansalaisuuskoe", "Finnish citizenship test", "kansalaisuustesti", "Suomen kansalaisuuskoe"],
     headline: "Free Finland Kansalaisuuskoe Readiness Check",
     intro:
-      "Timed Finnish-language diagnostic for Finland’s new kansalaisuuskoe (applications from 1 March 2027, applicants aged 18–64). Each attempt draws 60 of 120 unique questions across state and democracy, history and the EU, rights, and everyday services, then shows your weak themes — longer than most free Finnish drills (often 15–20 questions) so retakes score full themes. Pairs with a 120-card Anki deck built from the same bank on the linked deck page. Compare free options in the table below. Confirm the final Migri format when the University of Helsinki learning material publishes — independent practice, not official Maahanmuuttovirasto material.",
+      "Timed Finnish-language diagnostic for Finland’s new kansalaisuuskoe (applications from 1 March 2027, applicants aged 18–64). Each attempt draws 60 of 220 unique questions across state and democracy, history and the EU, rights, and everyday services, then shows your weak themes — longer than most free Finnish drills (often 15–20 questions) so retakes score full themes. Pairs with a 120-card Anki deck on the linked deck page. Compare free options in the table below. Confirm the final Migri format when the University of Helsinki learning material publishes — independent practice, not official Maahanmuuttovirasto material.",
     audience:
       "Applicants preparing Finland’s 2027 citizenship knowledge test in Finnish or comparing Nordic civics pathways.",
     practiceTestLabel: "Kansalaisuuskoe harjoitustesti",
@@ -1774,9 +1774,9 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
       "fi-FI": {
         title: "Ilmainen kansalaisuuskoe-harjoitustesti | 60 kysymystä suomeksi",
         description:
-          "Ilmainen ajoitettu kansalaisuuskoe-harjoitustesti: 60 monivalintaa 120 kysymyksen pankista, tulos teemoittain (2027-polku). Virallinen pankki ei ole vielä julkaistu — itsenäinen harjoitus, ei Maahanmuuttoviraston materiaalia.",
+          "Ilmainen ajoitettu kansalaisuuskoe-harjoitustesti: 60 monivalintaa 220 kysymyksen pankista, tulos teemoittain (2027-polku). Virallinen pankki ei ole vielä julkaistu — itsenäinen harjoitus, ei Maahanmuuttoviraston materiaalia.",
         intro:
-          "Suomenkielinen harjoitustesti tulevaan kansalaisuuskokeeseen (hakemukset 1.3.2027 alkaen, 18–64-vuotiaat hakijat). Jokainen kierros arpoo 60 kysymystä 120:n pankista: valtio ja demokratia, historia ja EU, oikeudet sekä palvelut ja arki. Tarkista lopullinen muoto migri.fi-sivuilta, kun Helsingin yliopiston oppimateriaali julkaistaan.",
+          "Suomenkielinen harjoitustesti tulevaan kansalaisuuskokeeseen (hakemukset 1.3.2027 alkaen, 18–64-vuotiaat hakijat). Jokainen kierros arpoo 60 kysymystä 220:n pankista: valtio ja demokratia, historia ja EU, oikeudet sekä palvelut ja arki. Tarkista lopullinen muoto migri.fi-sivuilta, kun Helsingin yliopiston oppimateriaali julkaistaan.",
       },
     },
   },

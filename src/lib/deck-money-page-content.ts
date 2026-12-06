@@ -101,9 +101,9 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "medicare-counseling-anki-deck":
     "Planned SHIP Medicare counseling Anki. Take the 60Q diagnostic (free 25-question version) now — no national published Q-count; verify your state SHIP/OCCT path.",
   "czech-citizenship-anki-deck":
-    "$9 / 169 Czech reálie cards + 60Q / 45 min diagnostic (free 25-question version) — official zkouška z reálií is 30Q / 30 min / 60% from the NPI ~300-item pool.",
+    "$9 / 169 Czech reálie cards + 60Q / 45 min diagnostic drawn from a 201-question bank (free 25-question version) — official zkouška z reálií is 30Q / 30 min / 60% from the NPI ~300-item pool.",
   "finland-kansalaisuuskoe-anki-deck":
-    "$9 / 120 Finnish kansalaisuuskoe cards + 60Q / 45 min diagnostic (25Q free) from the same bank — official Migri/UH learning package when published; confirm valtaosa pass rule on migri.fi.",
+    "$9 / 120 Finnish kansalaisuuskoe cards + 60Q / 45 min diagnostic (25Q free) drawn from a 220-question bank — official Migri/UH learning package when published; confirm valtaosa pass rule on migri.fi.",
   "danish-a2-prove-i-dansk-anki-deck":
     "1,000 Danish PD2/PD3 cards with audio (≈ B1/B1+, not PD1/A2) — residence/citizenship language framing vs free AnkiWeb LITE 100.",
   "nha-cbcs-anki-deck":
@@ -218,9 +218,9 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "medicare-counseling-anki-deck":
     "Planned SHIP Medicare counseling cards for Parts A/B/C/D themes, rights/appeals, fraud awareness, and counseling standards. The 60-question diagnostic (free 25-question version) is live; there is no public national Q-count — verify your state SHIP/OCCT path. Not a state SHIP certificate.",
   "czech-citizenship-anki-deck":
-    "Live Anki deck for Czech citizenship reálie (zkouška z českých reálií) themes: state & rights, history/geography/EU, society, and public services. 60Q diagnostic live now (free 25-question version); official exam is 30Q/30min/60% from the NPI pool. Language B1 is a separate sitting; permanent residence usually needs A2 language, not this civics deck.",
+    "Live Anki deck for Czech citizenship reálie (zkouška z českých reálií) themes: state & rights, history/geography/EU, society, and public services. The 60Q / 45 min diagnostic (free 25-question version) is drawn from a 201-question bank; official exam is 30Q/30min/60% from the NPI pool. Language B1 is a separate sitting; permanent residence usually needs A2 language, not this civics deck.",
   "finland-kansalaisuuskoe-anki-deck":
-    "120 Finnish civics cards for the 2027 kansalaisuuskoe: state/democracy, history–EU, rights/society, and everyday services — same validated bank as the [60-question readiness check](/mock-exams/finland-kansalaisuuskoe-readiness-check) (free 25-question version). Run the mock for theme scores, then spaced-recall weak themes in Anki while Migri and the University of Helsinki publish official materials.",
+    "120 Finnish civics cards for the 2027 kansalaisuuskoe: state/democracy, history–EU, rights/society, and everyday services. The [60-question readiness check](/mock-exams/finland-kansalaisuuskoe-readiness-check) (free 25-question version) draws from a 220-question bank. Run the mock for theme scores, then spaced-recall weak themes in Anki while Migri and the University of Helsinki publish official materials.",
   "danish-a2-prove-i-dansk-anki-deck":
     "1,000 Danish vocabulary cards with audio for Prøve i Dansk PD2 / PD3 (≈ CEFR B1 / B1+, not A2/PD1) plus residence and citizenship language themes. Ownable $26 .apkg — prefer over the free Prep2Go AnkiWeb LITE 100 when you need full pathway coverage; not a timed listening/writing substitute for official sample papers on danskogproever.dk.",
   "nha-cbcs-anki-deck":
@@ -489,12 +489,12 @@ export const positioningOverrides: Partial<
   "czech-citizenship-anki-deck": {
     ourEdge: [
       "Live reálie Anki deck for Czech citizenship civics themes",
-      "60Q / 45 min timed diagnostic live now (free 25-question version)",
+      "60 questions in 45 minutes drawn from a 201-question bank (free 25-question version)",
       "Honest: official exam is 30Q / 30 min / 60% from the NPI ~300-item pool",
       "B1 language is separate; permanent residence usually needs A2 language, not reálie",
     ],
     summaryProse:
-      "Official NPI databank and model test own exam-day format. UniPrep wins when you want a free longer timed diagnostic plus an ownable Anki deck for spaced reálie recall — not a third-party AI dump that skips the 30/30/60% honesty.",
+      "Official NPI databank and model test own exam-day format. UniPrep wins when you want a free timed diagnostic — 60 questions drawn from a 201-question bank — plus an ownable 169-card Anki deck for spaced reálie recall. The official exam stays 30 questions / 30 minutes / 60%.",
   },
   "aha-bls-provider-anki-deck": {
     ourEdge: [
@@ -2130,7 +2130,7 @@ State SHIP training, OCCT scheduling, or your program’s certificate. Anki is p
 
   "finland-kansalaisuuskoe-anki-deck": `### What is inside
 
-120 Finnish question-to-answer civics cards across four Migri-aligned themes: valtio ja demokratia, historia–EU, oikeudet ja yhteiskunta, and palvelut ja arki — built from the same bank as the free timed mock.
+120 Finnish question-to-answer civics cards across four Migri-aligned themes: valtio ja demokratia, historia–EU, oikeudet ja yhteiskunta, and palvelut ja arki. The free timed mock draws 60 questions from a 220-question bank.
 
 ### Plan with the free Finnish mock (live now)
 
@@ -2150,11 +2150,11 @@ Czech citizenship reálie Anki for zkouška z českých reálií themes: state/c
 
 ### Plan with the free Czech reálie mock (live now)
 
-**Phase 1:** Confirm you need reálie (citizenship) vs language-only permanent residence (often A2). **Phase 2:** Sit the [60-question Czech Citizenship readiness check (free 25-question version)](/mock-exams/czech-citizenship-readiness-check) (45 min / 70% diagnostic). **Phase 3:** Drill the official NPI ~300-item databank and interactive 30-question model test on [cestina-pro-cizince.cz](https://cestina-pro-cizince.cz/obcanstvi/). **Phase 4:** Import this Anki deck for daily spaced recall of weak reálie topics; keep B1 language on a separate track (Czech CCE Anki).
+**Phase 1:** Confirm you need reálie (citizenship) vs language-only permanent residence (often A2). **Phase 2:** Sit the [60-question Czech Citizenship readiness check (free 25-question version)](/mock-exams/czech-citizenship-readiness-check) (45 min / 70% diagnostic, drawn from a 201-question bank). **Phase 3:** Drill the official NPI ~300-item databank and interactive 30-question model test on [cestina-pro-cizince.cz](https://cestina-pro-cizince.cz/obcanstvi/). **Phase 4:** Import this 169-card Anki deck for daily spaced recall of weak reálie topics; keep B1 language on a separate track (Czech CCE Anki).
 
 ### Pitfalls this deck targets
 
-Candidates treat a longer free diagnostic as the official 30/30/60% form, confuse trvalý pobyt A2 language with citizenship reálie, or skip the published NPI pool. Cards (when shipped) force civic framing under spaced recall.
+Candidates treat the 60-question diagnostic as the official 30/30/60% form, confuse trvalý pobyt A2 language with citizenship reálie, or skip the published NPI pool. The live deck is spaced recall of those civic facts, not the official 30-question paper.
 
 ### What this does not replace
 

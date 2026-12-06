@@ -7,7 +7,7 @@ export const denmarkIndfoedsretsproevenPost: BlogPostDraft = {
   metaDescription:
     "The Danish citizenship test has two gates: 36 of 45 questions AND 4 of 5 values questions, in 45 minutes. Here is the exact format and the study material that matters.",
   publishedAt: "2026-07-28",
-  contentUpdated: "2026-11-24",
+  contentUpdated: "2026-12-09",
   eyebrow: "Denmark · Indfødsretsprøven",
   clusterId: "denmark-citizenship",
   relatedSlugs: [
@@ -96,7 +96,7 @@ export const denmarkIndfoedsretsproevenPost: BlogPostDraft = {
         },
         {
           type: "p",
-          text: "The next sitting is **25 November 2026**, 13.00–13.45, at 47 language centres, with 5,323 people registered. SIRI publishes the test and correct answers straight after each sitting.",
+          text: "The 25 November 2026 sitting has passed. The next one is **26 May 2027**, 13.00–13.45. Register at a language centre by **21 April 2027**. SIRI has not published the 2027 fee; the 2026 fee was 946 DKK. SIRI publishes the test and the correct answers after each sitting.",
         },
       ],
     },
@@ -140,7 +140,7 @@ export const denmarkIndfoedsretsproevenPost: BlogPostDraft = {
     },
     {
       question: "When is the next test?",
-      answer: "25 November 2026, 13.00–13.45. The test is held twice a year; register with a test provider at least 5 weeks before.",
+      answer: "26 May 2027, 13.00–13.45. Register at a language centre by 21 April 2027. The 2027 fee is not published yet; in 2026 it was 946 DKK.",
     },
     {
       question: "Can I prepare for every question?",
@@ -152,5 +152,5 @@ export const denmarkIndfoedsretsproevenPost: BlogPostDraft = {
     },
   ],
   bottomLine:
-    "Learn the current booklet, follow Danish news, and treat the values questions as a separate gate. Sources: [About the Indfødsretsprøven (danskogproever.dk)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/om-indfoedsretsproeven/), [results of 3 June 2026](https://danskogproever.dk/nyheder/2026/3657-bestod-indfoedsretsproeven-den-3-juni-2026/), [25 November 2026 sitting](https://danskogproever.dk/nyheder/2026/indfoedsretsproeven-afholdes-den-25-november-2026/), [learning material update](https://danskogproever.dk/nyheder/2026/laeremateriale-til-indfoedsretsproeven-er-opdateret/) and [Ministry of Immigration and Integration](https://uim.dk/statsborgerskab/udenlandske-statsborgere/betingelser/indfoedsretsproeven-af-2021/), checked 24 Nov 2026.",
+    "Learn the current booklet, follow Danish news, and treat the values questions as a separate gate. Sources: [About the Indfødsretsprøven (danskogproever.dk)](https://danskogproever.dk/borger/indfoedsretsproeve-statsborgerskab/om-indfoedsretsproeven/), [2027 dates](https://danskogproever.dk/tilmeldingsfrister-og-proevedatoer/), [results of 3 June 2026](https://danskogproever.dk/nyheder/2026/3657-bestod-indfoedsretsproeven-den-3-juni-2026/) and [Ministry of Immigration and Integration](https://uim.dk/statsborgerskab/udenlandske-statsborgere/betingelser/indfoedsretsproeven-af-2021/), checked 9 Dec 2026.",
 };

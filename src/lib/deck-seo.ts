@@ -689,7 +689,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Czech Reálie Prep — 169 Cards · $9",
     studyLabel: "Czech zkouška z reálií prep",
     description:
-      "Czech citizenship reálie Anki: 169 cards for $9. Official exam is 30Q/30min/60% (NPI pool); free UniPrep2Go check is a longer diagnostic. Not MV ČR material. Permanent residence usually needs language, not this deck.",
+      "Czech citizenship reálie Anki: 169 cards for $9. Official exam is 30Q/30min/60% (NPI pool). The free check draws 60 questions from a 201-question bank. Not MV ČR material. Permanent residence usually needs language, not this deck.",
     keywords: [
       "czech citizenship anki",
       "občanství anki",
@@ -698,14 +698,14 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "czech naturalisation deck",
     ],
     intro:
-      "Live reálie Anki deck ($9). Drill the 60-question diagnostic (free 25-question version) + official NPI model test, then repair weak topics with spaced repetition.",
+      "Live reálie Anki deck ($9). Each sitting draws 60 questions from a 201-question bank (free 25-question start). Then use the official NPI model test and repair weak topics with spaced repetition.",
   },
   "polish-citizenship-anki-deck": {
     title: "Polish Citizenship Anki Deck | Proposed Wiedza o Polsce",
     headline: "Polish Citizenship Civics — 170 Cards · $9",
     studyLabel: "Proposed Polish civics / PaF-adjacent prep",
     description:
-      "Live $9 Anki deck for proposed Polish knowledge-of-Poland themes. No official citizenship civics exam is required today (PaF B1 is the live hurdle). Free readiness check + deck. Independent — not government material.",
+      "Live $9 / 170-card Anki deck for proposed Polish knowledge-of-Poland themes. The free check draws 60 questions from a 205-question bank. No official citizenship civics exam is required today (PaF B1 is the live hurdle).",
     keywords: [
       "polish citizenship anki",
       "obywatelstwo anki",
@@ -714,7 +714,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "polish naturalisation deck",
     ],
     intro:
-      "Live civics Anki deck for a proposed test obywatelski path. Poland has no official citizenship knowledge MCQ yet — drill the free readiness check, then repair weak themes with the deck.",
+      "Live 170-card civics deck. Each sitting draws 60 questions from a 205-question bank (free 25-question start). Poland has no official citizenship knowledge MCQ yet.",
   },
 
   "delf-b2-french-anki-deck": {
