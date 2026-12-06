@@ -450,8 +450,8 @@ export default function StudyInTelegramPage() {
               </h2>
               <p className="mt-4 text-lg leading-8 text-muted">
                 The demo above uses real CFA Level 1 cards ({TOTAL} in the deck).
-                Telegram loads the same card banks as Exam Pass — card counts come
-                from data, not marketing copy.
+                Telegram loads the same study banks as Exam Pass for each loaded
+                exam below.
               </p>
               <p className="mt-4 text-lg leading-8 text-muted">
                 Preview {PREVIEW_TOTAL} CFA cards ({PREVIEW_CARDS_PER_TOPIC} per
