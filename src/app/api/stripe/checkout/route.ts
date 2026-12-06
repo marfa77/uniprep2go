@@ -3,6 +3,7 @@ import { isStripePayments } from "@/lib/payments-provider";
 import { applyStripeApiRobotsHeaders, stripeApiJson } from "@/lib/stripe/api-robots";
 import { resolveRequestOrigin } from "@/lib/stripe/checkout-origin";
 import { isStripeConfigured, type StripeCheckoutKind } from "@/lib/stripe/config";
+import { pickAttributionPayload } from "@/lib/attribution-fields";
 import { createStripeCheckoutSession } from "@/lib/stripe/create-checkout";
 import { parseCheckoutKind } from "@/lib/stripe/fulfillment";
 import {
@@ -46,6 +47,13 @@ export async function POST(request: Request) {
     deckSlug?: unknown;
     returnPath?: unknown;
     email?: unknown;
+    visitorId?: unknown;
+    utmSource?: unknown;
+    utmMedium?: unknown;
+    utmCampaign?: unknown;
+    utmTerm?: unknown;
+    utmContent?: unknown;
+    gclid?: unknown;
   };
   const kind = parseCheckoutKind(body.kind);
   if (!kind) return badRequest("Missing or invalid checkout kind.");
@@ -60,12 +68,17 @@ export async function POST(request: Request) {
 
   try {
     const checkoutOrigin = resolveRequestOrigin(request);
+    const attribution = pickAttributionPayload(body);
+    const visitorId =
+      typeof body.visitorId === "string" && body.visitorId.trim() ? body.visitorId.trim() : undefined;
+
     const session = await createStripeCheckoutSession({
       kind: kind as StripeCheckoutKind,
       deckSlug,
       returnPath,
       customerEmail,
       checkoutOrigin,
+      attribution: { ...attribution, visitorId },
     });
     if (!session.url) {
       return stripeApiJson({ ok: false, message: "Stripe did not return a checkout URL." }, { status: 502 });

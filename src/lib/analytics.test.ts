@@ -34,6 +34,7 @@ describe("funnel analytics contract", () => {
       "bank_paywall_view",
       "bank_pass_checkout_click",
       "bank_pass_redeem_success",
+      "purchase",
     ]);
   });
 
@@ -91,6 +92,13 @@ describe("funnel analytics contract", () => {
     expect(() =>
       parseFunnelEvent({
         name: "unknown",
+        deckSlug: "cfa-level-1-anki-deck",
+      }),
+    ).toThrow("Unsupported funnel event");
+
+    expect(() =>
+      parseFunnelEvent({
+        name: "purchase",
         deckSlug: "cfa-level-1-anki-deck",
       }),
     ).toThrow("Unsupported funnel event");

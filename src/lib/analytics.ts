@@ -29,6 +29,7 @@ export const funnelEventNames = [
   "bank_paywall_view",
   "bank_pass_checkout_click",
   "bank_pass_redeem_success",
+  "purchase",
 ] as const;
 
 export type FunnelEventName = (typeof funnelEventNames)[number];
@@ -45,6 +46,14 @@ export type FunnelEvent = {
   referrer?: string;
   utmSource?: string;
   utmMedium?: string;
+  utmCampaign?: string;
+  utmTerm?: string;
+  utmContent?: string;
+  gclid?: string;
+  stripeSessionId?: string;
+  purchaseAmountCents?: number;
+  purchaseCurrency?: string;
+  productKind?: string;
   browserLanguage?: string;
   browserLanguages?: string[];
   acceptLanguage?: string;
@@ -70,6 +79,14 @@ type FunnelEventInput = {
   referrer?: string;
   utmSource?: string;
   utmMedium?: string;
+  utmCampaign?: string;
+  utmTerm?: string;
+  utmContent?: string;
+  gclid?: string;
+  stripeSessionId?: string;
+  purchaseAmountCents?: number;
+  purchaseCurrency?: string;
+  productKind?: string;
   browserLanguage?: string;
   browserLanguages?: string[];
   acceptLanguage?: string;
@@ -85,6 +102,7 @@ type FunnelEventInput = {
 };
 
 const funnelEventNameSet = new Set<string>(funnelEventNames);
+const CLIENT_FORBIDDEN_EVENT_NAMES = new Set<FunnelEventName>(["purchase"]);
 
 export function createFunnelEvent(input: FunnelEventInput): FunnelEvent {
   return {
@@ -105,6 +123,10 @@ export function parseFunnelEvent(payload: unknown): FunnelEvent {
     throw new Error("Unsupported funnel event");
   }
 
+  if (CLIENT_FORBIDDEN_EVENT_NAMES.has(candidate.name as FunnelEventName)) {
+    throw new Error("Unsupported funnel event");
+  }
+
   if (typeof candidate.deckSlug !== "string" || candidate.deckSlug.length === 0) {
     throw new Error("Funnel event requires deckSlug");
   }
@@ -119,6 +141,10 @@ export function parseFunnelEvent(payload: unknown): FunnelEvent {
     referrer: optionalString(candidate.referrer),
     utmSource: optionalString(candidate.utmSource),
     utmMedium: optionalString(candidate.utmMedium),
+    utmCampaign: optionalString(candidate.utmCampaign),
+    utmTerm: optionalString(candidate.utmTerm),
+    utmContent: optionalString(candidate.utmContent),
+    gclid: optionalString(candidate.gclid),
     browserLanguage: optionalString(candidate.browserLanguage),
     browserLanguages: optionalStringArray(candidate.browserLanguages),
     acceptLanguage: optionalString(candidate.acceptLanguage),

@@ -35,6 +35,12 @@ function memoryStorage(initial: Record<string, string> = {}): Storage {
 
 describe("traffic attribution", () => {
   it("parses utm_source and utm_medium from query strings", () => {
+    expect(parseUtmParams("?utm_source=google&utm_medium=cpc&utm_campaign=be_fl_mo&gclid=abc")).toEqual({
+      utmSource: "google",
+      utmMedium: "cpc",
+      utmCampaign: "be_fl_mo",
+      gclid: "abc",
+    });
     expect(parseUtmParams("?utm_source=llm&utm_medium=llms.txt")).toEqual({
       utmSource: "llm",
       utmMedium: "llms.txt",
@@ -65,6 +71,7 @@ describe("traffic attribution", () => {
       referrer: "https://uniprep2go.study/",
       path: "/",
       storage,
+      now: new Date("2026-07-23T12:05:00.000Z"),
     });
 
     expect(second.utmSource).toBe("llm");

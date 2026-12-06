@@ -7,10 +7,8 @@ import {
   FUNNEL_EXCLUDE_STORAGE_KEY,
   FUNNEL_INCLUDE_QUERY,
 } from "@/lib/funnel-exclude";
-import {
-  captureFirstTouchAttribution,
-  resolveAttributionReferrer,
-} from "@/lib/traffic-attribution";
+import { attributionForFunnelPayload } from "@/lib/attribution-client";
+import { getFirstTouchAttribution, resolveAttributionReferrer } from "@/lib/traffic-attribution";
 import { CHECKOUT_MIN_ACTION_MS, shouldSendCheckoutEvent } from "@/lib/checkout-guard";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
@@ -95,21 +93,16 @@ export function trackFunnelEvent(input: TrackEventInput) {
   }
 
   const excluded = isFunnelExcluded();
-  const firstTouch = captureFirstTouchAttribution({
-    search: window.location.search,
-    referrer: document.referrer,
-    path: window.location.pathname,
-    storage: window.localStorage,
-  });
+  const attribution = attributionForFunnelPayload();
+  const firstTouchReferrer = getFirstTouchAttribution(window.localStorage)?.referrer;
   const payload = {
     ...input,
     visitorId: getOrCreateVisitorId(),
     path: window.location.pathname,
     // Keep Google/LLM acquisition sticky: internal document.referrer must not
     // wipe first-touch external referrer on later page views.
-    referrer: resolveAttributionReferrer(document.referrer, firstTouch.referrer),
-    utmSource: firstTouch.utmSource,
-    utmMedium: firstTouch.utmMedium,
+    referrer: resolveAttributionReferrer(document.referrer, firstTouchReferrer),
+    ...attribution,
     browserLanguage: navigator.language,
     browserLanguages: Array.from(navigator.languages ?? []),
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
