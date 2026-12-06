@@ -1,4 +1,4 @@
-import { getCatalogDeckBySlug, getDeckBySlug } from "@/lib/decks";
+import { getCatalogDeckBySlug } from "@/lib/decks";
 import { getAllMockExams, getMockExamConfig } from "@/lib/mock-exams/configs";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { isCatalogKeyFileSku } from "@/lib/catalog-key";
@@ -48,17 +48,7 @@ export function resolveExamSkuFromDeckSlug(deckSlug: string): ExamSku | null {
   if (mockSlug) {
     return resolveExamSkuFromMockSlug(mockSlug);
   }
-  const deck = getCatalogDeckBySlug(deckSlug);
-  if (!deck || deck.status !== "available") return null;
-  const deckMeta = getDeckBySlug(deckSlug);
-  const hasDeck = deckIsPurchasable(deckSlug);
-  return {
-    examSlug: deckSlug,
-    mockSlug: null,
-    deckSlug: hasDeck ? deckSlug : null,
-    productTitle: examPassProductName(deckMeta?.shortName || deck.title),
-    hasDeck,
-  };
+  return null;
 }
 
 function buildExamSku(config: MockExamConfig): ExamSku {

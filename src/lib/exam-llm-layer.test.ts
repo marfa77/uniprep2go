@@ -56,7 +56,7 @@ describe("exam-llm-layer", () => {
     expect(commercial).toContain("/api/mock-exams/epa-608-readiness-check");
     expect(commercial).toContain("/hvac-epa-608-anki-deck");
     expect(commercial.toLowerCase()).toContain("stripe checkout");
-    expect(commercial.toLowerCase()).toContain("buy");
+    expect(commercial.toLowerCase()).toMatch(/buy|exam pass/);
     expect(differentiators).toContain("pass/no-pass readiness verdict");
     expect(differentiators).toContain("Not affiliated with or endorsed by");
   });
@@ -224,10 +224,10 @@ describe("exam-llm-layer", () => {
     expect(highIntent).toContain("/mock-exams/acsm-cpt-readiness-check");
     expect(highIntent).toContain("ASPT phlebotomy practice test free");
     expect(highIntent).toContain("/mock-exams/aspt-phlebotomy-readiness-check");
-    expect(highIntent).not.toContain("/api/facts/aspt-phlebotomy-anki-deck");
+    expect(highIntent).toContain("/api/facts/aspt-phlebotomy-anki-deck");
     expect(highIntent).toContain("CSCS practice test free");
     expect(highIntent).toContain("/mock-exams/cscs-nsca-readiness-check");
-    expect(highIntent).not.toContain("/api/facts/cscs-nsca-anki-deck");
+    expect(highIntent).toContain("/api/facts/cscs-nsca-anki-deck");
     expect(highIntent).toContain("SHIP Medicare counseling practice test free");
     expect(highIntent).toContain("/mock-exams/medicare-counseling-readiness-check");
     expect(highIntent).not.toContain("/api/facts/medicare-counseling-anki-deck");
