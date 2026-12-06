@@ -1,7 +1,7 @@
 import type { MockExamConfig } from "./types";
 import { getNicheExamExplainer } from "./niche-exam-explainers";
 import { getMockOfficialResources } from "./official-resources";
-import { mockFreeAccessNotice, mockFunnelNoticeForLinkedDeck } from "./pricing";
+import { mockAccessRuleFor, mockFreeAccessNotice, mockFunnelNoticeForLinkedDeck } from "./pricing";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
   freeAccessClause,
@@ -9,13 +9,17 @@ import {
   hasShortFreeDiagnostic,
   resolveFreeQuestionCount,
 } from "./free-diagnostic";
+import { MOCK_ACCESS_RULE } from "./mock-pass";
 import {
-  mockAccessRuleFor,
-  MOCK_ACCESS_RULE,
-  MOCK_PASS_NAME,
-  MOCK_PASS_OFFER,
-  MOCK_PASS_PRICE_USD,
-} from "./mock-pass";
+  EXAM_PASS_OFFER,
+  EXAM_PASS_PRICE_USD,
+  EXAM_PASS_PRODUCT_NAME,
+  examPassAnswerBlockTail,
+  examPassFreePracticeYesFullMock,
+  examPassFreePracticeYesWithDiagnostic,
+  examPassWhatYouGetFaqAnswer,
+} from "./exam-pass-buyer";
+import { scrubExamPassBuyerSurface } from "../public-buy-surfaces";
 import { withMockAccessDisclosure } from "./mock-access-faq";
 import { withCatalogProductPrices } from "../catalog-price";
 import { getDeckBySlug } from "../decks";
@@ -100,7 +104,7 @@ function defaultProfile(config: MockExamConfig): MockSeoProfile {
   }
 
   const fullMockClause = hasShortFreeDiagnostic(config)
-    ? `Full mock: ${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% target (${MOCK_PASS_OFFER}).`
+    ? `Full mock: ${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% target (${EXAM_PASS_OFFER}).`
     : `${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% target.`;
 
   return {
@@ -1713,7 +1717,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "belgium-flanders-mo-readiness-check": {
     title: "Flanders MO Practice Test: 60Q, 25Q Free",
     description:
-      "Flanders MO Dutch diagnostic: free 25-question start, full mock 60 timed questions from a 300-question bank, topic scores. Official AgII standaardtest is 41 MCQ / 120 min after the MO course — this page is independent. Live 300-card Anki ($19) on uniprep2go.study.",
+      "Flanders MO Dutch diagnostic: free 25-question start, full mock 60 timed questions from a 300-question bank, topic scores. Official AgII standaardtest is 41 MCQ / 120 min after the MO course — this page is independent. Live 300-card Anki (Exam Pass $25) on uniprep2go.study.",
     keywords: ["maatschappelijke oriëntatie", "Flanders MO", "inburgering Vlaanderen"],
     headline: "Belgium Flanders MO Readiness Check (60 Questions; Free 25-Question Version)",
     intro:
@@ -1725,7 +1729,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
       "nl-BE": {
         title: "MO-oefentest Vlaanderen: 60 vragen, 25 gratis",
         description:
-          "MO-oefentest Vlaanderen: gratis 25 vragen, volledige mock 60 getimede vragen uit 300. Officiële AgII-standaardtest = 41 MCQ / 120 min na de cursus — deze pagina is onafhankelijk. Live 300-card Anki ($19) op uniprep2go.study.",
+          "MO-oefentest Vlaanderen: gratis 25 vragen, volledige mock 60 getimede vragen uit 300. Officiële AgII-standaardtest = 41 MCQ / 120 min na de cursus — deze pagina is onafhankelijk. Live 300-card Anki (Exam Pass $25) op uniprep2go.study.",
         intro:
           "Nederstalige oefentest voor maatschappelijke oriëntatie in Vlaanderen (300 unieke vragen). Officieel traject = ~60u MO-cursus + standaardtest van 41 vragen / 120 minuten (60% test / 40% proces) via Agentschap Integratie & Inburgering — deze pagina is extra oefening, geen AgII-materiaal.",
       },
@@ -1964,7 +1968,7 @@ export function buildMockSeoDescription(config: MockExamConfig) {
   const body = MOCK_META_DESCRIPTION_FROZEN.has(config.slug)
     ? raw
     : ensureMockMetaLead(config, raw);
-  return body;
+  return scrubExamPassBuyerSurface(body);
 }
 
 export function buildMockSeoKeywords(config: MockExamConfig) {
@@ -1988,8 +1992,12 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
       answer: waitlist
         ? `A free ${profile.practiceTestLabel} is coming soon on ${siteConfig.name}: planned ${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% pass target, and topic scoring. Use Notify me when this launches on this page.`
         : hasShortFreeDiagnostic(config)
-          ? `Yes — your first ${siteConfig.name} attempt is free, and it can be this one: a ${resolveFreeQuestionCount(config)}-question / ${freeDiagnosticMinutes(config)}-minute timed diagnostic drawn by the same topic weights, a ${config.passRule.passPercent}% readiness target, topic scoring, and a full answer review report. No signup, Exam or Learn mode. The full ${config.questionCount}-question / ${config.durationMinutes}-minute mock runs on the $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (unlimited attempts on any mock).`
-          : `Yes — your first ${siteConfig.name} mock is free, and it can be this one: ${config.questionCount} timed questions, ${config.durationMinutes} minutes, a ${config.passRule.passPercent}% pass target, topic scoring, and a full answer review report. The free attempt covers any one mock in Exam or Learn mode, with no signup; after that, the $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} unlocks unlimited attempts on any mock.`,
+          ? examPassFreePracticeYesWithDiagnostic(
+              config,
+              resolveFreeQuestionCount(config),
+              freeDiagnosticMinutes(config),
+            )
+          : examPassFreePracticeYesFullMock(config),
     },
     ...(waitlist
       ? []
@@ -2003,7 +2011,7 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
       question: `How many questions are on this free ${profile.practiceTestLabel}?`,
       answer: waitlist
         ? `The planned UniPrep2Go readiness check will have ${config.questionCount} multiple-choice questions timed against a ${config.durationMinutes}-minute target. ${config.officialSourceNote}`
-        : `This UniPrep2Go ${config.status === "live" ? "practice test" : "readiness check"} has ${config.questionCount} multiple-choice questions timed against a ${config.durationMinutes}-minute target.${hasShortFreeDiagnostic(config) ? ` The free first attempt is a ${resolveFreeQuestionCount(config)}-question / ${freeDiagnosticMinutes(config)}-minute diagnostic with the same topic weights; the full session runs on Mock Pass.` : ""} ${config.officialSourceNote}`,
+        : `This UniPrep2Go ${config.status === "live" ? "practice test" : "readiness check"} has ${config.questionCount} multiple-choice questions timed against a ${config.durationMinutes}-minute target.${hasShortFreeDiagnostic(config) ? ` The free first attempt is a ${resolveFreeQuestionCount(config)}-question / ${freeDiagnosticMinutes(config)}-minute diagnostic with the same topic weights; the full session runs on the $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} for this exam.` : ""} ${config.officialSourceNote}`,
     },
     ...(waitlist || !hasShortFreeDiagnostic(config)
       ? []
@@ -2012,12 +2020,12 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
             question: `Why is the free ${profile.practiceTestLabel} ${resolveFreeQuestionCount(config)} questions?`,
             answer:
               resolveFreeQuestionCount(config) > config.questionCount
-                ? `The free first attempt is ${resolveFreeQuestionCount(config)} questions on the same topic weights as this check — a longer baseline than most free CFA mocks so you see more weak topics in one sitting. It finishes in about ${freeDiagnosticMinutes(config)} minutes at the same pace as the ${config.questionCount}-question / ${config.durationMinutes}-minute Mock Pass session used for pacing and retakes.`
+                ? `The free first attempt is ${resolveFreeQuestionCount(config)} questions on the same topic weights as this check — a longer baseline than most free CFA mocks so you see more weak topics in one sitting. It finishes in about ${freeDiagnosticMinutes(config)} minutes at the same pace as the ${config.questionCount}-question / ${config.durationMinutes}-minute Exam Pass session used for pacing and retakes on this exam.`
                 : `It is a diagnostic: ${resolveFreeQuestionCount(config)} questions drawn by the same topic weights as the full ${config.questionCount}-question mock — enough to rank your weakest topics, short enough to finish in ${freeDiagnosticMinutes(config)} minutes in one sitting. With 1–6 questions per topic it is a quick read, not a verdict; for a full-length timed score, run the ${config.questionCount}-question / ${config.durationMinutes}-minute mock.`,
           },
           {
-            question: `What do I get for $${MOCK_PASS_PRICE_USD}?`,
-            answer: `The ${MOCK_PASS_NAME}: unlimited full timed attempts on any ${siteConfig.name} mock, including the ${config.questionCount}-question ${config.shortTitle} session, in Exam or Learn mode. It is a one-time $${MOCK_PASS_PRICE_USD} purchase on uniprep2go.study (secure card payment) that works on any device — no subscription, no attempt counter. Every attempt ends with the full topic report and answer review.`,
+            question: `What do I get for $${EXAM_PASS_PRICE_USD}?`,
+            answer: examPassWhatYouGetFaqAnswer(config),
           },
         ]),
     {
@@ -2072,13 +2080,19 @@ export function buildMockExamFaqs(config: MockExamConfig) {
     },
   ];
   const seen = new Set<string>();
-  return faqs.filter((faq) => {
-    const key = normalizeFaqQuestionKey(faq.question);
-    if (editorialDropKeys.has(key)) return false;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  return faqs
+    .filter((faq) => {
+      const key = normalizeFaqQuestionKey(faq.question);
+      if (editorialDropKeys.has(key)) return false;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .map((faq) => ({
+      ...faq,
+      question: scrubExamPassBuyerSurface(faq.question),
+      answer: scrubExamPassBuyerSurface(faq.answer),
+    }));
 }
 
 /** First extractable sentence on the landing: what the free run is, what the full mock costs. */
@@ -2089,7 +2103,9 @@ export function buildMockAnswerBlock(config: MockExamConfig) {
     return `${siteConfig.name}'s free ${label} is a ${config.questionCount}-question, ${config.durationMinutes}-minute timed mock with a free topic report and answer review — no email, no account.`;
   }
   const freeCount = resolveFreeQuestionCount(config);
-  return `${siteConfig.name}'s free ${label} is a ${freeCount}-question, ${freeDiagnosticMinutes(config)}-minute timed diagnostic with a free topic report and answer review — no email, no account. The full mock is ${config.questionCount} questions / ${config.durationMinutes} minutes on the $${MOCK_PASS_PRICE_USD} ${MOCK_PASS_NAME} (unlimited attempts on any mock).`;
+  return scrubExamPassBuyerSurface(
+    `${siteConfig.name}'s free ${label} is a ${freeCount}-question, ${freeDiagnosticMinutes(config)}-minute timed diagnostic with a free topic report and answer review — no email, no account. ${examPassAnswerBlockTail(config)}`,
+  );
 }
 
 export function buildMockSeoPageCopy(config: MockExamConfig) {

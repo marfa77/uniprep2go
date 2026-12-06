@@ -15,15 +15,16 @@ import { getVerticalDefinition } from "./taxonomy";
 import { shouldIndexMockExam } from "../seo";
 import { deepScrubBuyerPayload } from "../public-buyer-wire";
 import { mockFreeAccessPriceLabel, mockFunnelNoticeForLinkedDeck } from "./pricing";
+import { isMockPaywallEnabled } from "./mock-pass";
 import {
-  MOCK_PASS_OFFER,
-  MOCK_PASS_NAME,
-  MOCK_PASS_PRICE_USD,
-  isMockPaywallEnabled,
-} from "./mock-pass";
+  EXAM_PASS_PRICE_USD,
+  EXAM_PASS_PRODUCT_NAME,
+  EXAM_PASS_SCOPE_LINE,
+} from "./exam-pass-buyer";
+import { scrubExamPassBuyerSurface } from "@/lib/public-buy-surfaces";
 import {
+  examPassPublicCheckoutUrl,
   mockPassLicenseScopeLine,
-  mockPassPublicCheckoutUrl,
 } from "@/lib/payments-client-checkout";
 import { publicDeckCheckoutBySlug } from "@/lib/public-buy-surfaces";
 import { absoluteUrl, siteConfig } from "../site";
@@ -88,11 +89,11 @@ export function buildMockExamFacts(config: MockExamConfig) {
     free_question_count: freeSessionFacts(config).freeQuestionCount,
     free_duration_minutes: freeSessionFacts(config).freeDurationMinutes,
     mock_pass: {
-      name: MOCK_PASS_NAME,
-      price_usd: MOCK_PASS_PRICE_USD,
-      attempts: "unlimited",
+      name: EXAM_PASS_PRODUCT_NAME,
+      price_usd: EXAM_PASS_PRICE_USD,
+      attempts: "unlimited_per_exam",
       scope: mockPassLicenseScopeLine(),
-      checkout_url: mockPassPublicCheckoutUrl(),
+      checkout_url: examPassPublicCheckoutUrl(config.slug) ?? absoluteUrl(`/mock-exams/${config.slug}`),
     },
     exam_body: config.examBody,
     certifier: official.certifier,
@@ -130,7 +131,8 @@ export function buildMockExamFacts(config: MockExamConfig) {
     runnable: isMockExamRunnable(config.slug),
     landing_page: absoluteUrl(`/mock-exams/${config.slug}`),
     vertical_page: absoluteUrl(`/mock-exams/v/${config.verticalId}`),
-    facts_json: absoluteUrl(`/api/mock-exams/${config.slug}`),
+    facts_json: absoluteUrl(`/api/facts/${config.slug}`),
+    mock_exam_facts_json: absoluteUrl(`/api/mock-exams/${config.slug}`),
     markdown: absoluteUrl(`/mock-exams/${config.slug}/markdown`),
     not_official_exam_material: true,
     last_updated: config.lastUpdated,
@@ -150,6 +152,7 @@ export function buildMockExamCatalogFacts() {
 }
 
 export function buildMockExamMarkdown(config: MockExamConfig) {
+  const pageUrl = absoluteUrl(`/mock-exams/${config.slug}`);
   const faqs = buildMockExamFaqs(config);
   const facts = buildMockExamFacts(config);
   const seo = getMockSeoProfile(config);
@@ -203,11 +206,11 @@ ${officialLinks}
 - Pass threshold: ${config.passRule.passPercent}%
 - Price: ${mockFreeAccessPriceLabel}
 - Pricing note: ${facts.pricing_note}
-- Mock Pass: ${MOCK_PASS_OFFER} on any mock — ${mockPassPublicCheckoutUrl()}
+- Exam Pass: $${EXAM_PASS_PRICE_USD} lifetime for this exam — ${examPassPublicCheckoutUrl(config.slug) ?? pageUrl}
 - Exam body: ${config.examBody}
 - Search aliases: ${(config.searchAliases ?? []).join(", ") || "n/a"}
 - Landing page: ${absoluteUrl(`/mock-exams/${config.slug}`)}
-- Facts JSON: ${absoluteUrl(`/api/mock-exams/${config.slug}`)}
+- Facts JSON: ${absoluteUrl(`/api/facts/${config.slug}`)}
 
 ## About this free practice test
 
@@ -317,12 +320,14 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
             ? [
                 {
                   "@type": "Offer",
-                  name: `${MOCK_PASS_NAME} — unlimited attempts`,
-                  description: `Unlimited attempts on any UniPrep2Go mock, Exam or Learn mode, via a one-time $${MOCK_PASS_PRICE_USD} Mock Pass (Stripe checkout on uniprep2go.study).`,
-                  price: MOCK_PASS_PRICE_USD,
+                  name: `${EXAM_PASS_PRODUCT_NAME} — this exam`,
+                  description: scrubExamPassBuyerSurface(
+                    `${EXAM_PASS_SCOPE_LINE} Stripe checkout on uniprep2go.study.`,
+                  ),
+                  price: EXAM_PASS_PRICE_USD,
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock",
-                  url: mockPassPublicCheckoutUrl(),
+                  url: examPassPublicCheckoutUrl(config.slug) ?? pageUrl,
                 },
               ]
             : []),

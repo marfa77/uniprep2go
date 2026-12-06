@@ -25,6 +25,7 @@ import { deckCheckoutButtonLabel } from "./mock-exams/checkout-cta-labels";
 import { deepScrubBuyerPayload } from "./public-buyer-wire";
 import { scrubLegacyBuyCopy } from "./public-buy-surfaces";
 import { resolveDeckCheckoutUrl } from "./stripe/checkout-url";
+import { applyExamPassDeckBuyerCopy } from "./exam-pass-deck-surface";
 import { resolveExamSkuFromDeckSlug } from "./exam-sku";
 import { PUBLIC_EXAM_PASS_PRICE_USD } from "./public-buy-surfaces";
 import { isPrep2GoAppDeckSlug, PREP2GO_APP_STORE_MONTHLY_PRICE } from "./prep2go-app-decks";
@@ -601,7 +602,7 @@ function withStripeCheckoutIfEnabled(deck: PricedDeck): PricedDeck {
           checkoutUrl: resolveDeckCheckoutUrl(deck.slug, deck.checkoutUrl, `/decks/${deck.slug}`),
           checkoutProvider: "Stripe" as CheckoutProvider,
         };
-  return applyExamPassStripePrice(applyPublicBuyCopy(withUrl));
+  return applyExamPassDeckBuyerCopy(applyExamPassStripePrice(applyPublicBuyCopy(withUrl)));
 }
 
 export function resolveDeckPriceForRender(deck: CatalogAvailableDeck): PricedDeck {

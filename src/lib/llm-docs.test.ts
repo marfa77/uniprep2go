@@ -11,6 +11,8 @@ import {
   buildLlmsTxt,
 } from "./llm-docs";
 import { intentPages } from "./intent-pages";
+import { resolveExamSkuFromDeckSlug } from "./exam-sku";
+import { examPassDeckFactsProductName } from "./exam-pass-deck-surface";
 
 function pricedDeck(slug: string, amount: number) {
   const deck = getCatalogDeckBySlug(slug);
@@ -290,7 +292,10 @@ describe("LLM documents", () => {
         .flatMap((category) => category.decks)
         .find((item) => item.slug === deck.slug);
 
-      expect(facts.product).toBe(deck.title);
+      const examSku = resolveExamSkuFromDeckSlug(deck.slug);
+      expect(facts.product).toBe(
+        examSku ? examPassDeckFactsProductName(deck) : deck.title,
+      );
       expect(markdown).toContain(deck.title);
       expect(catalogDeck?.title).toBe(deck.title);
     }

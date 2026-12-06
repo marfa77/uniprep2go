@@ -144,7 +144,24 @@ export function scrubLegacyPublicOfferPrices(text: string): string {
   out = out.replace(/\b23 USD\b/g, `${p} USD Exam Pass`);
   out = out.replace(/formula sheet \(\$19,/gi, `formula sheet (Exam Pass $${p},`);
   out = out.replace(/typically \$23\)/gi, `typically Exam Pass $${p})`);
+  out = out.replace(/\bLive (\d+-card )?Anki \(\$19\)/gi, `Live $1Anki (Exam Pass $${p})`);
+  out = out.replace(/\bone-time \$19 purchase\b/gi, `one-time $${p} Exam Pass purchase`);
+  out = out.replace(/\$19 one-time/gi, `$${p} Exam Pass`);
+  out = out.replace(/unlimited attempts on any mock/gi, "unlimited retakes for this exam");
+  out = out.replace(/unlimited attempts on any UniPrep2Go mock/gi, "unlimited retakes for this exam");
+  out = out.replace(/unlimited full timed attempts on any/gi, "unlimited full timed attempts for this");
+  out = out.replace(/attempts on any UniPrep2Go mock/gi, "retakes for this exam");
+  out = out.replace(/via a one-time \$\d+ Mock Pass/gi, `via a one-time $${p} Exam Pass`);
+  out = out.replace(/unlimited mocks\)/gi, "unlimited retakes for this exam)");
+  out = out.replace(/unlimited mocks\./gi, "unlimited retakes for this exam.");
+  out = out.replace(/\bon Mock Pass\b/gi, `on the $${p} Exam Pass for this exam`);
+  out = out.replace(/\bfull session runs on Mock Pass\b/gi, `full session runs on the $${p} Exam Pass for this exam`);
   return out;
+}
+
+/** Price + scope scrub for mock/deck buyer surfaces (FAQs, schema, meta). */
+export function scrubExamPassBuyerSurface(text: string): string {
+  return scrubLegacyBuyCopy(text);
 }
 
 export function scrubLegacyBuyCopy(text: string): string {

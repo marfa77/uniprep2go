@@ -3,6 +3,9 @@
  * Client-safe constants only.
  */
 
+import { siteConfig } from "../site";
+import type { MockExamConfig } from "./types";
+
 export const EXAM_PASS_PRICE_USD = 25;
 
 export const EXAM_PASS_GENERIC_LABEL = "Exam Pass";
@@ -19,3 +22,57 @@ export const EXAM_PASS_SCOPE_LINE =
 export const EXAM_PASS_ACCESS_RULE =
   `Each live UniPrep2Go exam SKU has one $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, secure card payment on uniprep2go.study). ` +
   "It unlocks unlimited full-length mocks and readiness checks for that exam, on-site flip mode for its question bank, and a downloadable Anki deck when the SKU ships one.";
+
+/** Buyer-facing product name in FAQs, schema, and meta. */
+export const EXAM_PASS_PRODUCT_NAME = `${siteConfig.name} Exam Pass`;
+
+export function examPassFullMockRunsLine(
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes">,
+): string {
+  return (
+    `The full ${config.questionCount}-question / ${config.durationMinutes}-minute mock for this exam runs on the ` +
+    `$${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} (${EXAM_PASS_OFFER}; unlimited retakes for this exam, on-site question flips, and the Anki deck when this SKU includes one).`
+  );
+}
+
+export function examPassWhatYouGetFaqAnswer(
+  config: Pick<MockExamConfig, "questionCount" | "shortTitle">,
+): string {
+  return (
+    `${EXAM_PASS_PRODUCT_NAME} for this exam: one-time $${EXAM_PASS_PRICE_USD} on uniprep2go.study (secure card payment, lifetime for ${config.shortTitle}). ` +
+    `Unlimited full timed ${config.questionCount}-question sessions in Exam or Learn mode for this exam, on-site flip mode for its question bank, and the downloadable Anki deck when this SKU ships one. ` +
+    "No subscription — every attempt includes the full topic report and answer review."
+  );
+}
+
+export function examPassFreePracticeYesWithDiagnostic(
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "passRule">,
+  freeCount: number,
+  freeMinutes: number,
+): string {
+  return (
+    `Yes — your first ${siteConfig.name} attempt is free, and it can be this one: a ${freeCount}-question / ${freeMinutes}-minute timed diagnostic ` +
+    `drawn by the same topic weights, a ${config.passRule.passPercent}% readiness target, topic scoring, and a full answer review report. ` +
+    `No signup, Exam or Learn mode. ${examPassFullMockRunsLine(config)}`
+  );
+}
+
+export function examPassFreePracticeYesFullMock(
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "passRule">,
+): string {
+  return (
+    `Yes — your first ${siteConfig.name} mock is free, and it can be this one: ${config.questionCount} timed questions, ${config.durationMinutes} minutes, ` +
+    `a ${config.passRule.passPercent}% pass target, topic scoring, and a full answer review report. ` +
+    `The free attempt is one diagnostic on this exam in Exam or Learn mode, with no signup; after that, the $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} ` +
+    `unlocks unlimited full-length retakes for this exam only.`
+  );
+}
+
+export function examPassAnswerBlockTail(
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes">,
+): string {
+  return (
+    `The full mock is ${config.questionCount} questions / ${config.durationMinutes} minutes on the ` +
+    `$${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} (lifetime for this exam; unlimited retakes, on-site flips, and the Anki deck when included).`
+  );
+}
