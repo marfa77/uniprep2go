@@ -87,9 +87,9 @@ function normalizeStoredTouch(raw: unknown, now: Date): FirstTouchAttribution | 
   return touch;
 }
 
-function readStoredFirstTouch(storage: Storage, now = new Date()): FirstTouchAttribution | undefined {
+function readStoredFirstTouch(storage: Storage | null, now = new Date()): FirstTouchAttribution | undefined {
   try {
-    const raw = storage.getItem(FIRST_TOUCH_STORAGE_KEY);
+    const raw = storage?.getItem(FIRST_TOUCH_STORAGE_KEY) ?? null;
 
     if (!raw) {
       return readAttributionCookie(now);
@@ -97,7 +97,11 @@ function readStoredFirstTouch(storage: Storage, now = new Date()): FirstTouchAtt
 
     const touch = normalizeStoredTouch(JSON.parse(raw), now);
     if (!touch) {
-      storage.removeItem(FIRST_TOUCH_STORAGE_KEY);
+      try {
+        storage?.removeItem(FIRST_TOUCH_STORAGE_KEY);
+      } catch {
+        /* ignore */
+      }
       clearAttributionCookie();
       return undefined;
     }
@@ -128,11 +132,13 @@ function clearAttributionCookie() {
   document.cookie = `${ATTRIBUTION_COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax`;
 }
 
-function writeStoredFirstTouch(storage: Storage, value: FirstTouchAttribution) {
-  try {
-    storage.setItem(FIRST_TOUCH_STORAGE_KEY, JSON.stringify(value));
-  } catch {
-    /* ignore blocked storage */
+function writeStoredFirstTouch(storage: Storage | null, value: FirstTouchAttribution) {
+  if (storage) {
+    try {
+      storage.setItem(FIRST_TOUCH_STORAGE_KEY, JSON.stringify(value));
+    } catch {
+      /* ignore blocked storage */
+    }
   }
   if (typeof document !== "undefined") {
     const encoded = encodeURIComponent(JSON.stringify(value));
@@ -179,7 +185,7 @@ export function captureFirstTouchAttribution(input: {
   search: string;
   referrer: string;
   path: string;
-  storage: Storage;
+  storage: Storage | null;
   now?: Date;
 }): FirstTouchAttribution {
   const now = input.now ?? new Date();
@@ -213,7 +219,7 @@ export function captureFirstTouchAttribution(input: {
   return touch;
 }
 
-export function getFirstTouchAttribution(storage: Storage): FirstTouchAttribution | undefined {
+export function getFirstTouchAttribution(storage: Storage | null): FirstTouchAttribution | undefined {
   return readStoredFirstTouch(storage);
 }
 

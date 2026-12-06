@@ -13,6 +13,14 @@ import { CHECKOUT_MIN_ACTION_MS, shouldSendCheckoutEvent } from "@/lib/checkout-
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import { getOrCreateVisitorId } from "@/lib/visitor-id";
+import {
+  getLocalStorage,
+  safeLocalGet,
+  safeLocalRemove,
+  safeLocalSet,
+  safeSessionGet,
+  safeSessionSet,
+} from "@/lib/safe-storage";
 
 const FIRST_VIEW_KEY = "uniprep2go:first-view-at";
 
@@ -38,16 +46,16 @@ function isFunnelExcluded() {
   }
 
   if (window.location.search.includes(FUNNEL_INCLUDE_QUERY)) {
-    window.localStorage.removeItem(FUNNEL_EXCLUDE_STORAGE_KEY);
+    safeLocalRemove(FUNNEL_EXCLUDE_STORAGE_KEY);
     return false;
   }
 
   if (window.location.search.includes(FUNNEL_EXCLUDE_QUERY)) {
-    window.localStorage.setItem(FUNNEL_EXCLUDE_STORAGE_KEY, "1");
+    safeLocalSet(FUNNEL_EXCLUDE_STORAGE_KEY, "1");
     return true;
   }
 
-  if (window.localStorage.getItem(FUNNEL_EXCLUDE_STORAGE_KEY) === "1") {
+  if (safeLocalGet(FUNNEL_EXCLUDE_STORAGE_KEY) === "1") {
     return true;
   }
 
@@ -72,17 +80,13 @@ function sendImmediateEvent(payload: Record<string, unknown>) {
 }
 
 function millisSinceFirstView() {
-  try {
-    const existing = window.sessionStorage.getItem(FIRST_VIEW_KEY);
-    const started = existing ? Number(existing) : Date.now();
-    if (!existing || !Number.isFinite(started)) {
-      window.sessionStorage.setItem(FIRST_VIEW_KEY, String(Date.now()));
-      return 0;
-    }
-    return Date.now() - started;
-  } catch {
-    return CHECKOUT_MIN_ACTION_MS;
+  const existing = safeSessionGet(FIRST_VIEW_KEY);
+  const started = existing ? Number(existing) : Date.now();
+  if (!existing || !Number.isFinite(started)) {
+    safeSessionSet(FIRST_VIEW_KEY, String(Date.now()));
+    return 0;
   }
+  return Date.now() - started;
 }
 
 export function trackFunnelEvent(input: TrackEventInput) {
@@ -94,7 +98,7 @@ export function trackFunnelEvent(input: TrackEventInput) {
 
   const excluded = isFunnelExcluded();
   const attribution = attributionForFunnelPayload();
-  const firstTouchReferrer = getFirstTouchAttribution(window.localStorage)?.referrer;
+  const firstTouchReferrer = getFirstTouchAttribution(getLocalStorage())?.referrer;
   const payload = {
     ...input,
     visitorId: getOrCreateVisitorId(),

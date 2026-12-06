@@ -7,6 +7,7 @@ import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import { getMockRepairCheckoutCtaLabel, extractCheckoutPriceSuffix } from "@/lib/checkout-pricing";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import { trackMockEvent } from "./mock-analytics";
+import { safeSessionGet, safeSessionSet } from "@/lib/safe-storage";
 
 type MockMidSessionCtaProps = {
   mockSlug: string;
@@ -27,19 +28,16 @@ export function MockMidSessionCta({
   const [dismissed, setDismissed] = useState(false);
   const threshold = Math.min(5, Math.max(3, Math.ceil(questionCount * 0.12)));
   const eligible = questionCount >= 20 && answeredCount >= threshold && !dismissed;
+  const dismissKey = `mock-mid-cta:${mockSlug}`;
 
   useEffect(() => {
     if (!eligible || typeof window === "undefined") {
       return;
     }
-    try {
-      if (window.sessionStorage.getItem(`mock-mid-cta:${mockSlug}`) === "1") {
-        setDismissed(true);
-      }
-    } catch {
-      // ignore storage errors
+    if (safeSessionGet(dismissKey) === "1") {
+      setDismissed(true);
     }
-  }, [eligible, mockSlug]);
+  }, [dismissKey, eligible]);
 
   if (!eligible || dismissed) {
     return null;
@@ -47,11 +45,7 @@ export function MockMidSessionCta({
 
   function dismiss() {
     setDismissed(true);
-    try {
-      window.sessionStorage.setItem(`mock-mid-cta:${mockSlug}`, "1");
-    } catch {
-      // ignore
-    }
+    safeSessionSet(dismissKey, "1");
   }
 
   const priceSuffix = linkedCheckout

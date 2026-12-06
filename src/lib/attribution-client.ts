@@ -1,9 +1,10 @@
 import { attributionFromFirstTouch, type AttributionFields } from "./attribution-fields";
+import { getLocalStorage } from "./safe-storage";
 import { captureFirstTouchAttribution, getFirstTouchAttribution } from "./traffic-attribution";
 import { getOrCreateVisitorId } from "./visitor-id";
 
-export function readClientAttribution(storage: Storage = window.localStorage): AttributionFields {
-  const touch = getFirstTouchAttribution(storage);
+export function readClientAttribution(storage?: Storage | null): AttributionFields {
+  const touch = getFirstTouchAttribution(storage ?? getLocalStorage());
   return touch ? attributionFromFirstTouch(touch) : {};
 }
 
@@ -15,7 +16,7 @@ export function bootstrapClientAttribution() {
       search: window.location.search,
       referrer: document.referrer,
       path: window.location.pathname,
-      storage: window.localStorage,
+      storage: getLocalStorage(),
     });
   } catch {
     /* storage blocked — attribution bootstrap must not break the page */
@@ -28,7 +29,7 @@ export function attributionForFunnelPayload(): AttributionFields {
     search: window.location.search,
     referrer: document.referrer,
     path: window.location.pathname,
-    storage: window.localStorage,
+    storage: getLocalStorage(),
   });
   return attributionFromFirstTouch(firstTouch);
 }
