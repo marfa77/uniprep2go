@@ -244,6 +244,14 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
         </a>
       ) : null}
 
+      <p className="text-xs leading-5 text-[#5f5749]">
+        Lost your key?{" "}
+        <Link className="font-medium text-[#1f3a5f] underline underline-offset-2" href="/login">
+          Sign in with your email
+        </Link>{" "}
+        to open every purchase on this address.
+      </p>
+
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {downloadHref ? (
           <a className={btnPrimary} href={downloadHref}>

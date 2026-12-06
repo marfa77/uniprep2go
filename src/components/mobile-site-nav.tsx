@@ -18,7 +18,13 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export function MobileSiteNav() {
+export function MobileSiteNav({
+  authHref = "/login",
+  authLabel = "Sign in",
+}: {
+  authHref?: string;
+  authLabel?: string;
+}) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const panelRef = useRef<HTMLElement>(null);
@@ -106,6 +112,16 @@ export function MobileSiteNav() {
               <SiteAccessBadges className="mb-2 px-1" layout="stack" />
               <HeaderMockSearch compact onSubmitted={() => setOpen(false)} />
             </div>
+            <Link
+              className={cx(
+                "block rounded-xl px-4 py-3 text-sm font-medium text-[#18140f] transition hover:bg-[#f7f3ea]",
+                btnFocus,
+              )}
+              href={authHref}
+              onClick={() => setOpen(false)}
+            >
+              {authLabel}
+            </Link>
             {navLinks.map((link) => (
               <Link
                 className={cx(

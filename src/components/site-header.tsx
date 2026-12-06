@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { MobileSiteNav } from "@/components/mobile-site-nav";
+import { BUYER_SESSION_COOKIE, verifyBuyerSession } from "@/lib/buyer/session-token";
 import { SiteAccessBadges } from "@/components/site-access-badges";
 import { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled } from "@/lib/catalog-key";
 import { btnFocus, btnLinkNav, btnPrimarySm, cx } from "@/lib/ui-button-classes";
@@ -26,8 +28,12 @@ function defaultHeaderCta(): SiteHeaderCta {
   };
 }
 
-export function SiteHeader({ cta }: { cta?: SiteHeaderCta }) {
+export async function SiteHeader({ cta }: { cta?: SiteHeaderCta }) {
   const resolved = cta ?? defaultHeaderCta();
+  const jar = await cookies();
+  const buyer = verifyBuyerSession(jar.get(BUYER_SESSION_COOKIE)?.value);
+  const authHref = buyer ? "/account" : "/login";
+  const authLabel = buyer ? "Account" : "Sign in";
   return (
     <header className="border-b border-line bg-paper">
       <div className="h-1 bg-navy" />
@@ -46,11 +52,14 @@ export function SiteHeader({ cta }: { cta?: SiteHeaderCta }) {
             </Link>
           ))}
           <SiteAccessBadges className="shrink-0" />
+          <Link className={btnLinkNav} href={authHref}>
+            {authLabel}
+          </Link>
           <Link className={btnPrimarySm} href={resolved.href}>
             {resolved.label}
           </Link>
         </div>
-        <MobileSiteNav />
+        <MobileSiteNav authHref={authHref} authLabel={authLabel} />
       </nav>
     </header>
   );
