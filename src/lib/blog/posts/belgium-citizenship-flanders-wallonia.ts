@@ -31,7 +31,7 @@ export const belgiumCitizenshipFlandersWalloniaPost: BlogPostDraft = {
       },
       {
         href: "/decks/belgium-flanders-mo-anki-deck",
-        label: "Flanders MO Anki waitlist",
+        label: "Get the Flanders MO deck — $23 · lifetime",
       },
       {
         href: "/decks/belgium-wallonie-citoyennete-anki-deck",
@@ -91,7 +91,7 @@ export const belgiumCitizenshipFlandersWalloniaPost: BlogPostDraft = {
         },
         {
           type: "p",
-          text: "The agency does not publish the number of questions or a pass mark. In Brussels the programme is free.",
+          text: "The official MO test is taken on a computer: multiple-choice questions, maximum 120 minutes. To pass the test you need at least 70% overall and at least 80% on the questions about values and norms (Reglement cursus en test MO, valid from 1 May 2026). The Flemish minister has said each test has 41 questions drawn from 400. In Brussels the programme is free.",
         },
       ],
     },

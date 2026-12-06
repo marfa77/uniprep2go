@@ -86,14 +86,16 @@ export function MockPassPaywall({
           <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#18140f]" id={titleId}>
             {passExhausted
               ? `All attempts on your Mock Pass are used`
-              : "Your free diagnostic on this browser is used"}
+              : `Your free ${freeQuestionCount} questions are used`}
           </h3>
           <p className="mt-2 text-sm leading-6 text-[#4f493e]">
             {passExhausted
               ? `Paste the same key again to switch it to unlimited access, or get ${MOCK_PASS_OFFER}.`
-              : `The first attempt on this mock was a free ${freeQuestionCount}-question diagnostic (one free start per browser, Exam or Learn mode${
-                  freeAttemptLabel ? `; yours: ${freeAttemptLabel}` : ""
-                }). Full-length mocks and retakes need Mock Pass.`}
+              : `Get the Mock Pass for the full ${
+                  questionCount ?? 60
+                }-question mock and unlimited retakes on this and every UniPrep2Go mock${
+                  freeAttemptLabel ? ` (your free start: ${freeAttemptLabel})` : ""
+                }.`}
           </p>
         </div>
         {onClose ? (
@@ -145,25 +147,30 @@ export function MockPassPaywall({
           </a>
         )}
 
+        <p className="text-sm leading-6 text-[#4f493e]">
+          Mock Pass: full-length timed mocks, unlimited retakes, and answer review after each attempt
+          on any UniPrep2Go mock.
+        </p>
         <p className="text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
         <MockPassKeyForm
           deckSlug={deckSlug}
           mockSlug={mockSlug}
           onRedeemed={onRedeemed}
           placement={placement}
+          summaryClassName="text-xs font-medium text-[#5f5749]"
           useStripeCheckout={useStripeCheckout}
         />
 
         {bankCarouselHref ? (
           <div className="space-y-2 border-t border-[#18140f]/10 pt-4">
             <a
-              className="flex min-h-14 w-full items-center justify-center rounded-2xl border border-[#1F3A5F] bg-[#fffaf0] px-5 text-base font-semibold text-[#1F3A5F] transition hover:bg-[#1F3A5F] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3A5F]"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-[#1f3a5f] underline decoration-[#1f3a5f]/30 underline-offset-4 hover:decoration-[#1f3a5f]"
               href={bankCarouselHref}
             >
-              Flip the question bank
+              Study as flashcards (free preview)
             </a>
             {bankTopicLine ? (
-              <p className="text-center text-sm leading-6 text-[#4f493e]">{bankTopicLine}.</p>
+              <p className="text-sm leading-6 text-[#4f493e]">{bankTopicLine}.</p>
             ) : null}
           </div>
         ) : null}

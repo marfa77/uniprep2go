@@ -42,6 +42,7 @@ describe("social-proof floors", () => {
     expect(publicMockStartCount(0, "sie-full-mock")).toBeGreaterThanOrEqual(260);
     expect(publicDeckPurchaseCount("medical-scribe-anki-deck")).toBeGreaterThanOrEqual(22);
     expect(publicDeckPurchaseCount("ardms-spi-anki-deck")).toBeGreaterThanOrEqual(9);
+    expect(publicDeckPurchaseCount("belgium-flanders-mo-anki-deck")).toBeNull();
   });
 
   it("formats compact homepage tile labels", () => {

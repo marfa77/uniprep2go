@@ -4,14 +4,37 @@ export function OfficialSourceTrustStrip({
   compact = false,
   certifier,
   verifyAtUrl,
+  compactBody,
 }: {
   className?: string;
   compact?: boolean;
   /** When set, names the specific exam body instead of a generic list. */
   certifier?: string;
   verifyAtUrl?: string | null;
+  /** Replaces default compact trust copy when set (e.g. MO honesty). */
+  compactBody?: string;
 }) {
   if (compact) {
+    if (compactBody) {
+      return (
+        <p className={`text-sm leading-6 text-[#5f5749] ${className}`.trim()}>
+          {compactBody}
+          {verifyAtUrl ? (
+            <>
+              {" "}
+              <a
+                className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
+                href={verifyAtUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Verify on the official site ↗
+              </a>
+            </>
+          ) : null}
+        </p>
+      );
+    }
     return (
       <p className={`text-sm leading-6 text-[#5f5749] ${className}`.trim()}>
         <span className="font-semibold text-[#18140f]">Official-source aligned.</span> Topic

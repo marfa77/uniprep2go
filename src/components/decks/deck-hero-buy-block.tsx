@@ -3,7 +3,14 @@ import { TrackedCheckoutLink } from "@/components/funnel-tracker";
 import { isApkgPendingDeck } from "@/lib/anki-deck-launch";
 import { isCatalogKeyCheckoutUrl } from "@/lib/catalog-key";
 import { publicDeckPurchaseCount } from "@/lib/deck-purchase-count";
+import {
+  FLANDERS_MO_CHECKOUT_CURRENCY_NOTE,
+  FLANDERS_MO_DECK_DELIVERY_LINE,
+  FLANDERS_MO_UNOFFICIAL_NOTE,
+  isFlandersMoDeckSlug,
+} from "@/lib/flanders-mo-purchase-path";
 import type { AvailableDeck } from "@/lib/decks";
+import { publicDeckCheckoutPath } from "@/lib/public-buy-surfaces";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { formatCompactDeckPurchases } from "@/lib/social-proof";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
@@ -17,17 +24,24 @@ type DeckHeroBuyBlockProps = {
 };
 
 function formatDeliveryLine(deck: AvailableDeck): string {
+  if (isFlandersMoDeckSlug(deck.slug)) {
+    return `${FLANDERS_MO_DECK_DELIVERY_LINE} · ${FLANDERS_MO_CHECKOUT_CURRENCY_NOTE}`;
+  }
   const fileLabel =
     deck.format === "PDF"
       ? "printable PDF"
       : deck.format === ".apkg"
         ? ".apkg for Anki (desktop, AnkiMobile, AnkiDroid)"
         : `${deck.format} file`;
-  const delivery = isCatalogKeyCheckoutUrl(deck.checkoutUrl)
-    ? "instant download on this site · unlocks every Anki deck and PDF in your catalog purchase"
-    : isApkgPendingDeck(deck)
-      ? ".apkg ships after bank validation"
-      : "instant download on uniprep2go.study after checkout";
+  const stripeDeckPath = publicDeckCheckoutPath(deck);
+  const singleDeckStripe =
+    stripeDeckPath.includes("kind=deck") || stripeDeckPath.includes(`deckSlug=${deck.slug}`);
+  const delivery =
+    isCatalogKeyCheckoutUrl(deck.checkoutUrl) && !singleDeckStripe
+      ? "instant download on this site · unlocks every Anki deck and PDF in your catalog purchase"
+      : isApkgPendingDeck(deck)
+        ? ".apkg ships after bank validation"
+        : "instant download on uniprep2go.study after checkout";
   return `One-time purchase · ${fileLabel} · ${delivery}`;
 }
 
@@ -45,14 +59,16 @@ export function DeckHeroBuyBlock({
   return (
     <section aria-label={`Buy ${deck.shortName}`} className="mt-6" id="deck-hero-cta">
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <TrackedCheckoutLink
-          className={btnPrimary}
-          deckSlug={deck.slug}
-          href={deck.checkoutUrl}
-          source="deck_page_cta"
-        >
-          {checkoutCtaLabel}
-        </TrackedCheckoutLink>
+        <div id={isFlandersMoDeckSlug(deck.slug) ? "buy" : undefined}>
+          <TrackedCheckoutLink
+            className={btnPrimary}
+            deckSlug={deck.slug}
+            href={publicDeckCheckoutPath(deck)}
+            source="deck_page_cta"
+          >
+            {checkoutCtaLabel}
+          </TrackedCheckoutLink>
+        </div>
         {secondaryLink ? (
           <Link className={btnSecondary} href={secondaryLink.href}>
             {secondaryLink.label}
@@ -65,6 +81,17 @@ export function DeckHeroBuyBlock({
         ) : null}
       </div>
       <p className="mt-3 text-sm leading-6 text-[#5f5749]">{formatDeliveryLine(deck)}</p>
+      {isFlandersMoDeckSlug(deck.slug) ? (
+        <p className="mt-2 text-sm leading-6 text-[#5f5749]">
+          {FLANDERS_MO_UNOFFICIAL_NOTE}{" "}
+          <a
+            className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
+            href="mailto:support@uniprep2go.study"
+          >
+            support@uniprep2go.study
+          </a>
+        </p>
+      ) : null}
       {liveMock ? (
         <p className="mt-2 text-sm leading-6 text-[#5f5749]">
           Not ready to buy?{" "}

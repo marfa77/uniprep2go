@@ -92,6 +92,19 @@ import { getMockEditorialBundle } from "@/lib/mock-exams/editorial";
 import { buildSocialMetadata } from "@/lib/social-metadata";
 import { finalize, fitMetaDescription, leafPageTitle, mockExamRobots, shouldIndexMockExam } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
+import {
+  FLANDERS_MO_CHECKOUT_CURRENCY_NOTE,
+  FLANDERS_MO_EN_HERO_LINE,
+  FLANDERS_MO_HERO_PASS_LINE,
+  FLANDERS_MO_LANGUAGE_NOTE,
+  FLANDERS_MO_INTEGRATION_LABEL,
+  FLANDERS_MO_MOCK_EYEBROW,
+  FLANDERS_MO_MOCK_PASS_INCLUDES,
+  FLANDERS_MO_NL_HERO_LINE,
+  FLANDERS_MO_TRUST_STRIP,
+  FLANDERS_MO_UNOFFICIAL_NOTE,
+  isFlandersMoMockSlug,
+} from "@/lib/flanders-mo-purchase-path";
 
 export const revalidate = 3600;
 
@@ -154,6 +167,9 @@ export async function generateMetadata({
 }
 
 function mockEyebrow(config: NonNullable<ReturnType<typeof getMockExamConfig>>) {
+  if (isFlandersMoMockSlug(config.slug)) {
+    return FLANDERS_MO_MOCK_EYEBROW;
+  }
   const vertical = getVerticalDefinition(config.verticalId);
   if (config.status === "coming_soon") {
     return `${vertical?.label ?? "Exam prep"} · practice test coming soon · notify me`;
@@ -301,14 +317,26 @@ export default async function MockExamPage({
         tabIndex={-1}
         className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"
       >
-        <MockExamBreadcrumb config={clientConfig} />
+        <MockExamBreadcrumb
+          config={clientConfig}
+          verticalLabelOverride={
+            isFlandersMoMockSlug(config.slug) ? FLANDERS_MO_INTEGRATION_LABEL : undefined
+          }
+        />
 
-        <p className="mt-5 font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">
+        <p className="mt-5 text-sm tracking-normal text-[#1f3a5f] sm:text-base">
           {mockEyebrow(config)}
         </p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
           {seoCopy.headline}
         </h1>
+        {isFlandersMoMockSlug(config.slug) ? (
+          <div className="mt-4 max-w-3xl space-y-2">
+            <p className="text-base font-medium leading-7 text-[#18140f]">{FLANDERS_MO_NL_HERO_LINE}</p>
+            <p className="text-base leading-7 text-[#4f493e]">{FLANDERS_MO_EN_HERO_LINE}</p>
+            <p className="text-sm leading-6 text-[#5f5749]">{FLANDERS_MO_LANGUAGE_NOTE}</p>
+          </div>
+        ) : null}
         {showHeroAccessCta ? (
           <MockHeroAccessCta
             config={clientConfig}
@@ -321,12 +349,28 @@ export default async function MockExamPage({
             useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
           />
         ) : null}
+        {isFlandersMoMockSlug(config.slug) ? (
+          <div className="mt-4 max-w-3xl space-y-2">
+            <p className="text-sm leading-6 text-[#4f493e]">{FLANDERS_MO_HERO_PASS_LINE}</p>
+            <p className="text-sm leading-6 text-[#5f5749]">{FLANDERS_MO_MOCK_PASS_INCLUDES}</p>
+            <p className="text-sm leading-6 text-[#5f5749]">
+              {FLANDERS_MO_CHECKOUT_CURRENCY_NOTE} {FLANDERS_MO_UNOFFICIAL_NOTE}{" "}
+              <a
+                className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
+                href="mailto:support@uniprep2go.study"
+              >
+                support@uniprep2go.study
+              </a>
+            </p>
+          </div>
+        ) : null}
 
         <OfficialSourceTrustStrip
           className="mt-4 max-w-3xl"
           compact
           certifier={official.certifier}
           verifyAtUrl={official.verifyAtUrl}
+          compactBody={isFlandersMoMockSlug(config.slug) ? FLANDERS_MO_TRUST_STRIP : undefined}
         />
 
         <MockHeadTermBlock config={clientConfig} />

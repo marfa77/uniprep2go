@@ -481,7 +481,7 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
     description:
       "60-question Flanders MO / social-orientation diagnostic (free 25-question version) from a 300-question bank. Not an official national citizenship MCQ (Belgium’s civic test is proposed). Live 300-card Anki on Gumroad. Independent prep.",
     examBody:
-      "Belgium Flanders — Maatschappelijke oriëntatie (no single federal MCQ; proposed national test separate)",
+      "Belgium Flanders — Maatschappelijke oriëntatie (inburgering MO; not a federal naturalisation MCQ)",
     questionSourceNote:
       "Questions rewritten from Prep2Go Belgium Flanders MO (maatschappelijke oriëntatie) themes as full-stem MCQs with parallel-form near-miss distractors. Independent readiness check — not official Flemish government material.",
     ankiDeckCardCount: 300,

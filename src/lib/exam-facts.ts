@@ -3083,7 +3083,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       time_limit:
         "Official standaardtest: maximum 120 minutes on computer (AgII reglement). MO course is typically about 60 hours before the test. UniPrep2Go mock: 45 minutes",
       passing_score:
-        "Combined MO result: standardized test 60% + in-class process evaluation 40%. On the test itself: overall minimum about 7/10 and a high bar (~80%) on sokkel/values items (AgII reglement / Vlaams Parlement — verify current PDF). Combined pass threshold publications also cite 70% from 2 February 2026",
+        "Official pass rule (test after the course): at least 70% on the whole test and at least 80% on values-and-norms questions; the final MO result counts the standardized test 60% and class evaluation 40% (Reglement cursus en test MO, valid from 1 May 2026)",
       delivery:
         "Mandatory inburgeringstraject: Dutch (NT2 A2 target) + MO course + work + participation tracks; MO test taken after course in the learner’s language (26+ languages with audio support per AgII publications)",
       verify_at_url:
@@ -3126,7 +3126,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "What pass score applies to the official MO standaardtest?",
-        a: "AgII combines the standaardtest (60%) with process evaluation (40%). The computer test is 41 MCQ / 120 minutes with 11 sokkelvragen (high bar on values items, overall ~7/10 on the test). Combined-result publications also cite 70% from 2 February 2026 — verify the current reglement before your sitting.",
+        a: "At least 70% on the whole test and at least 80% on values-and-norms questions; the final MO result counts the standaardtest 60% and class evaluation 40% (Reglement cursus en test MO, valid from 1 May 2026). The computer test is 41 MCQ / up to 120 minutes with 11 sokkelvragen. Verify the current reglement before your sitting.",
       },
       {
         q: "Is Flanders MO the same as Wallonia citoyenneté?",

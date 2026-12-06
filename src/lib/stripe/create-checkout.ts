@@ -8,6 +8,26 @@ import {
   stripeCheckoutIdempotencyKey,
 } from "./idempotency";
 
+/** Display name on Checkout line items when `price_data` is used (dev / missing Price IDs). */
+export function stripeCheckoutProductDisplayName(
+  kind: StripeCheckoutKind,
+  deckSlug?: string,
+): string {
+  if (kind === "mock_pass") {
+    return "UniPrep2Go Mock Pass — unlimited full-length mocks (incl. Flanders MO)";
+  }
+  if (kind === "bank_pass") {
+    return "UniPrep2Go Bank Pass";
+  }
+  if (kind === "catalog_key") {
+    return "UniPrep2Go catalog — all decks & PDFs";
+  }
+  if (deckSlug === "belgium-flanders-mo-anki-deck") {
+    return "Belgium Flanders MO — 300 Dutch Anki flashcards (.apkg)";
+  }
+  return `UniPrep2Go deck: ${deckSlug ?? "download"}`;
+}
+
 /** Avoid `//` when returnPath is missing (was `/${"/"}`). */
 export function normalizeCheckoutReturnPath(returnPath?: string): string {
   const raw = returnPath?.trim();
@@ -42,14 +62,7 @@ function checkoutSessionParams(input: {
             currency: "usd",
             unit_amount: stripeUnitAmountCents(input.kind),
             product_data: {
-              name:
-                input.kind === "mock_pass"
-                  ? "UniPrep2Go Mock Pass"
-                  : input.kind === "bank_pass"
-                    ? "UniPrep2Go Bank Pass"
-                    : input.kind === "catalog_key"
-                      ? "UniPrep2Go catalog — all decks & PDFs"
-                      : `UniPrep2Go deck: ${input.deckSlug ?? "download"}`,
+              name: stripeCheckoutProductDisplayName(input.kind, input.deckSlug),
             },
           },
           quantity: 1,

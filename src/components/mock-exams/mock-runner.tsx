@@ -19,6 +19,7 @@ import {
 } from "./mock-session-chrome";
 import { MockMidSessionCta } from "./mock-mid-session-cta";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
+import { isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
 
 type MockRunnerProps = {
   config: MockExamConfig;
@@ -357,13 +358,15 @@ export function MockRunner({
           })}
         </div>
 
-        <MockMidSessionCta
-          answeredCount={answeredCount}
-          deckSlug={config.linkedDeckSlug}
-          linkedCheckout={linkedCheckout}
-          mockSlug={config.slug}
-          questionCount={questions.length}
-        />
+        {isFlandersMoMockSlug(config.slug) ? null : (
+          <MockMidSessionCta
+            answeredCount={answeredCount}
+            deckSlug={config.linkedDeckSlug}
+            linkedCheckout={linkedCheckout}
+            mockSlug={config.slug}
+            questionCount={questions.length}
+          />
+        )}
 
         {isLearn && currentRevealed ? (
           <div

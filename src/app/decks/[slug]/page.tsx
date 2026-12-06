@@ -93,6 +93,11 @@ import {
   feederDeckSlugForPassPack,
   passPackOfferForDeck,
 } from "@/lib/mock-exams/pass-pack-for-deck";
+import {
+  FLANDERS_MO_DECK_EXAM_CYCLE,
+  FLANDERS_MO_INTEGRATION_LABEL,
+  isFlandersMoDeckSlug,
+} from "@/lib/flanders-mo-purchase-path";
 
 export const revalidate = 3600;
 
@@ -303,7 +308,7 @@ export default async function DeckPage({
         cta={
           availableDeck && !availableDeck.pricePending && availableDeck.price.amount > 0
             ? {
-                href: `/decks/${deck.slug}`,
+                href: isFlandersMoDeckSlug(deck.slug) ? `#buy` : `/decks/${deck.slug}`,
                 label: headerDeckCtaLabel(formatCompactUsdAmount(availableDeck.price.amount)),
               }
             : { href: `/decks/${deck.slug}`, label: "View this deck" }
@@ -316,8 +321,10 @@ export default async function DeckPage({
         id="main-content"
         tabIndex={-1}
       >
-        <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">
-          {categoryLabels[deck.category]}
+        <p className="text-sm text-[#1f3a5f]">
+          {isFlandersMoDeckSlug(deck.slug)
+            ? FLANDERS_MO_INTEGRATION_LABEL
+            : categoryLabels[deck.category]}
         </p>
         <nav aria-label="Breadcrumb" className="mt-3 text-sm text-[#5f5749]">
           <ol className="flex flex-wrap items-center gap-2">
@@ -330,9 +337,15 @@ export default async function DeckPage({
             <li>
               <Link
                 className="hover:text-[#18140f] hover:underline"
-                href={`/decks#catalog-${deck.category}`}
+                href={
+                  isFlandersMoDeckSlug(deck.slug)
+                    ? "/mock-exams/v/citizenship"
+                    : `/decks#catalog-${deck.category}`
+                }
               >
-                {categoryLabels[deck.category]}
+                {isFlandersMoDeckSlug(deck.slug)
+                  ? FLANDERS_MO_INTEGRATION_LABEL
+                  : categoryLabels[deck.category]}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -698,7 +711,10 @@ export default async function DeckPage({
               ["Format", deck.format],
               ["Price", priceLabel],
               ["Checkout", isPlanned ? "Waitlist" : availableDeck?.checkoutProvider],
-              ["Exam cycle", deck.facts.examYear],
+              [
+                "Exam cycle",
+                isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_EXAM_CYCLE : deck.facts.examYear,
+              ],
               ["Delivery", deck.facts.delivery],
             ].map(([label, value]) => (
               <div className="bg-[#fffaf0] px-5 py-4" key={label}>
@@ -715,7 +731,11 @@ export default async function DeckPage({
           <section className="mt-12" id="repair">
             <div id="topic-matrix">
               <h2 className="text-2xl font-semibold tracking-tight">
-                {deck.format === "PDF" ? "What is inside the PDF" : "Coverage by exam topic"}
+                {deck.format === "PDF"
+                  ? "What is inside the PDF"
+                  : isFlandersMoDeckSlug(deck.slug)
+                    ? "Coverage by MO theme"
+                    : "Coverage by exam topic"}
               </h2>
               {repairTopicIds.length > 0 ? (
                 <p className="mt-3 text-sm leading-7 text-[#4f493e]">
@@ -731,7 +751,11 @@ export default async function DeckPage({
                         {deck.format === "PDF" ? "Section" : "Topic"}
                       </th>
                       <th className="px-5 py-4 font-medium">
-                        {deck.format === "PDF" ? "Length" : "Exam weight"}
+                        {deck.format === "PDF"
+                          ? "Length"
+                          : isFlandersMoDeckSlug(deck.slug)
+                            ? "Share of this deck"
+                            : "Exam weight"}
                       </th>
                       <th className="px-5 py-4 font-medium">
                         {deck.format === "PDF" ? "What you get" : "Cards"}

@@ -10,6 +10,7 @@ type PlannedCivicsSpec = {
   mockSlug: string;
   topics: string[];
   searchNote: string;
+  examYear?: string;
 };
 
 function plannedCivicsDeck(spec: PlannedCivicsSpec): PlannedDeck {
@@ -29,7 +30,7 @@ function plannedCivicsDeck(spec: PlannedCivicsSpec): PlannedDeck {
       cards: "Planned",
       topics: spec.topics.join("; "),
       formulas: "Planned high-yield recall cards from the readiness-check bank",
-      examYear: "Current naturalisation / citizenship cycles",
+      examYear: spec.examYear ?? "Current naturalisation / citizenship cycles",
       delivery: "Not currently for sale — waitlist notify",
     },
     topicCoverage: spec.topics.map((name) => ({
@@ -66,7 +67,7 @@ export const citizenshipPlannedDecks: PlannedDeck[] = [
     title: "Belgium Flanders MO Anki Deck — Maatschappelijke Oriëntatie",
     subtitle: "Anki deck for Flanders maatschappelijke oriëntatie (300 Dutch civics cards).",
     audience: "Applicants preparing Flanders maatschappelijke oriëntatie / integration civics.",
-    examLabel: "Flemish integration / citizenship authorities",
+    examLabel: "Flemish integration authorities (AgII)",
     mockSlug: "belgium-flanders-mo-readiness-check",
     topics: [
       "Institutions & orientation",
@@ -75,6 +76,7 @@ export const citizenshipPlannedDecks: PlannedDeck[] = [
       "Society & daily life",
     ],
     searchNote: "Pair with official Flanders MO materials.",
+    examYear: "Flemish inburgering — MO (course + test)",
   }),
   plannedCivicsDeck({
     slug: "luxembourg-vivre-ensemble-anki-deck",
