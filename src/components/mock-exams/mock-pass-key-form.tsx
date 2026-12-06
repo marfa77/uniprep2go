@@ -74,6 +74,7 @@ export function MockPassKeyForm({
           <input
             autoComplete="off"
             className="min-h-11 w-full rounded-xl border border-[#18140f]/15 bg-[#fffaf0] px-3 font-mono text-sm text-[#18140f] outline-none focus-visible:border-[#1f3a5f] focus-visible:ring-2 focus-visible:ring-[#1f3a5f]/25"
+            data-clarity-mask="true"
             id={`mock-pass-key-${placement}`}
             onChange={(event) => setLicenseKey(event.target.value)}
             onKeyDown={(event) => {

@@ -7,6 +7,7 @@ import {
   readCookieConsent,
   subscribeToCookieConsent,
 } from "@/lib/cookie-consent";
+import { applyClarityConsentUpdate } from "@/lib/clarity";
 import {
   applyGoogleConsentUpdate,
   configureGoogleAnalyticsProperty,
@@ -47,12 +48,14 @@ export function GoogleAnalytics() {
 
     if (hasAnalyticsConsent(consent)) {
       applyGoogleConsentUpdate(true);
+      applyClarityConsentUpdate(true);
       configureGoogleAnalyticsProperty();
       loadAhrefsAnalytics();
       return;
     }
 
     applyGoogleConsentUpdate(false);
+    applyClarityConsentUpdate(false);
   }, [consent]);
 
   return null;

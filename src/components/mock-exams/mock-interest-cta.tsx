@@ -83,6 +83,7 @@ export function MockInterestCta({ config, cta, report, compact = false }: MockIn
       <input
         autoComplete="email"
         className="min-h-12 w-full rounded-lg border border-[#18140f]/20 bg-[#fffaf0] px-4 text-base text-[#18140f] placeholder:text-[#7a6e5a] focus:border-[#1f3a5f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f3a5f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffaf0] disabled:opacity-50"
+        data-clarity-mask="true"
         disabled={status === "loading" || status === "done"}
         inputMode="email"
         name="email"

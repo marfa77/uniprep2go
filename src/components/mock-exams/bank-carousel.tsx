@@ -210,6 +210,7 @@ export function BankPassWall({
               <input
                 autoComplete="off"
                 className="min-h-11 w-full rounded-xl border border-[#18140f]/15 bg-white px-3 font-mono text-sm text-[#18140f] outline-none focus-visible:border-[#1F3A5F]"
+                data-clarity-mask="true"
                 id="bank-pass-key"
                 onChange={(event) => onLicenseKey(event.target.value)}
                 onKeyDown={(event) => {

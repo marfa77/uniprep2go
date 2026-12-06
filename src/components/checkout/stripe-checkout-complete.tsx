@@ -36,7 +36,9 @@ function ActivationKeyBlock({ activationKey, label }: { activationKey: string; l
   return (
     <div className="space-y-2 rounded-xl border border-[#1f3a5f]/25 bg-white/80 p-4">
       <p className="text-xs font-medium uppercase tracking-wide text-[#1f3a5f]">{label}</p>
-      <p className="break-all font-mono text-sm text-[#18140f]">{activationKey}</p>
+      <p className="break-all font-mono text-sm text-[#18140f]" data-clarity-mask="true">
+        {activationKey}
+      </p>
       <button className={btnSecondary} onClick={() => void copy()} type="button">
         {copied ? "Copied" : "Copy key"}
       </button>
