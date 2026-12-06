@@ -33,6 +33,7 @@ type DeckSeoProfile = {
   intro: string;
   audience: string;
   studyLabel: string;
+  localeMeta?: Record<string, { title?: string; description?: string; intro?: string }>;
 };
 
 function getLinkedMocks(slug: string): MockExamConfig[] {
@@ -530,6 +531,34 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     ],
     intro:
       "EA candidates drill SEE domain cards after a free timed readiness check so Representation and Practices get equal weight to Individuals.",
+  },
+
+  "naturalisation-francaise-anki-deck": {
+    title: "Examen civique Anki — 200 cartes + test gratuit 40 Q",
+    headline: "Examen civique — deck Anki 200 cartes",
+    studyLabel: "cartes Anki examen civique",
+    description:
+      "Deck Anki examen civique : 200 cartes en français, test gratuit 25 questions, simulateur 40 QCM / 45 min sur le même Exam Pass 25 $ à vie (mocks, cartes sur le site, .apkg). Entraînement indépendant — non officiel.",
+    keywords: [
+      "examen civique anki",
+      "flashcards naturalisation",
+      "test examen civique gratuit",
+      "deck naturalisation française",
+      "examen civique 2026",
+    ],
+    intro:
+      "Révisez le livret du citoyen avec 200 cartes question/réponse, puis corrigez vos thèmes faibles sur le simulateur chronométré 40 questions / 45 minutes inclus dans le même Exam Pass à vie.",
+    audience:
+      "Demandeurs de naturalisation ou de première carte de séjour pluriannuelle / de résident concernés par l'examen civique depuis 2026.",
+    localeMeta: {
+      "fr-FR": {
+        title: "Examen civique Anki — 200 cartes + test gratuit 40 Q",
+        description:
+          "Deck Anki 200 cartes, 25 questions gratuites, simulateur 40 QCM / 45 min — Exam Pass 25 $ à vie pour cet examen. Non officiel.",
+        intro:
+          "Cartes en français alignées sur les thèmes du livret du citoyen, plus mocks et mode cartes sur uniprep2go.study.",
+      },
+    },
   },
 
   "belgium-flanders-mo-anki-deck": {

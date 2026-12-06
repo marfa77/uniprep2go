@@ -22,6 +22,12 @@ import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import { isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
+import {
+  FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON,
+  FR_EXAMEN_CIVIQUE_START_DIAGNOSTIC,
+  FR_EXAMEN_CIVIQUE_HERO_ACCESS_LINE,
+  isFrExamenCiviqueMockSlug,
+} from "@/lib/fr-examen-civique-purchase-path";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 /** The question bank is the second hero action. A live deck is a line under it. */
@@ -97,17 +103,30 @@ export function MockHeroAccessCta({
   const freeCount = resolveFreeQuestionCount(config);
   const accessUi: ExamPassAccessUi = { examPassActive: access.examPassUnlocked };
   const activeLabel = examPassAccessLabel(accessUi);
+  const french = isFrExamenCiviqueMockSlug(config.slug);
   const valueLine = activeLabel
-    ? `${activeLabel} — start a full mock or flip the bank`
+    ? french
+      ? `${activeLabel} — lancez un simulateur complet ou le mode cartes`
+      : `${activeLabel} — start a full mock or flip the bank`
     : unlimited
-      ? "Unlimited access active"
-      : `Free ${freeCount}-question diagnostic · full topic report`;
+      ? french
+        ? "Accès illimité actif"
+        : "Unlimited access active"
+      : french
+        ? FR_EXAMEN_CIVIQUE_HERO_ACCESS_LINE(freeCount)
+        : `Free ${freeCount}-question diagnostic · full topic report`;
 
   const primaryLabel = unlimited
-    ? `Start full ${config.questionCount}-question mock`
+    ? french
+      ? `Démarrer le simulateur (${config.questionCount} questions)`
+      : `Start full ${config.questionCount}-question mock`
     : hasShortFreeDiagnostic(config)
-      ? `Start free ${freeCount}-question diagnostic`
-      : `Start free ${config.questionCount}-question mock`;
+      ? french
+        ? FR_EXAMEN_CIVIQUE_START_DIAGNOSTIC
+        : `Start free ${freeCount}-question diagnostic`
+      : french
+        ? `Test gratuit (${config.questionCount} questions)`
+        : `Start free ${config.questionCount}-question mock`;
 
   return (
     <section aria-label="Mock access and question bank" className="mt-5" id="mock-hero-cta">
@@ -120,10 +139,11 @@ export function MockHeroAccessCta({
           <div className="flex flex-col gap-2 sm:max-w-md">
             <ExamPassCheckoutCta
               access={accessUi}
+              checkoutLabel={french ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON : undefined}
               checkoutPath={mockPassCheckoutUrl}
               className={btnSecondary}
             />
-            {isFlandersMoMockSlug(config.slug) ? null : (
+            {isFlandersMoMockSlug(config.slug) || french ? null : (
               <ExamPassWhatsInside
                 deckSlug={linkedDeck?.slug ?? ""}
                 includesAnkiDeck={examPassHasDeck}
@@ -138,6 +158,7 @@ export function MockHeroAccessCta({
         ) : actions.showMockPassCheckout && !access.examPassUnlocked ? (
           <ExamPassCheckoutCta
             access={accessUi}
+            checkoutLabel={french ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON : undefined}
             checkoutPath={mockPassCheckoutUrl}
             className={btnSecondary}
           />

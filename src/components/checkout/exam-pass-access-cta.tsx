@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { examPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import { FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON } from "@/lib/fr-examen-civique-purchase-path";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 export type ExamPassAccessUi = {
@@ -19,6 +20,7 @@ type ExamPassCheckoutCtaProps = {
   className?: string;
   activeHref?: string;
   onActivate?: () => void;
+  checkoutLabel?: string;
 };
 
 /** Buy CTA or active state — hides Stripe checkout when Exam Pass is active for this SKU. */
@@ -28,6 +30,7 @@ export function ExamPassCheckoutCta({
   className = btnPrimary,
   activeHref,
   onActivate,
+  checkoutLabel,
 }: ExamPassCheckoutCtaProps) {
   const active = examPassAccessLabel(access);
   if (active) {
@@ -47,7 +50,7 @@ export function ExamPassCheckoutCta({
 
   return (
     <InternalStripeCheckoutCta checkoutPath={checkoutPath} className={className} onActivate={onActivate}>
-      {examPassCheckoutButtonLabel}
+      {checkoutLabel ?? examPassCheckoutButtonLabel}
     </InternalStripeCheckoutCta>
   );
 }

@@ -622,41 +622,59 @@ const examProfiles: Record<string, ExamFactsProfile> = {
   },
   "naturalisation-francaise": {
     examKey: "naturalisation-francaise",
-    pageHeading: "French Naturalisation Civics — Facts & Prep",
+    pageHeading: "Examen civique — faits officiels et entraînement",
     intro:
-      "French naturalisation pathways include civic knowledge and assimilation themes assessed around the interview / prefecture process. This page summarizes public prep themes plus independent UniPrep2Go products — not official OFII or prefecture material.",
+      "Depuis le 1ᵉʳ janvier 2026, l'examen civique est une épreuve écrite obligatoire pour certaines demandes de naturalisation par décret et pour les premières cartes de séjour pluriannuelle ou de résident (hors exemptions). Cette page résume les faits publics et les produits UniPrep2Go — entraînement indépendant, non officiel.",
     exam_facts: {
-      exam_name: "French naturalisation civics / entretien d’assimilation themes",
-      administered_by: "French prefecture / naturalisation authorities (process varies)",
-      delivery: "Interview and file-based naturalisation process (not a single national MCQ like USCIS)",
-      verify_at_url: "https://www.service-public.fr",
+      exam_name: "Examen civique (France)",
+      administered_by:
+        "Centres agréés (CCI Paris Île-de-France, France Éducation international) sous cadre ministériel",
+      delivery:
+        "40 questions à choix multiples en français sur support numérique, 45 minutes maximum, 32 bonnes réponses sur 40 requises (80 %)",
+      verify_at_url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F39426",
     },
     official_sources: [
-      { label: "service-public.fr — naturalisation", url: "https://www.service-public.fr" },
+      {
+        label: "Service Public — examen civique (naturalisation)",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F39426",
+      },
+      {
+        label: "Service Public — examen civique (titre de séjour)",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F39530",
+      },
+      {
+        label: "Formation civique (ministère de l'Intérieur)",
+        url: "https://formation-civique.interieur.gouv.fr/",
+      },
     ],
     domain_weights: [
-      { domain: "Institutions of the Republic", weight: "Civics theme" },
-      { domain: "Rights and duties", weight: "Civics theme" },
-      { domain: "History and symbols", weight: "Civics theme" },
-      { domain: "Everyday civic life in France", weight: "Civics theme" },
+      { domain: "Principes et valeurs de la République", weight: "Programme naturalisation (4 domaines)" },
+      { domain: "Système institutionnel et politique", weight: "Programme naturalisation" },
+      { domain: "Droits et devoirs — vie en France", weight: "Programme naturalisation" },
+      { domain: "Histoire, géographie et culture", weight: "Programme naturalisation" },
+      {
+        domain: "Vivre dans la société française",
+        weight: "Thème titre de séjour (5 thèmes listés sur F39530)",
+      },
     ],
     high_yield_facts: [
-      "French naturalisation civics themes are not the same as DELF, DALF, TCF, or TEF language exams.",
-      "Many applicants need both language evidence and civic/assimilation readiness for the interview.",
-      "Requirements and interview practice vary by prefecture — verify your case on service-public.fr.",
-      "UniPrep2Go readiness checks are independent diagnostics, not official interview scripts.",
+      "L'examen civique n'est pas un examen de langue : DELF, DALF, TCF, TEF et preuves B1/B2 restent distinctes.",
+      "Naturalisation par décret : programme en 4 domaines sur service-public.gouv.fr/F39426. Première carte pluriannuelle ou de résident : mêmes 40/32/45 avec 5 thèmes sur F39530.",
+      "Le français requis pour la naturalisation par décret est en principe B2 — vérifiez les exceptions sur Service Public.",
+      "UniPrep2Go propose des questions d'entraînement originales, pas les sujets officiels des centres agréés.",
     ],
     candidate_qa: [
       {
-        q: "Does DELF replace French naturalisation civics prep?",
-        a: "No. DELF/DALF/TCF prove language level. Naturalisation also expects civic and assimilation knowledge for the interview process.",
+        q: "Le DELF remplace-t-il l'examen civique ?",
+        a: "Non. Le DELF/DALF/TCF attestent le niveau de langue. L'examen civique vérifie les connaissances sur l'histoire, les institutions et la vie en société.",
       },
       {
-        q: "Where do I verify official French naturalisation requirements?",
-        a: "Use service-public.fr and your prefecture instructions for the current dossier and interview expectations.",
+        q: "Où vérifier le format officiel ?",
+        a: "Service Public F39426 (naturalisation) et F39530 (titre de séjour) : 40 QCM, 45 min, 32 bonnes réponses. Formation officielle : formation-civique.interieur.gouv.fr.",
       },
     ],
-    trademark_note: "French government marks belong to the French Republic. Not affiliated with or endorsed by OFII or prefectures.",
+    trademark_note:
+      "Les marques de la République française appartiennent à l'État. Pas d'affiliation ni d'aval du ministère de l'Intérieur ou des préfectures.",
   },
   "life-in-the-uk": {
     examKey: "life-in-the-uk",

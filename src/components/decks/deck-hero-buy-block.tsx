@@ -17,6 +17,12 @@ import {
   FLANDERS_MO_UNOFFICIAL_NOTE,
   isFlandersMoDeckSlug,
 } from "@/lib/flanders-mo-purchase-path";
+import {
+  FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON,
+  FR_EXAMEN_CIVIQUE_DECK_DELIVERY_LINE,
+  FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE,
+  isFrExamenCiviqueDeckSlug,
+} from "@/lib/fr-examen-civique-purchase-path";
 import type { AvailableDeck } from "@/lib/decks";
 import { publicDeckCheckoutPath } from "@/lib/public-buy-surfaces";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
@@ -41,6 +47,9 @@ type DeckHeroBuyBlockProps = {
 };
 
 function formatDeliveryLine(deck: AvailableDeck): string {
+  if (isFrExamenCiviqueDeckSlug(deck.slug)) {
+    return FR_EXAMEN_CIVIQUE_DECK_DELIVERY_LINE;
+  }
   if (isFlandersMoDeckSlug(deck.slug)) {
     return `${FLANDERS_MO_DECK_DELIVERY_LINE} · ${FLANDERS_MO_CHECKOUT_CURRENCY_NOTE}`;
   }
@@ -78,9 +87,14 @@ export function DeckHeroBuyBlock({
   const purchases = publicDeckPurchaseCount(deck.slug);
   const cardCount = Number(deck.facts.cards.match(/^\d+/)?.[0]) || undefined;
   const isExamPass = checkoutPath.includes("kind=exam_pass");
-  const shownPrice = isExamPass ? `Exam Pass — $${EXAM_PASS_PRICE_USD} · lifetime` : priceLabel;
+  const frenchDeck = isFrExamenCiviqueDeckSlug(deck.slug);
+  const shownPrice = isExamPass
+    ? frenchDeck
+      ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
+      : `Exam Pass — $${EXAM_PASS_PRICE_USD} · lifetime`
+    : priceLabel;
   const deliveryLine =
-    isExamPass && !isFlandersMoDeckSlug(deck.slug)
+    isExamPass && !isFlandersMoDeckSlug(deck.slug) && !frenchDeck
       ? `One-time payment · lifetime access${hasDeck ? " · .apkg downloads on uniprep2go.study right after checkout" : ""}`
       : formatDeliveryLine(deck);
 
@@ -97,6 +111,7 @@ export function DeckHeroBuyBlock({
           className="mt-3"
           deckSlug={deck.slug}
           includesAnkiDeck={hasDeck}
+          locale={frenchDeck ? "fr" : undefined}
           questionCount={liveMock?.questionCount}
         />
       ) : null}
@@ -109,6 +124,7 @@ export function DeckHeroBuyBlock({
           ) : isExamPass ? (
             <ExamPassCheckoutCta
               access={examAccess ?? {}}
+              checkoutLabel={frenchDeck ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON : undefined}
               checkoutPath={checkoutPath}
               className={btnPrimary}
             />
@@ -127,6 +143,17 @@ export function DeckHeroBuyBlock({
       <p className="mt-3 text-sm leading-6 text-[#5f5749]">{deliveryLine}</p>
       {!active && !isExamPass ? (
         <p className="mt-1 text-xs leading-5 text-[#5f5749]">{EXAM_PASS_REFUND_SHORT}</p>
+      ) : null}
+      {frenchDeck ? (
+        <p className="mt-2 text-sm leading-6 text-[#5f5749]">
+          {FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE}{" "}
+          <a
+            className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
+            href="mailto:support@uniprep2go.study"
+          >
+            support@uniprep2go.study
+          </a>
+        </p>
       ) : null}
       {isFlandersMoDeckSlug(deck.slug) ? (
         <p className="mt-2 text-sm leading-6 text-[#5f5749]">

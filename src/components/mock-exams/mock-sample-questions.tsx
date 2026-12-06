@@ -15,6 +15,8 @@ type MockSampleQuestionsSectionProps = {
   heading?: string;
   /** Reveal the correct option and explanation for the first N samples. */
   workedCount?: number;
+  /** Pin explicit question IDs (landing coherence). */
+  pinnedQuestionIds?: readonly string[];
 };
 
 const TEMPLATE_RE =
@@ -58,7 +60,13 @@ export function pickMockSampleQuestions(
   questions: MockQuestion[],
   count = SAMPLE_COUNT,
   seed = "",
+  pinnedIds?: readonly string[],
 ): MockQuestion[] {
+  if (pinnedIds?.length) {
+    const byId = new Map(questions.map((q) => [q.id, q]));
+    const pinned = pinnedIds.map((id) => byId.get(id)).filter((q): q is MockQuestion => Boolean(q));
+    if (pinned.length > 0) return pinned.slice(0, count);
+  }
   return pickSellingSamples(questions, {
     count,
     seed: seed || questions[0]?.examSlug || "mock",
@@ -78,8 +86,14 @@ export function MockSampleQuestionsSection({
   lead,
   heading,
   workedCount = 0,
+  pinnedQuestionIds,
 }: MockSampleQuestionsSectionProps) {
-  const samples = pickMockSampleQuestions(questions, SAMPLE_COUNT, config.slug);
+  const samples = pickMockSampleQuestions(
+    questions,
+    SAMPLE_COUNT,
+    config.slug,
+    pinnedQuestionIds,
+  );
   if (samples.length === 0) {
     return null;
   }

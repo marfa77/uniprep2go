@@ -459,13 +459,13 @@ export const HIGH_INTENT_MOCK_BLOCKS: HighIntentMockBlock[] = [
     query: "naturalisation française test civique gratuit",
     mockSlug: "naturalisation-francaise-readiness-check",
     disambiguation:
-      "French Examen civique diagnostic (60Q). Official civic exam is 40Q/45min/80% from 2026; B2 language separate — not just an interview quiz.",
+      "Examen civique UniPrep2Go : 25 questions gratuites, puis simulateur 40 QCM / 45 min / 32 bonnes réponses. Même format officiel depuis 2026 — entraînement indépendant, pas le centre agréé.",
   },
   {
     query: "French naturalization civics practice test free",
     mockSlug: "naturalisation-francaise-readiness-check",
     disambiguation:
-      "French nationality civics prep is separate from DELF/DALF language certificates. Independent UniPrep2Go readiness check — not official naturalisation interview material.",
+      "French civics prep is separate from DELF/DALF/TCF language certificates. Free 25-question diagnostic + Exam Pass lifetime mock/deck on uniprep2go.study — not official Ministry questions.",
   },
   {
     query: "Life in the UK practice test free",

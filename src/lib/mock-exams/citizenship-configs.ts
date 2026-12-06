@@ -1,3 +1,4 @@
+import { FR_EXAMEN_CIVIQUE_TOPICS } from "../fr-examen-civique-purchase-path";
 import {
   NICHE_SESSION_QUESTIONS,
   fourNicheTopics,
@@ -42,31 +43,27 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
   }),
   nicheReadinessConfig({
     slug: "naturalisation-francaise-readiness-check",
-    title: "Naturalisation française Readiness Check",
-    shortTitle: "Naturalisation française",
+    title: "Examen civique — test d'entraînement",
+    shortTitle: "Examen civique",
     linkedDeckSlug: "naturalisation-francaise-anki-deck",
-    durationMinutes: 60,
-    questionCount: NICHE_SESSION_QUESTIONS,
-    passPercent: 70,
-    topics: fourNicheTopics([
-      { id: "institutions", label: "Institutions & Republic" },
-      { id: "history", label: "French history" },
-      { id: "values-symbols", label: "Values & symbols" },
-      { id: "rights-duties", label: "Rights, duties & civic life" },
-    ]),
+    durationMinutes: 45,
+    questionCount: 40,
+    passPercent: 80,
+    topics: FR_EXAMEN_CIVIQUE_TOPICS,
     officialSourceNote:
-      "Independent readiness check for the French Examen civique (live from 1 Jan 2026: 40 MCQs / 45 min / 32/40). This diagnostic is 60 questions / 60 minutes / 70%. B2 language is separate. Not préfecture or official civic-exam material.",
+      "Entraînement indépendant aligné sur l'examen civique obligatoire depuis le 1ᵉʳ janvier 2026 : 40 QCM, 45 minutes maximum, 32 bonnes réponses (80 %). Le français B1/B2 reste une preuve distincte. Non officiel.",
     description:
-      `60-question French naturalisation civics diagnostic (free 25-question version) for the 2026 Examen civique themes — institutions, history, values, rights. Official civic exam is 40Q/45min/80%; B2 language is separate. Pairs with the ${CIVIC_PRICE} country Anki deck.`,
-    examBody:
-      "France — Examen civique (naturalisation; B2 language separate)",
-    questionSourceNote: NOTE,
-    lastUpdated: "2026-07-26",
+      "Simulateur examen civique : 25 questions gratuites, puis 40 QCM / 45 min sur Exam Pass à vie (mocks, cartes sur le site, deck Anki 200 cartes). Thèmes du livret du citoyen.",
+    examBody: "France — Examen civique (naturalisation et titre de séjour)",
+    questionSourceNote:
+      "Questions originales UniPrep2Go inspirées du livret du citoyen — pas de sujets officiels publiés par le ministère de l'Intérieur.",
+    lastUpdated: "2026-12-06",
     searchAliases: [
+      "examen civique",
       "naturalisation française",
-      "examen civique naturalisation",
-      "French citizenship test",
       "examen civique 2026",
+      "test naturalisation",
+      "carte de séjour examen civique",
     ],
   }),
   nicheReadinessConfig({

@@ -102,6 +102,13 @@ import {
   FLANDERS_MO_INTEGRATION_LABEL,
   isFlandersMoDeckSlug,
 } from "@/lib/flanders-mo-purchase-path";
+import {
+  FR_EXAMEN_CIVIQUE_HEADER_CTA,
+  FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL,
+  FR_EXAMEN_CIVIQUE_MOCK_SLUG,
+  FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE,
+  isFrExamenCiviqueDeckSlug,
+} from "@/lib/fr-examen-civique-purchase-path";
 
 export const revalidate = 3600;
 
@@ -148,6 +155,9 @@ export async function generateMetadata({
       ...(robots ? { robots } : {}),
       alternates: {
         canonical: `/decks/${deck.slug}`,
+        ...(isFrExamenCiviqueDeckSlug(deck.slug)
+          ? { languages: { "fr-FR": `/decks/${deck.slug}` } }
+          : {}),
       },
       ...buildSocialMetadata({
         title: seoTitle,
@@ -328,12 +338,14 @@ export default async function DeckPage({
       ) : null}
       <SiteHeader
         cta={
-          availableDeck && !availableDeck.pricePending && availableDeck.price.amount > 0
-            ? {
-                href: "#deck-hero-cta",
-                label: headerDeckCtaLabel(formatCompactUsdAmount(availableDeck.price.amount)),
-              }
-            : { href: "#deck-hero-cta", label: "View this deck" }
+          isFrExamenCiviqueDeckSlug(deck.slug)
+            ? { href: "#deck-hero-cta", label: FR_EXAMEN_CIVIQUE_HEADER_CTA }
+            : availableDeck && !availableDeck.pricePending && availableDeck.price.amount > 0
+              ? {
+                  href: "#deck-hero-cta",
+                  label: headerDeckCtaLabel(formatCompactUsdAmount(availableDeck.price.amount)),
+                }
+              : { href: "#deck-hero-cta", label: "View this deck" }
         }
       />
       <FunnelTracker deckSlug={deck.slug} sectionEvents={sectionEvents} source="deck_page" />
@@ -341,12 +353,15 @@ export default async function DeckPage({
       <article
         className="mx-auto w-full max-w-4xl px-6 py-10 pb-28 sm:px-10 lg:px-12"
         id="main-content"
+        lang={isFrExamenCiviqueDeckSlug(deck.slug) ? "fr" : undefined}
         tabIndex={-1}
       >
         <p className="text-sm text-[#1f3a5f]">
-          {isFlandersMoDeckSlug(deck.slug)
-            ? FLANDERS_MO_INTEGRATION_LABEL
-            : categoryLabels[deck.category]}
+          {isFrExamenCiviqueDeckSlug(deck.slug)
+            ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
+            : isFlandersMoDeckSlug(deck.slug)
+              ? FLANDERS_MO_INTEGRATION_LABEL
+              : categoryLabels[deck.category]}
         </p>
         <nav aria-label="Breadcrumb" className="mt-3 text-sm text-[#5f5749]">
           <ol className="flex flex-wrap items-center gap-2">
@@ -360,14 +375,18 @@ export default async function DeckPage({
               <Link
                 className="hover:text-[#18140f] hover:underline"
                 href={
-                  isFlandersMoDeckSlug(deck.slug)
-                    ? "/mock-exams/v/citizenship"
-                    : `/decks#catalog-${deck.category}`
+                  isFrExamenCiviqueDeckSlug(deck.slug)
+                    ? `/mock-exams/${FR_EXAMEN_CIVIQUE_MOCK_SLUG}`
+                    : isFlandersMoDeckSlug(deck.slug)
+                      ? "/mock-exams/v/citizenship"
+                      : `/decks#catalog-${deck.category}`
                 }
               >
-                {isFlandersMoDeckSlug(deck.slug)
-                  ? FLANDERS_MO_INTEGRATION_LABEL
-                  : categoryLabels[deck.category]}
+                {isFrExamenCiviqueDeckSlug(deck.slug)
+                  ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
+                  : isFlandersMoDeckSlug(deck.slug)
+                    ? FLANDERS_MO_INTEGRATION_LABEL
+                    : categoryLabels[deck.category]}
               </Link>
             </li>
             <li aria-hidden="true">/</li>

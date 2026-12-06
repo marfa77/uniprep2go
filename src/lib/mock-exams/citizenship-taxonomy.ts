@@ -15,7 +15,12 @@ export const citizenshipTaxonomyEntries: Record<string, CitizenshipTaxonomyEntry
   "naturalisation-francaise-readiness-check": {
     verticalId: "citizenship",
     familyId: "citizenship",
-    searchAliases: ["naturalisation française", "French citizenship test"],
+    searchAliases: [
+      "examen civique",
+      "naturalisation française",
+      "test naturalisation",
+      "examen civique 2026",
+    ],
   },
   "life-in-the-uk-readiness-check": {
     verticalId: "citizenship",
