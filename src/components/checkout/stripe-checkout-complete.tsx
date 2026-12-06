@@ -17,6 +17,7 @@ type CompleteState =
       downloadToken: string | null;
       downloadPath: string | null;
       activationKey: string | null;
+      telegramStudyUrl: string | null;
       returnPath: string;
       mockPassUnlocked: boolean;
       catalogUnlocked: boolean;
@@ -68,6 +69,7 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
           downloadToken?: string | null;
           downloadPath?: string | null;
           activationKey?: string | null;
+          telegramStudyUrl?: string | null;
           returnPath?: string;
           mockPassUnlocked?: boolean;
           catalogUnlocked?: boolean;
@@ -89,6 +91,7 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
           downloadToken: data.downloadToken ?? null,
           downloadPath: data.downloadPath ?? null,
           activationKey: data.activationKey ?? null,
+          telegramStudyUrl: data.telegramStudyUrl ?? null,
           returnPath: data.returnPath ?? "/",
           mockPassUnlocked: Boolean(data.mockPassUnlocked),
           catalogUnlocked: Boolean(data.catalogUnlocked),
@@ -228,6 +231,17 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
                 : "Bank Pass activation key"
           }
         />
+      ) : null}
+
+      {state.kind === "exam_pass" && state.telegramStudyUrl ? (
+        <a
+          className={btnPrimary}
+          href={state.telegramStudyUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Study in Telegram
+        </a>
       ) : null}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">

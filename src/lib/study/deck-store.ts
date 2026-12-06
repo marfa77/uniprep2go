@@ -1,4 +1,8 @@
+import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
 import type { TelegramWebAppUser } from "@/lib/telegram-webapp-auth";
+import { examSlugForStudyDeck, studyManifestDecks } from "@/lib/study/deck-manifest";
+import { telegramUserOwnsExamSlug } from "@/lib/study/telegram-bind-store";
+import { STUDY_DECK_LOADERS } from "@/data/study/deck-loaders.generated";
 
 export type StudyCard = {
   id: string;
@@ -14,28 +18,22 @@ export type StudyDeck = { slug: string; title: string; cards: StudyCard[] };
 
 export type StudyAccess = "full" | "preview";
 
-/** Decks available in the Mini App. Add a slug here after running scripts/build-study-deck.mjs. */
-const DECK_LOADERS: Record<string, () => Promise<StudyDeck>> = {
-  "cfa-level-1-anki-deck": async () =>
-    (await import("@/data/study/cfa-level-1-anki-deck.json")).default as StudyDeck,
-};
+export const DEFAULT_STUDY_DECK = studyManifestDecks()[0]?.slug ?? "cfa-level-1-anki-deck";
 
-export const DEFAULT_STUDY_DECK = "cfa-level-1-anki-deck";
-
-/** Cards per topic everyone can study before purchase access is wired. */
+/** Cards per topic everyone can study without Exam Pass. */
 export const PREVIEW_CARDS_PER_TOPIC = 3;
 
 export function isStudyDeckSlug(slug: unknown): slug is string {
-  return typeof slug === "string" && Object.hasOwn(DECK_LOADERS, slug);
+  return typeof slug === "string" && Object.hasOwn(STUDY_DECK_LOADERS, slug);
 }
 
 export function listStudyDeckSlugs(): string[] {
-  return Object.keys(DECK_LOADERS);
+  return Object.keys(STUDY_DECK_LOADERS);
 }
 
 export async function loadStudyDeck(slug: string): Promise<StudyDeck | null> {
   if (!isStudyDeckSlug(slug)) return null;
-  return DECK_LOADERS[slug]();
+  return STUDY_DECK_LOADERS[slug]();
 }
 
 /** First N cards of every topic, in deck order. */
@@ -49,18 +47,19 @@ export function previewCards(cards: readonly StudyCard[], perTopic = PREVIEW_CAR
   });
 }
 
-/**
- * Purchase check — TODO: replace with real buyer authorization (license key / Stripe / Gumroad link).
- * Until then full access is granted only by env:
- *   STUDY_FULL_ACCESS=all                 → everyone (staging / demo)
- *   STUDY_FULL_ACCESS_TELEGRAM_IDS=1,2,3  → listed Telegram user ids
- */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- slug is for the real purchase check
-export async function hasFullAccess(user: TelegramWebAppUser, _slug: string): Promise<boolean> {
+function adminFullAccess(user: TelegramWebAppUser): boolean {
   if (process.env.STUDY_FULL_ACCESS?.trim() === "all") return true;
   const ids = (process.env.STUDY_FULL_ACCESS_TELEGRAM_IDS ?? "")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
   return ids.includes(String(user.id));
+}
+
+export async function hasFullAccess(user: TelegramWebAppUser, deckSlug: string): Promise<boolean> {
+  if (adminFullAccess(user)) return true;
+  const examSlug =
+    examSlugForStudyDeck(deckSlug) ?? resolveExamSkuFromDeckSlug(deckSlug)?.examSlug ?? null;
+  if (!examSlug) return false;
+  return telegramUserOwnsExamSlug(user.id, examSlug);
 }

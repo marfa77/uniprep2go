@@ -12,7 +12,12 @@ import {
   btnFocus,
 } from "@/lib/ui-button-classes";
 import deckData from "@/data/study/cfa-level-1-anki-deck.json";
+import { studyManifestDecks } from "@/lib/study/deck-manifest";
 import { PREVIEW_CARDS_PER_TOPIC } from "@/lib/study/deck-store";
+import {
+  EXAM_PASS_CHECKOUT_BUTTON,
+  EXAM_PASS_PRICE_USD,
+} from "@/lib/mock-exams/exam-pass-buyer";
 import {
   NEW_CARDS_PER_DAY,
   MASTERED_INTERVAL_DAYS,
@@ -38,7 +43,10 @@ const topicCounts = [
 const PREVIEW_TOTAL = topicCounts.length * PREVIEW_CARDS_PER_TOPIC;
 const FORMULA_CARDS = deck.cards.filter((c) => c.formula).length;
 
-const directAnswer = `Study the UniPrep2Go CFA Level 1 deck (${TOTAL} cards, ${topicCounts.length} topics) as flashcards inside Telegram. Open @uniprep2go_bot and tap Open flashcards: tap a card to see the answer, swipe right if you knew it and left to see it again. Spaced repetition schedules each review, and progress is saved to your Telegram account.`;
+const botDecks = studyManifestDecks();
+const deckListLine = botDecks.map((d) => `${d.title} (${d.cardCount} cards)`).join("; ");
+
+const directAnswer = `Study UniPrep2Go Exam Pass decks as flashcards inside Telegram (@uniprep2go_bot). Open the bot and tap Open flashcards: swipe right if you knew a card and left to see it again. Preview users get ${PREVIEW_CARDS_PER_TOPIC} cards per topic; Exam Pass buyers (${EXAM_PASS_PRICE_USD} USD, lifetime per exam) unlock every card for exams they own. Decks in the bot today: ${deckListLine}.`;
 
 const botPath = [
   { step: `Open ${BOT_HANDLE} in Telegram and press Start`, time: "10 s" },
@@ -72,11 +80,11 @@ const intervals = [
 const faqs = [
   {
     question: "Which decks can I study in Telegram?",
-    answer: `CFA Level 1 for now: ${TOTAL} cards across ${topicCounts.length} topics, the same cards as in the downloadable deck. More decks will follow.`,
+    answer: `Only exams whose deck is loaded in the bot: ${deckListLine}. We add decks when their Anki content is exported for the Mini App — we do not list exams here unless they are actually in @uniprep2go_bot.`,
   },
   {
     question: "What can I study for free?",
-    answer: `${PREVIEW_TOTAL} cards, ${PREVIEW_CARDS_PER_TOPIC} from each topic, so you can try the format before buying. Buyers of the deck get all ${TOTAL}.`,
+    answer: `Every loaded deck offers a preview: ${PREVIEW_CARDS_PER_TOPIC} cards per topic. Exam Pass (${EXAM_PASS_CHECKOUT_BUTTON}) unlocks all cards for that exam in Telegram, on-site mocks, and the .apkg download when the SKU includes a deck.`,
   },
   {
     question: "What happens when I swipe left?",
@@ -106,11 +114,11 @@ const faqs = [
 
 export const metadata: Metadata = withAiMetadata(
   {
-    title: leafPageTitle("CFA Level 1 Flashcards in Telegram | Swipe to Study"),
+    title: leafPageTitle("Exam Pass Flashcards in Telegram | Swipe to Study"),
     description: directAnswer,
     alternates: { canonical: "/study-in-telegram" },
     openGraph: {
-      title: "CFA Level 1 flashcards, right in Telegram",
+      title: "Exam Pass flashcards in Telegram",
       description: directAnswer,
       url: "/study-in-telegram",
       type: "article",
@@ -151,7 +159,7 @@ export default function StudyInTelegramPage() {
           <div className="mx-auto grid max-w-6xl gap-12 px-6 py-14 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
             <div>
               <h1 className="max-w-[13em] text-4xl leading-[1.08] text-balance sm:text-5xl lg:text-[3.6rem]">
-                CFA Level 1 flashcards, right in Telegram.
+                Exam Pass flashcards, right in Telegram.
               </h1>
               <p className="mt-6 max-w-[34em] text-lg leading-8 text-muted">
                 Open the bot and the cards open inside Telegram. Tap a card to
@@ -172,9 +180,10 @@ export default function StudyInTelegramPage() {
                 </a>
               </div>
               <p className="mt-5 text-sm leading-6 text-muted">
-                {TOTAL} cards in {topicCounts.length} topics. Try{" "}
-                {PREVIEW_TOTAL} of them free; buyers of the deck get all of them
-                and keep the .apkg file too.
+                {botDecks.length} deck{botDecks.length === 1 ? "" : "s"} in the bot
+                today. Preview {PREVIEW_CARDS_PER_TOPIC} cards per topic;{" "}
+                {EXAM_PASS_CHECKOUT_BUTTON} unlocks mocks, flips, download, and
+                Telegram study for that exam.
               </p>
             </div>
 
@@ -437,28 +446,34 @@ export default function StudyInTelegramPage() {
           <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:px-10 lg:grid-cols-2 lg:items-start lg:py-20">
             <div>
               <h2 className="text-3xl leading-tight text-balance sm:text-4xl">
-                What’s in the CFA Level 1 deck
+                Decks in @uniprep2go_bot
               </h2>
               <p className="mt-4 text-lg leading-8 text-muted">
-                {TOTAL} cards across all {topicCounts.length} Level 1 topics,
-                written as short exam-style questions. {FORMULA_CARDS} of them
-                include the formula, typeset properly, plus a worked example and
-                the mistake candidates make most often.
+                The demo above uses real CFA Level 1 cards ({TOTAL} in the deck).
+                Telegram loads the same card banks as Exam Pass — card counts come
+                from data, not marketing copy.
               </p>
               <p className="mt-4 text-lg leading-8 text-muted">
-                Start with {PREVIEW_TOTAL} free cards, {PREVIEW_CARDS_PER_TOPIC}{" "}
-                from each topic. Buyers of the{" "}
+                Preview {PREVIEW_TOTAL} CFA cards ({PREVIEW_CARDS_PER_TOPIC} per
+                topic) free, or get{" "}
                 <Link
                   className={cx(
                     "text-navy underline underline-offset-4",
                     btnFocus,
                   )}
-                  href="/decks/cfa-level-1-anki-deck"
+                  href="/mock-exams/cfa-level-1-readiness-check"
                 >
-                  CFA Level 1 deck
+                  CFA Level 1 Exam Pass
                 </Link>{" "}
-                study all {TOTAL}.
+                for every card plus mocks and the .apkg.
               </p>
+              <ul className="mt-6 space-y-2 text-[15px] text-muted">
+                {botDecks.map((d) => (
+                  <li key={d.slug}>
+                    {d.title} — {d.cardCount} cards
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="rounded-md border border-line bg-white">
               <div className="flex items-baseline justify-between gap-4 border-b border-line px-5 py-4">
@@ -502,18 +517,9 @@ export default function StudyInTelegramPage() {
                 Your first card is one tap away.
               </h2>
               <p className="mt-4 max-w-[36em] text-lg leading-8 text-white/75">
-                Open the bot, press Start and tap Open flashcards. Want the full
-                deck?{" "}
-                <Link
-                  className={cx(
-                    "underline underline-offset-4 hover:text-white",
-                    btnFocus,
-                  )}
-                  href="/decks/cfa-level-1-anki-deck"
-                >
-                  See the CFA Level 1 deck
-                </Link>
-                .
+                Open the bot, press Start, and tap Open flashcards. After checkout,
+                use Study in Telegram on the order page or paste your
+                UNIPREP-EXAM key in the bot.
               </p>
             </div>
             <a

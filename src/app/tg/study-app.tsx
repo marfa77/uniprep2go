@@ -4,6 +4,7 @@ import katex from "katex";
 import "katex/dist/katex.min.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { StudyCard } from "@/lib/study/deck-store";
+import { EXAM_PASS_CHECKOUT_BUTTON } from "@/lib/mock-exams/exam-pass-buyer";
 import {
   AGAIN_REQUEUE_OFFSET,
   NEW_CARDS_PER_DAY,
@@ -59,8 +60,16 @@ function getTg(): TgWebApp | null {
   return tg && tg.initData ? tg : null;
 }
 
-const PRODUCT_URL = "https://uniprep2go.study/decks/cfa-level-1-anki-deck";
 const MAX_CHUNKS = 12;
+
+type CatalogDeck = {
+  slug: string;
+  title: string;
+  cardCount: number;
+  access: "full" | "preview";
+  previewCount: number | null;
+  examPassCheckoutUrl: string | null;
+};
 
 /* ---------------- Progress storage: Telegram CloudStorage + localStorage mirror ---------------- */
 
@@ -151,7 +160,11 @@ const SWIPE_THRESHOLD = 90;
 export function StudyApp() {
   // Script loads beforeInteractive, so Telegram.WebApp exists on first client render.
   const [tg] = useState<TgWebApp | null>(getTg);
+  const [catalog, setCatalog] = useState<CatalogDeck[] | null>(null);
   const [deck, setDeck] = useState<Deck | null>(null);
+  const [initData, setInitData] = useState("");
+  const [licenseInput, setLicenseInput] = useState("");
+  const [redeemBusy, setRedeemBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<Progress>({});
   const [screen, setScreen] = useState<Screen>("home");
@@ -161,7 +174,23 @@ export function StudyApp() {
   const [tally, setTally] = useState<Tally>({ know: 0, again: 0, fresh: 0 });
   const [now, setNow] = useState(() => nowMinutes());
 
-  /* Boot: Telegram setup, deck, progress. */
+  const loadDeck = useCallback(
+    async (slug: string, init: string, app: TgWebApp | null) => {
+      const res = await fetch("/api/study/deck", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData: init, slug }),
+      });
+      const data = (await res.json()) as { ok: boolean; message?: string } & Partial<Deck>;
+      if (!res.ok || !data.ok || !data.cards) throw new Error(data.message || "Could not load the deck.");
+      const loaded = data as Deck;
+      setProgress(await loadProgress(app, loaded.slug));
+      setDeck(loaded);
+    },
+    [],
+  );
+
+  /* Boot: Telegram setup, catalog, deck, progress. */
   useEffect(() => {
     const app = tg;
     if (app) {
@@ -172,25 +201,77 @@ export function StudyApp() {
       if (app.isVersionAtLeast("7.7")) app.disableVerticalSwipes?.();
     }
     const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-    const initData = app?.initData || (isLocal ? "dev" : "");
+    const init = app?.initData || (isLocal ? "dev" : "");
+    setInitData(init);
     (async () => {
       try {
-        if (!initData) throw new Error("Open this page from the UniPrep2Go bot in Telegram.");
-        const res = await fetch("/api/study/deck", {
+        if (!init) throw new Error("Open this page from the UniPrep2Go bot in Telegram.");
+        const catRes = await fetch("/api/study/catalog", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ initData }),
+          body: JSON.stringify({ initData: init }),
         });
-        const data = (await res.json()) as { ok: boolean; message?: string } & Partial<Deck>;
-        if (!res.ok || !data.ok || !data.cards) throw new Error(data.message || "Could not load the deck.");
-        const loaded = data as Deck;
-        setProgress(await loadProgress(app, loaded.slug));
-        setDeck(loaded);
+        const cat = (await catRes.json()) as { ok: boolean; decks?: CatalogDeck[]; message?: string };
+        if (!catRes.ok || !cat.ok || !cat.decks?.length) {
+          throw new Error(cat.message || "Could not load decks.");
+        }
+        setCatalog(cat.decks);
+        const param = new URLSearchParams(window.location.search).get("deck");
+        const preferred =
+          (param && cat.decks.some((d) => d.slug === param) ? param : null) ??
+          cat.decks.find((d) => d.access === "full")?.slug ??
+          cat.decks[0]?.slug;
+        if (!preferred) throw new Error("No study decks are available yet.");
+        await loadDeck(preferred, init, app);
       } catch (e) {
         setError(e instanceof Error ? e.message : "Could not load the deck.");
       }
     })();
-  }, [tg]);
+  }, [tg, loadDeck]);
+
+  const currentCatalog = catalog?.find((d) => d.slug === deck?.slug) ?? null;
+  const examPassCheckoutUrl = currentCatalog?.examPassCheckoutUrl ?? null;
+
+  const switchDeck = useCallback(
+    async (slug: string) => {
+      if (!initData || slug === deck?.slug) return;
+      setError(null);
+      try {
+        await loadDeck(slug, initData, tg);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Could not switch deck.");
+      }
+    },
+    [deck?.slug, initData, loadDeck, tg],
+  );
+
+  const redeemKey = useCallback(async () => {
+    if (!initData || !licenseInput.trim()) return;
+    setRedeemBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/study/redeem", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData, licenseKey: licenseInput.trim() }),
+      });
+      const data = (await res.json()) as { ok: boolean; message?: string; deckSlug?: string };
+      if (!res.ok || !data.ok) throw new Error(data.message || "Could not redeem key.");
+      setLicenseInput("");
+      const catRes = await fetch("/api/study/catalog", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData }),
+      });
+      const cat = (await catRes.json()) as { ok: boolean; decks?: CatalogDeck[] };
+      if (cat.ok && cat.decks) setCatalog(cat.decks);
+      if (data.deckSlug) await loadDeck(data.deckSlug, initData, tg);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not redeem key.");
+    } finally {
+      setRedeemBusy(false);
+    }
+  }, [initData, licenseInput, loadDeck, tg]);
 
   const cardById = useMemo(() => new Map(deck?.cards.map((c) => [c.id, c]) ?? []), [deck]);
   const ids = useMemo(() => deck?.cards.map((c) => c.id) ?? [], [deck]);
@@ -449,21 +530,59 @@ export function StudyApp() {
           </div>
         </div>
 
+        {catalog && catalog.length > 1 ? (
+          <div className="sa-section">Your decks</div>
+        ) : null}
+        {catalog && catalog.length > 1 ? (
+          <div className="sa-list">
+            {catalog.map((d) => (
+              <button
+                key={d.slug}
+                type="button"
+                className="sa-topic sa-deck-pick"
+                onClick={() => void switchDeck(d.slug)}
+              >
+                <div className="sa-topic-row">
+                  <span>{d.title}</span>
+                  <span>{d.access === "full" ? "Owned" : "Preview"}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         {preview ? (
           <div className="sa-note">
             <strong>
               Preview: {deck.cards.length} of {deck.total} cards.
             </strong>{" "}
-            Three cards from each topic. Buyers of the deck get all {deck.total}.{" "}
-            <button
-              type="button"
-              className="sa-link"
-              onClick={() => (tg ? tg.openLink(PRODUCT_URL) : window.open(PRODUCT_URL, "_blank"))}
-            >
-              See the deck
-            </button>
+            Three cards from each topic. Exam Pass unlocks all {deck.total} in Telegram and on the site.{" "}
+            {examPassCheckoutUrl ? (
+              <button
+                type="button"
+                className="sa-link"
+                onClick={() =>
+                  tg ? tg.openLink(examPassCheckoutUrl) : window.open(examPassCheckoutUrl, "_blank")
+                }
+              >
+                {EXAM_PASS_CHECKOUT_BUTTON}
+              </button>
+            ) : null}
           </div>
         ) : null}
+
+        <div className="sa-note">
+          <p className="sa-redeem-label">Have an Exam Pass key?</p>
+          <input
+            className="sa-redeem-input"
+            placeholder="UNIPREP-EXAM-…"
+            value={licenseInput}
+            onChange={(e) => setLicenseInput(e.target.value)}
+          />
+          <button type="button" className="sa-link" disabled={redeemBusy} onClick={() => void redeemKey()}>
+            {redeemBusy ? "Checking…" : "Link key"}
+          </button>
+        </div>
 
         {!nextSession.length ? (
           <div className="sa-note">
