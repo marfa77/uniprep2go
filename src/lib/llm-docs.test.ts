@@ -331,7 +331,8 @@ describe("LLM documents", () => {
     expect(llms).toContain("Life in the UK practice test free");
     expect(llms).toContain("$25 Exam Pass");
     expect(llms).toContain("Stripe checkout on uniprep2go.study");
-    expect(llms).toMatch(/Legacy Mock Pass|Bank Pass keys still work|new buyers use Exam Pass/i);
+    expect(llms).not.toMatch(/Mock Pass|Bank Pass keys still work/i);
+    expect(llms).toContain("$25 Exam Pass");
     expect(llms).toContain("/mock-exams/life-in-the-uk-readiness-check");
     expect(llms).toContain("SHIP Medicare counseling practice test free");
     expect(llms).toContain("/mock-exams/medicare-counseling-readiness-check");
