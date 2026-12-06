@@ -33,7 +33,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
       {
         name: "UniPrep2Go CFA Level 1 practice test",
         href: "/mock-exams/cfa-level-1-readiness-check",
-        format: "75 free, no signup; Mock Pass timed mock 60 questions / 90 minutes with topic scores",
+        format: "25 free, no signup; Exam Pass timed mock 60 questions / 90 minutes with topic scores",
         access: "Free start; Mock Pass for retakes",
         notes:
           "Independent diagnostic across all 10 Level I topics. Official Level I is 180 questions in two 135-minute sessions, three choices.",

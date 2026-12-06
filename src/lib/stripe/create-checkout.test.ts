@@ -73,6 +73,20 @@ describe("buildStripeCheckoutSessionParams", () => {
     const item = params.line_items?.[0];
     expect(item!.price_data?.product_data?.tax_code).toBe(STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE);
   });
+
+  it("ignores the legacy $23 STRIPE_PRICE_DECK and names the deck at $25", () => {
+    process.env.STRIPE_PRICE_DECK = "price_legacy_23";
+    const params = buildStripeCheckoutSessionParams({
+      kind: "deck",
+      deckSlug: "cfa-level-1-pass-pack",
+      returnPath: "/decks/cfa-level-1-pass-pack",
+      checkoutOrigin: "https://uniprep2go.study",
+    });
+    const item = params.line_items?.[0];
+    expect(item!.price).toBeUndefined();
+    expect(item!.price_data?.unit_amount).toBe(2500);
+    expect(item!.price_data?.product_data?.name).toMatch(/^CFA Level 1 Pass Pack/);
+  });
 });
 
 describe("stripeCheckoutProductDisplayName", () => {

@@ -10,6 +10,7 @@ import type { ExamSku } from "@/lib/exam-sku";
 import { formatDeckCardCountLabel } from "@/lib/deck-card-count";
 import { resolveExamSkuFromDeckSlug, resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
 import { isFlandersMoDeckSlug } from "@/lib/flanders-mo-purchase-path";
+import { getDeckBySlug } from "@/lib/decks";
 import { attributionStripeMetadata, type AttributionFields } from "@/lib/attribution-fields";
 import {
   isStripeIdempotencyError,
@@ -71,6 +72,10 @@ export function stripeCheckoutProductDisplayName(
   if (deckSlug && isFlandersMoDeckSlug(deckSlug)) {
     const cards = formatDeckCardCountLabel(deckSlug, "Dutch") ?? "Anki";
     return `Belgium Flanders MO — ${cards} flashcards (.apkg)`;
+  }
+  const deck = deckSlug ? getDeckBySlug(deckSlug) : undefined;
+  if (deck) {
+    return `${deck.title} (${deck.format} download)`;
   }
   return `UniPrep2Go deck: ${deckSlug ?? "download"}`;
 }

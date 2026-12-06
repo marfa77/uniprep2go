@@ -230,9 +230,9 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "NHA ExCPT practice test",
   },
   "cfa-level-1-readiness-check": {
-    title: "CFA Level 1 Practice Test | 75Q Free, 60Q Timed",
+    title: "CFA Level 1 Practice Test | 25Q Free, 60Q Timed",
     description:
-      "Free CFA Level 1 practice test: 75 questions, no signup, then 60 in 90 minutes with topic scores. Official exam: 180 questions, two 135-minute sessions.",
+      "Free CFA Level 1 practice test: 25 questions, no signup, then 60 in 90 minutes with topic scores. Official exam: 180 questions, two 135-minute sessions.",
     keywords: [
       "cfa level 1 practice test",
       "cfa practice test",
@@ -242,14 +242,14 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "CFA Level 1 Practice Test",
     intro:
-      "This CFA Level 1 practice test starts free: 75 questions, no signup, drawn from the 300-item bank on 2027 topic weights, with topic scores and full answer review. Mock Pass runs the 60-question / 90-minute timed session for pacing practice and unlimited retakes. The official Level I exam is 180 questions in two 135-minute sessions, three choices, and CFA Institute sets the minimum passing score after each sitting rather than publishing a fixed percentage. CFA Institute’s public sample is 10 questions on the page plus 20 after a form, not a timed mock. Close weak topics with the linked Anki deck ($19, 348 cards), the formula PDF, or the CFA Level 1 Pass Pack ($29) that includes both files. Not CFA Institute material.",
+      "This CFA Level 1 practice test starts free: 25 questions, no signup, drawn from the 300-item bank on 2027 topic weights, with topic scores and full answer review. Mock Pass runs the 60-question / 90-minute timed session for pacing practice and unlimited retakes. The official Level I exam is 180 questions in two 135-minute sessions, three choices, and CFA Institute sets the minimum passing score after each sitting rather than publishing a fixed percentage. CFA Institute’s public sample is 10 questions on the page plus 20 after a form, not a timed mock. Close weak topics with the linked Anki deck ($19, 348 cards), the formula PDF, or the CFA Level 1 Pass Pack ($29) that includes both files. Not CFA Institute material.",
     audience: "CFA Level 1 candidates who want a free topic-scored practice test before a full-length mock.",
     practiceTestLabel: "CFA Level 1 practice test",
     examFaqs: [
       {
         question: "Is this the full CFA Level 1 exam?",
         answer:
-          "No. The official Level I exam is 180 multiple-choice questions in two 135-minute sessions, with three answer choices, and CFA Institute sets the minimum passing score after each sitting. This CFA Level 1 practice test is 60 questions in 90 minutes on Mock Pass; the free start is 75 questions, no signup, with topic scores.",
+          "No. The official Level I exam is 180 multiple-choice questions in two 135-minute sessions, with three answer choices, and CFA Institute sets the minimum passing score after each sitting. This CFA Level 1 practice test is 60 questions in 90 minutes on Mock Pass; the free start is 25 questions, no signup, with topic scores.",
       },
     ],
   },

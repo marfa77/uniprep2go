@@ -439,7 +439,7 @@ const rawDecks: Deck[] = [
       {
         question: "Does the deck cover the Standards of Practice or only formulas?",
         answer:
-          "Both. Ethics is the largest section, with 58 cards that apply every Standard from I(A) to VII(B), the ethical decision framework and GIPS to short cases. Formula topics are taught through worked numbers, such as effective duration and negative convexity for a callable bond or the Marshall-Lerner condition for a currency depreciation.",
+          "Both. Ethics has the most cards: 58 that apply every Standard from I(A) to VII(B), the ethical decision framework and GIPS to short cases. Formula topics are taught through worked numbers, such as effective duration and negative convexity for a callable bond or the Marshall-Lerner condition for a currency depreciation.",
       },
       {
         question: "Is there a free CFA Level 1 practice test with this deck?",

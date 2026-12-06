@@ -162,3 +162,7 @@ export function freeDiagnosticConfig(config: MockExamConfig): MockExamConfig {
     topics,
   };
 }
+/** Text link under buy buttons: "Not ready? Take the free 25-question diagnostic →". */
+export function freeDiagnosticLinkText(freeQuestionCount: number): string {
+  return `Not ready? Take the free ${freeQuestionCount}-question diagnostic →`;
+}

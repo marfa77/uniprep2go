@@ -9,12 +9,21 @@ const SAMPLE_TOPICS = [
   "Equity Investments",
 ] as const;
 
-export function ReportLayoutPreview() {
+type ReportLayoutPreviewProps = {
+  /** Free diagnostic length for this exam (from the mock config). */
+  freeQuestionCount: number;
+  /** Rendered inside another section: no outer margin or heading. */
+  embedded?: boolean;
+};
+
+export function ReportLayoutPreview({ freeQuestionCount, embedded = false }: ReportLayoutPreviewProps) {
   return (
-    <section className="mt-10" id="report-layout">
-      <h2 className="text-2xl font-semibold tracking-tight">What the report looks like</h2>
-      <p className="mt-3 max-w-3xl text-sm leading-7 text-[#4f493e]">
-        After you submit the free 25-question start, the report scores each topic against the 70%
+    <section className={embedded ? "mt-5" : "mt-10"} id="report-layout">
+      {embedded ? null : (
+        <h2 className="text-2xl font-semibold tracking-tight">What the report looks like</h2>
+      )}
+      <p className={`${embedded ? "" : "mt-3 "}max-w-3xl text-sm leading-7 text-[#4f493e]`}>
+        After you submit the free {freeQuestionCount}-question diagnostic, the report scores each topic against the 70%
         readiness target and lists the weak ones first. The bars below are the layout. They are not
         a candidate&apos;s result.
       </p>

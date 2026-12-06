@@ -20,6 +20,8 @@ import {
 import { isUnlimitedMockPassBalance } from "@/lib/mock-exams/mock-pass-buyer";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
+import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
+import { isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 /** The question bank is the second hero action. A live deck is a line under it. */
@@ -46,6 +48,8 @@ type MockHeroAccessCtaProps = {
   linkedDeck: PublicLinkedDeckRef | undefined;
   deckPriceLabel?: string;
   paywallEnabled?: boolean;
+  /** True when the exam SKU ships an Anki deck (deck bullets are omitted otherwise). */
+  examPassHasDeck?: boolean;
 } & MockExamCheckoutLinks;
 
 /** Above-the-fold hero: one value line, two CTAs, at most one footnote — access-aware on the client. */
@@ -58,6 +62,7 @@ export function MockHeroAccessCta({
   mockPassCheckoutUrl,
   useStripeCheckout,
   paywallEnabled = true,
+  examPassHasDeck = false,
 }: MockHeroAccessCtaProps) {
   const actions = heroAccessActions({ linkedCheckout, linkedDeck, hasQuestionBank });
   const [access, setAccess] = useState<ClientProductAccess>({
@@ -112,24 +117,21 @@ export function MockHeroAccessCta({
           {primaryLabel}
         </a>
         {actions.showCarousel && paywallEnabled && !access.examPassUnlocked ? (
-          <>
+          <div className="flex flex-col gap-2 sm:max-w-md">
             <ExamPassCheckoutCta
               access={accessUi}
               checkoutPath={mockPassCheckoutUrl}
               className={btnSecondary}
             />
-            <Link
-              className="text-center text-sm font-medium text-[#1f3a5f] underline decoration-[#1f3a5f]/30 underline-offset-4 sm:self-center"
-              href={`/mock-exams/${config.slug}/cards`}
-            >
-              Flip the question bank
-            </Link>
-          </>
-        ) : actions.showCarousel ? (
-          <Link className={btnSecondary} href={`/mock-exams/${config.slug}/cards`}>
-            Flip the question bank
-          </Link>
-        ) : actions.showDeckCheckout && linkedCheckout ? (
+            {isFlandersMoMockSlug(config.slug) ? null : (
+              <ExamPassWhatsInside
+                deckSlug={linkedDeck?.slug ?? ""}
+                includesAnkiDeck={examPassHasDeck}
+                questionCount={config.questionCount}
+              />
+            )}
+          </div>
+        ) : actions.showCarousel ? null : actions.showDeckCheckout && linkedCheckout ? (
           <Link className={btnSecondary} href={`/decks/${linkedCheckout.deckSlug}`}>
             {deckCheckoutButtonLabel(deckPriceLabel ?? "")}
           </Link>
@@ -148,6 +150,16 @@ export function MockHeroAccessCta({
           </Link>
         ) : null}
       </div>
+      {actions.showCarousel ? (
+        <p className="mt-3 text-sm">
+          <Link
+            className="font-medium text-[#1f3a5f] underline decoration-[#1f3a5f]/30 underline-offset-4"
+            href={`/mock-exams/${config.slug}/cards`}
+          >
+            Flip the question bank
+          </Link>
+        </p>
+      ) : null}
     </section>
   );
 }
