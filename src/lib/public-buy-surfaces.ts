@@ -182,18 +182,30 @@ export function scrubExamPassBuyerSurface(text: string): string {
   return scrubLegacyBuyCopy(text);
 }
 
+function collapseCheckoutSiteDuplicate(text: string): string {
+  return text
+    .replace(/\bon uniprep2go\.study(?:\s+on uniprep2go\.study)+/gi, "on uniprep2go.study")
+    .replace(
+      /\bvia (?:Stripe checkout|Exam Pass checkout) on uniprep2go\.study on uniprep2go\.study\b/gi,
+      "via secure checkout",
+    );
+}
+
 export function scrubLegacyBuyCopy(text: string): string {
-  return scrubLegacyPublicOfferPrices(
+  return collapseCheckoutSiteDuplicate(
+    scrubLegacyPublicOfferPrices(
     text
-    .replace(/\bthrough Gumroad\b/gi, "via Stripe checkout on uniprep2go.study")
+    .replace(/\bthrough Gumroad\b/gi, "via secure checkout")
     .replace(/\bon Gumroad\b/gi, "on uniprep2go.study")
-    .replace(/\bGumroad checkout\b/gi, "Stripe checkout")
+    .replace(/\bGumroad checkout\b/gi, "secure checkout")
     .replace(/https:\/\/pixidstudio\.gumroad\.com\/[^\s)\]"']+/gi, "uniprep2go.study checkout")
     .replace(/\bGumroad license key\b/gi, "order confirmation")
     .replace(/\bactivation key from Stripe checkout\b/gi, "secure card payment")
     .replace(/\bactivation key from checkout\b/gi, "secure card payment")
     .replace(/\bGumroad receipt\b/gi, "order confirmation")
-    .replace(/\bGumroad\b/gi, "Stripe checkout on uniprep2go.study")
+    .replace(/\bStripe checkout on uniprep2go\.study\b/gi, "secure checkout")
+    .replace(/\bInstant \.apkg download after Stripe checkout\b/gi, "Instant .apkg download after secure checkout")
+    .replace(/\bGumroad\b/gi, "secure checkout")
     .replace(/\bgumroad\.com\b/gi, "uniprep2go.study")
     .replace(/\bMock Pass \$19\b/gi, `Exam Pass $${PUBLIC_EXAM_PASS_PRICE_USD}`)
     .replace(/\bBank Pass \$19\b/gi, `Exam Pass $${PUBLIC_EXAM_PASS_PRICE_USD}`)
@@ -201,5 +213,6 @@ export function scrubLegacyBuyCopy(text: string): string {
     .replace(/\bUniPrep2Go Bank Pass\b/gi, "UniPrep2Go Exam Pass")
     .replace(/\bMock Pass\b/gi, "Exam Pass")
     .replace(/\bBank Pass\b/gi, "Exam Pass"),
+  ),
   );
 }

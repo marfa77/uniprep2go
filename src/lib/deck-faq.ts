@@ -15,7 +15,23 @@ import {
 import { buildFrExamenCiviqueDeckFaqs } from "@/lib/fr-examen-civique-deck-surface";
 
 function normalizeQuestion(question: string): string {
-  return question.toLowerCase().replace(/\s+/g, " ").trim();
+  return question
+    .toLowerCase()
+    .replace(/[?.,!]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function dedupeFaqHeadings(faqs: DeckFaq[]): DeckFaq[] {
+  const seen = new Set<string>();
+  const merged: DeckFaq[] = [];
+  for (const faq of faqs) {
+    const key = normalizeQuestion(faq.question);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(faq);
+  }
+  return merged;
 }
 
 const PRODUCT_QUESTION_PATTERNS = [
@@ -123,7 +139,7 @@ export function buildMergedDeckFaqs(deck: Deck): DeckFaq[] {
     }
   }
 
-  return withMockAccessDisclosure(merged.slice(0, 8));
+  return withMockAccessDisclosure(dedupeFaqHeadings(merged).slice(0, 8));
 }
 
 /** Plain text export for boilerplate CI (visible page copy only). */

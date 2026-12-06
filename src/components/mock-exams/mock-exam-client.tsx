@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { MockAccessState, MockExamConfig, MockQuestion, MockReport } from "@/lib/mock-exams/types";
+import type { PublicMockQuestion } from "@/lib/mock-exams/public-question";
+import type { MockAccessState, MockExamConfig, MockReport } from "@/lib/mock-exams/types";
 import { getMockCta } from "@/lib/mock-exams/mock-cta";
 import {
   MOCK_PASS_OFFER,
@@ -27,12 +28,7 @@ import {
 } from "@/lib/mock-exams/free-attempt";
 import { interpretFreeStartHttp } from "@/lib/mock-exams/free-attempt-ip";
 import type { MockSessionMode } from "@/lib/mock-exams/session-mode";
-import {
-  buildMockReport,
-  createAttemptSeed,
-  selectSessionQuestions,
-  shuffleQuestions,
-} from "@/lib/mock-exams/scoring";
+import { createAttemptSeed } from "@/lib/mock-exams/scoring";
 import {
   freeDiagnosticConfig,
   hasShortFreeDiagnostic,
@@ -80,7 +76,8 @@ function MockFocusShell({ children }: { children: ReactNode }) {
 
 export type MockExamClientProps = {
   config: MockExamConfig;
-  questions: MockQuestion[];
+  /** Server-side signal that a runnable bank exists — not the bank payload. */
+  hasQuestionBank: boolean;
   accessState: MockAccessState;
   linkedCheckout: LinkedDeckCheckout | null;
   companionCheckouts?: MockCompanionCheckout[];
@@ -150,9 +147,30 @@ function ankiOfferLabel(mockSlug: string, cardCount: number | undefined, price: 
   return `Anki · ${cards} — ${price}`;
 }
 
+async function fetchSessionQuestions(
+  slug: string,
+  attemptSeed: string,
+  free: boolean,
+): Promise<{ ok: true; questions: PublicMockQuestion[] } | { ok: false; message: string }> {
+  const res = await fetch(`/api/mock-exams/${slug}/session/questions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ attemptSeed, free }),
+  });
+  const data = (await res.json().catch(() => ({}))) as {
+    ok?: boolean;
+    message?: string;
+    questions?: PublicMockQuestion[];
+  };
+  if (!res.ok || !data.ok || !data.questions?.length) {
+    return { ok: false, message: data.message || "Could not load this mock session. Try starting again." };
+  }
+  return { ok: true, questions: data.questions };
+}
+
 export function MockExamClient({
   config,
-  questions,
+  hasQuestionBank,
   accessState,
   linkedCheckout,
   companionCheckouts = [],
@@ -202,6 +220,9 @@ export function MockExamClient({
   const [bankTopicLine, setBankTopicLine] = useState("");
   const [paywallPlacement, setPaywallPlacement] = useState<"landing" | "retake">("landing");
   const [pendingStartMode, setPendingStartMode] = useState<MockSessionMode | null>(null);
+  const [sessionQuestions, setSessionQuestions] = useState<PublicMockQuestion[] | null>(null);
+  const [sessionLoading, setSessionLoading] = useState(false);
+  const [sessionLoadError, setSessionLoadError] = useState<string | null>(null);
   const cta = getMockCta(accessState);
 
   const refreshPassStatus = useCallback(async () => {
@@ -302,7 +323,7 @@ export function MockExamClient({
   }, [screen]);
 
   const enterSession = useCallback(
-    (mode: MockSessionMode, source: string, free = false) => {
+    async (mode: MockSessionMode, source: string, free = false) => {
       const seed = createAttemptSeed();
       setSessionFree(free);
       setSessionMode(mode);
@@ -311,7 +332,20 @@ export function MockExamClient({
       setReport(null);
       setPaywallOpen(false);
       setPendingStartMode(null);
+      setSessionQuestions(null);
+      setSessionLoadError(null);
+      setSessionLoading(true);
       setScreen("exam");
+
+      const loaded = await fetchSessionQuestions(config.slug, seed, free);
+      setSessionLoading(false);
+      if (!loaded.ok) {
+        setSessionLoadError(loaded.message);
+        setScreen("landing");
+        return;
+      }
+      setSessionQuestions(loaded.questions);
+
       trackMockEvent({
         name: "mock_started",
         deckSlug: config.linkedDeckSlug,
@@ -334,15 +368,6 @@ export function MockExamClient({
   const freeIsShort = hasShortFreeDiagnostic(config);
   const freeConfig = useMemo(() => freeDiagnosticConfig(config), [config]);
   const sessionConfig = sessionFree ? freeConfig : config;
-
-  const shuffledQuestions = useMemo(() => {
-    if (!attemptSeed) {
-      return questions;
-    }
-
-    const sessionQuestions = selectSessionQuestions(questions, sessionConfig, attemptSeed);
-    return shuffleQuestions(sessionQuestions, attemptSeed);
-  }, [attemptSeed, sessionConfig, questions]);
 
   const startDecision =
     paywallEnabled && !pass.loaded
@@ -379,7 +404,7 @@ export function MockExamClient({
     });
 
     if (decision === "open") {
-      enterSession(mode, `mock:${config.slug}:start:${mode}`);
+      void enterSession(mode, `mock:${config.slug}:start:${mode}`);
       return;
     }
 
@@ -409,7 +434,7 @@ export function MockExamClient({
       const record: FreeAttemptRecord = { slug: config.slug, mode, at: new Date().toISOString() };
       markFreeAttemptUsed(storage, record);
       setFreeAttempt(record);
-      enterSession(mode, `mock:${config.slug}:start:${mode}:free`, true);
+      void enterSession(mode, `mock:${config.slug}:start:${mode}:free`, true);
       return;
     }
 
@@ -446,7 +471,7 @@ export function MockExamClient({
           mockSlug: config.slug,
           source: `mock:${config.slug}:pass:attempt:${mode}:left:${remaining}`,
         });
-        enterSession(mode, `mock:${config.slug}:start:${mode}:paid`);
+        void enterSession(mode, `mock:${config.slug}:start:${mode}:paid`);
         return;
       }
       if (res.status === 402) {
@@ -474,7 +499,7 @@ export function MockExamClient({
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = (event.target as Element | null)?.closest?.('a[href="#start-mock"]');
-      if (!link || screen !== "landing" || startBusy || questions.length === 0) return;
+      if (!link || screen !== "landing" || startBusy || !hasQuestionBank) return;
       event.preventDefault();
       void startMock(selectedMode, "landing");
     }
@@ -502,24 +527,31 @@ export function MockExamClient({
     scrollToTop();
   }
 
-  function completeExam(input: {
+  async function completeExam(input: {
     answers: Record<string, string>;
     elapsedSeconds: number;
     startedAt: string;
   }) {
     const completedAt = new Date().toISOString();
-    const nextReport = buildMockReport(
-      sessionConfig,
-      {
-        examSlug: config.slug,
+    const res = await fetch(`/api/mock-exams/${config.slug}/session/grade`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
         attemptSeed,
+        free: sessionFree,
         answers: input.answers,
         elapsedSeconds: input.elapsedSeconds,
         startedAt: input.startedAt,
         completedAt,
-      },
-      shuffledQuestions,
-    );
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; report?: MockReport; message?: string };
+    if (!res.ok || !data.ok || !data.report) {
+      setSessionLoadError(data.message || "Could not score this attempt. Try again.");
+      setScreen("landing");
+      return;
+    }
+    const nextReport = data.report;
 
     setReport(nextReport);
     writeBankHandoff(config.slug, {
@@ -580,14 +612,23 @@ export function MockExamClient({
   if (screen === "exam" && attemptSeed) {
     return (
       <MockFocusShell>
-        <MockRunner
-          config={sessionConfig}
-          linkedCheckout={linkedCheckout}
-          mode={sessionMode}
-          questions={shuffledQuestions}
-          onComplete={completeExam}
-          onExit={exitExam}
-        />
+        {sessionLoading || !sessionQuestions ? (
+          <p className="px-6 py-10 text-sm text-[#5f5749]" role="status">
+            {sessionLoadError ?? "Loading your session…"}
+          </p>
+        ) : (
+          <MockRunner
+            config={sessionConfig}
+            examSlug={config.slug}
+            freeSession={sessionFree}
+            attemptSeed={attemptSeed}
+            linkedCheckout={linkedCheckout}
+            mode={sessionMode}
+            questions={sessionQuestions}
+            onComplete={(input) => void completeExam(input)}
+            onExit={exitExam}
+          />
+        )}
       </MockFocusShell>
     );
   }
@@ -645,7 +686,7 @@ export function MockExamClient({
             startBusy={startBusy}
             upsell={upsell}
             bankCarousel={
-              questions.length > 0
+              hasQuestionBank
                 ? {
                     href: `/mock-exams/${config.slug}/cards`,
                     unlocked: bankUnlocked,
@@ -691,7 +732,7 @@ export function MockExamClient({
           {paywallOpen ? (
             <MockPassPaywallModal
               {...mockCheckoutLinks}
-              bankCarouselHref={questions.length > 0 ? `/mock-exams/${config.slug}/cards` : null}
+              bankCarouselHref={hasQuestionBank ? `/mock-exams/${config.slug}/cards` : null}
               bankTopicLine={report.repairPlan.map((item) => item.topicLabel).filter(Boolean).join(", ")}
               deckCardCount={linkedDeckCardCount}
               deckSlug={config.linkedDeckSlug}
@@ -896,7 +937,7 @@ export function MockExamClient({
                 >
                   {startBusy ? "Starting…" : startCtaLabel}
                 </button>
-                {questions.length > 0 ? (
+                {hasQuestionBank ? (
                   // With the paywall on, the landing hero already links the question bank; a second
                   // button here competes with Start at the moment of starting.
                   paywallEnabled ? null : (
@@ -972,7 +1013,7 @@ export function MockExamClient({
       {paywallOpen ? (
         <MockPassPaywallModal
           {...mockCheckoutLinks}
-          bankCarouselHref={questions.length > 0 ? `/mock-exams/${config.slug}/cards` : null}
+          bankCarouselHref={hasQuestionBank ? `/mock-exams/${config.slug}/cards` : null}
           bankTopicLine={bankTopicLine}
           deckCardCount={linkedDeckCardCount}
           deckOffer={null}
