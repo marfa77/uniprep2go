@@ -1,5 +1,5 @@
 /**
- * Free-text admin assistant for @mariccol_bot: Gemini + read-only tools over UniPrep2Go funnel, partners and catalog.
+ * Free-text admin assistant for @uniprep2go_bot: Gemini + read-only tools over UniPrep2Go funnel, partners and catalog.
  * Slash commands stay in src/app/api/telegram/route.ts; everything else lands here.
  */
 
@@ -331,7 +331,7 @@ function systemPrompt(settings: BotSettings): string {
   const money = hasGumroad()
     ? "Реальные оплаты — gumroad_sales (аккаунт Gumroad общий с Prep2Go и PixID: фото на паспорт PixID — это не UniPrep, отделяй их, когда считаешь выручку UniPrep2Go)."
     : "Реальных оплат Gumroad у тебя нет (кроме партнёрских колод) — о выручке говори, что её видно в Gumroad dashboard, а сам опирайся на клики gumroad_click в воронке.";
-  return `Ты — аналитик, операционный помощник и growth-маркетолог Павла, основателя UniPrep2Go (uniprep2go.study). Пишешь ему в личный админ-бот @mariccol_bot.
+  return `Ты — аналитик, операционный помощник и growth-маркетолог Павла, основателя UniPrep2Go (uniprep2go.study). Пишешь ему в личный админ-бот @uniprep2go_bot.
 
 О продукте: каталог Anki-колод и mock-экзаменов для профессиональных сертификаций и экзаменов (финансы, медицина, IT, строительство, гражданство и др.). Колоды продаются через Gumroad (часть — Lemon Squeezy / App Store). Есть партнёрская программа: авторы колод получают долю с продаж. Аналитика — собственная воронка событий в Redis (page_view → checkout_intent → gumroad_click и т. п.). Каналы: органика Google по длинному хвосту «<экзамен> practice test / anki deck», LLM-трафик, Threads, партнёры-авторы. Команда — Павел и AI-агенты Cursor. ${money}
 

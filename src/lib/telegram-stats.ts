@@ -12,36 +12,29 @@ import {
 import { detectBotBurstDay, filterBotBurstDailyCounts } from "./traffic-bot-burst";
 import { emptyThreadsMetrics, type DailyTrafficSnapshot } from "./visitor-metrics";
 
-export function shouldReturnStats(text: string) {
-  const normalized = text.trim().toLowerCase();
+const ADMIN_BOT_USERNAMES = ["mariccol_bot", "uniprep2go_bot"] as const;
 
-  return normalized === "stats" || normalized === "/stats" || normalized === "/stats@mariccol_bot";
+function isAdminCommand(text: string, command: string) {
+  const normalized = text.trim().toLowerCase();
+  const name = command.replace(/^\//, "");
+  if (normalized === name || normalized === `/${name}`) return true;
+  return ADMIN_BOT_USERNAMES.some((username) => normalized === `/${name}@${username}`);
+}
+
+export function shouldReturnStats(text: string) {
+  return isAdminCommand(text, "stats");
 }
 
 export function shouldResetStats(text: string) {
-  const normalized = text.trim().toLowerCase();
-
-  return (
-    normalized === "reset-stats" ||
-    normalized === "/reset-stats" ||
-    normalized === "/reset-stats@mariccol_bot"
-  );
+  return isAdminCommand(text, "reset-stats");
 }
 
 export function shouldResetAllStats(text: string) {
-  const normalized = text.trim().toLowerCase();
-
-  return (
-    normalized === "reset-all-stats" ||
-    normalized === "/reset-all-stats" ||
-    normalized === "/reset-all-stats@mariccol_bot"
-  );
+  return isAdminCommand(text, "reset-all-stats");
 }
 
 export function shouldSyncPrices(text: string) {
-  const normalized = text.trim().toLowerCase();
-
-  return normalized === "sync" || normalized === "/sync" || normalized === "/sync@mariccol_bot";
+  return isAdminCommand(text, "sync");
 }
 
 function formatRate(numerator: number, denominator: number) {

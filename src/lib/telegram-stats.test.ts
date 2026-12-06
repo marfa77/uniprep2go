@@ -3,6 +3,7 @@ import { emptyAggregate } from "./funnel-aggregates";
 import { emptyVisitorMetrics } from "./visitor-metrics";
 import {
   shouldResetAllStats,
+  shouldResetStats,
   shouldReturnStats,
   shouldSyncPrices,
   splitTelegramMessages,
@@ -158,6 +159,7 @@ describe("telegram stats", () => {
     expect(shouldReturnStats("stats")).toBe(true);
     expect(shouldReturnStats("/stats")).toBe(true);
     expect(shouldReturnStats("/stats@mariccol_bot")).toBe(true);
+    expect(shouldReturnStats("/stats@uniprep2go_bot")).toBe(true);
     expect(shouldReturnStats("hello")).toBe(false);
   });
 
@@ -165,12 +167,20 @@ describe("telegram stats", () => {
     expect(shouldSyncPrices("sync")).toBe(true);
     expect(shouldSyncPrices("/sync")).toBe(true);
     expect(shouldSyncPrices("/sync@mariccol_bot")).toBe(true);
+    expect(shouldSyncPrices("/sync@uniprep2go_bot")).toBe(true);
     expect(shouldSyncPrices("/stats")).toBe(false);
+  });
+
+  it("recognizes period stats reset commands", () => {
+    expect(shouldResetStats("/reset-stats@mariccol_bot")).toBe(true);
+    expect(shouldResetStats("/reset-stats@uniprep2go_bot")).toBe(true);
   });
 
   it("recognizes full stats reset commands", () => {
     expect(shouldResetAllStats("reset-all-stats")).toBe(true);
     expect(shouldResetAllStats("/reset-all-stats")).toBe(true);
+    expect(shouldResetAllStats("/reset-all-stats@mariccol_bot")).toBe(true);
+    expect(shouldResetAllStats("/reset-all-stats@uniprep2go_bot")).toBe(true);
     expect(shouldResetAllStats("/stats")).toBe(false);
     expect(toTelegramResetAllMessage()).toContain("all stats reset");
   });
