@@ -73,6 +73,7 @@ import {
 import { buildMockExamPageJsonLd } from "@/lib/mock-exams/llm";
 import { buildMockCompanionCheckouts } from "@/lib/mock-exams/mock-companion-decks";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
+import { pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-questions";
 import { getLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
 import { isMockExamRunnableFromQuestions } from "@/lib/mock-exams/question-bank";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
@@ -247,8 +248,16 @@ export default async function MockExamPage({
   const jsonLd = buildMockExamPageJsonLd(config);
   const seoCopy = buildMockSeoPageCopy(config);
   const nicheLead = getNicheGooglePageLead(config.slug);
-  const showSampleQuestions =
-    runnable && questions.length > 0 && shouldIndexMockExam(config.slug);
+  const sampleQuestions =
+    runnable && questions.length > 0 && shouldIndexMockExam(config.slug)
+      ? pickMockSampleQuestions(
+          questions,
+          5,
+          config.slug,
+          isFrExamenCiviqueMockSlug(config.slug) ? FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS : undefined,
+        )
+      : [];
+  const showSampleQuestions = sampleQuestions.length > 0;
   const linkedDeckCatalog = getCatalogDeckBySlug(config.linkedDeckSlug);
   const examFactsProfile = getExamFactsProfileForDeck(config.linkedDeckSlug);
   const mockExamVersion = buildMockExamVersionModel(config, examFactsProfile);
@@ -497,7 +506,7 @@ export default async function MockExamPage({
             packPriceLabel={packPriceLabel}
             packSavingsNote={packMeta?.savingsNote}
             companionCheckouts={companionCheckouts}
-            questions={questions}
+            hasQuestionBank={runnable && questions.length > 0}
             runnable={runnable}
           />
         ) : null}
@@ -593,7 +602,7 @@ export default async function MockExamPage({
             pinnedQuestionIds={
               isFrExamenCiviqueMockSlug(config.slug) ? FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS : undefined
             }
-            questions={questions}
+            questions={sampleQuestions}
             workedCount={
               config.slug === "cfa-level-1-readiness-check" ||
               config.slug === "cfa-level-2-readiness-check"
