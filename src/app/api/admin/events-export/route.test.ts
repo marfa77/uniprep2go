@@ -33,6 +33,28 @@ describe("GET /api/admin/events-export", () => {
     expect(response.status).toBe(401);
   });
 
+  it("rejects wrong bearer when EVENTS_EXPORT_TOKEN is set", async () => {
+    process.env.EVENTS_EXPORT_TOKEN = "export-token-secret";
+    const { GET } = await import("./route");
+    const response = await GET(
+      new Request("https://uniprep2go.study/api/admin/events-export", {
+        headers: { Authorization: "Bearer wrong-token" },
+      }),
+    );
+    expect(response.status).toBe(401);
+  });
+
+  it("rejects bearer when EVENTS_EXPORT_TOKEN is unset (fail closed)", async () => {
+    delete process.env.EVENTS_EXPORT_TOKEN;
+    const { GET } = await import("./route");
+    const response = await GET(
+      new Request("https://uniprep2go.study/api/admin/events-export", {
+        headers: { Authorization: "Bearer any-token" },
+      }),
+    );
+    expect(response.status).toBe(401);
+  });
+
   it("returns JSON when bearer token matches", async () => {
     process.env.EVENTS_EXPORT_TOKEN = "export-token-secret";
     const { GET } = await import("./route");
