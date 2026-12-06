@@ -485,9 +485,18 @@ export function applyAnkiDeckLaunch(deck: Deck): Deck {
     facts: {
       ...deck.facts,
       cards: cardLabel,
-      delivery: apkgReady
-        ? "Digital .apkg through Gumroad (instant download)"
-        : "Digital .apkg through Gumroad (download after bank QA)",
+      ...(deck.slug === "belgium-flanders-mo-anki-deck"
+        ? {
+            examYear: "Flemish inburgering — MO (course + test)",
+            delivery: apkgReady
+              ? "Digital .apkg — instant download after Stripe checkout"
+              : "Digital .apkg — download after bank QA",
+          }
+        : {
+            delivery: apkgReady
+              ? "Digital .apkg through Gumroad (instant download)"
+              : "Digital .apkg through Gumroad (download after bank QA)",
+          }),
     },
     topicCoverage: upgradeTopicCoverage(deck.topicCoverage, cardCount),
     sampleCards: buildSampleCardsFromLinkedMock(deck),

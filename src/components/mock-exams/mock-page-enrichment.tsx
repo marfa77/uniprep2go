@@ -39,8 +39,15 @@ function ExternalLink({
 }
 
 /** Breadcrumb + path context for internal linking / crawl depth. */
-export function MockExamBreadcrumb({ config }: { config: MockExamConfig }) {
+export function MockExamBreadcrumb({
+  config,
+  verticalLabelOverride,
+}: {
+  config: MockExamConfig;
+  verticalLabelOverride?: string;
+}) {
   const vertical = getVerticalDefinition(config.verticalId);
+  const verticalLabel = verticalLabelOverride ?? vertical?.label;
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-[#5f5749]">
       <Link className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline" href="/mock-exams">
@@ -49,13 +56,13 @@ export function MockExamBreadcrumb({ config }: { config: MockExamConfig }) {
       <span aria-hidden className="mx-2">
         /
       </span>
-      {vertical ? (
+      {verticalLabel ? (
         <>
           <Link
             className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
             href={`/mock-exams/v/${config.verticalId}`}
           >
-            {vertical.label}
+            {verticalLabel}
           </Link>
           <span aria-hidden className="mx-2">
             /

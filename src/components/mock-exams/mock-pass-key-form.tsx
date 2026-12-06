@@ -10,12 +10,14 @@ export function MockPassKeyForm({
   mockSlug,
   deckSlug,
   onRedeemed,
+  summaryClassName,
   useStripeCheckout: _useStripeCheckout,
 }: {
   placement: "landing" | "retake" | "start";
   mockSlug: string;
   deckSlug: string;
   onRedeemed: (remaining: number) => void;
+  summaryClassName?: string;
   useStripeCheckout: boolean;
 }) {
   const [licenseKey, setLicenseKey] = useState("");
@@ -63,7 +65,10 @@ export function MockPassKeyForm({
   }
 
   return (
-    <ActivationKeyCollapsible id={`mock-pass-key-wrap-${placement}`}>
+    <ActivationKeyCollapsible
+      id={`mock-pass-key-wrap-${placement}`}
+      summaryClassName={summaryClassName}
+    >
       <div className="space-y-2">
         <div className="flex flex-col gap-2 sm:flex-row">
           <input

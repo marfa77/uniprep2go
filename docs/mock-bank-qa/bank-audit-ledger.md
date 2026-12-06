@@ -12,6 +12,7 @@ Current per-SKU status + last-work date: `sku-status.md` (`npm run sku:status`).
 ## Done
 
 | Date | Mock slug | Deck slug | Gates | Content review | Cascade | Notes |
+| 2026-12-06 | `belgium-flanders-mo-readiness-check` | `belgium-flanders-mo-anki-deck` | — | — | `llms:export` | Google Ads purchase-path pass: NL hero line, integration labels, MO pass-rule facts, removed deck purchase floor, paywall + deck CTA fixes; SEO title/meta/H1 frozen. |
 | 2026-11-28 | — | `cfa-level-1-anki-deck` | Title test with the flag on | — | `llms:export` with `CATALOG_KEY=on` | Document title was $19 while the buy button was $23. File prices in titles, Flanders copy, ServSafe, and llms.txt follow the $23 key. Mock Pass and Bank Pass stay $19. |
 | 2026-11-28 | `cfa-level-1-readiness-check` | — | Bank Pass product live | — | Carousel formula is typeset. | Gumroad `uniprep-bank-pass` is $19. The first nine cards stay free. The key is not Mock Pass and does not download Anki. |
 | 2026-11-28 | — | `cfa-level-1-anki-deck` | Catalog key on | — | Zip paths for DELF Prim, CAT4, and the commodity pack. `llms:export` with the flag on. | One $23 Gumroad product `uniprep-deck` for every file SKU. Mock Pass stays $19. Old Gumroad products stay as they are. |

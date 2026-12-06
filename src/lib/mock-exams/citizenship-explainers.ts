@@ -596,7 +596,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     administeredBy:
       "Flanders: Agentschap Integratie & Inburgering / local inburgering partners for MO and Dutch. Naturalisation: federal / municipal pathways. Proposed national test: not a stable bookable federal MCQ yet — verify on official Belgian and Flemish pages.",
     officialFormat:
-      "No single federal Belgian citizenship MCQ in force. Live Flanders path: ~60-hour MO course under Agentschap Integratie & Inburgering, then a digital standaardtest MO of 41 multiple-choice items in max 120 minutes (11 sokkelvragen on values/norms; learner’s language, audio-supported). Combined MO result: test 60% + in-class process 40% (high bar on sokkel items; overall test ~7/10; combined-result publications also cite 70% from 2 Feb 2026 — verify reglement). Dutch NT2 A2 is a separate pillar. Proposed federal knowledge test: format unpublished. UniPrep2Go mock: independent 60/45/70 Dutch diagnostic only — not the official 41-question form.",
+      "No single federal Belgian citizenship MCQ in force. Live Flanders path: ~60-hour MO course under Agentschap Integratie & Inburgering, then a digital standaardtest MO of 41 multiple-choice items in max 120 minutes (11 sokkelvragen on values/norms). Official pass rule (test after the course): at least 70% on the whole test and at least 80% on values-and-norms questions; the final MO result counts the test 60% and class evaluation 40% (Reglement cursus en test MO, valid from 1 May 2026). Dutch NT2 A2 is a separate pillar. Proposed federal knowledge test: format unpublished. UniPrep2Go mock: independent 60-question / 45-minute Dutch diagnostic — not the official 41-question / 120-minute form.",
     whoFor:
       "Newcomers in Flanders preparing maatschappelijke oriëntatie and Dutch; applicants who wrongly expect a federal MCQ like CCSE or Life in the UK; and learners future-proofing against a proposed national test. Not legal advice and not official inburgering material.",
     howToPrepare:
@@ -641,7 +641,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "What is the official MO pass rule?",
         answer:
-          "AgII combines the standaardtest (60%) with teacher process evaluation (40%). The computer test is 41 questions / 120 minutes with 11 sokkelvragen (high bar on values items). Combined-result publications also cite 70% from 2 February 2026 — confirm the current reglement on integratie-inburgering.be before your sitting.",
+          "Official pass rule (test after the course): at least 70% on the whole test and at least 80% on values-and-norms questions; the final MO result counts the standaardtest 60% and class evaluation 40% (Reglement cursus en test MO, valid from 1 May 2026). The computer test is 41 questions / up to 120 minutes with 11 sokkelvragen. Confirm the current reglement on integratie-inburgering.be before your sitting.",
       },
       {
         question: "Is this UniPrep2Go page the official Flanders MO exam?",

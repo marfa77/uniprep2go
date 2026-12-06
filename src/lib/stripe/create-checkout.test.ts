@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { attributionStripeMetadata } from "@/lib/attribution-fields";
-import { normalizeCheckoutReturnPath } from "./create-checkout";
+import {
+  normalizeCheckoutReturnPath,
+  stripeCheckoutProductDisplayName,
+} from "./create-checkout";
 
 vi.mock("./client", () => ({
   getStripe: () => ({
@@ -16,6 +19,15 @@ vi.mock("./client", () => ({
     },
   }),
 }));
+
+describe("stripeCheckoutProductDisplayName", () => {
+  it("names Flanders MO deck and Mock Pass for ads SKUs", () => {
+    expect(stripeCheckoutProductDisplayName("mock_pass")).toContain("Flanders MO");
+    expect(stripeCheckoutProductDisplayName("deck", "belgium-flanders-mo-anki-deck")).toBe(
+      "Belgium Flanders MO — 300 Dutch Anki flashcards (.apkg)",
+    );
+  });
+});
 
 describe("normalizeCheckoutReturnPath", () => {
   it("uses single slash for default return", () => {
