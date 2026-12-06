@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Literata, Source_Sans_3 } from "next/font/google";
 import { AttributionBootstrap } from "@/components/attribution-bootstrap";
 import { CookieConsentBanner } from "@/components/cookie-consent-banner";
+import { ClarityScripts } from "@/components/clarity-scripts";
 import { GtagScripts } from "@/components/gtag-scripts";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { SiteOrganizationSchema } from "@/components/site-organization-schema";
@@ -40,6 +41,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <GtagScripts />
+        <ClarityScripts />
         <SkipToContent />
         <SiteOrganizationSchema />
         {children}
