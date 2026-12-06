@@ -5,6 +5,9 @@ describe("site config", () => {
   it("exposes legal contact and policy links", () => {
     expect(siteConfig.contactEmail).toContain("@");
     expect(siteConfig.googleAnalyticsId).toBe("G-NDF8PVD7N3");
+    expect(siteConfig.googleAdsConversionId).toBe("AW-18617395577");
+    expect(siteConfig.googleAdsPurchaseLabel).toBe("1b5aCNT4psYdEPnSu61F");
+    expect(siteConfig.googleAdsBeginCheckoutLabel).toBe("ehD5CNf4psYdEPnSu61F");
     expect(siteConfig.ahrefsAnalyticsKey).toBe("X11yI8gl/4QXmr55ol2GlA");
     expect(legalLinks.map((link) => link.href)).toEqual([
       "/about",
