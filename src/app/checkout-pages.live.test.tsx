@@ -4,6 +4,14 @@ import DeckPage from "@/app/decks/[slug]/page";
 import { BankPassWall } from "@/components/mock-exams/bank-carousel";
 import { legacyCheckoutHost } from "@/lib/test-forbidden-checkout-host";
 
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: () => undefined,
+    set: () => undefined,
+    delete: () => undefined,
+  }),
+}));
+
 vi.mock("next/image", () => ({
   default: ({ alt, src }: { alt?: string; src?: string }) => <img alt={alt ?? ""} src={src ?? ""} />,
 }));
@@ -25,6 +33,7 @@ function hrefs(html: string) {
 
 afterEach(() => {
   delete process.env.CATALOG_KEY;
+  delete process.env.PAYMENTS_PROVIDER;
 });
 
 describe("live checkout pages", () => {
@@ -56,5 +65,14 @@ describe("live checkout pages", () => {
     );
     expect(hrefs(html).some((value) => value.includes("kind=catalog_key"))).toBe(false);
     expect(html).not.toContain(legacyCheckoutHost());
+  });
+
+  it("Series 7 deck buyer CTAs do not expose crawlable GET /api/stripe/checkout hrefs", async () => {
+    process.env.PAYMENTS_PROVIDER = "stripe";
+    const html = renderToStaticMarkup(
+      await DeckPage({ params: Promise.resolve({ slug: "series-7-anki-deck" }) }),
+    );
+    expect(hrefs(html).some((value) => value.includes("/api/stripe/checkout"))).toBe(false);
+    expect(html).toContain("Get Exam Pass");
   });
 });

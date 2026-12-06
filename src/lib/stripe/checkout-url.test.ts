@@ -1,8 +1,23 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { resolveBankPassCheckoutUrl } from "./checkout-url";
+import {
+  isInternalStripeCheckoutHref,
+  normalizeInternalStripeCheckoutHref,
+  resolveBankPassCheckoutUrl,
+} from "./checkout-url";
 
 afterEach(() => {
   delete process.env.PAYMENTS_PROVIDER;
+});
+
+describe("isInternalStripeCheckoutHref", () => {
+  it("treats absolute on-site checkout URLs as internal Stripe", () => {
+    const absolute =
+      "https://uniprep2go.study/api/stripe/checkout?kind=exam_pass&deckSlug=series-7-anki-deck&examSlug=series-7-readiness-check";
+    expect(isInternalStripeCheckoutHref(absolute)).toBe(true);
+    expect(normalizeInternalStripeCheckoutHref(absolute)).toBe(
+      "/api/stripe/checkout?kind=exam_pass&deckSlug=series-7-anki-deck&examSlug=series-7-readiness-check",
+    );
+  });
 });
 
 describe("resolveBankPassCheckoutUrl", () => {
