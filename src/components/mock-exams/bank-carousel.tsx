@@ -4,8 +4,12 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
-import { BANK_PASS_PRICE_USD } from "@/lib/mock-exams/bank-pass-buyer";
-import { bankPassCheckoutButtonLabel, oneTimeLifetimeAccessNote } from "@/lib/mock-exams/checkout-cta-labels";
+import {
+  bankPassCheckoutButtonLabel,
+  formatExamPassPriceLabel,
+  oneTimeLifetimeAccessNote,
+} from "@/lib/mock-exams/checkout-cta-labels";
+import { EXAM_PASS_SCOPE_LINE } from "@/lib/mock-exams/exam-pass-buyer";
 import { notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import { ActivationKeyCollapsible } from "./activation-key-collapsible";
 import type { BankPassCheckoutLinks } from "@/lib/payments-client-checkout";
@@ -177,16 +181,14 @@ export function BankPassWall({
   const checkoutHref = bankPassCheckoutUrl;
   return (
     <section className="mt-5 rounded-3xl border border-[#1F3A5F]/20 bg-[#fffaf0] p-6 shadow-sm sm:p-8">
-      <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[#1F3A5F]">Bank Pass</p>
+      <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[#1F3A5F]">Exam Pass</p>
       <h2 className="mt-3 text-2xl font-semibold tracking-tight text-balance text-[#18140f]">
-        The rest of this bank is on Bank Pass
+        Unlock the rest of this question bank
       </h2>
       <p className="mt-3 text-sm leading-6 text-[#4f493e]">
-        One-time ${BANK_PASS_PRICE_USD} · every exam · no subscription · no account
+        {formatExamPassPriceLabel()} · lifetime · this exam only · no subscription · no account
       </p>
-      {deckForSale ? (
-        <p className="mt-2 text-sm leading-6 text-[#5f5749]">The Anki file stays a separate purchase.</p>
-      ) : null}
+      <p className="mt-2 text-sm leading-6 text-[#5f5749]">{EXAM_PASS_SCOPE_LINE}</p>
       <InternalStripeCheckoutCta
         checkoutPath={checkoutHref}
         className={`${navyBtn} mt-6 w-full`}
@@ -317,7 +319,9 @@ export function BankCarousel({
   );
 
   useEffect(() => {
-    void fetch("/api/mock-exams/bank-pass/status", { cache: "no-store" })
+    void fetch(`/api/mock-exams/bank-pass/status?examSlug=${encodeURIComponent(examSlug)}`, {
+      cache: "no-store",
+    })
       .then(async (res) => (await res.json().catch(() => ({}))) as { unlocked?: boolean })
       .then((data) => {
         if (data.unlocked) setUnlocked(true);

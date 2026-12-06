@@ -59,11 +59,15 @@ export async function POST(request: Request) {
   if (!kind) return badRequest("Missing or invalid checkout kind.");
 
   const deckSlug = typeof body.deckSlug === "string" ? body.deckSlug.trim() : undefined;
+  const examSlug = typeof body.examSlug === "string" ? body.examSlug.trim() : undefined;
   const returnPath = typeof body.returnPath === "string" ? body.returnPath.trim() : undefined;
   const customerEmail = typeof body.email === "string" ? body.email.trim() : undefined;
 
   if ((kind === "deck" || kind === "catalog_key") && !deckSlug) {
     return badRequest("deckSlug is required for deck checkout.");
+  }
+  if (kind === "exam_pass" && !examSlug && !deckSlug) {
+    return badRequest("examSlug or deckSlug is required for Exam Pass checkout.");
   }
 
   try {
@@ -75,6 +79,7 @@ export async function POST(request: Request) {
     const session = await createStripeCheckoutSession({
       kind: kind as StripeCheckoutKind,
       deckSlug,
+      examSlug,
       returnPath,
       customerEmail,
       checkoutOrigin,

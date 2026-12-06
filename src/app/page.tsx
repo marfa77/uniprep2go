@@ -72,8 +72,8 @@ const ledgerFacts = [
     body: "Decks and printable formula sheets for the topics the mock marks as weak.",
   },
   {
-    title: "Mock Pass $19 unlimited",
-    body: "The first attempt is a free 25-question diagnostic. Full mocks after that are $19, with no attempt limit.",
+    title: "Exam Pass $25 lifetime",
+    body: "The first attempt is a free 25-question diagnostic. Each exam SKU has one $25 Exam Pass for unlimited mocks, on-site flips, and the deck when included.",
   },
 ] as const;
 
@@ -226,7 +226,7 @@ export default async function HomePage() {
               </a>
             </p>
             <p className="mt-5 max-w-2xl text-sm leading-6 text-[#5f5749]">
-              The first nine question-bank cards on a practice test are free. Bank Pass is $19 for the
+              The first nine question-bank cards on a practice test are free. Exam Pass is $25 per exam for the
               rest of every exam. The Anki file is a separate purchase.
             </p>
             <p className="mt-5 text-sm text-[#5f5749]">

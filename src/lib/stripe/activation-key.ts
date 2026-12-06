@@ -3,7 +3,7 @@ import { getRedisClient } from "@/lib/redis";
 import type { StripeCheckoutKind } from "./config";
 import { readStripePurchase } from "./fulfillment-store";
 
-export type ActivationKeyPrefix = "MOCK" | "CAT" | "BANK";
+export type ActivationKeyPrefix = "MOCK" | "CAT" | "BANK" | "EXAM";
 
 type DevMem = typeof globalThis & {
   __uniprep2goStripeActivation?: Map<string, { sessionId: string; kind: StripeCheckoutKind }>;
@@ -32,7 +32,7 @@ export function formatStripeActivationKey(prefix: ActivationKeyPrefix): string {
 export async function storeStripeActivationKey(input: {
   licenseKey: string;
   sessionId: string;
-  kind: Extract<StripeCheckoutKind, "mock_pass" | "bank_pass" | "catalog_key">;
+  kind: Extract<StripeCheckoutKind, "mock_pass" | "bank_pass" | "catalog_key" | "exam_pass">;
 }): Promise<void> {
   const payload = { sessionId: input.sessionId, kind: input.kind };
   const client = getRedisClient();
@@ -67,7 +67,7 @@ export async function resolveStripeActivationKey(licenseKey: string): Promise<{
 /** True when this key belongs to a fulfilled Stripe purchase of the given kind. */
 export async function isValidStripeActivationKey(
   licenseKey: string,
-  kind: "mock_pass" | "bank_pass" | "catalog_key",
+  kind: "mock_pass" | "bank_pass" | "catalog_key" | "exam_pass",
 ): Promise<boolean> {
   const resolved = await resolveStripeActivationKey(licenseKey);
   if (!resolved || resolved.kind !== kind) return false;

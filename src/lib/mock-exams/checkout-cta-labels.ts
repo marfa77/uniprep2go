@@ -1,19 +1,25 @@
-import { BANK_PASS_PRICE_USD } from "./bank-pass-buyer";
-import { MOCK_PASS_PRICE_USD } from "./mock-pass-buyer";
+import { EXAM_PASS_CHECKOUT_BUTTON, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 
-export const mockPassCheckoutButtonLabel = `Get Mock Pass — $${MOCK_PASS_PRICE_USD} · lifetime`;
-export const bankPassCheckoutButtonLabel = `Get Bank Pass — $${BANK_PASS_PRICE_USD} · lifetime`;
+export const examPassCheckoutButtonLabel = EXAM_PASS_CHECKOUT_BUTTON;
 
-/** Primary deck buy button on money pages (Stripe catalog). */
-export function deckCheckoutButtonLabel(priceLabel: string): string {
-  const trimmed = priceLabel.trim();
-  if (!trimmed) return "Get Deck";
-  return `Get Deck — ${trimmed} · lifetime`;
+/** @deprecated Use examPassCheckoutButtonLabel */
+export const mockPassCheckoutButtonLabel = examPassCheckoutButtonLabel;
+
+/** @deprecated Use examPassCheckoutButtonLabel */
+export const bankPassCheckoutButtonLabel = examPassCheckoutButtonLabel;
+
+/** Primary buy button on money pages (Stripe Exam Pass). */
+export function deckCheckoutButtonLabel(_priceLabel?: string): string {
+  return examPassCheckoutButtonLabel;
 }
 
 /** Site chrome / header CTA when price is a compact USD string like $23. */
-export function headerDeckCtaLabel(compactPrice: string): string {
-  return `Get Deck — ${compactPrice} · lifetime`;
+export function headerDeckCtaLabel(_compactPrice?: string): string {
+  return examPassCheckoutButtonLabel;
+}
+
+export function formatExamPassPriceLabel(): string {
+  return `$${EXAM_PASS_PRICE_USD}`;
 }
 
 export const oneTimeLifetimeAccessNote = "One-time payment, lifetime access.";

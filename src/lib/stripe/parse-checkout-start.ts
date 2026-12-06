@@ -3,6 +3,7 @@ import { parseCheckoutKind } from "./fulfillment";
 export type StripeCheckoutStartParams = {
   kind: NonNullable<ReturnType<typeof parseCheckoutKind>>;
   deckSlug?: string;
+  examSlug?: string;
   returnPath?: string;
 };
 
@@ -18,13 +19,17 @@ export function parseStripeCheckoutStartPath(href: string): StripeCheckoutStartP
   if (!kind) return null;
 
   const deckSlug = params.get("deckSlug")?.trim() || undefined;
+  const examSlug = params.get("examSlug")?.trim() || undefined;
   const returnPath = params.get("returnPath")?.trim() || undefined;
 
   if ((kind === "deck" || kind === "catalog_key") && !deckSlug) {
     return null;
   }
+  if (kind === "exam_pass" && !examSlug && !deckSlug) {
+    return null;
+  }
 
-  return { kind, deckSlug, returnPath };
+  return { kind, deckSlug, examSlug, returnPath };
 }
 
 export function stripeCheckoutFallbackPath(input: StripeCheckoutStartParams): string {

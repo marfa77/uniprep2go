@@ -5,9 +5,11 @@ import type { MockAccessState, MockExamConfig, MockQuestion, MockReport } from "
 import { getMockCta } from "@/lib/mock-exams/mock-cta";
 import {
   MOCK_PASS_OFFER,
+  UNLIMITED_MOCK_PASS_ATTEMPTS,
   decideMockStart,
   isUnlimitedMockPassBalance,
 } from "@/lib/mock-exams/mock-pass-buyer";
+import { fireFreeTestStartGtag } from "@/lib/gtag";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { mockPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import { fetchClientProductAccess, notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
@@ -183,23 +185,31 @@ export function MockExamClient({
   const [startError, setStartError] = useState<string | null>(null);
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [bankUnlocked, setBankUnlocked] = useState(false);
+  const [examPassUnlocked, setExamPassUnlocked] = useState(false);
+  const [skuFullyOwned, setSkuFullyOwned] = useState(false);
   const [bankTopicLine, setBankTopicLine] = useState("");
   const [paywallPlacement, setPaywallPlacement] = useState<"landing" | "retake">("landing");
   const [pendingStartMode, setPendingStartMode] = useState<MockSessionMode | null>(null);
   const cta = getMockCta(accessState);
 
   const refreshPassStatus = useCallback(async () => {
-    const snapshot = await fetchClientProductAccess(paywallEnabled);
+    const snapshot = await fetchClientProductAccess(paywallEnabled, config.slug);
     if (paywallEnabled) {
       setPass({
         loaded: snapshot.loaded,
-        hasPass: snapshot.mockPassHasSession,
-        remaining: snapshot.mockPassRemaining,
-        granted: snapshot.mockPassGranted,
+        hasPass: snapshot.mockPassHasSession || snapshot.examPassUnlocked,
+        remaining: snapshot.examPassUnlocked
+          ? UNLIMITED_MOCK_PASS_ATTEMPTS
+          : snapshot.mockPassRemaining,
+        granted: snapshot.examPassUnlocked
+          ? UNLIMITED_MOCK_PASS_ATTEMPTS
+          : snapshot.mockPassGranted,
       });
     }
     setBankUnlocked(snapshot.bankPassUnlocked);
-  }, [paywallEnabled]);
+    setExamPassUnlocked(snapshot.examPassUnlocked);
+    setSkuFullyOwned(snapshot.skuFullyOwned);
+  }, [config.slug, paywallEnabled]);
 
   useEffect(() => {
     trackMockEvent({
@@ -295,6 +305,15 @@ export function MockExamClient({
         mockSlug: config.slug,
         source,
       });
+      if (free) {
+        trackMockEvent({
+          name: "free_test_start",
+          deckSlug: config.linkedDeckSlug,
+          mockSlug: config.slug,
+          source: `mock:${config.slug}:free_test_start`,
+        });
+        fireFreeTestStartGtag(config.slug);
+      }
     },
     [config.linkedDeckSlug, config.slug],
   );
@@ -321,6 +340,7 @@ export function MockExamClient({
           remaining: pass.remaining,
           hasPassSession: pass.hasPass,
           granted: pass.granted,
+          examPassUnlocked,
         });
   const needsPaywall = accessHydrated && pass.loaded && startDecision === "paywall";
 
@@ -342,6 +362,7 @@ export function MockExamClient({
       paywallEnabled,
       freeAttemptUsed: Boolean(recorded),
       remaining: remainingOverride ?? pass.remaining,
+      examPassUnlocked,
     });
 
     if (decision === "open") {

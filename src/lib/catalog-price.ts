@@ -78,7 +78,7 @@ export function getDeckDisplayPriceLabel(
   return formatCatalogListPrice(deck.slug, format);
 }
 
-/** One-time list price for the $19 money Anki/PDF set. Other Gumroad decks stay on the default. */
+/** One-time list price override in catalog-list-prices.json for premium finance decks. */
 export const PREMIUM_CATALOG_USD = 19;
 
 /**
@@ -98,7 +98,7 @@ export const PREMIUM_CATALOG_SLUGS = [
 ] as const;
 
 export function premiumCatalogPriceLine(): string {
-  return `${PREMIUM_CATALOG_SLUGS.length} premium products at $19 — CFA Level 1 deck and formula PDF, CFA Level 2 formula PDF, Series 7, Series 63, SIE, PTCB, Life & Health, and Property & Casualty. CFA Level 2 Anki is $29. Belgium Flanders MO Anki is $19. Other decks ${formatCatalogListPrice()}.`;
+  return `Each live exam SKU: one $25 Exam Pass (lifetime) for unlimited mocks, on-site question flips, and the Anki deck when included. CFA Level 2 Anki-only list remains $29 where no unified checkout applies. Other file SKUs from ${formatCatalogListPrice()}.`;
 }
 
 /**
@@ -141,23 +141,25 @@ function shieldPassPrices(text: string): { text: string; restore: (value: string
 }
 
 /**
- * One $23 key for every file. Runs only while CATALOG_KEY is on.
- * Sentences that name Mock Pass, Bank Pass, or unlimited attempts keep $19.
+ * One catalog-key price for every file SKU. Runs only while CATALOG_KEY is on.
+ * Sentences that name Mock Pass, Bank Pass, or unlimited attempts keep legacy copy.
  */
 export function applyCatalogKeyFilePrices(text: string): string {
   if (!text || !isCatalogKeyEnabled()) return text;
+  const keyPrice = formatCheckoutPrice(CATALOG_KEY_PRICE_USD);
   const { text: shielded, restore } = shieldPassPrices(text);
-  let out = fillProductPriceMentions(shielded, formatCheckoutPrice(CATALOG_KEY_PRICE_USD));
+  let out = fillProductPriceMentions(shielded, keyPrice);
   for (const token of ["$19", "$29", "$24", "$14", "$16", "$11", "$9"]) {
-    out = replacePriceToken(out, token, formatCheckoutPrice(CATALOG_KEY_PRICE_USD));
+    out = replacePriceToken(out, token, keyPrice);
   }
+  const key = keyPrice.replace("$", "\\$");
   out = out
-    .replace(/\$23–\$23/g, "$23")
-    .replace(/\$23 vs \$38 separate\.?/g, "the same $23 catalog key")
-    .replace(/\$23 vs \$33 separate\.?/g, "the same $23 catalog key")
+    .replace(new RegExp(`${key}–${key}`, "g"), keyPrice)
+    .replace(new RegExp(`${key} vs \\$38 separate\\.?`, "g"), `the same ${keyPrice} catalog key`)
+    .replace(new RegExp(`${key} vs \\$33 separate\\.?`, "g"), `the same ${keyPrice} catalog key`)
     .replace(
       /save versus(?: buying)?[^.]+\./gi,
-      "the same $23 catalog key downloads every Anki deck and PDF on the site.",
+      `the same ${keyPrice} catalog key downloads every Anki deck and PDF on the site.`,
     );
   return restore(out);
 }

@@ -108,6 +108,37 @@ export async function sendStripeBankPassEmail(input: {
   }
 }
 
+export async function sendStripeExamPassEmail(input: {
+  email: string;
+  sessionId: string;
+  checkoutOrigin?: string | null;
+  activationKey: string;
+  productTitle: string;
+  deckSlug: string | null;
+}): Promise<void> {
+  const site = (input.checkoutOrigin?.trim() || stripePublicSiteUrl()).replace(/\/$/, "");
+  const completePage = orderPageUrl(input.sessionId, site);
+  const deckLine = input.deckSlug
+    ? `<p>Your Anki deck download is on the order page. Deck: <a href="${site}/decks/${input.deckSlug}">${site}/decks/${input.deckSlug}</a></p>`
+  : "<p>This exam pass unlocks mocks and on-site question flips only — no Anki deck is included.</p>";
+
+  const html = `
+    <p>Your <strong>${input.productTitle}</strong> is active on UniPrep2Go.</p>
+    <p><strong>Order page</strong>: <a href="${completePage}">${completePage}</a></p>
+    <p><strong>Activation key</strong> (paste on the mock paywall or question-bank carousel): <code>${input.activationKey}</code></p>
+    ${deckLine}
+  `;
+
+  const sent = await sendHtmlEmail({
+    to: input.email,
+    subject: `Your ${input.productTitle} is ready`,
+    html,
+  });
+  if (!sent && process.env.NODE_ENV !== "production") {
+    console.info("[stripe] exam pass email skipped", completePage, input.activationKey);
+  }
+}
+
 export async function sendStripeMockPassEmail(input: {
   email: string;
   sessionId: string;

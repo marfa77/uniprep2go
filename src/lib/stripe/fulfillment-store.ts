@@ -6,6 +6,7 @@ export type StripePurchaseRecord = {
   kind: StripeCheckoutKind;
   email: string | null;
   deckSlug: string | null;
+  examSlug?: string | null;
   paymentStatus: string;
   fulfilledAt: string;
   activationKey?: string | null;

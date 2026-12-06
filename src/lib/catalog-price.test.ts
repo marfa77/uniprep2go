@@ -64,10 +64,8 @@ describe("catalog-price", () => {
     );
     expect(getCatalogListPriceUsd("belgium-flanders-mo-anki-deck")).toBe(19);
     expect(formatCatalogListPrice("belgium-flanders-mo-anki-deck")).toBe("$19");
-    expect(premiumCatalogPriceLine()).toContain("9 premium products");
-    expect(premiumCatalogPriceLine()).toContain("Belgium Flanders MO Anki is $19");
-    expect(premiumCatalogPriceLine()).toContain("CFA Level 2 Anki is $29");
-    expect(premiumCatalogPriceLine()).toContain("Other decks $9.99");
+    expect(premiumCatalogPriceLine()).toContain("$25 Exam Pass");
+    expect(premiumCatalogPriceLine()).toContain("CFA Level 2");
     expect(getCatalogListPriceUsd("cfa-level-2-anki-deck")).toBe(29);
     expect(getCatalogListPriceUsd("cfa-level-1-anki-deck")).toBe(19);
     expect(
@@ -83,29 +81,29 @@ describe("catalog-price", () => {
     expect(formatCatalogListPrice("ptcb-study-guide-2026")).toBe("$14");
   });
 
-  it("moves file prices to $23 while the catalog key is on and leaves Mock Pass at $19", () => {
+  it("moves file prices to $25 while the catalog key is on and leaves legacy pass copy", () => {
     process.env.CATALOG_KEY = "on";
     expect(withCatalogProductPrices("CFA Level 1 Anki Deck 2027 — 348 Cards, $19 | UniPrep2Go")).toBe(
-      "CFA Level 1 Anki Deck 2027 — 348 Cards, $23 | UniPrep2Go",
+      "CFA Level 1 Anki Deck 2027 — 348 Cards, $25 | UniPrep2Go",
     );
     expect(withCatalogProductPrices("then drill the $9.99 / 300-card Anki")).toBe(
-      "then drill the $23 / 300-card Anki",
+      "then drill the $25 / 300-card Anki",
     );
     expect(withCatalogProductPrices("Spent $19,200 and tins $16.80")).toBe(
       "Spent $19,200 and tins $16.80",
     );
-    expect(withCatalogProductPrices("The file is $19.")).toBe("The file is $23.");
+    expect(withCatalogProductPrices("The file is $19.")).toBe("The file is $25.");
     expect(withCatalogProductPrices("formula sheet ($19, 221 formulas)")).toBe(
-      "formula sheet ($23, 221 formulas)",
+      "formula sheet ($25, 221 formulas)",
     );
     expect(withCatalogProductPrices("Packs are $14–$29 (Pass Pack $29, guide $24)")).toBe(
-      "Packs are $23 (Pass Pack $23, guide $23)",
+      "Packs are $25 (Pass Pack $25, guide $25)",
     );
     expect(applyCatalogKeyFilePrices("Full mocks are $19 for unlimited attempts. The deck is $19.")).toBe(
-      "Full mocks are $19 for unlimited attempts. The deck is $23.",
+      "Full mocks are $19 for unlimited attempts. The deck is $25.",
     );
     expect(applyCatalogKeyFilePrices("Bank Pass is $19. The formula PDF is $19.")).toBe(
-      "Bank Pass is $19. The formula PDF is $23.",
+      "Bank Pass is $19. The formula PDF is $25.",
     );
   });
 

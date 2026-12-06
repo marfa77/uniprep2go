@@ -7,6 +7,12 @@ import { CATALOG_KEY_COOKIE, CATALOG_KEY_COOKIE_MAX_AGE } from "@/lib/catalog-ke
 import { signCatalogKeySession } from "@/lib/catalog-key-token";
 import { BANK_PASS_COOKIE, BANK_PASS_COOKIE_MAX_AGE, signBankPassSession } from "@/lib/bank-pass-token";
 import { MOCK_PASS_COOKIE, MOCK_PASS_COOKIE_MAX_AGE, signMockPassSession } from "@/lib/mock-pass-token";
+import {
+  EXAM_PASS_COOKIE,
+  EXAM_PASS_COOKIE_MAX_AGE,
+  mergeExamPassSession,
+} from "@/lib/exam-pass-token";
+import { hashExamPassKey } from "@/lib/exam-pass-store";
 import { isStripePayments } from "@/lib/payments-provider";
 import { hashMockPassKey } from "@/lib/gumroad-mock-pass-license";
 import {
@@ -80,6 +86,23 @@ export async function GET(request: Request) {
     }
   }
 
+  if (fulfilled.kind === "exam_pass" && fulfilled.examPassLicenseHash && fulfilled.examSlug) {
+    const examToken = mergeExamPassSession(
+      jar.get(EXAM_PASS_COOKIE)?.value,
+      fulfilled.examSlug,
+      fulfilled.examPassLicenseHash,
+    );
+    if (examToken) {
+      jar.set(EXAM_PASS_COOKIE, examToken, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: EXAM_PASS_COOKIE_MAX_AGE,
+      });
+    }
+  }
+
   if (fulfilled.kind === "bank_pass" && fulfilled.bankPassLicenseHash) {
     const bankToken = signBankPassSession(fulfilled.bankPassLicenseHash);
     if (bankToken) {
@@ -106,7 +129,7 @@ export async function GET(request: Request) {
     }
   }
 
-  if (fulfilled.kind === "deck" && fulfilled.deckSlug) {
+  if ((fulfilled.kind === "deck" || fulfilled.kind === "exam_pass") && fulfilled.deckSlug) {
     if (!downloadToken) {
       downloadToken = await issueStripeDownloadToken({
         sessionId,
@@ -121,9 +144,13 @@ export async function GET(request: Request) {
   const returnPath =
     typeof session.metadata?.return_path === "string" && session.metadata.return_path.startsWith("/")
       ? session.metadata.return_path
-      : fulfilled.kind === "mock_pass" || fulfilled.kind === "bank_pass"
-        ? "/mock-exams"
-        : fulfilled.deckSlug
+      : fulfilled.kind === "exam_pass"
+        ? fulfilled.examSlug
+          ? `/mock-exams/${fulfilled.examSlug}`
+          : "/mock-exams"
+        : fulfilled.kind === "mock_pass" || fulfilled.kind === "bank_pass"
+          ? "/mock-exams"
+          : fulfilled.deckSlug
           ? `/decks/${fulfilled.deckSlug}`
           : "/";
 
@@ -145,10 +172,16 @@ export async function GET(request: Request) {
     downloadToken,
     downloadPath,
     activationKey:
-      fulfilled.kind === "mock_pass" || fulfilled.kind === "bank_pass" ? fulfilled.activationKey : null,
+      fulfilled.kind === "mock_pass" ||
+      fulfilled.kind === "bank_pass" ||
+      fulfilled.kind === "exam_pass"
+        ? fulfilled.activationKey
+        : null,
     returnPath,
+    examSlug: fulfilled.examSlug,
     mockPassUnlocked: fulfilled.kind === "mock_pass",
     bankPassUnlocked: fulfilled.kind === "bank_pass",
+    examPassUnlocked: fulfilled.kind === "exam_pass",
     catalogUnlocked: fulfilled.kind === "catalog_key",
     licenseHash:
       fulfilled.kind === "mock_pass" && fulfilled.activationKey

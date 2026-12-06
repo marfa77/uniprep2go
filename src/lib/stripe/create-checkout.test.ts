@@ -21,8 +21,10 @@ vi.mock("./client", () => ({
 }));
 
 describe("stripeCheckoutProductDisplayName", () => {
-  it("names Flanders MO deck and Mock Pass for ads SKUs", () => {
-    expect(stripeCheckoutProductDisplayName("mock_pass")).toContain("Flanders MO");
+  it("names Flanders MO Exam Pass for ads SKUs", () => {
+    expect(
+      stripeCheckoutProductDisplayName("exam_pass", undefined, "belgium-flanders-mo-readiness-check"),
+    ).toContain("Flanders");
     expect(stripeCheckoutProductDisplayName("deck", "belgium-flanders-mo-anki-deck")).toBe(
       "Belgium Flanders MO — 300 Dutch Anki flashcards (.apkg)",
     );

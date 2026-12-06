@@ -47,8 +47,8 @@ describe("mock pass rules", () => {
     expect(mockPassAttemptsForQuantity(undefined)).toBe(UNLIMITED_MOCK_PASS_ATTEMPTS);
     expect(MOCK_PASS_CHECKOUT_URL).toContain("wanted=true");
     expect(MOCK_ACCESS_RULE).toMatch(/first UniPrep2Go attempt is free: a 25-question timed diagnostic/);
-    expect(MOCK_ACCESS_RULE).toMatch(/\$19/);
-    expect(MOCK_ACCESS_RULE).toMatch(/unlimited attempts/);
+    expect(MOCK_ACCESS_RULE).toMatch(/\$25/);
+    expect(MOCK_ACCESS_RULE).toMatch(/Exam Pass/);
   });
 });
 

@@ -23,8 +23,7 @@ export const CATALOG_KEY_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 /** Refunds are picked up on the next download after this age. */
 export const CATALOG_KEY_REVERIFY_SEC = 60 * 60 * 24;
 
-const PACK_PITCH =
-  "Included with the $23 catalog key, which downloads every Anki deck and PDF on the site.";
+const PACK_PITCH = `Included with the $${CATALOG_KEY_PRICE_USD} catalog key, which downloads every Anki deck and PDF on the site.`;
 
 export function catalogKeyProductId(): string {
   return process.env.GUMROAD_CATALOG_KEY_PRODUCT_ID?.trim() || CATALOG_KEY_PRODUCT_ID;

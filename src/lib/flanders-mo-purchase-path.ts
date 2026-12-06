@@ -18,7 +18,7 @@ export const FLANDERS_MO_LANGUAGE_NOTE =
   "Practice questions are in Dutch. The official MO test can be taken in a language you understand; this practice is for Dutch-language readiness.";
 
 export const FLANDERS_MO_HERO_PASS_LINE =
-  "Free: 25 questions · 19 min · topic report. Mock Pass $19 · lifetime: full 60-question 45-min mocks, unlimited attempts, answer review (works on all UniPrep2Go mocks). Unofficial.";
+  "Free: 25 questions · 19 min · topic report. Exam Pass $25 · lifetime: full 60-question 45-min mocks, on-site question flips, and the 300-card Dutch Anki deck. Unofficial.";
 
 export const FLANDERS_MO_CHECKOUT_CURRENCY_NOTE =
   "Pay in EUR or USD at checkout (Bancontact or card).";
@@ -27,7 +27,7 @@ export const FLANDERS_MO_UNOFFICIAL_NOTE =
   "Unofficial practice — not affiliated with Agentschap Integratie & Inburgering (AgII).";
 
 export const FLANDERS_MO_MOCK_PASS_INCLUDES =
-  "Mock Pass unlocks the full 60-question timed mock, unlimited retakes on this and every UniPrep2Go mock, and answer review after each attempt.";
+  "Exam Pass unlocks the full 60-question timed mock, unlimited retakes for Flanders MO, on-site question flips, and the Dutch Anki deck download.";
 
 export const FLANDERS_MO_TRUST_STRIP =
   "Unofficial practice. Our 60-question, 45-minute mock covers the themes of the AgII MO goals; it is shorter and faster than the official test (41 questions, up to 120 minutes). Questions are original UniPrep2Go study aids.";
