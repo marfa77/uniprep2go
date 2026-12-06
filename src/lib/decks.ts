@@ -1028,7 +1028,7 @@ const rawDecks: Deck[] = [
       {
         question: "Is there a free Series 63 practice test with these flashcards?",
         answer:
-          "Yes. Start with the free 25-question Series 63 diagnostic (no signup), then unlock the full 60-question timed readiness check via Mock Pass for a topic report — drill only the weak flashcard topics in this deck between sittings.",
+          "Yes. Start with the free 25-question Series 63 diagnostic (no signup), then unlock the full 60-question timed readiness check on the $25 Exam Pass for this exam for a topic report — drill only the weak flashcard topics in this deck between sittings.",
       },
       {
         question: "Who is this deck for?",
@@ -5365,7 +5365,7 @@ export const siteFaqs = [
   {
     question: "Are there free practice tests for US licensing exams?",
     answer:
-      "Yes — UniPrep2Go publishes timed practice tests with topic scoring and full answer review (free 25-question diagnostic with no signup, then $19 for unlimited attempts) for FINRA SIE / Series 7 / 63, California real estate, insurance, PTCB PTCE, NHA ExCPT, ServSafe, CFA, FRM, EPA 608, LEED, MRICS QS, and more at uniprep2go.study/mock-exams. The first diagnostic stays free; buy the linked Anki deck or PDF when you want daily remediation on the gaps the report surfaces.",
+      "Yes — UniPrep2Go publishes timed practice tests with topic scoring and full answer review (free 25-question diagnostic with no signup, then a $25 Exam Pass lifetime per exam SKU for unlimited full mocks, on-site question flips, and the linked Anki deck when included) for FINRA SIE / Series 7 / 63, California real estate, insurance, PTCB PTCE, NHA ExCPT, ServSafe, CFA, FRM, EPA 608, LEED, MRICS QS, and more at uniprep2go.study/mock-exams. The first diagnostic stays free; use Exam Pass when you want unlimited retakes for that exam, or drill weak topics with the linked Anki deck or PDF after the report.",
   },
   {
     question: "Do you cover PTCB PTCE and NHA ExCPT pharmacy technician exams?",

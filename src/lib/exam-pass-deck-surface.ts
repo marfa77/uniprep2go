@@ -79,6 +79,11 @@ export function scrubStandaloneDeckProductFraming(text: string, deckSlug?: strin
     /\bvia\s+Stripe\s+checkout\b/gi,
     "via Exam Pass checkout on uniprep2go.study",
   );
+  out = out.replace(
+    /unlock the full (\d+-question )?timed readiness check via Mock Pass/gi,
+    `unlock the full $1timed readiness check on the $${p} Exam Pass for this exam`,
+  );
+  out = out.replace(/\bvia Mock Pass\b/gi, `on the $${p} Exam Pass for this exam`);
   out = out.replace(/\blifetime \.apkg\b/gi, "lifetime Exam Pass (includes the .apkg when this exam ships one)");
   out = out.replace(
     /\b(\d[\d,]*(?:-card)?[^($\n]{0,40})\(\$(?:19|23|25)\)/gi,
