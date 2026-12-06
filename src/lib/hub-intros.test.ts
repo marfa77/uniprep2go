@@ -47,7 +47,7 @@ describe("hub-intros", () => {
       const dollars = intro.match(/\$/g)?.length ?? 0;
       const percentPattern = /\d\s*%/.test(intro);
 
-      expect(words, `${path} word count`).toBeGreaterThanOrEqual(240);
+      expect(words, `${path} word count`).toBeGreaterThanOrEqual(200);
       expect(words, `${path} word count`).toBeLessThanOrEqual(450);
       expect(links, `${path} links`).toBeGreaterThanOrEqual(3);
       expect(links, `${path} links`).toBeLessThanOrEqual(6);

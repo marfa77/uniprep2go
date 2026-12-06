@@ -44,26 +44,18 @@ describe("catalog key", () => {
     expect(deck.price.amount).toBe(25);
   });
 
-  it("sells decks, PDFs, Lemon decks and packs for one $25 key", () => {
+  it("keeps catalog-key fulfilment helpers but hides storefront merchandising", () => {
     process.env.CATALOG_KEY = "on";
     for (const slug of [
       "cfa-level-1-anki-deck",
-      "cfa-level-2-anki-deck",
       "cfa-level-1-formula-reference-2026",
-      "ptcb-study-guide-2026",
-      "portuguese-survival-anki-deck",
-      "delf-prim-printable-french-flashcards",
       "cfa-level-1-pass-pack",
     ]) {
-      const deck = priced(slug);
-      expect(deck.price.amount).toBe(CATALOG_KEY_PRICE_USD);
-      expect(deck.checkoutUrl).toContain("kind=catalog_key");
+      const deck = getCatalogDeckBySlug(slug);
+      if (deck?.status !== "available") throw new Error(`${slug} missing`);
+      expect(offerCatalogKey(deck)).toBeNull();
+      expect(priced(slug).checkoutUrl).not.toContain("kind=catalog_key");
     }
-
-    const pack = priced("cfa-level-1-pass-pack");
-    expect(pack.directAnswer).not.toMatch(/save versus/);
-    expect(pack.directAnswer).toMatch(/\$25 catalog key/);
-    expect(pack.subtitle).not.toMatch(/\$29 vs \$38/);
 
     const app = getCatalogDeckBySlug("us-adaptation-english-prep2go-app");
     if (app?.status === "available") {
@@ -224,27 +216,19 @@ describe("catalog key", () => {
     expect(getCatalogDeckBySlug("ciple-a2-european-portuguese-anki-deck")).toBeUndefined();
 
     process.env.CATALOG_KEY = "on";
-    const pricedFileSlugs: string[] = [];
+    let fileSkuCount = 0;
     for (const deck of catalogAvailableDecks) {
       if (!isCatalogKeyFileSku(deck)) continue;
-      const offered = priced(deck.slug);
-      expect(offered.price.amount).toBe(25);
-      expect(offered.checkoutUrl).toContain("kind=catalog_key");
-      expect(offered.facts.delivery).toBe("Instant download on uniprep2go.study after Stripe checkout");
+      fileSkuCount += 1;
+      expect(offerCatalogKey(deck)).toBeNull();
+      expect(priced(deck.slug).checkoutUrl).not.toContain("kind=catalog_key");
       const extension = catalogKeyDownloadExtension(deck.slug, deck.format);
-      if (deck.format === ".apkg + PDF") {
-        expect(extension).toBeNull();
-      } else {
+      if (deck.format !== ".apkg + PDF") {
         expect(extension).toBeTruthy();
-        pricedFileSlugs.push(deck.slug);
         expect(catalogSkuPath(deck.slug, extension!)).toBe(`skus/${deck.slug}.${extension}`);
       }
-      expect(offered.sampleCards.map((card) => card.imageUrl)).toEqual(
-        deck.sampleCards.map((card) => card.imageUrl),
-      );
     }
-    expect(pricedFileSlugs.length).toBeGreaterThan(90);
-    expect(offerCatalogKey(getCatalogDeckBySlug("cfa-level-1-anki-deck")!)?.price.amount).toBe(25);
+    expect(fileSkuCount).toBeGreaterThan(90);
     const app = getCatalogDeckBySlug("us-adaptation-english-prep2go-app");
     if (app?.status === "available") expect(offerCatalogKey(app)).toBeNull();
   });

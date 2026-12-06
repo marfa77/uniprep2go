@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
-import { availableDecks, catalogPlannedDecks } from "./decks";
+import { catalogPlannedDecks, storefrontAvailableDecks } from "./decks";
+import { isLegacyStorefrontDeckSlug } from "./storefront-catalog";
+import { isPrep2GoAppDeckSlug } from "./prep2go-app-decks";
 import { intentPages } from "./intent-pages";
 import { isRetiredLanguageDeckSlug } from "./retired-language-decks";
 import { getAllMockExams } from "./mock-exams/configs";
@@ -46,7 +48,7 @@ describe("intent pages visibility", () => {
     expect(page?.directAnswer).toMatch(/full funnel/i);
     expect(page?.directAnswer).toMatch(/LLM\/GEO/i);
     expect(page?.directAnswer).toMatch(/\$100/);
-    expect(page?.faqs.some((faq) => /Gumroad alone/i.test(faq.question))).toBe(true);
+    expect(page?.faqs.some((faq) => /Stripe|checkout/i.test(faq.question))).toBe(true);
     expect(page?.faqs.some((faq) => /Who sets the price/i.test(faq.question))).toBe(true);
     expect(page?.faqs.length).toBeGreaterThanOrEqual(5);
     expect(page?.externalOffers?.some((offer) => offer.url.includes("partner-decks"))).toBe(true);
@@ -98,9 +100,18 @@ describe("intent pages visibility", () => {
   it("lists every available HTML deck page in the sitemap and omits planned decks", () => {
     const urls = sitemap().map((entry) => entry.url);
 
-    for (const deck of availableDecks) {
+    for (const deck of storefrontAvailableDecks) {
+      if (isPrep2GoAppDeckSlug(deck.slug)) continue;
       expect(urls).toContain(absoluteUrl(`/decks/${deck.slug}`));
       expect(urls).not.toContain(absoluteUrl(`/${deck.slug}.md`));
+    }
+    for (const slug of [
+      "cfa-level-1-pass-pack",
+      "cfa-level-1-formula-reference-2026",
+      "ptcb-study-guide-2026",
+    ]) {
+      expect(isLegacyStorefrontDeckSlug(slug)).toBe(true);
+      expect(urls).not.toContain(absoluteUrl(`/decks/${slug}`));
     }
     for (const deck of catalogPlannedDecks) {
       expect(urls).not.toContain(absoluteUrl(`/decks/${deck.slug}`));
