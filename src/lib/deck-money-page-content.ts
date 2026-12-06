@@ -8,6 +8,10 @@ import type { Deck } from "./decks";
 import type { DeckPositioning } from "./deck-positioning";
 import { getDeckLinkedMock } from "./deck-seo";
 import { getDeckPracticeMock } from "./deck-funnel";
+import {
+  deckHasExamPassSurface,
+  scrubStandaloneDeckProductFraming,
+} from "./exam-pass-deck-surface";
 
 export const pitchOverrides: Partial<Record<string, string>> = {
   "ccht-dialysis-anki-deck":
@@ -2771,6 +2775,11 @@ Weeks 1–3: 20 new ${deck.shortName} cards per day.${mockLine}
 export function getDeckUniqueContent(deck: Deck): string | undefined {
   const raw = uniqueContentBySlug[deck.slug] ?? buildGenericUniqueContent(deck);
   if (!raw) return undefined;
-  if (isCatalogKeyEnabled()) return withCatalogProductPrices(raw, deck.slug);
-  return fillProductPriceMentions(raw, resolveDeckPriceLabel(deck));
+  let out = isCatalogKeyEnabled()
+    ? withCatalogProductPrices(raw, deck.slug)
+    : fillProductPriceMentions(raw, resolveDeckPriceLabel(deck));
+  if (deckHasExamPassSurface(deck.slug)) {
+    out = scrubStandaloneDeckProductFraming(out, deck.slug);
+  }
+  return out;
 }

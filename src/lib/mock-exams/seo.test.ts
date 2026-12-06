@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getMockExamConfig } from "./configs";
-import { buildMockExamFaqs, buildMockSeoDescription, buildMockSeoTitle, getMockSeoProfile } from "./seo";
+import {
+  buildMockAnswerBlock,
+  buildMockExamFaqs,
+  buildMockSeoDescription,
+  buildMockSeoTitle,
+  getMockSeoProfile,
+} from "./seo";
 import { fitMetaDescription } from "../seo";
 
 describe("mock exam SEO", () => {
@@ -129,6 +135,28 @@ describe("mock exam SEO", () => {
     expect(garpFaq?.answer).toContain("GARP Learning");
     expect(garpFaq?.answer).toContain("garp.org");
     expect(garpFaq?.answer).not.toMatch(/\d+-question GARP practice/);
+  });
+
+  it("uses per-exam Exam Pass $25 in generated FAQs (not Mock Pass / any mock)", () => {
+    for (const slug of [
+      "belgium-flanders-mo-readiness-check",
+      "cfa-level-1-readiness-check",
+      "osha-10-general-readiness-check",
+    ]) {
+      const config = getMockExamConfig(slug);
+      expect(config).toBeDefined();
+      const faqs = buildMockExamFaqs(config!);
+      const paid = faqs.find((faq) => /^What do I get for \$/i.test(faq.question));
+      expect(paid?.question).toContain("$25");
+      expect(paid?.answer).not.toMatch(/\$19/);
+      expect(paid?.answer).not.toMatch(/any mock/i);
+      expect(paid?.answer).toMatch(/this exam/i);
+      const free = faqs.find((faq) => /^Is there a free/i.test(faq.question));
+      expect(free?.answer).not.toMatch(/unlimited attempts on any mock/i);
+      const block = buildMockAnswerBlock(config!);
+      expect(block).not.toMatch(/\$19/);
+      expect(block).not.toMatch(/any mock/i);
+    }
   });
 
   it("exposes search-intent FAQs on the HTML page and in JSON-LD", () => {

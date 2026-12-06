@@ -1,0 +1,118 @@
+/**
+ * Buyer-facing copy when a deck is sold via Exam Pass (live linked mock), not as a standalone file SKU.
+ */
+import type { CatalogAvailableDeck } from "@/lib/decks";
+import { formatDeckContentLabel } from "@/lib/decks";
+import type { PricedDeck } from "@/lib/checkout-pricing";
+import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
+import {
+  EXAM_PASS_OFFER,
+  EXAM_PASS_PRICE_USD,
+  EXAM_PASS_PRODUCT_NAME,
+  EXAM_PASS_SCOPE_LINE,
+} from "@/lib/mock-exams/exam-pass-buyer";
+import { publicExamPassCheckoutUrl } from "@/lib/public-buy-surfaces";
+import { scrubExamPassBuyerSurface } from "@/lib/public-buy-surfaces";
+
+type DeckCopyDeck = Pick<
+  CatalogAvailableDeck,
+  "slug" | "shortName" | "title" | "format" | "facts" | "directAnswer"
+>;
+
+export function deckHasExamPassSurface(deckSlug: string): boolean {
+  return Boolean(resolveExamSkuFromDeckSlug(deckSlug));
+}
+
+export function examPassDeckCheckoutUrl(deckSlug: string): string | null {
+  return publicExamPassCheckoutUrl({ deckSlug, returnPath: `/decks/${deckSlug}` });
+}
+
+/** Meta description lead — not a standalone one-time .apkg price. */
+export function examPassDeckSnippetLead(deck: Pick<DeckCopyDeck, "slug" | "format">): string {
+  const format =
+    deck.format === "PDF" ? "PDF" : deck.format.startsWith(".") ? deck.format : ".apkg";
+  return `Exam Pass $${EXAM_PASS_PRICE_USD} lifetime for this exam (full mocks, on-site flips, and this ${format}) —`;
+}
+
+export function examPassDeckJsonLdProductName(deck: Pick<DeckCopyDeck, "shortName">): string {
+  return `${EXAM_PASS_PRODUCT_NAME} — ${deck.shortName}`;
+}
+
+export function examPassDeckJsonLdDescription(deck: DeckCopyDeck): string {
+  const content = formatDeckContentLabel(deck as CatalogAvailableDeck);
+  return (
+    `${EXAM_PASS_OFFER} for ${deck.shortName}: unlimited full-length mocks and readiness checks for this exam, ` +
+    `on-site flip mode for its question bank, and the downloadable ${content} (${deck.facts.cards} cards). ` +
+    `${EXAM_PASS_SCOPE_LINE}. Not official exam material.`
+  );
+}
+
+export function examPassDeckFactsProductName(deck: Pick<DeckCopyDeck, "shortName">): string {
+  return examPassDeckJsonLdProductName(deck);
+}
+
+/** Rewrite standalone deck/APKG purchase phrasing into Exam Pass framing. */
+export function scrubStandaloneDeckProductFraming(text: string, deckSlug?: string): string {
+  if (!text?.trim()) return text;
+  const p = String(EXAM_PASS_PRICE_USD);
+  let out = scrubExamPassBuyerSurface(text);
+
+  const passLine = `Exam Pass $${p} lifetime for this exam`;
+  const passIncludesAnki = `Exam Pass $${p} for this exam (includes the Anki deck, full mocks, and on-site flips)`;
+
+  out = out.replace(
+    /\$25\s+one-time(?:\s+ownable)?(?:\s+\.apkg)?/gi,
+    passLine,
+  );
+  out = out.replace(/\$25\s*\/\s*(\d[\d,]*)/gi, passIncludesAnki);
+  out = out.replace(
+    /\$(?:19|23|24|29)\s+one-time(?:\s+ownable)?(?:\s+(?:for both languages|\.apkg))?/gi,
+    passLine,
+  );
+  out = out.replace(/\$(?:19|23)\s*\/\s*(\d[\d,]*)/gi, passIncludesAnki);
+  out = out.replace(/\bone-time ownable \.apkg\b/gi, "included in the Exam Pass for this exam");
+  out = out.replace(
+    /\b(?:Delivered|Sold|Download)(?:ed)?\s+for\s+\$\d+(?:\.\d{2})?\s+through\s+Gumroad\b/gi,
+    `Unlocked with the $${p} Exam Pass on uniprep2go.study (Stripe checkout)`,
+  );
+  out = out.replace(
+    /\bvia\s+Stripe\s+checkout\b/gi,
+    "via Exam Pass checkout on uniprep2go.study",
+  );
+  out = out.replace(/\blifetime \.apkg\b/gi, "lifetime Exam Pass (includes the .apkg when this exam ships one)");
+  out = out.replace(
+    /\b(\d[\d,]*(?:-card)?[^($\n]{0,40})\(\$(?:19|23|25)\)/gi,
+    `$1(Exam Pass $${p})`,
+  );
+
+  if (deckSlug && deckHasExamPassSurface(deckSlug)) {
+    out = out.replace(
+      new RegExp(`\\$${p}\\s+one-time`, "gi"),
+      `Exam Pass $${p} lifetime for this exam`,
+    );
+  }
+
+  return out;
+}
+
+export function applyExamPassDeckBuyerCopy(deck: PricedDeck): PricedDeck {
+  if (!deckHasExamPassSurface(deck.slug)) return deck;
+
+  const checkout = examPassDeckCheckoutUrl(deck.slug);
+  const directAnswer = scrubStandaloneDeckProductFraming(deck.directAnswer, deck.slug);
+  const delivery = scrubStandaloneDeckProductFraming(deck.facts.delivery ?? "", deck.slug);
+
+  return {
+    ...deck,
+    ...(checkout ? { checkoutUrl: checkout } : {}),
+    directAnswer,
+    facts: {
+      ...deck.facts,
+      delivery: delivery || deck.facts.delivery,
+    },
+    faqs: deck.faqs.map((faq) => ({
+      ...faq,
+      answer: scrubStandaloneDeckProductFraming(faq.answer, deck.slug),
+    })),
+  };
+}

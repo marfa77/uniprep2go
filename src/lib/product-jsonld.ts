@@ -1,6 +1,12 @@
 import type { AvailableDeck } from "./decks";
 import { categoryLabels, type DeckCategory } from "./decks";
 import { buildMergedDeckFaqs } from "./deck-faq";
+import {
+  deckHasExamPassSurface,
+  examPassDeckCheckoutUrl,
+  examPassDeckJsonLdDescription,
+  examPassDeckJsonLdProductName,
+} from "./exam-pass-deck-surface";
 import { absoluteUrl, siteConfig } from "./site";
 
 const EDUCATION_QA_DISALLOWED_SCRIPTS =
@@ -144,7 +150,14 @@ export function buildProductOffer(deck: ProductOfferInput) {
 }
 
 export function buildProductJsonLd(deck: AvailableDeck) {
-  const offer = buildProductOffer(deck);
+  const examPass = deckHasExamPassSurface(deck.slug);
+  const offerInput: ProductOfferInput = examPass
+    ? {
+        ...deck,
+        checkoutUrl: examPassDeckCheckoutUrl(deck.slug) ?? deck.checkoutUrl,
+      }
+    : deck;
+  const offer = buildProductOffer(offerInput);
   const image = getProductImages(deck);
 
   if (!offer || image.length === 0) {
@@ -152,12 +165,14 @@ export function buildProductJsonLd(deck: AvailableDeck) {
   }
 
   const today = new Date().toISOString().slice(0, 10);
+  const productName = examPass ? examPassDeckJsonLdProductName(deck) : deck.title;
+  const productDescription = examPass ? examPassDeckJsonLdDescription(deck) : deck.directAnswer;
 
   return {
     "@type": "Product" as const,
     "@id": `${siteConfig.url}/decks/${deck.slug}#product`,
-    name: deck.title,
-    description: deck.directAnswer,
+    name: productName,
+    description: productDescription,
     url: absoluteUrl(`/decks/${deck.slug}`),
     image,
     brand: {
@@ -182,8 +197,10 @@ export function buildDeckPageJsonLd(deck: AvailableDeck) {
       {
         "@type": "WebPage" as const,
         "@id": `${deckUrl}#webpage`,
-        name: deck.title,
-        description: deck.directAnswer,
+        name: deckHasExamPassSurface(deck.slug) ? examPassDeckJsonLdProductName(deck) : deck.title,
+        description: deckHasExamPassSurface(deck.slug)
+          ? examPassDeckJsonLdDescription(deck)
+          : deck.directAnswer,
         url: deckUrl,
         dateModified: product?.dateModified,
         isPartOf: {

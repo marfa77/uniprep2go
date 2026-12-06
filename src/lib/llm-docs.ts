@@ -15,7 +15,12 @@ import { getIntentPageDecks, intentPages, type IntentPage } from "./intent-pages
 import { getAllMockExams } from "./mock-exams/configs";
 import { freeVersionLine } from "./mock-exams/free-diagnostic";
 import { mockFreeAccessNotice } from "./mock-exams/pricing";
-import { EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD } from "./mock-exams/exam-pass-buyer";
+import {
+  EXAM_PASS_OFFER,
+  EXAM_PASS_PRICE_USD,
+  EXAM_PASS_PRODUCT_NAME,
+  EXAM_PASS_SCOPE_LINE,
+} from "./mock-exams/exam-pass-buyer";
 import { MOCK_PASS_NAME, MOCK_PASS_OFFER } from "./mock-exams/mock-pass-buyer";
 import { publicExamPassScopeLine } from "./public-buy-surfaces";
 import {
@@ -46,6 +51,15 @@ import {
 } from "./exam-llm-layer";
 import { llmMarkdownLink, llmUtmUrl } from "./llm-meta";
 import { getDeckPracticeMock } from "./deck-funnel";
+import {
+  examPassDeckCheckoutUrl,
+  examPassDeckFactsProductName,
+  scrubStandaloneDeckProductFraming,
+} from "./exam-pass-deck-surface";
+import { resolveExamSkuFromDeckSlug } from "./exam-sku";
+import { buildMockExamFacts } from "./mock-exams/llm";
+import type { MockExamConfig } from "./mock-exams/types";
+import { publicExamPassCheckoutUrl } from "./public-buy-surfaces";
 
 const snippetSignals = [
   "2026 exam-prep positioning where applicable",
@@ -140,12 +154,34 @@ function linkedReadinessCheckUrl(deck: PricedDeck | CatalogAvailableDeck) {
 
 export function buildDeckFacts(deck: PricedDeck) {
   const linkedMock = getDeckPracticeMock(deck.slug);
+  const examSku = resolveExamSkuFromDeckSlug(deck.slug);
   const examProfile = getExamFactsProfileForDeck(deck.slug);
   const examLayer = examProfile ? buildExamFactsJson(examProfile) : null;
+  const examPassCheckout =
+    examPassDeckCheckoutUrl(deck.slug) ??
+    (examSku?.examSlug
+      ? publicExamPassCheckoutUrl({ examSlug: examSku.examSlug, returnPath: `/decks/${deck.slug}` })
+      : null);
+  const directAnswer = scrubStandaloneDeckProductFraming(
+    scrubLegacyBuyCopy(deck.directAnswer),
+    deck.slug,
+  );
 
   return {
-    product: deck.title,
+    product: examSku ? examPassDeckFactsProductName(deck) : deck.title,
     slug: deck.slug,
+    ...(examSku
+      ? {
+          type: "exam_pass_sku" as const,
+          exam_slug: examSku.examSlug,
+          exam_pass: {
+            name: EXAM_PASS_PRODUCT_NAME,
+            price_usd: EXAM_PASS_PRICE_USD,
+            scope: EXAM_PASS_SCOPE_LINE,
+            checkout_url: examPassCheckout,
+          },
+        }
+      : {}),
     citable_exam_layer: examLayer !== null,
     ...(examLayer ?? {}),
     category: deck.category,
@@ -176,10 +212,12 @@ export function buildDeckFacts(deck: PricedDeck) {
           url: absoluteUrl(`/mock-exams/${linkedMock.slug}`),
         }
       : null,
-    direct_answer: scrubLegacyBuyCopy(deck.directAnswer),
-    checkout_url: deck.checkoutUrl.startsWith("/")
-      ? absoluteUrl(deck.checkoutUrl)
-      : deck.checkoutUrl,
+    direct_answer: directAnswer,
+    checkout_url: examPassCheckout
+      ? examPassCheckout
+      : deck.checkoutUrl.startsWith("/")
+        ? absoluteUrl(deck.checkoutUrl)
+        : deck.checkoutUrl,
     product_page: absoluteUrl(`/decks/${deck.slug}`),
     facts_json: absoluteUrl(`/api/facts/${deck.slug}`),
     markdown: absoluteUrl(`/${deck.slug}.md`),
@@ -194,6 +232,39 @@ export function buildDeckFacts(deck: PricedDeck) {
     disclaimer: categoryDisclaimer(deck),
     not_official_exam_material: true,
     last_updated: deck.lastUpdated,
+  };
+}
+
+/** `/api/facts/{mock-slug}` — same Exam Pass truth as deck facts for the linked SKU. */
+export function buildMockExamSkuFacts(config: MockExamConfig) {
+  const mockFacts = buildMockExamFacts(config);
+  const examPassCheckout =
+    publicExamPassCheckoutUrl({
+      examSlug: config.slug,
+      returnPath: `/mock-exams/${config.slug}`,
+    }) ?? mockFacts.mock_pass.checkout_url;
+
+  return {
+    ...mockFacts,
+    product: `${EXAM_PASS_PRODUCT_NAME} — ${config.shortTitle}`,
+    type: "exam_pass_sku",
+    exam_slug: config.slug,
+    price_usd: EXAM_PASS_PRICE_USD,
+    price_currency: "USD",
+    exam_pass: {
+      ...mockFacts.mock_pass,
+      checkout_url: examPassCheckout,
+    },
+    checkout_url: examPassCheckout,
+    pricing_note: scrubStandaloneDeckProductFraming(mockFacts.pricing_note ?? "", config.linkedDeckSlug),
+    description: scrubStandaloneDeckProductFraming(mockFacts.description, config.linkedDeckSlug),
+    facts_json: absoluteUrl(`/api/facts/${config.slug}`),
+    mock_facts_json: absoluteUrl(`/api/mock-exams/${config.slug}`),
+    linked_deck_facts_json: absoluteUrl(`/api/facts/${config.linkedDeckSlug}`),
+    direct_answer: scrubStandaloneDeckProductFraming(
+      `${EXAM_PASS_PRODUCT_NAME} for ${config.shortTitle}: ${EXAM_PASS_SCOPE_LINE}`,
+      config.linkedDeckSlug,
+    ),
   };
 }
 
@@ -220,7 +291,8 @@ export function buildCatalogFacts(decks: PricedDeck[]) {
         title: mock.title,
         question_count: mock.questionCount,
         landing_page: absoluteUrl(`/mock-exams/${mock.slug}`),
-        facts_json: absoluteUrl(`/api/mock-exams/${mock.slug}`),
+        facts_json: absoluteUrl(`/api/facts/${mock.slug}`),
+        mock_exam_facts_json: absoluteUrl(`/api/mock-exams/${mock.slug}`),
         linked_deck_slug: mock.linkedDeckSlug,
       })),
     },

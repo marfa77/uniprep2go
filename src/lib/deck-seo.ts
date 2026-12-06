@@ -14,6 +14,12 @@ import { getAllMockExams } from "./mock-exams/configs";
 import { buildMockSeoTitle } from "./mock-exams/seo";
 import type { MockExamConfig } from "./mock-exams/types";
 import { fitMetaDescription, fitSeoTitle, SEO_META_DESCRIPTION_MAX, SEO_TITLE_MAX } from "./seo";
+import {
+  deckHasExamPassSurface,
+  examPassDeckSnippetLead,
+  scrubStandaloneDeckProductFraming,
+} from "./exam-pass-deck-surface";
+import { scrubExamPassBuyerSurface } from "./public-buy-surfaces";
 import { absoluteUrl, siteConfig } from "./site";
 
 /** Available or planned catalog deck — SEO helpers only need shared BaseDeck fields. */
@@ -531,7 +537,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Belgium Flanders MO — 300 Dutch Civics Flashcards",
     studyLabel: "Flanders MO Anki",
     description:
-      "Flanders maatschappelijke oriëntatie Anki: 300 Dutch cards with a teaching line on every card, AgII pathway honesty (official standaardtest 41Q / 120 min), plus a 60-question Dutch diagnostic (free 25-question version) from a 300-question bank. $19 one-time .apkg — not NT2 language vocab, not AgII material.",
+      "Flanders maatschappelijke oriëntatie Anki: 300 Dutch cards with a teaching line on every card, AgII pathway honesty (official standaardtest 41Q / 120 min), plus a 60-question Dutch diagnostic (free 25-question version) from a 300-question bank. Exam Pass $25 lifetime for this exam includes the deck, mocks, and on-site flips — not NT2 language vocab, not AgII material.",
     keywords: [
       "flanders mo anki",
       "maatschappelijke orientatie flashcards",
@@ -1359,15 +1365,17 @@ function deckMetaHasPriceInLead(title: string, description: string): boolean {
 
 function withDeckSnippetPrice(deck: SeoDeck, description: string): string {
   const profile = getDeckSeoProfile(deck);
-  let out = description;
-  if (!deckMetaHasPriceInLead(profile.title, description)) {
+  let out = scrubStandaloneDeckProductFraming(description, deck.slug);
+  if (!deckMetaHasPriceInLead(profile.title, out)) {
     const format = deck.format === "PDF" ? "PDF" : "apkg";
-    if (getCatalogListPriceUsd(deck.slug, format) > 0) {
+    if (deckHasExamPassSurface(deck.slug)) {
+      out = `${examPassDeckSnippetLead(deck)} ${out}`;
+    } else if (getCatalogListPriceUsd(deck.slug, format) > 0) {
       const priceLabel = getDeckDisplayPriceLabel(deck, format);
-      out = `${priceLabel} one-time — ${description}`;
+      out = `${priceLabel} one-time — ${out}`;
     }
   }
-  return withCatalogProductPrices(out, deck.slug);
+  return scrubExamPassBuyerSurface(withCatalogProductPrices(out, deck.slug));
 }
 
 export function buildDeckSeoDescription(deck: SeoDeck) {
@@ -1419,7 +1427,7 @@ export function buildDeckSearchFaqs(deck: SeoDeck) {
     faqs.push({
       question: "Where does the free PTCB mock fit with this outline guide?",
       answer:
-        "Take the free 25-question PTCB diagnostic (or full 90Q on Mock Pass) at /mock-exams/ptcb-pharmacy-technician-mock for timed domain readiness first. This PDF’s 80-question exam is for outline reading; the separate 300-card Anki (or $24 Pass Pack with both) is for weak-topic remediation.",
+        "Take the free 25-question PTCB diagnostic (or the full 90Q session on the PTCB Exam Pass) at /mock-exams/ptcb-pharmacy-technician-mock for timed domain readiness first. This PDF’s 80-question exam is for outline reading; the separate 300-card Anki (or $24 Pass Pack with both) is for weak-topic remediation.",
     });
     faqs.push({
       question: "What is the PTCB outline 2026 / January PTCE blueprint?",
