@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { FunnelTracker, TrackedCheckoutLink } from "@/components/funnel-tracker";
 import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
@@ -24,6 +23,7 @@ import { DeckPositioningSection } from "@/components/decks/deck-positioning-sect
 import { DeckPassPackUpgradeSection } from "@/components/decks/deck-pass-pack-upgrade-section";
 import { isLegacyStorefrontDeckSlug } from "@/lib/storefront-catalog";
 import { DeckHowItWorks } from "@/components/decks/deck-how-it-works";
+import { DeckSampleCard } from "@/components/decks/deck-sample-card";
 import { DeckFinalCta } from "@/components/decks/deck-final-cta";
 import { DeckRelatedDecks } from "@/components/decks/deck-related-decks";
 import { DeckSeoSections } from "@/components/decks/deck-seo-sections";
@@ -533,89 +533,29 @@ export default async function DeckPage({
               </p>
             ) : null}
             <div className="mt-5 space-y-6">
-              {deck.sampleCards.map((card) => (
-                <article
-                  className={
-                    deck.format === "PDF"
-                      ? "overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]"
-                      : `overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]${card.imageUrl ? " sm:grid sm:grid-cols-[220px_1fr]" : ""}`
-                  }
+              {deck.sampleCards.slice(0, 1).map((card) => (
+                <DeckSampleCard
+                  card={card}
+                  format={deck.format}
                   key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
-                >
-                  {deck.format === "PDF" ? (
-                    <div className="border-b border-[#18140f]/10 p-5 sm:p-6">
-                      <h3 className="text-xl font-semibold leading-tight">{card.question}</h3>
-                      <p className="mt-3 max-w-2xl text-sm leading-7 text-[#5f5749]">{card.answer}</p>
-                    </div>
-                  ) : null}
-                  {card.imageUrl ? (
-                    <div
-                      className={
-                        deck.format === "PDF"
-                          ? "flex max-h-[700px] items-start justify-center overflow-hidden bg-[#f6efe8] p-3 sm:p-5"
-                          : "flex items-start justify-center bg-[#f6efe8] p-3 sm:p-4"
-                      }
-                    >
-                      {deck.format === "PDF" ? (
-                        <Image
-                          alt={`PDF preview: ${card.question}`}
-                          className="h-auto w-full rounded-2xl"
-                          height={1780}
-                          sizes="(max-width: 1024px) 100vw, 896px"
-                          src={card.imageUrl}
-                          width={2200}
-                        />
-                      ) : (
-                        <img
-                          alt={`Sample Anki card: ${card.question}`}
-                          className="h-auto max-h-80 w-auto max-w-full rounded-xl object-contain sm:max-h-96"
-                          decoding="async"
-                          loading="lazy"
-                          src={card.imageUrl}
-                        />
-                      )}
-                    </div>
-                  ) : (
-                    <div className="flex min-h-48 items-center justify-center bg-gradient-to-br from-[#f4dccf] via-[#fff8f0] to-[#f6efe8] px-6 py-10 text-center">
-                      <p className="text-2xl font-semibold text-[#18140f]">{card.question}</p>
-                    </div>
-                  )}
-                  {deck.format !== "PDF" ? (
-                    <div className="space-y-4 p-5">
-                      <p className="text-xs uppercase tracking-[0.14em] text-muted">Front</p>
-                      <h3 className="text-lg">{card.question}</h3>
-                      <p className="text-xs uppercase tracking-[0.14em] text-muted">Back</p>
-                      <p className="text-sm leading-7 text-muted">{card.answer}</p>
-                      {card.audioUrl ? (
-                        <audio controls preload="metadata" src={card.audioUrl} className="mt-4 h-10 w-full">
-                          Your browser does not support the audio element.
-                        </audio>
-                      ) : null}
-                      {card.audioUrlEs ? (
-                        <div className="mt-4 space-y-2">
-                          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#8a7d68]">
-                            Spanish audio
-                          </p>
-                          <audio controls preload="metadata" src={card.audioUrlEs} className="h-10 w-full">
-                            Your browser does not support the audio element.
-                          </audio>
-                        </div>
-                      ) : null}
-                      {card.audioUrlIt ? (
-                        <div className="mt-4 space-y-2">
-                          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#8a7d68]">
-                            Italian audio
-                          </p>
-                          <audio controls preload="metadata" src={card.audioUrlIt} className="h-10 w-full">
-                            Your browser does not support the audio element.
-                          </audio>
-                        </div>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </article>
+                />
               ))}
             </div>
+            {deck.sampleCards.length > 1 ? (
+              <CollapsibleDetails
+                summary={`Show ${deck.sampleCards.length - 1} more ${deck.format === "PDF" ? "PDF previews" : "sample cards"}`}
+              >
+                <div className="space-y-6">
+                  {deck.sampleCards.slice(1).map((card) => (
+                    <DeckSampleCard
+                      card={card}
+                      format={deck.format}
+                      key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
+                    />
+                  ))}
+                </div>
+              </CollapsibleDetails>
+            ) : null}
           </section>
         ) : null}
 
