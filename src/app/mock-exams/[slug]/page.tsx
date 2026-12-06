@@ -183,6 +183,7 @@ export async function generateMetadata({
         imageAlt: seoTitle,
         imageWidth: 1200,
         imageHeight: 630,
+        ...(isFrExamenCiviqueMockSlug(config.slug) ? { locale: "fr_FR" } : {}),
       }),
     }),
     {

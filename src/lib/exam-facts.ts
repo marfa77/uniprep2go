@@ -648,13 +648,19 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
     ],
     domain_weights: [
-      { domain: "Principes et valeurs de la République", weight: "Programme naturalisation (4 domaines)" },
-      { domain: "Système institutionnel et politique", weight: "Programme naturalisation" },
-      { domain: "Droits et devoirs — vie en France", weight: "Programme naturalisation" },
-      { domain: "Histoire, géographie et culture", weight: "Programme naturalisation" },
       {
-        domain: "Vivre dans la société française",
-        weight: "Thème titre de séjour (5 thèmes listés sur F39530)",
+        domain: "Naturalisation par décret (4 domaines — F39426)",
+        weight:
+          "1) Grands repères histoire · 2) Principes, symboles et institutions · 3) Exercice de la citoyenneté · 4) France en Europe et dans le monde",
+      },
+      {
+        domain: "Première carte pluriannuelle / de résident (5 thèmes — F39530)",
+        weight:
+          "Principes et valeurs · Droits et devoirs · Histoire, géo et culture · Système institutionnel · Vivre dans la société française",
+      },
+      {
+        domain: "Format d'épreuve (les deux parcours)",
+        weight: "40 QCM · 45 min max · 32 bonnes réponses (80 %)",
       },
     ],
     high_yield_facts: [

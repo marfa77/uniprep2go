@@ -10,6 +10,7 @@ type SocialMetadataInput = {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  locale?: string;
 };
 
 export function buildSocialMetadata(
@@ -34,6 +35,7 @@ export function buildSocialMetadata(
       title: input.title,
       description: input.description,
       url: input.path,
+      ...(input.locale ? { locale: input.locale } : {}),
       images: image ? [image] : undefined,
     },
     twitter: {

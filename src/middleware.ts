@@ -6,6 +6,7 @@ import {
   FUNNEL_INCLUDE_QUERY,
 } from "./lib/funnel-exclude";
 import { STRIPE_API_X_ROBOTS } from "./lib/stripe/api-robots";
+import { htmlLangForPathname } from "./lib/html-lang";
 import { siteConfig } from "./lib/site";
 
 const EXCLUDE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365 * 5;
@@ -22,6 +23,8 @@ export function middleware(request: NextRequest) {
 
   const search = request.nextUrl.search;
   const response = NextResponse.next();
+
+  response.headers.set("x-html-lang", htmlLangForPathname(request.nextUrl.pathname));
 
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set("X-Content-Type-Options", "nosniff");

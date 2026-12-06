@@ -79,6 +79,38 @@ describe("question-bank-ops", () => {
     );
   });
 
+  it("falls back to git JSON when the live ops bank fails validation", async () => {
+    process.env.PREP2GO_SUPABASE_URL = "https://example.supabase.co";
+    process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY = "test-service-role";
+    const slug = "naturalisation-francaise-readiness-check";
+    const staleRow = {
+      id: `${slug}-institutions-001`,
+      examSlug: slug,
+      topicId: "institutions",
+      prompt: "Stale ops row?",
+      options: [
+        { id: "a", text: "A" },
+        { id: "b", text: "B" },
+      ],
+      correctOptionId: "a",
+      explanation: "Stale.",
+      distractorExplanations: {},
+      difficulty: "medium",
+      sourceNote: "ops-stale",
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () => JSON.stringify(Array.from({ length: 60 }, (_, i) => ({ ...staleRow, id: `${staleRow.id}-${i}` }))),
+      }),
+    );
+
+    const questions = await getLiveQuestionBank(slug);
+    expect(questions.length).toBeGreaterThan(150);
+    expect(questions.some((q) => q.topicId === "systeme-institutionnel")).toBe(true);
+  });
+
   it("falls back to git JSON when the live ops bank is not ready", async () => {
     process.env.PREP2GO_SUPABASE_URL = "https://example.supabase.co";
     process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY = "test-service-role";

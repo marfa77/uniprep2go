@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
-import { examPassCheckoutButtonLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
 import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import type { ResultUpsell } from "@/lib/mock-exams/result-upsell";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
@@ -85,13 +85,13 @@ export function MockResultUpsell({
             className={className}
             onActivate={onActivate}
           >
-            {examPassCheckoutButtonLabel}
+            {examPassCheckoutButtonLabelForMock(mockSlug)}
           </InternalStripeCheckoutCta>
         );
       }
       return (
         <a className={className} href={mockPassCheckoutUrl} onClick={onActivate} rel="noopener" target="_blank">
-          {examPassCheckoutButtonLabel}
+          {examPassCheckoutButtonLabelForMock(mockSlug)}
         </a>
       );
     }

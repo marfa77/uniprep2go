@@ -34,6 +34,19 @@ export const FR_EXAMEN_CIVIQUE_TRUST_STRIP =
 
 export const FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON = `Exam Pass — ${EXAM_PASS_PRICE_USD} $ à vie`;
 
+export const FR_EXAMEN_CIVIQUE_EXAM_CYCLE =
+  "Examen civique 2026 — format officiel 40 QCM / 45 min / 32 bonnes réponses";
+
+/** Replace Stripe branding in French buyer/LLM copy. */
+export function scrubFrExamenCiviquePublicCopy(text: string): string {
+  if (!text?.trim()) return text;
+  return text
+    .replace(/Stripe checkout on uniprep2go\.study/gi, "paiement sécurisé sur uniprep2go.study")
+    .replace(/\bStripe checkout\b/gi, "paiement sécurisé")
+    .replace(/\bvia Stripe\b/gi, "via paiement sécurisé")
+    .replace(/\bStripe\b/g, "paiement sécurisé");
+}
+
 export const FR_EXAMEN_CIVIQUE_HEADER_CTA = "Test gratuit";
 
 export const FR_EXAMEN_CIVIQUE_START_DIAGNOSTIC = "Commencer le test gratuit (25 questions)";
