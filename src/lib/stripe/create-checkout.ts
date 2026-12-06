@@ -1,6 +1,12 @@
 import type Stripe from "stripe";
 import { getStripe } from "./client";
-import { stripePriceIdForKind, stripeUnitAmountCents, type StripeCheckoutKind } from "./config";
+import {
+  STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE,
+  stripePriceIdForKind,
+  stripeUnitAmountCents,
+  type StripeCheckoutKind,
+} from "./config";
+import type { ExamSku } from "@/lib/exam-sku";
 import { formatDeckCardCountLabel } from "@/lib/deck-card-count";
 import { resolveExamSkuFromDeckSlug, resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
 import { isFlandersMoDeckSlug } from "@/lib/flanders-mo-purchase-path";
@@ -11,6 +17,39 @@ import {
   stripeCheckoutIdempotencyKey,
 } from "./idempotency";
 
+function resolveExamSkuForCheckout(deckSlug?: string, examSlug?: string): ExamSku | null {
+  return (
+    (examSlug ? resolveExamSkuFromMockSlug(examSlug) : null) ??
+    (deckSlug ? resolveExamSkuFromDeckSlug(deckSlug) : null)
+  );
+}
+
+/** Stripe Checkout line item title for Exam Pass (inline price_data). */
+export function stripeExamPassLineItemName(deckSlug?: string, examSlug?: string): string {
+  const sku = resolveExamSkuForCheckout(deckSlug, examSlug);
+  const short =
+    sku?.productTitle.replace(/\s+Exam Pass$/i, "").trim() ||
+    sku?.productTitle.trim() ||
+    "This exam";
+  return `Exam Pass — ${short} (lifetime)`;
+}
+
+/** Stripe Checkout line item description for Exam Pass (inline price_data). */
+export function stripeExamPassLineItemDescription(deckSlug?: string, examSlug?: string): string {
+  const sku = resolveExamSkuForCheckout(deckSlug, examSlug);
+  const parts = [
+    "Lifetime access for this exam on uniprep2go.study:",
+    "unlimited full-length timed mocks and readiness checks,",
+    "on-site question-bank flip mode,",
+  ];
+  if (sku?.hasDeck) {
+    parts.push("downloadable Anki deck (.apkg) when included for this SKU.");
+  } else {
+    parts.push("mock and flip access (no separate deck file on this SKU).");
+  }
+  return parts.join(" ");
+}
+
 /** Display name on Checkout line items when `price_data` is used (dev / missing Price IDs). */
 export function stripeCheckoutProductDisplayName(
   kind: StripeCheckoutKind,
@@ -18,10 +57,7 @@ export function stripeCheckoutProductDisplayName(
   examSlug?: string,
 ): string {
   if (kind === "exam_pass") {
-    const sku =
-      (examSlug ? resolveExamSkuFromMockSlug(examSlug) : null) ??
-      (deckSlug ? resolveExamSkuFromDeckSlug(deckSlug) : null);
-    return sku?.productTitle ?? "UniPrep2Go Exam Pass";
+    return stripeExamPassLineItemName(deckSlug, examSlug);
   }
   if (kind === "mock_pass") {
     return "UniPrep2Go Mock Pass — unlimited full-length mocks (legacy)";
@@ -37,6 +73,24 @@ export function stripeCheckoutProductDisplayName(
     return `Belgium Flanders MO — ${cards} flashcards (.apkg)`;
   }
   return `UniPrep2Go deck: ${deckSlug ?? "download"}`;
+}
+
+function stripeInlinePriceProductData(input: {
+  kind: StripeCheckoutKind;
+  deckSlug?: string;
+  examSlug?: string;
+}): Stripe.Checkout.SessionCreateParams.LineItem.PriceData.ProductData {
+  if (input.kind === "exam_pass") {
+    return {
+      name: stripeExamPassLineItemName(input.deckSlug, input.examSlug),
+      description: stripeExamPassLineItemDescription(input.deckSlug, input.examSlug),
+      tax_code: STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE,
+    };
+  }
+  return {
+    name: stripeCheckoutProductDisplayName(input.kind, input.deckSlug, input.examSlug),
+    tax_code: STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE,
+  };
 }
 
 /** Avoid `//` when returnPath is missing (was `/${"/"}`). */
@@ -75,9 +129,11 @@ export function buildStripeCheckoutSessionParams(input: {
           price_data: {
             currency: "usd",
             unit_amount: stripeUnitAmountCents(input.kind),
-            product_data: {
-              name: stripeCheckoutProductDisplayName(input.kind, input.deckSlug, input.examSlug),
-            },
+            product_data: stripeInlinePriceProductData({
+              kind: input.kind,
+              deckSlug: input.deckSlug,
+              examSlug: input.examSlug,
+            }),
           },
           quantity: 1,
         },
