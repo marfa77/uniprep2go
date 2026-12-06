@@ -17,7 +17,7 @@ import {
 } from "./checkout-pricing";
 import catalogListPrices from "@/data/catalog-list-prices.json";
 import { isBuildingAnkiDeckSlug } from "./anki-deck-launch";
-import { resolveExamSkuFromDeckSlug } from "./exam-sku";
+import * as examSku from "./exam-sku";
 import { catalogAvailableDecks, getCatalogDeckBySlug } from "./decks";
 
 describe("checkout pricing", () => {
@@ -172,8 +172,9 @@ describe("checkout pricing", () => {
     const priced = await resolveDeckPrice(deck!);
 
     expect(fetchMock).not.toHaveBeenCalled();
-    expect(priced.price.amount).toBe(15);
-    expect(priced.directAnswer).toContain("$15 USD");
+    expect(priced.price.amount).toBe(25);
+    expect(priced.checkoutUrl).toContain("kind=exam_pass");
+    expect(priced.directAnswer).not.toMatch(/\$15\b/);
 
     vi.unstubAllGlobals();
   });
@@ -186,10 +187,11 @@ describe("checkout pricing", () => {
       (candidate) =>
         candidate.checkoutProvider === "Gumroad" &&
         overrides[candidate.slug] === undefined &&
-        !isBuildingAnkiDeckSlug(candidate.slug) &&
-        !resolveExamSkuFromDeckSlug(candidate.slug),
+        !isBuildingAnkiDeckSlug(candidate.slug),
     );
     expect(deck).toBeDefined();
+
+    const resolveSpy = vi.spyOn(examSku, "resolveExamSkuFromDeckSlug").mockReturnValue(null);
 
     await writeCachedPrice(deck!.slug, {
       amount: 13.5,
@@ -202,6 +204,8 @@ describe("checkout pricing", () => {
     expect(resolved.price.amount).toBe(13.5);
     expect(resolved.directAnswer).toContain("$13.50 USD");
     expect(applySyncedPriceToDeck).toBeDefined();
+
+    resolveSpy.mockRestore();
   });
 
   it("prefers catalog override over stale cached Gumroad price", async () => {

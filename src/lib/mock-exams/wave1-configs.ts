@@ -156,7 +156,7 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
       "60-question Florida real estate sales associate readiness check (free 25-question version) with topic scoring for FREC candidates.",
     examBody: "DBPR / Florida Real Estate Commission",
     questionSourceNote:
-      "Each attempt draws 60 questions from a 120-item original Florida bank (30 per topic), so Mock Pass retakes are not the same 60 stems.",
+      "Each attempt draws 60 questions from a 120-item original Florida bank (30 per topic), so Exam Pass retakes are not the same 60 stems.",
   }),
   readinessConfig({
     slug: "tx-real-estate-readiness-check",
@@ -245,7 +245,7 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
     examBody: "NHA",
     lastUpdated: "2026-10-22",
     questionSourceNote:
-      "Original UniPrep2Go bank: 240 unique CPCT/A items (60 per topic); each timed attempt draws 120 so Mock Pass retakes differ (expanded 2026-10-22).",
+      "Original UniPrep2Go bank: 240 unique CPCT/A items (60 per topic); each timed attempt draws 120 so Exam Pass retakes differ (expanded 2026-10-22).",
   }),
   readinessConfig({
     slug: "nremt-paramedic-readiness-check",
@@ -352,7 +352,7 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
       "60-question ARDMS SPI readiness check (free 25-question version) focused on ultrasound physics and instrumentation concepts, drawn from a 120 unique bank.",
     examBody: "ARDMS",
     questionSourceNote:
-      "Original UniPrep2Go local bank for SPI physics topics. Expanded to 120 unique 2026-10-07 for Mock Pass retakes; Anki live $9.99/120.",
+      "Original UniPrep2Go local bank for SPI physics topics. Expanded to 120 unique 2026-10-07 for Exam Pass retakes; Anki Live Exam Pass $25 (lifetime)/120.",
     lastUpdated: "2026-10-18",
   }),
   readinessConfig({

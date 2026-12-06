@@ -211,9 +211,13 @@ export default async function DeckPage({
     : "Notify me when Anki launches";
   const linkedMock = getDeckLinkedMock(deck.slug);
   const practiceMock = getDeckPracticeMock(deck.slug);
-  const examAccessSnap = practiceMock
-    ? await snapshotExamSkuAccess(practiceMock.slug)
-    : null;
+  const standaloneExamSku = resolveExamSkuFromDeckSlug(deck.slug);
+  const examAccessSnap =
+    practiceMock
+      ? await snapshotExamSkuAccess(practiceMock.slug)
+      : standaloneExamSku && !standaloneExamSku.mockSlug
+        ? await snapshotExamSkuAccess(standaloneExamSku.examSlug)
+        : null;
   const examAccessUi = examAccessSnap ? { examPassActive: examAccessSnap.examPassActive } : null;
   const deckCheckoutPath =
     availableDeck && availableDeck.checkoutProvider !== "App Store"

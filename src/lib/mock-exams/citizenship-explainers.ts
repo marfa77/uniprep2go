@@ -941,7 +941,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Permanent residents preparing the Canadian citizenship test; applicants who want longer timed practice than the official 20 questions; and learners pairing mocks with the Citizenship & Naturalization Anki Bundle. Not legal advice and not IRCC material.",
     howToPrepare:
-      "1) Study Discover Canada cover to cover — rights, government, history, symbols, regions. 2) Memorise Crown and Parliament roles, Charter basics, and provinces and territories. 3) Take this 60-question readiness check (free 25-question version) for topic scoring. 4) Drill 20-question sets against the same 15-of-20 bar. 5) Keep language proof separate. The $9.99 Canadian Citizenship Anki deck is the spaced-repetition set for the same guide.",
+      "1) Study Discover Canada cover to cover — rights, government, history, symbols, regions. 2) Memorise Crown and Parliament roles, Charter basics, and provinces and territories. 3) Take this 60-question readiness check (free 25-question version) for topic scoring. 4) Drill 20-question sets against the same 15-of-20 bar. 5) Keep language proof separate. the Exam Pass $25 (lifetime) Canadian Citizenship Anki deck is the spaced-repetition set for the same guide.",
     topicBlurbs: [
       {
         id: "history",

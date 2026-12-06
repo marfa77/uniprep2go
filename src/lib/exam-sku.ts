@@ -2,6 +2,10 @@ import { getCatalogDeckBySlug } from "@/lib/decks";
 import { getAllMockExams, getMockExamConfig } from "@/lib/mock-exams/configs";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { isCatalogKeyFileSku } from "@/lib/catalog-key";
+import {
+  isStandaloneExamPassDeckSlug,
+  STANDALONE_EXAM_PASS_DECK_SLUGS,
+} from "@/lib/standalone-exam-pass-decks";
 
 export type ExamSku = {
   /** Canonical key for entitlements and checkout metadata (live mock slug when present). */
@@ -43,12 +47,34 @@ export function resolveExamSkuFromMockSlug(mockSlug: string): ExamSku | null {
   return buildExamSku(config);
 }
 
+function buildStandaloneDeckExamSku(deckSlug: string): ExamSku | null {
+  if (!isStandaloneExamPassDeckSlug(deckSlug) || !deckIsPurchasable(deckSlug)) {
+    return null;
+  }
+  const deck = getCatalogDeckBySlug(deckSlug);
+  const shortTitle = deck?.shortName?.trim() || deck?.title?.trim() || deckSlug;
+  return {
+    examSlug: deckSlug,
+    mockSlug: null,
+    deckSlug,
+    productTitle: examPassProductName(shortTitle),
+    hasDeck: true,
+  };
+}
+
+/** Resolve by mock slug or standalone deck entitlement slug. */
+export function resolveExamSkuFromExamSlug(examSlug: string): ExamSku | null {
+  return (
+    resolveExamSkuFromMockSlug(examSlug) ?? buildStandaloneDeckExamSku(examSlug)
+  );
+}
+
 export function resolveExamSkuFromDeckSlug(deckSlug: string): ExamSku | null {
   const mockSlug = getMockSlugForDeckSlug(deckSlug);
   if (mockSlug) {
     return resolveExamSkuFromMockSlug(mockSlug);
   }
-  return null;
+  return buildStandaloneDeckExamSku(deckSlug);
 }
 
 function buildExamSku(config: MockExamConfig): ExamSku {
@@ -64,9 +90,13 @@ function buildExamSku(config: MockExamConfig): ExamSku {
 
 /** All live exam SKUs for docs and admin reporting. */
 export function listLiveExamSkus(): ExamSku[] {
-  return getAllMockExams()
+  const fromMocks = getAllMockExams()
     .filter((config) => config.status === "live")
     .map((config) => buildExamSku(config));
+  const standalone = STANDALONE_EXAM_PASS_DECK_SLUGS.map((slug) =>
+    buildStandaloneDeckExamSku(slug),
+  ).filter((sku): sku is ExamSku => sku !== null);
+  return [...fromMocks, ...standalone];
 }
 
 export function listExamSkusWithDecks(): ExamSku[] {

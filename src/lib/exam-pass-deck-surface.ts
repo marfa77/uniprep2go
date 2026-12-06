@@ -5,6 +5,7 @@ import type { CatalogAvailableDeck } from "@/lib/decks";
 import { formatDeckContentLabel } from "@/lib/decks";
 import type { PricedDeck } from "@/lib/checkout-pricing";
 import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
+import type { ExamSku } from "@/lib/exam-sku";
 import {
   EXAM_PASS_OFFER,
   EXAM_PASS_PRICE_USD,
@@ -27,11 +28,19 @@ export function examPassDeckCheckoutUrl(deckSlug: string): string | null {
   return publicExamPassCheckoutUrl({ deckSlug, returnPath: `/decks/${deckSlug}` });
 }
 
+function deckExamSku(deckSlug: string): ExamSku | null {
+  return resolveExamSkuFromDeckSlug(deckSlug);
+}
+
 /** Meta description lead — not a standalone one-time .apkg price. */
 export function examPassDeckSnippetLead(deck: Pick<DeckCopyDeck, "slug" | "format">): string {
   const format =
     deck.format === "PDF" ? "PDF" : deck.format.startsWith(".") ? deck.format : ".apkg";
+  const sku = deckExamSku(deck.slug);
   // Short on purpose: a long lead crowds the deck's own description out of the 155-char meta.
+  if (sku && !sku.mockSlug) {
+    return `Exam Pass $${EXAM_PASS_PRICE_USD} lifetime (includes this ${format}) —`;
+  }
   return `Exam Pass $${EXAM_PASS_PRICE_USD} lifetime (full mocks + this ${format}) —`;
 }
 
@@ -41,6 +50,13 @@ export function examPassDeckJsonLdProductName(deck: Pick<DeckCopyDeck, "shortNam
 
 export function examPassDeckJsonLdDescription(deck: DeckCopyDeck): string {
   const content = formatDeckContentLabel(deck as CatalogAvailableDeck);
+  const sku = deckExamSku(deck.slug);
+  if (sku && !sku.mockSlug) {
+    return (
+      `${EXAM_PASS_OFFER} for ${deck.shortName}: downloadable ${content} (${deck.facts.cards}). ` +
+      `One-time $${EXAM_PASS_PRICE_USD} lifetime access on uniprep2go.study. Not official exam material.`
+    );
+  }
   return (
     `${EXAM_PASS_OFFER} for ${deck.shortName}: unlimited full-length mocks and readiness checks for this exam, ` +
     `on-site flip mode for its question bank, and the downloadable ${content} (${deck.facts.cards} cards). ` +
