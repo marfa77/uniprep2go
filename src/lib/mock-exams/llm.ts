@@ -211,6 +211,7 @@ ${officialLinks}
 - Search aliases: ${(config.searchAliases ?? []).join(", ") || "n/a"}
 - Landing page: ${absoluteUrl(`/mock-exams/${config.slug}`)}
 - Facts JSON: ${absoluteUrl(`/api/facts/${config.slug}`)}
+- Mock exam facts JSON: ${facts.mock_exam_facts_json}
 
 ## About this free practice test
 

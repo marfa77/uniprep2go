@@ -15,7 +15,10 @@ import {
   writeCachedPrice,
   resolveDeckPrice,
 } from "./checkout-pricing";
-import { getCatalogDeckBySlug } from "./decks";
+import catalogListPrices from "@/data/catalog-list-prices.json";
+import { isBuildingAnkiDeckSlug } from "./anki-deck-launch";
+import { resolveExamSkuFromDeckSlug } from "./exam-sku";
+import { catalogAvailableDecks, getCatalogDeckBySlug } from "./decks";
 
 describe("checkout pricing", () => {
   it("parses Gumroad price_cents from public product HTML", () => {
@@ -176,7 +179,16 @@ describe("checkout pricing", () => {
   });
 
   it("serves cached synced price on deck resolve", async () => {
-    const deck = getCatalogDeckBySlug("portuguese-survival-anki-deck");
+    // Decks with an explicit catalog list-price override intentionally ignore the cache
+    // (see "prefers catalog override" below), so use a Gumroad deck without one.
+    const overrides = catalogListPrices.overrides as Record<string, number>;
+    const deck = catalogAvailableDecks.find(
+      (candidate) =>
+        candidate.checkoutProvider === "Gumroad" &&
+        overrides[candidate.slug] === undefined &&
+        !isBuildingAnkiDeckSlug(candidate.slug) &&
+        !resolveExamSkuFromDeckSlug(candidate.slug),
+    );
     expect(deck).toBeDefined();
 
     await writeCachedPrice(deck!.slug, {

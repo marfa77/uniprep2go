@@ -58,7 +58,7 @@ describe("WP-A PR 32 — mock editorial", () => {
     const b = getMockEditorialBundle("issa-cpt-readiness-check")!;
     const t = text("issa-cpt-readiness-check");
     expect(t).toContain("NCCA");
-    const rest = [b.howToPrepare ?? "", ...b.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]), ...b.faqs.slice(0, -1).map((f) => f.answer)].join(" ").replace(/Access: .*?mocks\)\./, "");
+    const rest = [b.howToPrepare ?? "", ...b.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]), ...b.faqs.slice(0, -1).map((f) => f.answer)].join(" ").replace(/Access: .*?unlimited retakes for this exam\)\./, "");
     expect(rest).not.toMatch(/job guarantee|\$\d{2,}/i);
   });
 });
