@@ -1,3 +1,5 @@
+import { safeLocalGet, safeLocalSet } from "./safe-storage";
+
 export const VISITOR_ID_STORAGE_KEY = "uniprep2go:visitorId";
 
 export function getOrCreateVisitorId() {
@@ -5,7 +7,7 @@ export function getOrCreateVisitorId() {
     return undefined;
   }
 
-  const existing = window.localStorage.getItem(VISITOR_ID_STORAGE_KEY);
+  const existing = safeLocalGet(VISITOR_ID_STORAGE_KEY);
 
   if (existing) {
     return existing;
@@ -16,6 +18,6 @@ export function getOrCreateVisitorId() {
       ? `vis_${crypto.randomUUID()}`
       : `vis_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 
-  window.localStorage.setItem(VISITOR_ID_STORAGE_KEY, visitorId);
+  safeLocalSet(VISITOR_ID_STORAGE_KEY, visitorId);
   return visitorId;
 }

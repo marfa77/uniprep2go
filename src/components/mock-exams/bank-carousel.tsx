@@ -15,6 +15,7 @@ import { formulaBelongsOnFront } from "@/lib/mock-exams/formula-placement";
 import { readBankWindow, writeBankWindow } from "./bank-window-cache";
 import { trackMockEvent } from "./mock-analytics";
 import { TypesetFormula } from "./typeset-formula";
+import { safeLocalGet, safeLocalSet, safeParseJson } from "@/lib/safe-storage";
 
 type Reveal = {
   correctOptionId: string;
@@ -38,23 +39,18 @@ const handoffKey = (slug: string) => `uniprep2go:bank-handoff:${slug}`;
 const indexKey = (slug: string) => `uniprep2go:bank-carousel:${slug}`;
 
 export function readBankHandoff(slug: string): Handoff {
-  try {
-    const raw = localStorage.getItem(handoffKey(slug));
-    if (!raw) return { questionIds: [], repairTopicIds: [] };
-    const parsed = JSON.parse(raw) as Partial<Handoff>;
-    return {
-      questionIds: Array.isArray(parsed.questionIds) ? parsed.questionIds.filter((id) => typeof id === "string") : [],
-      repairTopicIds: Array.isArray(parsed.repairTopicIds)
-        ? parsed.repairTopicIds.filter((id) => typeof id === "string").slice(0, 3)
-        : [],
-    };
-  } catch {
-    return { questionIds: [], repairTopicIds: [] };
-  }
+  const parsed = safeParseJson<Partial<Handoff>>(safeLocalGet(handoffKey(slug)));
+  if (!parsed) return { questionIds: [], repairTopicIds: [] };
+  return {
+    questionIds: Array.isArray(parsed.questionIds) ? parsed.questionIds.filter((id) => typeof id === "string") : [],
+    repairTopicIds: Array.isArray(parsed.repairTopicIds)
+      ? parsed.repairTopicIds.filter((id) => typeof id === "string").slice(0, 3)
+      : [],
+  };
 }
 
 function readIndex(slug: string) {
-  const value = Number(localStorage.getItem(indexKey(slug)));
+  const value = Number(safeLocalGet(indexKey(slug)));
   return Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0;
 }
 
@@ -348,7 +344,7 @@ export function BankCarousel({
   }, [deckSlug, examSlug, load]);
 
   useEffect(() => {
-    localStorage.setItem(indexKey(examSlug), String(index));
+    safeLocalSet(indexKey(examSlug), String(index));
   }, [examSlug, index]);
 
   const card = cards[index] ?? null;
@@ -634,7 +630,7 @@ export function writeBankHandoff(
   slug: string,
   handoff: { questionIds: string[]; repairTopicIds: string[] },
 ) {
-  localStorage.setItem(
+  safeLocalSet(
     handoffKey(slug),
     JSON.stringify({
       at: new Date().toISOString(),

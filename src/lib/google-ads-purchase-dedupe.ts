@@ -1,3 +1,5 @@
+import { getSessionStorage } from "./safe-storage";
+
 export const GOOGLE_ADS_PURCHASE_DEDUPE_PREFIX = "uniprep2go:google-ads-purchase:";
 
 /** Returns true the first time per browser session for this Stripe session id. */
@@ -13,7 +15,7 @@ export function claimGoogleAdsPurchaseConversion(
   const key = `${GOOGLE_ADS_PURCHASE_DEDUPE_PREFIX}${id}`;
 
   try {
-    const store = storage ?? (typeof sessionStorage !== "undefined" ? sessionStorage : undefined);
+    const store = storage ?? getSessionStorage() ?? undefined;
     if (!store) {
       return true;
     }
