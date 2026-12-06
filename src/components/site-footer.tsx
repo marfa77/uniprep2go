@@ -23,6 +23,9 @@ export function SiteFooter() {
         <Link className="hover:text-ink" href="/faq">
           Questions
         </Link>
+        <Link className="hover:text-ink" href="/login">
+          Sign in
+        </Link>
         <Link className="hover:text-ink" href="/privacy">
           Privacy
         </Link>

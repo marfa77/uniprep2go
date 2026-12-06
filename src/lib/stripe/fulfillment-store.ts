@@ -1,3 +1,4 @@
+import { indexStripePurchaseByEmail } from "@/lib/buyer/purchases-by-email";
 import type { StripeCheckoutKind } from "./config";
 import { getRedisClient } from "@/lib/redis";
 
@@ -61,7 +62,9 @@ export async function writeStripePurchase(record: StripePurchaseRecord): Promise
           await client.set(purchaseKey(record.sessionId), { ...existing, ...record });
         }
       }
-      return { created: Boolean(created) };
+      const out = { created: Boolean(created) };
+      await indexStripePurchaseByEmail(record.sessionId, record.email);
+      return out;
     } catch (error) {
       console.error("[stripe] purchase write failed", error);
       if (process.env.NODE_ENV === "production") {
@@ -77,7 +80,9 @@ export async function writeStripePurchase(record: StripePurchaseRecord): Promise
   } else {
     store.set(record.sessionId, { ...store.get(record.sessionId)!, ...record });
   }
-  return { created: !exists };
+  const result = { created: !exists };
+  await indexStripePurchaseByEmail(record.sessionId, record.email);
+  return result;
 }
 
 /** Legacy internal catalog reference — prefer activationKey on the purchase record. */
