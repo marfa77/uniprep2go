@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { getQuestionBank } from "./question-bank";
+import { getQuestionBank, isMockExamRunnableFromQuestions } from "./question-bank";
 import type { MockQuestion } from "./types";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
@@ -113,6 +113,11 @@ export async function getLiveQuestionBank(examSlug: string): Promise<MockQuestio
   }
   if (questions.length === 0) {
     questions = getQuestionBank(examSlug);
+  } else if (!isMockExamRunnableFromQuestions(examSlug, questions)) {
+    const gitQuestions = getQuestionBank(examSlug);
+    if (isMockExamRunnableFromQuestions(examSlug, gitQuestions)) {
+      questions = gitQuestions;
+    }
   }
   liveCache.set(examSlug, { expiresAt: Date.now() + CACHE_TTL_MS, questions });
   return questions;

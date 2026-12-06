@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { MockExamConfig, MockQuestion } from "@/lib/mock-exams/types";
+import type { PublicMockQuestion } from "@/lib/mock-exams/public-question";
+import type { MockExamConfig } from "@/lib/mock-exams/types";
 import {
   canChangeLearnAnswer,
   learnOptionFeedback,
@@ -21,9 +22,20 @@ import { MockMidSessionCta } from "./mock-mid-session-cta";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import { isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
 
+type QuestionReveal = {
+  correctOptionId: string;
+  explanation: string;
+  distractorExplanation: string | null;
+  formula: string | null;
+  isCorrect: boolean;
+};
+
 type MockRunnerProps = {
   config: MockExamConfig;
-  questions: MockQuestion[];
+  examSlug: string;
+  attemptSeed: string;
+  freeSession: boolean;
+  questions: PublicMockQuestion[];
   mode?: MockSessionMode;
   linkedCheckout?: LinkedDeckCheckout | null;
   onComplete: (input: {
@@ -55,6 +67,9 @@ function learnOptionPrefix(tone: ReturnType<typeof learnOptionFeedback>) {
 
 export function MockRunner({
   config,
+  examSlug,
+  attemptSeed,
+  freeSession,
   questions,
   mode = "exam",
   linkedCheckout = null,
@@ -65,6 +80,8 @@ export function MockRunner({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [revealedByQuestion, setRevealedByQuestion] = useState<Record<string, boolean>>({});
+  const [revealByQuestion, setRevealByQuestion] = useState<Record<string, QuestionReveal>>({});
+  const [revealBusy, setRevealBusy] = useState(false);
   const [reviewMode, setReviewMode] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [startedAt] = useState(() => new Date().toISOString());
@@ -125,7 +142,7 @@ export function MockRunner({
     [answers, questions],
   );
 
-  function selectAnswer(optionId: string) {
+  async function selectAnswer(optionId: string) {
     if (!currentQuestion || reviewMode) {
       return;
     }
@@ -140,6 +157,34 @@ export function MockRunner({
     }));
 
     if (isLearn) {
+      setRevealBusy(true);
+      try {
+        const res = await fetch(`/api/mock-exams/${examSlug}/session/reveal`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            attemptSeed,
+            free: freeSession,
+            questionId: currentQuestion.id,
+            optionId,
+          }),
+        });
+        const data = (await res.json().catch(() => ({}))) as QuestionReveal & { ok?: boolean };
+        if (res.ok && data.ok !== false && data.correctOptionId) {
+          setRevealByQuestion((previous) => ({
+            ...previous,
+            [currentQuestion.id]: {
+              correctOptionId: data.correctOptionId,
+              explanation: data.explanation,
+              distractorExplanation: data.distractorExplanation,
+              formula: data.formula,
+              isCorrect: data.isCorrect,
+            },
+          }));
+        }
+      } finally {
+        setRevealBusy(false);
+      }
       setRevealedByQuestion((previous) => ({
         ...previous,
         [currentQuestion.id]: true,
@@ -279,15 +324,13 @@ export function MockRunner({
     return null;
   }
 
+  const reveal = currentQuestion ? revealByQuestion[currentQuestion.id] : undefined;
   const distractorExplanation =
-    isLearn && currentRevealed && selectedOptionId && selectedOptionId !== currentQuestion.correctOptionId
-      ? (currentQuestion.distractorExplanations[selectedOptionId] ?? null)
-      : null;
-  const isCorrect =
-    isLearn && currentRevealed && selectedOptionId === currentQuestion.correctOptionId;
+    isLearn && currentRevealed && reveal?.distractorExplanation ? reveal.distractorExplanation : null;
+  const isCorrect = isLearn && currentRevealed && Boolean(reveal?.isCorrect);
   const correctOption =
-    isLearn && currentRevealed
-      ? currentQuestion.options.find((option) => option.id === currentQuestion.correctOptionId)
+    isLearn && currentRevealed && reveal?.correctOptionId
+      ? currentQuestion.options.find((option) => option.id === reveal.correctOptionId)
       : null;
 
   return (
@@ -323,9 +366,9 @@ export function MockRunner({
             const tone = isLearn
               ? learnOptionFeedback({
                   optionId: option.id,
-                  correctOptionId: currentQuestion.correctOptionId,
+                  correctOptionId: reveal?.correctOptionId ?? "",
                   selectedOptionId,
-                  revealed: currentRevealed,
+                  revealed: currentRevealed && Boolean(reveal?.correctOptionId),
                 })
               : "neutral";
             const prefix = isLearn && currentRevealed ? learnOptionPrefix(tone) : "";
@@ -341,8 +384,8 @@ export function MockRunner({
                       ? "border-navy bg-white text-ink"
                       : "border-line bg-white hover:border-navy"
                 } ${isLearn && currentRevealed ? "cursor-default" : ""}`}
-                disabled={isLearn && currentRevealed}
-                onClick={() => selectAnswer(option.id)}
+                disabled={(isLearn && currentRevealed) || revealBusy}
+                onClick={() => void selectAnswer(option.id)}
                 role="radio"
                 type="button"
               >
@@ -386,13 +429,13 @@ export function MockRunner({
                 <MathContent text={correctOption.text} />
               </p>
             ) : null}
-            {currentQuestion.formula && !formulaBelongsOnFront(currentQuestion) ? (
-              <FormulaBlock text={currentQuestion.formula} />
+            {reveal?.formula && !formulaBelongsOnFront(currentQuestion) ? (
+              <FormulaBlock text={reveal.formula} />
             ) : null}
             <div>
               <p className="font-medium text-[#18140f]">Why this is correct</p>
               <p className="mt-1.5 text-[#4f493e]">
-                <MathContent text={currentQuestion.explanation} />
+                <MathContent text={reveal?.explanation ?? ""} />
               </p>
             </div>
             {distractorExplanation ? (

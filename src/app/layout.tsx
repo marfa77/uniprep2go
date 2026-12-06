@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Geist_Mono, Literata, Source_Sans_3 } from "next/font/google";
 import { AttributionBootstrap } from "@/components/attribution-bootstrap";
 import { CookieConsentBanner } from "@/components/cookie-consent-banner";
@@ -29,14 +30,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = defaultMetadata;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headerList = await headers();
+  const lang = headerList.get("x-html-lang") === "fr" ? "fr" : "en";
+
   return (
     <html
-      lang="en"
+      lang={lang}
       // The Telegram Mini App (/tg) and its SDK set attributes on <html> before hydration.
       suppressHydrationWarning
       className={`${literata.variable} ${sourceSans.variable} ${geistMono.variable} h-full antialiased`}
