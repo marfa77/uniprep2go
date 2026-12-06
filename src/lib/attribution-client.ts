@@ -10,12 +10,16 @@ export function readClientAttribution(storage: Storage = window.localStorage): A
 /** Persist first-touch params from the current URL (call on first paint). */
 export function bootstrapClientAttribution() {
   if (typeof window === "undefined") return;
-  captureFirstTouchAttribution({
-    search: window.location.search,
-    referrer: document.referrer,
-    path: window.location.pathname,
-    storage: window.localStorage,
-  });
+  try {
+    captureFirstTouchAttribution({
+      search: window.location.search,
+      referrer: document.referrer,
+      path: window.location.pathname,
+      storage: window.localStorage,
+    });
+  } catch {
+    /* storage blocked — attribution bootstrap must not break the page */
+  }
 }
 
 export function attributionForFunnelPayload(): AttributionFields {

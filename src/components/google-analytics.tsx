@@ -7,6 +7,10 @@ import {
   readCookieConsent,
   subscribeToCookieConsent,
 } from "@/lib/cookie-consent";
+import {
+  applyGoogleConsentUpdate,
+  configureGoogleAnalyticsProperty,
+} from "@/lib/gtag";
 import { siteConfig } from "@/lib/site";
 
 declare global {
@@ -14,26 +18,6 @@ declare global {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
   }
-}
-
-function loadGoogleAnalytics() {
-  if (document.getElementById("google-analytics-loader")) {
-    return;
-  }
-
-  const loader = document.createElement("script");
-  loader.id = "google-analytics-loader";
-  loader.async = true;
-  loader.src = `https://www.googletagmanager.com/gtag/js?id=${siteConfig.googleAnalyticsId}`;
-  document.head.appendChild(loader);
-
-  window.dataLayer = window.dataLayer || [];
-  function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
-  }
-  window.gtag = gtag;
-  gtag("js", new Date());
-  gtag("config", siteConfig.googleAnalyticsId);
 }
 
 function loadAhrefsAnalytics() {
@@ -49,11 +33,6 @@ function loadAhrefsAnalytics() {
   document.head.appendChild(loader);
 }
 
-function loadConsentAnalytics() {
-  loadGoogleAnalytics();
-  loadAhrefsAnalytics();
-}
-
 export function GoogleAnalytics() {
   const consent = useSyncExternalStore(
     subscribeToCookieConsent,
@@ -62,9 +41,18 @@ export function GoogleAnalytics() {
   );
 
   useEffect(() => {
-    if (hasAnalyticsConsent(consent)) {
-      loadConsentAnalytics();
+    if (consent === null) {
+      return;
     }
+
+    if (hasAnalyticsConsent(consent)) {
+      applyGoogleConsentUpdate(true);
+      configureGoogleAnalyticsProperty();
+      loadAhrefsAnalytics();
+      return;
+    }
+
+    applyGoogleConsentUpdate(false);
   }, [consent]);
 
   return null;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Literata, Source_Sans_3 } from "next/font/google";
 import { AttributionBootstrap } from "@/components/attribution-bootstrap";
 import { CookieConsentBanner } from "@/components/cookie-consent-banner";
+import { GtagScripts } from "@/components/gtag-scripts";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { SiteOrganizationSchema } from "@/components/site-organization-schema";
 import { SkipToContent } from "@/components/skip-to-content";
@@ -38,6 +39,7 @@ export default function RootLayout({
       className={`${literata.variable} ${sourceSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <GtagScripts />
         <SkipToContent />
         <SiteOrganizationSchema />
         {children}

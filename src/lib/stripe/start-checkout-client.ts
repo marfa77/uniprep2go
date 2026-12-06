@@ -1,4 +1,5 @@
 import { attributionForStripeCheckoutBody } from "@/lib/attribution-client";
+import { waitForBeginCheckoutConversion } from "@/lib/gtag";
 import { parseStripeCheckoutStartPath } from "./parse-checkout-start";
 
 export async function postStripeCheckoutAndRedirect(checkoutPath: string): Promise<void> {
@@ -27,5 +28,6 @@ export async function postStripeCheckoutAndRedirect(checkoutPath: string): Promi
     throw new Error(data.message ?? "Could not start checkout.");
   }
 
+  await waitForBeginCheckoutConversion();
   window.location.assign(data.url);
 }

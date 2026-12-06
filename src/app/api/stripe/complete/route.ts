@@ -131,6 +131,13 @@ export async function GET(request: Request) {
     ? `/api/stripe/download?token=${encodeURIComponent(downloadToken)}`
     : null;
 
+  const amountTotalCents =
+    typeof session.amount_total === "number" ? session.amount_total : null;
+  const purchaseCurrency =
+    typeof session.currency === "string" && session.currency.trim()
+      ? session.currency.trim().toUpperCase()
+      : "USD";
+
   return Response.json({
     ok: true,
     kind: fulfilled.kind,
@@ -147,5 +154,13 @@ export async function GET(request: Request) {
       fulfilled.kind === "mock_pass" && fulfilled.activationKey
         ? hashMockPassKey(fulfilled.activationKey)
         : undefined,
+    purchaseConversion:
+      amountTotalCents !== null
+        ? {
+            sessionId,
+            value: amountTotalCents / 100,
+            currency: purchaseCurrency,
+          }
+        : null,
   });
 }

@@ -20,11 +20,19 @@ export function readCookieConsent(): CookieConsentValue | null {
     return null;
   }
 
-  return parseCookieConsent(window.localStorage.getItem(COOKIE_CONSENT_KEY));
+  try {
+    return parseCookieConsent(window.localStorage.getItem(COOKIE_CONSENT_KEY));
+  } catch {
+    return null;
+  }
 }
 
 export function writeCookieConsent(value: CookieConsentValue) {
-  window.localStorage.setItem(COOKIE_CONSENT_KEY, value);
+  try {
+    window.localStorage.setItem(COOKIE_CONSENT_KEY, value);
+  } catch {
+    /* storage blocked — still broadcast so in-memory subscribers update */
+  }
   window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: value }));
 }
 

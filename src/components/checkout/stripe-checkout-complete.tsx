@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { claimGoogleAdsPurchaseConversion } from "@/lib/google-ads-purchase-dedupe";
+import { fireGoogleAdsPurchaseConversion } from "@/lib/gtag";
 import { notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
@@ -67,6 +69,11 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
           returnPath?: string;
           mockPassUnlocked?: boolean;
           catalogUnlocked?: boolean;
+          purchaseConversion?: {
+            sessionId: string;
+            value: number;
+            currency: string;
+          } | null;
         };
         if (cancelled) return;
         if (!res.ok || !data.ok) {
@@ -86,6 +93,19 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
         });
         if (data.kind === "mock_pass" || data.kind === "bank_pass") {
           notifyProductAccessRefresh();
+        }
+        const purchase = data.purchaseConversion;
+        if (
+          purchase &&
+          typeof purchase.value === "number" &&
+          purchase.sessionId &&
+          claimGoogleAdsPurchaseConversion(purchase.sessionId)
+        ) {
+          fireGoogleAdsPurchaseConversion({
+            sessionId: purchase.sessionId,
+            value: purchase.value,
+            currency: purchase.currency,
+          });
         }
       } catch {
         if (!cancelled) setState({ status: "error", message: "Network error. Refresh this page to try again." });

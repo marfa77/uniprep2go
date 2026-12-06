@@ -41,6 +41,9 @@ export const siteConfig = {
   starterDeckUrl: "https://uniprep2go.study/api/stripe/checkout?kind=deck&deckSlug=sie-exam-anki-deck&returnPath=%2Fdecks%2Fsie-exam-anki-deck",
   lemonSqueezyStoreUrl: "https://prep2go.lemonsqueezy.com",
   googleAnalyticsId: "G-NDF8PVD7N3",
+  googleAdsConversionId: "AW-18617395577",
+  googleAdsPurchaseLabel: "1b5aCNT4psYdEPnSu61F",
+  googleAdsBeginCheckoutLabel: "ehD5CNf4psYdEPnSu61F",
   ahrefsAnalyticsKey: "X11yI8gl/4QXmr55ol2GlA",
   legalLastUpdated: "2026-06-01",
   footerDisclaimer: {

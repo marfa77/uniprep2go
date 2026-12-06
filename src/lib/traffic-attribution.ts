@@ -129,7 +129,11 @@ function clearAttributionCookie() {
 }
 
 function writeStoredFirstTouch(storage: Storage, value: FirstTouchAttribution) {
-  storage.setItem(FIRST_TOUCH_STORAGE_KEY, JSON.stringify(value));
+  try {
+    storage.setItem(FIRST_TOUCH_STORAGE_KEY, JSON.stringify(value));
+  } catch {
+    /* ignore blocked storage */
+  }
   if (typeof document !== "undefined") {
     const encoded = encodeURIComponent(JSON.stringify(value));
     const secure = typeof location !== "undefined" && location.protocol === "https:" ? "; Secure" : "";
