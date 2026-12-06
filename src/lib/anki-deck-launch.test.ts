@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import series65Bank from "@/data/mock-exams/series-65-readiness-check.json";
 import {
   applyAnkiDeckLaunch,
   buildGumroadCheckoutUrl,
@@ -54,7 +55,7 @@ describe("anki-deck-launch", () => {
     const money = getCatalogDeckBySlug("series-65-anki-deck");
     expect(money?.status).toBe("available");
     expect(money?.checkoutUrl).toContain("gumroad.com/l/series-65-anki-deck");
-    expect(money?.facts.cards).toBe("120");
+    expect(money?.facts.cards).toBe(String(series65Bank.length));
     expect(money?.sampleCards.length).toBeGreaterThanOrEqual(3);
     expect(money?.sampleCards[0]?.question.length).toBeGreaterThan(20);
 
@@ -106,7 +107,7 @@ describe("anki-deck-launch", () => {
   });
 
   it("estimates wave deck card counts from mock bank size", () => {
-    expect(estimateAnkiDeckCardCount("series-65-anki-deck")).toBe(120);
+    expect(estimateAnkiDeckCardCount("series-65-anki-deck")).toBe(series65Bank.length);
   });
 
   it("retires the duplicate L&H mock in favour of the canonical readiness check", () => {

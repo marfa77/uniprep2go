@@ -909,10 +909,10 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
         { id: "ethics", label: "Ethics & supervision" },
       ],
       70,
-      30,
+      15,
     ),
     officialSourceNote:
-      "NASAA Series 66, delivered by FINRA: 100 scored questions plus 10 unscored, 150 minutes, pass at 73 of the 100 scored. It is not a 70% cut. A valid SIE and Series 7 are co-requisites at registration. This UniPrep2Go check is 60 questions / 75 minutes from a 120-item bank, with a 70% readiness target that is ours. Not NASAA or FINRA material. The Anki deck is a separate live product.",
+      "NASAA Series 66, delivered by FINRA: 100 scored questions plus 10 unscored, 150 minutes, pass at 73 of the 100 scored. It is not a 70% cut. A valid SIE and Series 7 are co-requisites at registration. This UniPrep2Go check is 60 questions / 75 minutes from a 120-item bank, with a 70% readiness target that is ours. Not NASAA or FINRA material. The $25 Exam Pass includes the Series 66 Anki deck.",
     description:
       "60-question / 75-minute Series 66 check (free first 25) from a 120-item bank. Official exam: 110 questions, 150 minutes, pass 73 of 100.",
     lastUpdated: "2026-10-29",

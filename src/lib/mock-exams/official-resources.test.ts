@@ -55,10 +55,12 @@ describe("getMockOfficialResources", () => {
     expect(mocks.length).toBeGreaterThan(100);
 
     let withVerifyUrl = 0;
+    const missing: string[] = [];
     for (const config of mocks) {
       const resources = getMockOfficialResources(config);
       expect(resources.certifier.length).toBeGreaterThan(2);
       expect(resources.trustLine.length).toBeGreaterThan(40);
+      if (!resources.verifyAtUrl) missing.push(config.slug);
       if (resources.verifyAtUrl) {
         withVerifyUrl += 1;
         expect(resources.verifyAtUrl.startsWith("https://")).toBe(true);
@@ -70,6 +72,7 @@ describe("getMockOfficialResources", () => {
     }
 
     // Every catalog mock should resolve an outbound official URL.
+    expect(missing).toEqual([]);
     expect(withVerifyUrl).toBe(mocks.length);
   });
 });

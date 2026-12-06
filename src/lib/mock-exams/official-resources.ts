@@ -674,6 +674,29 @@ const SLUG_RESOURCES: Partial<Record<string, BodyResource>> = {
       },
     ],
   },
+  "cdl-hazmat-readiness-check": {
+    certifier: "State DMV / FMCSA + TSA",
+    verifyAtUrl: "https://www.fmcsa.dot.gov/registration/commercial-drivers-license",
+    sources: [
+      {
+        label: "FMCSA CDL",
+        url: "https://www.fmcsa.dot.gov/registration/commercial-drivers-license",
+      },
+      {
+        label: "TSA HazMat endorsement threat assessment",
+        url: "https://www.tsa.gov/for-industry/hazmat-endorsement",
+      },
+    ],
+  },
+  "medical-billing-specialist-readiness-check": {
+    certifier: "No single certifier (independent billing and revenue-cycle diagnostic)",
+    verifyAtUrl: "https://www.cms.gov/medicare/regulations-guidance/administrative-simplification",
+    sources: [
+      { label: "CMS Electronic Billing & EDI Transactions", url: "https://www.cms.gov/medicare/billing/electronicbillingeditrans" },
+      { label: "CMS Administrative Simplification (HIPAA code sets)", url: "https://www.cms.gov/medicare/regulations-guidance/administrative-simplification" },
+      { label: "HHS HIPAA for professionals", url: "https://www.hhs.gov/hipaa/for-professionals/index.html" },
+    ],
+  },
   "armed-security-officer-readiness-check": {
     certifier: "State security licensing boards",
     verifyAtUrl: "https://www.fdacs.gov/Business-Services/Private-Security-Licenses",

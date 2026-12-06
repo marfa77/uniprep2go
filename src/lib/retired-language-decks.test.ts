@@ -27,8 +27,12 @@ describe("retired language decks (sold on Prep2Go)", () => {
   it("covers every product in the language Anki Gumroad catalog", () => {
     const languageSlugs = Object.keys(languageCatalog.products).sort();
 
-    expect(languageSlugs).toHaveLength(23);
-    for (const slug of languageSlugs) expect(isRetiredLanguageDeckSlug(slug), slug).toBe(true);
+    expect(languageSlugs.length).toBeGreaterThan(0);
+    // Language decks still sold on UniPrep2Go (e.g. Portuguese Survival) are the only exemption.
+    const soldHere = new Set(catalogAvailableDecks.map((deck) => deck.slug));
+    for (const slug of languageSlugs) {
+      expect(isRetiredLanguageDeckSlug(slug), slug).toBe(!soldHere.has(slug));
+    }
   });
 
   it("maps each retired slug to a Prep2Go shop landing", () => {

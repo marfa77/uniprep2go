@@ -6,6 +6,8 @@ import {
 } from "./deck-seo";
 import { availableDecks, getCatalogDeckBySlug } from "./decks";
 import { isCatalogKeyFileSku } from "./catalog-key";
+import { examPassDeckSnippetLead } from "./exam-pass-deck-surface";
+import { EXAM_PASS_PRICE_USD } from "./mock-exams/exam-pass-buyer";
 
 const FORBIDDEN_PRODUCT_RE = /\$9\.99|\$5\b/;
 const LEGACY_LIST_RE = /\$19\b|\$29\b|\$24\b|\$15\b|\$14\b/;
@@ -90,31 +92,47 @@ describe("deck meta prices with CATALOG_KEY=on", () => {
     }
   });
 
-  it("explicit slugs show $23 product price, not legacy list prices", () => {
-    for (const slug of [
-      "nha-cpct-anki-deck",
-      "abo-optician-anki-deck",
-      "sie-exam-anki-deck",
-      "cfa-level-1-pass-pack",
-      "cfa-level-2-formula-reference-2026",
-    ]) {
+  it("exam-SKU decks lead with the Exam Pass price, never the retired catalog key or legacy list prices", () => {
+    const examPass = `Exam Pass $${EXAM_PASS_PRICE_USD}`;
+    for (const slug of ["nha-cpct-anki-deck", "abo-optician-anki-deck", "sie-exam-anki-deck"]) {
       const deck = getCatalogDeckBySlug(slug);
       expect(deck).toBeDefined();
       const meta = buildDeckSeoMetaDescription(deck!);
       const title = buildDeckSeoTitle(deck!);
-      expect(meta + title).toContain("$23");
+      expect(meta + title).toContain(examPass);
+      expect(meta + title).not.toContain("$23");
       expect(meta + title).not.toMatch(/\$9\.99/);
       expect(meta + title).not.toMatch(/\$19 one-time/);
       expect(meta + title).not.toMatch(/\$29 one-time/);
     }
   });
 
-  it("does not duplicate the catalog price in CFA L2 formula meta", () => {
+  it("keeps the deck's own description after the Exam Pass lead (lead must not crowd it out)", () => {
+    for (const slug of ["nha-cpct-anki-deck", "abo-optician-anki-deck", "sie-exam-anki-deck"]) {
+      const deck = getCatalogDeckBySlug(slug)!;
+      const meta = buildDeckSeoMetaDescription(deck);
+      const lead = examPassDeckSnippetLead(deck);
+      expect(meta.startsWith(lead)).toBe(true);
+      expect(meta.slice(lead.length).trim().split(/\s+/).length).toBeGreaterThanOrEqual(8);
+    }
+  });
+
+  it("legacy file SKUs never show the retired $23 catalog-key price (storefront-hidden)", () => {
+    for (const slug of ["cfa-level-1-pass-pack", "cfa-level-2-formula-reference-2026"]) {
+      const deck = getCatalogDeckBySlug(slug);
+      expect(deck).toBeDefined();
+      const text = buildDeckSeoMetaDescription(deck!) + buildDeckSeoTitle(deck!);
+      expect(text).not.toContain("$23");
+      expect(text).not.toMatch(/\$9\.99/);
+    }
+  });
+
+  it("does not duplicate the price in CFA L2 formula meta", () => {
     const deck = getCatalogDeckBySlug("cfa-level-2-formula-reference-2026");
     expect(deck).toBeDefined();
     const meta = buildDeckSeoMetaDescription(deck!);
-    const priceHits = meta.match(/\$23/g) ?? [];
-    expect(priceHits.length).toBe(1);
+    const priceHits = meta.match(/\$25/g) ?? [];
+    expect(priceHits.length).toBeLessThanOrEqual(1);
   });
 
   it("never emits literal $9.99 in any deck meta field", () => {

@@ -31,7 +31,8 @@ export function examPassDeckCheckoutUrl(deckSlug: string): string | null {
 export function examPassDeckSnippetLead(deck: Pick<DeckCopyDeck, "slug" | "format">): string {
   const format =
     deck.format === "PDF" ? "PDF" : deck.format.startsWith(".") ? deck.format : ".apkg";
-  return `Exam Pass $${EXAM_PASS_PRICE_USD} lifetime for this exam (full mocks, on-site flips, and this ${format}) —`;
+  // Short on purpose: a long lead crowds the deck's own description out of the 155-char meta.
+  return `Exam Pass $${EXAM_PASS_PRICE_USD} lifetime (full mocks + this ${format}) —`;
 }
 
 export function examPassDeckJsonLdProductName(deck: Pick<DeckCopyDeck, "shortName">): string {

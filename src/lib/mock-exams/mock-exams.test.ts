@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { getRetiredLanguageDeckRedirect, isRetiredLanguageDeckSlug } from "../retired-language-decks";
 import { getMockAccessState, isFullReportUnlocked } from "./access";
+import { EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import { getAllMockExams, getMockExamConfig, primaryMock, validateMockExamConfig } from "./configs";
 import {
   buildMockExamFacts,
@@ -23,7 +26,7 @@ import type { MockQuestion } from "./types";
 describe("mock exam configs", () => {
   it("validates all finance mock configs", () => {
     for (const config of getAllMockExams()) {
-      expect(validateMockExamConfig(config)).toEqual([]);
+      expect(validateMockExamConfig(config), config.slug).toEqual([]);
     }
   });
 
@@ -257,16 +260,15 @@ describe("mock exam configs", () => {
       expect(isMockExamRunnable(slug), slug).toBe(true);
       const { questions, errors } = getQuestionBankForExam(slug);
       expect(errors, slug).toEqual([]);
-      const expectedBank =
-        slug === "luxembourg-vivre-ensemble-readiness-check"
-          ? 168
-          : slug === "belgium-flanders-mo-readiness-check"
-            ? 220
-            : slug === "finland-kansalaisuuskoe-readiness-check"
-              ? 120
-              : 60;
+      // Bank size comes from the committed bank file so growing a bank never needs a test edit.
+      const expectedBank = (
+        JSON.parse(
+          readFileSync(join(process.cwd(), "src/data/mock-exams", `${slug}.json`), "utf8"),
+        ) as unknown[]
+      ).length;
+      expect(expectedBank, slug).toBeGreaterThanOrEqual(60);
       expect(questions, slug).toHaveLength(expectedBank);
-      if (expectedBank === 120 || expectedBank === 220) {
+      if (expectedBank > 60 && slug !== "luxembourg-vivre-ensemble-readiness-check") {
         expect(getMockExamConfig(slug)?.questionCount).toBe(60);
       }
       expect(questions[0]?.sourceNote, slug).toContain(note);
@@ -840,7 +842,8 @@ describe("llm visibility", () => {
     expect(String(facts.price).toLowerCase()).not.toContain("first 20");
     expect(facts.access_mode).toBe("free_timed_mock");
     expect(String(facts.access_mode)).not.toContain("demand");
-    expect(String(facts.pricing_note).toLowerCase()).toContain("buy");
+    expect(String(facts.pricing_note).toLowerCase()).toContain("exam pass");
+    expect(String(facts.pricing_note)).toContain(`$${EXAM_PASS_PRICE_USD}`);
     expect(String(facts.pricing_note).toLowerCase()).not.toContain("validate demand");
     expect(facts.linked_deck_checkout_url).toContain("/api/stripe/checkout");
     expect(facts.funnel.linked_deck_checkout_url).toContain("/api/stripe/checkout");
@@ -886,23 +889,14 @@ describe("llm visibility", () => {
       expect(config.status).toBe("live");
       expect(config.accessMode).toBe("free_demand_test");
       expect(isMockExamRunnable(config.slug)).toBe(true);
-      const bank240 = new Set([
-        "cfp-certification-readiness-check",
-        "series-79-readiness-check",
-      ]);
-      const expandedWave4 = new Set([
-        "series-99-readiness-check",
-        "armed-security-officer-readiness-check",
-        "nremt-emr-readiness-check",
-        "pharmacy-technician-excpt-readiness-check",
-        "shrm-scp-readiness-check",
-        "medicare-counseling-readiness-check",
-        "al-real-estate-readiness-check",
-        "electrical-journeyman-readiness-check",
-      ]);
-      expect(getQuestionBank(config.slug)).toHaveLength(
-        bank240.has(config.slug) ? 240 : expandedWave4.has(config.slug) ? 120 : 60,
-      );
+      // Banks keep growing (60 -> 120 -> 240+); the committed bank file is the source of truth.
+      const fileLength = (
+        JSON.parse(
+          readFileSync(join(process.cwd(), "src/data/mock-exams", `${config.slug}.json`), "utf8"),
+        ) as unknown[]
+      ).length;
+      expect(getQuestionBank(config.slug), config.slug).toHaveLength(fileLength);
+      expect(fileLength, config.slug).toBeGreaterThanOrEqual(config.questionCount);
     }
 
     expect(getAllMockExams().filter((mock) => mock.status === "coming_soon")).toHaveLength(0);
