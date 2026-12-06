@@ -90,12 +90,14 @@ export function scrubStandaloneDeckProductFraming(text: string, deckSlug?: strin
   out = out.replace(/\bone-time ownable \.apkg\b/gi, "included in the Exam Pass for this exam");
   out = out.replace(
     /\b(?:Delivered|Sold|Download)(?:ed)?\s+for\s+\$\d+(?:\.\d{2})?\s+through\s+Gumroad\b/gi,
-    `Unlocked with the $${p} Exam Pass on uniprep2go.study (Stripe checkout)`,
+    `Unlocked with the $${p} Exam Pass (secure checkout)`,
   );
   out = out.replace(
-    /\bvia\s+Stripe\s+checkout\b/gi,
-    "via Exam Pass checkout on uniprep2go.study",
+    /\bvia\s+(?:Stripe\s+checkout|Exam Pass checkout)\s+on\s+uniprep2go\.study(?:\s+on\s+uniprep2go\.study)?\b/gi,
+    "via secure checkout",
   );
+  out = out.replace(/\bStripe checkout on uniprep2go\.study\b/gi, "secure checkout");
+  out = out.replace(/\bInstant \.apkg download after Stripe checkout\b/gi, "Instant .apkg download after secure checkout");
   out = out.replace(
     /unlock the full (\d+-question )?timed readiness check via Mock Pass/gi,
     `unlock the full $1timed readiness check on the $${p} Exam Pass for this exam`,
@@ -114,7 +116,9 @@ export function scrubStandaloneDeckProductFraming(text: string, deckSlug?: strin
     );
   }
 
-  return out;
+  return out
+    .replace(/\bon uniprep2go\.study(?:\s+on uniprep2go\.study)+/gi, "on uniprep2go.study")
+  ;
 }
 
 export function applyExamPassDeckBuyerCopy(deck: PricedDeck): PricedDeck {
