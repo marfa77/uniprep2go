@@ -51,6 +51,8 @@ describe("WP-A PR 22 — mock editorial", () => {
     // Mock Pass price (from mockAccessLine / final FAQ) is ours; no other dollar amounts (no exam fees).
     const withoutOurPrice = text(slug).split(`$${EXAM_PASS_PRICE_USD}`).join("");
     expect(withoutOurPrice).not.toMatch(/\$\d/);
-    expect(text(slug, true).replace(/\(\$\d+, unlimited mocks\)/g, "")).not.toMatch(/\$\d/);
+    expect(
+      text(slug, true).replace(/\$25 Exam Pass \(lifetime[^)]*\)/g, "Exam Pass"),
+    ).not.toMatch(/\$\d/);
   });
 });

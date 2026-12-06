@@ -169,7 +169,7 @@ describe("mock exam editorial enrichment — batch 2", () => {
     const config = getMockExamConfig(slug)!;
     const lengthFaq = getMockEditorialBundle(slug)!.faqs.find((f) => /UniPrep2Go/.test(f.question))!;
     expect(lengthFaq.answer).toContain(`${config.questionCount} questions in ${config.durationMinutes} minutes`);
-    expect(lengthFaq.answer).toContain("$19, unlimited mocks");
+    expect(lengthFaq.answer).toMatch(/\$25 Exam Pass/);
   });
 
   it("Series 7 uses FINRA's 125 scored items and the 19 Jan 2027 retake change", () => {

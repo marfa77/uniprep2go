@@ -57,7 +57,10 @@ describe("WP-A PR 17 — mock editorial", () => {
   });
 
   it("ServSafe states no price", () => {
-    const t = text("servsafe-food-handler-readiness-check").replace(/Mock Pass \(\$\d+/g, "Mock Pass (");
+    const t = text("servsafe-food-handler-readiness-check").replace(
+      /\$25 Exam Pass \(lifetime[^)]*\)/g,
+      "Exam Pass",
+    );
     expect(t).not.toMatch(/\$[0-9]/);
   });
 });

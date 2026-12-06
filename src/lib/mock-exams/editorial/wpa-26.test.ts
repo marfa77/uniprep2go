@@ -49,7 +49,9 @@ describe("WP-A PR 26 — mock editorial", () => {
     expect(t).toMatch(/vary|varies/i);
     expect(t).not.toMatch(/pass rate|% of candidates/i);
     // The only "$" allowed is the Mock Pass price from the shared access line and the final FAQ.
-    const withoutAccess = parts(slug, false).join(" ").replace(/\(\$\d+, unlimited mocks\)/g, "");
+    const withoutAccess = parts(slug, false)
+      .join(" ")
+      .replace(/\$25 Exam Pass \(lifetime[^)]*\)/g, "Exam Pass");
     expect(withoutAccess).not.toContain("$");
   });
 });
