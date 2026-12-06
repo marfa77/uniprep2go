@@ -21,11 +21,11 @@ export function DeckCompanionProductSection({
   const priceLabel = formatDeckPriceLabel(companion);
 
   return (
-    <section className="mt-8 rounded-3xl border border-[#18140f]/10 bg-[#f7f3ea] p-5 sm:p-6">
+    <section className="rounded-3xl border border-[#18140f]/10 bg-[#f7f3ea] p-5 sm:p-6">
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#1f3a5f]">
         Pairs with
       </p>
-      <h2 className="mt-2 text-xl font-semibold tracking-tight">{companion.shortName}</h2>
+      <h3 className="mt-2 text-xl font-semibold tracking-tight">{companion.shortName}</h3>
       <p className="mt-2 text-sm leading-7 text-[#4f493e]">{companion.subtitle}</p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Link

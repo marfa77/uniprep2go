@@ -17,7 +17,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "ccht-dialysis-anki-deck":
     "220 scenario cards for hemodialysis technicians. The NNCC exam is 150 questions in 3 hours; this deck pairs with a 60-question, 75-minute check. $9.99 once.",
   "cfa-level-1-anki-deck":
-    "348 scenario and calculation cards weighted to the 2026 CFA Level 1 topic ranges — Ethics is the largest section — each with a worked example and the common mistake.",
+    "348 scenario and calculation cards across all 10 CFA Level 1 topics, each with a worked example and the common mistake.",
   "cfa-level-1-formula-reference-2026":
     "48-page 2026 formula reference: 221 typeset formulas with when to use each and the exam trap, 146 definitions, all 22 Standards, and an 80-question recall drill — pair with the [CFA Level 1 practice test](/mock-exams/cfa-level-1-readiness-check) for timed topic scores.",
   "cfa-level-2-anki-deck":

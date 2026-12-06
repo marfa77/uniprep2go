@@ -43,6 +43,8 @@ import {
 import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import { CollapsibleDetails } from "@/components/ui/collapsible-details";
 import { SiteFooter } from "@/components/site-footer";
+import { resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
+import { resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
 import { SiteHeader } from "@/components/site-header";
 import { getCatalogDeckBySlug } from "@/lib/decks";
 import {
@@ -313,7 +315,7 @@ export default async function MockExamPage({
       />
       <SiteHeader
         cta={{
-          href: `/mock-exams/${config.slug}`,
+          href: "#start-mock",
           label: "Free practice test",
         }}
       />
@@ -361,6 +363,7 @@ export default async function MockExamPage({
             hasQuestionBank={questions.length > 0}
             linkedCheckout={heroDeckHidden ? null : linkedCheckout}
             linkedDeck={heroDeckHidden ? undefined : linkedDeck}
+            examPassHasDeck={resolveExamSkuFromMockSlug(config.slug)?.hasDeck ?? false}
             paywallEnabled={isMockPaywallEnabled()}
           />
         ) : null}
@@ -576,7 +579,7 @@ export default async function MockExamPage({
           <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
         ) : null}
         {config.slug === "cfa-level-1-readiness-check" ? (
-          <ReportLayoutPreview />
+          <ReportLayoutPreview freeQuestionCount={resolveFreeQuestionCount(config)} />
         ) : (
           <MockExamTopicOutlineSection config={clientConfig} />
         )}

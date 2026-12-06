@@ -7,6 +7,7 @@ import {
   examPassAccessLabel,
   type ExamPassAccessUi,
 } from "@/components/checkout/exam-pass-access-cta";
+import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { TrackedCheckoutLink } from "@/components/funnel-tracker";
 import {
   readCookieConsent,
@@ -22,7 +23,7 @@ type DeckStickyCheckoutBarProps = {
   deckSlug: string;
   shortName: string;
   priceLabel: string;
-  /** buy = checkout primary; mock-first = practice primary; planned = practice + waitlist */
+  /** buy and mock-first = checkout primary, free diagnostic secondary; planned = practice + waitlist */
   variant: "buy" | "mock-first" | "planned";
   checkoutUrl?: string;
   checkoutPath?: string;
@@ -78,7 +79,7 @@ export function DeckStickyCheckoutBar({
   const practiceLink = practiceMockHref ? (
     <Link
       className={
-        variant === "buy" ? cx(btnSecondarySm, "hidden sm:inline-flex") : btnPrimarySm
+        variant === "planned" ? btnPrimarySm : cx(btnSecondarySm, "hidden sm:inline-flex")
       }
       href={practiceMockHref}
     >
@@ -94,21 +95,18 @@ export function DeckStickyCheckoutBar({
 
   const checkoutLink =
     active ? (
-      <span
-        className={
-          variant === "mock-first"
-            ? `${btnSecondarySm} pointer-events-none opacity-90`
-            : `${btnPrimarySm} pointer-events-none opacity-90`
-        }
-        role="status"
-      >
+      <span className={`${btnPrimarySm} pointer-events-none opacity-90`} role="status">
         {active}
       </span>
-    ) : stripeCheckoutPath ? (
-      <ExamPassCheckoutCta access={examAccess ?? {}} checkoutPath={stripeCheckoutPath} className={variant === "mock-first" ? btnSecondarySm : btnPrimarySm} />
+    ) : stripeCheckoutPath && stripeCheckoutPath.includes("kind=exam_pass") ? (
+      <ExamPassCheckoutCta access={examAccess ?? {}} checkoutPath={stripeCheckoutPath} className={btnPrimarySm} />
+    ) : stripeCheckoutPath && checkoutCtaLabel ? (
+      <InternalStripeCheckoutCta checkoutPath={stripeCheckoutPath} className={btnPrimarySm}>
+        {checkoutCtaLabel}
+      </InternalStripeCheckoutCta>
     ) : checkoutUrl && checkoutCtaLabel ? (
       <TrackedCheckoutLink
-        className={variant === "mock-first" ? btnSecondarySm : btnPrimarySm}
+        className={btnPrimarySm}
         deckSlug={deckSlug}
         href={checkoutUrl}
         source="deck_page_sticky"
@@ -138,12 +136,7 @@ export function DeckStickyCheckoutBar({
           <p className="truncate text-xs text-[#5f5749]">{priceLabel}</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          {variant === "buy" ? (
-            <>
-              {practiceLink}
-              {checkoutLink}
-            </>
-          ) : variant === "mock-first" ? (
+          {variant === "buy" || variant === "mock-first" ? (
             <>
               {practiceLink}
               {checkoutLink}

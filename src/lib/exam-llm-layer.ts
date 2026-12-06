@@ -63,7 +63,7 @@ export const HIGH_INTENT_MOCK_BLOCKS: HighIntentMockBlock[] = [
     query: "CFA Level 1 practice test free",
     mockSlug: "cfa-level-1-readiness-check",
     disambiguation:
-      `The free start is 75 questions, no signup, with topic scores on 2027 topic weights. ${llmFullTimedMockExamPassLine(60, 90)} The 70% line above is a UniPrep2Go readiness target, not a CFA Institute pass mark. Official Level I is 180 three-choice questions in two 135-minute sessions. CFA Institute’s public sample is 10 questions on the page plus 20 after a form, not a timed mock. The Learning Ecosystem mock is for registered candidates only. Our items use four choices.`,
+      `The free start is 25 questions, no signup, with topic scores on 2027 topic weights. ${llmFullTimedMockExamPassLine(60, 90)} The 70% line above is a UniPrep2Go readiness target, not a CFA Institute pass mark. Official Level I is 180 three-choice questions in two 135-minute sessions. CFA Institute’s public sample is 10 questions on the page plus 20 after a form, not a timed mock. The Learning Ecosystem mock is for registered candidates only. Our items use four choices.`,
   },
   {
     query: "California real estate practice exam free",

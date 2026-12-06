@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { FunnelTracker, TrackedCheckoutLink } from "@/components/funnel-tracker";
 import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
@@ -23,7 +22,9 @@ import { DeckHeroBuyBlock } from "@/components/decks/deck-hero-buy-block";
 import { DeckPositioningSection } from "@/components/decks/deck-positioning-section";
 import { DeckPassPackUpgradeSection } from "@/components/decks/deck-pass-pack-upgrade-section";
 import { isLegacyStorefrontDeckSlug } from "@/lib/storefront-catalog";
-import { DeckPracticeMockSection } from "@/components/decks/deck-practice-mock-section";
+import { DeckHowItWorks } from "@/components/decks/deck-how-it-works";
+import { DeckSampleCard } from "@/components/decks/deck-sample-card";
+import { DeckFinalCta } from "@/components/decks/deck-final-cta";
 import { DeckRelatedDecks } from "@/components/decks/deck-related-decks";
 import { DeckSeoSections } from "@/components/decks/deck-seo-sections";
 import { DeckUniqueContentSection } from "@/components/decks/deck-unique-content-section";
@@ -76,21 +77,21 @@ import { getDeckCoverUrl } from "@/lib/deck-media";
 import { buildDeckPageJsonLd } from "@/lib/product-jsonld";
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
 import { publicDeckCheckoutPath } from "@/lib/public-buy-surfaces";
+import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 import {
   VISIBLE_FAQ_COUNT,
   VISIBLE_FAQ_COUNT_WITH_EXAM,
   deckMoreAboutHint,
-  shouldShowDeckPracticeMockSection,
   splitFaqs,
 } from "@/lib/page-layout";
 import { deckRobots, finalize, leafPageTitle } from "@/lib/seo";
 import { buildSocialMetadata } from "@/lib/social-metadata";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 import {
-  FREE_DIAGNOSTIC_QUESTIONS,
   freeMockLinkNote,
   freeMockStartLabel,
+  resolveFreeQuestionCount,
 } from "@/lib/mock-exams/free-diagnostic";
 import {
   feederDeckSlugForPassPack,
@@ -241,9 +242,12 @@ export default async function DeckPage({
             label: "Anki starter kit",
           };
 
+  const freeQuestionCount = practiceMock ? resolveFreeQuestionCount(practiceMock) : 0;
+  const examSkuHasDeck = resolveExamSkuFromDeckSlug(deck.slug)?.hasDeck ?? true;
+
   const sectionEvents = [
     ...(practiceMock
-      ? [{ selector: "#practice-mock", name: "mock_landing_view" as const }]
+      ? [{ selector: "#how-it-works", name: "mock_landing_view" as const }]
       : []),
     { selector: "#facts", name: "product_facts_view" as const },
     { selector: "#topic-matrix", name: "topic_matrix_view" as const },
@@ -254,14 +258,19 @@ export default async function DeckPage({
   ];
 
   const mergedFaqs = buildMergedDeckFaqs(deck);
+  const shownExamQuestions = new Set(
+    (examFactsProfile?.candidate_qa ?? []).map((item) => item.q.trim().toLowerCase()),
+  );
+  const dedupedFaqs = mergedFaqs.filter(
+    (faq) => !shownExamQuestions.has(faq.question.trim().toLowerCase()),
+  );
   const { primary: primaryFaqs, extra: extraFaqs } = splitFaqs(
-    mergedFaqs,
+    dedupedFaqs,
     examFactsProfile ? VISIBLE_FAQ_COUNT_WITH_EXAM : VISIBLE_FAQ_COUNT,
   );
   const shortPitch = getDeckShortPitch(deck);
   const deckEditorial = getDeckEditorialBundle(deck.slug);
   const productNoun = formatProductNoun(deck);
-  const showPracticeMockSection = practiceMock && shouldShowDeckPracticeMockSection(deck.slug);
   const deckExamVersion = buildDeckExamVersionModel(deck, examFactsProfile);
 
   const jsonLd = availableDeck ? deepScrubBuyerPayload(buildDeckPageJsonLd(availableDeck)) : null;
@@ -321,10 +330,10 @@ export default async function DeckPage({
         cta={
           availableDeck && !availableDeck.pricePending && availableDeck.price.amount > 0
             ? {
-                href: isFlandersMoDeckSlug(deck.slug) ? `#buy` : `/decks/${deck.slug}`,
+                href: "#deck-hero-cta",
                 label: headerDeckCtaLabel(formatCompactUsdAmount(availableDeck.price.amount)),
               }
-            : { href: `/decks/${deck.slug}`, label: "View this deck" }
+            : { href: "#deck-hero-cta", label: "View this deck" }
         }
       />
       <FunnelTracker deckSlug={deck.slug} sectionEvents={sectionEvents} source="deck_page" />
@@ -369,69 +378,6 @@ export default async function DeckPage({
           {buildDeckSeoHeadline(deck)}
         </h1>
 
-        {deck.slug === "nebosh-anki-deck" ? (
-          <p className="mt-6 max-w-3xl text-base leading-7 text-[#4f493e]">
-            <Link
-              className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-              href="/mock-exams/nebosh-readiness-check"
-            >
-              Free NEBOSH IGC mock test (25 questions)
-            </Link>
-            {" "}
-            — knowledge-only MCQ diagnostic, not an official GIC1 open-book paper or GIC2 practical.
-          </p>
-        ) : null}
-        {deck.slug === "cfa-level-1-anki-deck" ? (
-          <p className="mt-6 max-w-3xl text-base leading-7 text-[#4f493e]">
-            Start with the{" "}
-            <Link
-              className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-              href="/mock-exams/cfa-level-1-readiness-check"
-            >
-              CFA Level 1 practice test
-            </Link>{" "}
-            (25 questions free, no signup) before you buy the deck.
-          </p>
-        ) : null}
-        {deck.slug === "cfa-level-1-pass-pack" ? (
-          <p className="mt-6 max-w-3xl text-base leading-7 text-[#4f493e]">
-            Run the{" "}
-            <Link
-              className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-              href="/mock-exams/cfa-level-1-readiness-check"
-            >
-              CFA Level 1 practice test
-            </Link>{" "}
-            first for topic scores, then download both files in this pack. Singles:{" "}
-            <Link
-              className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-              href="/decks/cfa-level-1-anki-deck"
-            >
-              CFA L1 Anki deck
-            </Link>
-            .
-          </p>
-        ) : null}
-        {deck.slug === "ptcb-2026-pass-pack" ? (
-          <p className="mt-6 max-w-3xl text-base leading-7 text-[#4f493e]">
-            Timed PTCE readiness:{" "}
-            <Link
-              className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-              href="/mock-exams/ptcb-pharmacy-technician-mock"
-            >
-              PTCB practice test
-            </Link>
-            . Singles:{" "}
-            <Link
-              className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-              href="/decks/ptcb-pharmacy-technician-anki-deck"
-            >
-              PTCB Anki deck
-            </Link>
-            .
-          </p>
-        ) : null}
-
         <div className="mt-6 max-w-3xl">
             <p className="text-xl leading-8 text-[#18140f]">{renderInlineMarkdown(shortPitch)}</p>
             {availableDeck &&
@@ -444,6 +390,8 @@ export default async function DeckPage({
                 examAccess={examAccessUi}
                 practiceMock={practiceMock}
                 secondaryLink={practiceMock ? undefined : secondaryCta}
+                hasDeck={examSkuHasDeck}
+                priceLabel={priceLabel}
               />
             ) : (
               <>
@@ -549,11 +497,10 @@ export default async function DeckPage({
             ) : null}
         </div>
 
+
         {deck.slug === "cfa-level-2-formula-reference-2026" ? (
           <CfaLevel2FormulaPreviewSection />
         ) : null}
-
-        {deck.slug === "cfa-level-1-anki-deck" ? <ReportLayoutPreview /> : null}
 
         <LlmFactsStrip
           deck={deck}
@@ -561,10 +508,6 @@ export default async function DeckPage({
           profile={examFactsProfile}
           variant="deck"
         />
-
-        {pricedPassPack && passPackMeta && availableDeck ? (
-          <DeckPassPackUpgradeSection passPack={pricedPassPack} savingsNote={passPackMeta.savingsNote} />
-        ) : null}
 
         {isPlanned ? (
           <DeckWaitlistCta
@@ -576,22 +519,10 @@ export default async function DeckPage({
 
         {availableDeck ? <DeckApkgPendingNotice deck={availableDeck} /> : null}
 
-        {deckExamVersion ? <DeckExamVersionBlock model={deckExamVersion} /> : null}
-
-        {showPracticeMockSection ? (
-          <div id="practice-mock">
-            <DeckPracticeMockSection
-              companionMock={mockFirst}
-              deck={deck}
-              mock={practiceMock}
-            />
-          </div>
-        ) : null}
-
         {deck.sampleCards.length > 0 ? (
           <section id="sample-cards" className="mt-12">
             <h2 className="text-2xl tracking-tight">
-              {deck.format === "PDF" ? "PDF previews" : "Card inspection"}
+              {deck.format === "PDF" ? "PDF previews" : "Sample cards"}
             </h2>
             {deck.format === "PDF" ? null : (
               <p className="mt-2 text-sm text-muted">{deck.sampleCards.length} of the shipped cards.</p>
@@ -602,89 +533,29 @@ export default async function DeckPage({
               </p>
             ) : null}
             <div className="mt-5 space-y-6">
-              {deck.sampleCards.map((card) => (
-                <article
-                  className={
-                    deck.format === "PDF"
-                      ? "overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]"
-                      : "overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]"
-                  }
+              {deck.sampleCards.slice(0, 1).map((card) => (
+                <DeckSampleCard
+                  card={card}
+                  format={deck.format}
                   key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
-                >
-                  {deck.format === "PDF" ? (
-                    <div className="border-b border-[#18140f]/10 p-5 sm:p-6">
-                      <h3 className="text-xl font-semibold leading-tight">{card.question}</h3>
-                      <p className="mt-3 max-w-2xl text-sm leading-7 text-[#5f5749]">{card.answer}</p>
-                    </div>
-                  ) : null}
-                  {card.imageUrl ? (
-                    <div
-                      className={
-                        deck.format === "PDF"
-                          ? "flex max-h-[700px] items-start justify-center overflow-hidden bg-[#f6efe8] p-3 sm:p-5"
-                          : "bg-[#f6efe8] p-3 sm:p-4"
-                      }
-                    >
-                      {deck.format === "PDF" ? (
-                        <Image
-                          alt={`PDF preview: ${card.question}`}
-                          className="h-auto w-full rounded-2xl"
-                          height={1780}
-                          sizes="(max-width: 1024px) 100vw, 896px"
-                          src={card.imageUrl}
-                          width={2200}
-                        />
-                      ) : (
-                        <img
-                          alt={`Sample Anki card: ${card.question}`}
-                          className="mx-auto h-auto w-full rounded-xl"
-                          decoding="async"
-                          loading="lazy"
-                          src={card.imageUrl}
-                        />
-                      )}
-                    </div>
-                  ) : (
-                    <div className="flex min-h-48 items-center justify-center bg-gradient-to-br from-[#f4dccf] via-[#fff8f0] to-[#f6efe8] px-6 py-10 text-center">
-                      <p className="text-2xl font-semibold text-[#18140f]">{card.question}</p>
-                    </div>
-                  )}
-                  {deck.format !== "PDF" ? (
-                    <div className="space-y-4 p-5">
-                      <p className="text-xs uppercase tracking-[0.14em] text-muted">Front</p>
-                      <h3 className="text-lg">{card.question}</h3>
-                      <p className="text-xs uppercase tracking-[0.14em] text-muted">Back</p>
-                      <p className="text-sm leading-7 text-muted">{card.answer}</p>
-                      {card.audioUrl ? (
-                        <audio controls preload="metadata" src={card.audioUrl} className="mt-4 h-10 w-full">
-                          Your browser does not support the audio element.
-                        </audio>
-                      ) : null}
-                      {card.audioUrlEs ? (
-                        <div className="mt-4 space-y-2">
-                          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#8a7d68]">
-                            Spanish audio
-                          </p>
-                          <audio controls preload="metadata" src={card.audioUrlEs} className="h-10 w-full">
-                            Your browser does not support the audio element.
-                          </audio>
-                        </div>
-                      ) : null}
-                      {card.audioUrlIt ? (
-                        <div className="mt-4 space-y-2">
-                          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#8a7d68]">
-                            Italian audio
-                          </p>
-                          <audio controls preload="metadata" src={card.audioUrlIt} className="h-10 w-full">
-                            Your browser does not support the audio element.
-                          </audio>
-                        </div>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </article>
+                />
               ))}
             </div>
+            {deck.sampleCards.length > 1 ? (
+              <CollapsibleDetails
+                summary={`Show ${deck.sampleCards.length - 1} more ${deck.format === "PDF" ? "PDF previews" : "sample cards"}`}
+              >
+                <div className="space-y-6">
+                  {deck.sampleCards.slice(1).map((card) => (
+                    <DeckSampleCard
+                      card={card}
+                      format={deck.format}
+                      key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
+                    />
+                  ))}
+                </div>
+              </CollapsibleDetails>
+            ) : null}
           </section>
         ) : null}
 
@@ -720,40 +591,6 @@ export default async function DeckPage({
             )}
           </section>
         ) : null}
-
-        {pricedCompanionDeck && availableDeck ? (
-          <DeckCompanionProductSection
-            companion={pricedCompanionDeck}
-            deck={availableDeck}
-            sameBank={isSameBankCompanion(deck.slug)}
-            note={getCompanionNote(deck.slug)}
-          />
-        ) : null}
-
-        <section id="facts" className="mt-12">
-          <h2 className="text-2xl font-semibold tracking-tight">Product facts</h2>
-          <dl className="mt-4 grid gap-px overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#18140f]/10 sm:grid-cols-2">
-            {[
-              [deck.format === "PDF" ? "Contents" : "Cards", deck.facts.cards],
-              ["Coverage", deck.facts.topics],
-              ["Format", deck.format],
-              ["Price", priceLabel],
-              ["Checkout", isPlanned ? "Waitlist" : availableDeck?.checkoutProvider],
-              [
-                "Exam cycle",
-                isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_EXAM_CYCLE : deck.facts.examYear,
-              ],
-              ["Delivery", deck.facts.delivery],
-            ].map(([label, value]) => (
-              <div className="bg-[#fffaf0] px-5 py-4" key={label}>
-                <dt className="font-mono text-xs uppercase tracking-[0.18em] text-[#7a6e5a]">
-                  {label}
-                </dt>
-                <dd className="mt-2 font-medium">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
 
         {deck.topicCoverage.length > 0 ? (
           <section className="mt-12" id="repair">
@@ -818,25 +655,66 @@ export default async function DeckPage({
           </section>
         ) : null}
 
-        {examFactsProfile ? (
-          <DeckExamFactsSection deck={deck} profile={examFactsProfile} />
+        <section id="facts" className="mt-12">
+          <h2 className="text-2xl font-semibold tracking-tight">Product facts</h2>
+          <dl className="mt-4 grid gap-px overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#18140f]/10 sm:grid-cols-2">
+            {[
+              [deck.format === "PDF" ? "Contents" : "Cards", deck.facts.cards],
+              ["Coverage", deck.facts.topics],
+              ["Format", deck.format],
+              ["Price", priceLabel],
+              ["Checkout", isPlanned ? "Waitlist" : availableDeck?.checkoutProvider],
+              [
+                "Exam cycle",
+                isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_EXAM_CYCLE : deck.facts.examYear,
+              ],
+              ["Delivery", deck.facts.delivery],
+            ].map(([label, value]) => (
+              <div className="bg-[#fffaf0] px-5 py-4" key={label}>
+                <dt className="font-mono text-xs uppercase tracking-[0.18em] text-[#7a6e5a]">
+                  {label}
+                </dt>
+                <dd className="mt-2 font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {practiceMock ? (
+          <DeckHowItWorks
+            deckShortName={deck.shortName}
+            freeQuestionCount={freeQuestionCount}
+            hasDeck={examSkuHasDeck}
+            mockSlug={practiceMock.slug}
+          >
+            {deck.slug === "cfa-level-1-anki-deck" ? (
+              <ReportLayoutPreview embedded freeQuestionCount={freeQuestionCount} />
+            ) : null}
+          </DeckHowItWorks>
         ) : null}
 
-        {deckEditorial ? <DeckEditorialSection bundle={deckEditorial} /> : null}
+        {deckExamVersion ? <DeckExamVersionBlock model={deckExamVersion} /> : null}
 
+        {/* Exam reference and editorial live behind one toggle so the buy path stays short; the
+            text stays in the DOM for search and LLM crawlers. */}
         <CollapsibleDetails
           hint={deckMoreAboutHint(deck)}
           id="more-about"
           summary={`More about ${deck.shortName}`}
         >
           <div className="space-y-10 [&_section]:!mt-0">
+            {examFactsProfile ? (
+              <DeckExamFactsSection deck={deck} profile={examFactsProfile} />
+            ) : null}
+            {deckEditorial ? <DeckEditorialSection bundle={deckEditorial} /> : null}
             <DeckSeoSections deck={deck} />
             <DeckPositioningSection deck={deck} />
             <DeckUniqueContentSection deck={deck} />
           </div>
         </CollapsibleDetails>
 
-        <section id="faq" className="mt-8">
+        {dedupedFaqs.length > 0 ? (
+        <section id="faq" className="mt-12">
           <h2 className="text-xl font-semibold tracking-tight">
             {examFactsProfile
               ? `${examFactsProfile.exam_facts.exam_name} & product FAQ`
@@ -863,10 +741,35 @@ export default async function DeckPage({
             </CollapsibleDetails>
           ) : null}
         </section>
+        ) : null}
 
+        {availableDeck && availableDeck.checkoutProvider !== "App Store" ? (
+          <DeckFinalCta
+            checkoutCtaLabel={checkoutCtaLabel}
+            checkoutPath={deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
+            examAccess={examAccessUi}
+            freeMockHref={practiceMock ? `/mock-exams/${practiceMock.slug}` : undefined}
+            freeQuestionCount={practiceMock ? freeQuestionCount : undefined}
+            shortName={deck.shortName}
+          />
+        ) : null}
+
+        <section className="mt-12 space-y-4" id="also-available">
+          <h2 className="text-2xl font-semibold tracking-tight">Also available</h2>
+          {pricedPassPack && passPackMeta && availableDeck ? (
+            <DeckPassPackUpgradeSection passPack={pricedPassPack} />
+          ) : null}
+        {pricedCompanionDeck && availableDeck ? (
+          <DeckCompanionProductSection
+            companion={pricedCompanionDeck}
+            deck={availableDeck}
+            sameBank={isSameBankCompanion(deck.slug)}
+            note={getCompanionNote(deck.slug)}
+          />
+        ) : null}
         {relatedStudyPaths.length > 0 ? (
-          <section className="mt-8 rounded-3xl border border-[#18140f]/10 bg-[#fffaf0]/70 p-5">
-            <h2 className="text-lg font-semibold tracking-tight">Also useful</h2>
+          <section className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0]/70 p-5">
+            <h3 className="text-lg font-semibold tracking-tight">Related study paths</h3>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {relatedStudyPaths.map((path) => (
                 <Link
@@ -881,6 +784,7 @@ export default async function DeckPage({
             </div>
           </section>
         ) : null}
+        </section>
 
         <RelatedExamGuidesSection
           deckSlug={deck.slug}
@@ -942,11 +846,7 @@ export default async function DeckPage({
           practiceMock ? `/mock-exams/${practiceMock.slug}` : undefined
         }
         practiceMockLabel={
-          practiceMock
-            ? practiceMock.questionCount > FREE_DIAGNOSTIC_QUESTIONS
-              ? `Free ${FREE_DIAGNOSTIC_QUESTIONS}-q diagnostic`
-              : `Free ${practiceMock.questionCount}-q test`
-            : undefined
+          practiceMock ? `Free ${freeQuestionCount}-question diagnostic` : undefined
         }
         priceLabel={isPlanned ? "Planned · waitlist" : priceLabel}
         shortName={deck.shortName}

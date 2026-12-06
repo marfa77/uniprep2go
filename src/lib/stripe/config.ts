@@ -55,7 +55,10 @@ export function stripePriceIdForKind(kind: StripeCheckoutKind): string | null {
       return process.env.STRIPE_PRICE_BANK_PASS?.trim() || null;
     case "deck":
     case "catalog_key":
-      return process.env.STRIPE_PRICE_DECK?.trim() || null;
+      // STRIPE_PRICE_DECK is a legacy $23 Price with a generic "Anki Deck / PDF" name. Deck and
+      // catalog checkouts now use inline price_data so Stripe shows the product name and the
+      // same $25 the page shows.
+      return null;
     default:
       return null;
   }
