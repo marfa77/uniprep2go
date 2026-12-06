@@ -568,7 +568,7 @@ export function BankCarousel({
                 {bankPassCheckoutButtonLabel}
               </a>
             )}
-            {deckForSale ? " The Anki file is a separate purchase." : ""}
+            {deckForSale ? " Anki is included in Exam Pass when this exam ships a deck." : ""}
           </p>
         )
       ) : (

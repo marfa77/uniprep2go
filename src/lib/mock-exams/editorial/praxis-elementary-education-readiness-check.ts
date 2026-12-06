@@ -1,7 +1,7 @@
 import type { MockEditorialBundle } from "./types";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
-  MOCK_PASS_PRICE_USD,
+  EXAM_PASS_PRICE_USD,
   mockAccessLine,
   requireMockConfig,
   topicLabel,
@@ -88,7 +88,7 @@ export const praxisElementaryEducationEditorial: MockEditorialBundle = {
     },
     {
       question: "How long is the UniPrep2Go Praxis Elementary Education practice test?",
-      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, much shorter than the real 4 hours 35 minutes, and it mixes all four areas in one sitting instead of four separately timed subtests. It is our own practice, not an ETS test, and UniPrep2Go is not affiliated with ETS. Unlimited retakes are on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, much shorter than the real 4 hours 35 minutes, and it mixes all four areas in one sitting instead of four separately timed subtests. It is our own practice, not an ETS test, and UniPrep2Go is not affiliated with ETS. Unlimited retakes are on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
   ],
   sources: [

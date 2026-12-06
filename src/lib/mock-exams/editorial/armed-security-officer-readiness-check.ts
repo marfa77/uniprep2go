@@ -1,7 +1,7 @@
 import type { MockEditorialBundle } from "./types";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
-  MOCK_PASS_PRICE_USD,
+  EXAM_PASS_PRICE_USD,
   mockAccessLine,
   requireMockConfig,
   topicLabel,
@@ -71,7 +71,7 @@ export const armedSecurityOfficerEditorial: MockEditorialBundle = {
     },
     {
       question: "How is the UniPrep2Go armed security officer practice test different from the real course?",
-      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes. It is our own written practice material, with no range work, and does not replace an approved firearms course. Unlimited retakes are on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes. It is our own written practice material, with no range work, and does not replace an approved firearms course. Unlimited retakes are on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
   ],
   sources: [

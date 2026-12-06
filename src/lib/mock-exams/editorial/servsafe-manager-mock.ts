@@ -1,7 +1,7 @@
 import type { MockEditorialBundle } from "./types";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
-  MOCK_PASS_PRICE_USD,
+  EXAM_PASS_PRICE_USD,
   largestTopicsLine,
   mockAccessLine,
   requireMockConfig,
@@ -99,7 +99,7 @@ export const servsafeManagerEditorial: MockEditorialBundle = {
     },
     {
       question: "How long is the UniPrep2Go ServSafe Manager practice test?",
-      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full mock is ${config.questionCount} questions in ${config.durationMinutes} minutes with a ${target}% readiness target. Unlimited retakes are on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full mock is ${config.questionCount} questions in ${config.durationMinutes} minutes with a ${target}% readiness target. Unlimited retakes are on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
   ],
   sources: [

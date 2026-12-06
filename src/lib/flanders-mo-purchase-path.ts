@@ -51,7 +51,7 @@ export const FLANDERS_MO_OFFICIAL_PASS_RULE =
 export const FLANDERS_MO_DECK_EXAM_CYCLE = "Flemish inburgering — MO (course + test)";
 
 export const FLANDERS_MO_DECK_DELIVERY_LINE =
-  "One-time purchase · .apkg for Anki (desktop, AnkiMobile, AnkiDroid) · instant download after payment · lifetime access";
+  "Exam Pass $25 · lifetime · full Dutch mock + on-site flips + 300-card .apkg + Telegram in @uniprep2go_bot";
 
 export function isFlandersMoMockSlug(slug: string): boolean {
   return slug === FLANDERS_MO_MOCK_SLUG;

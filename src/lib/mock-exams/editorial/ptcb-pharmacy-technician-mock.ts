@@ -1,5 +1,5 @@
 import type { MockEditorialBundle } from "./types";
-import { MOCK_PASS_PRICE_USD } from "../mock-pass";
+import { EXAM_PASS_PRICE_USD } from "../exam-pass-buyer";
 
 const CHECKED = "23 Nov 2026";
 
@@ -48,7 +48,7 @@ export const ptcbPharmacyEditorial: MockEditorialBundle = {
     {
       heading: "A 6-week PTCB plan with this mock",
       paragraphs: [
-        `**Week 0:** Free 25-question diagnostic. **Weeks 1–4:** Weekly blocks by exam weight — Medications 35%, Patient Safety 23.75%, Order Entry 22.5%, Federal Requirements 18.75% — plus the [PTCB Anki deck](/decks/ptcb-pharmacy-technician-anki-deck). **Weeks 5–6:** Full **90-question timed runs** on Mock Pass ($${MOCK_PASS_PRICE_USD}); finish with PTCB Practice Bank or Pre-PTCE.`,
+        `**Week 0:** Free 25-question diagnostic. **Weeks 1–4:** Weekly blocks by exam weight — Medications 35%, Patient Safety 23.75%, Order Entry 22.5%, Federal Requirements 18.75% — plus the [PTCB Anki deck](/decks/ptcb-pharmacy-technician-anki-deck). **Weeks 5–6:** Full **90-question timed runs** on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime); finish with PTCB Practice Bank or Pre-PTCE.`,
       ],
     },
   ],
@@ -99,5 +99,5 @@ export const ptcbPharmacyEditorial: MockEditorialBundle = {
     },
   ],
   ctaAfterWeights:
-    `Take **25 free PTCE-style questions** on the January 2026 outline (no signup). Unlimited full **90-question mocks** are $${MOCK_PASS_PRICE_USD}.`,
+    `Take **25 free PTCE-style questions** on the January 2026 outline (no signup). Unlimited full **90-question mocks** are $${EXAM_PASS_PRICE_USD}.`,
 };

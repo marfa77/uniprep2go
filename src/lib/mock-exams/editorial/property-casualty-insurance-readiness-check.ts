@@ -1,7 +1,7 @@
 import type { MockEditorialBundle } from "./types";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
-  MOCK_PASS_PRICE_USD,
+  EXAM_PASS_PRICE_USD,
   mockAccessLine,
   requireMockConfig,
   largestTopicsLine,
@@ -90,7 +90,7 @@ export const propertyCasualtyInsuranceEditorial: MockEditorialBundle = {
     },
     {
       question: "How long is the UniPrep2Go Property & Casualty practice test?",
-      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes on general P&C concepts, with unlimited retakes on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks). It does not cover any state's law section.`,
+      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes on general P&C concepts, with unlimited retakes on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam). It does not cover any state's law section.`,
     },
   ],
   sources: [

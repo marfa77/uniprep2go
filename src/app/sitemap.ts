@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "../lib/blog";
-import { availableDecks } from "../lib/decks";
+import { storefrontAvailableDecks } from "../lib/decks";
 import {
   deckSitemapPriority,
   getGoogleSitemapBlogSlugs,
@@ -88,7 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           : 0.7,
     }));
 
-  const deckPages = availableDecks
+  const deckPages = storefrontAvailableDecks
     .filter((deck) => !isPrep2GoAppDeckSlug(deck.slug))
     .map((deck) => ({
       url: `${siteUrl}/decks/${deck.slug}`,

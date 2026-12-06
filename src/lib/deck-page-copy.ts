@@ -4,13 +4,15 @@ import {
 } from "./checkout-pricing";
 import { withCatalogProductPrices } from "./catalog-price";
 import { isCatalogKeyEnabled } from "./catalog-key";
+import { isCatalogKeyStorefrontEnabled } from "./storefront-catalog";
 import type { Deck } from "./decks";
 import { getDeckSeoProfile } from "./deck-seo";
 import { pitchOverrides, longDescriptionOverrides } from "./deck-money-page-content";
 
 /** Hero one-liner — distinct from audience and longDescription. */
 function fillDeckMarketingCopy(deck: Deck, raw: string): string {
-  if (isCatalogKeyEnabled()) return withCatalogProductPrices(raw, deck.slug);
+  if (isCatalogKeyEnabled() && isCatalogKeyStorefrontEnabled())
+    return withCatalogProductPrices(raw, deck.slug);
   return fillProductPriceMentions(raw, resolveDeckPriceLabel(deck));
 }
 

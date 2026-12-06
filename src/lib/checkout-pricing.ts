@@ -1,5 +1,6 @@
 import {
   catalogAvailableDecks,
+  storefrontAvailableDecks,
   categoryLabels,
   categoryOrder,
   featuredDeckSlugs,
@@ -662,7 +663,7 @@ export async function getPricedDecks() {
   // Prep2Go Immigration App Store survival guides stay reachable by slug, but they
   // are not UniPrep2Go catalog SKUs — keep them off /decks and /pricing.
   return Promise.all(
-    catalogAvailableDecks
+    storefrontAvailableDecks
       .filter((deck) => !isPrep2GoAppDeckSlug(deck.slug))
       .map((deck) => resolveDeckPrice(deck)),
   );

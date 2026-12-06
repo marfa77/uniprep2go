@@ -630,8 +630,11 @@ export function MockExamClient({
       <MockFocusShell>
         <div className="space-y-6 px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:space-y-8 sm:px-6 sm:py-6">
           <MockResultUpsell
+            deckCardCount={linkedDeckCardCount}
             deckPageUrl={report.linkedDeckUrl}
             deckSlug={config.linkedDeckSlug}
+            fullQuestionCount={config.questionCount}
+            includesAnkiDeck={Boolean(linkedCheckout?.checkoutUrl)}
             isFreeDiagnostic={isFreeDiagnostic}
             linkedCheckout={resultCheckout}
             packCheckout={packCheckout}
@@ -689,19 +692,10 @@ export function MockExamClient({
               {...mockCheckoutLinks}
               bankCarouselHref={questions.length > 0 ? `/mock-exams/${config.slug}/cards` : null}
               bankTopicLine={report.repairPlan.map((item) => item.topicLabel).filter(Boolean).join(", ")}
-              deckOffer={
-                linkedCheckout?.checkoutUrl && linkedDeckPriceLabel
-                  ? {
-                      href: `/decks/${config.linkedDeckSlug}`,
-                      label: ankiOfferLabel(
-                        config.slug,
-                        linkedDeckCardCount,
-                        linkedDeckOffer?.priceLabel ?? linkedDeckPriceLabel,
-                      ),
-                    }
-                  : null
-              }
+              deckCardCount={linkedDeckCardCount}
               deckSlug={config.linkedDeckSlug}
+              includesAnkiDeck={Boolean(linkedCheckout?.checkoutUrl)}
+              deckOffer={null}
               freeAttempt={freeAttempt}
               mockSlug={config.slug}
               onClose={() => {
@@ -974,19 +968,10 @@ export function MockExamClient({
           {...mockCheckoutLinks}
           bankCarouselHref={questions.length > 0 ? `/mock-exams/${config.slug}/cards` : null}
           bankTopicLine={bankTopicLine}
-          deckOffer={
-            linkedCheckout?.checkoutUrl && linkedDeckPriceLabel
-              ? {
-                  href: linkedCheckout.checkoutUrl,
-                  label: ankiOfferLabel(
-                    config.slug,
-                    linkedDeckCardCount,
-                    linkedDeckOffer?.priceLabel ?? linkedDeckPriceLabel,
-                  ),
-                }
-              : null
-          }
+          deckCardCount={linkedDeckCardCount}
+          deckOffer={null}
           deckSlug={config.linkedDeckSlug}
+          includesAnkiDeck={Boolean(linkedCheckout?.checkoutUrl)}
           freeAttempt={freeAttempt}
           mockSlug={config.slug}
           onClose={() => {

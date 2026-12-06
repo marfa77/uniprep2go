@@ -1,5 +1,5 @@
 import type { MockEditorialBundle } from "./types";
-import { MOCK_PASS_PRICE_USD } from "../mock-pass";
+import { EXAM_PASS_PRICE_USD } from "../exam-pass-buyer";
 
 const CHECKED = "23 Nov 2026";
 
@@ -36,14 +36,14 @@ export const sieFullMockEditorial: MockEditorialBundle = {
     {
       heading: "A 4-week SIE plan with this mock",
       paragraphs: [
-        `**Week 0:** Free 25-question diagnostic. **Weeks 1–4 by FINRA section weight:** Products and Their Risks (33 scored items, 44%) first, then Trading/Accounts/Prohibited (23), Capital Markets (12), Regulatory (7). Drill the [SIE Anki deck](/decks/sie-exam-anki-deck). **Week 4:** Full **75-question timed mock** on Mock Pass ($${MOCK_PASS_PRICE_USD}), then FINRA’s [free 75-question practice test](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam/practice-test).`,
+        `**Week 0:** Free 25-question diagnostic. **Weeks 1–4 by FINRA section weight:** Products and Their Risks (33 scored items, 44%) first, then Trading/Accounts/Prohibited (23), Capital Markets (12), Regulatory (7). Drill the [SIE Anki deck](/decks/sie-exam-anki-deck). **Week 4:** Full **75-question timed mock** on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime), then FINRA’s [free 75-question practice test](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam/practice-test).`,
       ],
     },
   ],
   faqs: [
     {
       question: "Is there a free FINRA SIE practice test?",
-      answer: `Yes. FINRA publishes a free 75-question untimed practice test. On UniPrep2Go, start with **25 questions free, no signup**, then the full **75-question / 105-minute** mock on Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+      answer: `Yes. FINRA publishes a free 75-question untimed practice test. On UniPrep2Go, start with **25 questions free, no signup**, then the full **75-question / 105-minute** mock on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
     {
       question: "How much does the SIE cost and how long is it valid?",
@@ -82,5 +82,5 @@ export const sieFullMockEditorial: MockEditorialBundle = {
     },
   ],
   ctaAfterWeights:
-    `Start with **25 free SIE questions** in FINRA's section mix, then take the full **75-question test** — unlimited with Mock Pass for $${MOCK_PASS_PRICE_USD}.`,
+    `Start with **25 free SIE questions** in FINRA's section mix, then take the full **75-question test** — unlimited retakes on the $${EXAM_PASS_PRICE_USD} Exam Pass.`,
 };

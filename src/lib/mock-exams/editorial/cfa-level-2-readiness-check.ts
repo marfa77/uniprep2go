@@ -1,5 +1,5 @@
 import type { MockEditorialBundle } from "./types";
-import { MOCK_PASS_PRICE_USD } from "../mock-pass";
+import { EXAM_PASS_PRICE_USD } from "../exam-pass-buyer";
 
 const CHECKED = "23 Nov 2026";
 
@@ -32,7 +32,7 @@ export const cfaLevel2Editorial: MockEditorialBundle = {
       heading: "A 10-week Level II plan with this mock",
       paragraphs: [
         "CFA Institute notes that successful candidates report **over 300 hours** of study per level on average.",
-        `**Week 0:** Free 25-question diagnostic. **Weeks 1–6:** Topic blocks weighted to the largest bands. **Weeks 7–8:** **60 vignette-question timed runs** on Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks). **Weeks 9–10:** CFA Institute Learning Ecosystem mocks, then a final UniPrep run.`,
+        `**Week 0:** Free 25-question diagnostic. **Weeks 1–6:** Topic blocks weighted to the largest bands. **Weeks 7–8:** **60 vignette-question timed runs** on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam). **Weeks 9–10:** CFA Institute Learning Ecosystem mocks, then a final UniPrep run.`,
       ],
     },
   ],
@@ -74,5 +74,5 @@ export const cfaLevel2Editorial: MockEditorialBundle = {
     },
   ],
   ctaAfterWeights:
-    `Try **25 free vignette questions**, no signup; then run **60 timed** with Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+    `Try **25 free vignette questions**, no signup; then run **60 timed** with the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
 };

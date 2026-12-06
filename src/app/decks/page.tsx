@@ -124,12 +124,6 @@ export default async function DecksHubPage() {
           <Link className={btnChip} href="/language-certification-decks">
             Language hub
           </Link>
-          <Link className={btnChip} href="/decks/cfa-level-1-pass-pack">
-            CFA L1 Pass Pack
-          </Link>
-          <Link className={btnChip} href="/decks/ptcb-2026-pass-pack">
-            PTCB 2026 Pass Pack
-          </Link>
         </div>
         <div className="mt-4 flex flex-wrap gap-2 text-sm text-[#1f3a5f]">
           {examPaths.map((vertical) => (

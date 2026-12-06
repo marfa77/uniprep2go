@@ -1,8 +1,24 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import DeckPage from "@/app/decks/[slug]/page";
+import { getCatalogDeckBySlug } from "@/lib/decks";
+import { getPricedDeckBySlug } from "@/lib/checkout-pricing";
+import { offerCatalogKey } from "@/lib/catalog-key";
+import { publicDeckCheckoutPath } from "@/lib/public-buy-surfaces";
 import { BankPassWall } from "@/components/mock-exams/bank-carousel";
 import { legacyCheckoutHost } from "@/lib/test-forbidden-checkout-host";
+
+vi.mock("@/lib/exam-sku-access", () => ({
+  snapshotExamSkuAccess: async () => ({
+    examSlug: "series-7-readiness-check",
+    examPassActive: false,
+    mockUnlocked: false,
+    bankUnlocked: false,
+    deckPurchased: false,
+    skuFullyOwned: false,
+    showExamPassCheckout: true,
+    partialLegacyNote: null,
+  }),
+}));
 
 vi.mock("next/headers", () => ({
   cookies: async () => ({
@@ -58,21 +74,21 @@ describe("live checkout pages", () => {
     expect(html).not.toContain(legacyCheckoutHost());
   });
 
-  it("the catalog key button on the deck page avoids crawlable GET checkout hrefs", async () => {
+  it("does not merchandise catalog-key checkout on storefront decks", () => {
     process.env.CATALOG_KEY = "on";
-    const html = renderToStaticMarkup(
-      await DeckPage({ params: Promise.resolve({ slug: "cfa-level-1-anki-deck" }) }),
-    );
-    expect(hrefs(html).some((value) => value.includes("kind=catalog_key"))).toBe(false);
-    expect(html).not.toContain(legacyCheckoutHost());
+    const deck = getCatalogDeckBySlug("cfa-level-1-anki-deck");
+    if (deck?.status !== "available") throw new Error("cfa deck missing");
+    expect(offerCatalogKey(deck)).toBeNull();
+    expect(publicDeckCheckoutPath(deck)).not.toContain("kind=catalog_key");
   });
 
-  it("Series 7 deck buyer CTAs do not expose crawlable GET /api/stripe/checkout hrefs", async () => {
+  it("uses POST-style exam_pass checkout paths for Series 7", async () => {
     process.env.PAYMENTS_PROVIDER = "stripe";
-    const html = renderToStaticMarkup(
-      await DeckPage({ params: Promise.resolve({ slug: "series-7-anki-deck" }) }),
-    );
-    expect(hrefs(html).some((value) => value.includes("/api/stripe/checkout"))).toBe(false);
-    expect(html).toContain("Get Exam Pass");
+    const deck = await getPricedDeckBySlug("series-7-anki-deck");
+    expect(deck).toBeTruthy();
+    const path = publicDeckCheckoutPath(deck!);
+    expect(path).toContain("kind=exam_pass");
+    expect(path).not.toContain(`${legacyCheckoutHost()}`);
+    expect(path).not.toContain("kind=catalog_key");
   });
 });

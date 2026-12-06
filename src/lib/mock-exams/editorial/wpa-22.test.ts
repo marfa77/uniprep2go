@@ -3,7 +3,7 @@ import { getMockExamConfig } from "../configs";
 import { buildMockExamPageJsonLd } from "../llm";
 import { getBlogPostBySlug } from "../../blog";
 import { getMockEditorialBundle } from "./index";
-import { MOCK_PASS_PRICE_USD } from "./config-copy";
+import { EXAM_PASS_PRICE_USD } from "./config-copy";
 
 const MOCKS = [
   "nha-cpt-phlebotomy-readiness-check",
@@ -49,7 +49,7 @@ describe("WP-A PR 22 — mock editorial", () => {
     expect(text(slug)).toContain("390");
     expect(text(slug)).not.toMatch(/pass rate|% of candidates/i);
     // Mock Pass price (from mockAccessLine / final FAQ) is ours; no other dollar amounts (no exam fees).
-    const withoutOurPrice = text(slug).split(`$${MOCK_PASS_PRICE_USD}`).join("");
+    const withoutOurPrice = text(slug).split(`$${EXAM_PASS_PRICE_USD}`).join("");
     expect(withoutOurPrice).not.toMatch(/\$\d/);
     expect(text(slug, true).replace(/\(\$\d+, unlimited mocks\)/g, "")).not.toMatch(/\$\d/);
   });

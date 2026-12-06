@@ -28,7 +28,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
     heading: "Free CFA Level I practice options compared",
     checkedDate: "2026-10-24",
     lead:
-      "Pages that rank for “CFA Level 1 practice test” mostly offer a full 180-question mock. UniPrep2Go leads with a 75-question free start, no signup, from a 300-item bank on 2027 weights; Mock Pass unlocks 60-question / 90-minute timed sessions with topic scores. Not CFA Institute material.",
+      "Pages that rank for “CFA Level 1 practice test” mostly offer a full 180-question mock. UniPrep2Go leads with a 25-question free start, no signup, from a 300-item bank on 2027 weights; Exam Pass unlocks 60-question / 90-minute timed sessions with topic scores. Not CFA Institute material.",
     rows: [
       {
         name: "UniPrep2Go CFA Level 1 practice test",

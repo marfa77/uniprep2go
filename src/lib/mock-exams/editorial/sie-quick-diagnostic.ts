@@ -1,5 +1,5 @@
 import type { MockEditorialBundle } from "./types";
-import { MOCK_PASS_PRICE_USD, mockAccessLine, requireMockConfig, topicLabel } from "./config-copy";
+import { EXAM_PASS_PRICE_USD, mockAccessLine, requireMockConfig, topicLabel } from "./config-copy";
 
 const CHECKED = "24 Nov 2026";
 const SLUG = "sie-quick-diagnostic";
@@ -72,7 +72,7 @@ export const sieQuickDiagnosticEditorial: MockEditorialBundle = {
     },
     {
       question: "How long is the UniPrep2Go SIE quick diagnostic?",
-      answer: `${config.questionCount} questions in ${config.durationMinutes} minutes across FINRA's four SIE sections. For full-length practice use the full SIE mock; unlimited retakes are on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+      answer: `${config.questionCount} questions in ${config.durationMinutes} minutes across FINRA's four SIE sections. For full-length practice use the full SIE mock; unlimited retakes are on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
   ],
   sources: [

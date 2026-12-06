@@ -174,7 +174,7 @@ export function MockExamAboutSection({ config }: { config: MockExamConfig }) {
       >
         {waitlist || !deckBuyable
           ? `Join the ${linkedDeck?.shortName ?? "linked"} Anki waitlist`
-          : `Buy ${linkedDeck?.shortName ?? "the linked"} Anki deck to drill weak topics`}
+          : `Exam Pass includes the ${linkedDeck?.shortName ?? "linked"} Anki deck — see product page`}
       </Link>
     </div>
   );

@@ -192,11 +192,37 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
     <div className="mx-auto max-w-lg space-y-5 rounded-2xl border border-[#1f3a5f]/20 bg-[#f7f3ea] p-6">
       <h1 className="text-2xl font-semibold text-[#18140f]">Thank you</h1>
       {state.kind === "exam_pass" ? (
-        <p className="text-sm leading-6 text-[#4f493e]">
-          Your Exam Pass is active on this browser. Copy the activation key below for other devices, or paste it on this
-          exam&apos;s mock paywall or question-bank carousel.
-          {downloadHref ? " Your Anki deck download is ready below." : ""}
-        </p>
+        <>
+          <p className="text-sm leading-6 text-[#4f493e]">
+            Your Exam Pass is active on this browser. On another device, sign in with your email at{" "}
+            <Link className="font-medium text-[#1f3a5f] underline underline-offset-2" href="/login">
+              /login
+            </Link>
+            .
+            {downloadHref ? " Your Anki deck download is ready below." : ""}
+            {state.telegramStudyUrl ? " Telegram study is linked from the button below." : ""}
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {downloadHref ? (
+              <a className={btnPrimary} href={downloadHref}>
+                Download deck
+              </a>
+            ) : null}
+            {state.telegramStudyUrl ? (
+              <a
+                className={downloadHref ? btnSecondary : btnPrimary}
+                href={state.telegramStudyUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Open in Telegram
+              </a>
+            ) : null}
+            <Link className={btnSecondary} href={state.returnPath || "/mock-exams"}>
+              Back to this exam
+            </Link>
+          </div>
+        </>
       ) : state.kind === "mock_pass" ? (
         <p className="text-sm leading-6 text-[#4f493e]">
           Your Mock Pass is active on this browser. Copy the activation key below for other devices, or paste it on any
@@ -225,35 +251,26 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
           activationKey={state.activationKey}
           label={
             state.kind === "exam_pass"
-              ? "Exam Pass activation key"
+              ? "Backup key"
               : state.kind === "mock_pass"
-                ? "Mock Pass activation key"
+                ? "Exam Pass activation key"
                 : "Bank Pass activation key"
           }
         />
       ) : null}
 
-      {state.kind === "exam_pass" && state.telegramStudyUrl ? (
-        <a
-          className={btnPrimary}
-          href={state.telegramStudyUrl}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          Study in Telegram
-        </a>
+      {state.kind !== "exam_pass" ? (
+        <p className="text-xs leading-5 text-[#5f5749]">
+          Lost your key?{" "}
+          <Link className="font-medium text-[#1f3a5f] underline underline-offset-2" href="/login">
+            Sign in with your email
+          </Link>{" "}
+          to open every purchase on this address.
+        </p>
       ) : null}
 
-      <p className="text-xs leading-5 text-[#5f5749]">
-        Lost your key?{" "}
-        <Link className="font-medium text-[#1f3a5f] underline underline-offset-2" href="/login">
-          Sign in with your email
-        </Link>{" "}
-        to open every purchase on this address.
-      </p>
-
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        {downloadHref ? (
+        {state.kind === "exam_pass" ? null : downloadHref ? (
           <a className={btnPrimary} href={downloadHref}>
             Download now
           </a>
@@ -263,11 +280,7 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
             Download again
           </button>
         ) : null}
-        {state.kind === "exam_pass" ? (
-          <Link className={btnPrimary} href={state.returnPath || "/mock-exams"}>
-            Back to this exam
-          </Link>
-        ) : state.kind === "mock_pass" ? (
+        {state.kind === "exam_pass" ? null : state.kind === "mock_pass" ? (
           <Link className={btnPrimary} href={state.returnPath || "/mock-exams"}>
             Open mock exams
           </Link>

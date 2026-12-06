@@ -3,9 +3,7 @@ import { cookies } from "next/headers";
 import { MobileSiteNav } from "@/components/mobile-site-nav";
 import { BUYER_SESSION_COOKIE, verifyBuyerSession } from "@/lib/buyer/session-token";
 import { SiteAccessBadges } from "@/components/site-access-badges";
-import { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled } from "@/lib/catalog-key";
 import { btnFocus, btnLinkNav, btnPrimarySm, cx } from "@/lib/ui-button-classes";
-import { headerDeckCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import { siteConfig } from "@/lib/site";
 
 const headerLinks = [
@@ -21,10 +19,9 @@ export type SiteHeaderCta = {
 };
 
 function defaultHeaderCta(): SiteHeaderCta {
-  const amount = isCatalogKeyEnabled() ? CATALOG_KEY_PRICE_USD : 19;
   return {
-    href: "/decks/cfa-level-1-anki-deck",
-    label: headerDeckCtaLabel(`$${amount}`),
+    href: "/mock-exams",
+    label: "Free practice tests",
   };
 }
 

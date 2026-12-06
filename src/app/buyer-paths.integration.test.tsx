@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import DeckPage from "@/app/decks/[slug]/page";
+import { getCatalogDeckBySlug } from "@/lib/decks";
+import { offerCatalogKey } from "@/lib/catalog-key";
 import { POST as postCards } from "@/app/api/mock-exams/[slug]/cards/route";
 import { POST as postReveal } from "@/app/api/mock-exams/[slug]/cards/reveal/route";
 import { POST as postBankRedeem } from "@/app/api/mock-exams/bank-pass/redeem/route";
@@ -24,6 +25,19 @@ const EXAM = "cfa-level-1-readiness-check";
 
 const jar = vi.hoisted(() => new Map<string, string>());
 const getBlob = vi.hoisted(() => vi.fn());
+
+vi.mock("@/lib/exam-sku-access", () => ({
+  snapshotExamSkuAccess: async () => ({
+    examSlug: "cfa-level-1-readiness-check",
+    examPassActive: false,
+    mockUnlocked: false,
+    bankUnlocked: false,
+    deckPurchased: false,
+    skuFullyOwned: false,
+    showExamPassCheckout: true,
+    partialLegacyNote: null,
+  }),
+}));
 
 vi.mock("next/headers", () => ({
   cookies: async () => ({
@@ -227,16 +241,11 @@ describe("integration: question bank from the first free card to the paid bank",
 });
 
 describe("integration: deck page to a file download", () => {
-  it("shows Stripe catalog checkout on the deck page; redeem API still unlocks downloads", async () => {
+  it("keeps catalog-key redeem working while storefront checkout stays Exam Pass", async () => {
     process.env.CATALOG_KEY = "on";
-    const page = renderToStaticMarkup(
-      await DeckPage({ params: Promise.resolve({ slug: "cfa-level-1-anki-deck" }) }),
-    );
-    expect(page).toContain('id="sample-cards"');
-    expect(page).toContain("kind=catalog_key");
-    expect(page).not.toContain(legacyCheckoutHost());
-    expect(page).not.toContain('id="catalog-key-cfa-level-1-anki-deck"');
-    expect(page).not.toContain("Download with key");
+    const deck = getCatalogDeckBySlug("cfa-level-1-anki-deck");
+    if (deck?.status !== "available") throw new Error("cfa deck missing");
+    expect(offerCatalogKey(deck)).toBeNull();
 
     const rejected = await postCatalogRedeem(
       new Request("https://uniprep2go.study/api/catalog-key/redeem", {

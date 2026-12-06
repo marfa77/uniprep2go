@@ -35,6 +35,16 @@ describe("seo utilities (Barakhlo patterns)", () => {
     expect(fitted).toBe("Alpha bravo charlie delta.");
   });
 
+  it("noindexes legacy storefront-only deck SKUs", () => {
+    expect(shouldIndexDeck({ status: "available", slug: "cfa-level-1-pass-pack" })).toBe(false);
+    expect(shouldIndexDeck({ status: "available", slug: "cfa-level-1-formula-reference-2026" })).toBe(
+      false,
+    );
+    expect(deckRobots({ status: "available", slug: "ptcb-2026-pass-pack" })).toMatchObject({
+      index: false,
+    });
+  });
+
   it("builds homepage metadata from live catalog counts without CFA title cannibalization", () => {
     const counts = getHomeCatalogCounts();
     const meta = buildHomeMetadata(counts);

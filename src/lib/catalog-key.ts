@@ -4,6 +4,7 @@ import {
   isCatalogKeyEnabled,
   isCatalogKeyFileSku,
 } from "./catalog-key-pricing";
+import { isCatalogKeyStorefrontEnabled } from "./storefront-catalog";
 import { stripeCheckoutStartPath } from "./stripe/checkout-start-path";
 
 export { CATALOG_KEY_PRICE_USD, isCatalogKeyEnabled, isCatalogKeyFileSku } from "./catalog-key-pricing";
@@ -90,7 +91,12 @@ export type CatalogKeyOffer = {
 
 /** Point a file SKU at the shared $23 checkout. Returns null when the flag is off or the SKU is not a file. */
 export function offerCatalogKey(deck: CatalogAvailableDeck): CatalogKeyOffer | null {
-  if (!isCatalogKeyEnabled() || !isCatalogKeyFileSku(deck)) return null;
+  if (
+    !isCatalogKeyEnabled() ||
+    !isCatalogKeyStorefrontEnabled() ||
+    !isCatalogKeyFileSku(deck)
+  )
+    return null;
   const checkoutUrl = stripeCheckoutStartPath({
     kind: "catalog_key",
     deckSlug: deck.slug,

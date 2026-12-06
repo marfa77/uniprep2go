@@ -28,16 +28,14 @@ const HOME_CATALOG_DECKS_PER_GROUP = 6;
 
 /** Compact homepage index-boost — Tier A money only. */
 const popularDeckBoostLinks = [
-  { href: "/decks/cfa-level-1-pass-pack", label: "CFA L1 Pass Pack" },
-  { href: "/decks/ptcb-2026-pass-pack", label: "PTCB 2026 Pass Pack" },
-  { href: "/decks/ptcb-study-guide-2026", label: "PTCB study guide" },
+  { href: "/decks/cfa-level-1-anki-deck", label: "CFA L1 deck" },
   { href: "/decks/series-63-anki-deck", label: "Series 63" },
   { href: "/decks/sie-exam-anki-deck", label: "SIE" },
   { href: "/decks/series-65-anki-deck", label: "Series 65" },
   { href: "/decks/life-and-health-insurance-exam-anki-deck", label: "Life & Health" },
   { href: "/decks/hvac-epa-608-anki-deck", label: "EPA 608 Anki deck" },
   { href: "/decks/servsafe-manager-anki-deck", label: "ServSafe" },
-  { href: "/decks/cfa-level-2-formula-reference-2026", label: "CFA L2 formulas" },
+  { href: "/decks/ptcb-pharmacy-technician-anki-deck", label: "PTCB" },
   { href: "/mock-exams", label: "All mocks" },
   { href: "/decks", label: "All decks" },
 ] as const;
@@ -226,8 +224,8 @@ export default async function HomePage() {
               </a>
             </p>
             <p className="mt-5 max-w-2xl text-sm leading-6 text-[#5f5749]">
-              The first nine question-bank cards on a practice test are free. Exam Pass is $25 per exam for the
-              rest of every exam. The Anki file is a separate purchase.
+              The first nine question-bank cards on a practice test are free. Each exam has one Exam Pass ($25
+              lifetime) for full mocks, on-site flips, and the Anki deck when included.
             </p>
             <p className="mt-5 text-sm text-[#5f5749]">
               Also:{" "}

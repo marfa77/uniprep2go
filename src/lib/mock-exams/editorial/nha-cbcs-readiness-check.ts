@@ -1,7 +1,7 @@
 import type { MockEditorialBundle } from "./types";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
-  MOCK_PASS_PRICE_USD,
+  EXAM_PASS_PRICE_USD,
   mockAccessLine,
   requireMockConfig,
   topicLabel,
@@ -93,7 +93,7 @@ export const nhaCbcsEditorial: MockEditorialBundle = {
     },
     {
       question: "How does the UniPrep2Go CBCS practice test work?",
-      answer: `You can try the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, which is shorter than the official exam, and every item is our own scenario writing. UniPrep2Go is not affiliated with NHA. Unlimited retakes are on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+      answer: `You can try the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, which is shorter than the official exam, and every item is our own scenario writing. UniPrep2Go is not affiliated with NHA. Unlimited retakes are on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
   ],
   sources: [

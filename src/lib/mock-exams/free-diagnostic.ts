@@ -1,15 +1,13 @@
+import { EXAM_PASS_GENERIC_LABEL } from "./exam-pass-buyer";
 import type { MockExamConfig } from "./types";
 
-/** The free first attempt is a short diagnostic; Mock Pass attempts run the full session. */
+/** The free first attempt is a short diagnostic; Exam Pass unlocks the full session. */
 export const FREE_DIAGNOSTIC_QUESTIONS = 25;
 
 type FreeCountConfig = Pick<MockExamConfig, "questionCount" | "freeQuestionCount">;
 
-/** Per-mock free count when set; otherwise the global 25 (capped to session length). */
+/** Free tier is always 25 questions (capped to full session length when shorter). */
 export function resolveFreeQuestionCount(config: FreeCountConfig): number {
-  if (config.freeQuestionCount != null) {
-    return config.freeQuestionCount;
-  }
   return Math.min(FREE_DIAGNOSTIC_QUESTIONS, config.questionCount);
 }
 
@@ -38,19 +36,19 @@ export function freeSessionFacts(
   };
 }
 
-/** Catalog/markdown line: "free 25-question / 35-minute diagnostic (1 attempt, no signup); full 75-question mock on Mock Pass". */
+/** Catalog/markdown line: free diagnostic, then full mock on Exam Pass. */
 export function freeVersionLine(config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   return hasShortFreeDiagnostic(config)
-    ? `free ${freeQuestionCount}-question / ${freeDurationMinutes}-minute diagnostic (1 attempt, no signup); full ${config.questionCount}-question mock on Mock Pass`
+    ? `free ${freeQuestionCount}-question / ${freeDurationMinutes}-minute diagnostic (1 attempt, no signup); full ${config.questionCount}-question mock on ${EXAM_PASS_GENERIC_LABEL}`
     : `free ${freeQuestionCount}-question / ${freeDurationMinutes}-minute mock (1 attempt, no signup)`;
 }
 
-/** Card/stat line: "Free 25-question diagnostic · 35 min · full 75Q on Mock Pass". */
+/** Card/stat line for hubs and catalog cards. */
 export function freeMockStatLine(config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   return hasShortFreeDiagnostic(config)
-    ? `Free ${freeQuestionCount}-question diagnostic · ${freeDurationMinutes} min · full ${config.questionCount}Q on Mock Pass`
+    ? `Free ${freeQuestionCount}-question diagnostic · ${freeDurationMinutes} min · full ${config.questionCount}Q on ${EXAM_PASS_GENERIC_LABEL}`
     : `Free ${freeQuestionCount}-question diagnostic · ${freeDurationMinutes} min`;
 }
 

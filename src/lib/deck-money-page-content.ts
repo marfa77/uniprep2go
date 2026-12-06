@@ -51,7 +51,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "ptcb-pharmacy-technician-anki-deck":
     "300 PTCE cards weighted to the 2026 outline — drugs, law, safety, sigs, and math — drill after the [PTCB practice test](/mock-exams/ptcb-pharmacy-technician-mock) scores your weak domains.",
   "belgium-flanders-mo-anki-deck":
-    "300 Dutch MO civics cards with a teaching line on every card — institutions, rights, daily life, and AgII pathway honesty (official standaardtest is 41 MCQ / 120 min after the course). $19 one-time .apkg, plus a 60-question Dutch diagnostic (free 25-question version) from a 300-question bank. Not NT2 language vocab.",
+    "Exam Pass $25 · lifetime: full 60-question Dutch mock + on-site flips + 300 Dutch MO civics cards (.apkg) + Telegram in @uniprep2go_bot. Free 25-question diagnostic first. Not NT2 language vocab.",
   "luxembourg-vivre-ensemble-anki-deck":
     "239 French + 239 English Vivre ensemble cards in subdecks for the 3 official exam modules, each with a key-point explanation — facts checked against the 2023 Constitution. $16 one-time for both languages, plus a 40-question, 60-minute exam simulation (free 25-question version). Not Sproochentest.",
   "aspt-phlebotomy-anki-deck":
@@ -380,7 +380,7 @@ export const positioningOverrides: Partial<
       "300 Dutch MO civics cards with a teaching line on every card — not one-word trivia",
       "Covers institutions, rights/values, daily services, and AgII pathway honesty vs the official 41Q / 120 min standaardtest",
       "Pairs with a free 60-question Dutch diagnostic (free 25-question version) scored by topic",
-      "$19 one-time ownable .apkg — separate from NT2 language vocabulary",
+      "Exam Pass $25 · lifetime — mock, flips, .apkg, and Telegram in one SKU",
     ],
     summaryProse:
       "Flanders MO is course + standaardtest under AgII, not a public free 41-question bank. This deck drills Dutch civics themes with a why on every card, then you diagnose gaps on the timed mock — independent prep, not AgII material.",

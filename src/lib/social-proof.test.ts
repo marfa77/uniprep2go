@@ -3,46 +3,24 @@ import {
   formatCompactDeckPurchases,
   formatCompactMockStarts,
   socialProofFloor,
-  socialProofTier,
   withSocialProofFloor,
 } from "./social-proof";
 import { publicMockStartCount } from "./mock-exams/mock-start-count";
 import { publicDeckPurchaseCount } from "./deck-purchase-count";
 
-describe("social-proof floors", () => {
-  it("tiers flagship money above thin state RE", () => {
-    expect(socialProofTier("ptcb-pharmacy-technician-mock")).toBe("S");
-    expect(socialProofTier("series-63-anki-deck")).toBe("S");
-    expect(socialProofTier("ardms-spi-anki-deck")).toBe("B");
-    expect(socialProofTier("wyoming-real-estate-anki-deck")).toBe("C");
+describe("social-proof (real counts only)", () => {
+  it("does not apply marketing floors", () => {
+    expect(socialProofFloor("mockStarts", "ptcb-pharmacy-technician-mock")).toBe(0);
+    expect(withSocialProofFloor("mockStarts", "any-slug", 2)).toBe(2);
+    expect(withSocialProofFloor("mockStarts", "any-slug", 0)).toBe(0);
   });
 
-  it("gives deterministic varied floors in-range", () => {
-    const a = socialProofFloor("mockStarts", "ptcb-pharmacy-technician-mock");
-    const b = socialProofFloor("mockStarts", "ptcb-pharmacy-technician-mock");
-    expect(a).toBe(b);
-    expect(a).toBeGreaterThanOrEqual(260);
-    expect(a).toBeLessThanOrEqual(480);
-
-    const weak = socialProofFloor("mockStarts", "wyoming-real-estate-readiness-check");
-    expect(weak).toBeGreaterThanOrEqual(14);
-    expect(weak).toBeLessThanOrEqual(36);
-    expect(a).toBeGreaterThan(weak);
-  });
-
-  it("lets real counts beat the floor", () => {
-    const floor = socialProofFloor("deckPurchases", "ardms-spi-anki-deck");
-    expect(withSocialProofFloor("deckPurchases", "ardms-spi-anki-deck", floor + 40)).toBe(
-      floor + 40,
-    );
-    expect(withSocialProofFloor("deckPurchases", "ardms-spi-anki-deck", 1)).toBe(floor);
-  });
-
-  it("publishes mock/deck counts from floors when redis/sales are empty", () => {
-    expect(publicMockStartCount(0, "sie-full-mock")).toBeGreaterThanOrEqual(260);
-    expect(publicDeckPurchaseCount("medical-scribe-anki-deck")).toBeGreaterThanOrEqual(22);
-    expect(publicDeckPurchaseCount("ardms-spi-anki-deck")).toBeGreaterThanOrEqual(9);
-    expect(publicDeckPurchaseCount("belgium-flanders-mo-anki-deck")).toBeNull();
+  it("hides mock/deck counts below publish minimum", () => {
+    expect(publicMockStartCount(0, "sie-full-mock")).toBeNull();
+    expect(publicMockStartCount(2, "sie-full-mock")).toBeNull();
+    expect(publicMockStartCount(3, "sie-full-mock")).toBe(3);
+    expect(publicDeckPurchaseCount("medical-scribe-anki-deck")).toBeNull();
+    expect(publicDeckPurchaseCount("medical-scribe-anki-deck", 4)).toBe(4);
   });
 
   it("formats compact homepage tile labels", () => {

@@ -1,4 +1,4 @@
-import { catalogAvailableDecks } from "./decks";
+import { storefrontAvailableDecks } from "./decks";
 import { getAllMockExams } from "./mock-exams/configs";
 import { isPrep2GoAppDeckSlug } from "./prep2go-app-decks";
 import { shouldIndexMockExam } from "./seo";
@@ -8,8 +8,23 @@ export function getHomeCatalogCounts() {
   const indexedMockCount = getAllMockExams().filter((mock) =>
     shouldIndexMockExam(mock.slug),
   ).length;
-  const availableDeckCount = catalogAvailableDecks.filter(
+  const availableDeckCount = storefrontAvailableDecks.filter(
     (deck) => !isPrep2GoAppDeckSlug(deck.slug),
   ).length;
   return { indexedMockCount, availableDeckCount };
+}
+
+/** One mock count for catalog copy (indexed SEO mocks — same number in body + LLM strips). */
+export function getPublicMockCatalogCount(): number {
+  return getAllMockExams().filter((mock) => shouldIndexMockExam(mock.slug)).length;
+}
+
+export function getMockCatalogCounts() {
+  const all = getAllMockExams();
+  const indexedMockCount = all.filter((mock) => shouldIndexMockExam(mock.slug)).length;
+  return {
+    totalMockCount: all.length,
+    indexedMockCount,
+    publicMockCount: indexedMockCount,
+  };
 }

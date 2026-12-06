@@ -22,6 +22,7 @@ import { getDeckEditorialBundle } from "@/lib/deck-editorial";
 import { DeckHeroBuyBlock } from "@/components/decks/deck-hero-buy-block";
 import { DeckPositioningSection } from "@/components/decks/deck-positioning-section";
 import { DeckPassPackUpgradeSection } from "@/components/decks/deck-pass-pack-upgrade-section";
+import { isLegacyStorefrontDeckSlug } from "@/lib/storefront-catalog";
 import { DeckPracticeMockSection } from "@/components/decks/deck-practice-mock-section";
 import { DeckRelatedDecks } from "@/components/decks/deck-related-decks";
 import { DeckSeoSections } from "@/components/decks/deck-seo-sections";
@@ -207,7 +208,8 @@ export default async function DeckPage({
     availableDeck && availableDeck.checkoutProvider !== "App Store"
       ? publicDeckCheckoutPath(availableDeck)
       : null;
-  const hideDeckBuyCta = Boolean(examAccessUi?.examPassActive);
+  const hideDeckBuyCta =
+    Boolean(examAccessUi?.examPassActive) || isLegacyStorefrontDeckSlug(deck.slug);
   const mockFirst = isMockFirstDeckPage(deck.slug);
   const companionDeck = getCompanionDeck(deck.slug);
   const pricedCompanionDeck =
@@ -388,14 +390,7 @@ export default async function DeckPage({
             >
               CFA Level 1 practice test
             </Link>{" "}
-            (25 questions free, no signup) before you buy the deck. Bundle deck + formula PDF in the{" "}
-            <Link
-              className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-              href="/decks/cfa-level-1-pass-pack"
-            >
-              CFA Level 1 Pass Pack
-            </Link>
-            .
+            (25 questions free, no signup) before you buy the deck.
           </p>
         ) : null}
         {deck.slug === "cfa-level-1-pass-pack" ? (
@@ -439,7 +434,9 @@ export default async function DeckPage({
 
         <div className="mt-6 max-w-3xl">
             <p className="text-xl leading-8 text-[#18140f]">{renderInlineMarkdown(shortPitch)}</p>
-            {availableDeck && availableDeck.checkoutProvider !== "App Store" ? (
+            {availableDeck &&
+            !isLegacyStorefrontDeckSlug(deck.slug) &&
+            availableDeck.checkoutProvider !== "App Store" ? (
               <DeckHeroBuyBlock
                 checkoutCtaLabel={checkoutCtaLabel}
                 checkoutPath={deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
