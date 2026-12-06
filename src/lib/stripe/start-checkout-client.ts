@@ -1,9 +1,11 @@
 import { attributionForStripeCheckoutBody } from "@/lib/attribution-client";
 import { waitForBeginCheckoutConversion } from "@/lib/gtag";
+import { normalizeInternalStripeCheckoutHref } from "./checkout-url";
 import { parseStripeCheckoutStartPath } from "./parse-checkout-start";
 
 export async function postStripeCheckoutAndRedirect(checkoutPath: string): Promise<void> {
-  const parsed = parseStripeCheckoutStartPath(checkoutPath);
+  const normalized = normalizeInternalStripeCheckoutHref(checkoutPath) ?? checkoutPath;
+  const parsed = parseStripeCheckoutStartPath(normalized);
   if (!parsed) {
     throw new Error("Invalid Stripe checkout path.");
   }

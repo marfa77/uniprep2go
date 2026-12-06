@@ -12,6 +12,10 @@ import {
   readCookieConsent,
   subscribeToCookieConsent,
 } from "@/lib/cookie-consent";
+import {
+  isInternalStripeCheckoutHref,
+  normalizeInternalStripeCheckoutHref,
+} from "@/lib/stripe/checkout-url";
 import { btnPrimarySm, btnSecondarySm, cx } from "@/lib/ui-button-classes";
 
 type DeckStickyCheckoutBarProps = {
@@ -84,7 +88,9 @@ export function DeckStickyCheckoutBar({
 
   const active = examAccess ? examPassAccessLabel(examAccess) : null;
   const stripeCheckoutPath =
-    checkoutPath && checkoutPath.startsWith("/api/stripe/") ? checkoutPath : null;
+    checkoutPath && isInternalStripeCheckoutHref(checkoutPath)
+      ? normalizeInternalStripeCheckoutHref(checkoutPath)
+      : null;
 
   const checkoutLink =
     active ? (

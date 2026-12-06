@@ -4,6 +4,7 @@ import {
   publicDeckCheckoutPath,
   publicMockPassCheckoutPath,
 } from "@/lib/public-buy-surfaces";
+import { parseStripeCheckoutStartPath } from "./parse-checkout-start";
 
 export { stripeCheckoutStartPath } from "./checkout-start-path";
 import { stripeCheckoutStartPath } from "./checkout-start-path";
@@ -33,5 +34,24 @@ export function resolveDeckCheckoutUrl(deckSlug: string, _legacyUrl: string, ret
 }
 
 export function isInternalStripeCheckoutHref(href: string): boolean {
-  return href.startsWith("/api/stripe/checkout");
+  return parseStripeCheckoutStartPath(href) !== null;
+}
+
+/** Relative checkout path for client POST (catalog may expose absolute URLs). */
+export function normalizeInternalStripeCheckoutHref(href: string): string | null {
+  const trimmed = href.trim();
+  const pathAndQuery = (() => {
+    if (trimmed.startsWith("/api/stripe/checkout")) return trimmed;
+    try {
+      const url = new URL(trimmed);
+      if (!url.pathname.startsWith("/api/stripe/checkout")) return null;
+      return `${url.pathname}${url.search}`;
+    } catch {
+      return null;
+    }
+  })();
+  if (!pathAndQuery || !parseStripeCheckoutStartPath(pathAndQuery)) {
+    return null;
+  }
+  return pathAndQuery;
 }

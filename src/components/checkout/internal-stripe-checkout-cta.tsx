@@ -1,8 +1,14 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
+import {
+  isInternalStripeCheckoutHref,
+  normalizeInternalStripeCheckoutHref,
+} from "@/lib/stripe/checkout-url";
 import { postStripeCheckoutAndRedirect } from "@/lib/stripe/start-checkout-client";
+
+const CHECKOUT_ERROR_MESSAGE =
+  "Checkout could not start — try again or email support@uniprep2go.study";
 
 type InternalStripeCheckoutCtaProps = {
   checkoutPath: string;
@@ -24,6 +30,8 @@ export function InternalStripeCheckoutCta({
   variant = "button",
 }: InternalStripeCheckoutCtaProps) {
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const stripePath = normalizeInternalStripeCheckoutHref(checkoutPath);
 
   if (!isInternalStripeCheckoutHref(checkoutPath)) {
     return (
@@ -35,18 +43,33 @@ export function InternalStripeCheckoutCta({
 
   const activate = async () => {
     if (disabled || busy) return;
+    if (!stripePath) {
+      setError(CHECKOUT_ERROR_MESSAGE);
+      return;
+    }
     onActivate?.();
     setBusy(true);
+    setError(null);
     try {
-      await postStripeCheckoutAndRedirect(checkoutPath);
-    } catch (error) {
-      console.error("[stripe/checkout] client start failed", error);
+      await postStripeCheckoutAndRedirect(stripePath);
+    } catch (cause) {
+      console.error("[stripe/checkout] client start failed", cause);
       setBusy(false);
+      setError(CHECKOUT_ERROR_MESSAGE);
     }
   };
 
-  if (variant === "inline-link") {
-    return (
+  const control =
+    variant === "inline-link" ? (
+      <button
+        className={className}
+        disabled={disabled || busy}
+        onClick={() => void activate()}
+        type="button"
+      >
+        {children}
+      </button>
+    ) : (
       <button
         className={className}
         disabled={disabled || busy}
@@ -56,16 +79,17 @@ export function InternalStripeCheckoutCta({
         {children}
       </button>
     );
+
+  if (!error) {
+    return control;
   }
 
   return (
-    <button
-      className={className}
-      disabled={disabled || busy}
-      onClick={() => void activate()}
-      type="button"
-    >
-      {children}
-    </button>
+    <span className="inline-flex max-w-full flex-col items-stretch gap-2">
+      {control}
+      <span className="text-xs font-medium leading-5 text-[#9b1c1c]" role="alert">
+        {error}
+      </span>
+    </span>
   );
 }

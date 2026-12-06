@@ -442,7 +442,7 @@ export default async function DeckPage({
             {availableDeck && availableDeck.checkoutProvider !== "App Store" ? (
               <DeckHeroBuyBlock
                 checkoutCtaLabel={checkoutCtaLabel}
-                checkoutPath={deckCheckoutPath ?? availableDeck.checkoutUrl}
+                checkoutPath={deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
                 deck={availableDeck}
                 examAccess={examAccessUi}
                 practiceMock={practiceMock}
@@ -934,7 +934,9 @@ export default async function DeckPage({
 
       <DeckStickyCheckoutBar
         checkoutCtaLabel={isPlanned ? undefined : checkoutCtaLabel}
-        checkoutPath={isPlanned ? undefined : deckCheckoutPath ?? availableDeck?.checkoutUrl}
+        checkoutPath={
+          isPlanned || !availableDeck ? undefined : deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)
+        }
         checkoutUrl={isPlanned ? undefined : availableDeck?.checkoutUrl}
         deckSlug={deck.slug}
         examAccess={examAccessUi}

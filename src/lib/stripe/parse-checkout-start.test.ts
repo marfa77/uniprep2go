@@ -8,6 +8,19 @@ describe("parseStripeCheckoutStartPath", () => {
     ).toEqual({ kind: "mock_pass", returnPath: "/mock-exams/x" });
   });
 
+  it("parses absolute on-site exam_pass checkout URLs", () => {
+    expect(
+      parseStripeCheckoutStartPath(
+        "https://uniprep2go.study/api/stripe/checkout?kind=exam_pass&deckSlug=series-7-anki-deck&examSlug=series-7-readiness-check&returnPath=%2Fdecks%2Fseries-7-anki-deck",
+      ),
+    ).toEqual({
+      kind: "exam_pass",
+      deckSlug: "series-7-anki-deck",
+      examSlug: "series-7-readiness-check",
+      returnPath: "/decks/series-7-anki-deck",
+    });
+  });
+
   it("requires deckSlug for deck checkout", () => {
     expect(parseStripeCheckoutStartPath("/api/stripe/checkout?kind=deck")).toBeNull();
     expect(

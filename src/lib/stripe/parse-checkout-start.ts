@@ -7,13 +7,30 @@ export type StripeCheckoutStartParams = {
   returnPath?: string;
 };
 
-/** Parse `/api/stripe/checkout?...` paths used in UI (relative only). */
-export function parseStripeCheckoutStartPath(href: string): StripeCheckoutStartParams | null {
+function stripeCheckoutPathAndQuery(href: string): string | null {
   const trimmed = href.trim();
-  if (!trimmed.startsWith("/api/stripe/checkout")) {
+  if (!trimmed) return null;
+  if (trimmed.startsWith("/api/stripe/checkout")) {
+    return trimmed;
+  }
+  try {
+    const url = new URL(trimmed);
+    if (!url.pathname.startsWith("/api/stripe/checkout")) {
+      return null;
+    }
+    return `${url.pathname}${url.search}`;
+  } catch {
     return null;
   }
-  const query = trimmed.includes("?") ? trimmed.slice(trimmed.indexOf("?") + 1) : "";
+}
+
+/** Parse `/api/stripe/checkout?...` paths used in UI (relative or same-site absolute). */
+export function parseStripeCheckoutStartPath(href: string): StripeCheckoutStartParams | null {
+  const pathAndQuery = stripeCheckoutPathAndQuery(href);
+  if (!pathAndQuery) {
+    return null;
+  }
+  const query = pathAndQuery.includes("?") ? pathAndQuery.slice(pathAndQuery.indexOf("?") + 1) : "";
   const params = new URLSearchParams(query);
   const kind = parseCheckoutKind(params.get("kind"));
   if (!kind) return null;
