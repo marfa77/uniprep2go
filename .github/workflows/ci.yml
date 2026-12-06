@@ -27,6 +27,9 @@ jobs:
       - name: Typecheck (excludes *.test.ts — baseline 13 errors in tests on main)
         run: npm run typecheck:ci
 
+      - name: Civic MCQ distractor guards
+        run: npm run audit:civic-mcq
+
       - name: Production build
         run: npm run build
 
