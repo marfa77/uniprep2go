@@ -20,6 +20,11 @@ import {
 } from "@/components/checkout/exam-pass-access-cta";
 import { fetchClientProductAccess } from "@/lib/mock-exams/client-access";
 import { MockPassKeyForm } from "./mock-pass-key-form";
+import {
+  FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON,
+  isFrExamenCiviqueMockSlug,
+} from "@/lib/fr-examen-civique-purchase-path";
+import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 
 export { MockPassKeyForm } from "./mock-pass-key-form";
 
@@ -91,6 +96,8 @@ export function MockPassPaywall({
   }, [deckSlug, mockSlug, passExhausted, placement]);
 
   const freeAttemptLabel = formatFreeAttempt(freeAttempt);
+  const french = isFrExamenCiviqueMockSlug(mockSlug);
+  const qCount = questionCount ?? 60;
 
   return (
     <section
@@ -100,22 +107,34 @@ export function MockPassPaywall({
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">Next step</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
+            {french ? "Étape suivante" : "Next step"}
+          </p>
           <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#18140f]" id={titleId}>
-            {passExhausted
-              ? `All attempts on your pass are used`
-              : `Your free ${freeQuestionCount} questions are used`}
+            {french
+              ? passExhausted
+                ? "Toutes les tentatives de votre pass sont utilisées"
+                : `Vos ${freeQuestionCount} questions gratuites sont utilisées`
+              : passExhausted
+                ? `All attempts on your pass are used`
+                : `Your free ${freeQuestionCount} questions are used`}
           </h3>
           <p className="mt-2 text-sm leading-6 text-[#4f493e]">
-            {passExhausted
-              ? `Paste your activation key again to switch it to unlimited access, or get ${EXAM_PASS_OFFER} for this exam.`
-              : activeLabel
-                ? `${activeLabel} — start the full ${questionCount ?? 60}-question mock or flip the question bank.`
-                : `Get ${EXAM_PASS_OFFER} for the full ${
-                    questionCount ?? 60
-                  }-question mock, unlimited retakes, on-site flips, and the linked deck when included${
-                    freeAttemptLabel ? ` (your free start: ${freeAttemptLabel})` : ""
-                  }.`}
+            {french
+              ? passExhausted
+                ? `Collez à nouveau votre clé d’activation pour passer en accès illimité, ou prenez l’Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie pour cet examen.`
+                : activeLabel
+                  ? `${activeLabel} — lancez le simulateur ${qCount} questions ou le mode cartes.`
+                  : `${FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON} : simulateur ${qCount} questions, retakes illimités, cartes sur le site et deck Anki inclus${
+                      freeAttemptLabel ? ` (départ gratuit : ${freeAttemptLabel})` : ""
+                    }.`
+              : passExhausted
+                ? `Paste your activation key again to switch it to unlimited access, or get ${EXAM_PASS_OFFER} for this exam.`
+                : activeLabel
+                  ? `${activeLabel} — start the full ${qCount}-question mock or flip the question bank.`
+                  : `Get ${EXAM_PASS_OFFER} for the full ${qCount}-question mock, unlimited retakes, on-site flips, and the linked deck when included${
+                      freeAttemptLabel ? ` (your free start: ${freeAttemptLabel})` : ""
+                    }.`}
           </p>
         </div>
         {onClose ? (
@@ -138,6 +157,7 @@ export function MockPassPaywall({
         ) : (
           <ExamPassCheckoutCta
             access={accessUi}
+            checkoutLabel={french ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON : undefined}
             checkoutPath={mockPassCheckoutUrl}
             className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-[#18140f] px-5 py-3 text-base font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
             onActivate={() =>

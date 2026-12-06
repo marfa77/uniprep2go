@@ -32,6 +32,8 @@ import {
   buildExamFactsMarkdownSection,
   getExamFactsProfileForDeck,
 } from "../exam-facts";
+import { isFrExamenCiviqueMockSlug } from "@/lib/fr-examen-civique-purchase-path";
+import { buildFrExamenCiviqueMockPageJsonLd } from "@/lib/fr-examen-civique-jsonld";
 
 export { buildMockExamFaqs } from "./seo";
 
@@ -301,6 +303,9 @@ export function buildFeaturedMockItemListJsonLd(slugs: string[]) {
 }
 
 export function buildMockExamPageJsonLd(config: MockExamConfig) {
+  if (isFrExamenCiviqueMockSlug(config.slug)) {
+    return buildFrExamenCiviqueMockPageJsonLd(config);
+  }
   const faqs = buildMockExamFaqs(config);
   const pageUrl = absoluteUrl(`/mock-exams/${config.slug}`);
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
