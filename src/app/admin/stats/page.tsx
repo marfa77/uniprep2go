@@ -16,7 +16,8 @@ import {
   splitProductKeys,
   type RangeId,
 } from "@/lib/admin-stats-shared";
-import { windowPredatesTracking } from "@/lib/funnel-daily";
+import { aggregateCampaignFunnels, queryFunnelEventLog } from "@/lib/funnel-event-log";
+import { windowPredatesTracking, windowDates } from "@/lib/funnel-daily";
 import { catalogAvailableDecks } from "@/lib/decks";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { loginAction, logoutAction } from "./actions";
@@ -97,7 +98,15 @@ export default async function AdminStatsPage({
   }
 
   const stats = await getAdminProductStats();
-  const [funnel, redemptions] = await Promise.all([getAdminFunnelRanges(stats), getRedemptions()]);
+  const monthDates = windowDates(30);
+  const campaignFrom = monthDates[monthDates.length - 1] ?? monthDates[0];
+  const campaignTo = monthDates[0] ?? campaignFrom;
+  const [funnel, redemptions, campaignEvents] = await Promise.all([
+    getAdminFunnelRanges(stats),
+    getRedemptions(),
+    queryFunnelEventLog({ from: campaignFrom, to: campaignTo }),
+  ]);
+  const campaignFunnel = aggregateCampaignFunnels(campaignEvents).slice(0, 12);
 
   const windowNote = (dates: string[]) =>
     windowPredatesTracking(dates, funnel.all.dailyStartedOn)
@@ -141,6 +150,49 @@ export default async function AdminStatsPage({
         Storage: {stats.storage} · Updated {stats.updatedAt}
       </p>
       <StatsDashboard ranges={ranges} payments={payments} lifetimeAvailable={stats.lifetimeAvailable} />
+      <section className="mt-10">
+        <h2 className="text-lg font-semibold">Campaign funnel (last 30 days)</h2>
+        <p className="mt-1 text-sm text-muted">
+          Counts by utm_campaign from the event log. Export:{" "}
+          <code className="text-xs">GET /api/admin/events-export?from={campaignFrom}&amp;to={campaignTo}&amp;funnel=1</code>
+        </p>
+        <div className="mt-3 overflow-x-auto border border-line bg-white">
+          <table className="min-w-full text-left text-sm">
+            <thead className="border-b border-line bg-paper">
+              <tr>
+                <th className="px-3 py-2 font-semibold">utm_campaign</th>
+                <th className="px-3 py-2 font-semibold">Landing</th>
+                <th className="px-3 py-2 font-semibold">Started</th>
+                <th className="px-3 py-2 font-semibold">Paywall</th>
+                <th className="px-3 py-2 font-semibold">Mock Pass click</th>
+                <th className="px-3 py-2 font-semibold">Deck click</th>
+                <th className="px-3 py-2 font-semibold">Purchase</th>
+              </tr>
+            </thead>
+            <tbody>
+              {campaignFunnel.length === 0 ? (
+                <tr>
+                  <td className="px-3 py-3 text-muted" colSpan={7}>
+                    No logged events in this window yet.
+                  </td>
+                </tr>
+              ) : (
+                campaignFunnel.map((row) => (
+                  <tr key={row.utmCampaign} className="border-t border-line">
+                    <td className="px-3 py-2 font-mono text-xs">{row.utmCampaign}</td>
+                    <td className="px-3 py-2">{row.mockLandingView}</td>
+                    <td className="px-3 py-2">{row.mockStarted}</td>
+                    <td className="px-3 py-2">{row.mockPaywallView}</td>
+                    <td className="px-3 py-2">{row.mockPassCheckoutClick}</td>
+                    <td className="px-3 py-2">{row.checkoutClick}</td>
+                    <td className="px-3 py-2">{row.purchase}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </main>
   );
 }

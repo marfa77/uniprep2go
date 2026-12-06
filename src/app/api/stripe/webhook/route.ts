@@ -2,6 +2,7 @@ import Stripe from "stripe";
 import { getStripe } from "@/lib/stripe/client";
 import { stripeWebhookSecret } from "@/lib/stripe/config";
 import { fulfillCheckoutSession } from "@/lib/stripe/fulfillment";
+import { recordPurchaseFunnelEvent } from "@/lib/stripe/purchase-funnel-event";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,11 @@ export async function POST(request: Request) {
     const result = await fulfillCheckoutSession(sessionFull);
     if (!result.ok) {
       console.warn("[stripe/webhook] fulfill skipped", session.id, result.reason);
+    }
+    try {
+      await recordPurchaseFunnelEvent(sessionFull);
+    } catch (error) {
+      console.error("[stripe/webhook] purchase funnel log failed", error);
     }
     return Response.json({
       ok: true,

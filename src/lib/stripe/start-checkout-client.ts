@@ -1,3 +1,4 @@
+import { attributionForStripeCheckoutBody } from "@/lib/attribution-client";
 import { parseStripeCheckoutStartPath } from "./parse-checkout-start";
 
 export async function postStripeCheckoutAndRedirect(checkoutPath: string): Promise<void> {
@@ -9,7 +10,10 @@ export async function postStripeCheckoutAndRedirect(checkoutPath: string): Promi
   const response = await fetch("/api/stripe/checkout", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(parsed),
+    body: JSON.stringify({
+      ...parsed,
+      ...attributionForStripeCheckoutBody(),
+    }),
     credentials: "same-origin",
   });
 

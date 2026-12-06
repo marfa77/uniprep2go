@@ -1,6 +1,7 @@
 import type Stripe from "stripe";
 import { getStripe } from "./client";
 import { stripePriceIdForKind, stripeUnitAmountCents, type StripeCheckoutKind } from "./config";
+import { attributionStripeMetadata, type AttributionFields } from "@/lib/attribution-fields";
 import {
   isStripeIdempotencyError,
   newCheckoutAttemptNonce,
@@ -20,6 +21,7 @@ function checkoutSessionParams(input: {
   returnPath: string;
   customerEmail?: string;
   checkoutOrigin: string;
+  attribution?: AttributionFields & { visitorId?: string };
 }): Stripe.Checkout.SessionCreateParams {
   const origin = input.checkoutOrigin.replace(/\/$/, "");
   const cancelPath = normalizeCheckoutReturnPath(input.returnPath);
@@ -27,6 +29,7 @@ function checkoutSessionParams(input: {
     kind: input.kind,
     return_path: input.returnPath,
     checkout_origin: origin,
+    ...attributionStripeMetadata(input.attribution ?? {}),
   };
   if (input.deckSlug) metadata.deck_slug = input.deckSlug;
 
@@ -85,6 +88,7 @@ export async function createStripeCheckoutSession(input: {
   returnPath?: string;
   customerEmail?: string;
   checkoutOrigin: string;
+  attribution?: AttributionFields & { visitorId?: string };
 }): Promise<Stripe.Checkout.Session> {
   const returnPath = normalizeCheckoutReturnPath(input.returnPath);
   const params = checkoutSessionParams({ ...input, returnPath });

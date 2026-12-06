@@ -6,6 +6,7 @@ import {
   type FunnelAggregate,
 } from "./funnel-aggregates";
 import { dailyFunnelRedisOperations, recordDailyFunnelInMemory } from "./funnel-daily";
+import { appendFunnelEventLog } from "./funnel-event-log";
 import { getRedisClient } from "./redis";
 import { TRAFFIC_CHANNELS } from "./traffic-channel";
 import {
@@ -218,6 +219,11 @@ export async function recordFunnelEvent(event: FunnelEvent) {
     } catch (error) {
       console.error("[funnel_store] daily memory record failed", error);
     }
+    try {
+      await appendFunnelEventLog(event);
+    } catch (error) {
+      console.error("[funnel_store] event log failed", error);
+    }
     return;
   }
 
@@ -243,6 +249,11 @@ export async function recordFunnelEvent(event: FunnelEvent) {
     }
 
     await pipeline.exec();
+    try {
+      await appendFunnelEventLog(event);
+    } catch (error) {
+      console.error("[funnel_store] event log failed", error);
+    }
   } catch (error) {
     console.error("[funnel_store] failed to persist event", error);
   }
