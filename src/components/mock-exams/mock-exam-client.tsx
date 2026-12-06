@@ -896,9 +896,13 @@ export function MockExamClient({
                   {startBusy ? "Starting…" : startCtaLabel}
                 </button>
                 {questions.length > 0 ? (
-                  <Link className={deckButtonClass(false)} href={`/mock-exams/${config.slug}/cards`}>
-                    Flip the question bank
-                  </Link>
+                  // With the paywall on, the landing hero already links the question bank; a second
+                  // button here competes with Start at the moment of starting.
+                  paywallEnabled ? null : (
+                    <Link className={deckButtonClass(false)} href={`/mock-exams/${config.slug}/cards`}>
+                      Flip the question bank
+                    </Link>
+                  )
                 ) : linkedCheckout?.checkoutUrl ? (
                   <Link className={deckButtonClass(false)} href={`/decks/${linkedCheckout.deckSlug}`}>
                     {linkedCheckout.ctaLabel}
