@@ -9,6 +9,10 @@ import { getDeckPositioning } from "./deck-positioning";
 import { getDeckUniqueContent } from "./deck-money-page-content";
 import { getExamFactsProfileForDeck } from "./exam-facts";
 import { withMockAccessDisclosure } from "./mock-exams/mock-access-faq";
+import {
+  isFrExamenCiviqueDeckSlug,
+} from "@/lib/fr-examen-civique-purchase-path";
+import { buildFrExamenCiviqueDeckFaqs } from "@/lib/fr-examen-civique-deck-surface";
 
 function normalizeQuestion(question: string): string {
   return question.toLowerCase().replace(/\s+/g, " ").trim();
@@ -78,6 +82,9 @@ function buildExamFaqs(deck: Deck): DeckFaq[] {
 
 /** Single FAQ block: candidate Q&A from exam layer + product/delivery (deduped). */
 export function buildMergedDeckFaqs(deck: Deck): DeckFaq[] {
+  if (isFrExamenCiviqueDeckSlug(deck.slug)) {
+    return buildFrExamenCiviqueDeckFaqs(deck);
+  }
   const examProfile = getExamFactsProfileForDeck(deck.slug);
   const candidateFaqs: DeckFaq[] =
     examProfile?.candidate_qa.map((item) => ({

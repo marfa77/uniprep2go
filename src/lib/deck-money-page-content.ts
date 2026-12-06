@@ -50,6 +50,8 @@ export const pitchOverrides: Partial<Record<string, string>> = {
     "$11 / 160 unique Digital SAT cards (88 Reading and Writing + 72 Math) + 49-question / 70-minute timed check (free 25-question version) scored on both official axes. Live Gumroad .apkg — not waitlist.",
   "ptcb-pharmacy-technician-anki-deck":
     "300 PTCE cards weighted to the 2026 outline — drugs, law, safety, sigs, and math — drill after the [PTCB practice test](/mock-exams/ptcb-pharmacy-technician-mock) scores your weak domains.",
+  "naturalisation-francaise-anki-deck":
+    "Exam Pass 25 $ à vie : simulateur 40 QCM / 45 min, cartes sur le site et deck Anki 200 cartes (.apkg). Commencez par 25 questions gratuites sur /mock-exams/naturalisation-francaise-readiness-check. Entraînement indépendant — non officiel.",
   "belgium-flanders-mo-anki-deck":
     "Exam Pass $25 · lifetime: full 60-question Dutch mock + on-site flips + 300 Dutch MO civics cards (.apkg) + Telegram in @uniprep2go_bot. Free 25-question diagnostic first. Not NT2 language vocab.",
   "luxembourg-vivre-ensemble-anki-deck":
@@ -193,6 +195,8 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
     "Front-load high-yield drugs and interactions, high-alert safety, DEA schedules, DSCSA, and days-supply math — aligned to the January 2026 PTCE blueprint. Pair with the printable study guide for domain chapters and an 80-question practice exam; drill 10–15 cards per shift on your phone.",
   "ace-cpt-anki-deck":
     "Cards track ACE CPT competency themes: preparticipation screening and consent, FITT-VP program design, cueing and spotting under load, and scope/ethics/business boundaries. Run the 60-question readiness check (free 25-question version) first, then filter Anki to weak topics — not a NASM/ISSA mega-dump.",
+  "naturalisation-francaise-anki-deck":
+    "200 cartes question/réponse en français sur les thèmes du livret du citoyen — institutions, histoire, droits et vie en société. Chaque carte reprend le vocabulaire utile pour l'examen civique obligatoire depuis 2026 (40 QCM / 45 min / 32 bonnes réponses). Commencez par le test gratuit 25 questions sur /mock-exams/naturalisation-francaise-readiness-check, puis enchaînez simulateur chronométré et mode cartes sur le même Exam Pass 25 $ à vie. Entraînement UniPrep2Go — pas les sujets des centres agréés.",
   "belgium-flanders-mo-anki-deck":
     "Dutch civics recall for Flanders maatschappelijke oriëntatie: Belgian/Flemish institutions, rights and values, work/housing/school/health themes, and how AgII’s MO course + standaardtest fit inburgering. Every card has a short answer plus a teaching line (trap or why it matters). Official AgII standaardtest is 41 digital MCQ / 120 minutes after ~60h course (test 60% + process 40%) — this deck is independent spaced repetition, not AgII items. Run the 60-question Dutch diagnostic (free 25-question version) first, then drill weak topics here. NT2 Dutch lexicon stays on the separate Prep2Go language deck.",
   "luxembourg-vivre-ensemble-anki-deck":
@@ -374,6 +378,16 @@ export const positioningOverrides: Partial<
     ],
     summaryProse:
       "CPCT/A rewards bedside ADLs, infection control, and selected phlebotomy/EKG judgment — not a CCMA or phlebotomy-only dump. Two hundred forty focused prompts plus a 120-question timed check (free 25-question version) from the same bank beat a 260-question blog bank that mixes official counts.",
+  },
+  "naturalisation-francaise-anki-deck": {
+    ourEdge: [
+      "200 cartes civiques en français alignées sur le livret du citoyen",
+      "Simulateur 40 QCM / 45 min + mode cartes sur le site sur le même Exam Pass 25 $ à vie",
+      "Test gratuit 25 questions avec rapport par thème avant achat",
+      "Format officiel 2026 : 32/40 — entraînement indépendant, non ministériel",
+    ],
+    summaryProse:
+      "L'examen civique ne se remplace pas par une fiche de vocabulaire DELF : il faut connaître institutions, histoire et droits en situation. Ce deck et le simulateur chronométrent vos lacunes avant le centre agréé.",
   },
   "belgium-flanders-mo-anki-deck": {
     ourEdge: [

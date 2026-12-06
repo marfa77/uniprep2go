@@ -1089,6 +1089,26 @@ const SLUG_RESOURCES: Partial<Record<string, BodyResource>> = {
     certifier: "Wallonia — parcours d'intégration / citoyenneté",
     verifyAtUrl: "https://www.wallonie.be/fr/demarches/beneficier-dun-parcours-dintegration-en-tant-que-primo-arrivant",
   },
+  "naturalisation-francaise-readiness-check": {
+    certifier: "France — Examen civique (ministère de l'Intérieur / Service Public)",
+    verifyAtUrl: "https://www.service-public.gouv.fr/particuliers/vosdroits/F39426",
+    sources: [
+      {
+        label: "Service Public — examen civique naturalisation",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F39426",
+      },
+      {
+        label: "Service Public — examen civique titre de séjour",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F39530",
+      },
+      {
+        label: "Formation civique",
+        url: "https://formation-civique.interieur.gouv.fr/",
+      },
+    ],
+    trustLine:
+      "Format officiel : 40 QCM, 45 minutes maximum, 32 bonnes réponses. Questions UniPrep2Go = entraînement indépendant, pas les sujets des centres agréés.",
+  },
   "luxembourg-vivre-ensemble-readiness-check": {
     certifier: "Luxembourg — Guichet.lu (Vivre ensemble au Grand-Duché)",
     verifyAtUrl: "https://guichet.public.lu/en.html",

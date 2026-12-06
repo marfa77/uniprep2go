@@ -28,6 +28,13 @@ import { questionCountFaqForSchema } from "./mock-question-count-aeo";
 import { fitMetaDescription, fitSeoTitle, SEO_META_DESCRIPTION_MAX, SEO_TITLE_MAX } from "../seo";
 import { isStripePayments } from "../payments-provider";
 import { absoluteUrl, siteConfig } from "../site";
+import { isFrExamenCiviqueMockSlug } from "../fr-examen-civique-purchase-path";
+import {
+  FR_EXAMEN_CIVIQUE_SEO,
+  buildFrExamenCiviqueAnswerBlock,
+  buildFrExamenCiviqueMockFaqs,
+  buildFrExamenCiviquePageCopy,
+} from "../fr-examen-civique-mock-surface";
 import {
   getMockEditorialDropFaqQuestions,
   getMockEditorialFaqs,
@@ -1506,21 +1513,26 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "Leben in Deutschland practice test",
   },
   "naturalisation-francaise-readiness-check": {
-    title: "Free Naturalisation française Practice Test | 60 Questions",
-    description:
-      "Free French Examen civique practice (2026): 60 timed questions. Official civic exam is 40Q/45min/80%; B2 language is separate. Citizenship Anki Bundle. Independent — not préfecture material.",
+    title: FR_EXAMEN_CIVIQUE_SEO.title,
+    description: FR_EXAMEN_CIVIQUE_SEO.description,
     keywords: [
-      "naturalisation française test",
-      "examen civique naturalisation",
+      "examen civique",
+      "test naturalisation",
+      "examen civique gratuit",
       "examen civique 2026",
-      "French citizenship practice",
+      "naturalisation française",
     ],
-    headline: "Free Naturalisation française Readiness Check",
-    intro:
-      "Timed civics diagnostic for the French Examen civique (live from Jan 2026). Official format is 40 questions / 45 minutes / 32/40; this check is 60 / 60 / 70%. B2 French is a separate exam — this is not only an interview quiz.",
-    audience:
-      "Applicants preparing the 2026 French naturalisation civic exam (plus B2 language).",
-    practiceTestLabel: "Naturalisation française practice test",
+    headline: FR_EXAMEN_CIVIQUE_SEO.headline,
+    intro: FR_EXAMEN_CIVIQUE_SEO.intro,
+    audience: FR_EXAMEN_CIVIQUE_SEO.audience,
+    practiceTestLabel: FR_EXAMEN_CIVIQUE_SEO.practiceTestLabel,
+    localeMeta: {
+      "fr-FR": {
+        title: FR_EXAMEN_CIVIQUE_SEO.title,
+        description: FR_EXAMEN_CIVIQUE_SEO.description,
+        intro: FR_EXAMEN_CIVIQUE_SEO.intro,
+      },
+    },
   },
   "life-in-the-uk-readiness-check": {
     title: "Free Life in the UK Practice Test | 60 Questions",
@@ -1948,6 +1960,9 @@ function mockOfferTitle(head: string, config: MockExamConfig) {
 }
 
 export function buildMockSeoTitle(config: MockExamConfig) {
+  if (isFrExamenCiviqueMockSlug(config.slug)) {
+    return fitMockTitle(FR_EXAMEN_CIVIQUE_SEO.title);
+  }
   const title = getMockSeoProfile(config).title;
   if (
     config.status === "coming_soon" ||
@@ -1960,6 +1975,9 @@ export function buildMockSeoTitle(config: MockExamConfig) {
 }
 
 export function buildMockSeoDescription(config: MockExamConfig) {
+  if (isFrExamenCiviqueMockSlug(config.slug)) {
+    return fitMetaDescription(FR_EXAMEN_CIVIQUE_SEO.description);
+  }
   const editorialMeta = getMockEditorialMetaDescriptionOverride(config.slug);
   if (editorialMeta) {
     return fitMetaDescription(editorialMeta);
@@ -2040,6 +2058,12 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
 }
 
 export function buildMockExamFaqs(config: MockExamConfig) {
+  if (isFrExamenCiviqueMockSlug(config.slug)) {
+    return buildFrExamenCiviqueMockFaqs(config).map((faq) => ({
+      question: scrubExamPassBuyerSurface(faq.question),
+      answer: scrubExamPassBuyerSurface(faq.answer),
+    }));
+  }
   const profile = getMockSeoProfile(config);
   const pageUrl = absoluteUrl(`/mock-exams/${config.slug}`);
   const linkedDeck = getDeckBySlug(config.linkedDeckSlug);
@@ -2098,6 +2122,9 @@ export function buildMockExamFaqs(config: MockExamConfig) {
 /** First extractable sentence on the landing: what the free run is, what the full mock costs. */
 export function buildMockAnswerBlock(config: MockExamConfig) {
   if (config.status === "coming_soon") return null;
+  if (isFrExamenCiviqueMockSlug(config.slug)) {
+    return buildFrExamenCiviqueAnswerBlock(config);
+  }
   const label = getMockSeoProfile(config).practiceTestLabel;
   if (!hasShortFreeDiagnostic(config)) {
     return `${siteConfig.name}'s free ${label} is a ${config.questionCount}-question, ${config.durationMinutes}-minute timed mock with a free topic report and answer review — no email, no account.`;
@@ -2109,6 +2136,9 @@ export function buildMockAnswerBlock(config: MockExamConfig) {
 }
 
 export function buildMockSeoPageCopy(config: MockExamConfig) {
+  if (isFrExamenCiviqueMockSlug(config.slug)) {
+    return buildFrExamenCiviquePageCopy(config);
+  }
   const profile = getMockSeoProfile(config);
   const niche = getNicheExamExplainer(config.slug);
   const official = getMockOfficialResources(config);

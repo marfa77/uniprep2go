@@ -108,6 +108,22 @@ import {
   buildFlandersMoHeroPassLine,
   isFlandersMoMockSlug,
 } from "@/lib/flanders-mo-purchase-path";
+import {
+  FR_EXAMEN_CIVIQUE_AUDIENCE_LINE,
+  FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON,
+  FR_EXAMEN_CIVIQUE_DECK_SLUG,
+  FR_EXAMEN_CIVIQUE_HEADER_CTA,
+  FR_EXAMEN_CIVIQUE_HERO_LINE,
+  FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL,
+  FR_EXAMEN_CIVIQUE_MOCK_EYEBROW,
+  FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS,
+  FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_HEADING,
+  FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_LEAD,
+  FR_EXAMEN_CIVIQUE_TRUST_STRIP,
+  FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE,
+  frExamenCiviqueHeroPassLine,
+  isFrExamenCiviqueMockSlug,
+} from "@/lib/fr-examen-civique-purchase-path";
 import { resolveDeckCardCount } from "@/lib/deck-card-count";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 
@@ -133,7 +149,9 @@ export async function generateMetadata({
   const title = leafPageTitle(seoTitle);
   const description = fitMetaDescription(buildMockSeoDescription(config));
   const keywords = buildMockSeoKeywords(config);
-  const localeMeta = getMockLocaleMeta(config, "nl-BE");
+  const localeMeta = isFrExamenCiviqueMockSlug(config.slug)
+    ? getMockLocaleMeta(config, "fr-FR")
+    : getMockLocaleMeta(config, "nl-BE");
 
   const coverImage = absoluteUrl(
     getLinkedDeckCoverUrl(config.linkedDeckSlug) ?? getMockClusterImage(getVerticalDefinition(config.verticalId)?.imageType ?? config.verticalId),
@@ -150,7 +168,9 @@ export async function generateMetadata({
       alternates: {
         canonical: `/mock-exams/${config.slug}`,
         ...(localeMeta
-          ? { languages: { "nl-BE": `/mock-exams/${config.slug}` } }
+          ? isFrExamenCiviqueMockSlug(config.slug)
+            ? { languages: { "fr-FR": `/mock-exams/${config.slug}` } }
+            : { languages: { "nl-BE": `/mock-exams/${config.slug}` } }
           : {}),
       },
       ...buildSocialMetadata({
@@ -172,6 +192,9 @@ export async function generateMetadata({
 }
 
 function mockEyebrow(config: NonNullable<ReturnType<typeof getMockExamConfig>>) {
+  if (isFrExamenCiviqueMockSlug(config.slug)) {
+    return FR_EXAMEN_CIVIQUE_MOCK_EYEBROW;
+  }
   if (isFlandersMoMockSlug(config.slug)) {
     return FLANDERS_MO_MOCK_EYEBROW;
   }
@@ -205,6 +228,11 @@ export default async function MockExamPage({
   });
   const flandersDeckCardCount =
     resolveDeckCardCount(FLANDERS_MO_DECK_SLUG) ?? config.ankiDeckCardCount ?? null;
+  const frDeckCardCount =
+    resolveDeckCardCount(FR_EXAMEN_CIVIQUE_DECK_SLUG) ?? config.ankiDeckCardCount ?? 200;
+  const frHeroPassLine = isFrExamenCiviqueMockSlug(config.slug)
+    ? frExamenCiviqueHeroPassLine(config)
+    : null;
   const flandersHeroPassLine = isFlandersMoMockSlug(config.slug)
     ? buildFlandersMoHeroPassLine({
         questionCount: config.questionCount,
@@ -316,7 +344,7 @@ export default async function MockExamPage({
       <SiteHeader
         cta={{
           href: "#start-mock",
-          label: "Free practice test",
+          label: isFrExamenCiviqueMockSlug(config.slug) ? FR_EXAMEN_CIVIQUE_HEADER_CTA : "Free practice test",
         }}
       />
       <FunnelTracker
@@ -332,13 +360,18 @@ export default async function MockExamPage({
       <article
         data-mock-landing=""
         id="main-content"
+        lang={isFrExamenCiviqueMockSlug(config.slug) ? "fr" : undefined}
         tabIndex={-1}
         className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"
       >
         <MockExamBreadcrumb
           config={clientConfig}
           verticalLabelOverride={
-            isFlandersMoMockSlug(config.slug) ? FLANDERS_MO_INTEGRATION_LABEL : undefined
+            isFrExamenCiviqueMockSlug(config.slug)
+              ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
+              : isFlandersMoMockSlug(config.slug)
+                ? FLANDERS_MO_INTEGRATION_LABEL
+                : undefined
           }
         />
 
@@ -348,6 +381,12 @@ export default async function MockExamPage({
         <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
           {seoCopy.headline}
         </h1>
+        {isFrExamenCiviqueMockSlug(config.slug) ? (
+          <div className="mt-4 max-w-3xl space-y-2">
+            <p className="text-base font-medium leading-7 text-[#18140f]">{FR_EXAMEN_CIVIQUE_HERO_LINE}</p>
+            <p className="text-sm leading-6 text-[#4f493e]">{FR_EXAMEN_CIVIQUE_AUDIENCE_LINE}</p>
+          </div>
+        ) : null}
         {isFlandersMoMockSlug(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
             <p className="text-base font-medium leading-7 text-[#18140f]">{FLANDERS_MO_NL_HERO_LINE}</p>
@@ -366,6 +405,27 @@ export default async function MockExamPage({
             examPassHasDeck={resolveExamSkuFromMockSlug(config.slug)?.hasDeck ?? false}
             paywallEnabled={isMockPaywallEnabled()}
           />
+        ) : null}
+        {isFrExamenCiviqueMockSlug(config.slug) ? (
+          <div className="mt-4 max-w-3xl space-y-2">
+            <p className="text-sm leading-6 text-[#4f493e]">{frHeroPassLine}</p>
+            <ExamPassWhatsInside
+              cardCount={frDeckCardCount}
+              deckSlug={FR_EXAMEN_CIVIQUE_DECK_SLUG}
+              includesAnkiDeck
+              questionCount={config.questionCount}
+              locale="fr"
+            />
+            <p className="text-sm leading-6 text-[#5f5749]">
+              {FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE}{" "}
+              <a
+                className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
+                href="mailto:support@uniprep2go.study"
+              >
+                support@uniprep2go.study
+              </a>
+            </p>
+          </div>
         ) : null}
         {isFlandersMoMockSlug(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
@@ -393,7 +453,13 @@ export default async function MockExamPage({
           compact
           certifier={official.certifier}
           verifyAtUrl={official.verifyAtUrl}
-          compactBody={isFlandersMoMockSlug(config.slug) ? FLANDERS_MO_TRUST_STRIP : undefined}
+          compactBody={
+            isFrExamenCiviqueMockSlug(config.slug)
+              ? FR_EXAMEN_CIVIQUE_TRUST_STRIP
+              : isFlandersMoMockSlug(config.slug)
+                ? FLANDERS_MO_TRUST_STRIP
+                : undefined
+          }
         />
 
         <MockHeadTermBlock config={clientConfig} />
@@ -506,19 +572,26 @@ export default async function MockExamPage({
           <MockSampleQuestionsSection
             config={clientConfig}
             heading={
-              config.slug === "cfa-level-1-readiness-check"
+              isFrExamenCiviqueMockSlug(config.slug)
+                ? FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_HEADING
+                : config.slug === "cfa-level-1-readiness-check"
                 ? "CFA Level 1 practice test questions"
                 : config.slug === "cfa-level-2-readiness-check"
                   ? "CFA Level 2 practice exam questions"
                   : undefined
             }
             lead={
-              config.slug === "sie-quick-diagnostic"
+              isFrExamenCiviqueMockSlug(config.slug)
+                ? FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_LEAD
+                : config.slug === "sie-quick-diagnostic"
                 ? "These sample items mirror FINRA SIE domains. Correct answers and explanations unlock inside the 25-question diagnostic session."
                 : config.slug === "cfa-level-1-readiness-check" ||
                     config.slug === "cfa-level-2-readiness-check"
                   ? "Three worked items from this bank. The rest of the answer key unlocks inside the timed session."
                   : `These sample items mirror the domains in the timed ${config.shortTitle} mock. Correct answers and explanations unlock inside the practice session.`
+            }
+            pinnedQuestionIds={
+              isFrExamenCiviqueMockSlug(config.slug) ? FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS : undefined
             }
             questions={questions}
             workedCount={
