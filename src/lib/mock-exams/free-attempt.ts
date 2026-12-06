@@ -39,11 +39,4 @@ export function markFreeAttemptUsed(
   }
 }
 
-export function browserStorage(): Storage | null {
-  if (typeof window === "undefined") return null;
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
-}
+export { getLocalStorage as browserStorage } from "@/lib/safe-storage";
