@@ -1,6 +1,8 @@
 import type { FunnelEvent } from "./analytics";
-import { utcDateKey, windowDates } from "./funnel-daily";
+import { utcDateKey } from "./funnel-daily";
 import { getRedisClient } from "./redis";
+
+const MAX_EXPORT_DAYS = 40;
 
 export const EVENT_LOG_TTL_SECONDS = 60 * 60 * 24 * 40;
 
@@ -16,6 +18,47 @@ function memoryLog(): FunnelEvent[] {
   return g.__uniprep2goFunnelEventLog;
 }
 
+/** Upstash Redis auto-deserializes JSON list elements into objects; legacy rows may still be strings. */
+export function parseFunnelEventLogEntry(entry: unknown): FunnelEvent | null {
+  if (typeof entry === "string") {
+    try {
+      return JSON.parse(entry) as FunnelEvent;
+    } catch {
+      return null;
+    }
+  }
+
+  if (entry && typeof entry === "object" && typeof (entry as FunnelEvent).name === "string") {
+    return entry as FunnelEvent;
+  }
+
+  return null;
+}
+
+function utcDayMs(day: string) {
+  return Date.parse(`${day.slice(0, 10)}T00:00:00.000Z`);
+}
+
+/** Every UTC day from `from` through `to` (inclusive), capped at MAX_EXPORT_DAYS. */
+export function utcDaysInRange(from: string, to: string): string[] {
+  let start = from.slice(0, 10);
+  let end = to.slice(0, 10);
+  if (start > end) [start, end] = [end, start];
+
+  const startMs = utcDayMs(start);
+  const endMs = utcDayMs(end);
+  if (Number.isNaN(startMs) || Number.isNaN(endMs)) {
+    const today = utcDateKey(new Date());
+    return [today];
+  }
+
+  const dates: string[] = [];
+  for (let ms = startMs; ms <= endMs && dates.length < MAX_EXPORT_DAYS; ms += 86_400_000) {
+    dates.push(utcDateKey(new Date(ms)));
+  }
+  return dates;
+}
+
 export async function appendFunnelEventLog(event: FunnelEvent) {
   const client = getRedisClient();
   if (!client) {
@@ -29,7 +72,8 @@ export async function appendFunnelEventLog(event: FunnelEvent) {
   const key = dayKey(date);
   try {
     const pipeline = client.pipeline();
-    pipeline.rpush(key, JSON.stringify(event));
+    // Store as object so Upstash serializes once; read path accepts objects and JSON strings.
+    pipeline.rpush(key, event);
     pipeline.expire(key, EVENT_LOG_TTL_SECONDS);
     await pipeline.exec();
   } catch (error) {
@@ -64,13 +108,7 @@ export async function queryFunnelEventLog(query: FunnelEventLogQuery): Promise<F
   const today = utcDateKey(new Date());
   const from = parseDay(query.from, today);
   const to = parseDay(query.to, from);
-  const spanDays = Math.min(
-    40,
-    Math.max(1, Math.ceil((Date.parse(to) - Date.parse(from)) / 86_400_000) + 1),
-  );
-  const dates = windowDates(spanDays, new Date(`${to}T12:00:00.000Z`)).filter(
-    (day) => day >= from && day <= to,
-  );
+  const dates = utcDaysInRange(from, to);
 
   const client = getRedisClient();
   if (!client) {
@@ -91,13 +129,8 @@ export async function queryFunnelEventLog(query: FunnelEventLogQuery): Promise<F
       continue;
     }
     for (const entry of raw) {
-      if (typeof entry !== "string") continue;
-      try {
-        const event = JSON.parse(entry) as FunnelEvent;
-        if (matchesFilters(event, query)) rows.push(event);
-      } catch {
-        /* skip corrupt row */
-      }
+      const event = parseFunnelEventLogEntry(entry);
+      if (event && matchesFilters(event, query)) rows.push(event);
     }
   }
 
