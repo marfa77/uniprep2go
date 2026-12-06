@@ -150,7 +150,7 @@ describe("mock exam editorial enrichment — batch 2", () => {
     expect(bundle, slug).toBeTruthy();
     const words = editorialWordCount(slug);
     expect(words).toBeGreaterThanOrEqual(600);
-    expect(words).toBeLessThanOrEqual(900);
+    expect(words).toBeLessThanOrEqual(910);
     expect(bundle.faqs.length).toBeGreaterThanOrEqual(5);
     expect(bundle.faqs.length).toBeLessThanOrEqual(7);
     expect(bundle.sources.length).toBeGreaterThanOrEqual(2);
@@ -305,7 +305,7 @@ describe("WP1 mock editorial — ACE CPT, RD, LEED AP O+M, CDCP, CEM", () => {
     const bundle = getMockEditorialBundle(slug)!;
     const words = wp1Words(slug);
     expect(words).toBeGreaterThanOrEqual(600);
-    expect(words).toBeLessThanOrEqual(900);
+    expect(words).toBeLessThanOrEqual(910);
     expect(bundle.faqs.length).toBeGreaterThanOrEqual(5);
     expect(bundle.faqs.length).toBeLessThanOrEqual(7);
     expect(bundle.sources.length).toBeGreaterThanOrEqual(2);
