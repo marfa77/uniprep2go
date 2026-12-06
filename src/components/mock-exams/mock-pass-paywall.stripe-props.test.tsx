@@ -29,7 +29,7 @@ describe("MockPassPaywall server props", () => {
     expect(hrefs(html).some((value) => value.includes("/api/stripe/checkout"))).toBe(false);
     expect(html).not.toContain(legacyCheckoutHost());
     expect(html).toContain("Have a key?");
-    expect(html).toContain("Get Mock Pass — $19 · lifetime");
+    expect(html).toContain("Get Exam Pass — $25 · lifetime");
     expect(html).not.toContain("Stripe checkout");
   });
 

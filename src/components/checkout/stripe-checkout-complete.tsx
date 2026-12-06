@@ -93,7 +93,7 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
           mockPassUnlocked: Boolean(data.mockPassUnlocked),
           catalogUnlocked: Boolean(data.catalogUnlocked),
         });
-        if (data.kind === "mock_pass" || data.kind === "bank_pass") {
+        if (data.kind === "mock_pass" || data.kind === "bank_pass" || data.kind === "exam_pass") {
           notifyProductAccessRefresh();
         }
         const purchase = data.purchaseConversion;
@@ -188,7 +188,13 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
   return (
     <div className="mx-auto max-w-lg space-y-5 rounded-2xl border border-[#1f3a5f]/20 bg-[#f7f3ea] p-6">
       <h1 className="text-2xl font-semibold text-[#18140f]">Thank you</h1>
-      {state.kind === "mock_pass" ? (
+      {state.kind === "exam_pass" ? (
+        <p className="text-sm leading-6 text-[#4f493e]">
+          Your Exam Pass is active on this browser. Copy the activation key below for other devices, or paste it on this
+          exam&apos;s mock paywall or question-bank carousel.
+          {downloadHref ? " Your Anki deck download is ready below." : ""}
+        </p>
+      ) : state.kind === "mock_pass" ? (
         <p className="text-sm leading-6 text-[#4f493e]">
           Your Mock Pass is active on this browser. Copy the activation key below for other devices, or paste it on any
           mock paywall.
@@ -210,10 +216,17 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
         </p>
       )}
 
-      {state.activationKey && (state.kind === "mock_pass" || state.kind === "bank_pass") ? (
+      {state.activationKey &&
+      (state.kind === "mock_pass" || state.kind === "bank_pass" || state.kind === "exam_pass") ? (
         <ActivationKeyBlock
           activationKey={state.activationKey}
-          label={state.kind === "mock_pass" ? "Mock Pass activation key" : "Bank Pass activation key"}
+          label={
+            state.kind === "exam_pass"
+              ? "Exam Pass activation key"
+              : state.kind === "mock_pass"
+                ? "Mock Pass activation key"
+                : "Bank Pass activation key"
+          }
         />
       ) : null}
 
@@ -228,7 +241,11 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
             Download again
           </button>
         ) : null}
-        {state.kind === "mock_pass" ? (
+        {state.kind === "exam_pass" ? (
+          <Link className={btnPrimary} href={state.returnPath || "/mock-exams"}>
+            Back to this exam
+          </Link>
+        ) : state.kind === "mock_pass" ? (
           <Link className={btnPrimary} href={state.returnPath || "/mock-exams"}>
             Open mock exams
           </Link>

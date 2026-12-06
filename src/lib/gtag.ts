@@ -85,6 +85,10 @@ export function waitForBeginCheckoutConversion(): Promise<void> {
   });
 }
 
+export function fireFreeTestStartGtag(examSlug: string) {
+  safeGtag("event", "free_test_start", { exam_slug: examSlug });
+}
+
 export function fireGoogleAdsPurchaseConversion(input: {
   sessionId: string;
   value: number;

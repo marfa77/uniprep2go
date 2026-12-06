@@ -2,6 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import {
+  ExamPassCheckoutCta,
+  examPassAccessLabel,
+  type ExamPassAccessUi,
+} from "@/components/checkout/exam-pass-access-cta";
 import { TrackedCheckoutLink } from "@/components/funnel-tracker";
 import {
   readCookieConsent,
@@ -16,7 +21,10 @@ type DeckStickyCheckoutBarProps = {
   /** buy = checkout primary; mock-first = practice primary; planned = practice + waitlist */
   variant: "buy" | "mock-first" | "planned";
   checkoutUrl?: string;
+  checkoutPath?: string;
   checkoutCtaLabel?: string;
+  examAccess?: ExamPassAccessUi | null;
+  practiceMockSlug?: string;
   practiceMockHref?: string;
   practiceMockLabel?: string;
 };
@@ -27,7 +35,10 @@ export function DeckStickyCheckoutBar({
   priceLabel,
   variant,
   checkoutUrl,
+  checkoutPath,
   checkoutCtaLabel,
+  examAccess,
+  practiceMockSlug: _practiceMockSlug,
   practiceMockHref,
   practiceMockLabel = "Free practice test",
 }: DeckStickyCheckoutBarProps) {
@@ -71,8 +82,25 @@ export function DeckStickyCheckoutBar({
     </Link>
   ) : null;
 
+  const active = examAccess ? examPassAccessLabel(examAccess) : null;
+  const stripeCheckoutPath =
+    checkoutPath && checkoutPath.startsWith("/api/stripe/") ? checkoutPath : null;
+
   const checkoutLink =
-    checkoutUrl && checkoutCtaLabel ? (
+    active ? (
+      <span
+        className={
+          variant === "mock-first"
+            ? `${btnSecondarySm} pointer-events-none opacity-90`
+            : `${btnPrimarySm} pointer-events-none opacity-90`
+        }
+        role="status"
+      >
+        {active}
+      </span>
+    ) : stripeCheckoutPath ? (
+      <ExamPassCheckoutCta access={examAccess ?? {}} checkoutPath={stripeCheckoutPath} className={variant === "mock-first" ? btnSecondarySm : btnPrimarySm} />
+    ) : checkoutUrl && checkoutCtaLabel ? (
       <TrackedCheckoutLink
         className={variant === "mock-first" ? btnSecondarySm : btnPrimarySm}
         deckSlug={deckSlug}

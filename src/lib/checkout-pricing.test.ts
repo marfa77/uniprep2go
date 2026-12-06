@@ -109,8 +109,8 @@ describe("checkout pricing", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     const resolved = await resolveDeckPrice(deck!);
-    expect(resolved.price.amount).toBe(19);
-    expect(resolved.directAnswer).toContain("$19 USD");
+    expect(resolved.price.amount).toBe(25);
+    expect(resolved.directAnswer).toMatch(/\$25(\s+Exam Pass)?\s+USD/);
     expect(fetchMock).not.toHaveBeenCalled();
 
     vi.unstubAllGlobals();
@@ -163,20 +163,20 @@ describe("checkout pricing", () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: false, status: 404, statusText: "Not Found" });
     vi.stubGlobal("fetch", fetchMock);
 
-    const deck = getCatalogDeckBySlug("hvac-epa-608-anki-deck");
+    const deck = getCatalogDeckBySlug("portuguese-survival-anki-deck");
     expect(deck).toBeDefined();
 
     const priced = await resolveDeckPrice(deck!);
 
     expect(fetchMock).not.toHaveBeenCalled();
-    expect(priced.price.amount).toBe(9.99);
-    expect(priced.directAnswer).toContain("$9.99 USD");
+    expect(priced.price.amount).toBe(15);
+    expect(priced.directAnswer).toContain("$15 USD");
 
     vi.unstubAllGlobals();
   });
 
   it("serves cached synced price on deck resolve", async () => {
-    const deck = getCatalogDeckBySlug("hvac-epa-608-anki-deck");
+    const deck = getCatalogDeckBySlug("portuguese-survival-anki-deck");
     expect(deck).toBeDefined();
 
     await writeCachedPrice(deck!.slug, {
@@ -204,8 +204,8 @@ describe("checkout pricing", () => {
     });
 
     const resolved = await resolveDeckPrice(deck!);
-    expect(resolved.price.amount).toBe(19);
-    expect(resolved.directAnswer).toContain("$19 USD");
+    expect(resolved.price.amount).toBe(25);
+    expect(resolved.directAnswer).toMatch(/\$25(\s+Exam Pass)?\s+USD/);
   });
 
   it("ignores stale Lemon memory cache after a deck moves to Gumroad", async () => {
@@ -224,8 +224,8 @@ describe("checkout pricing", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     const resolved = await resolveDeckPrice(deck!);
-    expect(resolved.price.amount).toBe(19);
-    expect(resolved.directAnswer).toContain("$19 USD");
+    expect(resolved.price.amount).toBe(25);
+    expect(resolved.directAnswer).toMatch(/\$25(\s+Exam Pass)?\s+USD/);
     expect(fetchMock).not.toHaveBeenCalled();
 
     vi.unstubAllGlobals();

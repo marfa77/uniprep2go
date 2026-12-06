@@ -1,15 +1,14 @@
 import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
-import { MOCK_ACCESS_RULE, MOCK_PASS_OFFER, mockAccessRuleFor } from "./mock-pass";
+import { EXAM_PASS_ACCESS_RULE, EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import type { MockExamConfig } from "./types";
 
-/** Public price label for timed mocks: short free diagnostic, then Mock Pass for full length. */
-export const mockFreeAccessPriceLabel = `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic, then ${MOCK_PASS_OFFER}`;
+/** Public price label for timed mocks: short free diagnostic, then Exam Pass for full length. */
+export const mockFreeAccessPriceLabel = `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic, then Exam Pass $${EXAM_PASS_PRICE_USD} · lifetime`;
 
 /**
- * Hub / generic funnel copy: one free mock per visitor, then the $19 Mock Pass;
- * the linked Anki deck repairs weak topics.
+ * Hub / generic funnel copy: one free mock per visitor, then the Exam Pass for that exam SKU.
  */
-export const mockFreeAccessNotice = `${MOCK_ACCESS_RULE} Every attempt ends with a full topic report; drill weak topics with the linked Anki deck.`;
+export const mockFreeAccessNotice = `${EXAM_PASS_ACCESS_RULE} Every attempt ends with a full topic report; drill weak topics with spaced repetition when a deck is included.`;
 
 /** Deck-aware notice for mock pages, facts, and FAQs. */
 export function mockFunnelNoticeForLinkedDeck(
@@ -19,16 +18,31 @@ export function mockFunnelNoticeForLinkedDeck(
   } | null,
   config?: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">,
 ): string {
-  const accessRule = config ? mockAccessRuleFor(config) : MOCK_ACCESS_RULE;
+  const accessRule = config
+    ? mockAccessRuleFor(config)
+    : EXAM_PASS_ACCESS_RULE;
   if (linkedDeck?.status === "available" && linkedDeck.checkoutUrl) {
-    return `${accessRule} After your score, buy the linked Anki deck on uniprep2go.study to drill weak topics with spaced repetition.`;
+    return `${accessRule} When this exam includes an Anki deck, the same Exam Pass delivers the .apkg download.`;
   }
 
-  return `${accessRule} After your score, join the linked Anki deck waitlist for the .apkg when it ships.`;
+  return `${accessRule} This exam has no downloadable deck — the pass covers mocks and on-site question flips only.`;
+}
+
+/** Per-mock access copy when the free diagnostic count differs from the global default. */
+export function mockAccessRuleFor(
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">,
+): string {
+  if (!config.freeQuestionCount || config.freeQuestionCount === FREE_DIAGNOSTIC_QUESTIONS) {
+    return EXAM_PASS_ACCESS_RULE;
+  }
+  return (
+    `Your first UniPrep2Go attempt is free: a ${config.freeQuestionCount}-question timed diagnostic on this mock (Exam or Learn mode, no signup) with the full topic report. ` +
+    `Full-length mocks and retakes for this exam run on one $${EXAM_PASS_PRICE_USD} Exam Pass (${EXAM_PASS_OFFER}).`
+  );
 }
 
 /** @deprecated Prefer mockFunnelNoticeForLinkedDeck. */
-export const mockPaidTransitionCtaLabel = "Open linked Anki deck";
+export const mockPaidTransitionCtaLabel = "Get Exam Pass";
 
 /** @deprecated Prefer mockFunnelNoticeForLinkedDeck. */
 export const mockPaidTransitionCtaDescription = mockFreeAccessNotice;

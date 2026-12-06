@@ -131,6 +131,7 @@ describe("deck catalog", () => {
       "naturalisation-suisse-anki-deck",
       "naturalizzazione-svizzera-anki-deck",
       "us-citizenship-anki-deck",
+      "finland-kansalaisuuskoe-anki-deck",
     ];
 
     const languageDecks = availableDecks.filter((deck) => deck.category === "language");
@@ -596,6 +597,7 @@ describe("deck catalog", () => {
       "ib-biology-sl-anki-deck": "IB Biology SL Anki Deck — 149 Smart Flashcards",
       "cat4-level-d-anki-deck-printable-pdf":
         "CAT4 Level D Anki Deck + Printable PDF — Grade 7 Verbal & Quantitative",
+      "ccht-dialysis-anki-deck": "CCHT Dialysis Anki Deck — 220 Flashcards",
       "servsafe-manager-anki-deck": "ServSafe Manager Anki Deck — 300 Food Safety Flashcards",
       "servsafe-manager-complete-study-guide":
         "ServSafe Manager Complete Study Guide — PDF + 70 Practice Questions",
@@ -606,6 +608,7 @@ describe("deck catalog", () => {
         "PTCB Outline 2026 Study Guide — PTCE Blueprint PDF + 80-Question Exam + Cheat Sheets",
       "ace-cpt-anki-deck": "ACE CPT Anki Deck — 300 Flashcards",
       "acsm-cpt-anki-deck": "ACSM CPT Anki Deck — 120 Flashcards",
+      "aspt-phlebotomy-anki-deck": "ASPT Phlebotomy Anki Deck — 120 Flashcards",
       "nha-cpct-anki-deck": "NHA CPCT/A Anki Deck — 240 Flashcards",
       "luxembourg-vivre-ensemble-anki-deck":
         "Luxembourg Vivre ensemble Anki Deck — 478 Flashcards",
@@ -626,6 +629,7 @@ describe("deck catalog", () => {
       "fl-real-estate-anki-deck": "Florida Real Estate Anki Deck — 120 Flashcards",
       "mortgage-loan-originator-anki-deck": "SAFE MLO Anki Deck — 240 Flashcards",
       "series-6-anki-deck": "Series 6 Anki Deck — 240 Flashcards",
+      "six-sigma-green-belt-anki-deck": "Six Sigma Green Belt Anki Deck — 120 Flashcards",
       "series-65-anki-deck": "Series 65 Anki Deck — 240 Flashcards",
       "series-66-anki-deck": "Series 66 Anki Deck — 120 Flashcards",
       "series-79-anki-deck": "Series 79 Anki Deck — 240 Flashcards",
@@ -682,6 +686,7 @@ describe("deck catalog", () => {
       "naturalisation-francaise-anki-deck": "Naturalisation française Anki Deck — 200 Cards",
       "norway-statsborgerproven-anki-deck": "Norway Statsborgerprøven Anki Deck — 170 Cards",
       "einburgerung-schweiz-anki-deck": "Einbürgerung Schweiz Anki Deck — 207 Cards",
+      "finland-kansalaisuuskoe-anki-deck": "Finland Kansalaisuuskoe Anki Deck — 120 Cards",
       "polish-citizenship-anki-deck": "Polish Citizenship Anki Deck — 170 Cards",
       "sweden-medborgarskapsprov-anki-deck": "Sweden Medborgarskapsprov Anki Deck — 170 Cards",
       "canadian-citizenship-anki-deck": "Canadian Citizenship Anki Deck — 200 Cards",
@@ -694,6 +699,7 @@ describe("deck catalog", () => {
       "naturalisation-suisse-anki-deck": "Naturalisation suisse Anki Deck — 207 Cards",
       "naturalizzazione-svizzera-anki-deck": "Naturalizzazione svizzera Anki Deck — 207 Cards",
       "us-citizenship-anki-deck": "U.S. Citizenship Anki Deck — 128 Cards",
+      "veterinary-assistant-anki-deck": "Veterinary Assistant Anki Deck — 220 Flashcards",
       "well-ap-anki-deck": "WELL AP Anki Deck — 250 Flashcards",
     };
 

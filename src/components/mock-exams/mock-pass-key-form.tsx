@@ -28,10 +28,16 @@ export function MockPassKeyForm({
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/mock-exams/pass/redeem", {
+      const trimmed = licenseKey.trim();
+      const endpoint = /^uniprep-exam-/i.test(trimmed)
+        ? "/api/exam-sku/redeem"
+        : "/api/mock-exams/pass/redeem";
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ licenseKey }),
+        body: JSON.stringify(
+          endpoint.includes("exam-sku") ? { licenseKey: trimmed, examSlug: mockSlug } : { licenseKey: trimmed },
+        ),
       });
       const data = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
@@ -43,9 +49,14 @@ export function MockPassKeyForm({
         setError(data.message || "Could not unlock with this key.");
         return;
       }
-      const remaining = typeof data.remaining === "number" ? data.remaining : 0;
+      const remaining =
+        typeof data.remaining === "number"
+          ? data.remaining
+          : endpoint.includes("exam-sku")
+            ? 999
+            : 0;
       if (remaining <= 0) {
-        setError("This key is valid, but all its attempts are already used. Get a new Mock Pass to continue.");
+        setError("This key is valid, but all its attempts are already used. Get a new Exam Pass to continue.");
         return;
       }
       setLicenseKey("");

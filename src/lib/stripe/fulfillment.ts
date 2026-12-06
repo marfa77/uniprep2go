@@ -18,10 +18,13 @@ import {
   type StripePurchaseRecord,
 } from "./fulfillment-store";
 import { issueStripeDownloadToken } from "./download-token";
+import { hashExamPassKey, rememberExamPass } from "@/lib/exam-pass-store";
+import { resolveExamSkuFromDeckSlug, resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
 import {
   sendStripeBankPassEmail,
   sendStripeCatalogPurchaseEmail,
   sendStripeDeckPurchaseEmail,
+  sendStripeExamPassEmail,
   sendStripeMockPassEmail,
 } from "./purchase-email";
 import { notifyStripePurchaseCompleted } from "@/lib/telegram-notify";
@@ -30,7 +33,15 @@ const PAID_STATUSES = new Set(["paid", "no_payment_required"]);
 
 export function parseCheckoutKind(raw: unknown): StripeCheckoutKind | null {
   const value = typeof raw === "string" ? raw.trim() : "";
-  if (value === "mock_pass" || value === "bank_pass" || value === "deck" || value === "catalog_key") return value;
+  if (
+    value === "exam_pass" ||
+    value === "mock_pass" ||
+    value === "bank_pass" ||
+    value === "deck" ||
+    value === "catalog_key"
+  ) {
+    return value;
+  }
   return null;
 }
 
@@ -52,6 +63,8 @@ export type FulfillCheckoutResult =
       downloadToken: string | null;
       mockPassLicenseHash: string | null;
       bankPassLicenseHash: string | null;
+      examPassLicenseHash: string | null;
+      examSlug: string | null;
       catalogLicenseKey: string | null;
       activationKey: string | null;
       email: string | null;
@@ -72,13 +85,20 @@ function bankPassHash(record: StripePurchaseRecord): string | null {
   return record.activationKey ? hashBankPassKey(record.activationKey) : null;
 }
 
+function examPassHash(record: StripePurchaseRecord): string | null {
+  if (record.kind !== "exam_pass") return null;
+  return record.activationKey ? hashExamPassKey(record.activationKey) : null;
+}
+
 async function issueDeckDownloadToken(
   record: StripePurchaseRecord,
 ): Promise<string | null> {
-  if (record.kind !== "deck" || !record.deckSlug) return null;
+  const deckSlug = record.deckSlug;
+  if (!deckSlug) return null;
+  if (record.kind !== "deck" && record.kind !== "exam_pass") return null;
   return issueStripeDownloadToken({
     sessionId: record.sessionId,
-    deckSlug: record.deckSlug,
+    deckSlug,
     email: record.email,
   });
 }
@@ -87,7 +107,8 @@ async function resultFromExistingPurchase(
   record: StripePurchaseRecord,
   alreadyFulfilled: boolean,
 ): Promise<FulfillCheckoutResult> {
-  const downloadToken = record.kind === "deck" ? await issueDeckDownloadToken(record) : null;
+  const downloadToken =
+    record.kind === "deck" || record.kind === "exam_pass" ? await issueDeckDownloadToken(record) : null;
   return {
     ok: true,
     alreadyFulfilled,
@@ -96,6 +117,8 @@ async function resultFromExistingPurchase(
     downloadToken,
     mockPassLicenseHash: record.kind === "mock_pass" ? mockPassHash(record) : null,
     bankPassLicenseHash: bankPassHash(record),
+    examPassLicenseHash: examPassHash(record),
+    examSlug: record.examSlug ?? null,
     catalogLicenseKey: record.kind === "catalog_key" ? catalogKeyForRecord(record) : null,
     activationKey: record.activationKey ?? null,
     email: record.email,
@@ -119,9 +142,13 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
     return { ok: false, reason: "missing_kind_metadata" };
   }
 
-  const deckSlug =
+  let deckSlug =
     typeof session.metadata?.deck_slug === "string" && session.metadata.deck_slug.trim()
       ? session.metadata.deck_slug.trim()
+      : null;
+  let examSlug =
+    typeof session.metadata?.exam_slug === "string" && session.metadata.exam_slug.trim()
+      ? session.metadata.exam_slug.trim()
       : null;
   const email =
     session.customer_details?.email?.trim() ||
@@ -132,9 +159,42 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
   let downloadToken: string | null = null;
   let mockPassLicenseHash: string | null = null;
   let bankPassLicenseHash: string | null = null;
+  let examPassLicenseHash: string | null = null;
   let catalogLicenseKey: string | null = null;
 
-  if (kind === "mock_pass") {
+  if (kind === "exam_pass") {
+    const sku =
+      (examSlug ? resolveExamSkuFromMockSlug(examSlug) : null) ??
+      (deckSlug ? resolveExamSkuFromDeckSlug(deckSlug) : null);
+    if (!sku) {
+      return { ok: false, reason: "invalid_exam_slug" };
+    }
+    examSlug = sku.examSlug;
+    deckSlug = sku.deckSlug;
+    activationKey = formatStripeActivationKey("EXAM");
+    examPassLicenseHash = hashExamPassKey(activationKey);
+    await storeStripeActivationKey({ licenseKey: activationKey, sessionId, kind: "exam_pass" });
+    await rememberExamPass({
+      licenseHash: examPassLicenseHash,
+      examSlug: sku.examSlug,
+      deckSlug: sku.deckSlug,
+      email,
+      saleId: sessionId,
+    });
+    if (sku.deckSlug) {
+      downloadToken = await issueStripeDownloadToken({ sessionId, deckSlug: sku.deckSlug, email });
+    }
+    if (email) {
+      await sendStripeExamPassEmail({
+        email,
+        sessionId,
+        checkoutOrigin,
+        activationKey,
+        productTitle: sku.productTitle,
+        deckSlug: sku.deckSlug,
+      });
+    }
+  } else if (kind === "mock_pass") {
     activationKey = formatStripeActivationKey("MOCK");
     mockPassLicenseHash = hashMockPassKey(activationKey);
     await storeStripeActivationKey({ licenseKey: activationKey, sessionId, kind: "mock_pass" });
@@ -196,6 +256,7 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
     kind,
     email,
     deckSlug,
+    examSlug: kind === "exam_pass" ? examSlug : null,
     paymentStatus: session.payment_status ?? "paid",
     fulfilledAt: new Date().toISOString(),
     activationKey,
@@ -226,6 +287,8 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
     downloadToken,
     mockPassLicenseHash,
     bankPassLicenseHash,
+    examPassLicenseHash,
+    examSlug: kind === "exam_pass" ? examSlug : null,
     catalogLicenseKey,
     activationKey,
     email,

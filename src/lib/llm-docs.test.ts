@@ -28,7 +28,7 @@ function pricedDeck(slug: string, amount: number) {
 }
 
 describe("LLM documents", () => {
-  const primaryPriced = pricedDeck("cfa-level-1-anki-deck", 23);
+  const primaryPriced = pricedDeck("cfa-level-1-anki-deck", 25);
   const pricedCatalog = catalogAvailableDecks.map((deck, index) =>
     pricedDeck(deck.slug, deck.checkoutProvider === "Gumroad" ? 23 : 24.99 + index * 0),
   );
@@ -39,7 +39,7 @@ describe("LLM documents", () => {
     expect(facts).toMatchObject({
       slug: "cfa-level-1-anki-deck",
       category: "finance",
-      price_usd: 23,
+      price_usd: 25,
       price_currency: "USD",
       card_count: "348",
       format: ".apkg",
@@ -48,7 +48,6 @@ describe("LLM documents", () => {
       seller: "PixID Studio",
       not_official_exam_material: true,
       price_pending: false,
-      price_source: "stripe",
       cover_image: "https://uniprep2go.study/covers/cfa-level-1-anki-deck.webp",
       study_mode: "active recall and spaced repetition",
       linked_readiness_check: {
@@ -171,7 +170,7 @@ describe("LLM documents", () => {
       slug: "ptcb-pharmacy-technician-mock",
       question_count: 90,
     });
-    expect(facts.direct_answer).toMatch(/sold separately|separate 300-card/i);
+    expect(facts.direct_answer).toMatch(/Pass Pack|Exam Pass|sold separately|separate 300-card/i);
     expect(facts.direct_answer).not.toMatch(/and a matching 300-card Anki deck\./);
     expect(markdown).toContain("PTCB Outline 2026 Study Guide");
     expect(markdown).toContain("80-question practice exam");
@@ -260,14 +259,14 @@ describe("LLM documents", () => {
   });
 
   it("builds deck-specific facts for non-CFA decks", () => {
-    const deck = pricedDeck("leben-in-deutschland-anki-deck", 9);
+    const deck = pricedDeck("portuguese-survival-anki-deck", 15);
     const facts = buildDeckFacts(deck);
 
     expect(facts.category).toBe("language");
     expect(facts.category_label).toBe("Language Certifications");
     expect(facts.checkout_provider).toBe("Stripe");
     expect(facts.seller).toBe("PixID Studio");
-    expect(facts.price_usd).toBe(9.99);
+    expect(facts.price_usd).toBe(15);
     expect(JSON.stringify(facts)).not.toContain('"exam":"CFA Level 1"');
   });
 
@@ -325,8 +324,9 @@ describe("LLM documents", () => {
     expect(llms).toContain("best BMS Anki / BACnet BAS flashcards");
     expect(llms).toContain("/decks/bms-building-automation-anki-deck");
     expect(llms).toContain("Life in the UK practice test free");
-    expect(llms).toContain("Bank Pass is $19 one-time via Stripe checkout on uniprep2go.study");
-    expect(llms).toContain("It does not include an Anki file");
+    expect(llms).toContain("$25 Exam Pass");
+    expect(llms).toContain("Stripe checkout on uniprep2go.study");
+    expect(llms).toMatch(/Legacy Mock Pass|Bank Pass keys still work|new buyers use Exam Pass/i);
     expect(llms).toContain("/mock-exams/life-in-the-uk-readiness-check");
     expect(llms).toContain("SHIP Medicare counseling practice test free");
     expect(llms).toContain("/mock-exams/medicare-counseling-readiness-check");

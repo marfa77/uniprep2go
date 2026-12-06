@@ -94,17 +94,20 @@ import { finalize, fitMetaDescription, leafPageTitle, mockExamRobots, shouldInde
 import { absoluteUrl } from "@/lib/site";
 import {
   FLANDERS_MO_CHECKOUT_CURRENCY_NOTE,
+  FLANDERS_MO_DECK_SLUG,
   FLANDERS_MO_EN_HERO_LINE,
-  FLANDERS_MO_HERO_PASS_LINE,
   FLANDERS_MO_LANGUAGE_NOTE,
   FLANDERS_MO_INTEGRATION_LABEL,
   FLANDERS_MO_MOCK_EYEBROW,
-  FLANDERS_MO_MOCK_PASS_INCLUDES,
   FLANDERS_MO_NL_HERO_LINE,
   FLANDERS_MO_TRUST_STRIP,
   FLANDERS_MO_UNOFFICIAL_NOTE,
+  buildFlandersMoHeroPassLine,
+  buildFlandersMoMockPassIncludes,
   isFlandersMoMockSlug,
 } from "@/lib/flanders-mo-purchase-path";
+import { resolveDeckCardCount } from "@/lib/deck-card-count";
+import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 
 export const revalidate = 3600;
 
@@ -193,7 +196,23 @@ export default async function MockExamPage({
     notFound();
   }
 
-  const mockCheckoutLinks = deepScrubBuyerPayload(resolveMockExamCheckoutLinks(slug));
+  const examSkuAccess = await snapshotExamSkuAccess(slug);
+  const mockCheckoutLinks = deepScrubBuyerPayload({
+    ...resolveMockExamCheckoutLinks(slug),
+    skuFullyOwned: examSkuAccess.examPassActive,
+  });
+  const flandersDeckCardCount =
+    resolveDeckCardCount(FLANDERS_MO_DECK_SLUG) ?? config.ankiDeckCardCount ?? null;
+  const flandersHeroPassLine = isFlandersMoMockSlug(config.slug)
+    ? buildFlandersMoHeroPassLine({
+        questionCount: config.questionCount,
+        durationMinutes: config.durationMinutes,
+        deckCardCount: flandersDeckCardCount ?? 0,
+      })
+    : null;
+  const flandersMockPassIncludes = isFlandersMoMockSlug(config.slug)
+    ? buildFlandersMoMockPassIncludes(config.questionCount)
+    : null;
   const accessState = deepScrubBuyerPayload(getMockAccessState(slug));
   const clientConfig = deepScrubBuyerPayload(config);
   const questions = await getLiveQuestionBank(slug);
@@ -339,20 +358,19 @@ export default async function MockExamPage({
         ) : null}
         {showHeroAccessCta ? (
           <MockHeroAccessCta
+            {...mockCheckoutLinks}
             config={clientConfig}
             deckPriceLabel={linkedDeckPriceLabel}
             hasQuestionBank={questions.length > 0}
             linkedCheckout={heroDeckHidden ? null : linkedCheckout}
             linkedDeck={heroDeckHidden ? undefined : linkedDeck}
-            mockPassCheckoutUrl={mockCheckoutLinks.mockPassCheckoutUrl}
             paywallEnabled={isMockPaywallEnabled()}
-            useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
           />
         ) : null}
         {isFlandersMoMockSlug(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
-            <p className="text-sm leading-6 text-[#4f493e]">{FLANDERS_MO_HERO_PASS_LINE}</p>
-            <p className="text-sm leading-6 text-[#5f5749]">{FLANDERS_MO_MOCK_PASS_INCLUDES}</p>
+            <p className="text-sm leading-6 text-[#4f493e]">{flandersHeroPassLine}</p>
+            <p className="text-sm leading-6 text-[#5f5749]">{flandersMockPassIncludes}</p>
             <p className="text-sm leading-6 text-[#5f5749]">
               {FLANDERS_MO_CHECKOUT_CURRENCY_NOTE} {FLANDERS_MO_UNOFFICIAL_NOTE}{" "}
               <a
@@ -393,10 +411,9 @@ export default async function MockExamPage({
         {/* Start CTA above enrichment — conversion bottleneck is view→start, not SEO depth. */}
         {accessState ? (
           <MockExamClientLoader
+            {...mockCheckoutLinks}
             accessState={accessState}
             config={clientConfig}
-            mockPassCheckoutUrl={mockCheckoutLinks.mockPassCheckoutUrl}
-            useStripeCheckout={mockCheckoutLinks.useStripeCheckout}
             paywallEnabled={isMockPaywallEnabled()}
             linkedCheckout={linkedCheckout}
             linkedDeckShortName={linkedDeck?.shortName}
@@ -425,21 +442,14 @@ export default async function MockExamPage({
           <>
             <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
               This is a free CFA Level 1 practice test: 75 questions, no signup, on 2027 topic
-              weights with topic scores. Mock Pass runs 60-question / 90-minute timed sessions for
-              pacing and retakes. After the report, drill weak topics
-              in the{" "}
+              weights with topic scores. A $25 Exam Pass (lifetime) unlocks 60-question / 90-minute
+              timed sessions, on-site flips, and the 348-card CFA L1 Anki deck. After the report,
+              drill weak topics in the{" "}
               <Link
                 className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
                 href="/decks/cfa-level-1-anki-deck"
               >
-                348-card CFA L1 Anki deck ($23)
-              </Link>{" "}
-              or get both the deck and the formula PDF in the{" "}
-              <Link
-                className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-                href="/decks/cfa-level-1-pass-pack"
-              >
-                CFA Level 1 Pass Pack ($29)
+                CFA Level 1 Anki deck
               </Link>
               .
             </p>
@@ -463,7 +473,7 @@ export default async function MockExamPage({
               className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
               href="/decks/frm-part-1-anki-deck"
             >
-              FRM Part 1 Anki deck ($23)
+              FRM Part 1 Exam Pass ($25 · lifetime, includes the Anki deck)
             </Link>
             . Compare Anki and Q-bank options on{" "}
             <Link

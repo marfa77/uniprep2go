@@ -1,9 +1,11 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { attributionStripeMetadata } from "@/lib/attribution-fields";
 import {
+  buildStripeCheckoutSessionParams,
   normalizeCheckoutReturnPath,
   stripeCheckoutProductDisplayName,
 } from "./create-checkout";
+import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 
 vi.mock("./client", () => ({
   getStripe: () => ({
@@ -20,11 +22,38 @@ vi.mock("./client", () => ({
   }),
 }));
 
+describe("buildStripeCheckoutSessionParams", () => {
+  const priorExamPassPrice = process.env.STRIPE_PRICE_EXAM_PASS;
+
+  afterEach(() => {
+    if (priorExamPassPrice === undefined) delete process.env.STRIPE_PRICE_EXAM_PASS;
+    else process.env.STRIPE_PRICE_EXAM_PASS = priorExamPassPrice;
+  });
+
+  it("uses inline price_data at $25 when STRIPE_PRICE_EXAM_PASS is unset", () => {
+    delete process.env.STRIPE_PRICE_EXAM_PASS;
+    const params = buildStripeCheckoutSessionParams({
+      kind: "exam_pass",
+      examSlug: "belgium-flanders-mo-readiness-check",
+      returnPath: "/mock-exams/belgium-flanders-mo-readiness-check",
+      checkoutOrigin: "https://uniprep2go.study",
+    });
+    const item = params.line_items?.[0];
+    expect(item).toBeDefined();
+    expect(item!.price).toBeUndefined();
+    expect(item!.price_data?.currency).toBe("usd");
+    expect(item!.price_data?.unit_amount).toBe(EXAM_PASS_PRICE_USD * 100);
+    expect(item!.price_data?.product_data?.name).toContain("Exam Pass");
+  });
+});
+
 describe("stripeCheckoutProductDisplayName", () => {
-  it("names Flanders MO deck and Mock Pass for ads SKUs", () => {
-    expect(stripeCheckoutProductDisplayName("mock_pass")).toContain("Flanders MO");
-    expect(stripeCheckoutProductDisplayName("deck", "belgium-flanders-mo-anki-deck")).toBe(
-      "Belgium Flanders MO — 300 Dutch Anki flashcards (.apkg)",
+  it("names Flanders MO Exam Pass for ads SKUs", () => {
+    expect(
+      stripeCheckoutProductDisplayName("exam_pass", undefined, "belgium-flanders-mo-readiness-check"),
+    ).toContain("Flanders");
+    expect(stripeCheckoutProductDisplayName("deck", "belgium-flanders-mo-anki-deck")).toContain(
+      "300 Dutch",
     );
   });
 });

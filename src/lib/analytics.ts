@@ -11,6 +11,7 @@ export const funnelEventNames = [
   "checkout_click",
   "mock_landing_view",
   "mock_started",
+  "free_test_start",
   "mock_question_answered",
   "mock_completed",
   "mock_result_view",

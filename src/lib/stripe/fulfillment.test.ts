@@ -6,6 +6,7 @@ import {
   mockPassLicenseHashFromStripeSession,
 } from "./fulfillment";
 import { resetBankPassMemoryForTests } from "@/lib/bank-pass-store";
+import { resetExamPassMemoryForTests } from "@/lib/exam-pass-store";
 import { resetMockPassMemoryForTests } from "@/lib/mock-pass-store";
 import { resetStripeActivationMemoryForTests } from "./activation-key";
 import { resetStripePurchaseMemoryForTests } from "./fulfillment-store";
@@ -32,6 +33,7 @@ function session(partial: Partial<Stripe.Checkout.Session>): Stripe.Checkout.Ses
 beforeEach(() => {
   resetMockPassMemoryForTests();
   resetBankPassMemoryForTests();
+  resetExamPassMemoryForTests();
   resetStripeActivationMemoryForTests();
   resetStripePurchaseMemoryForTests();
   resetStripeDownloadMemoryForTests();
@@ -70,6 +72,22 @@ describe("stripe fulfillment", () => {
     expect(first.kind).toBe("bank_pass");
     expect(first.activationKey).toMatch(/^UNIPREP-BANK-/);
     expect(first.bankPassLicenseHash).toHaveLength(64);
+  });
+
+  it("fulfills exam pass with activation key and deck slug", async () => {
+    const first = await fulfillCheckoutSession(
+      session({
+        id: "cs_flanders",
+        metadata: { kind: "exam_pass", exam_slug: "belgium-flanders-mo-readiness-check" },
+      }),
+    );
+    expect(first.ok).toBe(true);
+    if (!first.ok) return;
+    expect(first.kind).toBe("exam_pass");
+    expect(first.activationKey).toMatch(/^UNIPREP-EXAM-/i);
+    expect(first.examSlug).toBe("belgium-flanders-mo-readiness-check");
+    expect(first.deckSlug).toBe("belgium-flanders-mo-anki-deck");
+    expect(first.downloadToken).toBeTruthy();
   });
 
   it("derives stable mock pass license hash", () => {

@@ -1,7 +1,7 @@
 import { isPrep2GoAppDeckSlug } from "./prep2go-app-decks";
 
 /** One catalog activation key unlocks every file SKU. */
-export const CATALOG_KEY_PRICE_USD = 23;
+export const CATALOG_KEY_PRICE_USD = 25;
 
 /** On when CATALOG_KEY is on, 1, or true. */
 export function isCatalogKeyEnabled(): boolean {

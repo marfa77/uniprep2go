@@ -10,6 +10,7 @@ export function newCheckoutAttemptNonce(): string {
 export function stripeCheckoutIdempotencyKey(input: {
   kind: StripeCheckoutKind;
   deckSlug?: string;
+  examSlug?: string;
   returnPath?: string;
   customerEmail?: string;
   attemptNonce: string;
@@ -17,6 +18,7 @@ export function stripeCheckoutIdempotencyKey(input: {
   const payload = JSON.stringify({
     kind: input.kind,
     deckSlug: input.deckSlug ?? "",
+    examSlug: input.examSlug ?? "",
     returnPath: input.returnPath ?? "/",
     customerEmail: input.customerEmail?.trim().toLowerCase() ?? "",
     attemptNonce: input.attemptNonce,

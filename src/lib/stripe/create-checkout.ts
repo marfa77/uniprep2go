@@ -1,6 +1,9 @@
 import type Stripe from "stripe";
 import { getStripe } from "./client";
 import { stripePriceIdForKind, stripeUnitAmountCents, type StripeCheckoutKind } from "./config";
+import { formatDeckCardCountLabel } from "@/lib/deck-card-count";
+import { resolveExamSkuFromDeckSlug, resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
+import { isFlandersMoDeckSlug } from "@/lib/flanders-mo-purchase-path";
 import { attributionStripeMetadata, type AttributionFields } from "@/lib/attribution-fields";
 import {
   isStripeIdempotencyError,
@@ -12,18 +15,26 @@ import {
 export function stripeCheckoutProductDisplayName(
   kind: StripeCheckoutKind,
   deckSlug?: string,
+  examSlug?: string,
 ): string {
+  if (kind === "exam_pass") {
+    const sku =
+      (examSlug ? resolveExamSkuFromMockSlug(examSlug) : null) ??
+      (deckSlug ? resolveExamSkuFromDeckSlug(deckSlug) : null);
+    return sku?.productTitle ?? "UniPrep2Go Exam Pass";
+  }
   if (kind === "mock_pass") {
-    return "UniPrep2Go Mock Pass — unlimited full-length mocks (incl. Flanders MO)";
+    return "UniPrep2Go Mock Pass — unlimited full-length mocks (legacy)";
   }
   if (kind === "bank_pass") {
-    return "UniPrep2Go Bank Pass";
+    return "UniPrep2Go Bank Pass (legacy)";
   }
   if (kind === "catalog_key") {
     return "UniPrep2Go catalog — all decks & PDFs";
   }
-  if (deckSlug === "belgium-flanders-mo-anki-deck") {
-    return "Belgium Flanders MO — 300 Dutch Anki flashcards (.apkg)";
+  if (deckSlug && isFlandersMoDeckSlug(deckSlug)) {
+    const cards = formatDeckCardCountLabel(deckSlug, "Dutch") ?? "Anki";
+    return `Belgium Flanders MO — ${cards} flashcards (.apkg)`;
   }
   return `UniPrep2Go deck: ${deckSlug ?? "download"}`;
 }
@@ -35,9 +46,11 @@ export function normalizeCheckoutReturnPath(returnPath?: string): string {
   return raw.startsWith("/") ? raw : `/${raw}`;
 }
 
-function checkoutSessionParams(input: {
+/** Builds Stripe Checkout session params (Price ID when configured, else inline price_data). */
+export function buildStripeCheckoutSessionParams(input: {
   kind: StripeCheckoutKind;
   deckSlug?: string;
+  examSlug?: string;
   returnPath: string;
   customerEmail?: string;
   checkoutOrigin: string;
@@ -52,6 +65,7 @@ function checkoutSessionParams(input: {
     ...attributionStripeMetadata(input.attribution ?? {}),
   };
   if (input.deckSlug) metadata.deck_slug = input.deckSlug;
+  if (input.examSlug) metadata.exam_slug = input.examSlug;
 
   const priceId = stripePriceIdForKind(input.kind);
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = priceId
@@ -62,7 +76,7 @@ function checkoutSessionParams(input: {
             currency: "usd",
             unit_amount: stripeUnitAmountCents(input.kind),
             product_data: {
-              name: stripeCheckoutProductDisplayName(input.kind, input.deckSlug),
+              name: stripeCheckoutProductDisplayName(input.kind, input.deckSlug, input.examSlug),
             },
           },
           quantity: 1,
@@ -98,17 +112,19 @@ async function createSessionOnce(
 export async function createStripeCheckoutSession(input: {
   kind: StripeCheckoutKind;
   deckSlug?: string;
+  examSlug?: string;
   returnPath?: string;
   customerEmail?: string;
   checkoutOrigin: string;
   attribution?: AttributionFields & { visitorId?: string };
 }): Promise<Stripe.Checkout.Session> {
   const returnPath = normalizeCheckoutReturnPath(input.returnPath);
-  const params = checkoutSessionParams({ ...input, returnPath });
+  const params = buildStripeCheckoutSessionParams({ ...input, returnPath });
   const attemptNonce = newCheckoutAttemptNonce();
   const idempotencyKey = stripeCheckoutIdempotencyKey({
     kind: input.kind,
     deckSlug: input.deckSlug,
+    examSlug: input.examSlug,
     returnPath,
     customerEmail: input.customerEmail,
     attemptNonce,

@@ -1,4 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import {
+  ExamPassCheckoutCta,
+  examPassAccessLabel,
+  type ExamPassAccessUi,
+} from "@/components/checkout/exam-pass-access-cta";
 import { TrackedCheckoutLink } from "@/components/funnel-tracker";
 import { isApkgPendingDeck } from "@/lib/anki-deck-launch";
 import { isCatalogKeyCheckoutUrl } from "@/lib/catalog-key";
@@ -19,6 +26,8 @@ import { freeMockStartLabel } from "@/lib/mock-exams/free-diagnostic";
 type DeckHeroBuyBlockProps = {
   deck: AvailableDeck;
   checkoutCtaLabel: string;
+  checkoutPath: string;
+  examAccess?: ExamPassAccessUi | null;
   practiceMock?: MockExamConfig;
   secondaryLink?: { href: string; label: string };
 };
@@ -49,9 +58,12 @@ function formatDeliveryLine(deck: AvailableDeck): string {
 export function DeckHeroBuyBlock({
   deck,
   checkoutCtaLabel,
+  checkoutPath,
+  examAccess,
   practiceMock,
   secondaryLink,
 }: DeckHeroBuyBlockProps) {
+  const active = examAccess ? examPassAccessLabel(examAccess) : null;
   const liveMock = practiceMock?.status === "live" ? practiceMock : undefined;
   const purchases =
     deck.slug === "cfa-level-1-anki-deck" ? publicDeckPurchaseCount(deck.slug) : null;
@@ -60,14 +72,17 @@ export function DeckHeroBuyBlock({
     <section aria-label={`Buy ${deck.shortName}`} className="mt-6" id="deck-hero-cta">
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <div id={isFlandersMoDeckSlug(deck.slug) ? "buy" : undefined}>
-          <TrackedCheckoutLink
-            className={btnPrimary}
-            deckSlug={deck.slug}
-            href={publicDeckCheckoutPath(deck)}
-            source="deck_page_cta"
-          >
-            {checkoutCtaLabel}
-          </TrackedCheckoutLink>
+          {active ? (
+            <span className={`${btnPrimary} pointer-events-none opacity-90`} role="status">
+              {active}
+            </span>
+          ) : (
+            <ExamPassCheckoutCta
+              access={examAccess ?? {}}
+              checkoutPath={checkoutPath}
+              className={btnPrimary}
+            />
+          )}
         </div>
         {secondaryLink ? (
           <Link className={btnSecondary} href={secondaryLink.href}>

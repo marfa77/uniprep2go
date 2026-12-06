@@ -25,6 +25,8 @@ import { deckCheckoutButtonLabel } from "./mock-exams/checkout-cta-labels";
 import { deepScrubBuyerPayload } from "./public-buyer-wire";
 import { scrubLegacyBuyCopy } from "./public-buy-surfaces";
 import { resolveDeckCheckoutUrl } from "./stripe/checkout-url";
+import { resolveExamSkuFromDeckSlug } from "./exam-sku";
+import { PUBLIC_EXAM_PASS_PRICE_USD } from "./public-buy-surfaces";
 import { isPrep2GoAppDeckSlug, PREP2GO_APP_STORE_MONTHLY_PRICE } from "./prep2go-app-decks";
 import { getRedisClient } from "./redis";
 
@@ -573,6 +575,17 @@ function applyPublicBuyCopy(deck: PricedDeck): PricedDeck {
   return deepScrubBuyerPayload(scrubbed);
 }
 
+function applyExamPassStripePrice(deck: PricedDeck): PricedDeck {
+  if (deck.status !== "available") return deck;
+  if (deck.checkoutProvider === "App Store" || deck.checkoutProvider === "Lemon Squeezy") return deck;
+  if (!resolveExamSkuFromDeckSlug(deck.slug)) return deck;
+  return {
+    ...deck,
+    price: { amount: PUBLIC_EXAM_PASS_PRICE_USD, currency: "USD" },
+    pricePending: false,
+  };
+}
+
 function withStripeCheckoutIfEnabled(deck: PricedDeck): PricedDeck {
   if (deck.status !== "available") {
     return applyPublicBuyCopy(deck);
@@ -588,7 +601,7 @@ function withStripeCheckoutIfEnabled(deck: PricedDeck): PricedDeck {
           checkoutUrl: resolveDeckCheckoutUrl(deck.slug, deck.checkoutUrl, `/decks/${deck.slug}`),
           checkoutProvider: "Stripe" as CheckoutProvider,
         };
-  return applyPublicBuyCopy(withUrl);
+  return applyExamPassStripePrice(applyPublicBuyCopy(withUrl));
 }
 
 export function resolveDeckPriceForRender(deck: CatalogAvailableDeck): PricedDeck {

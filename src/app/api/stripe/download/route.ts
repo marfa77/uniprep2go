@@ -25,7 +25,7 @@ export async function GET(request: Request) {
   }
 
   const purchase = await readStripePurchase(grant.sessionId);
-  if (!purchase || purchase.kind !== "deck") {
+  if (!purchase || (purchase.kind !== "deck" && purchase.kind !== "exam_pass")) {
     return Response.json({ ok: false, message: "Purchase not found." }, { status: 404 });
   }
 

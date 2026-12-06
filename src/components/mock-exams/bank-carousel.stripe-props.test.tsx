@@ -13,7 +13,7 @@ const noop = () => undefined;
 describe("BankPassWall server props", () => {
   it("uses a POST checkout button instead of a crawlable stripe href", () => {
     const stripeUrl =
-      "/api/stripe/checkout?kind=bank_pass&returnPath=%2Fmock-exams%2Fcfa-level-1-readiness-check%2Fcards";
+      "/api/stripe/checkout?kind=exam_pass&examSlug=cfa-level-1-readiness-check&returnPath=%2Fmock-exams%2Fcfa-level-1-readiness-check%2Fcards";
     const html = renderToStaticMarkup(
       <BankPassWall
         bankPassCheckoutUrl={stripeUrl}
