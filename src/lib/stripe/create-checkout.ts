@@ -8,7 +8,10 @@ import {
 } from "./config";
 import type { ExamSku } from "@/lib/exam-sku";
 import { formatDeckCardCountLabel } from "@/lib/deck-card-count";
-import { resolveExamSkuFromDeckSlug, resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
+import {
+  resolveExamSkuFromDeckSlug,
+  resolveExamSkuFromExamSlug,
+} from "@/lib/exam-sku";
 import { isFlandersMoDeckSlug } from "@/lib/flanders-mo-purchase-path";
 import { getDeckBySlug } from "@/lib/decks";
 import { attributionStripeMetadata, type AttributionFields } from "@/lib/attribution-fields";
@@ -20,7 +23,7 @@ import {
 
 function resolveExamSkuForCheckout(deckSlug?: string, examSlug?: string): ExamSku | null {
   return (
-    (examSlug ? resolveExamSkuFromMockSlug(examSlug) : null) ??
+    (examSlug ? resolveExamSkuFromExamSlug(examSlug) : null) ??
     (deckSlug ? resolveExamSkuFromDeckSlug(deckSlug) : null)
   );
 }

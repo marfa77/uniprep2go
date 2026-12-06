@@ -14,7 +14,7 @@ import { isBankPaywallEnabled } from "@/lib/mock-exams/bank-pass-buyer";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass-buyer";
 import { readStripePurchase } from "@/lib/stripe/fulfillment-store";
 import { resolveStripeActivationKey } from "@/lib/stripe/activation-key";
-import { resolveExamSkuFromMockSlug, type ExamSku } from "@/lib/exam-sku";
+import { resolveExamSkuFromExamSlug, type ExamSku } from "@/lib/exam-sku";
 
 export type ExamSkuAccessSnapshot = {
   examSlug: string;
@@ -43,7 +43,7 @@ async function examPassHashForSlug(
 }
 
 export async function snapshotExamSkuAccess(examSlug: string): Promise<ExamSkuAccessSnapshot> {
-  const sku = resolveExamSkuFromMockSlug(examSlug);
+  const sku = resolveExamSkuFromExamSlug(examSlug);
   const jar = await cookies();
   const mockPaywall = isMockPaywallEnabled();
   const bankPaywall = isBankPaywallEnabled();

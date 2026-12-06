@@ -1606,7 +1606,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go's ParaPro check the official exam?",
-        a: "No. The UniPrep2Go 60-question readiness check (free 25-question version) is drawn from a 220-question bank and is independent practice — not ETS exam material. The Anki deck is $9.99 for 220 cards from that bank.",
+        a: "No. The UniPrep2Go 60-question readiness check (free 25-question version) is drawn from a 220-question bank and is independent practice — not ETS exam material. The Anki deck is Exam Pass $25 (lifetime) for 220 cards from that bank.",
       },
     ],
     trademark_note:
@@ -1668,7 +1668,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go's CSCS check the official exam?",
-        a: "No. The UniPrep2Go 60-question readiness check (free 25-question version) is drawn from a 250-question bank and has no video items. The Anki deck is $9.99 for 250 cards from that bank. Neither is NSCA exam material.",
+        a: "No. The UniPrep2Go 60-question readiness check (free 25-question version) is drawn from a 250-question bank and has no video items. The Anki deck is Exam Pass $25 (lifetime) for 250 cards from that bank. Neither is NSCA exam material.",
       },
     ],
     trademark_note:
@@ -2415,7 +2415,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     examKey: "ccht",
     pageHeading: "CCHT Dialysis Technician Exam — Facts, Topics & Prep",
     intro:
-      "The Certified Clinical Hemodialysis Technician (CCHT) exam is the entry-level credential from the Nephrology Nursing Certification Commission (NNCC). UniPrep2Go’s 220-card Anki deck is $9.99, and the timed check is 60 questions in 75 minutes from that same bank. Neither is an NNCC exam.",
+      "The Certified Clinical Hemodialysis Technician (CCHT) exam is the entry-level credential from the Nephrology Nursing Certification Commission (NNCC). UniPrep2Go’s 220-card Anki deck is Exam Pass $25 (lifetime), and the timed check is 60 questions in 75 minutes from that same bank. Neither is an NNCC exam.",
     exam_facts: {
       exam_name: "Certified Clinical Hemodialysis Technician (CCHT)",
       administered_by: "Nephrology Nursing Certification Commission (NNCC)",
@@ -2470,7 +2470,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "How is the UniPrep2Go CCHT check different?",
-        a: "It is 60 questions in 75 minutes, drawn from a 220-question bank, with a 70% readiness target. The linked Anki deck is those 220 cards at $9.99.",
+        a: "It is 60 questions in 75 minutes, drawn from a 220-question bank, with a 70% readiness target. The linked Anki deck is those 220 cards at Exam Pass $25 (lifetime).",
       },
       {
         q: "Is this deck official NNCC material?",
@@ -3292,7 +3292,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s CPCT readiness check the official NHA exam?",
-        a: "No. The 120-question / 120-minute check (free 25-question version) is an independent diagnostic drawn from a 240-item bank. The matching Anki deck is a $9.99 / 240-card .apkg on uniprep2go.study. Not NHA material.",
+        a: "No. The 120-question / 120-minute check (free 25-question version) is an independent diagnostic drawn from a 240-item bank. The matching Anki deck is a Exam Pass $25 (lifetime) · 240-card .apkg on uniprep2go.study. Not NHA material.",
       },
     ],
     trademark_note:
@@ -3685,7 +3685,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s veterinary assistant check the official AVA exam?",
-        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent diagnostic from a 220-item bank. The matching Anki deck is $9.99 for 220 cards. Not NAVTA or VetMedTeam material.",
+        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent diagnostic from a 220-item bank. The matching Anki deck is Exam Pass $25 (lifetime) for 220 cards. Not NAVTA or VetMedTeam material.",
       },
     ],
     trademark_note:
@@ -3730,7 +3730,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "The MSCE mixes fill-in-the-blank with multiple-choice items — pure MCQ banks, including UniPrep’s, do not match that format exactly.",
       "AMSP vs CMSP: CMSP requires 200+ documented front-line scribe hours in addition to passing the MSCE — verify with AHDPG.",
       "AHDPG cites The Joint Commission’s updated position that documentation assistants may enter orders at a provider’s direction; those not authorized to submit leave orders pending for licensed staff to verify.",
-      "OpenExamPrep and PracticeTestGeeks publish large free MSCE-style banks — UniPrep is a shorter no-signup timed diagnostic plus a $9.99 / 120-card Anki.",
+      "OpenExamPrep and PracticeTestGeeks publish large free MSCE-style banks — UniPrep is a shorter no-signup timed diagnostic plus a Exam Pass $25 (lifetime) · 120-card Anki.",
       "Do not confuse scribe credentials with NHA CCMA or CMA (AAMA) clinical medical assistant exams.",
     ],
     high_yield_facts: [
@@ -3750,7 +3750,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s medical scribe check the official exam?",
-        a: "No. The 60-question / 75-minute / 70% check (free 25-question version) is an independent multiple-choice diagnostic with topic scoring, drawn from a 120 unique bank. The matching Anki deck is $9.99 / 120 cards on uniprep2go.study. Not AHDPG, ACMSS, or employer material.",
+        a: "No. The 60-question / 75-minute / 70% check (free 25-question version) is an independent multiple-choice diagnostic with topic scoring, drawn from a 120 unique bank. The matching Anki deck is Exam Pass $25 (lifetime) · 120 cards on uniprep2go.study. Not AHDPG, ACMSS, or employer material.",
       },
       {
         q: "Is a scribe exam the same as CCMA or CMA?",
@@ -3831,7 +3831,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     examKey: "safe-mlo",
     pageHeading: "SAFE MLO Exam — Facts, NMLS Outline & Prep",
     intro:
-      "The SAFE Mortgage Loan Originator National Test with Uniform State Test content is the NMLS national exam for residential MLOs. Official sittings are 120 items (115 scored + 5 pretest) in 190 minutes with a 75% passing score under the SAFE Act. UniPrep2Go’s check is a 120-question / 120-minute / 70% readiness diagnostic (free 25-question version) from a 240 unique bank, paired with a live $9.99 / 240-card Anki. Independent prep — not NMLS exam material.",
+      "The SAFE Mortgage Loan Originator National Test with Uniform State Test content is the NMLS national exam for residential MLOs. Official sittings are 120 items (115 scored + 5 pretest) in 190 minutes with a 75% passing score under the SAFE Act. UniPrep2Go’s check is a 120-question / 120-minute / 70% readiness diagnostic (free 25-question version) from a 240 unique bank, paired with a live Exam Pass $25 (lifetime) · 240-card Anki. Independent prep — not NMLS exam material.",
     exam_facts: {
       exam_name: "SAFE Mortgage Loan Originator National Test with Uniform State Test Content",
       administered_by: "NMLS / CSBS (Prometric delivery)",
@@ -3863,7 +3863,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     whats_changed: [
       "Confirm current national item count, 190-minute seat time, and 75% cut in the live NMLS Testing Handbook.",
       "UniPrep’s free check matches the 120-item count but uses a shorter 120-minute clock and a 70% readiness target.",
-      "Linked Anki is live at $11 / 240 unique cards from the same bank (Mock Pass retakes are not a 120-stem shuffle).",
+      "Linked Anki is live at Exam Pass $25 (lifetime) · 240 unique cards from the same bank (Exam Pass retakes are not a 120-stem shuffle).",
     ],
     high_yield_facts: [
       "Official national: 120 items / 190 min / 75%; UniPrep check: 120Q / 120m / 70% from a 240 unique bank (free 25-question version).",
@@ -3878,7 +3878,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s SAFE MLO check the official NMLS exam?",
-        a: "No. It is an independent diagnostic. The matching Anki deck is a live $9.99 / 240-card .apkg on uniprep2go.study. Not NMLS material.",
+        a: "No. It is an independent diagnostic. The matching Anki deck is a live Exam Pass $25 (lifetime) · 240-card .apkg on uniprep2go.study. Not NMLS material.",
       },
     ],
     trademark_note:
@@ -3888,7 +3888,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     examKey: "abo-ncle-noce",
     pageHeading: "ABO Optician (NOCE) Exam — Facts & Prep",
     intro:
-      "The ABO-NCLE National Opticianry Competency Exam (NOCE / ABO Basic) certifies spectacle-dispensing opticians. Official sittings are typically 125 multiple-choice questions in 2 hours (about 100 scored + pretest) with a criterion-referenced Modified Angoff pass — ABO-NCLE does not publish a percent cut. UniPrep2Go’s check is a 60-question / 75-minute / 70% diagnostic (free 25-question version) from a 220 unique bank, paired with a live $9.99 / 220-card Anki. Spectacle NOCE only — not NCLE contacts and not optometry. Independent prep — not ABO-NCLE material.",
+      "The ABO-NCLE National Opticianry Competency Exam (NOCE / ABO Basic) certifies spectacle-dispensing opticians. Official sittings are typically 125 multiple-choice questions in 2 hours (about 100 scored + pretest) with a criterion-referenced Modified Angoff pass — ABO-NCLE does not publish a percent cut. UniPrep2Go’s check is a 60-question / 75-minute / 70% diagnostic (free 25-question version) from a 220 unique bank, paired with a live Exam Pass $25 (lifetime) · 220-card Anki. Spectacle NOCE only — not NCLE contacts and not optometry. Independent prep — not ABO-NCLE material.",
     exam_facts: {
       exam_name: "National Opticianry Competency Examination (NOCE / ABO Basic)",
       administered_by: "ABO-NCLE (Prometric delivery)",
@@ -3914,10 +3914,10 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     whats_changed: [
       "Confirm current NOCE item count and seating rules in the live Basic Examination Handbook.",
       "NCLE contact-lens exam is a separate credential — do not mix CLRE content into NOCE prep.",
-      "Linked Anki is live at $9.99 / 220 unique cards from the same bank as the timed 60Q diagnostic (free 25-question version).",
+      "Linked Anki is live at Exam Pass $25 (lifetime) · 220 unique cards from the same bank as the timed 60Q diagnostic (free 25-question version).",
     ],
     high_yield_facts: [
-      "Official NOCE ≈ 125Q / 2h, criterion-referenced pass; UniPrep check is 60Q / 75m / 70% (free 25-question version) from a 220 unique bank + $9.99 / 220 Anki.",
+      "Official NOCE ≈ 125Q / 2h, criterion-referenced pass; UniPrep check is 60Q / 75m / 70% (free 25-question version) from a 220 unique bank + Exam Pass $25 (lifetime) · 220 Anki.",
       "Index of refraction governs how much light slows/bends; Abbe number tracks dispersion.",
       "Vertex distance changes effective power for higher prescriptions.",
     ],
@@ -3969,7 +3969,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     whats_changed: [
       "Confirm current SPI item count, time, and scaled pass in the live ARDMS/Inteleos bulletin — third-party blogs still quote older forms.",
       "SPI remains physics/instrumentation; image-heavy ABD/OB specialty exams are separate ARDMS sittings.",
-      "UniPrep Anki is live at $11 / 120 unique cards paired with a 60Q timed diagnostic (free 25-question version) from the same 120 bank.",
+      "UniPrep Anki is live at Exam Pass $25 (lifetime) · 120 unique cards paired with a 60Q timed diagnostic (free 25-question version) from the same 120 bank.",
     ],
     high_yield_facts: [
       "Official SPI ≈ 110 Q / 2 h / scaled 555; UniPrep’s check is 60 Q / 75 min / 70% from a 120 unique bank (free 25-question version).",
@@ -3985,7 +3985,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s SPI check the official ARDMS exam?",
-        a: "No. The 60-question check (free 25-question version) is independent text/physics practice. The matching Anki deck is a live $9.99 / 120-card .apkg on uniprep2go.study. Not ARDMS/Inteleos material.",
+        a: "No. The 60-question check (free 25-question version) is independent text/physics practice. The matching Anki deck is a live Exam Pass $25 (lifetime) · 120-card .apkg on uniprep2go.study. Not ARDMS/Inteleos material.",
       },
       {
         q: "Does SPI include ABD or OB image items?",

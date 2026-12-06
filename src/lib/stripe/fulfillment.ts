@@ -19,7 +19,10 @@ import {
 } from "./fulfillment-store";
 import { issueStripeDownloadToken } from "./download-token";
 import { hashExamPassKey, rememberExamPass } from "@/lib/exam-pass-store";
-import { resolveExamSkuFromDeckSlug, resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
+import {
+  resolveExamSkuFromDeckSlug,
+  resolveExamSkuFromExamSlug,
+} from "@/lib/exam-sku";
 import {
   sendStripeBankPassEmail,
   sendStripeCatalogPurchaseEmail,
@@ -165,7 +168,7 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
 
   if (kind === "exam_pass") {
     const sku =
-      (examSlug ? resolveExamSkuFromMockSlug(examSlug) : null) ??
+      (examSlug ? resolveExamSkuFromExamSlug(examSlug) : null) ??
       (deckSlug ? resolveExamSkuFromDeckSlug(deckSlug) : null);
     if (!sku) {
       return { ok: false, reason: "invalid_exam_slug" };

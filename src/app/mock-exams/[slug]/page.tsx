@@ -84,7 +84,9 @@ import {
   buildMockSeoPageCopy,
   buildMockSeoTitle,
   getMockLocaleMeta,
+  getMockSeoProfile,
 } from "@/lib/mock-exams/seo";
+import { buildMockOfficialSourceTrustStripForConfig } from "@/lib/mock-exams/mock-format-honesty";
 import { getLinkedDeckCoverUrl } from "@/lib/mock-exams/linked-deck-cover";
 import { getMockClusterImage } from "@/lib/mock-exams/cluster-images";
 import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
@@ -468,7 +470,10 @@ export default async function MockExamPage({
               ? FR_EXAMEN_CIVIQUE_TRUST_STRIP
               : isFlandersMoMockSlug(config.slug)
                 ? FLANDERS_MO_TRUST_STRIP
-                : undefined
+                : buildMockOfficialSourceTrustStripForConfig(clientConfig, {
+                    officialFormat: getMockSeoProfile(clientConfig).officialFormat,
+                    certifier: official.certifier,
+                  })
           }
         />
 

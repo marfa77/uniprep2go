@@ -1,7 +1,15 @@
 import { EXAM_PASS_GENERIC_LABEL } from "./exam-pass-buyer";
 import type { MockExamConfig } from "./types";
 
-/** The free first attempt is a short diagnostic; Exam Pass unlocks the full session. */
+/**
+ * The free first attempt is a short diagnostic; Exam Pass unlocks the full session.
+ *
+ * Timer rule (all mocks): FREE_DIAGNOSTIC_QUESTIONS = 25 when the full session is longer.
+ * `freeDiagnosticMinutes` scales linearly from the full mock pace:
+ *   round(fullMinutes × freeCount / fullCount), floor 10 minutes.
+ * Example: 60Q / 45min → 19 min; 40Q / 45min → 28 min; 75Q / 105min → 35 min.
+ * France examen civique uses the same formula (25Q / 40Q / 45min → 28 min).
+ */
 export const FREE_DIAGNOSTIC_QUESTIONS = 25;
 
 type FreeCountConfig = Pick<MockExamConfig, "questionCount" | "freeQuestionCount">;

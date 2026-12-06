@@ -5,6 +5,34 @@ import {
   buildRetiredLanguageDeckRedirects,
 } from "./src/lib/retired-language-decks";
 
+const LEGACY_PASS_PACK_REDIRECTS = [
+  {
+    source: "/decks/cfa-level-1-pass-pack",
+    destination: "/decks/cfa-level-1-anki-deck",
+    permanent: true,
+  },
+  {
+    source: "/decks/cfa-level-1-formula-reference-2026",
+    destination: "/decks/cfa-level-1-anki-deck",
+    permanent: true,
+  },
+  {
+    source: "/decks/cfa-level-2-formula-reference-2026",
+    destination: "/decks/cfa-level-2-anki-deck",
+    permanent: true,
+  },
+  {
+    source: "/decks/ptcb-2026-pass-pack",
+    destination: "/decks/ptcb-pharmacy-technician-anki-deck",
+    permanent: true,
+  },
+  {
+    source: "/decks/ptcb-study-guide-2026",
+    destination: "/decks/ptcb-pharmacy-technician-anki-deck",
+    permanent: true,
+  },
+] as const;
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
@@ -67,6 +95,7 @@ const nextConfig: NextConfig = {
       },
       // Language-exam decks moved to Prep2Go — 301 every per-deck URL to the matching landing.
       ...buildRetiredLanguageDeckRedirects(),
+      ...LEGACY_PASS_PACK_REDIRECTS,
       // Gaivota comics are sold on Prep2Go (Lemon) — same paths there.
       {
         source: "/comics/gaivota-em-portugal",

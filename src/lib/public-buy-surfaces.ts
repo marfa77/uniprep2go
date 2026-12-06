@@ -3,7 +3,10 @@ import { getCatalogDeckBySlug, type CatalogAvailableDeck } from "@/lib/decks";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 import { absoluteUrl } from "@/lib/site";
 import { stripeCheckoutStartPath } from "@/lib/stripe/checkout-start-path";
-import { resolveExamSkuFromDeckSlug, resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
+import {
+  resolveExamSkuFromDeckSlug,
+  resolveExamSkuFromExamSlug,
+} from "@/lib/exam-sku";
 
 /** Site policy: one $25 Exam Pass per live exam SKU on Stripe. */
 export const PUBLIC_EXAM_PASS_PRICE_USD = EXAM_PASS_PRICE_USD;
@@ -17,7 +20,7 @@ export function publicExamPassCheckoutPath(input: {
   returnPath?: string;
 }): string | null {
   const sku =
-    (input.examSlug ? resolveExamSkuFromMockSlug(input.examSlug) : null) ??
+    (input.examSlug ? resolveExamSkuFromExamSlug(input.examSlug) : null) ??
     (input.deckSlug ? resolveExamSkuFromDeckSlug(input.deckSlug) : null);
   if (!sku) return null;
   return stripeCheckoutStartPath({
