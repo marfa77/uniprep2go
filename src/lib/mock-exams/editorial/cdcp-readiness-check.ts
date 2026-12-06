@@ -1,7 +1,7 @@
 import type { MockEditorialBundle } from "./types";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
-  MOCK_PASS_PRICE_USD,
+  EXAM_PASS_PRICE_USD,
   mockAccessLine,
   requireMockConfig,
   topicLabel,
@@ -90,7 +90,7 @@ export const cdcpMockEditorial: MockEditorialBundle = {
     },
     {
       question: "How long is the UniPrep2Go CDCP practice test?",
-      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, the same length as the official exam. Unlimited retakes are on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, the same length as the official exam. Unlimited retakes are on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
   ],
   sources: [

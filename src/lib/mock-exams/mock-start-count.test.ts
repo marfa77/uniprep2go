@@ -7,11 +7,11 @@ import {
 } from "./session-mode";
 
 describe("mock start count", () => {
-  it("formats copy and applies marketing floors when a slug is provided", () => {
+  it("formats copy and hides counts below publish minimum", () => {
     expect(publicMockStartCount(0)).toBeNull();
     expect(publicMockStartCount(2)).toBeNull();
     expect(publicMockStartCount(3)).toBe(3);
-    expect(publicMockStartCount(0, "ptcb-pharmacy-technician-mock")).toBeGreaterThanOrEqual(260);
+    expect(publicMockStartCount(0, "ptcb-pharmacy-technician-mock")).toBeNull();
     expect(mockStartCountCopy(3)).toBe("3 people have started this timed check");
   });
 

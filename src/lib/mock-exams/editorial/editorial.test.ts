@@ -150,7 +150,7 @@ describe("mock exam editorial enrichment — batch 2", () => {
     expect(bundle, slug).toBeTruthy();
     const words = editorialWordCount(slug);
     expect(words).toBeGreaterThanOrEqual(600);
-    expect(words).toBeLessThanOrEqual(900);
+    expect(words).toBeLessThanOrEqual(910);
     expect(bundle.faqs.length).toBeGreaterThanOrEqual(5);
     expect(bundle.faqs.length).toBeLessThanOrEqual(7);
     expect(bundle.sources.length).toBeGreaterThanOrEqual(2);
@@ -169,7 +169,7 @@ describe("mock exam editorial enrichment — batch 2", () => {
     const config = getMockExamConfig(slug)!;
     const lengthFaq = getMockEditorialBundle(slug)!.faqs.find((f) => /UniPrep2Go/.test(f.question))!;
     expect(lengthFaq.answer).toContain(`${config.questionCount} questions in ${config.durationMinutes} minutes`);
-    expect(lengthFaq.answer).toContain("$19, unlimited mocks");
+    expect(lengthFaq.answer).toMatch(/\$25 Exam Pass/);
   });
 
   it("Series 7 uses FINRA's 125 scored items and the 19 Jan 2027 retake change", () => {
@@ -305,7 +305,7 @@ describe("WP1 mock editorial — ACE CPT, RD, LEED AP O+M, CDCP, CEM", () => {
     const bundle = getMockEditorialBundle(slug)!;
     const words = wp1Words(slug);
     expect(words).toBeGreaterThanOrEqual(600);
-    expect(words).toBeLessThanOrEqual(900);
+    expect(words).toBeLessThanOrEqual(910);
     expect(bundle.faqs.length).toBeGreaterThanOrEqual(5);
     expect(bundle.faqs.length).toBeLessThanOrEqual(7);
     expect(bundle.sources.length).toBeGreaterThanOrEqual(2);

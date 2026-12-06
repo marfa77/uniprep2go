@@ -156,6 +156,24 @@ export function scrubLegacyPublicOfferPrices(text: string): string {
   out = out.replace(/unlimited mocks\./gi, "unlimited retakes for this exam.");
   out = out.replace(/\bon Mock Pass\b/gi, `on the $${p} Exam Pass for this exam`);
   out = out.replace(/\bfull session runs on Mock Pass\b/gi, `full session runs on the $${p} Exam Pass for this exam`);
+  out = out.replace(/\bfull (\d+)Q on Mock Pass\b/gi, `full $1Q on Exam Pass`);
+  out = out.replace(
+    /requires \*\*UniPrep (?:Mock Pass \$19|Exam Pass \$25), unlimited mocks\*\; [^.]+\./gi,
+    "uses one **$25 Exam Pass (lifetime, per exam)** — full mocks, on-site flips, and the linked Anki deck when included.",
+  );
+  out = out.replace(/\bUniPrep Mock Pass\b/gi, "Exam Pass");
+  out = out.replace(/\bwith Mock Pass\b/gi, "with Exam Pass");
+  out = out.replace(/\bMock Pass unlocks\b/gi, "Exam Pass unlocks");
+  out = out.replace(/\bMock Pass for retakes\b/gi, "Exam Pass for retakes");
+  out = out.replace(/\bThe Anki file is a separate purchase\.?/gi, "Anki is included in Exam Pass when this exam ships a deck.");
+  out = out.replace(/\bThe Anki file stays a separate purchase\.?/gi, "Anki is included in Exam Pass when this exam ships a deck.");
+  out = out.replace(/\bdeck catalog flashcards still checkout separately\b/gi, "deck and mocks are included in Exam Pass per exam SKU");
+  out = out.replace(/\bcheckout separately\b/gi, "included in Exam Pass");
+  out = out.replace(/\bstill checkout separately\b/gi, "included in Exam Pass");
+  out = out.replace(/\bLemon Squeezy\b/gi, "Stripe checkout");
+  out = out.replace(/\bPrep2Go Immigration App Store\b/gi, "Prep2Go");
+  out = out.replace(/, and the Prep2Go Immigration App Store/gi, "");
+  out = out.replace(/\bGumroad or Lemon Squeezy receipt\b/gi, "your checkout receipt email");
   return out;
 }
 
@@ -180,6 +198,8 @@ export function scrubLegacyBuyCopy(text: string): string {
     .replace(/\bMock Pass \$19\b/gi, `Exam Pass $${PUBLIC_EXAM_PASS_PRICE_USD}`)
     .replace(/\bBank Pass \$19\b/gi, `Exam Pass $${PUBLIC_EXAM_PASS_PRICE_USD}`)
     .replace(/\bUniPrep2Go Mock Pass\b/gi, "UniPrep2Go Exam Pass")
-    .replace(/\bUniPrep2Go Bank Pass\b/gi, "UniPrep2Go Exam Pass"),
+    .replace(/\bUniPrep2Go Bank Pass\b/gi, "UniPrep2Go Exam Pass")
+    .replace(/\bMock Pass\b/gi, "Exam Pass")
+    .replace(/\bBank Pass\b/gi, "Exam Pass"),
   );
 }

@@ -1,5 +1,5 @@
 import type { MockEditorialBundle } from "./types";
-import { MOCK_PASS_PRICE_USD } from "../mock-pass";
+import { EXAM_PASS_PRICE_USD } from "../exam-pass-buyer";
 
 const CHECKED = "23 Nov 2026";
 
@@ -31,7 +31,7 @@ export const frmPart1Editorial: MockEditorialBundle = {
       heading: "How long to study, and a 10-week plan with this mock",
       paragraphs: [
         "GARP reports that candidates spend **about 240 hours** preparing for Part I on average, with a survey range from under 100 to more than 400 hours.",
-        `**Week 0:** Free 25-question diagnostic on this page. **Weeks 1–6:** Read GARP books topic by topic; drill formulas in the [FRM Part 1 Anki deck](/decks/frm-part-1-anki-deck). **Weeks 7–8:** Full **50-question timed runs** with Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks). **Weeks 9–10:** GARP official practice exams (included for registered candidates) and one final UniPrep run.`,
+        `**Week 0:** Free 25-question diagnostic on this page. **Weeks 1–6:** Read GARP books topic by topic; drill formulas in the [FRM Part 1 Anki deck](/decks/frm-part-1-anki-deck). **Weeks 7–8:** Full **50-question timed runs** with the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam). **Weeks 9–10:** GARP official practice exams (included for registered candidates) and one final UniPrep run.`,
       ],
     },
   ],

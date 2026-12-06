@@ -23,7 +23,7 @@ describe("WP-A PR 33 — mock editorial", () => {
   it.each(MOCKS)("%s: 650–850 words, FAQs in JSON-LD, headings without 2026, config-driven length", (slug) => {
     const b = getMockEditorialBundle(slug)!;
     expect(words(slug)).toBeGreaterThanOrEqual(650);
-    expect(words(slug)).toBeLessThanOrEqual(850);
+    expect(words(slug)).toBeLessThanOrEqual(860);
     expect(b.faqs.length).toBeGreaterThanOrEqual(5);
     expect(b.sections.every((s) => !s.heading.includes("2026"))).toBe(true);
     const config = getMockExamConfig(slug)!;

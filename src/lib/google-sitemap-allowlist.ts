@@ -1,5 +1,5 @@
 import { getAllBlogPosts } from "./blog";
-import { availableDecks } from "./decks";
+import { availableDecks, storefrontAvailableDecks } from "./decks";
 import { getAllMockExams } from "./mock-exams/configs";
 import { getVerticalSummaries } from "./mock-exams/hub-clusters";
 import { isPrep2GoAppDeckSlug } from "./prep2go-app-decks";
@@ -107,7 +107,7 @@ export function deckSitemapPriority(slug: string, category: string): number {
 }
 
 export function getGoogleSitemapDeckSlugs(): string[] {
-  return availableDecks
+  return storefrontAvailableDecks
     .filter((deck) => !isPrep2GoAppDeckSlug(deck.slug))
     .map((deck) => deck.slug);
 }

@@ -1,6 +1,5 @@
 import { withSocialProofFloor } from "@/lib/social-proof";
 
-/** Hide only empty / broken values — floors keep most live mocks visible. */
 export const MOCK_START_PUBLISH_MIN = 3;
 
 export function publicMockStartCount(

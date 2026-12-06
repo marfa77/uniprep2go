@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import {
-  EXAM_PASS_SCOPE_LINE,
   EXAM_PASS_OFFER,
-  EXAM_PASS_TELEGRAM_FLASHCARDS_LINE,
 } from "@/lib/mock-exams/exam-pass-buyer";
-import { isDeckLoadedInStudyBot } from "@/lib/study/deck-manifest";
 import { oneTimeLifetimeAccessNote } from "@/lib/mock-exams/checkout-cta-labels";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import type { FreeAttemptRecord } from "@/lib/mock-exams/free-attempt";
@@ -27,20 +26,18 @@ export { MockPassKeyForm } from "./mock-pass-key-form";
 type MockPassPaywallProps = {
   mockSlug: string;
   deckSlug: string;
-  /** Where the paywall is shown — landing start or results retake. */
   placement: "landing" | "retake";
   freeAttempt: FreeAttemptRecord | null;
-  /** True when this browser already redeemed a key whose attempts are spent. */
   passExhausted: boolean;
   onRedeemed: (remaining: number) => void;
-  /** Optional close control when rendered as a modal. */
   onClose?: () => void;
   questionCount?: number;
   freeQuestionCount?: number;
   bankCarouselHref?: string | null;
-  /** Repair-plan topic names, when this browser already has a result. */
   bankTopicLine?: string | null;
   deckOffer?: { href: string; label: string } | null;
+  deckCardCount?: number;
+  includesAnkiDeck?: boolean;
 } & MockExamCheckoutLinks;
 
 function formatFreeAttempt(record: FreeAttemptRecord | null) {
@@ -66,10 +63,14 @@ export function MockPassPaywall({
   bankCarouselHref = null,
   bankTopicLine = null,
   deckOffer = null,
+  deckCardCount,
+  includesAnkiDeck = true,
   mockPassCheckoutUrl,
   useStripeCheckout,
 }: MockPassPaywallProps) {
   const titleId = useId();
+  const pathname = usePathname();
+  const loginNext = pathname ? `/login?next=${encodeURIComponent(pathname)}` : "/login";
   const [accessUi, setAccessUi] = useState<ExamPassAccessUi>({});
 
   useEffect(() => {
@@ -107,7 +108,7 @@ export function MockPassPaywall({
           </h3>
           <p className="mt-2 text-sm leading-6 text-[#4f493e]">
             {passExhausted
-              ? `Paste the same activation key again to switch it to unlimited access, or get ${EXAM_PASS_OFFER} for this exam.`
+              ? `Paste your activation key again to switch it to unlimited access, or get ${EXAM_PASS_OFFER} for this exam.`
               : activeLabel
                 ? `${activeLabel} — start the full ${questionCount ?? 60}-question mock or flip the question bank.`
                 : `Get ${EXAM_PASS_OFFER} for the full ${
@@ -119,7 +120,7 @@ export function MockPassPaywall({
         </div>
         {onClose ? (
           <button
-            aria-label="Close"
+            aria-label="Close paywall"
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#18140f]/15 text-lg leading-none text-[#4f493e] transition hover:border-[#18140f] hover:text-[#18140f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
             onClick={onClose}
             type="button"
@@ -151,11 +152,21 @@ export function MockPassPaywall({
           />
         )}
 
-        <p className="text-sm leading-6 text-[#4f493e]">{EXAM_PASS_SCOPE_LINE}</p>
-        {isDeckLoadedInStudyBot(deckSlug) ? (
-          <p className="text-sm leading-6 text-[#4f493e]">{EXAM_PASS_TELEGRAM_FLASHCARDS_LINE}</p>
-        ) : null}
+        <ExamPassWhatsInside
+          cardCount={deckCardCount}
+          deckSlug={deckSlug}
+          includesAnkiDeck={includesAnkiDeck}
+          questionCount={questionCount}
+        />
         <p className="text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
+
+        <p className="text-sm leading-6 text-[#4f493e]">
+          Already bought?{" "}
+          <Link className="font-medium text-[#1f3a5f] underline underline-offset-2" href={loginNext}>
+            Sign in with email
+          </Link>
+        </p>
+
         <MockPassKeyForm
           deckSlug={deckSlug}
           mockSlug={mockSlug}
@@ -201,7 +212,7 @@ export function MockPassPaywallModal({
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    const closeButton = panelRef.current?.querySelector<HTMLElement>('button[aria-label="Close"]');
+    const closeButton = panelRef.current?.querySelector<HTMLElement>('button[aria-label="Close paywall"]');
     closeButton?.focus();
 
     function onKeyDown(event: KeyboardEvent) {
@@ -221,7 +232,7 @@ export function MockPassPaywallModal({
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-[#18140f]/45 p-0 sm:items-center sm:p-6">
       <button
-        aria-label="Dismiss Mock Pass"
+        aria-label="Close paywall"
         className="absolute inset-0 cursor-default"
         onClick={onClose}
         type="button"

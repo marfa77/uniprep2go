@@ -1,3 +1,5 @@
+import { isLegacyStorefrontDeckSlug } from "@/lib/storefront-catalog";
+
 /**
  * Linked Anki deck → Pass Pack (Anki + PDF companion) when we sell a bundle.
  * Result screen prefers the pack as the study CTA when present.
@@ -20,7 +22,9 @@ export const DECK_TO_PASS_PACK: Readonly<Record<string, PassPackOfferMeta>> = {
 };
 
 export function passPackOfferForDeck(deckSlug: string): PassPackOfferMeta | undefined {
-  return DECK_TO_PASS_PACK[deckSlug];
+  const meta = DECK_TO_PASS_PACK[deckSlug];
+  if (!meta || isLegacyStorefrontDeckSlug(meta.packSlug)) return undefined;
+  return meta;
 }
 
 export function passPackSlugForDeck(deckSlug: string): string | undefined {

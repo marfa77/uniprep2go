@@ -479,7 +479,7 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "Flanders has no single federal civics MCQ like BAMF/LITUK. Live path: Dutch (NT2) plus Maatschappelijke Oriëntatie. Official standaardtest MO is 41 digital MCQ / 120 minutes (11 sokkelvragen) after a ~60-hour course; test 60% + process 40%. This 60Q / 45 min check draws from a 300-question bank and is independent MO-theme practice — not AgII material. A federal civic test has been proposed, not assumed live.",
     description:
-      "60-question Flanders MO / social-orientation diagnostic (free 25-question version) from a 300-question bank. Not an official national citizenship MCQ (Belgium’s civic test is proposed). Live 300-card Anki on Gumroad. Independent prep.",
+      "60-question Flanders MO / social-orientation diagnostic (free 25-question version) from a 300-question bank. Not an official national citizenship MCQ (Belgium’s civic test is proposed). Live 300-card Anki included in Exam Pass $25 lifetime for this exam. Independent prep.",
     examBody:
       "Belgium Flanders — Maatschappelijke oriëntatie (inburgering MO; not a federal naturalisation MCQ)",
     questionSourceNote:

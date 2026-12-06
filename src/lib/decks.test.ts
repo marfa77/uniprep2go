@@ -12,9 +12,6 @@ describe("deck catalog", () => {
     expect(slugs.indexOf("cfa-level-2-anki-deck")).toBe(
       slugs.indexOf("cfa-level-1-anki-deck") + 1,
     );
-    expect(slugs.indexOf("cfa-level-2-formula-reference-2026")).toBe(
-      slugs.indexOf("cfa-level-1-formula-reference-2026") + 1,
-    );
   });
 
   it("exposes the CFA Level 1 Anki deck as reusable product data", () => {

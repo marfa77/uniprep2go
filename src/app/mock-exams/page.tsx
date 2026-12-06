@@ -22,6 +22,7 @@ import { buildMockSearchIndex } from "@/lib/mock-exams/search-index";
 import { buildMockExamHubFaqs, buildMockSeoTitle } from "@/lib/mock-exams/seo";
 import { mockFreeAccessNotice } from "@/lib/mock-exams/pricing";
 import { withAiMetadata } from "@/lib/llm-meta";
+import { getPublicMockCatalogCount } from "@/lib/catalog-stats";
 import { finalize, leafPageTitle, shouldIndexMockExam } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { getCatalogDeckBySlug, getDeckBySlug } from "@/lib/decks";
@@ -64,7 +65,7 @@ function buildFeaturedCards() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const mockCount = getAllMockExams().length;
+  const mockCount = getPublicMockCatalogCount();
 
   return withAiMetadata(
     finalize({
@@ -112,7 +113,7 @@ export const revalidate = 3600;
 
 export default function MockExamsIndexPage() {
   const mocks = getAllMockExams();
-  const indexedCount = mocks.filter((mock) => shouldIndexMockExam(mock.slug)).length;
+  const indexedCount = getPublicMockCatalogCount();
   const hubIntro = getHubIntro("/mock-exams");
   const baseHubFaqs = buildMockExamHubFaqs(indexedCount, mocks.length);
   const hubFaqs = mergeHubFaqs(baseHubFaqs, hubIntro.faqs);
@@ -175,14 +176,10 @@ export default function MockExamsIndexPage() {
           <Link className="font-medium text-navy underline-offset-4 hover:underline" href="/mock-exams/cfa-level-2-readiness-check">
             CFA Level 2 practice exam
           </Link>
-          . {indexedCount} indexed mocks
-          {mocks.length - indexedCount > 0
-            ? `, plus ${mocks.length - indexedCount} preview checks`
-            : ""}
-          . {mockFreeAccessNotice}
+          . {indexedCount} timed practice tests on this index. {mockFreeAccessNotice}
         </p>
         <OfficialSourceTrustStrip className="mt-6 max-w-3xl" />
-        <LlmFactsStrip mockCount={mocks.length} variant="mock-index" />
+        <LlmFactsStrip mockCount={indexedCount} variant="mock-index" />
         <HubAboutIntro introMarkdown={hubIntro.intro} />
 
         <Suspense
@@ -198,24 +195,6 @@ export default function MockExamsIndexPage() {
         </Suspense>
 
         <MockExamsFamilyIndex />
-
-        <section className="mt-10">
-          <h2 className="text-lg font-semibold">Pass Packs</h2>
-          <p className="mt-2 text-sm text-[#5f5749]">
-            Bundle the matching Anki deck with a formula sheet or study guide after your mock report.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-4 text-sm font-medium text-[#1f3a5f]">
-            <Link className="underline-offset-4 hover:underline" href="/decks/cfa-level-1-pass-pack">
-              CFA Level 1 Pass Pack
-            </Link>
-            <Link className="underline-offset-4 hover:underline" href="/decks/ptcb-2026-pass-pack">
-              PTCB 2026 Pass Pack
-            </Link>
-            <Link className="underline-offset-4 hover:underline" href="/decks">
-              Full deck catalog
-            </Link>
-          </div>
-        </section>
 
         <section className="mt-12 rounded-3xl border border-[#18140f]/10 bg-[#18140f]/5 p-5">
           <h2 className="text-lg font-semibold">Browse all Anki decks</h2>

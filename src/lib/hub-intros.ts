@@ -1,5 +1,6 @@
 import { MOCK_VERTICALS } from "./mock-exams/taxonomy";
 import type { MockVerticalId } from "./mock-exams/types";
+import { scrubLegacyBuyCopy } from "./public-buy-surfaces";
 
 /** Canonical hub paths that receive the "About these exams" block (spec §2). */
 export const MOCK_VERTICAL_HUB_PREFIX = "/mock-exams/v/" as const;
@@ -25,7 +26,11 @@ export type HubIntroEntry = {
   faqs?: HubFaq[];
 };
 
-export const MOCK_PASS_PRICE_PHRASE = "UniPrep Mock Pass $19, unlimited mocks";
+/** Expected in hub “Mocks, decks, retakes” sections (buyer-facing). */
+export const EXAM_PASS_HUB_PHRASE = "$25 Exam Pass (lifetime, per exam)";
+
+/** @deprecated Use EXAM_PASS_HUB_PHRASE */
+export const MOCK_PASS_PRICE_PHRASE = EXAM_PASS_HUB_PHRASE;
 
 export function mockVerticalHubPath(verticalId: MockVerticalId): MockVerticalHubPath {
   return `${MOCK_VERTICAL_HUB_PREFIX}${verticalId}`;
@@ -785,7 +790,7 @@ Catalog searches should end in one focused vertical per week to avoid outline ov
 
 ## Mocks, decks, retakes
 
-The practice catalog path on /mock-exams is a menu, not a marathon: sit one timed mock, export the topic report, and open linked decks. Candidates who retry after reports usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; practice catalog flashcards still checkout separately on uniprep2go.study. Verify each certifier fee tables, ID documents, and scheduling windows referenced on /mock-exams before you pay an official vendor.
+The practice catalog path on /mock-exams is a menu, not a marathon: sit one timed mock, export the topic report, and open linked decks. Candidates who retry after reports usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go uses one **$25 Exam Pass (lifetime, per exam)** — full mocks, on-site flips, and the Anki deck when the SKU includes one. Verify each certifier fee tables, ID documents, and scheduling windows referenced on /mock-exams before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -793,7 +798,7 @@ Use this catalog to shortlist mocks, then open each official certifier bulletin 
 
 
 
-Outline note 46 on /mock-exams: bookmark each certifier updates so renamed domains on your practice catalog calendar do not collide with vacation plans.`,
+Bookmark each certifier’s updates page so renamed domains on your study calendar do not collide with blackout dates.`,
     faqs: [
       {
         question: "How do I find the right practice test?",
@@ -805,7 +810,7 @@ Outline note 46 on /mock-exams: bookmark each certifier updates so renamed domai
       },
       {
         question: "What does the first mock cost?",
-        answer: "Your first timed attempt per exam path is free. Further retakes use UniPrep Mock Pass unlimited licensing described on each mock page.",
+        answer: "Your first timed attempt per exam path is free. Further retakes use the $25 Exam Pass (lifetime, that exam) described on each mock page.",
       },
       {
         question: "Do mocks link to Anki decks?",
@@ -832,11 +837,11 @@ Most citizenship decks ship in the language of the official handbook. See [langu
 
 ## Study discipline
 
-Catalog browsing should end in one deck import per evening to protect retention.
+Import one deck per study block so spaced repetition stays manageable.
 
 ## Mocks, decks, retakes
 
-The deck catalog path on /decks is a menu, not a marathon: sit one timed mock, export the topic report, and purchase deck catalog purchases. Candidates who retry mocks after imports usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Mock Pass $19, unlimited mocks**; deck catalog flashcards still checkout separately on uniprep2go.study. Verify each certifier fee tables, ID documents, and scheduling windows referenced on /decks before you pay an official vendor.
+The deck catalog path on /decks is a menu, not a marathon: sit one timed mock, export the topic report, and purchase deck catalog purchases. Candidates who retry mocks after imports usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go uses one **$25 Exam Pass (lifetime, per exam)** — full mocks, on-site flips, and the linked Anki deck when included. Verify each certifier fee tables, ID documents, and scheduling windows referenced on /decks before you pay an official vendor.
 
 ## Handbooks stay primary
 
@@ -1003,13 +1008,28 @@ DELF Prim classroom pacing differs from USCIS civics pacing; match the handbook 
   }
 };
 
+function sanitizeHubMarkdown(intro: string): string {
+  let out = scrubLegacyBuyCopy(intro);
+  out = out.replace(/\n+Outline note \d+[^\n`]*\n?/g, "\n");
+  out = out.replace(/\n+Bookmark each certifier[^\n`]*\n?/gi, "\n");
+  out = out.replace(/\n+Catalog browsing should end[^\n`]*\n?/gi, "\n");
+  return out.trim();
+}
+
 export function getHubIntro(hubPath: HubPath): HubIntroEntry {
-  return hubIntros[hubPath];
+  const raw = hubIntros[hubPath];
+  return {
+    intro: sanitizeHubMarkdown(raw.intro),
+    faqs: raw.faqs?.map((faq) => ({
+      question: scrubLegacyBuyCopy(faq.question),
+      answer: scrubLegacyBuyCopy(faq.answer),
+    })),
+  };
 }
 
 export function getHubIntroOrNull(hubPath: string): HubIntroEntry | null {
   if (hubPath in hubIntros) {
-    return hubIntros[hubPath as HubPath];
+    return getHubIntro(hubPath as HubPath);
   }
   return null;
 }

@@ -192,7 +192,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "ptcb-pharmacy-technician-mock": {
     title: "Free PTCB Practice Test 2026 | 90-Question PTCE Mock (80 Scored)",
     description:
-      "PTCB / PTCE mock: free 25-question diagnostic, full mock 90 timed questions, 110 minutes, January 2026 domain weights (Medications 35%, Federal 18.75%, Safety 23.75%, Order Entry 22.5%). Official PTCE is 80 scored + 10 pretest / scaled 1,400 — this page uses a 70% diagnostic. Full explanations, then $9.99 / 300-card Anki. Independent — not PTCB material.",
+      "PTCB / PTCE mock: free 25-question diagnostic, full mock 90 timed questions, 110 minutes, January 2026 domain weights (Medications 35%, Federal 18.75%, Safety 23.75%, Order Entry 22.5%). Official PTCE is 80 scored + 10 pretest / scaled 1,400 — this page uses a 70% diagnostic. Full explanations, then the 300-card Anki deck on the $25 Exam Pass. Independent — not PTCB material.",
     keywords: [
       "ptcb practice test",
       "ptcb mock exam",
@@ -205,7 +205,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Free PTCB Pharmacy Technician Practice Test (2026 Outline)",
     intro:
-      "A full-length PTCB / PTCE mock on the January 2026 outline: 90 questions in 110 minutes with domain-weighted scoring across medications, federal requirements (including DSCSA), patient safety, and order entry. For the printable PTCE content outline / blueprint chapters, use the [PTCB Outline 2026 Study Guide](/decks/ptcb-study-guide-2026). Official PTCE pass is a scaled 1,400 on 80 scored items (10 pretest). Compounding/alligation are off the 2026 outline. After the report, drill only weak domains in the $9.99 / 300-card Anki deck.",
+      "A full-length PTCB / PTCE mock on the January 2026 outline: 90 questions in 110 minutes with domain-weighted scoring across medications, federal requirements (including DSCSA), patient safety, and order entry. Official PTCE pass is a scaled 1,400 on 80 scored items (10 pretest). Compounding/alligation are off the 2026 outline. After the report, drill weak domains with the 300-card Anki deck on the $25 Exam Pass.",
     audience:
       "Pharmacy technician candidates, pharmacy tech students, and career changers preparing for the PTCE who want a timed readiness baseline before buying prep courses or drilling flashcards.",
     practiceTestLabel: "PTCB / PTCE practice test",

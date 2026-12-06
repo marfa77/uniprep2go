@@ -10,9 +10,9 @@ import { getMockExamConfig } from "./mock-exams/configs";
 import { formatMockStatLine, mockReadinessTargetLabel } from "./mock-exams/mock-labels";
 
 describe("mock labels", () => {
-  it("leads with the free 25-question diagnostic and names the full Mock Pass length", () => {
-    expect(formatMockStatLine({ questionCount: 75, durationMinutes: 105, passPercent: 70 })).toBe(
-      "Free 25-question diagnostic · 35 min · full 75Q on Mock Pass",
+  it("leads with the free 25-question diagnostic and names the full Exam Pass length", () => {
+    expect(formatMockStatLine({ questionCount: 75, durationMinutes: 105, passPercent: 70 })).toMatch(
+      /Free 25-question diagnostic · 35 min · full 75Q on .*Exam Pass/,
     );
     expect(formatMockStatLine({ questionCount: 25, durationMinutes: 35, passPercent: 70 })).toBe(
       "Free 25-question diagnostic · 35 min",

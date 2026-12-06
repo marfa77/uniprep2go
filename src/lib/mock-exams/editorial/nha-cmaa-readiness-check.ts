@@ -1,7 +1,7 @@
 import type { MockEditorialBundle } from "./types";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
-  MOCK_PASS_PRICE_USD,
+  EXAM_PASS_PRICE_USD,
   mockAccessLine,
   requireMockConfig,
   topicLabel,
@@ -90,7 +90,7 @@ export const nhaCmaaEditorial: MockEditorialBundle = {
     },
     {
       question: "What is in the UniPrep2Go CMAA practice test?",
-      answer: `Start with ${FREE_DIAGNOSTIC_QUESTIONS} free questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, shorter than the official form, with original items we wrote ourselves. UniPrep2Go is not affiliated with NHA. Unlimited retakes are on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+      answer: `Start with ${FREE_DIAGNOSTIC_QUESTIONS} free questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, shorter than the official form, with original items we wrote ourselves. UniPrep2Go is not affiliated with NHA. Unlimited retakes are on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
   ],
   sources: [

@@ -60,16 +60,16 @@ describe("free diagnostic", () => {
       expect(facts.free_duration_minutes).toBe(freeDiagnosticConfig(config).durationMinutes);
       expect(buildMockExamMarkdown(config)).toContain(`- Free version: ${freeVersionLine(config)}`);
     }
-    expect(buildMockExamFacts(getMockExamConfig("cfa-level-1-readiness-check")!).free_question_count).toBe(75);
-    expect(buildMockExamFacts(getMockExamConfig("cfa-level-1-readiness-check")!).free_duration_minutes).toBe(113);
+    expect(buildMockExamFacts(getMockExamConfig("cfa-level-1-readiness-check")!).free_question_count).toBe(25);
+    expect(buildMockExamFacts(getMockExamConfig("cfa-level-1-readiness-check")!).free_duration_minutes).toBe(38);
     expect(buildMockExamFacts(getMockExamConfig("sie-full-mock")!).free_duration_minutes).toBe(35);
   });
 
-  it("draws 75 stratified questions for the CFA Level 1 free diagnostic", () => {
+  it("draws 25 stratified questions for the CFA Level 1 free diagnostic", () => {
     const config = getMockExamConfig("cfa-level-1-readiness-check")!;
     const bank = getQuestionBank(config.slug);
     const session = selectSessionQuestions(bank, freeDiagnosticConfig(config), createAttemptSeed());
-    expect(session).toHaveLength(75);
+    expect(session).toHaveLength(FREE_DIAGNOSTIC_QUESTIONS);
     expect(new Set(session.map((q) => q.topicId)).size).toBe(config.topics.length);
   });
 
@@ -86,11 +86,19 @@ describe("free diagnostic", () => {
 
   it("never calls a long mock a free N-question test in LLM docs", async () => {
     const decks = await getPricedDecks();
-    const longFree = /free[^.\n]{0,25}\b(3[0-9]|4[0-9]|[5-9][0-9]|1[0-9]{2})[- ]?(Q\b|question)/i;
+    const longFree =
+      /free[^.\n]{0,25}\b(3[0-9]|4[0-9]|[5-9][0-9]|1[0-9]{2})[- ]?(Q\b|question)/i;
+    const isBenignFreeLine = (line: string) =>
+      /25-question/.test(line) || /25 questions free/.test(line) || /25Q free/.test(line);
     const freeNq = /free \[?[0-9]+Q/i;
     const lines = [buildLlmsTxt(decks), buildLlmsFullTxt(decks)]
       .flatMap((doc) => doc.split("\n"))
       .filter((line) => !/official/i.test(line));
-    expect(lines.filter((line) => longFree.test(line) || freeNq.test(line))).toEqual([]);
+    expect(
+      lines.filter(
+        (line) =>
+          !isBenignFreeLine(line) && (longFree.test(line) || freeNq.test(line)),
+      ),
+    ).toEqual([]);
   });
 });

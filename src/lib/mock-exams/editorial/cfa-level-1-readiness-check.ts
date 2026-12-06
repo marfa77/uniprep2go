@@ -1,5 +1,5 @@
 import type { MockEditorialBundle } from "./types";
-import { MOCK_PASS_PRICE_USD } from "../mock-pass";
+import { EXAM_PASS_PRICE_USD } from "../exam-pass-buyer";
 
 const CHECKED = "23 Nov 2026";
 
@@ -84,7 +84,7 @@ export const cfaLevel1Editorial: MockEditorialBundle = {
   slug: "cfa-level-1-readiness-check",
   replaceExamFactsDomainWeights: true,
   howToPrepare:
-    "Use the free 75-question start to rank 2027 topic bands, then study the largest weights first (Quant, FSA, Equities, Fixed Income, Ethics). Pair curriculum readings with the CFA Level 1 Anki deck and full 60-question timed mocks on Mock Pass before CFA Institute official tests.",
+    "Use the free 25-question start to rank 2027 topic bands, then study the largest weights first (Quant, FSA, Equities, Fixed Income, Ethics). Pair curriculum readings with the CFA Level 1 Anki deck and full 60-question timed mocks on the Exam Pass before CFA Institute official tests.",
   weightTable: CFA_L1_2027_ROWS,
   sections: [
     {
@@ -117,7 +117,7 @@ export const cfaLevel1Editorial: MockEditorialBundle = {
     {
       heading: "A 12-week plan that uses this mock",
       paragraphs: [
-        "**Week 0:** Free 75-question start. **Weeks 1–8:** Curriculum by 2027 weight — largest bands first — plus the [CFA Level 1 Anki deck](/decks/cfa-level-1-anki-deck). **Weeks 9–10:** Full **60-question timed runs** on Mock Pass, aiming for the 70% readiness target on every topic. **Weeks 11–12:** CFA Institute official mocks in the Learning Ecosystem, then a final UniPrep run.",
+        "**Week 0:** Free 25-question start. **Weeks 1–8:** Curriculum by 2027 weight — largest bands first — plus the [CFA Level 1 Anki deck](/decks/cfa-level-1-anki-deck). **Weeks 9–10:** Full **60-question timed runs** on the Exam Pass, aiming for the 70% readiness target on every topic. **Weeks 11–12:** CFA Institute official mocks in the Learning Ecosystem, then a final UniPrep run.",
         "Successful candidates report **over 300 hours per level** on average (CFA Institute Level II preparation guidance applies to total study commitment per level).",
       ],
     },
@@ -171,5 +171,5 @@ export const cfaLevel1Editorial: MockEditorialBundle = {
       checked: CHECKED,
     },
   ],
-  ctaAfterWeights: `See which 2027 topics you're weakest in. Take the **free 75-question start** (no signup); unlimited 60-question timed mocks are **$${MOCK_PASS_PRICE_USD}** with Mock Pass.`,
+  ctaAfterWeights: `See which 2027 topics you're weakest in. Take the **free 25-question start** (no signup); unlimited 60-question timed mocks are **$${EXAM_PASS_PRICE_USD} Exam Pass** (lifetime).`,
 };

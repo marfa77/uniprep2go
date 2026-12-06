@@ -40,6 +40,7 @@ import {
   MockCitizenshipGuideFormatTable,
   MockCitizenshipGuideLanguageNote,
 } from "@/components/mock-exams/mock-citizenship-guide";
+import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import { CollapsibleDetails } from "@/components/ui/collapsible-details";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -103,7 +104,6 @@ import {
   FLANDERS_MO_TRUST_STRIP,
   FLANDERS_MO_UNOFFICIAL_NOTE,
   buildFlandersMoHeroPassLine,
-  buildFlandersMoMockPassIncludes,
   isFlandersMoMockSlug,
 } from "@/lib/flanders-mo-purchase-path";
 import { resolveDeckCardCount } from "@/lib/deck-card-count";
@@ -209,9 +209,6 @@ export default async function MockExamPage({
         durationMinutes: config.durationMinutes,
         deckCardCount: flandersDeckCardCount ?? 0,
       })
-    : null;
-  const flandersMockPassIncludes = isFlandersMoMockSlug(config.slug)
-    ? buildFlandersMoMockPassIncludes(config.questionCount)
     : null;
   const accessState = deepScrubBuyerPayload(getMockAccessState(slug));
   const clientConfig = deepScrubBuyerPayload(config);
@@ -370,7 +367,12 @@ export default async function MockExamPage({
         {isFlandersMoMockSlug(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
             <p className="text-sm leading-6 text-[#4f493e]">{flandersHeroPassLine}</p>
-            <p className="text-sm leading-6 text-[#5f5749]">{flandersMockPassIncludes}</p>
+            <ExamPassWhatsInside
+              cardCount={flandersDeckCardCount ?? undefined}
+              deckSlug={FLANDERS_MO_DECK_SLUG}
+              includesAnkiDeck
+              questionCount={config.questionCount}
+            />
             <p className="text-sm leading-6 text-[#5f5749]">
               {FLANDERS_MO_CHECKOUT_CURRENCY_NOTE} {FLANDERS_MO_UNOFFICIAL_NOTE}{" "}
               <a
@@ -441,7 +443,7 @@ export default async function MockExamPage({
         {config.slug === "cfa-level-1-readiness-check" ? (
           <>
             <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
-              This is a free CFA Level 1 practice test: 75 questions, no signup, on 2027 topic
+              This is a free CFA Level 1 practice test: 25 questions, no signup, on 2027 topic
               weights with topic scores. A $25 Exam Pass (lifetime) unlocks 60-question / 90-minute
               timed sessions, on-site flips, and the 348-card CFA L1 Anki deck. After the report,
               drill weak topics in the{" "}
@@ -485,30 +487,23 @@ export default async function MockExamPage({
             . Looking for CFA Level 1 instead? The{" "}
             <Link
               className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-              href="/decks/cfa-level-1-pass-pack"
+              href="/mock-exams/cfa-level-1-readiness-check"
             >
-              CFA L1 Pass Pack ($29)
+              CFA Level 1 practice test
             </Link>{" "}
             is a different exam, not this FRM mock.
           </p>
         ) : null}
         {config.slug === "ptcb-pharmacy-technician-mock" ? (
           <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
-            Want Anki + the 2026 outline PDF together? See the{" "}
-            <Link
-              className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-              href="/decks/ptcb-2026-pass-pack"
-            >
-              PTCB 2026 Pass Pack
-            </Link>{" "}
-            or the{" "}
+            Drill weak domains with the{" "}
             <Link
               className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
               href="/decks/ptcb-pharmacy-technician-anki-deck"
             >
               PTCB Anki deck
-            </Link>
-            .
+            </Link>{" "}
+            after your report.
           </p>
         ) : null}
         {config.slug === "cfa-level-2-readiness-check" ? (

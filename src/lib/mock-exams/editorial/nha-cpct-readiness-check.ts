@@ -1,7 +1,7 @@
 import type { MockEditorialBundle } from "./types";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
-  MOCK_PASS_PRICE_USD,
+  EXAM_PASS_PRICE_USD,
   mockAccessLine,
   requireMockConfig,
   topicLabel,
@@ -93,7 +93,7 @@ export const nhaCpctEditorial: MockEditorialBundle = {
     },
     {
       question: "How is the UniPrep2Go CPCT/A practice test built?",
-      answer: `The first ${FREE_DIAGNOSTIC_QUESTIONS} questions are free. The full check has ${config.questionCount} questions in ${config.durationMinutes} minutes and is written by us as text-only items, so it does not test hands-on skills. UniPrep2Go is not affiliated with NHA. Unlimited retakes are on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+      answer: `The first ${FREE_DIAGNOSTIC_QUESTIONS} questions are free. The full check has ${config.questionCount} questions in ${config.durationMinutes} minutes and is written by us as text-only items, so it does not test hands-on skills. UniPrep2Go is not affiliated with NHA. Unlimited retakes are on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
   ],
   sources: [

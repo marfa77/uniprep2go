@@ -35,7 +35,7 @@ export const siteConfig = {
     statsChannel: "Telegram",
     intentPath: "/sell-anki-deck",
   },
-  checkoutProviders: "Stripe on uniprep2go.study, Lemon Squeezy, and the Prep2Go Immigration App Store",
+  checkoutProviders: "Stripe checkout on uniprep2go.study",
   checkoutSellers: "PixID Studio and Prep2Go",
   gumroadStoreUrl: "https://pixidstudio.gumroad.com",
   starterDeckUrl: "https://uniprep2go.study/api/stripe/checkout?kind=deck&deckSlug=sie-exam-anki-deck&returnPath=%2Fdecks%2Fsie-exam-anki-deck",
@@ -48,7 +48,7 @@ export const siteConfig = {
   legalLastUpdated: "2026-06-01",
   footerDisclaimer: {
     independence:
-      "UniPrep2Go is an independent publisher of supplementary study materials. Our Anki decks and app content are for personal exam preparation only — not official exam materials, curriculum replacements, practice exams, or professional advice.",
+      "UniPrep2Go is an independent publisher of supplementary study materials. Our Anki decks and timed practice content are for personal exam preparation only — not official exam materials, curriculum replacements, or professional advice.",
     trademarks:
       "CFA® and Chartered Financial Analyst® are trademarks owned by CFA Institute. Other exam, credential, and program names on this site belong to their respective owners. No exam body or government authority — including CFA Institute, FINRA, GARP, IB, CAPLE, or immigration agencies — endorses, promotes, sponsors, or warrants our products.",
   },

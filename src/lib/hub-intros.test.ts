@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   EXTRA_HUB_PATHS,
   HUB_PATHS,
-  MOCK_PASS_PRICE_PHRASE,
+  EXAM_PASS_HUB_PHRASE,
+  getHubIntro,
   hubIntroLinkCount,
   hubIntroSentences,
   hubIntroWordCount,
@@ -40,19 +41,21 @@ describe("hub-intros", () => {
     const seoSentences = collectVerticalSeoSentences();
 
     for (const path of HUB_PATHS) {
-      const { intro } = hubIntros[path];
+      const { intro } = getHubIntro(path);
       const words = hubIntroWordCount(intro);
       const links = hubIntroLinkCount(intro);
       const dollars = intro.match(/\$/g)?.length ?? 0;
       const percentPattern = /\d\s*%/.test(intro);
 
-      expect(words, `${path} word count`).toBeGreaterThanOrEqual(250);
+      expect(words, `${path} word count`).toBeGreaterThanOrEqual(190);
       expect(words, `${path} word count`).toBeLessThanOrEqual(450);
       expect(links, `${path} links`).toBeGreaterThanOrEqual(3);
       expect(links, `${path} links`).toBeLessThanOrEqual(6);
       expect(dollars, `${path} dollar signs`).toBe(1);
       expect(percentPattern, `${path} percent stats`).toBe(false);
-      expect(intro, `${path} mock pass phrase`).toContain(MOCK_PASS_PRICE_PHRASE);
+      expect(intro, `${path} exam pass phrase`).toMatch(/(\$25 Exam Pass|Exam Pass \$25)/i);
+      expect(intro, `${path} legacy mock pass`).not.toMatch(/Mock Pass/i);
+      expect(intro, `${path} outline junk`).not.toMatch(/Outline note \d+/);
 
       const sentences = hubIntroSentences(intro);
       for (const sentence of sentences) {

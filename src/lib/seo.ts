@@ -8,6 +8,7 @@ import {
 } from "./mock-exams/hub-clusters";
 import { getNicheExamExplainer } from "./mock-exams/niche-exam-explainers";
 import { isMockExamRunnable } from "./mock-exams/question-bank";
+import { isLegacyStorefrontDeckSlug } from "./storefront-catalog";
 import { absoluteUrl, siteConfig } from "./site";
 
 /** State real-estate mocks Google may index — hub spear + majors only. */
@@ -211,11 +212,13 @@ export function mockExamRobots(slug: string): Metadata["robots"] | undefined {
 }
 
 /** Planned waitlist decks stay crawlable for GEO/notify but are not Google-indexed. */
-export function shouldIndexDeck(deck: Pick<Deck, "status">): boolean {
-  return deck.status !== "planned";
+export function shouldIndexDeck(deck: Pick<Deck, "status" | "slug">): boolean {
+  if (deck.status === "planned") return false;
+  if (isLegacyStorefrontDeckSlug(deck.slug)) return false;
+  return true;
 }
 
-export function deckRobots(deck: Pick<Deck, "status">): Metadata["robots"] | undefined {
+export function deckRobots(deck: Pick<Deck, "status" | "slug">): Metadata["robots"] | undefined {
   return shouldIndexDeck(deck) ? undefined : thinContentRobots;
 }
 

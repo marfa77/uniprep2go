@@ -10,6 +10,7 @@ import { wave2PlannedDecks } from "./wave2-planned-decks";
 import { wave3PlannedDecks } from "./wave3-planned-decks";
 import { wave4PlannedDecks } from "./wave4-planned-decks";
 import { isRetiredLanguageDeckSlug } from "./retired-language-decks";
+import { isStorefrontListedDeck } from "./storefront-catalog";
 
 export type DeckStatus = "available" | "planned";
 
@@ -5203,6 +5204,11 @@ export const catalogAvailableDecks = decks.filter(
   (deck): deck is CatalogAvailableDeck => deck.status === "available",
 );
 
+/** Buyer-facing catalog listings (excludes legacy pass packs / formula PDFs). */
+export const storefrontAvailableDecks = catalogAvailableDecks.filter((deck) =>
+  isStorefrontListedDeck(deck.slug),
+);
+
 export const catalogPlannedDecks = decks.filter(
   (deck): deck is PlannedDeck => deck.status === "planned",
 );
@@ -5265,12 +5271,9 @@ export const categoryOrder: DeckCategory[] = [
 ];
 
 export function getCatalogDeckOrder(): string[] {
-  const relocateAfter = new Map([
-    ["cfa-level-2-anki-deck", "cfa-level-1-anki-deck"],
-    ["cfa-level-2-formula-reference-2026", "cfa-level-1-formula-reference-2026"],
-  ]);
+  const relocateAfter = new Map([["cfa-level-2-anki-deck", "cfa-level-1-anki-deck"]]);
   const relocated = new Set(relocateAfter.keys());
-  const base = catalogAvailableDecks
+  const base = storefrontAvailableDecks
     .map((deck) => deck.slug)
     .filter((slug) => !relocated.has(slug));
   const order: string[] = [];
@@ -5395,7 +5398,7 @@ export const siteFaqs = [
   {
     question: "Do you offer refunds?",
     answer:
-      "No. All digital deck sales are final. We do not offer refunds, exchanges, or store credit after checkout. Review sample cards and product facts before purchasing. If you have a delivery or billing problem, email support@uniprep2go.study with your Gumroad or Lemon Squeezy receipt.",
+      "You can request a refund within 14 days of purchase if the Anki deck has not been downloaded and no full (paid) mock has been started. Email support@uniprep2go.study with your checkout receipt email. Delivery or billing problems on otherwise eligible purchases are handled the same way.",
   },
   {
     question: "Can you build a custom deck for my exam or topic?",

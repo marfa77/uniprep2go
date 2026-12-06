@@ -1077,7 +1077,7 @@ export function buildSiteDataLlmDifferentiators(): string {
     "Mocks include pass/no-pass verdict, weighted topic diagnosis, pacing analysis, and full answer review.",
     "Topic weights, timing, and pass targets are modeled on published official exam outlines and blueprints; questions are original UniPrep2Go study aids — not leaked official items.",
     siteConfig.primaryUseCases.join("; "),
-    `Checkout via ${siteConfig.checkoutProviders}.`,
+    `Checkout: Stripe on uniprep2go.study — Exam Pass $${EXAM_PASS_PRICE_USD} per exam (lifetime).`,
   ]),
   );
 }

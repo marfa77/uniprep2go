@@ -1,12 +1,12 @@
 import type { MockEditorialBundle } from "./types";
 import { getMockExamConfig } from "../configs";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "../free-diagnostic";
-import { MOCK_PASS_PRICE_USD } from "../mock-pass";
+import { EXAM_PASS_PRICE_USD } from "../exam-pass-buyer";
 
 const CHECKED = "23 Nov 2026";
 const SLUG = "nbrc-tmc-readiness-check";
 const config = getMockExamConfig(SLUG)!;
-const accessLine = `**${FREE_DIAGNOSTIC_QUESTIONS} questions free, no signup**, then the full **${config.questionCount}-question / ${config.durationMinutes}-minute** check on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks)`;
+const accessLine = `**${FREE_DIAGNOSTIC_QUESTIONS} questions free, no signup**, then the full **${config.questionCount}-question / ${config.durationMinutes}-minute** check on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam)`;
 const perTopic = config.topics.map((t) => `${t.label} (${t.questionCount ?? 0})`).join(", ");
 
 export const nbrcTmcEditorial: MockEditorialBundle = {
@@ -107,7 +107,7 @@ export const nbrcTmcEditorial: MockEditorialBundle = {
     },
     {
       question: "Is the UniPrep2Go NBRC check an RT Examination simulation?",
-      answer: `No. It follows the TMC outline areas that overlap the RT Breadth of Knowledge portion. The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions; the full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, with unlimited retakes on UniPrep Mock Pass ($${MOCK_PASS_PRICE_USD}, unlimited mocks).`,
+      answer: `No. It follows the TMC outline areas that overlap the RT Breadth of Knowledge portion. The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions; the full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, with unlimited retakes on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
   ],
   sources: [

@@ -1,6 +1,7 @@
 import type { ExamFactsFields } from "../exam-facts";
 import { isUnlimitedMockPassBalance } from "./mock-pass-buyer";
 import { mockPassCheckoutButtonLabel } from "./checkout-cta-labels";
+import { EXAM_PASS_OFFER } from "./exam-pass-buyer";
 import type { MockReport } from "./types";
 
 /** Official pass line shown on the result screen; only concrete published thresholds qualify. */
@@ -122,7 +123,9 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
   const { report, isFreeDiagnostic, fullQuestionCount, officialPass, deck, pack } = input;
   const pass = isPassVerdict(report.verdict);
   const sample = isFreeDiagnostic ? `the ${report.totalCount}-question diagnostic` : "this mock";
-  const packLive = Boolean(pack?.available);
+  /** Pass Packs are not sold on the storefront; ignore legacy pack props from old callers. */
+  const packLive = false;
+  void pack;
 
   const headline = pass
     ? isFreeDiagnostic
@@ -156,6 +159,10 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
     close = pass
       ? `Two clean next steps: confirm on the full ${fullQuestionCount}-question mock, and lock the topics with the ${pack!.shortName}${packPrice}${packSavings}.`
       : `Two clean next steps: drill the gaps with the ${pack!.shortName}${packPrice}${packSavings}, then confirm on the full ${fullQuestionCount}-question mock.`;
+  } else if (deck?.available && input.paywallEnabled) {
+    close = pass
+      ? `Next step: ${EXAM_PASS_OFFER} covers the full mock, on-site flips, and the Anki deck — confirm on the full ${fullQuestionCount}-question mock.`
+      : `Next step: ${EXAM_PASS_OFFER} — drill gaps with on-site flips and the deck, then confirm on the full ${fullQuestionCount}-question mock.`;
   } else if (deck?.available) {
     close = pass
       ? `Next step: keep these topics fresh with ${cards}${price} so the score holds on exam day — and confirm on the full ${fullQuestionCount}-question mock.`
@@ -164,9 +171,10 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
     close = `Next step: rerun the full ${fullQuestionCount}-question mock after a focused review of these topics.`;
   }
 
-  const deckCtaLabel = deck?.available
-    ? `${pass ? "Lock it in" : "Drill weak topics"}: ${deck.cardCount ? `${deck.cardCount} cards` : "Anki deck"}${deck.priceLabel ? ` — ${deck.priceLabel}` : ""}`
-    : null;
+  const deckCtaLabel =
+    deck?.available && !input.paywallEnabled
+      ? `${pass ? "Lock it in" : "Drill weak topics"}: ${deck.cardCount ? `${deck.cardCount} cards` : "Anki deck"}${deck.priceLabel ? ` — ${deck.priceLabel}` : ""}`
+      : null;
   const packCtaLabel = packLive
     ? `${pass ? "Lock it in" : "Fix gaps"}: ${pack!.shortName}${pack?.priceLabel ? ` — ${pack.priceLabel}` : ""}`
     : null;
@@ -195,8 +203,8 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
     deckCtaLabel,
     deckCtaFullPrice: deckCtaLabel && discounted && !packLive ? deck!.fullPriceLabel! : null,
     deckOfferNote:
-      deckCtaLabel && discounted && !packLive
-        ? `${deck!.percentOff}% off is applied automatically at Gumroad checkout — one-time payment, no subscription.`
+      deckCtaLabel && discounted && !packLive && !input.paywallEnabled
+        ? `${deck!.percentOff}% off is applied automatically at checkout — one-time payment, no subscription.`
         : null,
     packCtaLabel,
     packNote,

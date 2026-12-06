@@ -21,6 +21,8 @@ import { publicDeckCheckoutPath } from "@/lib/public-buy-surfaces";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { formatCompactDeckPurchases } from "@/lib/social-proof";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
+import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
+import { EXAM_PASS_REFUND_SHORT } from "@/lib/storefront-catalog";
 import { freeMockStartLabel } from "@/lib/mock-exams/free-diagnostic";
 
 type DeckHeroBuyBlockProps = {
@@ -65,8 +67,8 @@ export function DeckHeroBuyBlock({
 }: DeckHeroBuyBlockProps) {
   const active = examAccess ? examPassAccessLabel(examAccess) : null;
   const liveMock = practiceMock?.status === "live" ? practiceMock : undefined;
-  const purchases =
-    deck.slug === "cfa-level-1-anki-deck" ? publicDeckPurchaseCount(deck.slug) : null;
+  const purchases = publicDeckPurchaseCount(deck.slug);
+  const cardCount = Number(deck.facts.cards.match(/^\d+/)?.[0]) || undefined;
 
   return (
     <section aria-label={`Buy ${deck.shortName}`} className="mt-6" id="deck-hero-cta">
@@ -96,6 +98,18 @@ export function DeckHeroBuyBlock({
         ) : null}
       </div>
       <p className="mt-3 text-sm leading-6 text-[#5f5749]">{formatDeliveryLine(deck)}</p>
+      {!active ? (
+        <p className="mt-1 text-xs leading-5 text-[#5f5749]">{EXAM_PASS_REFUND_SHORT}</p>
+      ) : null}
+      {isFlandersMoDeckSlug(deck.slug) && liveMock ? (
+        <ExamPassWhatsInside
+          cardCount={cardCount}
+          className="mt-4"
+          deckSlug={deck.slug}
+          includesAnkiDeck
+          questionCount={liveMock.questionCount}
+        />
+      ) : null}
       {isFlandersMoDeckSlug(deck.slug) ? (
         <p className="mt-2 text-sm leading-6 text-[#5f5749]">
           {FLANDERS_MO_UNOFFICIAL_NOTE}{" "}

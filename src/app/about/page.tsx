@@ -64,8 +64,8 @@ export default function AboutPage() {
           items.
         </p>
         <p className="mt-3 text-base leading-7 text-[#4f493e]">
-          The site is operated by PixID Studio. Checkout is on Stripe (uniprep2go.study), Lemon Squeezy, or the
-          Prep2Go App Store depending on the product. Language and immigration apps live on{" "}
+          The site is operated by PixID Studio. Checkout for exam products is on Stripe at uniprep2go.study.
+          Language and immigration apps live on{" "}
           <a className="underline underline-offset-4" href="https://www.prep2go.study">
             Prep2Go
           </a>
