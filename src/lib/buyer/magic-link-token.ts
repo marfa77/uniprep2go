@@ -87,7 +87,10 @@ export async function issueBuyerMagicLinkToken(email: string): Promise<string | 
       return token;
     } catch (error) {
       console.error("[buyer-magic] store failed", error);
+      if (process.env.NODE_ENV === "production") return null;
     }
+  } else if (process.env.NODE_ENV === "production") {
+    return null;
   }
   devStore().set(tokenHash, grant);
   return token;
@@ -117,6 +120,10 @@ export async function consumeBuyerMagicLinkToken(token: string): Promise<BuyerMa
     }
   }
 
+  if (process.env.NODE_ENV === "production") {
+    return null;
+  }
+
   const grant = devStore().get(tokenHash);
   if (!grant || grant.expiresAt < now) {
     devStore().delete(tokenHash);
@@ -126,7 +133,8 @@ export async function consumeBuyerMagicLinkToken(token: string): Promise<BuyerMa
   return grant;
 }
 
+/** Emailed URL — opens confirm page; scanners must not consume the token on GET. */
 export function buyerMagicLinkUrl(token: string, siteUrl: string): string {
   const base = siteUrl.replace(/\/$/, "");
-  return `${base}/api/auth/magic-link/verify?token=${encodeURIComponent(token)}`;
+  return `${base}/login/confirm?token=${encodeURIComponent(token)}`;
 }

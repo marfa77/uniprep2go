@@ -1,50 +1,67 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { applyPurchaseEntitlementsToCookies } from "@/lib/buyer/grant-product-cookies";
+import { NextResponse } from "next/server";
+import { completeBuyerMagicLinkSignIn } from "@/lib/buyer/complete-magic-link-sign-in";
 import {
   consumeBuyerMagicLinkToken,
   isBuyerMagicLinkReady,
+  verifyBuyerMagicLinkTokenShape,
 } from "@/lib/buyer/magic-link-token";
-import { listStripePurchasesByEmail } from "@/lib/buyer/purchases-by-email";
-import { backfillStripePurchasesForEmail } from "@/lib/buyer/stripe-email-backfill";
-import {
-  BUYER_SESSION_COOKIE,
-  BUYER_SESSION_MAX_AGE_SEC,
-  signBuyerSession,
-} from "@/lib/buyer/session-token";
 
 export const dynamic = "force-dynamic";
 
+function loginRedirect(request: Request, error: string) {
+  return NextResponse.redirect(new URL(`/login?error=${error}`, request.url));
+}
+
+function confirmRedirect(request: Request, token: string) {
+  return NextResponse.redirect(
+    new URL(`/login/confirm?token=${encodeURIComponent(token)}`, request.url),
+  );
+}
+
+async function readTokenFromPost(request: Request): Promise<string> {
+  const contentType = request.headers.get("content-type") ?? "";
+  if (contentType.includes("application/json")) {
+    const body = (await request.json().catch(() => ({}))) as { token?: unknown };
+    return typeof body.token === "string" ? body.token.trim() : "";
+  }
+  const form = await request.formData().catch(() => null);
+  if (!form) return "";
+  const raw = form.get("token");
+  return typeof raw === "string" ? raw.trim() : "";
+}
+
+/** Harmless for link scanners: forward to confirm page without consuming the token. */
 export async function GET(request: Request) {
   if (!isBuyerMagicLinkReady()) {
-    return redirect("/login?error=unavailable");
+    return loginRedirect(request, "unavailable");
   }
 
   const url = new URL(request.url);
   const token = url.searchParams.get("token")?.trim() ?? "";
-  const grant = await consumeBuyerMagicLinkToken(token);
-  if (!grant) {
-    return redirect("/login?error=link");
+  if (!token || !verifyBuyerMagicLinkTokenShape(token)) {
+    return loginRedirect(request, "link");
   }
 
-  await backfillStripePurchasesForEmail(grant.email);
-  const purchases = await listStripePurchasesByEmail(grant.email);
+  return confirmRedirect(request, token);
+}
 
-  const sessionToken = signBuyerSession(grant.email);
-  if (!sessionToken) {
-    return redirect("/login?error=unavailable");
+export async function POST(request: Request) {
+  if (!isBuyerMagicLinkReady()) {
+    return loginRedirect(request, "unavailable");
+  }
+
+  const token = await readTokenFromPost(request);
+  const grant = await consumeBuyerMagicLinkToken(token);
+  if (!grant) {
+    return loginRedirect(request, "link");
   }
 
   const jar = await cookies();
-  jar.set(BUYER_SESSION_COOKIE, sessionToken, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: BUYER_SESSION_MAX_AGE_SEC,
-  });
+  const status = await completeBuyerMagicLinkSignIn(jar, grant);
+  if (status !== "ok") {
+    return loginRedirect(request, "unavailable");
+  }
 
-  applyPurchaseEntitlementsToCookies(jar, purchases);
-
-  return redirect("/account");
+  return NextResponse.redirect(new URL("/account", request.url));
 }
