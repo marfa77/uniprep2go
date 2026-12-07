@@ -20,7 +20,13 @@ import {
   isMockPaywallEnabled,
   mockPassAttemptsForQuantity,
 } from "./mock-exams/mock-pass";
-import { FREE_MOCK_STORAGE_KEY, markFreeAttemptUsed, readFreeAttempt } from "./mock-exams/free-attempt";
+import {
+  FREE_MOCK_STORAGE_KEY,
+  isFreeAttemptConsumed,
+  markFreeAttemptCompleted,
+  markFreeAttemptStarted,
+  readFreeAttempt,
+} from "./mock-exams/free-attempt";
 
 describe("mock pass rules", () => {
   afterEach(() => {
@@ -53,19 +59,32 @@ describe("mock pass rules", () => {
 });
 
 describe("free attempt storage", () => {
-  it("remembers the first free mock per browser", () => {
+  it("remembers the first free mock per browser until completion", () => {
     const data = new Map<string, string>();
     const storage = {
       getItem: (key: string) => data.get(key) ?? null,
       setItem: (key: string, value: string) => void data.set(key, value),
     };
     expect(readFreeAttempt(storage)).toBeNull();
-    markFreeAttemptUsed(storage, { slug: "series-63-readiness-check", mode: "learn", at: "2026-10-02T00:00:00Z" });
-    expect(readFreeAttempt(storage)).toEqual({
+    markFreeAttemptStarted(storage, {
       slug: "series-63-readiness-check",
       mode: "learn",
-      at: "2026-10-02T00:00:00Z",
+      at: new Date().toISOString(),
+      completed: false,
     });
+    expect(readFreeAttempt(storage)).toMatchObject({
+      slug: "series-63-readiness-check",
+      mode: "learn",
+      completed: false,
+    });
+    expect(isFreeAttemptConsumed(readFreeAttempt(storage))).toBe(false);
+    markFreeAttemptCompleted(storage, {
+      slug: "series-63-readiness-check",
+      mode: "learn",
+      at: new Date().toISOString(),
+      completed: true,
+    });
+    expect(isFreeAttemptConsumed(readFreeAttempt(storage))).toBe(true);
     data.set(FREE_MOCK_STORAGE_KEY, "not-json");
     expect(readFreeAttempt(storage)).not.toBeNull();
   });

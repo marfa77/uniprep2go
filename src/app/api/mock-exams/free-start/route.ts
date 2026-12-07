@@ -4,7 +4,7 @@ import {
   MOCK_ATTEMPT_GRANT_MAX_AGE,
   signMockAttemptGrant,
 } from "@/lib/mock-attempt-grant";
-import { claimFreeAttemptIp } from "@/lib/mock-exams/free-attempt-ip-store";
+import { beginOrResumeFreeAttemptIp } from "@/lib/mock-exams/free-attempt-ip-store";
 import { trustedClientIp } from "@/lib/mock-exams/free-attempt-ip";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
@@ -63,8 +63,8 @@ export async function POST(request: Request) {
       return Response.json({ ok: true, skipped: true });
     }
 
-    const claim = await claimFreeAttemptIp(ip);
-    if (claim === "used") {
+    const begin = await beginOrResumeFreeAttemptIp(ip);
+    if (begin === "used") {
       return Response.json(
         {
           ok: false,
@@ -80,7 +80,11 @@ export async function POST(request: Request) {
       issueFreeGrant(mockSlug, jar);
     }
 
-    return Response.json({ ok: true, skipped: claim === "unavailable" });
+    return Response.json({
+      ok: true,
+      skipped: begin === "unavailable",
+      resume: begin === "resume",
+    });
   } catch (error) {
     console.error("[mock-exams/free-start] failed", error);
     return Response.json({ ok: true, skipped: true });
