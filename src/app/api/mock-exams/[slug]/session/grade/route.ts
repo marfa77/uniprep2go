@@ -1,5 +1,8 @@
 import { cookies } from "next/headers";
 import { MOCK_ATTEMPT_GRANT_COOKIE } from "@/lib/mock-attempt-grant";
+import { completeFreeAttemptIp } from "@/lib/mock-exams/free-attempt-ip-store";
+import { trustedClientIp } from "@/lib/mock-exams/free-attempt-ip";
+import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
 import {
   canLoadFreeMockSession,
   canLoadPaidMockSession,
@@ -54,6 +57,13 @@ export async function POST(
   }
 
   jar.delete(MOCK_ATTEMPT_GRANT_COOKIE);
+
+  if (free && isMockPaywallEnabled()) {
+    const ip = trustedClientIp(request.headers);
+    if (ip) {
+      await completeFreeAttemptIp(ip);
+    }
+  }
 
   return Response.json({ ok: true, report: result.report });
 }

@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const claim = vi.hoisted(() => vi.fn());
+const begin = vi.hoisted(() => vi.fn());
 const jar = vi.hoisted(() => new Map<string, string>());
 
 vi.mock("@/lib/mock-exams/free-attempt-ip-store", () => ({
-  claimFreeAttemptIp: (ip: string) => claim(ip),
+  beginOrResumeFreeAttemptIp: (ip: string) => begin(ip),
 }));
 
 vi.mock("next/headers", () => ({
@@ -26,14 +26,14 @@ import { POST } from "./route";
 
 describe("POST /api/mock-exams/free-start", () => {
   beforeEach(() => {
-    claim.mockReset();
+    begin.mockReset();
     jar.clear();
     delete process.env.MOCK_PAYWALL;
     delete process.env.VERCEL_ENV;
   });
 
-  it("returns free_used when this address already claimed the diagnostic", async () => {
-    claim.mockResolvedValue("used");
+  it("returns free_used when this address already completed the diagnostic", async () => {
+    begin.mockResolvedValue("used");
     const res = await POST(
       new Request("https://uniprep2go.study/api/mock-exams/free-start", {
         method: "POST",
@@ -43,11 +43,11 @@ describe("POST /api/mock-exams/free-start", () => {
     );
     expect(res.status).toBe(402);
     expect(await res.json()).toMatchObject({ ok: false, code: "free_used" });
-    expect(claim).toHaveBeenCalledWith("203.0.113.10");
+    expect(begin).toHaveBeenCalledWith("203.0.113.10");
   });
 
   it("lets the first address start", async () => {
-    claim.mockResolvedValue("claimed");
+    begin.mockResolvedValue("claimed");
     const res = await POST(
       new Request("https://uniprep2go.study/api/mock-exams/free-start", {
         method: "POST",
@@ -55,8 +55,21 @@ describe("POST /api/mock-exams/free-start", () => {
       }),
     );
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ ok: true });
-    expect(claim).toHaveBeenCalledWith("203.0.113.11");
+    expect(await res.json()).toMatchObject({ ok: true, resume: false });
+    expect(begin).toHaveBeenCalledWith("203.0.113.11");
+  });
+
+  it("returns resume for an in-progress diagnostic on the same address", async () => {
+    begin.mockResolvedValue("resume");
+    const res = await POST(
+      new Request("https://uniprep2go.study/api/mock-exams/free-start", {
+        method: "POST",
+        headers: { "x-real-ip": "203.0.113.12", "content-type": "application/json" },
+        body: JSON.stringify({ mockSlug: "belgium-flanders-mo-readiness-check" }),
+      }),
+    );
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ ok: true, resume: true });
   });
 
   it("skips IP claim on preview when QA header is set", async () => {
@@ -74,7 +87,7 @@ describe("POST /api/mock-exams/free-start", () => {
     );
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ ok: true, previewQa: true });
-    expect(claim).not.toHaveBeenCalled();
+    expect(begin).not.toHaveBeenCalled();
     delete process.env.VERCEL_ENV;
   });
 
@@ -87,6 +100,6 @@ describe("POST /api/mock-exams/free-start", () => {
       }),
     );
     expect(res.status).toBe(200);
-    expect(claim).not.toHaveBeenCalled();
+    expect(begin).not.toHaveBeenCalled();
   });
 });

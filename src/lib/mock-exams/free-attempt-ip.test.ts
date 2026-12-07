@@ -2,17 +2,22 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const redis = vi.hoisted(() => ({
   set: vi.fn(),
+  get: vi.fn(),
 }));
 
 vi.mock("@/lib/redis", () => ({
   getRedisClient: () => redis,
 }));
 
-import { claimFreeAttemptIp } from "./free-attempt-ip-store";
+import {
+  beginOrResumeFreeAttemptIp,
+  completeFreeAttemptIp,
+} from "./free-attempt-ip-store";
 import {
   FREE_ATTEMPT_IP_TTL_SECONDS,
   freeAttemptIpKey,
   interpretFreeStartHttp,
+  parseFreeAttemptIpValue,
   trustedClientIp,
 } from "./free-attempt-ip";
 
@@ -50,35 +55,64 @@ describe("trusted client ip for the free diagnostic", () => {
   });
 });
 
-describe("free diagnostic ip claim", () => {
+describe("free diagnostic ip payload", () => {
+  it("treats legacy Redis value 1 as in-progress", () => {
+    expect(parseFreeAttemptIpValue("1")?.status).toBe("started");
+  });
+});
+
+describe("free diagnostic ip begin / complete", () => {
   beforeEach(() => {
     redis.set.mockReset();
+    redis.get.mockReset();
   });
 
   it("claims an address once for 24 hours and stores a hash, not the raw ip", async () => {
     redis.set.mockResolvedValueOnce("OK");
-    await expect(claimFreeAttemptIp("203.0.113.10")).resolves.toBe("claimed");
-    expect(redis.set).toHaveBeenCalledWith(freeAttemptIpKey("203.0.113.10"), "1", {
-      nx: true,
-      ex: FREE_ATTEMPT_IP_TTL_SECONDS,
-    });
+    await expect(beginOrResumeFreeAttemptIp("203.0.113.10")).resolves.toBe("claimed");
+    expect(redis.set).toHaveBeenCalledWith(
+      freeAttemptIpKey("203.0.113.10"),
+      expect.stringContaining('"status":"started"'),
+      {
+        nx: true,
+        ex: FREE_ATTEMPT_IP_TTL_SECONDS,
+      },
+    );
     expect(FREE_ATTEMPT_IP_TTL_SECONDS).toBe(60 * 60 * 24);
     expect(freeAttemptIpKey("203.0.113.10")).not.toContain("203.0.113.10");
   });
 
-  it("treats a second claim from the same address as already used", async () => {
+  it("resumes when the key exists but the diagnostic was not completed", async () => {
     redis.set.mockResolvedValueOnce(null);
-    await expect(claimFreeAttemptIp("203.0.113.10")).resolves.toBe("used");
+    redis.get.mockResolvedValueOnce('{"status":"started","startedAt":"2026-12-07T10:00:00.000Z"}');
+    await expect(beginOrResumeFreeAttemptIp("203.0.113.10")).resolves.toBe("resume");
+  });
+
+  it("treats a completed diagnostic as used", async () => {
+    redis.set.mockResolvedValueOnce(null);
+    redis.get.mockResolvedValueOnce('{"status":"completed","startedAt":"2026-12-07T10:00:00.000Z"}');
+    await expect(beginOrResumeFreeAttemptIp("203.0.113.10")).resolves.toBe("used");
+  });
+
+  it("marks completion without dropping the ttl", async () => {
+    redis.get.mockResolvedValueOnce('{"status":"started","startedAt":"2026-12-07T10:00:00.000Z"}');
+    redis.set.mockResolvedValueOnce("OK");
+    await completeFreeAttemptIp("203.0.113.10");
+    expect(redis.set).toHaveBeenCalledWith(
+      freeAttemptIpKey("203.0.113.10"),
+      expect.stringContaining('"status":"completed"'),
+      { ex: FREE_ATTEMPT_IP_TTL_SECONDS },
+    );
   });
 
   it("leaves the start open when Redis throws", async () => {
     redis.set.mockRejectedValueOnce(new Error("down"));
-    await expect(claimFreeAttemptIp("203.0.113.10")).resolves.toBe("unavailable");
+    await expect(beginOrResumeFreeAttemptIp("203.0.113.10")).resolves.toBe("unavailable");
   });
 });
 
 describe("free start http", () => {
-  it("opens the paywall only when this address already took the diagnostic", () => {
+  it("opens the paywall only when this address already completed the diagnostic", () => {
     expect(interpretFreeStartHttp(402, "free_used")).toBe("paywall");
     expect(interpretFreeStartHttp(200, undefined)).toBe("start");
     expect(interpretFreeStartHttp(503, "store")).toBe("start");

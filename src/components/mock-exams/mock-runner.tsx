@@ -21,6 +21,7 @@ import {
 import { MockMidSessionCta } from "./mock-mid-session-cta";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import { isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
+import type { FreeAttemptDraft } from "@/lib/mock-exams/free-attempt";
 
 type QuestionReveal = {
   correctOptionId: string;
@@ -38,6 +39,8 @@ type MockRunnerProps = {
   questions: PublicMockQuestion[];
   mode?: MockSessionMode;
   linkedCheckout?: LinkedDeckCheckout | null;
+  initialDraft?: FreeAttemptDraft;
+  onDraftChange?: (draft: FreeAttemptDraft) => void;
   onComplete: (input: {
     answers: Record<string, string>;
     elapsedSeconds: number;
@@ -73,19 +76,31 @@ export function MockRunner({
   questions,
   mode = "exam",
   linkedCheckout = null,
+  initialDraft,
+  onDraftChange,
   onComplete,
   onExit,
 }: MockRunnerProps) {
   const isLearn = mode === "learn";
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [currentIndex, setCurrentIndex] = useState(() => {
+    const raw = initialDraft?.currentIndex;
+    if (typeof raw !== "number" || !Number.isFinite(raw)) return 0;
+    return Math.max(0, Math.min(Math.floor(raw), Math.max(questions.length - 1, 0)));
+  });
+  const [answers, setAnswers] = useState<Record<string, string>>(() => initialDraft?.answers ?? {});
   const [revealedByQuestion, setRevealedByQuestion] = useState<Record<string, boolean>>({});
   const [revealByQuestion, setRevealByQuestion] = useState<Record<string, QuestionReveal>>({});
   const [revealBusy, setRevealBusy] = useState(false);
   const [reviewMode, setReviewMode] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
-  const [startedAt] = useState(() => new Date().toISOString());
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [startedAt] = useState(
+    () => initialDraft?.startedAt ?? new Date().toISOString(),
+  );
+  const [elapsedSeconds, setElapsedSeconds] = useState(() =>
+    typeof initialDraft?.elapsedSeconds === "number" && Number.isFinite(initialDraft.elapsedSeconds)
+      ? Math.max(0, Math.floor(initialDraft.elapsedSeconds))
+      : 0,
+  );
   const submittedRef = useRef(false);
   const sessionAnchorRef = useRef<HTMLDivElement>(null);
 
@@ -114,6 +129,16 @@ export function MockRunner({
   useEffect(() => {
     scrollSessionIntoView();
   }, [currentIndex, reviewMode]);
+
+  useEffect(() => {
+    if (!onDraftChange) return;
+    onDraftChange({
+      answers,
+      currentIndex,
+      elapsedSeconds,
+      startedAt,
+    });
+  }, [answers, currentIndex, elapsedSeconds, onDraftChange, startedAt]);
 
   useEffect(() => {
     if (isLearn) {

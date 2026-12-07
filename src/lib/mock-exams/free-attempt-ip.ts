@@ -3,6 +3,37 @@ import { createHash } from "node:crypto";
 /** One free diagnostic per public IP. Incognito gets a new browser token, not a new address. */
 export const FREE_ATTEMPT_IP_TTL_SECONDS = 60 * 60 * 24;
 
+export type FreeAttemptIpPayload = {
+  status: "started" | "completed";
+  startedAt: string;
+  completedAt?: string;
+};
+
+export function serializeFreeAttemptIpPayload(payload: FreeAttemptIpPayload): string {
+  return JSON.stringify(payload);
+}
+
+/** Legacy Redis value `"1"` was written at start — treat as in-progress, not consumed. */
+export function parseFreeAttemptIpValue(raw: string | null): FreeAttemptIpPayload | null {
+  if (!raw) return null;
+  if (raw === "1") {
+    return { status: "started", startedAt: "" };
+  }
+  try {
+    const parsed = JSON.parse(raw) as Partial<FreeAttemptIpPayload>;
+    if (parsed.status === "started" || parsed.status === "completed") {
+      return {
+        status: parsed.status,
+        startedAt: typeof parsed.startedAt === "string" ? parsed.startedAt : "",
+        completedAt: typeof parsed.completedAt === "string" ? parsed.completedAt : undefined,
+      };
+    }
+  } catch {
+    // Fall through — unknown shape is treated as consumed below.
+  }
+  return { status: "completed", startedAt: "", completedAt: "" };
+}
+
 export function freeAttemptIpKey(ip: string) {
   const digest = createHash("sha256").update(ip).digest("hex");
   return `mock:free-ip:v1:${digest}`;

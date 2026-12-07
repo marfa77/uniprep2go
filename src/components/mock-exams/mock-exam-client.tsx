@@ -22,8 +22,13 @@ import { fetchClientProductAccess, notifyProductAccessRefresh } from "@/lib/mock
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import {
   browserStorage,
-  markFreeAttemptUsed,
+  freeAttemptInProgress,
+  isFreeAttemptConsumed,
+  markFreeAttemptCompleted,
+  markFreeAttemptStarted,
   readFreeAttempt,
+  writeFreeAttempt,
+  type FreeAttemptDraft,
   type FreeAttemptRecord,
 } from "@/lib/mock-exams/free-attempt";
 import { interpretFreeStartHttp } from "@/lib/mock-exams/free-attempt-ip";
@@ -223,7 +228,27 @@ export function MockExamClient({
   const [sessionQuestions, setSessionQuestions] = useState<PublicMockQuestion[] | null>(null);
   const [sessionLoading, setSessionLoading] = useState(false);
   const [sessionLoadError, setSessionLoadError] = useState<string | null>(null);
+  const [sessionDraft, setSessionDraft] = useState<FreeAttemptDraft | undefined>(undefined);
   const cta = getMockCta(accessState);
+
+  const persistFreeDraft = useCallback(
+    (draft: FreeAttemptDraft) => {
+      if (!sessionFree || !paywallEnabled) return;
+      const storage = browserStorage();
+      const current = readFreeAttempt(storage);
+      if (!current || current.slug !== config.slug || current.completed) return;
+      const next: FreeAttemptRecord = {
+        ...current,
+        slug: config.slug,
+        mode: sessionMode,
+        attemptSeed: attemptSeed || current.attemptSeed,
+        draft,
+      };
+      writeFreeAttempt(storage, next);
+      setFreeAttempt(next);
+    },
+    [attemptSeed, config.slug, paywallEnabled, sessionFree, sessionMode],
+  );
 
   const refreshPassStatus = useCallback(async () => {
     const snapshot = await fetchClientProductAccess(paywallEnabled, config.slug);
@@ -323,12 +348,18 @@ export function MockExamClient({
   }, [screen]);
 
   const enterSession = useCallback(
-    async (mode: MockSessionMode, source: string, free = false) => {
-      const seed = createAttemptSeed();
+    async (
+      mode: MockSessionMode,
+      source: string,
+      free = false,
+      options?: { seed?: string; draft?: FreeAttemptDraft; resume?: boolean },
+    ) => {
+      const seed = options?.seed?.trim() || createAttemptSeed();
       setSessionFree(free);
       setSessionMode(mode);
       setSelectedMode(mode);
       setAttemptSeed(seed);
+      setSessionDraft(options?.draft);
       setReport(null);
       setPaywallOpen(false);
       setPendingStartMode(null);
@@ -352,7 +383,7 @@ export function MockExamClient({
         mockSlug: config.slug,
         source,
       });
-      if (free) {
+      if (free && !options?.resume) {
         trackMockEvent({
           name: "free_test_start",
           deckSlug: config.linkedDeckSlug,
@@ -374,7 +405,7 @@ export function MockExamClient({
       ? "free"
       : decideMockStart({
           paywallEnabled,
-          freeAttemptUsed: Boolean(freeAttempt),
+          freeAttemptUsed: isFreeAttemptConsumed(freeAttempt),
           remaining: pass.remaining,
           hasPassSession: pass.hasPass,
           granted: pass.granted,
@@ -396,9 +427,11 @@ export function MockExamClient({
     setStartError(null);
     const storage = browserStorage();
     const recorded = readFreeAttempt(storage);
+    const inProgress =
+      paywallEnabled && freeAttemptInProgress(recorded, config.slug) ? recorded : null;
     const decision = decideMockStart({
       paywallEnabled,
-      freeAttemptUsed: Boolean(recorded),
+      freeAttemptUsed: isFreeAttemptConsumed(recorded),
       remaining: remainingOverride ?? pass.remaining,
       examPassUnlocked,
     });
@@ -411,19 +444,28 @@ export function MockExamClient({
     if (decision === "free") {
       setStartBusy(true);
       let allowed = true;
+      let resume = Boolean(inProgress);
       try {
         const res = await fetch("/api/mock-exams/free-start", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ mockSlug: config.slug, mode }),
         });
-        const data = (await res.json().catch(() => ({}))) as { code?: string };
+        const data = (await res.json().catch(() => ({}))) as { code?: string; resume?: boolean };
         if (interpretFreeStartHttp(res.status, data.code) === "paywall") {
           allowed = false;
-          const record: FreeAttemptRecord = { slug: config.slug, mode, at: new Date().toISOString() };
-          markFreeAttemptUsed(storage, record);
+          const completedAt = new Date().toISOString();
+          const record: FreeAttemptRecord = {
+            slug: config.slug,
+            mode,
+            at: inProgress?.at ?? completedAt,
+            completed: true,
+          };
+          markFreeAttemptCompleted(storage, record);
           setFreeAttempt(record);
           openPaywall(placement, mode);
+        } else if (data.resume === true) {
+          resume = true;
         }
       } catch {
         // Store unreachable — keep the browser token. A second network still needs the server.
@@ -431,10 +473,27 @@ export function MockExamClient({
         setStartBusy(false);
       }
       if (!allowed) return;
-      const record: FreeAttemptRecord = { slug: config.slug, mode, at: new Date().toISOString() };
-      markFreeAttemptUsed(storage, record);
+      const seed =
+        resume && inProgress?.attemptSeed ? inProgress.attemptSeed : createAttemptSeed();
+      const startedAt = inProgress?.at ?? new Date().toISOString();
+      const record: FreeAttemptRecord = {
+        slug: config.slug,
+        mode,
+        at: startedAt,
+        completed: false,
+        attemptSeed: seed,
+        draft: resume ? inProgress?.draft : undefined,
+      };
+      markFreeAttemptStarted(storage, record);
       setFreeAttempt(record);
-      void enterSession(mode, `mock:${config.slug}:start:${mode}:free`, true);
+      const source = resume
+        ? `mock:${config.slug}:start:${mode}:free_resume`
+        : `mock:${config.slug}:start:${mode}:free`;
+      void enterSession(mode, source, true, {
+        seed,
+        draft: record.draft,
+        resume,
+      });
       return;
     }
 
@@ -562,6 +621,20 @@ export function MockExamClient({
     scrollToTop();
     void refreshPassStatus();
 
+    if (sessionFree && paywallEnabled) {
+      const storage = browserStorage();
+      const prior = readFreeAttempt(storage);
+      const completedRecord: FreeAttemptRecord = {
+        slug: config.slug,
+        mode: sessionMode,
+        at: prior?.at ?? input.startedAt,
+        completed: true,
+        attemptSeed,
+      };
+      markFreeAttemptCompleted(storage, completedRecord);
+      setFreeAttempt(completedRecord);
+    }
+
     trackMockEvent({
       name: "mock_completed",
       deckSlug: config.linkedDeckSlug,
@@ -622,9 +695,11 @@ export function MockExamClient({
             examSlug={config.slug}
             freeSession={sessionFree}
             attemptSeed={attemptSeed}
+            initialDraft={sessionDraft}
             linkedCheckout={linkedCheckout}
             mode={sessionMode}
             questions={sessionQuestions}
+            onDraftChange={sessionFree && paywallEnabled ? persistFreeDraft : undefined}
             onComplete={(input) => void completeExam(input)}
             onExit={exitExam}
           />
