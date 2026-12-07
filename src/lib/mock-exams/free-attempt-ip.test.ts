@@ -59,6 +59,15 @@ describe("free diagnostic ip payload", () => {
   it("treats legacy Redis value 1 as in-progress", () => {
     expect(parseFreeAttemptIpValue("1")?.status).toBe("started");
   });
+
+  it("accepts Upstash-deserialized objects from GET", () => {
+    expect(
+      parseFreeAttemptIpValue({ status: "started", startedAt: "2026-12-07T10:00:00.000Z" }),
+    ).toEqual({ status: "started", startedAt: "2026-12-07T10:00:00.000Z", completedAt: undefined });
+    expect(parseFreeAttemptIpValue({ status: "completed", startedAt: "t0", completedAt: "t1" })?.status).toBe(
+      "completed",
+    );
+  });
 });
 
 describe("free diagnostic ip begin / complete", () => {

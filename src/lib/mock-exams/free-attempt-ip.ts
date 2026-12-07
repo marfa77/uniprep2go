@@ -13,25 +13,35 @@ export function serializeFreeAttemptIpPayload(payload: FreeAttemptIpPayload): st
   return JSON.stringify(payload);
 }
 
+function payloadFromPartial(parsed: Partial<FreeAttemptIpPayload>): FreeAttemptIpPayload | null {
+  if (parsed.status !== "started" && parsed.status !== "completed") {
+    return null;
+  }
+  return {
+    status: parsed.status,
+    startedAt: typeof parsed.startedAt === "string" ? parsed.startedAt : "",
+    completedAt: typeof parsed.completedAt === "string" ? parsed.completedAt : undefined,
+  };
+}
+
 /** Legacy Redis value `"1"` was written at start — treat as in-progress, not consumed. */
-export function parseFreeAttemptIpValue(raw: string | null): FreeAttemptIpPayload | null {
-  if (!raw) return null;
+export function parseFreeAttemptIpValue(raw: unknown): FreeAttemptIpPayload | null {
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw === "object") {
+    const fromObject = payloadFromPartial(raw as Partial<FreeAttemptIpPayload>);
+    if (fromObject) return fromObject;
+    return { status: "completed", startedAt: "", completedAt: "" };
+  }
+  if (typeof raw !== "string") return { status: "completed", startedAt: "", completedAt: "" };
   if (raw === "1") {
     return { status: "started", startedAt: "" };
   }
   try {
     const parsed = JSON.parse(raw) as Partial<FreeAttemptIpPayload>;
-    if (parsed.status === "started" || parsed.status === "completed") {
-      return {
-        status: parsed.status,
-        startedAt: typeof parsed.startedAt === "string" ? parsed.startedAt : "",
-        completedAt: typeof parsed.completedAt === "string" ? parsed.completedAt : undefined,
-      };
-    }
+    return payloadFromPartial(parsed) ?? { status: "completed", startedAt: "", completedAt: "" };
   } catch {
-    // Fall through — unknown shape is treated as consumed below.
+    return { status: "completed", startedAt: "", completedAt: "" };
   }
-  return { status: "completed", startedAt: "", completedAt: "" };
 }
 
 export function freeAttemptIpKey(ip: string) {
