@@ -253,6 +253,16 @@ Already in code (do not redo):
 
 ## Run log
 
+### 2026-12-07 — Weekly visibility ABORT (OPENROUTER missing)
+
+**Secrets gate:** `OPENROUTER_API_KEY` MISSING → entire run aborted (no audits, no GSC pull, no copy edits). Also missing: `GOOGLE_SERVICE_ACCOUNT_JSON`, `GSC_SITE_PROPERTY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `INDEXNOW_KEY`. Cloud Environment has no `.env.local`; secrets must be pasted via Cursor Cloud Agents → Secrets (see `scripts/export-cloud-agent-secrets.sh`).
+**Would-have decision (strategy, not executed):** CFA pair lock still says stop title edits after Week-4 L1 line stayed 11–14 (measured 2026-11-21). Prefer no-op copy + watchlist; FINRA mock titles stay frozen while SIE = Discovered not indexed. USCIS frozen. Max one prod PR/UTC week; this week had no SEO ship yet.
+**Shipped:** none (docs run-log only).
+**Telegram:** not sent (TELEGRAM_* missing).
+**IndexNow:** not run (aborted + key missing).
+**Recheck:** 2026-12-21 (or next Monday cron once secrets are configured).
+**Blocker:** configure Cloud Environment secrets before the next weekly run.
+
 ### 2026-10-24 — CFA pair becomes the only weekly push
 
 **Why:** 28d export 2026-10-18: CFA L1 mock 152 impr @ 14.1 and L2 mock 59 @ 23.3, both 0 clicks, on `cfa level 1 practice test` (pos 11.4) and `cfa level 2 practice exam` (pos 23.8). Series 63 and PTCB sit at pos 2–4 with 2 and 9 impressions.  
