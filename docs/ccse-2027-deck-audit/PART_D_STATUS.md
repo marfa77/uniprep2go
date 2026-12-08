@@ -1,6 +1,6 @@
 # CCSE 2027 — UniPrep Part D
 
-**Status:** catalog card count updated on branch `cursor/ccse-2027-deck-uniprep-ae0d`. Blob upload still required.
+**Status:** catalog card count updated on branch `cursor/ccse-2027-deck-uniprep-ae0d`. **Blob upload done** on production store (2026-12-08).
 
 ## Card count on `/decks/ccse-espana-anki-deck`
 
@@ -17,11 +17,10 @@ Body copy driven by `product.cards` (subtitle, FAQ “How many cards”, `facts.
 | `landing-copy.json` `title` | **CCSE Anki Deck — 343 Flashcards (Spanish Nationality Test, España)** |
 | `landing-copy.json` `summary` / `hook` | still mention **343** (treated as meta/marketing snapshot — not edited) |
 
-## Manual upload
-
-Upload audited `ccse-2027.apkg` to Vercel Blob:
+## Blob (done)
 
 - **Path:** `skus/ccse-espana-anki-deck.apkg`
-- **Local copy:** `/opt/cursor/artifacts/ccse-2027.apkg` or `/cursor/stores/bot/ccse-source/ccse-2027.apkg`
+- **Contents:** `CCSE España 2027 (Prep2Go / UniPrep2Go)` — **550** notes (**286938** bytes)
+- **Source before replace:** same path, **343** notes (**200922** bytes) — live Exam Pass file (not Gumroad download)
 
-Prices ($25 Exam Pass / Gumroad) and Stripe unchanged.
+Prices ($25 Exam Pass) and Stripe unchanged. See `CCSE_DECK_SOURCE.md`.
