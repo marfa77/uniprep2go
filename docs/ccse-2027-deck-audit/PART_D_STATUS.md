@@ -1,18 +1,27 @@
-# CCSE 2027 deck — UniPrep2Go Part D (pending)
+# CCSE 2027 — UniPrep Part D
 
-**Blocked on Part A** in `marfa77/ciple`: the audited `ccse-2027.apkg` is not built yet because the **343-card** source file is not in git or Vercel Blob.
+**Status:** catalog card count updated on branch `cursor/ccse-2027-deck-uniprep-ae0d`. Blob upload still required.
 
-## When `ccse-2027.apkg` is ready
+## Card count on `/decks/ccse-espana-anki-deck`
 
-1. **Blob delivery** (`src/lib/catalog-key-file.ts`): upload to Vercel Blob as `skus/ccse-espana-anki-deck.apkg` (replace current object).
-2. **Anki Generator** (owner machine): update `prep2go_Spanish_CCSE_FULL.apkg` under `out/prep2go_Spanish_CCSE/`, re-run Gumroad setup script if needed.
-3. **Card count only** on `/decks/ccse-espana-anki-deck` — update `src/data/gumroad/civic-anki-decks.json` `cardCount` and matching fields in `src/lib/decks.ts` for slug `ccse-espana-anki-deck`. **Do not** change page title, H1, or meta description. If `343` appears in the visible title today, leave the title unchanged and note the mismatch in the audit report.
-4. Reconcile `src/data/study/build-report.json` warning about mock bank vs deck count after the new total is known.
+- `src/data/gumroad/civic-anki-decks.json` → `cards`: **550**
+- `src/data/gumroad/landing-copy.json` → `cardCount`: **550** (body facts; not title/H1/meta)
 
-## Current catalog reference
+Body copy driven by `product.cards` (subtitle, FAQ “How many cards”, `facts.cards`) now shows **550**.
 
-- Slug: `ccse-espana-anki-deck`
-- Documented count: **343** (`civic-anki-decks.json`, `decks.ts`, SEO copy)
-- Storage path pattern: `skus/ccse-espana-anki-deck.apkg`
+## Left unchanged (per owner)
 
-No price or Stripe changes ($25 Exam Pass unchanged).
+| Field | Still says |
+|-------|------------|
+| `civic-anki-decks.json` `name` | **CCSE España Anki Deck — 343 Cards** (product title / H1 source) |
+| `landing-copy.json` `title` | **CCSE Anki Deck — 343 Flashcards (Spanish Nationality Test, España)** |
+| `landing-copy.json` `summary` / `hook` | still mention **343** (treated as meta/marketing snapshot — not edited) |
+
+## Manual upload
+
+Upload audited `ccse-2027.apkg` to Vercel Blob:
+
+- **Path:** `skus/ccse-espana-anki-deck.apkg`
+- **Local copy:** `/opt/cursor/artifacts/ccse-2027.apkg` or `/cursor/stores/bot/ccse-source/ccse-2027.apkg`
+
+Prices ($25 Exam Pass / Gumroad) and Stripe unchanged.
