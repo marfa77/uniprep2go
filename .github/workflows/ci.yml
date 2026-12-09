@@ -30,6 +30,9 @@ jobs:
       - name: Civic MCQ distractor guards
         run: npm run audit:civic-mcq
 
+      - name: Live mock banks — no new placeholder options
+        run: npm run check:live-mock-placeholders
+
       - name: Production build
         run: npm run build
 
