@@ -23,6 +23,12 @@ REAL_ESTATE_DIR = FINANCE_DIR.parent / "RealEstate"
 SERVSAFE_DIR = FINANCE_DIR.parent / "ServSafe"
 PTCB_DIR = FINANCE_DIR.parent / "PTCB"
 OUT_DIR = ROOT / "src" / "data" / "mock-exams"
+LEGACY_PREVIEW_DIR = ROOT / "src" / "data" / "_legacy" / "mock-exams"
+LIVE_BANK_FILENAMES = {
+    "sie-full-mock.json",
+    "servsafe-manager-mock.json",
+    "ptcb-pharmacy-technician-mock.json",
+}
 
 SIE_SECTION_TO_TOPIC = {
     "SIE-1": "capital-markets",
@@ -474,6 +480,7 @@ def main() -> None:
         raise SystemExit(f"Finance deck directory not found: {FINANCE_DIR}")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    LEGACY_PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
 
     sie_grouped = load_sie_cards()
     cfa_grouped = load_cfa_cards()
@@ -522,7 +529,8 @@ def main() -> None:
         )
 
     for filename, questions in banks.items():
-        out_path = OUT_DIR / filename
+        base = OUT_DIR if filename in LIVE_BANK_FILENAMES else LEGACY_PREVIEW_DIR
+        out_path = base / filename
         out_path.write_text(json.dumps(questions, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"Wrote {len(questions)} questions -> {out_path.relative_to(ROOT)}")
 

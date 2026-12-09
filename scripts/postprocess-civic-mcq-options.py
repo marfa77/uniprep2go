@@ -394,6 +394,7 @@ def pick_distractors(
             if len(chosen) == 3:
                 break
     while len(chosen) < 3:
+        # Do not ship new fillers — `npm run check:live-mock-placeholders` fails on this pattern.
         filler = f"(Not this fact.) variant {len(chosen) + 1} for item {question['id'][-4:]}"
         if fold(filler) not in seen and norm_key(filler) not in forbidden_correct_keys:
             chosen.append(filler)

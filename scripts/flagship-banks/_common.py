@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "src/data/mock-exams"
+LEGACY = Path(__file__).resolve().parents[2] / "src/data/_legacy/mock-exams"
 SOURCE = "Original UniPrep2Go local bank (flagship rebuild 2026-07)."
 
 DRILL_RE = re.compile(r"\s*\(Drill\s*\d+\)\s*", re.I)
@@ -155,4 +156,8 @@ def write_bank(slug: str, questions: list[dict], expected: int) -> None:
 
 
 def load(slug: str) -> list[dict]:
-    return json.loads((OUT / f"{slug}.json").read_text(encoding="utf-8"))
+    for base in (OUT, LEGACY):
+        path = base / f"{slug}.json"
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+    raise FileNotFoundError(f"No mock bank JSON for {slug} under {OUT} or {LEGACY}")
