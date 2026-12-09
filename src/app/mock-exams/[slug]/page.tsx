@@ -75,6 +75,7 @@ import { buildMockCompanionCheckouts } from "@/lib/mock-exams/mock-companion-dec
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-questions";
 import { getPinnedSampleQuestionIds } from "@/lib/mock-exams/sample-pins";
+import { renderInlineMarkdown } from "@/lib/simple-markdown";
 import { loadLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
 import { hasServeableMockBank } from "@/lib/mock-exams/serveable-mock-questions";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
@@ -529,7 +530,7 @@ export default async function MockExamPage({
             {answerBlock}
           </p>
         ) : null}
-        <p className="mt-4 max-w-3xl text-lg leading-8 text-[#4f493e]">{heroLead}</p>
+        <p className="mt-4 max-w-3xl text-lg leading-8 text-[#4f493e]">{renderInlineMarkdown(heroLead)}</p>
         {config.slug === "cfa-level-1-readiness-check" ? (
             <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
               Already through Level I? Sit the{" "}
@@ -612,7 +613,9 @@ export default async function MockExamPage({
                   : `These sample items mirror the domains in the timed ${config.shortTitle} mock. Correct answers and explanations unlock inside the practice session.`
             }
             pinnedQuestionIds={
-              isFrExamenCiviqueMockSlug(config.slug) ? FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS : undefined
+              isFrExamenCiviqueMockSlug(config.slug)
+                ? FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS
+                : getPinnedSampleQuestionIds(config.slug)
             }
             questions={sampleQuestions}
             workedCount={
