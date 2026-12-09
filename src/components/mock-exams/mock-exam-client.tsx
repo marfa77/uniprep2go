@@ -49,6 +49,7 @@ import { MockReportPanel } from "./mock-report";
 import { MockResultUpsell, type PassPackCheckout } from "./mock-result-upsell";
 import { PostMockOfferBlock } from "./postmock-offer-block";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
+import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import type { MockCompanionCheckout } from "./mock-companion-decks-panel";
 import { MockRunner } from "./mock-runner";
@@ -829,7 +830,8 @@ export function MockExamClient({
         ? { ...linkedCheckout, checkoutUrl: linkedDeckOffer.checkoutUrl }
         : linkedCheckout;
 
-    const showPostmockOffer = Boolean(postmockOffer);
+    const activePostmockOffer = isActivePostmockOffer(postmockOffer) ? postmockOffer : null;
+    const showPostmockOffer = Boolean(activePostmockOffer);
     const resultExamPassCheckout =
       paywallEnabled && startDecision === "paywall" && !showPostmockOffer ? mockPassCheckoutUrl : null;
 
@@ -839,17 +841,19 @@ export function MockExamClient({
         scrollResetKey={mockFocusScrollKey}
       >
         <div className="space-y-6 px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:space-y-8 sm:px-6 sm:py-6">
-          {postmockOffer ? (
+          {activePostmockOffer ? (
             <PostMockOfferBlock
               attemptSeed={attemptSeed}
               deckSlug={config.linkedDeckSlug}
               mockSlug={config.slug}
-              offer={postmockOffer}
+              offer={activePostmockOffer}
               placement="results"
               prefilledEmail={postmockBuyerEmail}
             />
           ) : null}
           <MockResultUpsell
+            activePostmockOffer={activePostmockOffer}
+            attemptSeed={attemptSeed}
             deckCardCount={linkedDeckCardCount}
             deckPageUrl={report.linkedDeckUrl}
             deckSlug={config.linkedDeckSlug}
@@ -910,6 +914,8 @@ export function MockExamClient({
           {paywallOpen ? (
             <MockPassPaywallModal
               {...mockCheckoutLinks}
+              activePostmockOffer={activePostmockOffer}
+              attemptSeed={attemptSeed}
               bankCarouselHref={hasQuestionBank ? `/mock-exams/${config.slug}/cards` : null}
               bankTopicLine={report.repairPlan.map((item) => item.topicLabel).filter(Boolean).join(", ")}
               deckCardCount={linkedDeckCardCount}
