@@ -173,12 +173,17 @@ export function buildPostmockOfferRecord(input: {
   };
 }
 
+export type PostmockOfferAccessMode = "session" | "reclaim";
+
 export function assertPostmockOfferAccess(
   record: PostmockOfferRecord,
-  input: { visitorId?: string; attemptSeed?: string },
+  input: { visitorId?: string; attemptSeed?: string; accessMode?: PostmockOfferAccessMode },
 ): { ok: true } | { ok: false; reason: string } {
   if (!postmockOfferIsValid(record)) {
     return { ok: false, reason: "expired_or_used" };
+  }
+  if (input.accessMode === "reclaim") {
+    return { ok: true };
   }
   const visitorId = input.visitorId?.trim();
   if (visitorId && visitorId !== record.visitorId) {

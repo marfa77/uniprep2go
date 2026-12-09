@@ -34,16 +34,22 @@ export async function schedulePostmockOfferReminder(token: string, dueAtMs: numb
 }
 
 export async function unschedulePostmockOfferReminder(token: string): Promise<void> {
+  await claimPostmockOfferReminderFromQueue(token);
+}
+
+/** Returns true when this caller removed the token from the due queue (atomic claim). */
+export async function claimPostmockOfferReminderFromQueue(token: string): Promise<boolean> {
   const client = getRedisClient();
   if (client) {
     try {
-      await client.zrem(POSTMOCK_OFFER_REMINDER_ZSET_KEY, token);
+      const removed = await client.zrem(POSTMOCK_OFFER_REMINDER_ZSET_KEY, token);
+      return Number(removed) > 0;
     } catch (error) {
       console.error("[postmock-offer] reminder zrem failed", error);
+      if (process.env.NODE_ENV === "production") return false;
     }
-    return;
   }
-  memoryDue().delete(token);
+  return memoryDue().delete(token);
 }
 
 export async function listPostmockOfferReminderDueTokens(nowMs: number): Promise<string[]> {

@@ -21,6 +21,7 @@ export async function POST(
     token,
     visitorId: body.visitorId,
     attemptSeed: body.attemptSeed,
+    accessMode: body.accessMode,
     email: body.email,
     attribution: body.attribution,
   });

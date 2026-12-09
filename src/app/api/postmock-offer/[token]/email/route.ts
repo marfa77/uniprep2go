@@ -17,6 +17,7 @@ export async function POST(
     email: body.email,
     visitorId: body.visitorId,
     attemptSeed: body.attemptSeed,
+    accessMode: body.accessMode,
   });
   if (!result.ok) {
     return Response.json({ ok: false, message: result.message }, { status: result.status });

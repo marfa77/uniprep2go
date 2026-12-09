@@ -6,6 +6,7 @@ import {
   writePostmockOffer,
 } from "./store";
 import { resetPostmockOfferReminderMemoryForTests } from "./reminder-queue";
+import { resetPostmockOfferReminderClaimMemoryForTests } from "./reminder-claim";
 import { resetPostmockOfferEmailIndexMemoryForTests } from "./email-index";
 import { resetPostmockOfferSuppressionMemoryForTests, suppressPostmockOfferEmailsForAddress } from "./email-suppression";
 import { postmockOfferReminderEligible } from "./reminder-eligibility";
@@ -21,6 +22,7 @@ import { sendPostmockOfferReminderEmail } from "./email";
 function resetAllPostmockOfferTestState() {
   resetPostmockOfferMemoryForTests();
   resetPostmockOfferReminderMemoryForTests();
+  resetPostmockOfferReminderClaimMemoryForTests();
   resetPostmockOfferEmailIndexMemoryForTests();
   resetPostmockOfferSuppressionMemoryForTests();
 }
@@ -89,6 +91,30 @@ describe("processPostmockOfferReminders", () => {
 
     const second = await processPostmockOfferReminders(now);
     expect(second.sent).toBe(0);
+    expect(sendPostmockOfferReminderEmail).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends at most once when two cron runs overlap", async () => {
+    const created = new Date("2026-12-09T12:00:00.000Z");
+    const record = buildPostmockOfferRecord({
+      visitorId: "v",
+      attemptSeed: "s",
+      examSlug: "cfa-level-1-readiness-check",
+      deckSlug: "cfa-level-1-anki-deck",
+      heading: "h",
+      body: "b",
+      hasDeck: true,
+      now: created,
+    });
+    await writePostmockOffer(record);
+    await markPostmockOfferEmailSent(record.token, "buyer@example.com");
+
+    const now = Date.parse(record.expiresAt) - 2 * 60 * 60 * 1000;
+    const [a, b] = await Promise.all([
+      processPostmockOfferReminders(now),
+      processPostmockOfferReminders(now),
+    ]);
+    expect(a.sent + b.sent).toBe(1);
     expect(sendPostmockOfferReminderEmail).toHaveBeenCalledTimes(1);
   });
 

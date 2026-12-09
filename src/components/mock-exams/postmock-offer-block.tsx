@@ -82,7 +82,10 @@ export function PostMockOfferBlock({
     setCheckoutBusy(true);
     setCheckoutError(null);
     try {
-      const url = await postPostmockOfferCheckout(offer.token, { attemptSeed });
+      const url = await postPostmockOfferCheckout(offer.token, {
+        attemptSeed,
+        reclaim: placement === "reclaim",
+      });
       window.location.assign(url);
     } catch (cause) {
       console.error("[postmock-offer] checkout failed", cause);
@@ -97,7 +100,10 @@ export function PostMockOfferBlock({
     setEmailBusy(true);
     setEmailError(null);
     try {
-      await postPostmockOfferEmail(offer.token, email, attemptSeed);
+      await postPostmockOfferEmail(offer.token, email, {
+        attemptSeed,
+        reclaim: placement === "reclaim",
+      });
       setEmailSent(true);
       trackMockEvent({
         name: "postmock_offer_email_sent",

@@ -31,6 +31,9 @@ describe("postmock offer store", () => {
     expect(postmockOfferIsValid(loaded)).toBe(true);
     expect(assertPostmockOfferAccess(loaded!, { visitorId: "vis_test" }).ok).toBe(true);
     expect(assertPostmockOfferAccess(loaded!, { visitorId: "other" }).ok).toBe(false);
+    expect(
+      assertPostmockOfferAccess(loaded!, { visitorId: "other", accessMode: "reclaim" }).ok,
+    ).toBe(true);
 
     await markPostmockOfferUsed(record.token);
     const used = await readPostmockOffer(record.token);

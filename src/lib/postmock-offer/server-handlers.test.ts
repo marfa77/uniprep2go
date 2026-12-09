@@ -4,6 +4,10 @@ import {
   resetPostmockOfferMemoryForTests,
   writePostmockOffer,
 } from "./store";
+import {
+  resetPostmockOfferSuppressionMemoryForTests,
+  suppressPostmockOfferEmailsForAddress,
+} from "./email-suppression";
 import { emailPostmockOffer, startPostmockOfferCheckout } from "./server-handlers";
 import { POSTMOCK_OFFER_COPY } from "./copy";
 
@@ -36,6 +40,7 @@ import { sendPostmockOfferEmail } from "./email";
 describe("postmock offer server handlers", () => {
   afterEach(() => {
     resetPostmockOfferMemoryForTests();
+    resetPostmockOfferSuppressionMemoryForTests();
     createSession.mockClear();
   });
 
@@ -55,10 +60,39 @@ describe("postmock offer server handlers", () => {
       request: new Request("https://uniprep2go.study/api/postmock-offer/x/checkout"),
       token: record.token,
       visitorId: "vis_other",
+      accessMode: "session",
       attribution: undefined,
     });
     expect(result.ok).toBe(false);
     expect(createSession).not.toHaveBeenCalled();
+  });
+
+  it("allows reclaim checkout with a different or missing visitorId", async () => {
+    const record = buildPostmockOfferRecord({
+      visitorId: "vis_owner",
+      attemptSeed: "seed_a",
+      examSlug: "cfa-level-1-readiness-check",
+      deckSlug: "cfa-level-1-anki-deck",
+      heading: POSTMOCK_OFFER_COPY.passedHeading,
+      body: "body",
+      hasDeck: true,
+    });
+    await writePostmockOffer(record);
+
+    const result = await startPostmockOfferCheckout({
+      request: new Request("https://uniprep2go.study/api/postmock-offer/x/checkout"),
+      token: record.token,
+      visitorId: "vis_other_device",
+      accessMode: "reclaim",
+      attribution: undefined,
+    });
+    expect(result.ok).toBe(true);
+    expect(createSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        examSlug: record.examSlug,
+        postmockOfferToken: record.token,
+      }),
+    );
   });
 
   it("starts exam_pass checkout with offer token for the owner", async () => {
@@ -111,6 +145,30 @@ describe("postmock offer server handlers", () => {
     });
     expect(result.ok).toBe(false);
     expect(result.status).toBe(429);
+    expect(sendPostmockOfferEmail).not.toHaveBeenCalled();
+  });
+
+  it("blocks email me when the address is suppressed", async () => {
+    const record = buildPostmockOfferRecord({
+      visitorId: "vis_owner",
+      attemptSeed: "seed_a",
+      examSlug: "cfa-level-1-readiness-check",
+      deckSlug: "cfa-level-1-anki-deck",
+      heading: "h",
+      body: "b",
+      hasDeck: true,
+    });
+    await writePostmockOffer(record);
+    await suppressPostmockOfferEmailsForAddress("buyer@example.com");
+
+    const result = await emailPostmockOffer({
+      request: new Request("https://uniprep2go.study"),
+      token: record.token,
+      email: "buyer@example.com",
+      visitorId: "vis_owner",
+    });
+    expect(result.ok).toBe(false);
+    expect(result.status).toBe(403);
     expect(sendPostmockOfferEmail).not.toHaveBeenCalled();
   });
 });

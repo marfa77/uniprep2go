@@ -12,6 +12,8 @@ import {
 } from "./store";
 import { sendPostmockOfferEmail } from "./email";
 import { isPostmockOfferConfigured } from "./config";
+import { isPostmockOfferEmailSuppressed } from "./email-suppression";
+import type { PostmockOfferAccessMode } from "./store";
 
 export async function loadValidPostmockOffer(token: string) {
   if (!isPostmockOfferConfigured()) return null;
@@ -19,13 +21,18 @@ export async function loadValidPostmockOffer(token: string) {
   return postmockOfferIsValid(record) ? record : null;
 }
 
-type OfferAccessInput = { visitorId?: string; attemptSeed?: string };
+type OfferAccessInput = {
+  visitorId?: string;
+  attemptSeed?: string;
+  accessMode?: PostmockOfferAccessMode;
+};
 
 export async function startPostmockOfferCheckout(input: {
   request: Request;
   token: string;
   visitorId?: string;
   attemptSeed?: string;
+  accessMode?: PostmockOfferAccessMode;
   email?: string;
   attribution?: AttributionFields & { visitorId?: string };
 }) {
@@ -37,7 +44,11 @@ export async function startPostmockOfferCheckout(input: {
   if (!record || !postmockOfferIsValid(record)) {
     return { ok: false as const, status: 400, message: "This offer is no longer available." };
   }
-  const access = assertPostmockOfferAccess(record, input);
+  const access = assertPostmockOfferAccess(record, {
+    visitorId: input.visitorId,
+    attemptSeed: input.attemptSeed,
+    accessMode: input.accessMode,
+  });
   if (!access.ok) {
     return { ok: false as const, status: 400, message: "This offer is no longer available." };
   }
@@ -83,9 +94,20 @@ export async function emailPostmockOffer(input: {
   if (!record || !postmockOfferIsValid(record)) {
     return { ok: false as const, status: 400, message: "This offer is no longer available." };
   }
-  const access = assertPostmockOfferAccess(record, input);
+  const access = assertPostmockOfferAccess(record, {
+    visitorId: input.visitorId,
+    attemptSeed: input.attemptSeed,
+    accessMode: input.accessMode,
+  });
   if (!access.ok) {
     return { ok: false as const, status: 400, message: "This offer is no longer available." };
+  }
+  if (await isPostmockOfferEmailSuppressed(normalized)) {
+    return {
+      ok: false as const,
+      status: 403,
+      message: "Offer emails are turned off for this address.",
+    };
   }
   if (record.emailSentAt) {
     return { ok: false as const, status: 429, message: "We already sent this offer to your email." };
@@ -111,9 +133,12 @@ export function parsePostmockOfferBody(body: unknown): OfferAccessInput & {
   const visitorId = typeof raw.visitorId === "string" ? raw.visitorId.trim() : undefined;
   const attemptSeed = typeof raw.attemptSeed === "string" ? raw.attemptSeed.trim() : undefined;
   const email = typeof raw.email === "string" ? raw.email.trim() : undefined;
+  const accessMode: PostmockOfferAccessMode | undefined =
+    raw.accessMode === "reclaim" || raw.reclaim === true ? "reclaim" : undefined;
   return {
     visitorId,
     attemptSeed,
+    accessMode,
     email,
     attribution: pickAttributionPayload({ ...raw, visitorId }),
   };
