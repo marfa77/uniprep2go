@@ -1,5 +1,3 @@
-import "server-only";
-
 import sieFullMockBank from "@/data/mock-exams/sie-full-mock.json";
 import cfaLevel1ReadinessBank from "@/data/mock-exams/cfa-level-1-readiness-check.json";
 import frmPart1ReadinessBank from "@/data/mock-exams/frm-part-1-readiness-check.json";
