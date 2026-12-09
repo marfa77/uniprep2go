@@ -70,14 +70,31 @@ function parseOfficialPassPercent(passingScore: string | undefined): number | un
   return undefined;
 }
 
+/**
+ * Fact strings often append our own mock's numbers ("Set by the state; UniPrep
+ * diagnostic is 75 minutes"). Parse only the official part before any UniPrep
+ * mention, and skip fields that say there is no national form, so pages do not
+ * claim "Matches the official format" from our own numbers.
+ */
+const NO_NATIONAL_FORM_RE = /\bno (single )?national\b|\bset by (the|each) state\b|\bvaries by state\b/i;
+
+function officialOnly(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const cut = value.search(/uniprep/i);
+  const official = cut >= 0 ? value.slice(0, cut) : value;
+  if (NO_NATIONAL_FORM_RE.test(official)) return undefined;
+  return official.trim() || undefined;
+}
+
 export function officialSpecsFromExamFacts(
   facts: ExamFactsFields | null | undefined,
 ): OfficialFormatSpecs | null {
   if (!facts) return null;
   const questionCount =
-    parseFirstInteger(facts.scored_count) ?? parseFirstInteger(facts.question_count);
-  const durationMinutes = parseOfficialDurationMinutes(facts.time_limit);
-  const passPercent = parseOfficialPassPercent(facts.passing_score);
+    parseFirstInteger(officialOnly(facts.scored_count)) ??
+    parseFirstInteger(officialOnly(facts.question_count));
+  const durationMinutes = parseOfficialDurationMinutes(officialOnly(facts.time_limit));
+  const passPercent = parseOfficialPassPercent(officialOnly(facts.passing_score));
   if (!questionCount && !durationMinutes && passPercent === undefined) return null;
   const sourceHint = facts.administered_by?.trim() || facts.exam_name?.trim() || "official source";
   return { questionCount, durationMinutes, passPercent, sourceHint };

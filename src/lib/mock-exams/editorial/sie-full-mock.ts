@@ -43,7 +43,7 @@ export const sieFullMockEditorial: MockEditorialBundle = {
   faqs: [
     {
       question: "Is there a free FINRA SIE practice test?",
-      answer: `Yes. FINRA publishes a free 75-question untimed practice test. On UniPrep2Go, start with **25 questions free, no signup**, then the full **75-question / 105-minute** mock on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
+      answer: `Yes. FINRA publishes a free 75-question untimed practice test. On UniPrep2Go, start with 25 questions free, no signup, then the full 75-question / 105-minute mock on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
     },
     {
       question: "How much does the SIE cost and how long is it valid?",
