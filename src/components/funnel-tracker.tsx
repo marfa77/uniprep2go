@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import type { FunnelEventName } from "@/lib/analytics";
+import { trackClarityMockCheckoutClickFromSource } from "@/lib/clarity-mock";
 import {
   FUNNEL_EXCLUDE_QUERY,
   FUNNEL_EXCLUDE_STORAGE_KEY,
@@ -216,6 +217,7 @@ export function TrackedCheckoutLink({
         onActivate={() => {
           trackFunnelEvent({ name: "checkout_intent", deckSlug, source });
           trackFunnelEvent({ name: "checkout_click", deckSlug, source, destinationUrl: href });
+          trackClarityMockCheckoutClickFromSource(source);
         }}
       >
         {children}
@@ -229,6 +231,7 @@ export function TrackedCheckoutLink({
       onClick={() => {
         trackFunnelEvent({ name: "checkout_intent", deckSlug, source });
         trackFunnelEvent({ name: "checkout_click", deckSlug, source, destinationUrl: href });
+        trackClarityMockCheckoutClickFromSource(source);
       }}
       rel="noopener noreferrer"
       target="_blank"

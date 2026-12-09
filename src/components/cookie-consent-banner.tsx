@@ -1,26 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
-import {
-  readCookieConsent,
-  subscribeToCookieConsent,
-  writeCookieConsent,
-} from "@/lib/cookie-consent";
+import { useLayoutEffect, useRef } from "react";
+import { useAnalyticsConsentState } from "@/lib/use-analytics-consent-state";
+import { writeCookieConsent } from "@/lib/cookie-consent";
 import { btnPrimarySm, btnSecondarySm } from "@/lib/ui-button-classes";
 
 const COOKIE_OFFSET_VAR = "--cookie-banner-offset";
 
 export function CookieConsentBanner() {
   const bannerRef = useRef<HTMLDivElement>(null);
-  const consent = useSyncExternalStore(
-    subscribeToCookieConsent,
-    readCookieConsent,
-    () => null,
-  );
+  const { bannerOpen } = useAnalyticsConsentState();
 
   useLayoutEffect(() => {
-    if (consent !== null) {
+    if (!bannerOpen) {
       document.documentElement.style.removeProperty(COOKIE_OFFSET_VAR);
       return;
     }
@@ -47,9 +40,9 @@ export function CookieConsentBanner() {
       window.removeEventListener("resize", updateOffset);
       document.documentElement.style.removeProperty(COOKIE_OFFSET_VAR);
     };
-  }, [consent]);
+  }, [bannerOpen]);
 
-  if (consent !== null) {
+  if (!bannerOpen) {
     return null;
   }
 
@@ -71,8 +64,8 @@ export function CookieConsentBanner() {
           </p>
           <p className="hidden sm:block [html[data-mock-session]_&]:hidden">
             We use strictly necessary local storage for your cookie choice. Optional Google
-            Analytics and Ahrefs Analytics load only when you accept. Basic first-party page metrics
-            run without cookies. See our{" "}
+            Analytics, Ahrefs Analytics, and Microsoft Clarity session recording load only when you
+            accept. Basic first-party page metrics run without cookies. See our{" "}
             <Link className="underline decoration-[#18140f]/30 underline-offset-4" href="/cookies">
               Cookie Policy
             </Link>{" "}

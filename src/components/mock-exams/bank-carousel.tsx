@@ -21,6 +21,7 @@ import type { PublicCarouselCard } from "@/lib/mock-exams/bank-carousel";
 import { isFormulaTable, FormulaContent } from "@/lib/mock-exams/formula-content";
 import { formulaBelongsOnFront } from "@/lib/mock-exams/formula-placement";
 import { readBankWindow, writeBankWindow } from "./bank-window-cache";
+import { trackClarityMockCheckoutClickFromSource } from "@/lib/clarity-mock";
 import { trackMockEvent } from "./mock-analytics";
 import { TypesetFormula } from "./typeset-formula";
 import { safeLocalGet, safeLocalSet, safeParseJson } from "@/lib/safe-storage";
@@ -205,15 +206,17 @@ export function BankPassWall({
         access={accessUi}
         checkoutPath={checkoutHref}
         className={`${navyBtn} mt-6 w-full`}
-        onActivate={() =>
+        onActivate={() => {
+          const source = `mock:${examSlug}:bank-pass:checkout`;
           trackMockEvent({
             name: "bank_pass_checkout_click",
             deckSlug,
             mockSlug: examSlug,
-            source: `mock:${examSlug}:bank-pass:checkout`,
+            source,
             destinationUrl: checkoutHref,
-          })
-        }
+          });
+          trackClarityMockCheckoutClickFromSource(source);
+        }}
       />
       <p className="mt-3 text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
       <div className="mt-4">

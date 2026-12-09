@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { trackClarityMockFunnelEvent } from "@/lib/clarity-mock";
 import { trackMockEvent } from "./mock-analytics";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { postPostmockOfferCheckout, postPostmockOfferEmail } from "@/lib/postmock-offer/client";
@@ -47,6 +48,8 @@ export function PostMockOfferBlock({
   const [emailError, setEmailError] = useState<string | null>(null);
   const [emailSent, setEmailSent] = useState(Boolean(offer.emailSent));
   const [emailOpen, setEmailOpen] = useState(Boolean(prefilledEmail?.trim()));
+  const sectionRef = useRef<HTMLElement>(null);
+  const offerShownTracked = useRef(false);
 
   const msLeft = useMemo(() => Date.parse(offer.expiresAt) - now, [offer.expiresAt, now]);
   const expired = msLeft <= 0;
@@ -71,6 +74,25 @@ export function PostMockOfferBlock({
     });
   }, [deckSlug, mockSlug, placement]);
 
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || offerShownTracked.current) {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting || offerShownTracked.current) {
+          return;
+        }
+        offerShownTracked.current = true;
+        trackClarityMockFunnelEvent("offer_shown");
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   async function onCheckout() {
     if (checkoutBusy || expired) return;
     trackMockEvent({
@@ -79,6 +101,7 @@ export function PostMockOfferBlock({
       mockSlug,
       source: `postmock_offer:${mockSlug}:${placement}:checkout`,
     });
+    trackClarityMockFunnelEvent("offer_click");
     setCheckoutBusy(true);
     setCheckoutError(null);
     try {
@@ -97,6 +120,7 @@ export function PostMockOfferBlock({
   async function onSendEmail(event: React.FormEvent) {
     event.preventDefault();
     if (emailBusy || expired || emailSent) return;
+    trackClarityMockFunnelEvent("offer_email_requested");
     setEmailBusy(true);
     setEmailError(null);
     try {
@@ -123,6 +147,7 @@ export function PostMockOfferBlock({
 
   return (
     <section
+      ref={sectionRef}
       aria-label="24-hour Exam Pass offer"
       className="rounded-2xl border-2 border-[#b5451b] bg-[#fff8f3] p-5 shadow-[0_8px_30px_rgba(181,69,27,0.12)] sm:rounded-3xl sm:p-7"
     >
