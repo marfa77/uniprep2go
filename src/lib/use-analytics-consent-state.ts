@@ -6,7 +6,7 @@ import {
   readBrowserPrivacyOptOut,
   shouldShowCookieConsentBanner,
 } from "@/lib/analytics-consent";
-import { readConsentRegionFromDom } from "@/lib/consent-region-client";
+import { useConsentRegionMode } from "@/components/consent-region-provider";
 import {
   readCookieConsent,
   subscribeToCookieConsent,
@@ -20,7 +20,7 @@ export function useAnalyticsConsentState() {
     (): CookieConsentValue | null => null,
   );
   const [privacyOptOut, setPrivacyOptOut] = useState(false);
-  const region = readConsentRegionFromDom();
+  const region = useConsentRegionMode();
 
   useEffect(() => {
     setPrivacyOptOut(readBrowserPrivacyOptOut());
