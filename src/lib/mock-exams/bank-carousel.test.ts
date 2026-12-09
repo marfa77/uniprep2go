@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buildFreeCardIds, buildPaidOrder, carouselWindow, issueFreeIds, revealAccess, type CarouselQuestion, type CarouselTopic } from "./bank-carousel";
+import {
+  buildFreeCardIds,
+  buildPaidOrder,
+  carouselWindow,
+  freeIdsNeedPersist,
+  issueFreeIds,
+  revealAccess,
+  type CarouselQuestion,
+  type CarouselTopic,
+} from "./bank-carousel";
 import { BANK_PASS_CHECKOUT_URL, BANK_PASS_PRODUCT_ID, FREE_CAROUSEL_CARDS, bankPassProductId, isBankPaywallEnabled } from "./bank-pass";
 
 function question(id: string, topicId: string): CarouselQuestion {
@@ -85,6 +94,41 @@ describe("bank carousel free set", () => {
     const again = issueFreeIds(first, { questions: bank(), topics, topicIds: ["fra", "econ"] });
     expect(again).toEqual(first);
     expect(again.slice(0, 3)).toEqual(["e1", "e2", "e3"]);
+    expect(freeIdsNeedPersist(first, again, bank())).toBe(false);
+  });
+
+  it("re-issues a full free set when every frozen id is stale after a bank rewrite", () => {
+    const stale = buildFreeCardIds({ questions: bank(), topics, topicIds: ["ethics"] });
+    const rewritten = bank().map((item, index) => question(`new-${index}`, item.topicId));
+    const issued = issueFreeIds(stale, { questions: rewritten, topics, topicIds: ["ethics"] });
+    expect(issued).toHaveLength(FREE_CAROUSEL_CARDS);
+    expect(issued.every((id) => id.startsWith("new-"))).toBe(true);
+    expect(freeIdsNeedPersist(stale, issued, rewritten)).toBe(true);
+    const window = carouselWindow({
+      questions: rewritten,
+      topics,
+      freeIds: issued,
+      unlocked: false,
+      paywallEnabled: true,
+      offset: 0,
+      limit: 20,
+    });
+    expect(window.orderSize).toBe(FREE_CAROUSEL_CARDS);
+    expect(window.cards).toHaveLength(FREE_CAROUSEL_CARDS);
+  });
+
+  it("tops up a frozen set when only some ids still exist in the bank", () => {
+    const frozen = ["e1", "e2", "e3", "q1", "q2", "q3", "c1", "c2", "c3"];
+    const rewritten = [
+      question("e1", "ethics"),
+      question("e2", "ethics"),
+      ...bank().filter((item) => !["e1", "e2"].includes(item.id)).map((item) => question(`v2-${item.id}`, item.topicId)),
+    ];
+    const issued = issueFreeIds(frozen, { questions: rewritten, topics, topicIds: ["ethics"] });
+    expect(issued).toHaveLength(FREE_CAROUSEL_CARDS);
+    expect(issued.slice(0, 2)).toEqual(["e1", "e2"]);
+    expect(issued.every((id) => rewritten.some((item) => item.id === id))).toBe(true);
+    expect(freeIdsNeedPersist(frozen, issued, rewritten)).toBe(true);
   });
 
   it("opens the whole bank when it is shorter than the free window", () => {

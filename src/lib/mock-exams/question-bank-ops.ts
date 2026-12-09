@@ -1,13 +1,34 @@
 import { unstable_cache } from "next/cache";
-import { getQuestionBank, isMockExamRunnableFromQuestions } from "./question-bank";
+import {
+  logLiveQuestionBankFailure,
+  type LiveQuestionBankFailureReason,
+} from "./mock-bank-availability";
+import { isMockExamRunnableFromQuestions } from "./question-bank-validation";
+import {
+  filterServeableMockQuestions,
+  hasServeableMockBank,
+  serveableBankStats,
+} from "./serveable-mock-questions";
 import type { MockQuestion } from "./types";
 
-const CACHE_TTL_MS = 5 * 60 * 1000;
+/** ISR / fetch revalidate for ops RPC reads (seconds). */
+export const OPS_LIVE_BANK_REVALIDATE_SEC = 300;
+
+export const OPS_LIVE_BANK_TAG = "ops-live-bank";
+
+export function opsLiveBankSlugTag(examSlug: string) {
+  return `ops-live-bank:${examSlug}`;
+}
+
+const CACHE_TTL_MS = 60 * 1000;
 const cache = new Map<string, { expiresAt: number; questions: MockQuestion[] }>();
 const liveCache = new Map<string, { expiresAt: number; questions: MockQuestion[] }>();
 
+export type LiveQuestionBankResult =
+  | { ok: true; questions: MockQuestion[] }
+  | { ok: false; reason: LiveQuestionBankFailureReason; detail?: string };
+
 function opsConfig() {
-  // Production: Vercel sensitive PREP2GO_SUPABASE_URL + PREP2GO_SUPABASE_SERVICE_ROLE_KEY.
   const url = process.env.PREP2GO_SUPABASE_URL || process.env.SUPABASE_URL;
   const key =
     process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -49,8 +70,7 @@ async function fetchOpsQuestions(examSlug: string, rpc: string): Promise<MockQue
       "X-Bank-Revision": "20261022",
     },
     body: JSON.stringify({ p_slug: examSlug }),
-    // Allow ISR of mock landings — no-store here forced every /mock-exams/* to Cache-Control: no-store.
-    next: { revalidate: 3600 },
+    next: { revalidate: OPS_LIVE_BANK_REVALIDATE_SEC },
   });
   const text = await response.text();
   if (!response.ok) {
@@ -84,41 +104,80 @@ export async function getQuestionBankFromOps(examSlug: string): Promise<MockQues
 }
 
 async function readLiveOpsBank(examSlug: string): Promise<MockQuestion[]> {
-  try {
-    return await fetchLiveQuestionBankFromOps(examSlug);
-  } catch {
-    return [];
+  const questions = await fetchLiveQuestionBankFromOps(examSlug);
+  return questions;
+}
+
+async function readCachedLiveOpsBank(examSlug: string): Promise<MockQuestion[]> {
+  return unstable_cache(
+    async () => readLiveOpsBank(examSlug),
+    ["live-mock-bank-v2", "v2", examSlug],
+    {
+      revalidate: OPS_LIVE_BANK_REVALIDATE_SEC,
+      tags: [OPS_LIVE_BANK_TAG, opsLiveBankSlugTag(examSlug)],
+    },
+  )();
+}
+
+function finalizeLiveQuestions(examSlug: string, raw: MockQuestion[]): LiveQuestionBankResult {
+  if (raw.length === 0) {
+    return { ok: false, reason: "not_ready" };
   }
+  const serveable = filterServeableMockQuestions(raw);
+  const stats = serveableBankStats(examSlug, raw);
+  if (!stats?.canFillFree) {
+    return {
+      ok: false,
+      reason: "insufficient_serveable",
+      detail: stats
+        ? `clean=${stats.cleanCount}, need free>=${stats.freeRequired}`
+        : "unknown slug",
+    };
+  }
+  if (!isMockExamRunnableFromQuestions(examSlug, serveable)) {
+    return { ok: false, reason: "not_runnable" };
+  }
+  if (!hasServeableMockBank(examSlug, serveable)) {
+    return { ok: false, reason: "insufficient_serveable" };
+  }
+  return { ok: true, questions: serveable };
+}
+
+/** Supabase-only live bank — no git JSON fallback. */
+export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuestionBankResult> {
+  let raw: MockQuestion[] = [];
+  try {
+    try {
+      raw = await readCachedLiveOpsBank(examSlug);
+    } catch {
+      raw = await readLiveOpsBank(examSlug);
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (/PREP2GO_SUPABASE|SUPABASE_SERVICE_ROLE/.test(message)) {
+      return { ok: false, reason: "missing_credentials", detail: message };
+    }
+    return { ok: false, reason: "rpc_error", detail: message };
+  }
+
+  const result = finalizeLiveQuestions(examSlug, raw);
+  if (!result.ok) {
+    logLiveQuestionBankFailure(examSlug, result.reason, result.detail);
+  }
+  return result;
 }
 
 /**
- * The cards and reveal routes are force-dynamic, which drops the fetch cache.
- * Without this, every Show answer re-downloads the whole bank from Supabase.
+ * Ready ops questions only; empty when Supabase bank is missing or not runnable.
+ * Prefer `loadLiveQuestionBank` when the caller needs a failure reason.
  */
-const readCachedLiveOpsBank = unstable_cache(readLiveOpsBank, ["live-mock-bank-v1"], {
-  revalidate: 3600,
-});
-
-/** Serve a ready ops bank; otherwise keep the git JSON runner. */
 export async function getLiveQuestionBank(examSlug: string): Promise<MockQuestion[]> {
   const hit = liveCache.get(examSlug);
   if (hit && hit.expiresAt > Date.now()) {
     return hit.questions;
   }
-  let questions: MockQuestion[] = [];
-  try {
-    questions = await readCachedLiveOpsBank(examSlug);
-  } catch {
-    questions = await readLiveOpsBank(examSlug);
-  }
-  if (questions.length === 0) {
-    questions = getQuestionBank(examSlug);
-  } else if (!isMockExamRunnableFromQuestions(examSlug, questions)) {
-    const gitQuestions = getQuestionBank(examSlug);
-    if (isMockExamRunnableFromQuestions(examSlug, gitQuestions)) {
-      questions = gitQuestions;
-    }
-  }
+  const result = await loadLiveQuestionBank(examSlug);
+  const questions = result.ok ? result.questions : [];
   liveCache.set(examSlug, { expiresAt: Date.now() + CACHE_TTL_MS, questions });
   return questions;
 }

@@ -1106,8 +1106,8 @@ export function MockExamClient({
           ) : cta?.interestCaptureEnabled ? (
             <MockInterestCta compact config={config} cta={cta} />
           ) : (
-            <p className="text-sm font-medium text-[#5f5749]">
-              Question bank loading — check back soon
+            <p className="text-sm font-medium text-[#5f5749]" role="status">
+              This practice test is temporarily unavailable.
             </p>
           )}
         </div>
