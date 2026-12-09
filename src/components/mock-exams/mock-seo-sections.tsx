@@ -5,7 +5,7 @@ import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { buildMockExamFaqs, buildMockSeoPageCopy } from "@/lib/mock-exams/seo";
 import { mockFunnelNoticeForLinkedDeck } from "@/lib/mock-exams/pricing";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
-import { SimpleMarkdownBlock } from "@/lib/simple-markdown";
+import { SimpleMarkdownBlock, renderInlineMarkdown } from "@/lib/simple-markdown";
 
 type MockSeoSectionsProps = {
   config: MockExamConfig;
@@ -87,7 +87,7 @@ export function MockExamHowToPrepareSection({ config }: { config: MockExamConfig
   return (
     <section className="mt-10" id="how-to-prepare">
       <h2 className="text-2xl font-semibold tracking-tight">How to prepare</h2>
-      <p className="mt-4 text-base leading-8 text-[#4f493e]">{copy.howToPrepare}</p>
+      <p className="mt-4 text-base leading-8 text-[#4f493e]">{renderInlineMarkdown(copy.howToPrepare)}</p>
       {official.verifyAtUrl ? (
         <p className="mt-3 text-sm leading-7 text-[#5f5749]">
           Confirm current fees, eligibility, and scheduling with{" "}
@@ -212,7 +212,7 @@ export function MockExamFaqSection({
       {faqs.map((faq) => (
         <div key={faq.question}>
           <dt className="font-semibold text-[#18140f]">{faq.question}</dt>
-          <dd className="mt-2 text-sm leading-7 text-[#4f493e]">{faq.answer}</dd>
+          <dd className="mt-2 text-sm leading-7 text-[#4f493e]">{renderInlineMarkdown(faq.answer)}</dd>
         </div>
       ))}
     </dl>
@@ -237,7 +237,7 @@ export function MockExamFeaturedFaqSection({
         {faqs.map((faq) => (
           <article key={faq.question}>
             <h3 className="text-lg font-semibold text-[#18140f]">{faq.question}</h3>
-            <p className="mt-2 text-sm leading-7 text-[#4f493e]">{faq.answer}</p>
+            <p className="mt-2 text-sm leading-7 text-[#4f493e]">{renderInlineMarkdown(faq.answer)}</p>
           </article>
         ))}
       </div>

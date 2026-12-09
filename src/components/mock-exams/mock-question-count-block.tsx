@@ -1,5 +1,6 @@
 import { getMockQuestionCountAeo } from "@/lib/mock-exams/mock-question-count-aeo";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
+import { renderInlineMarkdown } from "@/lib/simple-markdown";
 
 export function MockQuestionCountBlock({ config }: { config: MockExamConfig }) {
   const block = getMockQuestionCountAeo(config);
@@ -12,7 +13,7 @@ export function MockQuestionCountBlock({ config }: { config: MockExamConfig }) {
       </h2>
       <div className="mt-4 text-base leading-8 text-[#4f493e]">
         <p>
-          <span className="font-semibold text-[#18140f]">{block.faq.question}</span> {block.faq.answer}
+          <span className="font-semibold text-[#18140f]">{block.faq.question}</span> {renderInlineMarkdown(block.faq.answer)}
         </p>
       </div>
     </section>
