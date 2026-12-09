@@ -159,7 +159,8 @@ export function buildStripeCheckoutSessionParams(input: {
     success_url: `${origin}/checkout/complete?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}${cancelPath}`,
     ...(postmockCouponId
-      ? { discounts: [{ coupon: postmockCouponId }], allow_promotion_codes: false }
+      ? // Stripe rejects allow_promotion_codes together with discounts (even false).
+        { discounts: [{ coupon: postmockCouponId }] }
       : { allow_promotion_codes: true }),
     customer_email: input.customerEmail,
     metadata,

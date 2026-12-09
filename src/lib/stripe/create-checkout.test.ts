@@ -123,7 +123,7 @@ describe("normalizeCheckoutReturnPath", () => {
       postmockOfferToken: "offer_token_abc",
     });
     expect(params.discounts).toEqual([{ coupon: "coupon_postmock_test" }]);
-    expect(params.allow_promotion_codes).toBe(false);
+    expect(params).not.toHaveProperty("allow_promotion_codes");
     expect(params.metadata?.postmock_offer_token).toBe("offer_token_abc");
     delete process.env.STRIPE_POSTMOCK_COUPON_ID;
   });
