@@ -6,8 +6,8 @@ import { citizenshipMockExamConfigs } from "./citizenship-configs";
 import { wave3MockExamConfigs } from "./wave3-configs";
 import { wave4MockExamConfigs } from "./wave4-configs";
 
-const financeDisclaimer =
-  "This is an independent readiness diagnostic. It is not official FINRA, CFA Institute, or GARP exam material and does not guarantee an exam result.";
+const financeDisclaimer = (examBody: string) =>
+  `This is an independent readiness diagnostic. It is not official ${examBody} exam material and does not guarantee an exam result.`;
 
 const servSafeDisclaimer =
   "This is an independent readiness diagnostic. It is not official ServSafe or National Restaurant Association exam material and does not guarantee an exam result.";
@@ -112,7 +112,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     ],
     officialSourceNote:
       "Official SIE: 80 items (75 scored + 5 unscored pretest), 105 minutes, passing score 70 on FINRA's equated scale. This 75-question diagnostic mirrors the scored portion with a UniPrep2Go readiness target of 70%. Each attempt draws 75 questions in FINRA's section mix (12 / 33 / 23 / 7) from a 250-question original bank, so Exam Pass retakes see new questions.",
-    disclaimer: financeDisclaimer,
+    disclaimer: financeDisclaimer("FINRA"),
     description:
       "A timed 75-question SIE diagnostic drawn from a 250-question bank, with topic-weighted scoring, full question review, and a readiness verdict aligned to the official outline.",
     examBody: "FINRA",
@@ -169,7 +169,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     ],
     officialSourceNote:
       "Topic-weighted 25-question diagnostic sampled from the same 250-question FINRA SIE outline bank as the full 75-question mock. Not a full-length exam simulation.",
-    disclaimer: financeDisclaimer,
+    disclaimer: financeDisclaimer("FINRA"),
     description:
       "A free 25-question SIE diagnostic (about 35 minutes) with topic-weighted scoring and a pass/no-pass readiness verdict — same 250-question outline bank as the full mock, built for candidates who want a fast gap check first.",
     examBody: "FINRA",
@@ -210,7 +210,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     ],
     officialSourceNote:
       "Each attempt draws 60 questions on the 2027 CFA Level I topic weights read on cfainstitute.org on 23 November 2026: Ethical and Professional Standards 7 (10–15%), Quantitative Methods 8 (11–14%), Economics 5 (6–9%), Financial Statement Analysis 7 (11–14%), Corporate Finance 4 (6–9%), Equities 7 (11–14%), Fixed Income 7 (11–14%), Derivatives and Risk Management 4 (6–9%), Alternative Investments 5 (6–9%), Portfolio Construction 6 (8–12%). The 300-item bank is distributed across those ten topics (Ethics 50, Quantitative Methods 25, Economics 25, Financial Statement Analysis 35, Corporate Finance 20, Equities 35, Fixed Income 35, Derivatives and Risk Management 20, Alternative Investments 25, and Portfolio Construction 30), so retakes are not the same 60 stems shuffled. Official exam: 180 three-option multiple-choice questions in two 135-minute sessions (4.5 hours); CFA Institute sets the minimum passing score (MPS) after each administration and does not publish a fixed percentage. Our items use four options at the same 90-second pace. UniPrep2Go readiness target: 70%. Not a full CFA Institute mock exam.",
-    disclaimer: financeDisclaimer,
+    disclaimer: financeDisclaimer("CFA Institute"),
     description:
       "A 60-question CFA Level 1 readiness diagnostic (free 25-question start) with weighted topic scoring, answer review, and a linked Anki deck repair plan for weak topics.",
     examBody: "CFA Institute",
@@ -249,7 +249,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     ],
     officialSourceNote:
       "Readiness check with six mini-vignette questions in each of the ten 2026 CFA Level II topics (2 minutes per question), drawn from a 250-question bank (25 per topic) so retakes see new cases. Official exam: 88 item-set questions in 22 vignettes across two 132-minute sessions (4h24 total); topic weights run 5-15%; CFA Institute sets the minimum passing score (MPS) after each administration. UniPrep2Go readiness target: 70%. Not a full CFA Institute mock exam.",
-    disclaimer: financeDisclaimer,
+    disclaimer: financeDisclaimer("CFA Institute"),
     description:
       "A 60-question, 120-minute CFA Level 2 readiness diagnostic: short case vignettes with calculations and judgment calls, scored per topic across all ten curriculum areas. Independent prep — not CFA Institute material.",
     examBody: "CFA Institute",
@@ -318,7 +318,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       "Readiness check aligned to 2026 FRM Part 1 topic weights. Official exam: 100 multiple-choice questions, 4 hours; GARP does not publish a fixed passing score and sets the cutoff each cycle. UniPrep2Go readiness target: 70%. Not official GARP exam material.",
     questionSourceNote:
       "Original UniPrep2Go questions for the FRM Part 1 readiness check: a 250-item bank weighted 50 Foundations / 50 Quantitative Analysis / 75 Financial Markets and Products / 75 Valuation and Risk Models, mostly calculation and scenario questions with a teaching note on every wrong answer. Most were written for the mock; the rest are converted from worked examples in the 444-card FRM Part 1 Anki deck. Each attempt draws 50 in the topic mix, so retakes see new questions.",
-    disclaimer: financeDisclaimer,
+    disclaimer: financeDisclaimer("GARP"),
     description:
       "FRM Part 1 readiness diagnostic. The free start is 25 questions. The full check is 50 questions drawn from a 250-question bank, with weighted topic scoring, answer review, and a linked Anki deck repair plan for weak topics.",
     examBody: "GARP",
@@ -351,7 +351,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     ],
     officialSourceNote:
       "Each attempt draws 60 questions weighted like FINRA's Series 7 outline (4 Seeks Business / 6 Opens Accounts / 42 Investment Recommendations / 8 Customer Instructions) from a 250-question bank of original scenario and calculation items, so Exam Pass retakes see new questions. Every wrong answer has a teaching note. Official Series 7 Top-Off: 130 questions (125 scored + 5 unscored pretest), 3 hours 45 minutes, passing score 72 on FINRA's equated scale, FINRA fee $395. UniPrep2Go readiness target: 72%. Not a full official FINRA practice exam.",
-    disclaimer: financeDisclaimer,
+    disclaimer: financeDisclaimer("FINRA"),
     description:
       "A 60-question Series 7 readiness diagnostic (free 25-question version) drawn from a 250-question bank: options, muni, margin, tax and Reg BI scenarios weighted by FINRA job function, with answer review and a linked Anki deck repair plan.",
     examBody: "FINRA",
@@ -388,7 +388,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     ],
     officialSourceNote:
       "Each 60-question session is drawn from a bank of 250 original scenario questions. The session keeps NASAA's scored Series 63 mix (15 ethics, 12 communications, 8 agents, 7 broker-dealers, 7 remedies, 5 securities, 3 investment advisers, 3 IARs), so retakes see new questions; every wrong answer has a teaching note. Official exam: 65 questions (60 scored + 5 unscored pretest) in 75 minutes; pass = 43 of 60 scored (72%). Not official NASAA exam material.",
-    disclaimer: financeDisclaimer,
+    disclaimer: financeDisclaimer("NASAA"),
     description:
       "A 60-question Series 63 readiness diagnostic (free 25-question version) on the Uniform Securities Act: registration, ethics, communications and remedies scenarios in NASAA's scored mix, with full answer review.",
     examBody: "NASAA",
@@ -426,7 +426,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       "California DRE salesperson exam (dre.ca.gov/Examinees/TakingExam.html and RE 425 Rev. 6/25, checked 2026-11-03): 150 multiple-choice questions, 3 hours, 70% to pass. RE 425 weights are about 15% ownership, 17% agency, 14% valuation, 9% financing, 8% transfer, 25% practice, and 12% contracts. This check is 60 questions / 90 minutes from a 120-item bank. The 70% line is our readiness target. Not a DRE exam.",
     questionSourceNote:
       "Original UniPrep2Go bank: 120 questions. Each session is still 60 questions / 90 minutes and draws 15 practice, 10 agency, 9 ownership, 8 valuation, 7 contracts, 6 financing, and 5 transfer.",
-    disclaimer: financeDisclaimer,
+    disclaimer: financeDisclaimer("California DRE"),
     description:
       "A 60-question / 90-minute California salesperson readiness check (free first 25) from a 120-item bank. The DRE exam is 150 questions, 3 hours, and 70%.",
     examBody: "California DRE",
@@ -462,7 +462,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     ],
     officialSourceNote:
       "Each attempt draws 60 questions in this topic mix from a bank of 250 original items, so retakes see new questions. Life & Health licensing exams are set by each state, and length varies; check your state's candidate handbook for its outline, length and pass score.",
-    disclaimer: financeDisclaimer,
+    disclaimer: financeDisclaimer("state insurance regulator"),
     description:
       "A timed 60-question Life & Health insurance licensing readiness diagnostic drawn from a 250-item original bank: health plans, life policies, provisions and riders, annuities, taxation, regulation, disability and long-term care.",
     examBody: "State insurance licensing authorities",
@@ -498,7 +498,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     ],
     officialSourceNote:
       "Each attempt draws 60 questions in this topic mix from a bank of 250 original items, so retakes see new questions. Property & Casualty licensing exams are set by each state, and length varies; check your state's candidate handbook for its outline, length and pass score.",
-    disclaimer: financeDisclaimer,
+    disclaimer: financeDisclaimer("state insurance regulator"),
     description:
       "A timed 60-question Property & Casualty insurance licensing readiness diagnostic drawn from a 250-item original bank: dwelling and homeowners, casualty and liability, personal and commercial auto, property basics, commercial property, general concepts, and policy conditions.",
     examBody: "State insurance licensing authorities",
