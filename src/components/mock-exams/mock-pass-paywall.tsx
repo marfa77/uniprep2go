@@ -25,6 +25,9 @@ import {
   isFrExamenCiviqueMockSlug,
 } from "@/lib/fr-examen-civique-purchase-path";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
+import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
+import { PostmockResultsExamPassCheckoutButton } from "./postmock-results-exam-pass-cta";
 
 export { MockPassKeyForm } from "./mock-pass-key-form";
 
@@ -32,6 +35,8 @@ type MockPassPaywallProps = {
   mockSlug: string;
   deckSlug: string;
   placement: "landing" | "retake";
+  activePostmockOffer?: ActivePostmockOffer | null;
+  attemptSeed?: string;
   freeAttempt: FreeAttemptRecord | null;
   passExhausted: boolean;
   onRedeemed: (remaining: number) => void;
@@ -72,7 +77,10 @@ export function MockPassPaywall({
   includesAnkiDeck = true,
   mockPassCheckoutUrl,
   useStripeCheckout,
+  activePostmockOffer = null,
+  attemptSeed,
 }: MockPassPaywallProps) {
+  const postmockOfferLive = isActivePostmockOffer(activePostmockOffer);
   const titleId = useId();
   const pathname = usePathname();
   const loginNext = pathname ? `/login?next=${encodeURIComponent(pathname)}` : "/login";
@@ -154,6 +162,15 @@ export function MockPassPaywall({
           <p className="rounded-2xl border border-[#1f3a5f]/20 bg-[#fffaf0] px-4 py-3 text-sm font-medium text-[#1f3a5f]">
             {activeLabel}
           </p>
+        ) : postmockOfferLive && activePostmockOffer ? (
+          <PostmockResultsExamPassCheckoutButton
+            attemptSeed={attemptSeed}
+            checkoutSource={`postmock_offer:${mockSlug}:${placement}:paywall:checkout`}
+            className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-[#18140f] px-5 py-3 text-base font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
+            deckSlug={deckSlug}
+            mockSlug={mockSlug}
+            offer={activePostmockOffer}
+          />
         ) : (
           <ExamPassCheckoutCta
             access={accessUi}

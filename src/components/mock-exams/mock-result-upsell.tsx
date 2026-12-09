@@ -6,7 +6,10 @@ import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
 import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import type { ResultUpsell } from "@/lib/mock-exams/result-upsell";
+import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
+import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
+import { PostmockResultsExamPassCheckoutButton } from "./postmock-results-exam-pass-cta";
 import { trackClarityMockCheckoutClickFromSource } from "@/lib/clarity-mock";
 import { trackMockEvent } from "./mock-analytics";
 
@@ -39,6 +42,9 @@ type MockResultUpsellProps = {
   startBusy: boolean;
   onMockCta: () => void;
   mockPassCheckoutUrl?: string | null;
+  /** Active 24h post-mock offer — results-screen Exam Pass CTAs use the same discounted checkout. */
+  activePostmockOffer?: ActivePostmockOffer | null;
+  attemptSeed?: string;
   bankCarousel?: { href: string; unlocked: boolean; topicLine?: string } | null;
   fullQuestionCount?: number;
   deckCardCount?: number;
@@ -62,12 +68,28 @@ export function MockResultUpsell({
   startBusy,
   onMockCta,
   mockPassCheckoutUrl = null,
+  activePostmockOffer = null,
+  attemptSeed,
   bankCarousel = null,
   fullQuestionCount,
   deckCardCount,
   includesAnkiDeck = true,
 }: MockResultUpsellProps) {
+  const postmockOfferLive = isActivePostmockOffer(activePostmockOffer);
+
   function MockCta({ className }: { className: string }) {
+    if (postmockOfferLive && activePostmockOffer) {
+      return (
+        <PostmockResultsExamPassCheckoutButton
+          attemptSeed={attemptSeed}
+          checkoutSource={`postmock_offer:${mockSlug}:results:upsell:checkout`}
+          className={className}
+          deckSlug={deckSlug}
+          mockSlug={mockSlug}
+          offer={activePostmockOffer}
+        />
+      );
+    }
     if (mockPassCheckoutUrl) {
       const onActivate = () => {
         const source = `mock_result:${mockSlug}:upsell:exam_pass`;
