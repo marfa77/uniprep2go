@@ -20,7 +20,7 @@ type MockSampleQuestionsSectionProps = {
 };
 
 const TEMPLATE_RE =
-  /fdic deposit insurance|remapped from sibling|matches this rule|does not match the correct definition|this concept (is identical|has no application|always eliminates)|placeholder/i;
+  /fdic deposit insurance|remapped from sibling|matches this rule|does not match the correct definition|this concept (is identical|has no application|always eliminates)|not this fact|variant \d+ for item|réponse personnelle|placeholder/i;
 
 /** Hard gate (<= 0 drops the item) + selling score: applied scenario, real reasoning, fair options. */
 export function sampleScore(question: MockQuestion): number {
