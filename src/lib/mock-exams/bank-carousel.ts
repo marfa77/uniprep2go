@@ -177,11 +177,46 @@ export function issueFreeIds(
   },
 ): string[] {
   const questions = usableQuestions(input.questions);
+  if (questions.length === 0) return [];
+
+  const targetCount = Math.min(FREE_CAROUSEL_CARDS, questions.length);
   const known = new Set(questions.map((question) => question.id));
+
   if (frozen && frozen.length > 0) {
-    return frozen.filter((id) => known.has(id)).slice(0, FREE_CAROUSEL_CARDS);
+    const surviving = frozen.filter((id) => known.has(id)).slice(0, FREE_CAROUSEL_CARDS);
+    if (surviving.length >= targetCount) {
+      return surviving.slice(0, targetCount);
+    }
+
+    const excludeIds = [...new Set([...(input.excludeIds ?? []), ...surviving])];
+    const topUp = buildFreeCardIds({ ...input, excludeIds });
+    const merged: string[] = [...surviving];
+    const used = new Set(surviving);
+    for (const id of topUp) {
+      if (merged.length >= targetCount) break;
+      if (used.has(id)) continue;
+      merged.push(id);
+      used.add(id);
+    }
+    return merged.slice(0, targetCount);
   }
   return buildFreeCardIds(input);
+}
+
+/** True when a stored frozen set was trimmed or topped up and should be rewritten. */
+export function freeIdsNeedPersist(
+  frozen: string[] | null | undefined,
+  issued: string[],
+  questions: CarouselQuestion[],
+): boolean {
+  if (!frozen || frozen.length === 0) return false;
+  const known = new Set(usableQuestions(questions).map((question) => question.id));
+  const survivors = frozen.filter((id) => known.has(id)).slice(0, FREE_CAROUSEL_CARDS);
+  if (survivors.length !== issued.length) return true;
+  for (let index = 0; index < survivors.length; index += 1) {
+    if (survivors[index] !== issued[index]) return true;
+  }
+  return false;
 }
 
 /** Paid reading order: gap topics, unseen then seen, then other topics by weight. */

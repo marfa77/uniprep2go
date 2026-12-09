@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { bankPassIsActive, claimFrozenPreview, readFrozenPreview } from "@/lib/bank-pass-store";
+import { bankPassIsActive, claimFrozenPreview, readFrozenPreview, refreshFrozenPreview } from "@/lib/bank-pass-store";
 import {
   BANK_PREVIEW_COOKIE,
   BANK_PASS_COOKIE,
@@ -8,10 +8,17 @@ import {
   verifyBankPassSession,
   verifyBankPreview,
 } from "@/lib/bank-pass-token";
-import { carouselWindow, issueFreeIds, usableQuestions, type CarouselQuestion } from "@/lib/mock-exams/bank-carousel";
+import {
+  carouselWindow,
+  freeIdsNeedPersist,
+  issueFreeIds,
+  usableQuestions,
+  type CarouselQuestion,
+} from "@/lib/mock-exams/bank-carousel";
 import { CARD_PAGE_SIZE, isBankPaywallEnabled } from "@/lib/mock-exams/bank-pass";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { trustedClientIp } from "@/lib/mock-exams/free-attempt-ip";
+import { mockBankUnavailableJson } from "@/lib/mock-exams/mock-bank-api";
 import { getLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
 import type { MockQuestion } from "@/lib/mock-exams/types";
 
@@ -65,7 +72,7 @@ export async function POST(
 ) {
   const { slug } = await params;
   const source = await loadCarouselSource(slug);
-  if (!source) return Response.json({ ok: false, message: "This exam has no question bank yet." }, { status: 404 });
+  if (!source) return mockBankUnavailableJson();
 
   const body = (await request.json().catch(() => ({}))) as {
     topicIds?: unknown;
@@ -85,18 +92,22 @@ export async function POST(
     topicIds: stringList(body.topicIds, 3),
     excludeIds: stringList(body.excludeIds, 25),
   });
+  const previewCookieOptions = {
+    httpOnly: true,
+    sameSite: "lax" as const,
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: BANK_PASS_COOKIE_MAX_AGE,
+  };
+
   if (!frozen) {
     freeIds = await claimFrozenPreview(ip, slug, freeIds);
     const token = signBankPreview(slug, freeIds);
-    if (token) {
-      jar.set(BANK_PREVIEW_COOKIE, token, {
-        httpOnly: true,
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
-        path: "/",
-        maxAge: BANK_PASS_COOKIE_MAX_AGE,
-      });
-    }
+    if (token) jar.set(BANK_PREVIEW_COOKIE, token, previewCookieOptions);
+  } else if (freeIdsNeedPersist(frozen, freeIds, source.questions)) {
+    await refreshFrozenPreview(ip, slug, freeIds);
+    const token = signBankPreview(slug, freeIds);
+    if (token) jar.set(BANK_PREVIEW_COOKIE, token, previewCookieOptions);
   }
 
   const window = carouselWindow({

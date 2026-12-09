@@ -4,9 +4,17 @@ import {
   fetchLiveQuestionBankFromOps,
   fetchQuestionBankFromOps,
   getLiveQuestionBank,
+  loadLiveQuestionBank,
+  OPS_LIVE_BANK_REVALIDATE_SEC,
+  opsLiveBankSlugTag,
 } from "./question-bank-ops";
 
 describe("question-bank-ops", () => {
+  it("uses 5-minute ISR and per-slug cache tags", () => {
+    expect(OPS_LIVE_BANK_REVALIDATE_SEC).toBe(300);
+    expect(opsLiveBankSlugTag("sie-full-mock")).toBe("ops-live-bank:sie-full-mock");
+  });
+
   afterEach(() => {
     clearQuestionBankOpsCache();
     vi.unstubAllGlobals();
@@ -79,7 +87,25 @@ describe("question-bank-ops", () => {
     );
   });
 
-  it("falls back to git JSON when the live ops bank fails validation", async () => {
+  it("does not fall back to git JSON when live ops bank is empty", async () => {
+    process.env.PREP2GO_SUPABASE_URL = "https://example.supabase.co";
+    process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY = "test-service-role";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () => JSON.stringify([]),
+      }),
+    );
+
+    const result = await loadLiveQuestionBank("life-in-the-uk-readiness-check");
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.reason).toBe("not_ready");
+    const questions = await getLiveQuestionBank("life-in-the-uk-readiness-check");
+    expect(questions).toEqual([]);
+  });
+
+  it("does not fall back to git JSON when ops bank fails validation", async () => {
     process.env.PREP2GO_SUPABASE_URL = "https://example.supabase.co";
     process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY = "test-service-role";
     const slug = "naturalisation-francaise-readiness-check";
@@ -102,28 +128,31 @@ describe("question-bank-ops", () => {
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
-        text: async () => JSON.stringify(Array.from({ length: 60 }, (_, i) => ({ ...staleRow, id: `${staleRow.id}-${i}` }))),
+        text: async () =>
+          JSON.stringify(Array.from({ length: 60 }, (_, i) => ({ ...staleRow, id: `${staleRow.id}-${i}` }))),
       }),
     );
 
+    const result = await loadLiveQuestionBank(slug);
+    expect(result.ok).toBe(false);
     const questions = await getLiveQuestionBank(slug);
-    expect(questions.length).toBeGreaterThan(150);
-    expect(questions.some((q) => q.topicId === "systeme-institutionnel")).toBe(true);
+    expect(questions).toEqual([]);
   });
 
-  it("falls back to git JSON when the live ops bank is not ready", async () => {
+  it("returns rpc_error when the live RPC fails", async () => {
     process.env.PREP2GO_SUPABASE_URL = "https://example.supabase.co";
     process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY = "test-service-role";
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
-        ok: true,
-        text: async () => JSON.stringify([]),
+        ok: false,
+        status: 500,
+        text: async () => "error",
       }),
     );
 
-    const questions = await getLiveQuestionBank("life-in-the-uk-readiness-check");
-    expect(questions.length).toBeGreaterThan(50);
-    expect(questions[0]?.examSlug).toBe("life-in-the-uk-readiness-check");
+    const result = await loadLiveQuestionBank("life-in-the-uk-readiness-check");
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.reason).toBe("rpc_error");
   });
 });

@@ -12,26 +12,39 @@ const refs = listLiveGitMockBankRefs();
 const lines = refs.map((r) => {
   const debt = PLACEHOLDER_OPTION_DEBT_BY_SLUG[r.slug];
   const note = debt ? `placeholder debt: ${debt} Q (rewrite pending)` : "";
-  return `| ${r.slug} | ${r.gitPath} | Prep2Go ops → git fallback | ${r.questionCount} | ${note} |`;
+  return `| ${r.slug} | ${r.gitPath} | Supabase ops only (git archive) | ${r.questionCount} | ${note} |`;
 });
 
 const header = `# Mock exam content sources (UniPrep2Go)
 
-This document maps **live** timed mocks on https://uniprep2go.study to the data the app actually serves. **Do not edit** \`src/data/_legacy/\` JSON or orphan \`*-preview.json\` seeds for production audits.
+This document maps **live** timed mocks on https://uniprep2go.study to ops banks and the matching **git archive** JSON used for export/CI. **Do not edit** \`src/data/_legacy/\` JSON or orphan \`*-preview.json\` seeds for production audits.
 
 ## Runtime (production)
 
-| Step | Source | Code |
-|------|--------|------|
-| 1 Primary | Prep2Go Supabase — \`ops_get_live_mock_bank\` when \`mock_banks.review_status = ready\` | \`src/lib/mock-exams/question-bank-ops.ts\` → \`getLiveQuestionBank()\` |
-| 2 Fallback | Git JSON bundled in the Next.js app | \`getQuestionBank(slug)\` in \`src/lib/mock-exams/question-bank.ts\` |
-| 3 Session API | Same bank as above | \`POST /api/mock-exams/{slug}/session/questions\` via \`loadMockSessionBank()\` |
+| Source | Path | Runtime |
+|--------|------|---------|
+| **Supabase ops** (\`ops.mock_banks\`, RPC \`ops_get_live_mock_bank\`) | Prep2Go project | **Yes** — only source for live mocks, cards API, samples, and grading |
+| **Git JSON archive** | \`src/data/mock-exams/<slug>.json\` | **No** — seed / export / CI bank-quality scripts only |
 
-Free diagnostic (25Q) and full mock use **one bank**; session size comes from \`freeDiagnosticConfig\` / mock config.
+Do not import \`src/data/mock-exams/*.json\` or \`src/lib/mock-exams/question-bank.ts\` from client components. The git loader is \`server-only\` and is **not** a fallback when Supabase is empty or not \`review_status = ready\`.
+
+| Code | Role |
+|------|------|
+| \`getLiveQuestionBank()\` in \`question-bank-ops.ts\` | Loads ready ops banks |
+| \`loadMockSessionBank()\` | Session API — Supabase only |
+| \`getQuestionBank(slug)\` in \`question-bank.ts\` | Git archive for scripts/tests only |
+
+Free diagnostic (25Q) and full mock use **one ops bank**; session size comes from \`freeDiagnosticConfig\` / mock config.
 
 **France Examen civique:** slug \`naturalisation-francaise-readiness-check\` (\`FR_EXAMEN_CIVIQUE_MOCK_SLUG\`).
 
-**Ops ↔ git sync:** \`python3 scripts/ops-mock-banks/export-ready-to-git.py --write [slug]\` when ops is newer than git.
+**Ops ↔ git sync:** \`python3 scripts/ops-mock-banks/export-ready-to-git.py --write [slug]\` when ops is newer than git (backup/QA; does not drive production).
+
+### Coverage check
+
+\`\`\`bash
+npm run check:supabase-bank-coverage
+\`\`\`
 
 ## Git import map
 
@@ -52,12 +65,12 @@ Special remap: \`sie-quick-diagnostic\` → \`src/data/mock-exams/sie-full-mock.
 
 ## Placeholder-option CI
 
-\`npm run check:live-mock-placeholders\` scans live git fallback banks. Known civic filler debt: \`src/lib/mock-exams/placeholder-option-debt.ts\`.
+\`npm run check:live-mock-placeholders\` scans **git archive** banks for unexpected civic filler text. Known debt: \`src/lib/mock-exams/placeholder-option-debt.ts\`.
 
-## Live mocks — git fallback file per slug
+## Live mocks — git archive file per slug
 
-| Mock slug | Git JSON (fallback) | Production load order | Questions | Notes |
-|-----------|---------------------|----------------------|-----------|-------|
+| Mock slug | Git JSON (archive) | Production | Questions | Notes |
+|-----------|-------------------|------------|-----------|-------|
 `;
 
 const md = `${header}${lines.join("\n")}\n\n_Row count: ${refs.length}. Regenerate: \`node scripts/generate-content-sources-md.mjs\`._\n`;

@@ -1,7 +1,7 @@
 /**
  * Git JSON banks bundled into the Next.js app (`getQuestionBank`).
- * Production mocks prefer Prep2Go ops (`ops_get_live_mock_bank`) when `review_status = ready`;
- * these files are the runnable fallback and local/CI source of truth for imports.
+ * Production mocks use Prep2Go ops only (`ops_get_live_mock_bank` when `review_status = ready`).
+ * These files are export/CI archive — not a runtime fallback for live traffic.
  */
 
 import { existsSync } from "node:fs";
