@@ -58,14 +58,46 @@ import {
   trackClarityMockFunnelEvent,
 } from "@/lib/clarity-mock";
 import { trackMockEvent } from "./mock-analytics";
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import {
+  MockFocusScrollContext,
+  mockFocusScrollResetKey,
+  resetMockFocusScroll,
+  type MockRunnerPhase,
+} from "./mock-focus-scroll";
 import { createPortal } from "react-dom";
 import { parseMockSessionMode } from "@/lib/mock-exams/session-mode";
 import { getOrCreateVisitorId } from "@/lib/visitor-id";
 
 type Screen = "landing" | "exam" | "results";
 
-function MockFocusShell({ children }: { children: ReactNode }) {
+function MockFocusShell({
+  children,
+  scrollResetKey,
+  focusTargetId,
+}: {
+  children: ReactNode;
+  scrollResetKey: string;
+  focusTargetId?: string;
+}) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollApi = useMemo(
+    () => ({
+      resetScroll: (options?: { focusTargetId?: string }) => {
+        resetMockFocusScroll(scrollRef.current, options);
+      },
+    }),
+    [],
+  );
+
   // The cookie banner compacts while a session is open and the shell stops above it,
   // so Next / Review & submit stay clickable before a consent choice.
   useEffect(() => {
@@ -76,12 +108,22 @@ function MockFocusShell({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    scrollApi.resetScroll(focusTargetId ? { focusTargetId } : undefined);
+  }, [focusTargetId, scrollApi, scrollResetKey]);
+
   // Portaled out of #main-content so the landing page (and its list-price deck CTAs) can be
   // display:none while the session or result is open.
   return createPortal(
-    <div className="fixed inset-x-0 top-0 bottom-[var(--cookie-banner-offset,0px)] z-40 overflow-y-auto overscroll-contain bg-[#f7f3ea]">
-      <div className="mx-auto min-h-full w-full max-w-4xl">{children}</div>
-    </div>,
+    <MockFocusScrollContext.Provider value={scrollApi}>
+      <div
+        ref={scrollRef}
+        className="fixed inset-x-0 top-0 bottom-[var(--cookie-banner-offset,0px)] z-40 overflow-y-auto overscroll-contain bg-[#f7f3ea]"
+        data-mock-focus-scroll
+      >
+        <div className="mx-auto min-h-full w-full max-w-4xl">{children}</div>
+      </div>
+    </MockFocusScrollContext.Provider>,
     document.body,
   );
 }
@@ -117,7 +159,7 @@ function formatDuration(minutes: number) {
   return `${minutes} minutes`;
 }
 
-function scrollToTop() {
+function scrollWindowToTop() {
   window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
 }
 
@@ -211,6 +253,7 @@ export function MockExamClient({
   };
   const resolvedInitialMode = initialMode === "learn" ? "learn" : "exam";
   const [screen, setScreen] = useState<Screen>("landing");
+  const [runnerPhase, setRunnerPhase] = useState<MockRunnerPhase>("question");
   const [selectedMode, setSelectedMode] = useState<MockSessionMode>(resolvedInitialMode);
   const [sessionMode, setSessionMode] = useState<MockSessionMode>(resolvedInitialMode);
   const [attemptSeed, setAttemptSeed] = useState<string>("");
@@ -238,6 +281,11 @@ export function MockExamClient({
   const [sessionDraft, setSessionDraft] = useState<FreeAttemptDraft | undefined>(undefined);
   const [postmockOffer, setPostmockOffer] = useState<ActivePostmockOffer | null>(null);
   const [postmockBuyerEmail, setPostmockBuyerEmail] = useState<string | null>(null);
+
+  const mockFocusScrollKey = useMemo(
+    () => mockFocusScrollResetKey(screen, runnerPhase),
+    [runnerPhase, screen],
+  );
   const cta = getMockCta(accessState);
 
   const persistFreeDraft = useCallback(
@@ -386,6 +434,7 @@ export function MockExamClient({
       setSessionQuestions(null);
       setSessionLoadError(null);
       setSessionLoading(true);
+      setRunnerPhase("question");
       setScreen("exam");
 
       const loaded = await fetchSessionQuestions(config.slug, seed, free);
@@ -604,9 +653,10 @@ export function MockExamClient({
   }
 
   function exitExam() {
+    setRunnerPhase("question");
     setScreen("landing");
     void refreshPassStatus();
-    scrollToTop();
+    scrollWindowToTop();
   }
 
   async function completeExam(input: {
@@ -649,10 +699,11 @@ export function MockExamClient({
       questionIds: nextReport.questionReview.map((item) => item.questionId),
       repairTopicIds: nextReport.repairPlan.map((item) => item.topicId),
     });
+    setRunnerPhase("question");
     setScreen("results");
     trackClarityMockFunnelEvent("results_shown");
     setClarityMockState("results");
-    scrollToTop();
+    scrollWindowToTop();
     void refreshPassStatus();
 
     if (sessionFree && paywallEnabled) {
@@ -718,7 +769,7 @@ export function MockExamClient({
 
   if (screen === "exam" && attemptSeed) {
     return (
-      <MockFocusShell>
+      <MockFocusShell scrollResetKey={mockFocusScrollKey}>
         {sessionLoading || !sessionQuestions ? (
           <p className="px-6 py-10 text-sm text-[#5f5749]" role="status">
             {sessionLoadError ?? "Loading your session…"}
@@ -736,6 +787,7 @@ export function MockExamClient({
             onDraftChange={sessionFree && paywallEnabled ? persistFreeDraft : undefined}
             onComplete={(input) => void completeExam(input)}
             onExit={exitExam}
+            onRunnerPhaseChange={setRunnerPhase}
           />
         )}
       </MockFocusShell>
@@ -782,7 +834,10 @@ export function MockExamClient({
       paywallEnabled && startDecision === "paywall" && !showPostmockOffer ? mockPassCheckoutUrl : null;
 
     return (
-      <MockFocusShell>
+      <MockFocusShell
+        focusTargetId="mock-results-heading"
+        scrollResetKey={mockFocusScrollKey}
+      >
         <div className="space-y-6 px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:space-y-8 sm:px-6 sm:py-6">
           {postmockOffer ? (
             <PostMockOfferBlock
