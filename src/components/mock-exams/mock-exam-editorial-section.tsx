@@ -1,7 +1,7 @@
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import type { MockEditorialBundle } from "@/lib/mock-exams/editorial/types";
 import { resolveWeightTableQuestions } from "@/lib/mock-exams/editorial/resolve-weight-table";
-import { SimpleMarkdownBlock } from "@/lib/simple-markdown";
+import { SimpleMarkdownBlock, renderInlineMarkdown } from "@/lib/simple-markdown";
 
 function MarkdownParagraph({ text }: { text: string }) {
   return <SimpleMarkdownBlock className="text-base leading-8 text-[#4f493e]" text={text} />;
@@ -23,7 +23,7 @@ export function MockExamEditorialSection({
       {bundle.howToPrepare ? (
         <section id="how-to-prepare-editorial">
           <h2 className="text-2xl font-semibold tracking-tight">How to prepare</h2>
-          <p className="mt-4 text-base leading-8 text-[#4f493e]">{bundle.howToPrepare}</p>
+          <p className="mt-4 text-base leading-8 text-[#4f493e]">{renderInlineMarkdown(bundle.howToPrepare)}</p>
         </section>
       ) : null}
 
