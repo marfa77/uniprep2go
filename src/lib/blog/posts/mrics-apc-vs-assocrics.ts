@@ -6,9 +6,9 @@ export const mricsApcVsAssocricsPost: BlogPostDraft = {
     "AssocRICS vs MRICS 2027: UK fees and how to progress from AssocRICS to MRICS",
   titleTag: "AssocRICS vs MRICS 2027: UK Fees and Route to MRICS",
   metaDescription:
-    "AssocRICS is not chartered. 2027 UK joining fees: Associate £499, APC £699. Progress from AssocRICS to MRICS via the APC — not an automatic upgrade.",
+    "RICS APC (MRICS) cost, UK: £699 to join; AssocRICS £499 (enrolment + candidate subscription). Election fee after you pass: £140 / £107.",
   publishedAt: "2026-07-27",
-  contentUpdated: "2026-12-02",
+  contentUpdated: "2026-12-09",
   eyebrow: "RICS · Chartered surveying",
   clusterId: "mrics",
   relatedSlugs: [
@@ -16,7 +16,7 @@ export const mricsApcVsAssocricsPost: BlogPostDraft = {
     "well-ap-vs-fitwel-certification-2026",
   ],
   intro:
-    "AssocRICS is RICS's associate grade for technical and practical competence — it is not a Chartered grade. MRICS is the chartered grade, which lets you call yourself a Chartered Surveyor. In the UK you pay £499 at joining for the Associate assessment (£362 enrolment + £137 subscription) and £699 for the standard APC route (£520 + £179), plus a one-off election fee of £107 or £140 after you pass ([rics.org/join-rics/join-fees](https://www.rics.org/join-rics/join-fees), checked 2 Dec 2026; RICS says assessment fees rise 3.5% on 1 Jan 2027). Time on each route still differs: APC is built around structured training and a final assessment interview; AssocRICS is typically a shorter Associate assessment when you already have relevant experience. Drill competency judgment before interview with [MRICS APC practice questions](/mock-exams/mrics-readiness-check) or the [MRICS QS practice test](/mock-exams/mrics-quantity-surveying-readiness-check) if you are on the Quantity Surveying pathway.",
+    "How much do the RICS APC and AssocRICS pathways cost? On RICS's UK join-fee table (checked December 2026), the APC route to MRICS costs £699 at joining: £520 enrolment plus the £179 APC candidate subscription for 2027. AssocRICS costs £499: £362 enrolment plus the £137 Associate candidate subscription. After you pass, a one-off election fee applies: £140 for MRICS, £107 for AssocRICS ([rics.org/join-rics/join-fees](https://www.rics.org/join-rics/join-fees)). RICS says assessment fees rise 3.5% from 1 January 2027. Key difference: MRICS is the Chartered grade, AssocRICS is not. Drill competency judgment before interview with [MRICS APC practice questions](/mock-exams/mrics-readiness-check) or the [MRICS QS practice test](/mock-exams/mrics-quantity-surveying-readiness-check) if you are on the Quantity Surveying pathway.",
   mockSlug: "mrics-readiness-check",
   deckSlug: "mrics-anki-deck",
   cta: {
