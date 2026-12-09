@@ -211,7 +211,7 @@ export const MOCK_CLUSTER_IMAGE_CONFIG: Record<MockClusterImageType, MockCluster
     ],
   },
   education: {
-    label: "Early childhood education",
+    label: "Teaching & education",
     queries: [
       "preschool teacher children classroom",
       "childcare daycare learning activity",

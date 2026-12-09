@@ -18,14 +18,14 @@ export const paraproEditorial: MockEditorialBundle = {
     {
       heading: "What the ParaPro Assessment is",
       paragraphs: [
-        "ETS describes the ParaPro Assessment as a test for **prospective and practising paraprofessionals**. It measures skills and knowledge in **reading, maths and writing**, and your ability to apply them to assist in classroom instruction.",
+        "ETS describes the ParaPro Assessment as a test for **prospective and practicing paraprofessionals**. It measures skills and knowledge in **reading, math, and writing**, and your ability to apply them to assist in classroom instruction.",
       ],
     },
     {
       heading: "How the test is built",
       paragraphs: [
         "The test has **90 selected-response questions**. About **two-thirds** focus on basic skills and knowledge, and the remaining **one-third** focus on applying skills in the classroom. All questions are in English.",
-        "It is computer delivered and takes about **2½ hours**. ETS offers it year-round at test centres and remotely through ProProctor.",
+        "It is computer delivered and takes about **2½ hours**. ETS offers it at test centers and, in many areas, as an at-home test. Check current delivery options at ets.org/parapro.",
       ],
     },
     {
@@ -38,7 +38,7 @@ export const paraproEditorial: MockEditorialBundle = {
     {
       heading: "Planning your test day",
       paragraphs: [
-        "Because the ParaPro is computer delivered and offered year-round, you can choose a test-centre appointment or a remote session with ProProctor that suits your schedule. Decide which format you prefer early, then read ETS's current instructions for that format so nothing about the setup surprises you.",
+        "Because the ParaPro is computer delivered and offered year-round, you can choose a test-center appointment or, where offered, an at-home session that suits your schedule. Decide which format you prefer early, then read ETS's current instructions for that format so nothing about the setup surprises you.",
         "The test is all selected-response, so every question has answer options to choose from. Practise reading each question stem fully before looking at the options, and work through your reasoning before you commit to an answer. Because about one-third of the test asks you to apply skills in the classroom, picture the situation each question describes rather than treating it as an abstract exercise.",
       ],
     },
@@ -72,7 +72,7 @@ export const paraproEditorial: MockEditorialBundle = {
     },
     {
       question: "What subjects does the ParaPro cover?",
-      answer: "Reading, maths and writing, plus the ability to apply them to assist in classroom instruction.",
+      answer: "Reading, math, and writing, plus the ability to apply them to assist in classroom instruction.",
     },
     {
       question: "What is the passing score for the ParaPro?",
@@ -80,7 +80,7 @@ export const paraproEditorial: MockEditorialBundle = {
     },
     {
       question: "Where can I take the ParaPro?",
-      answer: "ETS offers it year-round at test centres and remotely through ProProctor.",
+      answer: "ETS offers it at test centers and, in many areas, as an at-home test. Check current delivery options at ets.org/parapro.",
     },
     {
       question: "How long is the UniPrep2Go ParaPro practice test?",
