@@ -7,7 +7,7 @@ import { getAllMockExams } from "../../src/lib/mock-exams/configs";
 import {
   getQuestionBankForExamFromQuestions,
   isMockExamRunnableFromQuestions,
-} from "../../src/lib/mock-exams/question-bank";
+} from "../../src/lib/mock-exams/question-bank-validation";
 import { fetchLiveQuestionBankFromOps } from "../../src/lib/mock-exams/question-bank-ops";
 
 for (const line of readFileSync(".env.local", "utf8").split("\n")) {

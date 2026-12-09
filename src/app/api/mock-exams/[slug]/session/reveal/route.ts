@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { MOCK_ATTEMPT_GRANT_COOKIE } from "@/lib/mock-attempt-grant";
+import { mockBankUnavailableJson } from "@/lib/mock-exams/mock-bank-api";
 import {
   buildSessionQuestionSet,
   canLoadFreeMockSession,
@@ -38,7 +39,7 @@ export async function POST(
 
   const source = await loadMockSessionBank(slug);
   if (!source) {
-    return Response.json({ ok: false, message: "This exam has no question bank yet." }, { status: 404 });
+    return mockBankUnavailableJson();
   }
 
   const sessionQuestions = buildSessionQuestionSet(

@@ -43,12 +43,9 @@ export function hasServeableMockBank(slug: string, questions: MockQuestion[]): b
   const config = getMockExamConfig(slug);
   if (!config || config.status === "coming_soon") return false;
   if (questions.length === 0) return false;
-  return questions.every(
-    (question) =>
-      question.options.length >= 2 &&
-      question.options.some((option) => option.id === question.correctOptionId) &&
-      Boolean(question.prompt.trim()),
-  );
+  const stats = serveableBankStats(slug, questions);
+  if (!stats) return false;
+  return stats.canFillFree;
 }
 
 export function requiredSessionQuestionCount(config: MockExamConfig, free: boolean): number {

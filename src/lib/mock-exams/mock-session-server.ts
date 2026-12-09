@@ -1,7 +1,9 @@
 import { getMockExamConfig } from "./configs";
 import { freeDiagnosticConfig } from "./free-diagnostic";
+import { MOCK_PRACTICE_UNAVAILABLE_MESSAGE } from "./mock-bank-availability";
 import { getLiveQuestionBank } from "./question-bank-ops";
 import {
+  filterServeableMockQuestions,
   hasServeableMockBank,
   requiredSessionQuestionCount,
 } from "./serveable-mock-questions";
@@ -11,6 +13,8 @@ import type { MockAttemptInput, MockExamConfig, MockQuestion, MockReport } from 
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 import { isMockPaywallEnabled } from "./mock-pass";
 import { verifyMockAttemptGrant } from "@/lib/mock-attempt-grant";
+
+export { MOCK_PRACTICE_UNAVAILABLE_MESSAGE };
 
 export async function loadMockSessionBank(slug: string) {
   const config = getMockExamConfig(slug);
@@ -30,28 +34,29 @@ export function buildSessionQuestionSet(
   attemptSeed: string,
   free: boolean,
 ): MockQuestion[] {
+  const bank = filterServeableMockQuestions(questions);
   const cfg = sessionConfig(config, free);
   const target = requiredSessionQuestionCount(config, free);
   const cappedConfig: MockExamConfig =
-    questions.length < cfg.questionCount
-      ? { ...cfg, questionCount: Math.min(cfg.questionCount, questions.length) }
+    bank.length < cfg.questionCount
+      ? { ...cfg, questionCount: Math.min(cfg.questionCount, bank.length) }
       : cfg;
-  let selected = selectSessionQuestions(questions, cappedConfig, attemptSeed);
+  let selected = selectSessionQuestions(bank, cappedConfig, attemptSeed);
   if (selected.length < target) {
-  const selectedIds = new Set(selected.map((question) => question.id));
-  const remainder = questions.filter((question) => !selectedIds.has(question.id));
-  const random = (() => {
-    let h = 0;
-    for (let i = 0; i < attemptSeed.length; i += 1) h = (Math.imul(31, h) + attemptSeed.charCodeAt(i)) | 0;
-    return () => {
-      h = (Math.imul(h, 1103515245) + 12345) | 0;
-      return (h >>> 0) / 4294967296;
-    };
-  })();
-  while (selected.length < target && remainder.length > 0) {
-    const index = Math.floor(random() * remainder.length);
-    selected.push(remainder.splice(index, 1)[0]!);
-  }
+    const selectedIds = new Set(selected.map((question) => question.id));
+    const remainder = bank.filter((question) => !selectedIds.has(question.id));
+    const random = (() => {
+      let h = 0;
+      for (let i = 0; i < attemptSeed.length; i += 1) h = (Math.imul(31, h) + attemptSeed.charCodeAt(i)) | 0;
+      return () => {
+        h = (Math.imul(h, 1103515245) + 12345) | 0;
+        return (h >>> 0) / 4294967296;
+      };
+    })();
+    while (selected.length < target && remainder.length > 0) {
+      const index = Math.floor(random() * remainder.length);
+      selected.push(remainder.splice(index, 1)[0]!);
+    }
   }
   if (selected.length > target) {
     selected = selected.slice(0, target);
@@ -94,7 +99,11 @@ export async function gradeMockSession(input: {
 }): Promise<{ ok: true; report: MockReport; graded: MockQuestion[] } | { ok: false; status: number; message: string }> {
   const source = await loadMockSessionBank(input.slug);
   if (!source) {
-    return { ok: false, status: 404, message: "This exam has no question bank yet." };
+    return {
+      ok: false,
+      status: 503,
+      message: MOCK_PRACTICE_UNAVAILABLE_MESSAGE,
+    };
   }
   const graded = buildSessionQuestionSet(
     source.questions,
