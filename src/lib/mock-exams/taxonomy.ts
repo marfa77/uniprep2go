@@ -142,10 +142,10 @@ export const MOCK_VERTICALS: MockVerticalDefinition[] = [
   },
   {
     id: "education",
-    label: "Early childhood education",
-    description: "CDA childcare readiness checks.",
+    label: "Teaching & education",
+    description: "CDA childcare, ParaPro, and Praxis readiness checks.",
     imageType: "education",
-    seoTitle: "Free CDA Practice Tests",
+    seoTitle: "Free Teaching & Education Practice Tests",
   },
   {
     id: "trades",

@@ -74,6 +74,7 @@ import { buildMockExamPageJsonLd } from "@/lib/mock-exams/llm";
 import { buildMockCompanionCheckouts } from "@/lib/mock-exams/mock-companion-decks";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-questions";
+import { getPinnedSampleQuestionIds } from "@/lib/mock-exams/sample-pins";
 import { loadLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
 import { hasServeableMockBank } from "@/lib/mock-exams/serveable-mock-questions";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
@@ -258,7 +259,9 @@ export default async function MockExamPage({
           questions,
           5,
           config.slug,
-          isFrExamenCiviqueMockSlug(config.slug) ? FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS : undefined,
+          isFrExamenCiviqueMockSlug(config.slug)
+            ? FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS
+            : getPinnedSampleQuestionIds(config.slug),
         )
       : [];
   const showSampleQuestions = sampleQuestions.length > 0;
