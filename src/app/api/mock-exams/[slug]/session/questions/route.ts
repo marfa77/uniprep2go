@@ -4,6 +4,7 @@ import {
   MOCK_ATTEMPT_GRANT_MAX_AGE,
   signMockAttemptGrant,
 } from "@/lib/mock-attempt-grant";
+import { mockBankUnavailableJson } from "@/lib/mock-exams/mock-bank-api";
 import {
   buildSessionQuestionSet,
   canLoadFreeMockSession,
@@ -38,7 +39,7 @@ export async function POST(
 
   const source = await loadMockSessionBank(slug);
   if (!source) {
-    return Response.json({ ok: false, message: "This exam has no question bank yet." }, { status: 404 });
+    return mockBankUnavailableJson();
   }
 
   const graded = buildSessionQuestionSet(source.questions, source.config, attemptSeed, free);

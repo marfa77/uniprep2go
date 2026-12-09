@@ -4,6 +4,7 @@ import { BANK_PASS_COOKIE, BANK_PREVIEW_COOKIE, verifyBankPassSession, verifyBan
 import { revealAccess, usableQuestions } from "@/lib/mock-exams/bank-carousel";
 import { isBankPaywallEnabled } from "@/lib/mock-exams/bank-pass";
 import { trustedClientIp } from "@/lib/mock-exams/free-attempt-ip";
+import { mockBankUnavailableJson } from "@/lib/mock-exams/mock-bank-api";
 import { loadCarouselSource } from "../route";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +15,7 @@ export async function POST(
 ) {
   const { slug } = await params;
   const source = await loadCarouselSource(slug);
-  if (!source) return Response.json({ ok: false, message: "This exam has no question bank yet." }, { status: 404 });
+  if (!source) return mockBankUnavailableJson();
 
   const body = (await request.json().catch(() => ({}))) as { id?: unknown };
   const id = typeof body.id === "string" ? body.id.trim() : "";

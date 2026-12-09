@@ -12,6 +12,7 @@ import { carouselWindow, issueFreeIds, usableQuestions, type CarouselQuestion } 
 import { CARD_PAGE_SIZE, isBankPaywallEnabled } from "@/lib/mock-exams/bank-pass";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { trustedClientIp } from "@/lib/mock-exams/free-attempt-ip";
+import { mockBankUnavailableJson } from "@/lib/mock-exams/mock-bank-api";
 import { getLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
 import type { MockQuestion } from "@/lib/mock-exams/types";
 
@@ -65,7 +66,7 @@ export async function POST(
 ) {
   const { slug } = await params;
   const source = await loadCarouselSource(slug);
-  if (!source) return Response.json({ ok: false, message: "This exam has no question bank yet." }, { status: 404 });
+  if (!source) return mockBankUnavailableJson();
 
   const body = (await request.json().catch(() => ({}))) as {
     topicIds?: unknown;

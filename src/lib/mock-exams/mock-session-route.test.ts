@@ -1,3 +1,4 @@
+import "@/test-utils/vitest-mock-live-bank-from-git";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as postQuestions } from "@/app/api/mock-exams/[slug]/session/questions/route";
 import { POST as postGrade } from "@/app/api/mock-exams/[slug]/session/grade/route";

@@ -1,3 +1,4 @@
+import "@/test-utils/vitest-mock-live-bank-from-git";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getCatalogDeckBySlug } from "@/lib/decks";

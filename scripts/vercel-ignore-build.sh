@@ -10,7 +10,7 @@ fi
 
 REF="${VERCEL_GIT_COMMIT_REF:-}"
 if [[ -n "$REF" && "$REF" != "main" && "$REF" != "master" ]]; then
-  if [[ "$REF" == cursor/stripe-* || "$REF" == cursor/remove-gumroad-* || "$REF" == cursor/buyer-cta-* || "$REF" == cursor/cfa-l1-* || "$REF" == cursor/flanders-mo-purchase-path-* || "$REF" == cursor/google-ads-attribution-funnel-b3c1 || "$REF" == cursor/google-ads-conversion-tracking-c89e || "$REF" == cursor/fix-events-export-redis-b75d || "$REF" == cursor/microsoft-clarity-* || "$REF" == cursor/uniprep-telegram-bot-* || "$REF" == cursor/mock-free-diagnostic-resume-bb46 ]]; then
+  if [[ "$REF" == cursor/stripe-* || "$REF" == cursor/remove-gumroad-* || "$REF" == cursor/buyer-cta-* || "$REF" == cursor/cfa-l1-* || "$REF" == cursor/flanders-mo-purchase-path-* || "$REF" == cursor/google-ads-attribution-funnel-b3c1 || "$REF" == cursor/google-ads-conversion-tracking-c89e || "$REF" == cursor/fix-events-export-redis-b75d || "$REF" == cursor/microsoft-clarity-* || "$REF" == cursor/uniprep-telegram-bot-* || "$REF" == cursor/mock-free-diagnostic-resume-bb46 || "$REF" == cursor/supabase-only-mock-banks-* ]]; then
     echo "▶ Building — payments/checkout preview branch '$REF'"
     exit 1
   fi
