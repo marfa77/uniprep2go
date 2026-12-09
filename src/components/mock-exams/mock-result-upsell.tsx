@@ -7,6 +7,7 @@ import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-ct
 import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import type { ResultUpsell } from "@/lib/mock-exams/result-upsell";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
+import { trackClarityMockCheckoutClickFromSource } from "@/lib/clarity-mock";
 import { trackMockEvent } from "./mock-analytics";
 
 const toneStyles: Record<ResultUpsell["tone"], string> = {
@@ -69,13 +70,15 @@ export function MockResultUpsell({
   function MockCta({ className }: { className: string }) {
     if (mockPassCheckoutUrl) {
       const onActivate = () => {
+        const source = `mock_result:${mockSlug}:upsell:exam_pass`;
         trackMockEvent({
           name: "mock_pass_checkout_click",
           deckSlug,
           mockSlug,
-          source: `mock_result:${mockSlug}:upsell:exam_pass`,
+          source,
           destinationUrl: mockPassCheckoutUrl,
         });
+        trackClarityMockCheckoutClickFromSource(source);
         onMockCta();
       };
       if (isInternalStripeCheckoutHref(mockPassCheckoutUrl)) {

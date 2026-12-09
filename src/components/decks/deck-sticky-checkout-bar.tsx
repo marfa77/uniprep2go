@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import {
   ExamPassCheckoutCta,
   examPassAccessLabel,
@@ -9,10 +9,7 @@ import {
 } from "@/components/checkout/exam-pass-access-cta";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { TrackedCheckoutLink } from "@/components/funnel-tracker";
-import {
-  readCookieConsent,
-  subscribeToCookieConsent,
-} from "@/lib/cookie-consent";
+import { useAnalyticsConsentState } from "@/lib/use-analytics-consent-state";
 import {
   isInternalStripeCheckoutHref,
   normalizeInternalStripeCheckoutHref,
@@ -48,12 +45,7 @@ export function DeckStickyCheckoutBar({
   practiceMockLabel = "Free practice test",
 }: DeckStickyCheckoutBarProps) {
   const [heroVisible, setHeroVisible] = useState(true);
-  const consent = useSyncExternalStore(
-    subscribeToCookieConsent,
-    readCookieConsent,
-    () => null,
-  );
-  const cookieBannerOpen = consent === null;
+  const { bannerOpen: cookieBannerOpen } = useAnalyticsConsentState();
 
   useEffect(() => {
     const sentinel = document.getElementById("deck-hero-cta");

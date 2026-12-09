@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsFooterLink } from "@/components/cookie-settings-panel";
 import { FooterCredit } from "@/components/footer-credit";
 import { PUBLIC_DECK_PRICE_USD } from "@/lib/public-buy-surfaces";
 import { legalLinks, siteConfig } from "@/lib/site";
@@ -32,6 +33,7 @@ export function SiteFooter() {
         <Link className="hover:text-ink" href="/terms">
           Terms
         </Link>
+        <CookieSettingsFooterLink />
       </nav>
       <div className="border-t border-line pt-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">

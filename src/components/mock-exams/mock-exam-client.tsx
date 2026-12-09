@@ -52,6 +52,11 @@ import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import type { MockCompanionCheckout } from "./mock-companion-decks-panel";
 import { MockRunner } from "./mock-runner";
+import {
+  setClarityMockExamTag,
+  setClarityMockState,
+  trackClarityMockFunnelEvent,
+} from "@/lib/clarity-mock";
 import { trackMockEvent } from "./mock-analytics";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -339,6 +344,17 @@ export function MockExamClient({
     setBankTopicLine(labels.join(", "));
   }, [config.slug, config.topics, screen, paywallOpen]);
 
+  useEffect(() => {
+    setClarityMockExamTag(config.slug);
+    if (screen === "landing") {
+      setClarityMockState("landing");
+    } else if (screen === "exam") {
+      setClarityMockState("in_test");
+    } else if (screen === "results") {
+      setClarityMockState("results");
+    }
+  }, [config.slug, screen]);
+
   // Focus shell covers the SEO page — lock background scroll while in session/results.
   useEffect(() => {
     if (screen === "landing") {
@@ -387,6 +403,9 @@ export function MockExamClient({
         mockSlug: config.slug,
         source,
       });
+      trackClarityMockFunnelEvent("mock_started");
+      setClarityMockState("in_test");
+      setClarityMockExamTag(config.slug);
       if (free && !options?.resume) {
         trackMockEvent({
           name: "free_test_start",
@@ -631,6 +650,8 @@ export function MockExamClient({
       repairTopicIds: nextReport.repairPlan.map((item) => item.topicId),
     });
     setScreen("results");
+    trackClarityMockFunnelEvent("results_shown");
+    setClarityMockState("results");
     scrollToTop();
     void refreshPassStatus();
 

@@ -1,18 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { useSyncExternalStore } from "react";
-import {
-  hasAnalyticsConsent,
-  readCookieConsent,
-  subscribeToCookieConsent,
-} from "@/lib/cookie-consent";
 import { applyClarityConsentUpdate } from "@/lib/clarity";
 import {
   applyGoogleConsentUpdate,
   configureGoogleAnalyticsProperty,
 } from "@/lib/gtag";
 import { siteConfig } from "@/lib/site";
+import { useAnalyticsConsentState } from "@/lib/use-analytics-consent-state";
 
 declare global {
   interface Window {
@@ -35,18 +30,18 @@ function loadAhrefsAnalytics() {
 }
 
 export function GoogleAnalytics() {
-  const consent = useSyncExternalStore(
-    subscribeToCookieConsent,
-    readCookieConsent,
-    () => null,
-  );
+  const { analyticsGranted, storedConsent, privacyOptOut, region } = useAnalyticsConsentState();
 
   useEffect(() => {
-    if (consent === null) {
+    if (
+      region === "eu" &&
+      storedConsent === null &&
+      !privacyOptOut
+    ) {
       return;
     }
 
-    if (hasAnalyticsConsent(consent)) {
+    if (analyticsGranted) {
       applyGoogleConsentUpdate(true);
       applyClarityConsentUpdate(true);
       configureGoogleAnalyticsProperty();
@@ -56,7 +51,7 @@ export function GoogleAnalytics() {
 
     applyGoogleConsentUpdate(false);
     applyClarityConsentUpdate(false);
-  }, [consent]);
+  }, [analyticsGranted, privacyOptOut, region, storedConsent]);
 
   return null;
 }

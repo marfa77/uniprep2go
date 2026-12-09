@@ -12,6 +12,7 @@ import { formulaBelongsOnFront } from "@/lib/mock-exams/formula-placement";
 import { FormulaBlock } from "./formula-block";
 import { MathContent } from "./math-content";
 import { QuestionContent } from "./question-content";
+import { trackClarityMockFunnelEvent } from "@/lib/clarity-mock";
 import { trackMockEvent } from "./mock-analytics";
 import {
   formatMockClock,
@@ -229,6 +230,7 @@ export function MockRunner({
       return;
     }
     submittedRef.current = true;
+    trackClarityMockFunnelEvent("mock_submitted");
     onComplete({ answers, elapsedSeconds, startedAt });
   }
 

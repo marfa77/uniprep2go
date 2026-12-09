@@ -6,8 +6,10 @@ import { CookieConsentBanner } from "@/components/cookie-consent-banner";
 import { ClarityScripts } from "@/components/clarity-scripts";
 import { GtagScripts } from "@/components/gtag-scripts";
 import { GoogleAnalytics } from "@/components/google-analytics";
+import { PrivacySignalsBootstrap } from "@/components/privacy-signals-bootstrap";
 import { SiteOrganizationSchema } from "@/components/site-organization-schema";
 import { SkipToContent } from "@/components/skip-to-content";
+import { getServerConsentRegion } from "@/lib/consent-region-server";
 import { defaultMetadata } from "@/lib/seo";
 import "./globals.css";
 
@@ -37,10 +39,12 @@ export default async function RootLayout({
 }>) {
   const headerList = await headers();
   const lang = headerList.get("x-html-lang") === "fr" ? "fr" : "en";
+  const consentRegion = await getServerConsentRegion();
 
   return (
     <html
       lang={lang}
+      data-consent-region={consentRegion}
       // The Telegram Mini App (/tg) and its SDK set attributes on <html> before hydration.
       suppressHydrationWarning
       className={`${literata.variable} ${sourceSans.variable} ${geistMono.variable} h-full antialiased`}
@@ -52,6 +56,7 @@ export default async function RootLayout({
         <SiteOrganizationSchema />
         {children}
         <AttributionBootstrap />
+        <PrivacySignalsBootstrap />
         <GoogleAnalytics />
         <CookieConsentBanner />
       </body>
