@@ -75,7 +75,7 @@ import { buildMockCompanionCheckouts } from "@/lib/mock-exams/mock-companion-dec
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-questions";
 import { getLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
-import { isMockExamRunnableFromQuestions } from "@/lib/mock-exams/question-bank";
+import { hasServeableMockBank } from "@/lib/mock-exams/serveable-mock-questions";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
 import {
   buildMockAnswerBlock,
@@ -247,7 +247,7 @@ export default async function MockExamPage({
   const accessState = deepScrubBuyerPayload(getMockAccessState(slug));
   const clientConfig = deepScrubBuyerPayload(config);
   const questions = await getLiveQuestionBank(slug);
-  const runnable = isMockExamRunnableFromQuestions(slug, questions);
+  const runnable = hasServeableMockBank(slug, questions);
   const jsonLd = buildMockExamPageJsonLd(config);
   const seoCopy = buildMockSeoPageCopy(config);
   const nicheLead = getNicheGooglePageLead(config.slug);
