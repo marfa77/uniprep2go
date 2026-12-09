@@ -8,6 +8,8 @@ import {
   canLoadPaidMockSession,
   gradeMockSession,
 } from "@/lib/mock-exams/mock-session-server";
+import { createPostmockOfferAfterGrade } from "@/lib/postmock-offer/create-after-grade";
+import { getBuyerSession } from "@/lib/buyer/get-buyer-session";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +25,7 @@ export async function POST(
     elapsedSeconds?: unknown;
     startedAt?: unknown;
     completedAt?: unknown;
+    visitorId?: unknown;
   };
   const attemptSeed = typeof body.attemptSeed === "string" ? body.attemptSeed.trim() : "";
   const free = body.free === true;
@@ -65,5 +68,24 @@ export async function POST(
     }
   }
 
-  return Response.json({ ok: true, report: result.report });
+  const visitorId = typeof body.visitorId === "string" ? body.visitorId.trim() : "";
+  let postmockOffer = null;
+  try {
+    postmockOffer = await createPostmockOfferAfterGrade({
+      examSlug: slug,
+      attemptSeed,
+      visitorId,
+      report: result.report,
+    });
+  } catch (error) {
+    console.error("[mock/grade] postmock offer failed", error);
+  }
+
+  const buyerSession = await getBuyerSession();
+  return Response.json({
+    ok: true,
+    report: result.report,
+    postmockOffer,
+    buyerEmail: buyerSession?.email ?? null,
+  });
 }

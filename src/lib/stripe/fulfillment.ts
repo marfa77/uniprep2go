@@ -32,6 +32,8 @@ import {
 } from "./purchase-email";
 import { notifyStripePurchaseCompleted } from "@/lib/telegram-notify";
 import { issueTelegramStudyStartLink } from "@/lib/study/issue-telegram-study-link";
+import { markPostmockOffersPurchasedForEmailExam } from "@/lib/postmock-offer/mark-purchased-for-email";
+import { markPostmockOfferUsed } from "@/lib/postmock-offer/store";
 
 const PAID_STATUSES = new Set(["paid", "no_payment_required"]);
 
@@ -282,6 +284,26 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
   if (!created) {
     const raced = await readStripePurchase(sessionId);
     if (raced) return resultFromExistingPurchase(raced, true);
+  }
+
+  const postmockOfferToken =
+    typeof session.metadata?.postmock_offer_token === "string"
+      ? session.metadata.postmock_offer_token.trim()
+      : "";
+  if (postmockOfferToken && kind === "exam_pass") {
+    try {
+      await markPostmockOfferUsed(postmockOfferToken);
+    } catch (error) {
+      console.error("[stripe/fulfillment] postmock offer consume failed", error);
+    }
+  }
+
+  if (kind === "exam_pass" && email && examSlug) {
+    try {
+      await markPostmockOffersPurchasedForEmailExam({ email, examSlug });
+    } catch (error) {
+      console.error("[stripe/fulfillment] postmock offer email-index consume failed", error);
+    }
   }
 
   try {

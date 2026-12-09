@@ -20,6 +20,7 @@ import {
   newCheckoutAttemptNonce,
   stripeCheckoutIdempotencyKey,
 } from "./idempotency";
+import { postmockStripeCouponId } from "@/lib/postmock-offer/config";
 
 function resolveExamSkuForCheckout(deckSlug?: string, examSlug?: string): ExamSku | null {
   return (
@@ -117,6 +118,7 @@ export function buildStripeCheckoutSessionParams(input: {
   customerEmail?: string;
   checkoutOrigin: string;
   attribution?: AttributionFields & { visitorId?: string };
+  postmockOfferToken?: string;
 }): Stripe.Checkout.SessionCreateParams {
   const origin = input.checkoutOrigin.replace(/\/$/, "");
   const cancelPath = normalizeCheckoutReturnPath(input.returnPath);
@@ -128,6 +130,10 @@ export function buildStripeCheckoutSessionParams(input: {
   };
   if (input.deckSlug) metadata.deck_slug = input.deckSlug;
   if (input.examSlug) metadata.exam_slug = input.examSlug;
+  if (input.postmockOfferToken) metadata.postmock_offer_token = input.postmockOfferToken;
+
+  const postmockCouponId =
+    input.kind === "exam_pass" && input.postmockOfferToken ? postmockStripeCouponId() : null;
 
   const priceId = stripePriceIdForKind(input.kind);
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = priceId
@@ -152,7 +158,9 @@ export function buildStripeCheckoutSessionParams(input: {
     line_items: lineItems,
     success_url: `${origin}/checkout/complete?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}${cancelPath}`,
-    allow_promotion_codes: true,
+    ...(postmockCouponId
+      ? { discounts: [{ coupon: postmockCouponId }], allow_promotion_codes: false }
+      : { allow_promotion_codes: true }),
     customer_email: input.customerEmail,
     metadata,
     payment_intent_data: {
@@ -181,6 +189,7 @@ export async function createStripeCheckoutSession(input: {
   customerEmail?: string;
   checkoutOrigin: string;
   attribution?: AttributionFields & { visitorId?: string };
+  postmockOfferToken?: string;
 }): Promise<Stripe.Checkout.Session> {
   const returnPath = normalizeCheckoutReturnPath(input.returnPath);
   const params = buildStripeCheckoutSessionParams({ ...input, returnPath });

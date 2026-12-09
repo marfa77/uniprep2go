@@ -112,6 +112,22 @@ describe("normalizeCheckoutReturnPath", () => {
     expect(normalizeCheckoutReturnPath("mock-exams/foo")).toBe("/mock-exams/foo");
   });
 
+  it("applies postmock coupon metadata when offer token is set", () => {
+    process.env.STRIPE_POSTMOCK_COUPON_ID = "coupon_postmock_test";
+    const params = buildStripeCheckoutSessionParams({
+      kind: "exam_pass",
+      examSlug: "cfa-level-1-readiness-check",
+      deckSlug: "cfa-level-1-anki-deck",
+      returnPath: "/mock-exams/cfa-level-1-readiness-check",
+      checkoutOrigin: "https://uniprep2go.study",
+      postmockOfferToken: "offer_token_abc",
+    });
+    expect(params.discounts).toEqual([{ coupon: "coupon_postmock_test" }]);
+    expect(params.allow_promotion_codes).toBe(false);
+    expect(params.metadata?.postmock_offer_token).toBe("offer_token_abc");
+    delete process.env.STRIPE_POSTMOCK_COUPON_ID;
+  });
+
   it("merges attribution metadata into checkout sessions", async () => {
     const { createStripeCheckoutSession } = await import("./create-checkout");
     const session = await createStripeCheckoutSession({

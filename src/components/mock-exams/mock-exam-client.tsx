@@ -47,6 +47,8 @@ import { MockPassPaywallModal } from "./mock-pass-paywall";
 import { MockInterestCta } from "./mock-interest-cta";
 import { MockReportPanel } from "./mock-report";
 import { MockResultUpsell, type PassPackCheckout } from "./mock-result-upsell";
+import { PostMockOfferBlock } from "./postmock-offer-block";
+import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import type { MockCompanionCheckout } from "./mock-companion-decks-panel";
 import { MockRunner } from "./mock-runner";
@@ -229,6 +231,8 @@ export function MockExamClient({
   const [sessionLoading, setSessionLoading] = useState(false);
   const [sessionLoadError, setSessionLoadError] = useState<string | null>(null);
   const [sessionDraft, setSessionDraft] = useState<FreeAttemptDraft | undefined>(undefined);
+  const [postmockOffer, setPostmockOffer] = useState<ActivePostmockOffer | null>(null);
+  const [postmockBuyerEmail, setPostmockBuyerEmail] = useState<string | null>(null);
   const cta = getMockCta(accessState);
 
   const persistFreeDraft = useCallback(
@@ -602,9 +606,16 @@ export function MockExamClient({
         elapsedSeconds: input.elapsedSeconds,
         startedAt: input.startedAt,
         completedAt,
+        visitorId: getOrCreateVisitorId(),
       }),
     });
-    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; report?: MockReport; message?: string };
+    const data = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      report?: MockReport;
+      message?: string;
+      postmockOffer?: ActivePostmockOffer | null;
+      buyerEmail?: string | null;
+    };
     if (!res.ok || !data.ok || !data.report) {
       setSessionLoadError(data.message || "Could not score this attempt. Try again.");
       setScreen("landing");
@@ -612,6 +623,8 @@ export function MockExamClient({
     }
     const nextReport = data.report;
 
+    setPostmockOffer(data.postmockOffer ?? null);
+    setPostmockBuyerEmail(data.buyerEmail ?? null);
     setReport(nextReport);
     writeBankHandoff(config.slug, {
       questionIds: nextReport.questionReview.map((item) => item.questionId),
@@ -743,9 +756,23 @@ export function MockExamClient({
         ? { ...linkedCheckout, checkoutUrl: linkedDeckOffer.checkoutUrl }
         : linkedCheckout;
 
+    const showPostmockOffer = Boolean(postmockOffer);
+    const resultExamPassCheckout =
+      paywallEnabled && startDecision === "paywall" && !showPostmockOffer ? mockPassCheckoutUrl : null;
+
     return (
       <MockFocusShell>
         <div className="space-y-6 px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:space-y-8 sm:px-6 sm:py-6">
+          {postmockOffer ? (
+            <PostMockOfferBlock
+              attemptSeed={attemptSeed}
+              deckSlug={config.linkedDeckSlug}
+              mockSlug={config.slug}
+              offer={postmockOffer}
+              placement="results"
+              prefilledEmail={postmockBuyerEmail}
+            />
+          ) : null}
           <MockResultUpsell
             deckCardCount={linkedDeckCardCount}
             deckPageUrl={report.linkedDeckUrl}
@@ -755,7 +782,7 @@ export function MockExamClient({
             isFreeDiagnostic={isFreeDiagnostic}
             linkedCheckout={resultCheckout}
             packCheckout={packCheckout}
-            mockPassCheckoutUrl={paywallEnabled && startDecision === "paywall" ? mockPassCheckoutUrl : null}
+            mockPassCheckoutUrl={resultExamPassCheckout}
             mockSlug={config.slug}
             onMockCta={() => void startMock(sessionMode, "retake")}
             startBusy={startBusy}

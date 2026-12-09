@@ -1,0 +1,39 @@
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  assertPostmockOfferAccess,
+  buildPostmockOfferRecord,
+  markPostmockOfferUsed,
+  postmockOfferIsValid,
+  readPostmockOffer,
+  resetPostmockOfferMemoryForTests,
+  writePostmockOffer,
+} from "./store";
+
+describe("postmock offer store", () => {
+  afterEach(() => {
+    resetPostmockOfferMemoryForTests();
+  });
+
+  it("creates valid offers and marks them used", async () => {
+    const record = buildPostmockOfferRecord({
+      visitorId: "vis_test",
+      attemptSeed: "seed_1",
+      examSlug: "cfa-level-1-readiness-check",
+      deckSlug: "cfa-level-1-anki-deck",
+      heading: "Heading",
+      body: "Body",
+      hasDeck: true,
+      now: new Date("2026-12-09T12:00:00.000Z"),
+    });
+
+    await writePostmockOffer(record);
+    const loaded = await readPostmockOffer(record.token);
+    expect(postmockOfferIsValid(loaded)).toBe(true);
+    expect(assertPostmockOfferAccess(loaded!, { visitorId: "vis_test" }).ok).toBe(true);
+    expect(assertPostmockOfferAccess(loaded!, { visitorId: "other" }).ok).toBe(false);
+
+    await markPostmockOfferUsed(record.token);
+    const used = await readPostmockOffer(record.token);
+    expect(postmockOfferIsValid(used)).toBe(false);
+  });
+});
