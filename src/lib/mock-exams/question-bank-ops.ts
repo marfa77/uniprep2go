@@ -1,4 +1,5 @@
 import { unstable_cache } from "next/cache";
+import { filterServeableMockQuestions } from "./serveable-mock-questions";
 import { getQuestionBank, isMockExamRunnableFromQuestions } from "./question-bank";
 import type { MockQuestion } from "./types";
 
@@ -119,6 +120,7 @@ export async function getLiveQuestionBank(examSlug: string): Promise<MockQuestio
       questions = gitQuestions;
     }
   }
+  questions = filterServeableMockQuestions(questions);
   liveCache.set(examSlug, { expiresAt: Date.now() + CACHE_TTL_MS, questions });
   return questions;
 }

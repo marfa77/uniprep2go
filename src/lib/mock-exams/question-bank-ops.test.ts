@@ -107,7 +107,8 @@ describe("question-bank-ops", () => {
     );
 
     const questions = await getLiveQuestionBank(slug);
-    expect(questions.length).toBeGreaterThan(150);
+    expect(questions.length).toBeGreaterThan(40);
+    expect(questions.every((q) => !q.options.some((o) => /Not this fact/i.test(o.text)))).toBe(true);
     expect(questions.some((q) => q.topicId === "systeme-institutionnel")).toBe(true);
   });
 
