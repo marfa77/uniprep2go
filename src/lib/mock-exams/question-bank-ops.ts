@@ -11,7 +11,16 @@ import {
 } from "./serveable-mock-questions";
 import type { MockQuestion } from "./types";
 
-const CACHE_TTL_MS = 5 * 60 * 1000;
+/** ISR / fetch revalidate for ops RPC reads (seconds). */
+export const OPS_LIVE_BANK_REVALIDATE_SEC = 300;
+
+export const OPS_LIVE_BANK_TAG = "ops-live-bank";
+
+export function opsLiveBankSlugTag(examSlug: string) {
+  return `ops-live-bank:${examSlug}`;
+}
+
+const CACHE_TTL_MS = 60 * 1000;
 const cache = new Map<string, { expiresAt: number; questions: MockQuestion[] }>();
 const liveCache = new Map<string, { expiresAt: number; questions: MockQuestion[] }>();
 
@@ -61,7 +70,7 @@ async function fetchOpsQuestions(examSlug: string, rpc: string): Promise<MockQue
       "X-Bank-Revision": "20261022",
     },
     body: JSON.stringify({ p_slug: examSlug }),
-    next: { revalidate: 3600 },
+    next: { revalidate: OPS_LIVE_BANK_REVALIDATE_SEC },
   });
   const text = await response.text();
   if (!response.ok) {
@@ -99,9 +108,16 @@ async function readLiveOpsBank(examSlug: string): Promise<MockQuestion[]> {
   return questions;
 }
 
-const readCachedLiveOpsBank = unstable_cache(readLiveOpsBank, ["live-mock-bank-v2"], {
-  revalidate: 3600,
-});
+async function readCachedLiveOpsBank(examSlug: string): Promise<MockQuestion[]> {
+  return unstable_cache(
+    async () => readLiveOpsBank(examSlug),
+    ["live-mock-bank-v2", "v2", examSlug],
+    {
+      revalidate: OPS_LIVE_BANK_REVALIDATE_SEC,
+      tags: [OPS_LIVE_BANK_TAG, opsLiveBankSlugTag(examSlug)],
+    },
+  )();
+}
 
 function finalizeLiveQuestions(examSlug: string, raw: MockQuestion[]): LiveQuestionBankResult {
   if (raw.length === 0) {

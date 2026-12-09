@@ -5,9 +5,16 @@ import {
   fetchQuestionBankFromOps,
   getLiveQuestionBank,
   loadLiveQuestionBank,
+  OPS_LIVE_BANK_REVALIDATE_SEC,
+  opsLiveBankSlugTag,
 } from "./question-bank-ops";
 
 describe("question-bank-ops", () => {
+  it("uses 5-minute ISR and per-slug cache tags", () => {
+    expect(OPS_LIVE_BANK_REVALIDATE_SEC).toBe(300);
+    expect(opsLiveBankSlugTag("sie-full-mock")).toBe("ops-live-bank:sie-full-mock");
+  });
+
   afterEach(() => {
     clearQuestionBankOpsCache();
     vi.unstubAllGlobals();
