@@ -97,7 +97,7 @@ import { PracticeOptionsComparedSection } from "@/components/mock-exams/practice
 import { MockExamEditorialSection } from "@/components/mock-exams/mock-exam-editorial-section";
 import { getMockEditorialBundle } from "@/lib/mock-exams/editorial";
 import { buildSocialMetadata } from "@/lib/social-metadata";
-import { finalize, fitMetaDescription, leafPageTitle, mockExamRobots, shouldIndexMockExam } from "@/lib/seo";
+import { finalize, fitMetaDescription, leafPageTitle, mockExamRobots } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import {
   FLANDERS_MO_CHECKOUT_CURRENCY_NOTE,
@@ -254,7 +254,9 @@ export default async function MockExamPage({
   const seoCopy = buildMockSeoPageCopy(config);
   const nicheLead = getNicheGooglePageLead(config.slug);
   const sampleQuestions =
-    runnable && questions.length > 0 && shouldIndexMockExam(config.slug)
+    // Samples are the main proof of quality for ad visitors, so show them on
+    // every runnable landing, including noindex ones (e.g. state real estate).
+    runnable && questions.length > 0
       ? pickMockSampleQuestions(
           questions,
           5,
