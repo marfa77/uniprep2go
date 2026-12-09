@@ -48,6 +48,7 @@ type MockRunnerProps = {
     startedAt: string;
   }) => void;
   onExit: () => void;
+  onRunnerPhaseChange?: (phase: "question" | "review") => void;
 };
 
 function learnOptionClass(tone: ReturnType<typeof learnOptionFeedback>, selected: boolean) {
@@ -81,6 +82,7 @@ export function MockRunner({
   onDraftChange,
   onComplete,
   onExit,
+  onRunnerPhaseChange,
 }: MockRunnerProps) {
   const isLearn = mode === "learn";
   const [currentIndex, setCurrentIndex] = useState(() => {
@@ -126,8 +128,15 @@ export function MockRunner({
     });
   }
 
+  useEffect(() => {
+    onRunnerPhaseChange?.(reviewMode ? "review" : "question");
+  }, [onRunnerPhaseChange, reviewMode]);
+
   // Keep the question card in view — never jump to the page hero above the runner.
   useEffect(() => {
+    if (reviewMode) {
+      return;
+    }
     scrollSessionIntoView();
   }, [currentIndex, reviewMode]);
 
@@ -225,13 +234,31 @@ export function MockRunner({
     });
   }
 
-  function submitExam() {
+  function submitExam(fromConfirm = false) {
     if (submittedRef.current) {
       return;
+    }
+    if (fromConfirm) {
+      trackMockEvent({
+        name: "mock_submit_confirmed",
+        deckSlug: config.linkedDeckSlug,
+        mockSlug: config.slug,
+        source: `mock:${config.slug}:${mode}:submit_confirm`,
+      });
     }
     submittedRef.current = true;
     trackClarityMockFunnelEvent("mock_submitted");
     onComplete({ answers, elapsedSeconds, startedAt });
+  }
+
+  function openReview() {
+    trackMockEvent({
+      name: "mock_review_opened",
+      deckSlug: config.linkedDeckSlug,
+      mockSlug: config.slug,
+      source: `mock:${config.slug}:${mode}:review`,
+    });
+    setReviewMode(true);
   }
 
   function goNextOrFinish() {
@@ -327,7 +354,7 @@ export function MockRunner({
               <div className="mt-6 flex flex-col gap-2 sm:flex-row">
                 <button
                   className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#18140f] px-5 text-sm font-semibold text-[#fffaf0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
-                  onClick={submitExam}
+                  onClick={() => submitExam(true)}
                   type="button"
                 >
                   Confirm submit
@@ -496,7 +523,7 @@ export function MockRunner({
               : "Next"
             : "Review & submit"
         }
-        onPrimary={isLearn ? goNextOrFinish : () => setReviewMode(true)}
+        onPrimary={isLearn ? goNextOrFinish : openReview}
       />
     </div>
   );

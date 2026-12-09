@@ -113,7 +113,13 @@ export function MockResultUpsell({
       <p className={`font-mono text-xs uppercase tracking-[0.24em] ${toneEyebrow[upsell.tone]}`}>
         {isFreeDiagnostic ? "Free diagnostic result" : "Mock result"}
       </p>
-      <h2 className="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{upsell.headline}</h2>
+      <h2
+        className="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
+        id="mock-results-heading"
+        tabIndex={-1}
+      >
+        {upsell.headline}
+      </h2>
       {upsell.sampleNote ? (
         <p className="mt-2 max-w-3xl text-sm leading-6 text-[#5f5749]">{upsell.sampleNote}</p>
       ) : null}

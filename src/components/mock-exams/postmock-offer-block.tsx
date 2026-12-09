@@ -10,6 +10,9 @@ import {
   POSTMOCK_OFFER_DISCOUNTED_PRICE_USD,
   POSTMOCK_OFFER_LIST_PRICE_USD,
 } from "@/lib/postmock-offer/constants";
+import { observePostmockOfferVisibility } from "@/lib/postmock-offer/visibility-tracking";
+
+const postmockOfferViewSeen = new Set<string>();
 
 function formatCountdown(msLeft: number): string {
   if (msLeft <= 0) return "00:00:00";
@@ -40,6 +43,7 @@ export function PostMockOfferBlock({
   prefilledEmail,
   placement,
 }: PostMockOfferBlockProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [now, setNow] = useState(() => Date.now());
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -48,8 +52,6 @@ export function PostMockOfferBlock({
   const [emailError, setEmailError] = useState<string | null>(null);
   const [emailSent, setEmailSent] = useState(Boolean(offer.emailSent));
   const [emailOpen, setEmailOpen] = useState(Boolean(prefilledEmail?.trim()));
-  const sectionRef = useRef<HTMLElement>(null);
-  const offerShownTracked = useRef(false);
 
   const msLeft = useMemo(() => Date.parse(offer.expiresAt) - now, [offer.expiresAt, now]);
   const expired = msLeft <= 0;
@@ -60,41 +62,51 @@ export function PostMockOfferBlock({
       : offer.listPriceUsd;
   const discountLabel = `$${POSTMOCK_OFFER_DISCOUNTED_PRICE_USD.toFixed(2)} lifetime`;
 
+  const offerVisibilityKey = `${offer.token}:${placement}`;
+
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
 
   useEffect(() => {
-    trackMockEvent({
-      name: "postmock_offer_view",
-      deckSlug,
-      mockSlug,
-      source: `postmock_offer:${mockSlug}:${placement}`,
-    });
-  }, [deckSlug, mockSlug, placement]);
-
-  useEffect(() => {
     const node = sectionRef.current;
-    if (!node || offerShownTracked.current) {
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting || offerShownTracked.current) {
-          return;
-        }
-        offerShownTracked.current = true;
-        trackClarityMockFunnelEvent("offer_shown");
+    if (!node) return;
+
+    return observePostmockOfferVisibility(
+      node,
+      offerVisibilityKey,
+      {
+        onMounted: () => {
+          trackMockEvent({
+            name: "postmock_offer_mounted",
+            deckSlug,
+            mockSlug,
+            source: `postmock_offer:${mockSlug}:${placement}:mount`,
+          });
+        },
+        onVisible: () => {
+          trackMockEvent({
+            name: "postmock_offer_view",
+            deckSlug,
+            mockSlug,
+            source: `postmock_offer:${mockSlug}:${placement}`,
+          });
+          trackClarityMockFunnelEvent("offer_shown");
+        },
       },
-      { threshold: 0.2 },
+      postmockOfferViewSeen,
     );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  }, [deckSlug, mockSlug, offerVisibilityKey, placement]);
 
   async function onCheckout() {
     if (checkoutBusy || expired) return;
+    trackMockEvent({
+      name: "postmock_offer_checkout_started",
+      deckSlug,
+      mockSlug,
+      source: `postmock_offer:${mockSlug}:${placement}:checkout`,
+    });
     trackMockEvent({
       name: "postmock_offer_click",
       deckSlug,
