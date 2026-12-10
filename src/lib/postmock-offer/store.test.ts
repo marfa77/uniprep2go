@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   assertPostmockOfferAccess,
   buildPostmockOfferRecord,
@@ -10,7 +10,15 @@ import {
 } from "./store";
 
 describe("postmock offer store", () => {
+  const fixedNow = new Date("2026-12-09T12:00:00.000Z");
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(fixedNow);
+  });
+
   afterEach(() => {
+    vi.useRealTimers();
     resetPostmockOfferMemoryForTests();
   });
 
@@ -23,7 +31,7 @@ describe("postmock offer store", () => {
       heading: "Heading",
       body: "Body",
       hasDeck: true,
-      now: new Date("2026-12-09T12:00:00.000Z"),
+      now: fixedNow,
     });
 
     await writePostmockOffer(record);

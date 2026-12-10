@@ -53,9 +53,13 @@ export function InternalStripeCheckoutCta({
     try {
       await postStripeCheckoutAndRedirect(stripePath);
     } catch (cause) {
+      const detail =
+        cause instanceof Error && cause.message && cause.message !== "Could not start checkout."
+          ? cause.message
+          : null;
       console.error("[stripe/checkout] client start failed", cause);
       setBusy(false);
-      setError(CHECKOUT_ERROR_MESSAGE);
+      setError(detail ?? CHECKOUT_ERROR_MESSAGE);
     }
   };
 

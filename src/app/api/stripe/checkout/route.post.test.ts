@@ -60,4 +60,50 @@ describe("POST /api/stripe/checkout", () => {
       }),
     );
   });
+
+  it("returns ok for PTCB exam_pass SKU mapping", async () => {
+    const response = await POST(
+      new Request("https://uniprep2go.study/api/stripe/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "exam_pass",
+          deckSlug: "ptcb-pharmacy-technician-anki-deck",
+          examSlug: "ptcb-pharmacy-technician-mock",
+          returnPath: "/mock-exams/ptcb-pharmacy-technician-mock",
+        }),
+      }),
+    );
+
+    const data = (await response.json()) as { ok?: boolean; url?: string };
+    expect(response.status).toBe(200);
+    expect(data.ok).toBe(true);
+    expect(createStripeCheckoutSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kind: "exam_pass",
+        deckSlug: "ptcb-pharmacy-technician-anki-deck",
+        examSlug: "ptcb-pharmacy-technician-mock",
+      }),
+    );
+  });
+
+  it("rejects exam_pass when SKU cannot be resolved", async () => {
+    const response = await POST(
+      new Request("https://uniprep2go.study/api/stripe/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "exam_pass",
+          deckSlug: "not-a-real-deck-slug",
+          examSlug: "not-a-real-mock-slug",
+          returnPath: "/mock-exams/not-a-real-mock-slug",
+        }),
+      }),
+    );
+
+    const data = (await response.json()) as { ok?: boolean; error?: string };
+    expect(response.status).toBe(400);
+    expect(data.ok).toBe(false);
+    expect(createStripeCheckoutSession).not.toHaveBeenCalled();
+  });
 });

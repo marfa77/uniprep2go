@@ -27,7 +27,15 @@ export async function postStripeCheckoutAndRedirect(checkoutPath: string): Promi
   };
 
   if (!response.ok || !data.url) {
-    throw new Error(data.message ?? "Could not start checkout.");
+    const reason =
+      typeof (data as { reason?: string }).reason === "string"
+        ? (data as { reason: string }).reason
+        : null;
+    const message = data.message ?? "Could not start checkout.";
+    const err = new Error(message) as Error & { status?: number; reason?: string };
+    err.status = response.status;
+    if (reason) err.reason = reason;
+    throw err;
   }
 
   await waitForBeginCheckoutConversion();

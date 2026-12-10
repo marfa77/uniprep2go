@@ -7,6 +7,10 @@ import { pickAttributionPayload } from "@/lib/attribution-fields";
 import { createStripeCheckoutSession } from "@/lib/stripe/create-checkout";
 import { parseCheckoutKind } from "@/lib/stripe/fulfillment";
 import {
+  resolveExamSkuFromDeckSlug,
+  resolveExamSkuFromExamSlug,
+} from "@/lib/exam-sku";
+import {
   parseStripeCheckoutStartPath,
   stripeCheckoutFallbackPath,
 } from "@/lib/stripe/parse-checkout-start";
@@ -17,8 +21,11 @@ import {
 
 export const dynamic = "force-dynamic";
 
-function badRequest(message: string) {
-  return stripeApiJson({ ok: false, message }, { status: 400 });
+function badRequest(message: string, reason?: string) {
+  if (reason) {
+    console.warn("[stripe/checkout] rejected", { reason, message });
+  }
+  return stripeApiJson({ ok: false, message, ...(reason ? { reason } : {}) }, { status: 400 });
 }
 
 /** GET must not create Stripe sessions (crawlers were opening ~140/day). Send users back to the product page. */
@@ -68,7 +75,21 @@ export async function POST(request: Request) {
     return badRequest("deckSlug is required for deck checkout.");
   }
   if (kind === "exam_pass" && !examSlug && !deckSlug) {
-    return badRequest("examSlug or deckSlug is required for Exam Pass checkout.");
+    return badRequest(
+      "examSlug or deckSlug is required for Exam Pass checkout.",
+      "exam_pass_missing_slug",
+    );
+  }
+  if (kind === "exam_pass") {
+    const sku =
+      (examSlug ? resolveExamSkuFromExamSlug(examSlug) : null) ??
+      (deckSlug ? resolveExamSkuFromDeckSlug(deckSlug) : null);
+    if (!sku) {
+      return badRequest(
+        "This exam is not available for Exam Pass checkout.",
+        "exam_pass_unknown_sku",
+      );
+    }
   }
 
   try {
