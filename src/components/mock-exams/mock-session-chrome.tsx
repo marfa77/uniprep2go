@@ -1,6 +1,8 @@
 "use client";
 
 import type { MockSessionMode } from "@/lib/mock-exams/session-mode";
+import type { MockRunnerCopy } from "@/lib/mock-exams/mock-runner-copy";
+import { getMockRunnerCopy } from "@/lib/mock-exams/mock-runner-copy";
 
 export function formatMockClock(totalSeconds: number) {
   const safe = Math.max(0, totalSeconds);
@@ -44,6 +46,7 @@ type MockSessionChromeProps = {
   answeredCount: number;
   elapsedSeconds: number;
   durationSeconds: number;
+  copy?: MockRunnerCopy;
 };
 
 export function MockSessionChrome({
@@ -55,14 +58,15 @@ export function MockSessionChrome({
   answeredCount,
   elapsedSeconds,
   durationSeconds,
+  copy = getMockRunnerCopy("en"),
 }: MockSessionChromeProps) {
   const isLearn = mode === "learn";
   const remaining = Math.max(0, durationSeconds - elapsedSeconds);
   const urgent = !isLearn && durationSeconds > 0 && remaining / durationSeconds <= 0.1;
   const progressCurrent = isLearn ? questionIndex + 1 : answeredCount;
   const progressLabel = isLearn
-    ? `Question ${questionIndex + 1} of ${questionCount}`
-    : `${answeredCount} of ${questionCount} answered`;
+    ? copy.questionPosition(questionIndex + 1, questionCount)
+    : copy.answeredProgress(answeredCount, questionCount);
 
   return (
     <div className="sticky top-0 z-20 border-b border-line bg-paper px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-6 sm:py-4 sm:pt-[max(1rem,env(safe-area-inset-top))]">
@@ -70,7 +74,7 @@ export function MockSessionChrome({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center border border-line bg-white px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-navy sm:px-3 sm:text-xs">
-              {isLearn ? "Learn" : "Exam"}
+              {isLearn ? copy.learnBadge : copy.examBadge}
             </span>
             <span className="truncate font-mono text-[11px] uppercase tracking-[0.18em] text-[#5f5749] sm:text-xs sm:tracking-[0.2em]">
               {shortTitle}
@@ -85,7 +89,7 @@ export function MockSessionChrome({
           </p>
           {!isLearn ? (
             <p className="mt-0.5 text-xs font-semibold tabular-nums text-navy sm:text-sm">
-              {answeredCount} of {questionCount} answered
+              {copy.answeredProgress(answeredCount, questionCount)}
             </p>
           ) : null}
         </div>
@@ -95,7 +99,7 @@ export function MockSessionChrome({
               ? "border-[#7a2e2e]/40 bg-[#fff0f0] text-[#7a2e2e]"
               : "border-[#18140f]/15 bg-[#fffaf0] text-[#18140f]"
           }`}
-          title={isLearn ? undefined : "Time remaining"}
+          title={isLearn ? undefined : copy.timeRemainingTitle}
         >
           {isLearn ? `${answeredCount}/${questionCount}` : formatMockClock(remaining)}
         </div>
@@ -108,48 +112,66 @@ export function MockSessionChrome({
 }
 
 type MockStickyToolbarProps = {
+  copy?: MockRunnerCopy;
   onExit: () => void;
   onPrevious: () => void;
   previousDisabled: boolean;
-  /** Exam mode: jump to next question without submitting. */
-  onNext?: () => void;
-  nextDisabled?: boolean;
-  primaryLabel: string;
-  primaryDisabled?: boolean;
-  onPrimary: () => void;
+  mode: MockSessionMode;
+  /** Learn: single primary (next or see report). Exam: see results vs next hierarchy. */
+  learnPrimaryLabel: string;
+  learnPrimaryDisabled?: boolean;
+  onLearnPrimary: () => void;
+  onExamNext?: () => void;
+  examNextDisabled?: boolean;
+  onExamSeeResults?: () => void;
+  examSeeResultsPrimary?: boolean;
 };
 
 type MockReviewSubmitBarProps = {
+  copy?: MockRunnerCopy;
   answeredCount: number;
   questionCount: number;
   onSubmit: () => void;
   onContinueExam: () => void;
 };
 
+const stickyBarShellClass =
+  "sticky bottom-0 z-[55] border-t border-line bg-paper px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4 sm:pb-[max(1rem,env(safe-area-inset-bottom))] [html[data-mock-session]_&]:z-[55]";
+
+const navButtonClass =
+  "inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-white px-3 text-sm font-semibold text-ink transition hover:border-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-40 sm:min-h-12 sm:px-5";
+
+const primaryButtonClass =
+  "inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-md bg-navy px-3 text-sm font-semibold text-white transition hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-40 sm:min-h-12 sm:w-auto sm:flex-none sm:px-6";
+
+const secondaryButtonClass =
+  "inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md border border-line bg-transparent px-3 text-sm font-semibold text-[#5f5749] transition hover:border-navy hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-40 sm:min-h-12 sm:px-5";
+
 export function MockStickyToolbar({
+  copy = getMockRunnerCopy("en"),
   onExit,
   onPrevious,
   previousDisabled,
-  onNext,
-  nextDisabled,
-  primaryLabel,
-  primaryDisabled,
-  onPrimary,
+  mode,
+  learnPrimaryLabel,
+  learnPrimaryDisabled,
+  onLearnPrimary,
+  onExamNext,
+  examNextDisabled,
+  onExamSeeResults,
+  examSeeResultsPrimary = false,
 }: MockStickyToolbarProps) {
-  const navButtonClass =
-    "inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-white px-3 text-sm font-semibold text-ink transition hover:border-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-40 sm:min-h-12 sm:px-5";
-  const primaryButtonClass =
-    "inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-md bg-navy px-3 text-sm font-semibold text-white transition hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-40 sm:min-h-12 sm:w-auto sm:flex-none sm:px-6";
+  const isLearn = mode === "learn";
 
   return (
-    <div className="sticky bottom-0 z-20 border-t border-line bg-paper px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4 sm:pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div className={stickyBarShellClass}>
       <div className="flex items-center gap-2 sm:justify-between sm:gap-3">
         <button
           className="min-h-10 shrink-0 rounded-full px-1 text-sm font-medium text-[#5f5749] underline-offset-4 transition hover:text-[#18140f] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] sm:min-h-12 sm:px-4"
           onClick={onExit}
           type="button"
         >
-          Exit
+          {copy.exit}
         </button>
 
         <div className="flex min-w-0 flex-1 gap-2 sm:flex-none sm:flex-wrap sm:items-center sm:justify-end">
@@ -159,26 +181,51 @@ export function MockStickyToolbar({
             onClick={onPrevious}
             type="button"
           >
-            Previous
+            {copy.previous}
           </button>
-          {onNext ? (
+          {isLearn ? (
             <button
-              className={navButtonClass}
-              disabled={nextDisabled}
-              onClick={onNext}
+              className={primaryButtonClass}
+              disabled={learnPrimaryDisabled}
+              onClick={onLearnPrimary}
               type="button"
             >
-              Next
+              {learnPrimaryLabel}
             </button>
-          ) : null}
-          <button
-            className={primaryButtonClass}
-            disabled={primaryDisabled}
-            onClick={onPrimary}
-            type="button"
-          >
-            {primaryLabel}
-          </button>
+          ) : examSeeResultsPrimary && onExamSeeResults ? (
+            <>
+              <button className={primaryButtonClass} onClick={onExamSeeResults} type="button">
+                {copy.seeResults}
+              </button>
+              {onExamNext && !examNextDisabled ? (
+                <button
+                  className={secondaryButtonClass}
+                  onClick={onExamNext}
+                  type="button"
+                >
+                  {copy.next}
+                </button>
+              ) : null}
+            </>
+          ) : (
+            <>
+              {onExamNext ? (
+                <button
+                  className={primaryButtonClass}
+                  disabled={examNextDisabled}
+                  onClick={onExamNext}
+                  type="button"
+                >
+                  {copy.next}
+                </button>
+              ) : null}
+              {onExamSeeResults ? (
+                <button className={secondaryButtonClass} onClick={onExamSeeResults} type="button">
+                  {copy.seeResults}
+                </button>
+              ) : null}
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -187,28 +234,26 @@ export function MockStickyToolbar({
 
 /** Sticky one-tap submit during review — keeps results CTA visible on long mobile scroll lists. */
 export function MockReviewSubmitBar({
+  copy = getMockRunnerCopy("en"),
   answeredCount,
   questionCount,
   onSubmit,
   onContinueExam,
 }: MockReviewSubmitBarProps) {
-  const primaryButtonClass =
-    "inline-flex min-h-12 w-full items-center justify-center rounded-md bg-navy px-4 text-sm font-semibold text-white transition hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:min-h-12";
-
   return (
-    <div className="sticky bottom-0 z-20 border-t border-line bg-paper px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4 sm:pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div className={stickyBarShellClass}>
       <p className="mb-2 text-center text-xs tabular-nums text-[#5f5749] sm:text-sm">
-        {answeredCount} of {questionCount} answered · blanks score as incorrect
+        {copy.reviewBarSummary(answeredCount, questionCount)}
       </p>
-      <button className={primaryButtonClass} onClick={onSubmit} type="button">
-        See my results
+      <button className={primaryButtonClass + " w-full"} onClick={onSubmit} type="button">
+        {copy.seeMyResults}
       </button>
       <button
         className="mt-2 flex min-h-10 w-full items-center justify-center text-sm font-medium text-[#5f5749] underline-offset-4 transition hover:text-[#18140f] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
         onClick={onContinueExam}
         type="button"
       >
-        Continue exam
+        {copy.continueExam}
       </button>
     </div>
   );

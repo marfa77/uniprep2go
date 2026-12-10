@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  decodeStripeCheckoutHrefEntities,
   isInternalStripeCheckoutHref,
   normalizeInternalStripeCheckoutHref,
   resolveBankPassCheckoutUrl,
@@ -7,6 +8,17 @@ import {
 
 afterEach(() => {
   delete process.env.PAYMENTS_PROVIDER;
+});
+
+describe("decodeStripeCheckoutHrefEntities", () => {
+  it("normalizes HTML-encoded ampersands in checkout query strings", () => {
+    const encoded =
+      "/api/stripe/checkout?kind=exam_pass&amp;deckSlug=ptcb-pharmacy-technician-anki-deck&amp;examSlug=ptcb-pharmacy-technician-mock";
+    const decoded = decodeStripeCheckoutHrefEntities(encoded);
+    expect(decoded).toContain("kind=exam_pass&deckSlug=");
+    expect(isInternalStripeCheckoutHref(encoded)).toBe(true);
+    expect(normalizeInternalStripeCheckoutHref(encoded)).toBe(decoded);
+  });
 });
 
 describe("isInternalStripeCheckoutHref", () => {

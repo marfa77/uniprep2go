@@ -20,6 +20,9 @@ import {
   MockSessionChrome,
   MockStickyToolbar,
 } from "./mock-session-chrome";
+import { getMockRunnerCopy } from "@/lib/mock-exams/mock-runner-copy";
+import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import { mockExamToolbarCtaState } from "@/lib/mock-exams/mock-runner-cta";
 import type { FreeAttemptDraft } from "@/lib/mock-exams/free-attempt";
 
 type QuestionReveal = {
@@ -81,6 +84,7 @@ export function MockRunner({
   onRunnerPhaseChange,
 }: MockRunnerProps) {
   const isLearn = mode === "learn";
+  const runnerCopy = getMockRunnerCopy(mockRunnerUiLocale(examSlug));
   const [currentIndex, setCurrentIndex] = useState(() => {
     const raw = initialDraft?.currentIndex;
     if (typeof raw !== "number" || !Number.isFinite(raw)) return 0;
@@ -270,27 +274,38 @@ export function MockRunner({
     setCurrentIndex((value) => Math.min(questions.length - 1, value + 1));
   }
 
+  const { promoteSeeResults: seeResultsPrimary } = mockExamToolbarCtaState({
+    currentIndex,
+    questionCount: questions.length,
+    answeredCount,
+  });
+
   if (reviewMode && !isLearn) {
     return (
       <div ref={sessionAnchorRef} className="flex min-h-full flex-col">
         <div className="flex-1 px-3 py-4 sm:px-6 sm:py-8">
           <div className="rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-4 sm:rounded-3xl sm:p-8">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">Exam · review</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Your results are ready</h2>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
+              {runnerCopy.reviewEyebrow}
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight">{runnerCopy.reviewTitle}</h2>
             <p className="mt-3 text-sm leading-7 text-[#4f493e]">
-              Tap <span className="font-semibold text-[#18140f]">See my results</span> for your topic
-              scores and repair plan. Unanswered items count as incorrect — you can finish early anytime.
+              {runnerCopy.reviewLead(runnerCopy.seeMyResults)}
             </p>
             <p className="mt-2 text-sm tabular-nums text-[#5f5749]">
-              {answeredCount} of {questions.length} answered · {formatMockClock(elapsedSeconds)} elapsed
+              {runnerCopy.reviewProgress(
+                answeredCount,
+                questions.length,
+                formatMockClock(elapsedSeconds),
+              )}
             </p>
             {elapsedSeconds >= durationSeconds ? (
               <p className="mt-3 rounded-2xl border border-[#7a2e2e]/20 bg-[#fff0f0] p-3 text-sm leading-7 text-[#7a2e2e]">
-                Time is up — open your readiness report below.
+                {runnerCopy.timeUp}
               </p>
             ) : null}
             <p className="mt-4 text-xs font-medium uppercase tracking-[0.12em] text-[#5f5749]">
-              Jump to a question (optional)
+              {runnerCopy.jumpToQuestion}
             </p>
             <ul className="mt-2 divide-y divide-[#18140f]/10 rounded-2xl border border-[#18140f]/10">
               {questions.map((question, index) => {
@@ -318,7 +333,7 @@ export function MockRunner({
                             : "bg-[#18140f]/5 text-[#7a6e5a]"
                         }`}
                       >
-                        {selected ? "Answered" : "Blank"}
+                        {selected ? runnerCopy.answeredTag : runnerCopy.blankTag}
                       </span>
                     </button>
                   </li>
@@ -329,6 +344,7 @@ export function MockRunner({
         </div>
         <MockReviewSubmitBar
           answeredCount={answeredCount}
+          copy={runnerCopy}
           onContinueExam={() => setReviewMode(false)}
           onSubmit={() => submitExam(true)}
           questionCount={questions.length}
@@ -354,6 +370,7 @@ export function MockRunner({
     <div ref={sessionAnchorRef} className="flex min-h-full flex-col scroll-mt-0">
       <MockSessionChrome
         answeredCount={answeredCount}
+        copy={runnerCopy}
         durationSeconds={durationSeconds}
         elapsedSeconds={elapsedSeconds}
         mode={mode}
@@ -374,7 +391,7 @@ export function MockRunner({
           </div>
         ) : null}
         <div
-          aria-label="Answer choices"
+          aria-label={runnerCopy.answerChoicesLabel}
           className="mt-3 space-y-2 sm:mt-6 sm:space-y-3"
           role="radiogroup"
         >
@@ -428,10 +445,12 @@ export function MockRunner({
             }`}
             role="status"
           >
-            <p className="text-base font-semibold">{isCorrect ? "Correct" : "Incorrect"}</p>
+            <p className="text-base font-semibold">
+              {isCorrect ? runnerCopy.correct : runnerCopy.incorrect}
+            </p>
             {!isCorrect && correctOption ? (
               <p className="text-[#4f493e]">
-                <span className="font-medium text-[#18140f]">Correct answer:</span>{" "}
+                <span className="font-medium text-[#18140f]">{runnerCopy.correctAnswer}</span>{" "}
                 <span className="font-semibold uppercase">{correctOption.id}.</span>{" "}
                 <MathContent text={correctOption.text} />
               </p>
@@ -440,14 +459,14 @@ export function MockRunner({
               <FormulaBlock text={reveal.formula} />
             ) : null}
             <div>
-              <p className="font-medium text-[#18140f]">Why this is correct</p>
+              <p className="font-medium text-[#18140f]">{runnerCopy.whyCorrect}</p>
               <p className="mt-1.5 text-[#4f493e]">
                 <MathContent text={reveal?.explanation ?? ""} />
               </p>
             </div>
             {distractorExplanation ? (
               <div>
-                <p className="font-medium text-[#18140f]">Why your answer was wrong</p>
+                <p className="font-medium text-[#18140f]">{runnerCopy.whyWrong}</p>
                 <p className="mt-1.5 text-[#5f5749]">
                   <MathContent text={distractorExplanation} />
                 </p>
@@ -459,24 +478,24 @@ export function MockRunner({
       </div>
 
       <MockStickyToolbar
-        onExit={onExit}
-        onNext={
-          isLearn
-            ? undefined
-            : () => setCurrentIndex((value) => Math.min(questions.length - 1, value + 1))
-        }
-        nextDisabled={!isLearn && currentIndex >= questions.length - 1}
-        onPrevious={() => setCurrentIndex((value) => Math.max(0, value - 1))}
-        previousDisabled={currentIndex === 0}
-        primaryDisabled={isLearn ? !currentRevealed : false}
-        primaryLabel={
+        copy={runnerCopy}
+        examNextDisabled={currentIndex >= questions.length - 1}
+        examSeeResultsPrimary={seeResultsPrimary}
+        learnPrimaryDisabled={isLearn ? !currentRevealed : false}
+        learnPrimaryLabel={
           isLearn
             ? currentIndex >= questions.length - 1
-              ? "See report"
-              : "Next"
-            : "See results"
+              ? runnerCopy.seeReport
+              : runnerCopy.next
+            : runnerCopy.next
         }
-        onPrimary={isLearn ? goNextOrFinish : openReview}
+        mode={mode}
+        onExamNext={() => setCurrentIndex((value) => Math.min(questions.length - 1, value + 1))}
+        onExamSeeResults={isLearn ? undefined : openReview}
+        onExit={onExit}
+        onLearnPrimary={goNextOrFinish}
+        onPrevious={() => setCurrentIndex((value) => Math.max(0, value - 1))}
+        previousDisabled={currentIndex === 0}
       />
     </div>
   );
