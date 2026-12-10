@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import type { PublicMockQuestion } from "@/lib/mock-exams/public-question";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import {
@@ -16,12 +16,10 @@ import { trackClarityMockFunnelEvent } from "@/lib/clarity-mock";
 import { trackMockEvent } from "./mock-analytics";
 import {
   formatMockClock,
+  MockReviewSubmitBar,
   MockSessionChrome,
   MockStickyToolbar,
 } from "./mock-session-chrome";
-import { MockMidSessionCta } from "./mock-mid-session-cta";
-import type { LinkedDeckCheckout } from "./mock-report-handoff";
-import { isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
 import type { FreeAttemptDraft } from "@/lib/mock-exams/free-attempt";
 
 type QuestionReveal = {
@@ -39,7 +37,6 @@ type MockRunnerProps = {
   freeSession: boolean;
   questions: PublicMockQuestion[];
   mode?: MockSessionMode;
-  linkedCheckout?: LinkedDeckCheckout | null;
   initialDraft?: FreeAttemptDraft;
   onDraftChange?: (draft: FreeAttemptDraft) => void;
   onComplete: (input: {
@@ -77,7 +74,6 @@ export function MockRunner({
   freeSession,
   questions,
   mode = "exam",
-  linkedCheckout = null,
   initialDraft,
   onDraftChange,
   onComplete,
@@ -95,7 +91,6 @@ export function MockRunner({
   const [revealByQuestion, setRevealByQuestion] = useState<Record<string, QuestionReveal>>({});
   const [revealBusy, setRevealBusy] = useState(false);
   const [reviewMode, setReviewMode] = useState(false);
-  const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [startedAt] = useState(
     () => initialDraft?.startedAt ?? new Date().toISOString(),
   );
@@ -122,8 +117,9 @@ export function MockRunner({
       return;
     }
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const narrow = window.matchMedia("(max-width: 640px)").matches;
     node.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
+      behavior: reduceMotion || narrow ? "auto" : "smooth",
       block: "start",
     });
   }
@@ -142,12 +138,15 @@ export function MockRunner({
 
   useEffect(() => {
     if (!onDraftChange) return;
-    onDraftChange({
-      answers,
-      currentIndex,
-      elapsedSeconds,
-      startedAt,
-    });
+    const timer = window.setTimeout(() => {
+      onDraftChange({
+        answers,
+        currentIndex,
+        elapsedSeconds,
+        startedAt,
+      });
+    }, 400);
+    return () => window.clearTimeout(timer);
   }, [answers, currentIndex, elapsedSeconds, onDraftChange, startedAt]);
 
   useEffect(() => {
@@ -186,10 +185,12 @@ export function MockRunner({
       return;
     }
 
-    setAnswers((previous) => ({
-      ...previous,
-      [currentQuestion.id]: optionId,
-    }));
+    startTransition(() => {
+      setAnswers((previous) => ({
+        ...previous,
+        [currentQuestion.id]: optionId,
+      }));
+    });
 
     if (isLearn) {
       setRevealBusy(true);
@@ -271,105 +272,67 @@ export function MockRunner({
 
   if (reviewMode && !isLearn) {
     return (
-      <div ref={sessionAnchorRef} className="px-4 py-6 sm:px-6 sm:py-8">
-        <div className="rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-4 sm:rounded-3xl sm:p-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">Exam · review</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight">Review before submit</h2>
-          <p className="mt-3 text-sm leading-7 text-[#4f493e]">
-            {answeredCount} of {questions.length} answered · elapsed {formatMockClock(elapsedSeconds)} · target{" "}
-            {formatMockClock(durationSeconds)}
-          </p>
-          {elapsedSeconds >= durationSeconds ? (
-            <p className="mt-3 rounded-2xl border border-[#7a2e2e]/20 bg-[#fff0f0] p-3 text-sm leading-7 text-[#7a2e2e]">
-              Time is up. Submit now to see your readiness report.
+      <div ref={sessionAnchorRef} className="flex min-h-full flex-col">
+        <div className="flex-1 px-3 py-4 sm:px-6 sm:py-8">
+          <div className="rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-4 sm:rounded-3xl sm:p-8">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">Exam · review</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Your results are ready</h2>
+            <p className="mt-3 text-sm leading-7 text-[#4f493e]">
+              Tap <span className="font-semibold text-[#18140f]">See my results</span> for your topic
+              scores and repair plan. Unanswered items count as incorrect — you can finish early anytime.
             </p>
-          ) : null}
-          <div className="mt-6 divide-y divide-[#18140f]/10 rounded-2xl border border-[#18140f]/10">
-            {questions.map((question, index) => {
-              const selected = answers[question.id];
-              const topic =
-                config.topics.find((item) => item.id === question.topicId)?.label ?? question.topicId;
+            <p className="mt-2 text-sm tabular-nums text-[#5f5749]">
+              {answeredCount} of {questions.length} answered · {formatMockClock(elapsedSeconds)} elapsed
+            </p>
+            {elapsedSeconds >= durationSeconds ? (
+              <p className="mt-3 rounded-2xl border border-[#7a2e2e]/20 bg-[#fff0f0] p-3 text-sm leading-7 text-[#7a2e2e]">
+                Time is up — open your readiness report below.
+              </p>
+            ) : null}
+            <p className="mt-4 text-xs font-medium uppercase tracking-[0.12em] text-[#5f5749]">
+              Jump to a question (optional)
+            </p>
+            <ul className="mt-2 divide-y divide-[#18140f]/10 rounded-2xl border border-[#18140f]/10">
+              {questions.map((question, index) => {
+                const selected = answers[question.id];
+                const topic =
+                  config.topics.find((item) => item.id === question.topicId)?.label ?? question.topicId;
 
-              return (
-                <button
-                  key={question.id}
-                  className="flex min-h-14 w-full items-start justify-between gap-4 px-4 py-4 text-left transition hover:bg-[#f7f3ea] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1f3a5f]"
-                  onClick={() => {
-                    setCurrentIndex(index);
-                    setReviewMode(false);
-                  }}
-                  type="button"
-                >
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#1f3a5f]">
-                      Q{index + 1} · {topic}
-                    </p>
-                    <div className="mt-2 text-sm leading-7 text-[#18140f]">
-                      <QuestionContent text={question.prompt} />
-                    </div>
-                  </div>
-                  <span
-                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${
-                      selected
-                        ? "bg-[#1f3a5f]/10 text-[#1f3a5f]"
-                        : "bg-[#18140f]/5 text-[#7a6e5a]"
-                    }`}
-                  >
-                    {selected ? "Answered" : "Blank"}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              className="inline-flex min-h-12 flex-1 items-center justify-center rounded-md bg-navy px-6 text-sm font-semibold text-white transition hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:flex-none"
-              onClick={() => setConfirmSubmit(true)}
-              type="button"
-            >
-              Submit mock
-            </button>
-            <button
-              className="inline-flex min-h-12 items-center rounded-full border border-[#18140f]/20 px-6 text-sm font-semibold transition hover:border-[#18140f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
-              onClick={() => setReviewMode(false)}
-              type="button"
-            >
-              Back to exam
-            </button>
+                return (
+                  <li key={question.id}>
+                    <button
+                      className="flex min-h-14 w-full items-center justify-between gap-4 px-4 py-3 text-left transition hover:bg-[#f7f3ea] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1f3a5f]"
+                      onClick={() => {
+                        setCurrentIndex(index);
+                        setReviewMode(false);
+                      }}
+                      type="button"
+                    >
+                      <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#1f3a5f]">
+                        Q{index + 1} · {topic}
+                      </p>
+                      <span
+                        className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${
+                          selected
+                            ? "bg-[#1f3a5f]/10 text-[#1f3a5f]"
+                            : "bg-[#18140f]/5 text-[#7a6e5a]"
+                        }`}
+                      >
+                        {selected ? "Answered" : "Blank"}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
-
-        {confirmSubmit ? (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#18140f]/40 p-6">
-            <div
-              aria-modal="true"
-              className="w-full max-w-md rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 shadow-xl"
-              role="dialog"
-            >
-              <h3 className="text-xl font-semibold">Submit this attempt?</h3>
-              <p className="mt-3 text-sm leading-7 text-[#4f493e]">
-                You answered {answeredCount} of {questions.length}. The readiness report will score all
-                questions, including blanks.
-              </p>
-              <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-                <button
-                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#18140f] px-5 text-sm font-semibold text-[#fffaf0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
-                  onClick={() => submitExam(true)}
-                  type="button"
-                >
-                  Confirm submit
-                </button>
-                <button
-                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-[#18140f]/20 px-5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
-                  onClick={() => setConfirmSubmit(false)}
-                  type="button"
-                >
-                  Cancel
-                </button>
-              </div>
-            </div>
-          </div>
-        ) : null}
+        <MockReviewSubmitBar
+          answeredCount={answeredCount}
+          onContinueExam={() => setReviewMode(false)}
+          onSubmit={() => submitExam(true)}
+          questionCount={questions.length}
+        />
       </div>
     );
   }
@@ -431,7 +394,7 @@ export function MockRunner({
               <button
                 key={option.id}
                 aria-checked={selected}
-                className={`flex min-h-11 w-full items-start rounded-xl border px-3 py-2.5 text-left text-[0.9375rem] leading-[1.35] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] sm:min-h-12 sm:rounded-2xl sm:px-4 sm:py-4 sm:text-sm sm:leading-7 ${
+                className={`flex min-h-11 w-full touch-manipulation items-start rounded-xl border px-3 py-2.5 text-left text-[0.9375rem] leading-[1.35] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] sm:min-h-12 sm:rounded-2xl sm:px-4 sm:py-4 sm:text-sm sm:leading-7 ${
                   isLearn
                     ? learnOptionClass(tone, selected)
                     : selected
@@ -454,16 +417,6 @@ export function MockRunner({
             );
           })}
         </div>
-
-        {isFlandersMoMockSlug(config.slug) ? null : (
-          <MockMidSessionCta
-            answeredCount={answeredCount}
-            deckSlug={config.linkedDeckSlug}
-            linkedCheckout={linkedCheckout}
-            mockSlug={config.slug}
-            questionCount={questions.length}
-          />
-        )}
 
         {isLearn && currentRevealed ? (
           <div
@@ -521,7 +474,7 @@ export function MockRunner({
             ? currentIndex >= questions.length - 1
               ? "See report"
               : "Next"
-            : "Review & submit"
+            : "See results"
         }
         onPrimary={isLearn ? goNextOrFinish : openReview}
       />

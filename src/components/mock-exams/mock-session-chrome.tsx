@@ -59,6 +59,10 @@ export function MockSessionChrome({
   const isLearn = mode === "learn";
   const remaining = Math.max(0, durationSeconds - elapsedSeconds);
   const urgent = !isLearn && durationSeconds > 0 && remaining / durationSeconds <= 0.1;
+  const progressCurrent = isLearn ? questionIndex + 1 : answeredCount;
+  const progressLabel = isLearn
+    ? `Question ${questionIndex + 1} of ${questionCount}`
+    : `${answeredCount} of ${questionCount} answered`;
 
   return (
     <div className="sticky top-0 z-20 border-b border-line bg-paper px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-6 sm:py-4 sm:pt-[max(1rem,env(safe-area-inset-top))]">
@@ -79,6 +83,11 @@ export function MockSessionChrome({
               <span className="line-clamp-1 sm:inline">{topicLabel}</span>
             </span>
           </p>
+          {!isLearn ? (
+            <p className="mt-0.5 text-xs font-semibold tabular-nums text-navy sm:text-sm">
+              {answeredCount} of {questionCount} answered
+            </p>
+          ) : null}
         </div>
         <div
           className={`shrink-0 rounded-full border px-3 py-1 font-mono text-xs tabular-nums sm:px-4 sm:py-2 sm:text-sm ${
@@ -86,18 +95,13 @@ export function MockSessionChrome({
               ? "border-[#7a2e2e]/40 bg-[#fff0f0] text-[#7a2e2e]"
               : "border-[#18140f]/15 bg-[#fffaf0] text-[#18140f]"
           }`}
+          title={isLearn ? undefined : "Time remaining"}
         >
-          {isLearn
-            ? `${answeredCount}/${questionCount}`
-            : formatMockClock(remaining)}
+          {isLearn ? `${answeredCount}/${questionCount}` : formatMockClock(remaining)}
         </div>
       </div>
       <div className="mt-1.5 sm:mt-3">
-        <MockProgressBar
-          current={questionIndex + 1}
-          label={`Question ${questionIndex + 1} of ${questionCount}`}
-          total={questionCount}
-        />
+        <MockProgressBar current={progressCurrent} label={progressLabel} total={questionCount} />
       </div>
     </div>
   );
@@ -113,6 +117,13 @@ type MockStickyToolbarProps = {
   primaryLabel: string;
   primaryDisabled?: boolean;
   onPrimary: () => void;
+};
+
+type MockReviewSubmitBarProps = {
+  answeredCount: number;
+  questionCount: number;
+  onSubmit: () => void;
+  onContinueExam: () => void;
 };
 
 export function MockStickyToolbar({
@@ -170,6 +181,35 @@ export function MockStickyToolbar({
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Sticky one-tap submit during review — keeps results CTA visible on long mobile scroll lists. */
+export function MockReviewSubmitBar({
+  answeredCount,
+  questionCount,
+  onSubmit,
+  onContinueExam,
+}: MockReviewSubmitBarProps) {
+  const primaryButtonClass =
+    "inline-flex min-h-12 w-full items-center justify-center rounded-md bg-navy px-4 text-sm font-semibold text-white transition hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:min-h-12";
+
+  return (
+    <div className="sticky bottom-0 z-20 border-t border-line bg-paper px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4 sm:pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <p className="mb-2 text-center text-xs tabular-nums text-[#5f5749] sm:text-sm">
+        {answeredCount} of {questionCount} answered · blanks score as incorrect
+      </p>
+      <button className={primaryButtonClass} onClick={onSubmit} type="button">
+        See my results
+      </button>
+      <button
+        className="mt-2 flex min-h-10 w-full items-center justify-center text-sm font-medium text-[#5f5749] underline-offset-4 transition hover:text-[#18140f] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
+        onClick={onContinueExam}
+        type="button"
+      >
+        Continue exam
+      </button>
     </div>
   );
 }
