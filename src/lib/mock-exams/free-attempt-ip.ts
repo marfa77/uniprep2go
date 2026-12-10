@@ -7,6 +7,7 @@ export type FreeAttemptIpPayload = {
   status: "started" | "completed";
   startedAt: string;
   completedAt?: string;
+  mockSlug?: string;
 };
 
 export function serializeFreeAttemptIpPayload(payload: FreeAttemptIpPayload): string {
@@ -21,6 +22,7 @@ function payloadFromPartial(parsed: Partial<FreeAttemptIpPayload>): FreeAttemptI
     status: parsed.status,
     startedAt: typeof parsed.startedAt === "string" ? parsed.startedAt : "",
     completedAt: typeof parsed.completedAt === "string" ? parsed.completedAt : undefined,
+    mockSlug: typeof parsed.mockSlug === "string" ? parsed.mockSlug : undefined,
   };
 }
 

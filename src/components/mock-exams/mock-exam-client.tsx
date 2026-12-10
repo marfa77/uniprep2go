@@ -76,6 +76,13 @@ import {
 import { createPortal } from "react-dom";
 import { parseMockSessionMode } from "@/lib/mock-exams/session-mode";
 import { getOrCreateVisitorId } from "@/lib/visitor-id";
+import { getMockLandingCopy } from "@/lib/mock-exams/mock-landing-copy";
+import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import {
+  isMockStartInteractiveReady,
+  resolveMockStartDecision,
+  shouldLockMockStart,
+} from "@/lib/mock-exams/mock-start-interactive";
 
 type Screen = "landing" | "exam" | "results";
 
@@ -156,25 +163,9 @@ export type MockExamClientProps = {
   packSavingsNote?: string;
 } & MockExamCheckoutLinks;
 
-function formatDuration(minutes: number) {
-  return `${minutes} minutes`;
-}
-
 function scrollWindowToTop() {
   window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
 }
-
-const examBrief = [
-  "Timed diagnostic — match real exam pacing",
-  "No answers shown until you submit",
-  "Full topic report + repair plan at the end",
-] as const;
-
-const learnBrief = [
-  "Untimed — focus on understanding each item",
-  "Instant correct/incorrect + explanations",
-  "Same full topic report when you finish",
-] as const;
 
 type PassStatus = { loaded: boolean; hasPass: boolean; remaining: number; granted: number };
 
@@ -202,25 +193,51 @@ function ankiOfferLabel(mockSlug: string, cardCount: number | undefined, price: 
   return `Anki · ${cards} — ${price}`;
 }
 
-async function fetchSessionQuestions(
+async function fetchSessionQuestionsOnce(
   slug: string,
   attemptSeed: string,
   free: boolean,
-): Promise<{ ok: true; questions: PublicMockQuestion[] } | { ok: false; message: string }> {
+): Promise<
+  | { ok: true; questions: PublicMockQuestion[] }
+  | { ok: false; message: string; retryable: boolean }
+> {
   const res = await fetch(`/api/mock-exams/${slug}/session/questions`, {
     method: "POST",
+    credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ attemptSeed, free }),
   });
   const data = (await res.json().catch(() => ({}))) as {
     ok?: boolean;
     message?: string;
+    code?: string;
     questions?: PublicMockQuestion[];
   };
   if (!res.ok || !data.ok || !data.questions?.length) {
-    return { ok: false, message: data.message || "Could not load this mock session. Try starting again." };
+    const retryable = res.status === 403 || data.code === "forbidden";
+    return {
+      ok: false,
+      message: data.message || "Could not load this mock session. Try starting again.",
+      retryable,
+    };
   }
   return { ok: true, questions: data.questions };
+}
+
+async function fetchSessionQuestions(
+  slug: string,
+  attemptSeed: string,
+  free: boolean,
+): Promise<{ ok: true; questions: PublicMockQuestion[] } | { ok: false; message: string }> {
+  const first = await fetchSessionQuestionsOnce(slug, attemptSeed, free);
+  if (first.ok) return first;
+  if (!first.retryable) {
+    return { ok: false, message: first.message };
+  }
+  await new Promise((resolve) => window.setTimeout(resolve, 120));
+  const second = await fetchSessionQuestionsOnce(slug, attemptSeed, free);
+  if (second.ok) return second;
+  return { ok: false, message: second.message };
 }
 
 export function MockExamClient({
@@ -282,6 +299,11 @@ export function MockExamClient({
   const [sessionDraft, setSessionDraft] = useState<FreeAttemptDraft | undefined>(undefined);
   const [postmockOffer, setPostmockOffer] = useState<ActivePostmockOffer | null>(null);
   const [postmockBuyerEmail, setPostmockBuyerEmail] = useState<string | null>(null);
+  const [interactiveReady, setInteractiveReady] = useState(false);
+  const startInFlightRef = useRef(false);
+
+  const uiLocale = mockRunnerUiLocale(config.slug);
+  const landingCopy = useMemo(() => getMockLandingCopy(uiLocale), [uiLocale]);
 
   const mockFocusScrollKey = useMemo(
     () => mockFocusScrollResetKey(screen, runnerPhase),
@@ -350,6 +372,21 @@ export function MockExamClient({
     setAccessHydrated(true);
     void refreshPassStatus();
   }, [refreshPassStatus]);
+
+  useEffect(() => {
+    if (!accessHydrated) {
+      setInteractiveReady(false);
+      return;
+    }
+    if (paywallEnabled && !pass.loaded) {
+      setInteractiveReady(false);
+      return;
+    }
+    const frame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setInteractiveReady(true));
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [accessHydrated, pass.loaded, paywallEnabled]);
 
   useEffect(() => {
     if (screen !== "results" && !paywallOpen) return;
@@ -473,18 +510,27 @@ export function MockExamClient({
   const freeConfig = useMemo(() => freeDiagnosticConfig(config), [config]);
   const sessionConfig = sessionFree ? freeConfig : config;
 
-  const startDecision =
-    paywallEnabled && !pass.loaded
-      ? "free"
-      : decideMockStart({
-          paywallEnabled,
-          freeAttemptUsed: isFreeAttemptConsumed(freeAttempt),
-          remaining: pass.remaining,
-          hasPassSession: pass.hasPass,
-          granted: pass.granted,
-          examPassUnlocked,
-        });
-  const needsPaywall = accessHydrated && pass.loaded && startDecision === "paywall";
+  const startDecision = resolveMockStartDecision({
+    accessHydrated,
+    paywallEnabled,
+    passLoaded: pass.loaded,
+    freeAttemptUsed: isFreeAttemptConsumed(freeAttempt),
+    remaining: pass.remaining,
+    hasPassSession: pass.hasPass,
+    granted: pass.granted,
+    examPassUnlocked,
+  });
+  const needsPaywall = startDecision === "paywall";
+  const startInteractiveReady = isMockStartInteractiveReady({
+    accessHydrated,
+    paywallEnabled,
+    passLoaded: pass.loaded,
+  });
+  const startLocked = shouldLockMockStart({
+    interactiveReady,
+    startBusy,
+    hasQuestionBank,
+  });
 
   function openPaywall(placement: "landing" | "retake", mode?: MockSessionMode) {
     setPaywallPlacement(placement);
@@ -497,20 +543,36 @@ export function MockExamClient({
     placement: "landing" | "retake",
     remainingOverride?: number,
   ) {
+    if (shouldLockMockStart({ interactiveReady, startBusy, hasQuestionBank })) {
+      return;
+    }
+    startInFlightRef.current = true;
     setStartError(null);
     const storage = browserStorage();
     const recorded = readFreeAttempt(storage);
     const inProgress =
       paywallEnabled && freeAttemptInProgress(recorded, config.slug) ? recorded : null;
-    const decision = decideMockStart({
+    const decision = resolveMockStartDecision({
+      accessHydrated,
       paywallEnabled,
+      passLoaded: pass.loaded,
       freeAttemptUsed: isFreeAttemptConsumed(recorded),
       remaining: remainingOverride ?? pass.remaining,
+      hasPassSession: pass.hasPass,
+      granted: pass.granted,
       examPassUnlocked,
     });
+    if (decision === "pending") {
+      startInFlightRef.current = false;
+      return;
+    }
 
     if (decision === "open") {
-      void enterSession(mode, `mock:${config.slug}:start:${mode}`);
+      try {
+        await enterSession(mode, `mock:${config.slug}:start:${mode}`);
+      } finally {
+        startInFlightRef.current = false;
+      }
       return;
     }
 
@@ -521,31 +583,40 @@ export function MockExamClient({
       try {
         const res = await fetch("/api/mock-exams/free-start", {
           method: "POST",
+          credentials: "same-origin",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ mockSlug: config.slug, mode }),
         });
         const data = (await res.json().catch(() => ({}))) as { code?: string; resume?: boolean };
-        if (interpretFreeStartHttp(res.status, data.code) === "paywall") {
-          allowed = false;
-          const completedAt = new Date().toISOString();
-          const record: FreeAttemptRecord = {
-            slug: config.slug,
-            mode,
-            at: inProgress?.at ?? completedAt,
-            completed: true,
-          };
-          markFreeAttemptCompleted(storage, record);
-          setFreeAttempt(record);
-          openPaywall(placement, mode);
-        } else if (data.resume === true) {
+        if (data.resume === true) {
           resume = true;
+        }
+        if (interpretFreeStartHttp(res.status, data.code) === "paywall") {
+          if (inProgress) {
+            resume = true;
+          } else {
+            allowed = false;
+            const completedAt = new Date().toISOString();
+            const record: FreeAttemptRecord = {
+              slug: config.slug,
+              mode,
+              at: completedAt,
+              completed: true,
+            };
+            markFreeAttemptCompleted(storage, record);
+            setFreeAttempt(record);
+            openPaywall(placement, mode);
+          }
         }
       } catch {
         // Store unreachable — keep the browser token. A second network still needs the server.
       } finally {
         setStartBusy(false);
       }
-      if (!allowed) return;
+      if (!allowed) {
+        startInFlightRef.current = false;
+        return;
+      }
       const seed =
         resume && inProgress?.attemptSeed ? inProgress.attemptSeed : createAttemptSeed();
       const startedAt = inProgress?.at ?? new Date().toISOString();
@@ -562,16 +633,21 @@ export function MockExamClient({
       const source = resume
         ? `mock:${config.slug}:start:${mode}:free_resume`
         : `mock:${config.slug}:start:${mode}:free`;
-      void enterSession(mode, source, true, {
-        seed,
-        draft: record.draft,
-        resume,
-      });
+      try {
+        await enterSession(mode, source, true, {
+          seed,
+          draft: record.draft,
+          resume,
+        });
+      } finally {
+        startInFlightRef.current = false;
+      }
       return;
     }
 
     setFreeAttempt(recorded);
     if (decision === "paywall" && pass.loaded) {
+      startInFlightRef.current = false;
       openPaywall(placement, mode);
       return;
     }
@@ -603,7 +679,7 @@ export function MockExamClient({
           mockSlug: config.slug,
           source: `mock:${config.slug}:pass:attempt:${mode}:left:${remaining}`,
         });
-        void enterSession(mode, `mock:${config.slug}:start:${mode}:paid`);
+        await enterSession(mode, `mock:${config.slug}:start:${mode}:paid`);
         return;
       }
       if (res.status === 402) {
@@ -621,6 +697,7 @@ export function MockExamClient({
       setStartError("Network error — could not start the mock. Try again.");
     } finally {
       setStartBusy(false);
+      startInFlightRef.current = false;
     }
   }
 
@@ -631,7 +708,17 @@ export function MockExamClient({
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = (event.target as Element | null)?.closest?.('a[href="#start-mock"]');
-      if (!link || screen !== "landing" || startBusy || !hasQuestionBank) return;
+      if (
+        !link ||
+        screen !== "landing" ||
+        startBusy ||
+        !hasQuestionBank ||
+        !startInteractiveReady ||
+        !interactiveReady ||
+        startInFlightRef.current
+      ) {
+        return;
+      }
       event.preventDefault();
       void startMock(selectedMode, "landing");
     }
@@ -939,11 +1026,13 @@ export function MockExamClient({
     );
   }
 
-  const brief = selectedMode === "learn" ? learnBrief : examBrief;
-  const showFreeDiagnostic = accessHydrated && startDecision === "free" && freeIsShort;
+  const brief = selectedMode === "learn" ? landingCopy.learnBrief : landingCopy.examBrief;
+  const showFreeDiagnostic = startDecision === "free" && freeIsShort;
   const landingConfig = showFreeDiagnostic ? freeConfig : config;
   const timingLabel =
-    selectedMode === "learn" ? "Untimed · instant feedback" : formatDuration(landingConfig.durationMinutes);
+    selectedMode === "learn"
+      ? landingCopy.untimedInstantFeedback
+      : landingCopy.minutesDuration(landingConfig.durationMinutes);
   const lengthAlternate = mockLengthAlternates[config.slug];
   const sellDeckFirst =
     Boolean(linkedCheckout?.checkoutUrl) &&
@@ -953,21 +1042,25 @@ export function MockExamClient({
     (isUnlimitedMockPassBalance(pass.remaining) ||
       (pass.hasPass && isUnlimitedMockPassBalance(pass.granted)));
   const startBase = unlimitedMockPass
-    ? `Start full ${config.questionCount}-question mock`
+    ? landingCopy.startFullMock(config.questionCount)
     : showFreeDiagnostic
-      ? `Start free ${landingConfig.questionCount}-question diagnostic`
+      ? landingCopy.startFreeDiagnostic(landingConfig.questionCount)
       : selectedMode === "learn"
-        ? "Start learn mode"
+        ? landingCopy.startLearnMode
         : config.questionCount <= 30
-          ? `Start diagnostic · ${config.questionCount} questions`
-          : "Start timed exam";
+          ? landingCopy.startDiagnostic(config.questionCount)
+          : landingCopy.startTimedExam;
   const startSuffix =
     unlimitedMockPass || !accessHydrated || showFreeDiagnostic || startDecision === "paid"
       ? ""
       : startDecision === "free"
         ? ""
         : "";
-  const startCtaLabel = `${startBase}${startSuffix}`;
+  const startCtaLabel = !startInteractiveReady
+    ? landingCopy.startingLabel
+    : startBusy
+      ? landingCopy.startingLabel
+      : `${startBase}${startSuffix}`;
   const accessNote =
     !paywallEnabled
       ? null
@@ -1002,19 +1095,23 @@ export function MockExamClient({
       <section className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-5 sm:p-6">
         <dl className="grid gap-4 sm:grid-cols-3">
           <div>
-            <dt className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">Questions</dt>
+            <dt className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
+              {landingCopy.questionsLabel}
+            </dt>
             <dd className="mt-1 text-lg font-semibold">
               {showFreeDiagnostic ? `${landingConfig.questionCount} free · ${config.questionCount} full` : config.questionCount}
             </dd>
           </div>
           <div>
             <dt className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
-              {selectedMode === "learn" ? "Learn mode" : "Timing"}
+              {selectedMode === "learn" ? landingCopy.learnModeLabel : landingCopy.timingLabel}
             </dt>
             <dd className="mt-1 text-lg font-semibold">{timingLabel}</dd>
           </div>
           <div>
-            <dt className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">Readiness target</dt>
+            <dt className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
+              {landingCopy.readinessTargetLabel}
+            </dt>
             <dd className="mt-1 text-lg font-semibold">{config.passRule.passPercent}%</dd>
           </div>
         </dl>
@@ -1023,7 +1120,7 @@ export function MockExamClient({
           {runnable ? (
             <div className="space-y-4">
               <div
-                aria-label="Practice mode"
+                aria-label={landingCopy.practiceModeAria}
                 className="grid gap-2 rounded-2xl border border-[#18140f]/10 bg-[#f7f3ea] p-1.5 sm:grid-cols-2"
                 role="radiogroup"
               >
@@ -1038,13 +1135,13 @@ export function MockExamClient({
                   role="radio"
                   type="button"
                 >
-                  <span className="block text-sm font-semibold">Exam mode</span>
+                  <span className="block text-sm font-semibold">{landingCopy.examModeTitle}</span>
                   <span
                     className={`mt-1 block text-xs leading-5 ${
                       selectedMode === "exam" ? "text-[#fffaf0]/80" : "text-[#5f5749]"
                     }`}
                   >
-                    Timed diagnostic, feedback after submit
+                    {landingCopy.examModeSubtitle}
                   </span>
                 </button>
                 <button
@@ -1058,13 +1155,13 @@ export function MockExamClient({
                   role="radio"
                   type="button"
                 >
-                  <span className="block text-sm font-semibold">Learn mode</span>
+                  <span className="block text-sm font-semibold">{landingCopy.learnModeTitle}</span>
                   <span
                     className={`mt-1 block text-xs leading-5 ${
                       selectedMode === "learn" ? "text-[#fffaf0]/80" : "text-[#5f5749]"
                     }`}
                   >
-                    Instant explanations after each answer
+                    {landingCopy.learnModeSubtitle}
                   </span>
                 </button>
               </div>
@@ -1084,7 +1181,7 @@ export function MockExamClient({
                 </p>
               ) : null}
 
-              {paywallEnabled && accessHydrated && startDecision === "free" && !unlimitedMockPass ? (
+              {paywallEnabled && startDecision === "free" && !unlimitedMockPass ? (
                 <MockPassKeyForm
                   deckSlug={config.linkedDeckSlug}
                   mockSlug={config.slug}
@@ -1113,12 +1210,13 @@ export function MockExamClient({
 
               <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <button
+                  aria-busy={startBusy || !interactiveReady}
                   className={startButtonClass(true)}
-                  disabled={startBusy}
+                  disabled={startLocked}
                   onClick={() => void startMock(selectedMode, "landing")}
                   type="button"
                 >
-                  {startBusy ? "Starting…" : startCtaLabel}
+                  {startCtaLabel}
                 </button>
                 {hasQuestionBank ? (
                   // With the paywall on, the landing hero already links the question bank; a second
