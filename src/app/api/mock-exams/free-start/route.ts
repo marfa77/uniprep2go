@@ -63,7 +63,7 @@ export async function POST(request: Request) {
       return Response.json({ ok: true, skipped: true });
     }
 
-    const begin = await beginOrResumeFreeAttemptIp(ip);
+    const begin = await beginOrResumeFreeAttemptIp(ip, mockSlug || undefined);
     if (begin === "used") {
       return Response.json(
         {

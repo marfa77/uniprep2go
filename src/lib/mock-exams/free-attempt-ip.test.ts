@@ -94,7 +94,15 @@ describe("free diagnostic ip begin / complete", () => {
   it("resumes when the key exists but the diagnostic was not completed", async () => {
     redis.set.mockResolvedValueOnce(null);
     redis.get.mockResolvedValueOnce('{"status":"started","startedAt":"2026-12-07T10:00:00.000Z"}');
-    await expect(beginOrResumeFreeAttemptIp("203.0.113.10")).resolves.toBe("resume");
+    redis.set.mockResolvedValueOnce("OK");
+    await expect(
+      beginOrResumeFreeAttemptIp("203.0.113.10", "naturalisation-francaise-readiness-check"),
+    ).resolves.toBe("resume");
+    expect(redis.set).toHaveBeenLastCalledWith(
+      freeAttemptIpKey("203.0.113.10"),
+      expect.stringContaining("naturalisation-francaise-readiness-check"),
+      { ex: FREE_ATTEMPT_IP_TTL_SECONDS },
+    );
   });
 
   it("treats a completed diagnostic as used", async () => {

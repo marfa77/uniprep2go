@@ -4,7 +4,7 @@ const begin = vi.hoisted(() => vi.fn());
 const jar = vi.hoisted(() => new Map<string, string>());
 
 vi.mock("@/lib/mock-exams/free-attempt-ip-store", () => ({
-  beginOrResumeFreeAttemptIp: (ip: string) => begin(ip),
+  beginOrResumeFreeAttemptIp: (ip: string, mockSlug?: string) => begin(ip, mockSlug),
 }));
 
 vi.mock("next/headers", () => ({
@@ -43,7 +43,7 @@ describe("POST /api/mock-exams/free-start", () => {
     );
     expect(res.status).toBe(402);
     expect(await res.json()).toMatchObject({ ok: false, code: "free_used" });
-    expect(begin).toHaveBeenCalledWith("203.0.113.10");
+    expect(begin).toHaveBeenCalledWith("203.0.113.10", undefined);
   });
 
   it("lets the first address start", async () => {
@@ -56,7 +56,7 @@ describe("POST /api/mock-exams/free-start", () => {
     );
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ ok: true, resume: false });
-    expect(begin).toHaveBeenCalledWith("203.0.113.11");
+    expect(begin).toHaveBeenCalledWith("203.0.113.11", undefined);
   });
 
   it("returns resume for an in-progress diagnostic on the same address", async () => {
@@ -70,6 +70,7 @@ describe("POST /api/mock-exams/free-start", () => {
     );
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ ok: true, resume: true });
+    expect(begin).toHaveBeenCalledWith("203.0.113.12", "belgium-flanders-mo-readiness-check");
   });
 
   it("skips IP claim on preview when QA header is set", async () => {
