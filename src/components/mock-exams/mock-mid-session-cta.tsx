@@ -17,7 +17,10 @@ type MockMidSessionCtaProps = {
   questionCount: number;
 };
 
-/** Soft money CTA after early progress — before full mock finish. */
+/**
+ * Mid-exam deck upsell (disabled during live sessions — offer stays on results only).
+ * Kept for experiments; not mounted from `MockRunner` as of 2026-12-10.
+ */
 export function MockMidSessionCta({
   mockSlug,
   deckSlug,

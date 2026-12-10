@@ -591,6 +591,7 @@ export default async function MockExamPage({
         )}
 
         {showSampleQuestions ? (
+          <div className="[content-visibility:auto] [contain-intrinsic-size:1px_900px]">
           <MockSampleQuestionsSection
             config={clientConfig}
             heading={
@@ -625,6 +626,7 @@ export default async function MockExamPage({
                 : 0
             }
           />
+          </div>
         ) : null}
 
         {citizenshipGuide ? (

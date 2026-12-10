@@ -782,7 +782,6 @@ export function MockExamClient({
             freeSession={sessionFree}
             attemptSeed={attemptSeed}
             initialDraft={sessionDraft}
-            linkedCheckout={linkedCheckout}
             mode={sessionMode}
             questions={sessionQuestions}
             onDraftChange={sessionFree && paywallEnabled ? persistFreeDraft : undefined}
