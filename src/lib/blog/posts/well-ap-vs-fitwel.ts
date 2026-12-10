@@ -7,7 +7,7 @@ export const wellApVsFitwelPost: BlogPostDraft = {
   metaDescription:
     "WELL AP vs Fitwel in 2027: exam format (115Q / 2.5h / scaled pass 170), credential difficulty, project cost, and which wellness cert employers actually ask for.",
   publishedAt: "2026-07-27",
-  contentUpdated: "2026-11-24",
+  contentUpdated: "2026-12-10",
   eyebrow: "WELL · Building wellness",
   clusterId: "well-ap",
   relatedSlugs: [
@@ -47,7 +47,11 @@ export const wellApVsFitwelPost: BlogPostDraft = {
             ["Price", "$299 exam registration; $150 for college students, educators and recent graduates", "$300 course; 50% off for enrolled college or university students; 30% off for groups of 10 or more"],
             ["Where", "At a testing centre or online with ProProctor", "Online"],
             ["Included", "WELL AP Handbook, basic study resources, articles and webcasts", "Certificate, listing on fitwel.org and an introductory presentation"],
-            ["Upkeep", "30 continuing education hours every two years", "Not stated on the course pages"],
+            [
+              "Upkeep",
+              "Renewal every 2 years (24-month reporting period from your exam date): report 30 CE hours, at least 6 WELL-specific, then pay a $125 renewal fee ($80 in emerging markets)",
+              "Not stated on the course pages",
+            ],
             ["Extras", "Optional study bundles at $369 and $489", "1 AIA/CES LU (HSW); fast-track project review (12 weeks instead of 16)"],
           ],
         },
@@ -110,6 +114,11 @@ export const wellApVsFitwelPost: BlogPostDraft = {
       answer: "$299 for exam registration, or $150 for college-level students, educators and recent graduates (IWBI, checked 24 Nov 2026).",
     },
     {
+      question: "How much does it cost to renew the WELL AP?",
+      answer:
+        "Renewal: every 2 years (24-month reporting period from your exam date), report 30 CE hours, at least 6 WELL-specific, then pay a $125 renewal fee ($80 in emerging markets) ([IWBI — Maintain your credential](https://support.wellcertified.com/hc/en-us/articles/25696901381015-WELL-AP-overview), checked 10 Dec 2026).",
+    },
+    {
       question: "How much does the Fitwel Ambassador course cost?",
       answer: "$300, with 50% off for enrolled college or university students and 30% off for groups of 10 or more (Fitwel).",
     },
@@ -131,5 +140,5 @@ export const wellApVsFitwelPost: BlogPostDraft = {
     },
   ],
   bottomLine:
-    "Pick WELL AP for depth on building health, Fitwel Ambassador for a short project-focused credential, and check the upkeep before you commit. Sources: [IWBI — WELL AP](https://www.wellcertified.com/well-ap/), [IWBI — WELL AP exam](https://www.wellcertified.com/well-ap-exam/), [Fitwel Ambassadors](https://www.fitwel.org/ambassadors), [Fitwel Ambassador course](https://www.fitwel.org/resources/p/fitwel-ambassador-course-1-6rx52) and [USGBC — LEED Green Associate](https://www.usgbc.org/credentials/leed-green-associate), checked 24 Nov 2026.",
+    "Pick WELL AP for depth on building health, Fitwel Ambassador for a short project-focused credential, and check the upkeep before you commit. Sources: [IWBI — WELL AP](https://www.wellcertified.com/well-ap/), [IWBI — WELL AP exam](https://www.wellcertified.com/well-ap-exam/), [Fitwel Ambassadors](https://www.fitwel.org/ambassadors), [Fitwel Ambassador course](https://www.fitwel.org/resources/p/fitwel-ambassador-course-1-6rx52) and [USGBC — LEED Green Associate](https://www.usgbc.org/credentials/leed-green-associate), checked 24 Nov 2026; [IWBI — Maintain your credential](https://support.wellcertified.com/hc/en-us/articles/25696901381015-WELL-AP-overview) checked 10 Dec 2026.",
 };
