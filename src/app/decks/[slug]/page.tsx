@@ -78,6 +78,10 @@ import {
 import { buildFrExamenCiviqueDeckPageJsonLd } from "@/lib/fr-examen-civique-jsonld";
 import { getDeckCoverUrl } from "@/lib/deck-media";
 import { buildDeckPageJsonLd } from "@/lib/product-jsonld";
+import {
+  buildDeckHeroDeliveryLine,
+  buildDeckHeroExamPassDeliveryLine,
+} from "@/lib/deck-hero-delivery-line";
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
 import { publicDeckCheckoutPath } from "@/lib/public-buy-surfaces";
 import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
@@ -228,6 +232,7 @@ export default async function DeckPage({
     availableDeck && availableDeck.checkoutProvider !== "App Store"
       ? publicDeckCheckoutPath(availableDeck)
       : null;
+  const resolvedDeckCheckoutPath = deckCheckoutPath ?? null;
   const hideDeckBuyCta =
     Boolean(examAccessUi?.examPassActive) || isLegacyStorefrontDeckSlug(deck.slug);
   const mockFirst = isMockFirstDeckPage(deck.slug);
@@ -263,6 +268,14 @@ export default async function DeckPage({
 
   const freeQuestionCount = practiceMock ? resolveFreeQuestionCount(practiceMock) : 0;
   const examSkuHasDeck = resolveExamSkuFromDeckSlug(deck.slug)?.hasDeck ?? true;
+  const deckHeroDeliveryLine =
+    availableDeck && resolvedDeckCheckoutPath
+      ? resolvedDeckCheckoutPath.includes("kind=exam_pass") &&
+        !isFlandersMoDeckSlug(availableDeck.slug) &&
+        !isFrExamenCiviqueDeckSlug(availableDeck.slug)
+        ? buildDeckHeroExamPassDeliveryLine(examSkuHasDeck)
+        : buildDeckHeroDeliveryLine(availableDeck, resolvedDeckCheckoutPath)
+      : "";
 
   const sectionEvents = [
     ...(practiceMock
@@ -417,10 +430,24 @@ export default async function DeckPage({
             availableDeck.checkoutProvider !== "App Store" ? (
               <DeckHeroBuyBlock
                 checkoutCtaLabel={checkoutCtaLabel}
-                checkoutPath={deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
-                deck={availableDeck}
+                checkoutPath={resolvedDeckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
+                deliveryLine={deckHeroDeliveryLine}
+                deck={{
+                  slug: availableDeck.slug,
+                  shortName: availableDeck.shortName,
+                  facts: { cards: availableDeck.facts.cards },
+                }}
                 examAccess={examAccessUi}
-                practiceMock={practiceMock}
+                practiceMock={
+                  practiceMock
+                    ? {
+                        slug: practiceMock.slug,
+                        status: practiceMock.status,
+                        questionCount: practiceMock.questionCount,
+                        freeQuestionCount: practiceMock.freeQuestionCount,
+                      }
+                    : undefined
+                }
                 secondaryLink={practiceMock ? undefined : secondaryCta}
                 hasDeck={examSkuHasDeck}
                 priceLabel={priceLabel}
