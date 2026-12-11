@@ -1,4 +1,4 @@
-import { parseCheckoutKind } from "./fulfillment";
+import { parseCheckoutKind } from "./checkout-kind";
 
 export type StripeCheckoutStartParams = {
   kind: NonNullable<ReturnType<typeof parseCheckoutKind>>;

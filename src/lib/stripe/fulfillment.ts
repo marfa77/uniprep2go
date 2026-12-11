@@ -6,6 +6,7 @@ import { hashBankPassKey, rememberBankPass } from "@/lib/bank-pass-store";
 import { redeemMockPass } from "@/lib/mock-pass-store";
 import { UNLIMITED_MOCK_PASS_ATTEMPTS } from "@/lib/mock-exams/mock-pass";
 import type { StripeCheckoutKind } from "./config";
+import { parseCheckoutKind } from "./checkout-kind";
 import { checkoutOriginFromSession } from "./checkout-origin";
 import {
   formatStripeActivationKey,
@@ -37,19 +38,7 @@ import { markPostmockOfferUsed } from "@/lib/postmock-offer/store";
 
 const PAID_STATUSES = new Set(["paid", "no_payment_required"]);
 
-export function parseCheckoutKind(raw: unknown): StripeCheckoutKind | null {
-  const value = typeof raw === "string" ? raw.trim() : "";
-  if (
-    value === "exam_pass" ||
-    value === "mock_pass" ||
-    value === "bank_pass" ||
-    value === "deck" ||
-    value === "catalog_key"
-  ) {
-    return value;
-  }
-  return null;
-}
+export { parseCheckoutKind } from "./checkout-kind";
 
 export function mockPassLicenseHashFromStripeSession(sessionId: string): string {
   return hashMockPassKey(`stripe-session:${sessionId}`);

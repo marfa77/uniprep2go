@@ -8,12 +8,12 @@ import {
   type ExamPassAccessUi,
 } from "@/components/checkout/exam-pass-access-cta";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
-import { TrackedCheckoutLink } from "@/components/funnel-tracker";
+import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
 import { useAnalyticsConsentState } from "@/lib/use-analytics-consent-state";
 import {
   isInternalStripeCheckoutHref,
   normalizeInternalStripeCheckoutHref,
-} from "@/lib/stripe/checkout-url";
+} from "@/lib/stripe/checkout-href-client";
 import { btnPrimarySm, btnSecondarySm, cx } from "@/lib/ui-button-classes";
 
 type DeckStickyCheckoutBarProps = {

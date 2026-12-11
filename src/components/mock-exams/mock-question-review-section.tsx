@@ -20,8 +20,9 @@ import { trackMockEvent } from "./mock-analytics";
 import { FormulaBlock } from "./formula-block";
 import { MathContent } from "./math-content";
 import { QuestionContent } from "./question-content";
+import { POSTMOCK_OFFER_RESULTS_SECTION_ID } from "@/lib/postmock-offer/results-section-id";
 
-export const POSTMOCK_OFFER_RESULTS_SECTION_ID = "postmock-offer-results";
+export { POSTMOCK_OFFER_RESULTS_SECTION_ID } from "@/lib/postmock-offer/results-section-id";
 
 type MockQuestionReviewSectionProps = {
   mockSlug: string;

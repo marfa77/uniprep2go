@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import type { PublicMockQuestion } from "@/lib/mock-exams/public-question";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import {
@@ -105,6 +105,9 @@ export function MockRunner({
   );
   const submittedRef = useRef(false);
   const sessionAnchorRef = useRef<HTMLDivElement>(null);
+  const [answeredCount, setAnsweredCount] = useState(() =>
+    Object.keys(initialDraft?.answers ?? {}).filter((id) => initialDraft?.answers?.[id]).length,
+  );
 
   const durationSeconds = config.durationMinutes * 60;
   const currentQuestion = questions[currentIndex];
@@ -175,11 +178,6 @@ export function MockRunner({
     return () => window.clearInterval(timer);
   }, [answers, durationSeconds, isLearn, onComplete, startedAt]);
 
-  const answeredCount = useMemo(
-    () => questions.filter((question) => answers[question.id]).length,
-    [answers, questions],
-  );
-
   async function selectAnswer(optionId: string) {
     if (!currentQuestion || reviewMode) {
       return;
@@ -189,11 +187,17 @@ export function MockRunner({
       return;
     }
 
+    const questionId = currentQuestion.id;
+    const hadAnswer = Boolean(answers[questionId]);
+
     startTransition(() => {
       setAnswers((previous) => ({
         ...previous,
-        [currentQuestion.id]: optionId,
+        [questionId]: optionId,
       }));
+      if (!hadAnswer) {
+        setAnsweredCount((count) => count + 1);
+      }
     });
 
     if (isLearn) {
@@ -231,12 +235,17 @@ export function MockRunner({
       }));
     }
 
-    trackMockEvent({
-      name: "mock_question_answered",
+    const analyticsPayload = {
+      name: "mock_question_answered" as const,
       deckSlug: config.linkedDeckSlug,
       mockSlug: config.slug,
-      source: `mock:${config.slug}:${mode}:q:${currentQuestion.id}`,
-    });
+      source: `mock:${config.slug}:${mode}:q:${questionId}`,
+    };
+    if (typeof queueMicrotask === "function") {
+      queueMicrotask(() => trackMockEvent(analyticsPayload));
+    } else {
+      window.setTimeout(() => trackMockEvent(analyticsPayload), 0);
+    }
   }
 
   function submitExam(fromConfirm = false) {

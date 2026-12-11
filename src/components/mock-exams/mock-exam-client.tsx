@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { PublicMockQuestion } from "@/lib/mock-exams/public-question";
 import type { MockAccessState, MockExamConfig, MockReport } from "@/lib/mock-exams/types";
@@ -40,19 +41,30 @@ import {
   resolveFreeQuestionCount,
 } from "@/lib/mock-exams/free-diagnostic";
 import { buildResultUpsell, type OfficialPassLine } from "@/lib/mock-exams/result-upsell";
-import { writeBankHandoff, readBankHandoff } from "./bank-carousel";
+import { writeBankHandoff, readBankHandoff } from "./bank-handoff";
 import { writeBankWindow, type CachedBankWindow } from "./bank-window-cache";
 import { MockPassKeyForm } from "./mock-pass-key-form";
 import { MockPassPaywallModal } from "./mock-pass-paywall";
 import { MockInterestCta } from "./mock-interest-cta";
-import { MockReportPanel } from "./mock-report";
-import { MockResultUpsell, type PassPackCheckout } from "./mock-result-upsell";
+import type { PassPackCheckout } from "./mock-result-upsell";
 import { PostMockOfferBlock } from "./postmock-offer-block";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import type { MockCompanionCheckout } from "./mock-companion-decks-panel";
-import { MockRunner } from "./mock-runner";
+
+const MockRunner = dynamic(
+  () => import("./mock-runner").then((mod) => mod.MockRunner),
+  { ssr: false },
+);
+const MockReportPanel = dynamic(
+  () => import("./mock-report").then((mod) => mod.MockReportPanel),
+  { ssr: false },
+);
+const MockResultUpsell = dynamic(
+  () => import("./mock-result-upsell").then((mod) => mod.MockResultUpsell),
+  { ssr: false },
+);
 import {
   setClarityMockExamTag,
   setClarityMockState,

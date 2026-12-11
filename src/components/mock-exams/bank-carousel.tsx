@@ -7,7 +7,7 @@ import {
   type ExamPassAccessUi,
 } from "@/components/checkout/exam-pass-access-cta";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
-import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
+import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-href-client";
 import {
   bankPassCheckoutButtonLabel,
   formatExamPassPriceLabel,
@@ -25,6 +25,7 @@ import { trackClarityMockCheckoutClickFromSource } from "@/lib/clarity-mock";
 import { trackMockEvent } from "./mock-analytics";
 import { TypesetFormula } from "./typeset-formula";
 import { safeLocalGet, safeLocalSet, safeParseJson } from "@/lib/safe-storage";
+import { readBankHandoff } from "./bank-handoff";
 
 type Reveal = {
   correctOptionId: string;
@@ -42,21 +43,7 @@ type WindowResponse = {
   message?: string;
 };
 
-type Handoff = { questionIds: string[]; repairTopicIds: string[] };
-
-const handoffKey = (slug: string) => `uniprep2go:bank-handoff:${slug}`;
 const indexKey = (slug: string) => `uniprep2go:bank-carousel:${slug}`;
-
-export function readBankHandoff(slug: string): Handoff {
-  const parsed = safeParseJson<Partial<Handoff>>(safeLocalGet(handoffKey(slug)));
-  if (!parsed) return { questionIds: [], repairTopicIds: [] };
-  return {
-    questionIds: Array.isArray(parsed.questionIds) ? parsed.questionIds.filter((id) => typeof id === "string") : [],
-    repairTopicIds: Array.isArray(parsed.repairTopicIds)
-      ? parsed.repairTopicIds.filter((id) => typeof id === "string").slice(0, 3)
-      : [],
-  };
-}
 
 function readIndex(slug: string) {
   const value = Number(safeLocalGet(indexKey(slug)));
@@ -649,16 +636,4 @@ function chipClass(active: boolean) {
     : "shrink-0 rounded-full border border-[#18140f]/15 bg-[#fffaf0] px-3 py-1.5 text-xs font-medium text-[#18140f]";
 }
 
-export function writeBankHandoff(
-  slug: string,
-  handoff: { questionIds: string[]; repairTopicIds: string[] },
-) {
-  safeLocalSet(
-    handoffKey(slug),
-    JSON.stringify({
-      at: new Date().toISOString(),
-      questionIds: handoff.questionIds,
-      repairTopicIds: handoff.repairTopicIds.slice(0, 3),
-    }),
-  );
-}
+export { writeBankHandoff } from "./bank-handoff";

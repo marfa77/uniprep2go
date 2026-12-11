@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TrackedCheckoutLink } from "@/components/funnel-tracker";
+import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { withCatalogProductPrices } from "@/lib/catalog-price";

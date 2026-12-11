@@ -1,5 +1,8 @@
 import manifest from "@/data/study/manifest.json";
 import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
+import { isDeckLoadedInStudyBot } from "./study-bot-manifest";
+
+export { isDeckLoadedInStudyBot } from "./study-bot-manifest";
 
 export type StudyDeckManifestEntry = {
   slug: string;
@@ -17,11 +20,6 @@ const parsed = manifest as StudyDeckManifest;
 
 export function studyManifestDecks(): StudyDeckManifestEntry[] {
   return parsed.decks;
-}
-
-export function isDeckLoadedInStudyBot(deckSlug: string | null | undefined): boolean {
-  if (!deckSlug) return false;
-  return parsed.decks.some((d) => d.slug === deckSlug);
 }
 
 export function studyDeckManifestEntry(deckSlug: string): StudyDeckManifestEntry | null {

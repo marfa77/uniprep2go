@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
-import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
-import { getMockRepairCheckoutCtaLabel, extractCheckoutPriceSuffix } from "@/lib/checkout-pricing";
+import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-href-client";
+import {
+  extractCheckoutPriceSuffix,
+  getMockRepairCheckoutCtaLabel,
+} from "@/lib/mock-exams/mock-repair-cta-label";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import { trackMockEvent } from "./mock-analytics";
 import { safeSessionGet, safeSessionSet } from "@/lib/safe-storage";
