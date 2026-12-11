@@ -1,6 +1,4 @@
 import type { MockReport } from "@/lib/mock-exams/types";
-import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
-import { getQuestionReviewGateCopy } from "@/lib/mock-exams/question-review-gate";
 
 export type PostmockOfferCopy = {
   heading: string;
@@ -62,8 +60,6 @@ export function buildPostmockOfferCopy(input: {
   const exam = input.examShortName.trim() || "this exam";
   const includes = examPassIncludesLine(input.hasDeck);
   const passed = isPassVerdict(input.report.verdict);
-  const locale = input.examSlug ? mockRunnerUiLocale(input.examSlug) : "en";
-  const explanationsLine = getQuestionReviewGateCopy(locale).paidIncludesFullExplanations;
 
   if (passed) {
     return {
@@ -73,7 +69,6 @@ export function buildPostmockOfferCopy(input: {
         "One mock is a good sign, not a guarantee.",
         `For full confidence on exam day, get the ${exam} Exam Pass: ${includes.pass}.`,
         POSTMOCK_OFFER_COPY.earnedDiscount,
-        explanationsLine,
       ].join(" "),
     };
   }
@@ -90,7 +85,6 @@ export function buildPostmockOfferCopy(input: {
       "Now you know exactly what to work on.",
       `The ${exam} Exam Pass gives you ${includes.fail}, so you can practise until you are ready for exam day.`,
       POSTMOCK_OFFER_COPY.earnedDiscount,
-      explanationsLine,
     ].join(" "),
   };
 }
