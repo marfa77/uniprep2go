@@ -1,9 +1,9 @@
 import type { MockExamConfig, MockReport } from "@/lib/mock-exams/types";
 import type { MockSessionMode } from "@/lib/mock-exams/session-mode";
-import { FormulaBlock } from "./formula-block";
-import { MathContent } from "./math-content";
-import { QuestionContent } from "./question-content";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { MockReportHandoff, type LinkedDeckCheckout } from "./mock-report-handoff";
+import { MockQuestionReviewSection } from "./mock-question-review-section";
 import { MockCompanionDecksPanel, type MockCompanionCheckout } from "./mock-companion-decks-panel";
 import {
   DIAGNOSTIC_TOPIC_LABEL_TEXT,
@@ -50,6 +50,13 @@ type MockReportPanelProps = {
   report: MockReport;
   sessionMode?: MockSessionMode;
   onRetake?: () => void;
+  uiLocale?: MockRunnerUiLocale;
+  paywallEnabled?: boolean;
+  examPassUnlocked?: boolean;
+  sessionWasFree?: boolean;
+  activePostmockOffer?: ActivePostmockOffer | null;
+  attemptSeed?: string;
+  mockPassCheckoutUrl?: string | null;
 };
 
 export function MockReportPanel({
@@ -63,6 +70,13 @@ export function MockReportPanel({
   report,
   sessionMode = "exam",
   onRetake,
+  uiLocale = "en",
+  paywallEnabled = false,
+  examPassUnlocked = false,
+  sessionWasFree = false,
+  activePostmockOffer = null,
+  attemptSeed,
+  mockPassCheckoutUrl = null,
 }: MockReportPanelProps) {
   const deckShortName =
     linkedDeckShortName ?? config.linkedDeckSlug.replace(/-anki-deck$/, "").replace(/-/g, " ");
@@ -187,65 +201,18 @@ export function MockReportPanel({
       {shouldRecommendDeck ? repairPlanSection : pacingSection}
       {shouldRecommendDeck ? pacingSection : repairPlanSection}
 
-      <section className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8">
-        <h3 className="text-2xl font-semibold tracking-tight">Question review</h3>
-        <div className="mt-6 space-y-4">
-          {report.questionReview.map((item, index) => (
-            <details
-              key={item.questionId}
-              className="rounded-2xl border border-[#18140f]/10 bg-[#f7f3ea] p-4"
-            >
-              <summary className="cursor-pointer text-sm font-semibold text-[#18140f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]">
-                Q{index + 1} · {item.topicLabel} · {item.isCorrect ? "Correct" : "Incorrect"}
-              </summary>
-              <p className="mt-3 text-sm leading-7 text-[#4f493e]">
-                <QuestionContent text={item.prompt} />
-              </p>
-              {item.formula ? (
-                <div className="mt-3 overflow-x-auto rounded-xl border border-[#18140f]/10 bg-[#fffaf0] p-3 text-sm">
-                  <FormulaBlock text={item.formula} />
-                </div>
-              ) : null}
-              <p className="mt-3 text-sm leading-7">
-                <span className="font-medium">Correct answer:</span>{" "}
-                <span className="font-semibold uppercase">{item.correctOptionId}.</span>{" "}
-                <MathContent text={item.options.find((option) => option.id === item.correctOptionId)?.text ?? ""} />
-              </p>
-              {!item.isCorrect ? (
-                <p className="mt-2 text-sm leading-7">
-                  <span className="font-medium">Your answer:</span>{" "}
-                  {item.userOptionId ? (
-                    <>
-                      <span className="font-semibold uppercase">{item.userOptionId}.</span>{" "}
-                      <MathContent
-                        text={item.options.find((option) => option.id === item.userOptionId)?.text ?? ""}
-                      />
-                    </>
-                  ) : (
-                    "No answer selected"
-                  )}
-                </p>
-              ) : null}
-              <div className="mt-4 space-y-3 border-t border-[#18140f]/10 pt-4">
-                <div>
-                  <p className="text-sm font-medium text-[#18140f]">Why this is correct</p>
-                  <p className="mt-1.5 text-sm leading-7 text-[#4f493e]">
-                    <MathContent text={item.explanation} />
-                  </p>
-                </div>
-                {item.distractorExplanation ? (
-                  <div>
-                    <p className="text-sm font-medium text-[#18140f]">Why your answer was wrong</p>
-                    <p className="mt-1.5 text-sm leading-7 text-[#5f5749]">
-                      <MathContent text={item.distractorExplanation} />
-                    </p>
-                  </div>
-                ) : null}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
+      <MockQuestionReviewSection
+        activePostmockOffer={activePostmockOffer}
+        attemptSeed={attemptSeed}
+        deckSlug={config.linkedDeckSlug}
+        examPassUnlocked={examPassUnlocked}
+        locale={uiLocale}
+        mockPassCheckoutUrl={mockPassCheckoutUrl}
+        mockSlug={config.slug}
+        paywallEnabled={paywallEnabled}
+        questionReview={report.questionReview}
+        sessionWasFree={sessionWasFree}
+      />
 
       {linkedCheckout ? (
         <section className="rounded-3xl border border-[#1f3a5f]/20 bg-[#fffaf0] p-6 sm:p-8">

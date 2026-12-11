@@ -59,6 +59,7 @@ export async function createPostmockOfferAfterGrade(input: {
   const copy = buildPostmockOfferCopy({
     report: input.report,
     examShortName,
+    examSlug: input.examSlug,
     hasDeck: sku.hasDeck,
   });
 

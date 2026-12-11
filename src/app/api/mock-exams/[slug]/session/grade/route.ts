@@ -10,6 +10,11 @@ import {
 } from "@/lib/mock-exams/mock-session-server";
 import { createPostmockOfferAfterGrade } from "@/lib/postmock-offer/create-after-grade";
 import { getBuyerSession } from "@/lib/buyer/get-buyer-session";
+import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
+import {
+  gateMockReportQuestionReview,
+  hasFullQuestionReviewAccess,
+} from "@/lib/mock-exams/question-review-gate";
 
 export const dynamic = "force-dynamic";
 
@@ -82,9 +87,17 @@ export async function POST(
   }
 
   const buyerSession = await getBuyerSession();
+  const access = await snapshotExamSkuAccess(slug);
+  const fullQuestionReview = hasFullQuestionReviewAccess({
+    paywallEnabled: isMockPaywallEnabled(),
+    examPassUnlocked: access.examPassActive,
+    sessionWasFree: free,
+  });
+  const report = gateMockReportQuestionReview(result.report, fullQuestionReview);
+
   return Response.json({
     ok: true,
-    report: result.report,
+    report,
     postmockOffer,
     buyerEmail: buyerSession?.email ?? null,
   });

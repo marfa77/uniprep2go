@@ -30,6 +30,7 @@ export const funnelEventNames = [
   "postmock_offer_click",
   "postmock_offer_checkout_started",
   "postmock_offer_email_sent",
+  "postmock_unlock_review_click",
   "mock_pass_redeem_success",
   "mock_pass_attempt_used",
   "bank_carousel_view",

@@ -11,6 +11,9 @@ import {
   POSTMOCK_OFFER_LIST_PRICE_USD,
 } from "@/lib/postmock-offer/constants";
 import { observePostmockOfferVisibility } from "@/lib/postmock-offer/visibility-tracking";
+import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import { getQuestionReviewGateCopy } from "@/lib/mock-exams/question-review-gate";
+import { POSTMOCK_OFFER_RESULTS_SECTION_ID } from "./mock-question-review-section";
 
 const postmockOfferViewSeen = new Set<string>();
 
@@ -61,6 +64,7 @@ export function PostMockOfferBlock({
       ? POSTMOCK_OFFER_LIST_PRICE_USD
       : offer.listPriceUsd;
   const discountLabel = `$${POSTMOCK_OFFER_DISCOUNTED_PRICE_USD.toFixed(2)} lifetime`;
+  const explanationsLine = getQuestionReviewGateCopy(mockRunnerUiLocale(mockSlug)).paidIncludesFullExplanations;
 
   const offerVisibilityKey = `${offer.token}:${placement}`;
 
@@ -160,6 +164,7 @@ export function PostMockOfferBlock({
   return (
     <section
       ref={sectionRef}
+      id={placement === "results" ? POSTMOCK_OFFER_RESULTS_SECTION_ID : undefined}
       aria-label="24-hour Exam Pass offer"
       className="rounded-2xl border-2 border-[#b5451b] bg-[#fff8f3] p-5 shadow-[0_8px_30px_rgba(181,69,27,0.12)] sm:rounded-3xl sm:p-7"
     >
@@ -170,6 +175,7 @@ export function PostMockOfferBlock({
         {offer.heading}
       </h2>
       <p className="mt-4 max-w-3xl text-base leading-7 text-[#18140f]">{offer.body}</p>
+      <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-[#18140f]">{explanationsLine}</p>
 
       <p className="mt-5 font-mono text-sm font-semibold tabular-nums tracking-wide text-[#b5451b] sm:text-base">
         {POSTMOCK_OFFER_COPY.countdownPrefix}{" "}
