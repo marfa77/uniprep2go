@@ -8,36 +8,43 @@ import {
 } from "@/components/checkout/exam-pass-access-cta";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
-import { isApkgPendingDeck } from "@/lib/anki-deck-launch";
-import { isCatalogKeyCheckoutUrl } from "@/lib/catalog-key";
 import { publicDeckPurchaseCount } from "@/lib/deck-purchase-count";
 import {
-  FLANDERS_MO_CHECKOUT_CURRENCY_NOTE,
-  FLANDERS_MO_DECK_DELIVERY_LINE,
   FLANDERS_MO_UNOFFICIAL_NOTE,
   isFlandersMoDeckSlug,
 } from "@/lib/flanders-mo-purchase-path";
 import {
   FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON,
-  FR_EXAMEN_CIVIQUE_DECK_DELIVERY_LINE,
   FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE,
   isFrExamenCiviqueDeckSlug,
 } from "@/lib/fr-examen-civique-purchase-path";
-import type { AvailableDeck } from "@/lib/decks";
-import { publicDeckCheckoutPath } from "@/lib/public-buy-surfaces";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 import { freeDiagnosticLinkText, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
-import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { formatCompactDeckPurchases } from "@/lib/social-proof";
 import { EXAM_PASS_REFUND_SHORT } from "@/lib/storefront-catalog";
 import { btnPrimary } from "@/lib/ui-button-classes";
 
+/** Minimal deck fields for the client buy block — full catalog stays on the server. */
+export type DeckHeroBuyDeck = {
+  slug: string;
+  shortName: string;
+  facts: { cards: string };
+};
+
+export type DeckHeroPracticeMock = {
+  slug: string;
+  status: string;
+  questionCount: number;
+  freeQuestionCount?: number;
+};
+
 type DeckHeroBuyBlockProps = {
-  deck: AvailableDeck;
+  deck: DeckHeroBuyDeck;
   checkoutCtaLabel: string;
   checkoutPath: string;
+  deliveryLine: string;
   examAccess?: ExamPassAccessUi | null;
-  practiceMock?: MockExamConfig;
+  practiceMock?: DeckHeroPracticeMock;
   /** Text link shown when there is no free diagnostic to point at. */
   secondaryLink?: { href: string; label: string };
   /** True when the exam SKU ships an Anki deck (deck bullets are omitted otherwise). */
@@ -46,36 +53,12 @@ type DeckHeroBuyBlockProps = {
   priceLabel?: string;
 };
 
-function formatDeliveryLine(deck: AvailableDeck): string {
-  if (isFrExamenCiviqueDeckSlug(deck.slug)) {
-    return FR_EXAMEN_CIVIQUE_DECK_DELIVERY_LINE;
-  }
-  if (isFlandersMoDeckSlug(deck.slug)) {
-    return `${FLANDERS_MO_DECK_DELIVERY_LINE} · ${FLANDERS_MO_CHECKOUT_CURRENCY_NOTE}`;
-  }
-  const fileLabel =
-    deck.format === "PDF"
-      ? "printable PDF"
-      : deck.format === ".apkg"
-        ? ".apkg for Anki (desktop, AnkiMobile, AnkiDroid)"
-        : `${deck.format} file`;
-  const stripeDeckPath = publicDeckCheckoutPath(deck);
-  const singleDeckStripe =
-    stripeDeckPath.includes("kind=deck") || stripeDeckPath.includes(`deckSlug=${deck.slug}`);
-  const delivery =
-    isCatalogKeyCheckoutUrl(deck.checkoutUrl) && !singleDeckStripe
-      ? "instant download on this site · unlocks every Anki deck and PDF in your catalog purchase"
-      : isApkgPendingDeck(deck)
-        ? ".apkg ships after bank validation"
-        : "instant download on uniprep2go.study after checkout";
-  return `One-time purchase · ${fileLabel} · ${delivery}`;
-}
-
 /** First-screen buy block: price, what is included, one checkout button, one free-diagnostic link. */
 export function DeckHeroBuyBlock({
   deck,
   checkoutCtaLabel,
   checkoutPath,
+  deliveryLine,
   examAccess,
   practiceMock,
   secondaryLink,
@@ -93,10 +76,6 @@ export function DeckHeroBuyBlock({
       ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
       : `Exam Pass — $${EXAM_PASS_PRICE_USD} · lifetime`
     : priceLabel;
-  const deliveryLine =
-    isExamPass && !isFlandersMoDeckSlug(deck.slug) && !frenchDeck
-      ? `One-time payment · lifetime access${hasDeck ? " · .apkg downloads on uniprep2go.study right after checkout" : ""}`
-      : formatDeliveryLine(deck);
 
   return (
     <section aria-label={`Buy ${deck.shortName}`} className="mt-6" id="deck-hero-cta">
