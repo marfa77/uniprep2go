@@ -411,7 +411,7 @@ export function MockRunner({
               <button
                 key={option.id}
                 aria-checked={selected}
-                className={`flex min-h-11 w-full touch-manipulation items-start rounded-xl border px-3 py-2.5 text-left text-[0.9375rem] leading-[1.35] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] sm:min-h-12 sm:rounded-2xl sm:px-4 sm:py-4 sm:text-sm sm:leading-7 ${
+                className={`flex min-h-[48px] w-full touch-manipulation items-center rounded-xl border px-3 py-3 text-left text-[0.9375rem] leading-[1.35] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] active:scale-[0.99] active:bg-[#f7f3ea] sm:min-h-12 sm:rounded-2xl sm:px-4 sm:py-4 sm:text-sm sm:leading-7 ${
                   isLearn
                     ? learnOptionClass(tone, selected)
                     : selected
@@ -421,12 +421,13 @@ export function MockRunner({
                 disabled={(isLearn && currentRevealed) || revealBusy}
                 onClick={() => void selectAnswer(option.id)}
                 role="radio"
+                style={{ touchAction: "manipulation" }}
                 type="button"
               >
-                <span className="mr-2 inline-flex h-6 w-6 shrink-0 sm:mr-3 sm:h-7 sm:w-7 items-center justify-center border border-current/30 text-xs font-semibold uppercase">
+                <span className="pointer-events-none mr-2 inline-flex h-6 w-6 shrink-0 sm:mr-3 sm:h-7 sm:w-7 items-center justify-center border border-current/30 text-xs font-semibold uppercase">
                   {option.id}
                 </span>
-                <span>
+                <span className="pointer-events-none min-w-0 flex-1">
                   {prefix ? <span className="font-semibold">{prefix}</span> : null}
                   <MathContent text={option.text} />
                 </span>

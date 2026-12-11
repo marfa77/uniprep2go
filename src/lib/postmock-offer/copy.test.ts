@@ -12,6 +12,7 @@ describe("buildPostmockOfferCopy", () => {
     expect(copy.body).toContain("CFA Level 1 Exam Pass");
     expect(copy.body).toContain("flashcard decks");
     expect(copy.body).toContain("You've earned a personal 25% discount");
+    expect(copy.body).toContain("full error explanations");
     expect(copy.body).not.toMatch(/thank-you|thank you|gift/i);
   });
 

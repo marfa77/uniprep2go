@@ -13,6 +13,7 @@ const GA4_MOCK_EVENT_NAMES = new Set<FunnelEventName>([
   "postmock_offer_click",
   "postmock_offer_checkout_started",
   "postmock_offer_email_sent",
+  "postmock_unlock_review_click",
 ]);
 
 function safeGtagEvent(name: string, params?: Record<string, string>) {

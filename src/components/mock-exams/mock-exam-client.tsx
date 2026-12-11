@@ -969,11 +969,16 @@ export function MockExamClient({
             </p>
           ) : null}
           <MockReportPanel
+            activePostmockOffer={activePostmockOffer}
+            attemptSeed={attemptSeed}
             companionCheckouts={companionCheckouts}
             config={sessionConfig}
+            examPassUnlocked={examPassUnlocked}
             isFreeDiagnostic={isFreeDiagnostic}
             fullQuestionCount={config.questionCount}
             linkedCheckout={resultCheckout}
+            mockPassCheckoutUrl={resultExamPassCheckout}
+            paywallEnabled={paywallEnabled}
             checkoutPrice={
               linkedDeckPriceLabel
                 ? {
@@ -986,6 +991,8 @@ export function MockExamClient({
             onRetake={() => void startMock(sessionMode, "retake")}
             report={report}
             sessionMode={sessionMode}
+            sessionWasFree={sessionFree}
+            uiLocale={mockRunnerUiLocale(config.slug)}
           />
           {cta?.interestCaptureEnabled && !hideInterestCta ? (
             <MockInterestCta config={config} cta={cta} report={report} />
