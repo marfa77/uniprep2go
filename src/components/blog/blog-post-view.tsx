@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { TrackedCheckoutLink } from "@/components/funnel-tracker";
+import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
 import { BlogClusterMoneyLinks } from "@/components/blog/blog-cluster-money-links";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";

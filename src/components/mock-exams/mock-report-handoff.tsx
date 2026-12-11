@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { TrackedCheckoutLink } from "@/components/funnel-tracker";
-import { getMockRepairCheckoutCtaLabel } from "@/lib/checkout-pricing";
+import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
+import { getMockRepairCheckoutCtaLabel } from "@/lib/mock-exams/mock-repair-cta-label";
 import { trackMockEvent } from "./mock-analytics";
 
 export type LinkedDeckCheckout = {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
-import { TrackedCheckoutLink } from "@/components/funnel-tracker";
+import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
 import type { CitizenshipGuideContent } from "@/lib/mock-exams/citizenship-guide-content";
 import type { PublicLinkedDeckRef } from "@/lib/public-buyer-wire";
 

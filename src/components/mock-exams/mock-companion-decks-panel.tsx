@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
-import { TrackedCheckoutLink } from "@/components/funnel-tracker";
+import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
 import { trackMockEvent } from "./mock-analytics";
 
 export type MockCompanionCheckout = {

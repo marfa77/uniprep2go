@@ -1,6 +1,6 @@
 import { attributionForStripeCheckoutBody } from "@/lib/attribution-client";
 import { waitForBeginCheckoutConversion } from "@/lib/gtag";
-import { normalizeInternalStripeCheckoutHref } from "./checkout-url";
+import { normalizeInternalStripeCheckoutHref } from "./checkout-href-client";
 import { parseStripeCheckoutStartPath } from "./parse-checkout-start";
 
 export async function postStripeCheckoutAndRedirect(checkoutPath: string): Promise<void> {

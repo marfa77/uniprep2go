@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import {
   isInternalStripeCheckoutHref,
   normalizeInternalStripeCheckoutHref,
-} from "@/lib/stripe/checkout-url";
+} from "@/lib/stripe/checkout-href-client";
 import { postStripeCheckoutAndRedirect } from "@/lib/stripe/start-checkout-client";
 
 const CHECKOUT_ERROR_MESSAGE =

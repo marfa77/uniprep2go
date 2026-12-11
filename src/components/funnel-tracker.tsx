@@ -11,8 +11,6 @@ import {
 import { attributionForFunnelPayload } from "@/lib/attribution-client";
 import { getFirstTouchAttribution, resolveAttributionReferrer } from "@/lib/traffic-attribution";
 import { CHECKOUT_MIN_ACTION_MS, shouldSendCheckoutEvent } from "@/lib/checkout-guard";
-import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
-import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
 import { getOrCreateVisitorId } from "@/lib/visitor-id";
 import {
   getLocalStorage,
@@ -193,50 +191,4 @@ export function FunnelTracker({
   }, [deckSlug, sectionEvents, source]);
 
   return null;
-}
-
-export function TrackedCheckoutLink({
-  children,
-  className,
-  deckSlug,
-  href,
-  source,
-}: Readonly<{
-  children: React.ReactNode;
-  className: string;
-  deckSlug: string;
-  href: string;
-  source: string;
-}>) {
-  const stripeInternal = isInternalStripeCheckoutHref(href);
-  if (stripeInternal) {
-    return (
-      <InternalStripeCheckoutCta
-        checkoutPath={href}
-        className={className}
-        onActivate={() => {
-          trackFunnelEvent({ name: "checkout_intent", deckSlug, source });
-          trackFunnelEvent({ name: "checkout_click", deckSlug, source, destinationUrl: href });
-          trackClarityMockCheckoutClickFromSource(source);
-        }}
-      >
-        {children}
-      </InternalStripeCheckoutCta>
-    );
-  }
-  return (
-    <a
-      className={className}
-      href={href}
-      onClick={() => {
-        trackFunnelEvent({ name: "checkout_intent", deckSlug, source });
-        trackFunnelEvent({ name: "checkout_click", deckSlug, source, destinationUrl: href });
-        trackClarityMockCheckoutClickFromSource(source);
-      }}
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      {children}
-    </a>
-  );
 }

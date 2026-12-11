@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FunnelTracker, TrackedCheckoutLink } from "@/components/funnel-tracker";
+import { FunnelTracker } from "@/components/funnel-tracker";
+import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
 import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";

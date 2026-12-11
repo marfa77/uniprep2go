@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
-import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-url";
+import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-href-client";
 import type { ResultUpsell } from "@/lib/mock-exams/result-upsell";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";

@@ -1,6 +1,6 @@
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 import { EXAM_PASS_REFUND_SHORT } from "@/lib/storefront-catalog";
-import { isDeckLoadedInStudyBot } from "@/lib/study/deck-manifest";
+import { isDeckLoadedInStudyBot } from "@/lib/study/study-bot-manifest";
 import { cx } from "@/lib/ui-button-classes";
 import { FR_EXAMEN_CIVIQUE_WHATS_INSIDE } from "@/lib/fr-examen-civique-purchase-path";
 import { isFrExamenCiviqueDeckSlug } from "@/lib/fr-examen-civique-purchase-path";

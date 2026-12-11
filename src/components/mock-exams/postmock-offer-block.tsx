@@ -13,7 +13,7 @@ import {
 import { observePostmockOfferVisibility } from "@/lib/postmock-offer/visibility-tracking";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { getQuestionReviewGateCopy } from "@/lib/mock-exams/question-review-gate";
-import { POSTMOCK_OFFER_RESULTS_SECTION_ID } from "./mock-question-review-section";
+import { POSTMOCK_OFFER_RESULTS_SECTION_ID } from "@/lib/postmock-offer/results-section-id";
 
 const postmockOfferViewSeen = new Set<string>();
 
