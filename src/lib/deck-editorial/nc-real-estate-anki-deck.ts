@@ -16,7 +16,7 @@ export const ncRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying inside your 180-day window",
       paragraphs: [
-        "**Plan:** take the free start of the [North Carolina real estate practice test](/mock-exams/nc-real-estate-readiness-check) to see whether the national or state section is weaker. Add 15 to 20 new cards a day, starting with the weaker tag, and review every day.",
+        "**Plan:** take the free start of the North Carolina real estate practice test to see whether the national or state section is weaker. Add 15 to 20 new cards a day, starting with the weaker tag, and review every day.",
         "NCREC gives you **180 days** of exam eligibility. You must wait at least 10 calendar days after a failed attempt, but within the 180 days there is no limit on attempts, and if you pass one section you only retake the other. Plan your card schedule so you can sit both sections comfortably inside the window.",
       ],
     },

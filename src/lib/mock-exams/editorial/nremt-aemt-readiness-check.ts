@@ -41,7 +41,7 @@ export const nremtAemtEditorial: MockEditorialBundle = {
       heading: "Eligibility, psychomotor testing and retests",
       paragraphs: [
         "On the full education pathway you need current National Registry certification or a state licence at EMT level or higher, and a state-approved AEMT course completed within the past two years and verified by your programme director. Your Authorization to Test is valid for 90 days.",
-        "Since 1 July 2024 the AEMT certification is **one exam, with no psychomotor exam**. If you fail, you wait **15 days** before retesting. You have **six attempts**; after three failures you must complete remedial education before the fourth. Certification is renewed **every two years**, by continuing education or by examination. Moving up later? See the [NREMT Paramedic practice test](/mock-exams/nremt-paramedic-readiness-check).",
+        "Since 1 July 2024 the AEMT certification is **one exam, with no psychomotor exam**. If you fail, you wait **15 days** before retesting. You have **six attempts**; after three failures you must complete remedial education before the fourth. Certification is renewed **every two years**, by continuing education or by examination. Moving up later? See the NREMT Paramedic practice test.",
       ],
     },
     {

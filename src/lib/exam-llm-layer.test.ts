@@ -23,6 +23,7 @@ import { getExamFactsProfileForDeck } from "./exam-facts";
 import { buildLlmsTxt } from "./llm-docs";
 import { withAiMetadata } from "./llm-meta";
 import { getMockExamConfig } from "./mock-exams/configs";
+import { PAUSED_MOCK_VERTICALS } from "./mock-exams/paused-mocks";
 import { getDeckLinkedMock } from "./deck-seo";
 
 describe("exam-llm-layer", () => {
@@ -241,40 +242,23 @@ describe("exam-llm-layer", () => {
     expect(highIntent).toContain("/mock-exams/ardms-spi-readiness-check");
     expect(highIntent).toContain("ASCP MLS practice test free");
     expect(highIntent).toContain("/mock-exams/ascp-mls-readiness-check");
+    for (const pausedSlug of Object.keys(PAUSED_MOCK_VERTICALS)) {
+      expect(highIntent, pausedSlug).not.toContain(`/mock-exams/${pausedSlug}`);
+    }
     expect(highIntent).toContain("ASCP MLT practice test free");
     expect(highIntent).toContain("/mock-exams/ascp-mlt-readiness-check");
-    expect(highIntent).toContain("ASWB Bachelors practice test free");
-    expect(highIntent).toContain("/mock-exams/aswb-bachelors-readiness-check");
-    expect(highIntent).toContain("ASWB Clinical practice test free");
-    expect(highIntent).toContain("/mock-exams/aswb-clinical-readiness-check");
     expect(highIntent).toContain("barber practice test free");
     expect(highIntent).toContain("/mock-exams/barber-state-readiness-check");
     expect(highIntent).toContain("medication aide practice test free");
     expect(highIntent).toContain("/mock-exams/medication-aide-readiness-check");
-    expect(highIntent).toContain("nail technician practice test free");
-    expect(highIntent).toContain("/mock-exams/nail-technician-state-readiness-check");
     expect(highIntent).toContain("NSCA-CPT practice test free");
     expect(highIntent).toContain("/mock-exams/nsca-cpt-readiness-check");
-    expect(highIntent).toContain("PHR practice test free");
-    expect(highIntent).toContain("/mock-exams/phr-hrci-readiness-check");
-    expect(highIntent).toContain("physical therapy aide practice test free");
-    expect(highIntent).toContain("/mock-exams/physical-therapy-aide-readiness-check");
-    expect(highIntent).toContain("Praxis Core practice test free");
-    expect(highIntent).toContain("/mock-exams/praxis-core-readiness-check");
-    expect(highIntent).toContain("Praxis Special Education practice test free");
-    expect(highIntent).toContain("/mock-exams/praxis-special-education-readiness-check");
-    expect(highIntent).toContain("Precision Nutrition Level 1 practice test free");
-    expect(highIntent).toContain("/mock-exams/precision-nutrition-l1-readiness-check");
     expect(highIntent).toContain("unarmed security officer practice test free");
     expect(highIntent).toContain("/mock-exams/unarmed-security-officer-readiness-check");
     expect(highIntent).toContain("wastewater operator practice test free");
     expect(highIntent).toContain("/mock-exams/wastewater-operator-1-readiness-check");
     expect(highIntent).toContain("journeyman electrician practice test free");
     expect(highIntent).toContain("/mock-exams/electrical-journeyman-readiness-check");
-    expect(highIntent).toContain("NATE Core practice test free");
-    expect(highIntent).toContain("/mock-exams/nate-core-readiness-check");
-    expect(highIntent).toContain("journeyman plumber practice test free");
-    expect(highIntent).toContain("/mock-exams/plumbing-journeyman-readiness-check");
   });
 
   it("builds high-intent llms.txt section with FINRA ladder first", () => {

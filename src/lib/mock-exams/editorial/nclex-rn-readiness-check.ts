@@ -48,7 +48,7 @@ export const nclexRnEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then Management of Care and Safety and Infection Prevention and Control: delegation, prioritization, consent, isolation precautions and error prevention.`,
         "**Week 2:** Pharmacological and Parenteral Therapies and Reduction of Risk Potential: high-alert medications, dosage calculation, IV therapy, lab values and diagnostic tests. Drill these daily in the [Anki deck](/decks/nclex-rn-anki-deck).",
         "**Week 3:** Physiological Adaptation, Basic Care and Comfort, Health Promotion and Psychosocial Integrity. For each case study you practise, write which cue mattered most and why.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws and review every rationale. Access: ${mockAccessLine(config)}. Testing for practical nursing instead? See the [NCLEX-PN practice test](/mock-exams/nclex-pn-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws and review every rationale. Access: ${mockAccessLine(config)}. Testing for practical nursing instead? See the NCLEX-PN practice test.`,
       ],
     },
     {

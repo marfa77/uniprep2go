@@ -70,7 +70,7 @@ export const amtRmaEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then clinical procedures, the largest area.`,
         "**Week 2:** Anatomy and medical terminology. Write out body systems from memory.",
         "**Week 3:** Administrative tasks, then legal and ethical issues.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses. Access: ${mockAccessLine(config)}. Comparing credentials? See the [CMA (AAMA) check](/mock-exams/aama-cma-readiness-check) or the [NHA CCMA check](/mock-exams/nha-ccma-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses. Access: ${mockAccessLine(config)}. Comparing credentials? See the [CMA (AAMA) check](/mock-exams/aama-cma-readiness-check) or the NHA CCMA check.`,
       ],
     },
   ],

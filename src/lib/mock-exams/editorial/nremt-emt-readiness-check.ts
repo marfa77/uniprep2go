@@ -47,7 +47,7 @@ export const nremtEmtEditorial: MockEditorialBundle = {
     {
       heading: "Recertification",
       paragraphs: [
-        "Your first certification expires on 31 March, 2 years out if your course finished January to June, or 3 years out if it finished July to December. After that you renew every 2 years. The EMT National Continued Competency Program is **40 credits**: 20 national, 10 local or state, and 10 individual. The alternative is one attempt at recertifying by exam within the window. Aiming higher? See the [NREMT AEMT practice test](/mock-exams/nremt-aemt-readiness-check) or the [NREMT Paramedic practice test](/mock-exams/nremt-paramedic-readiness-check).",
+        "Your first certification expires on 31 March, 2 years out if your course finished January to June, or 3 years out if it finished July to December. After that you renew every 2 years. The EMT National Continued Competency Program is **40 credits**: 20 national, 10 local or state, and 10 individual. The alternative is one attempt at recertifying by exam within the window. Aiming higher? See the [NREMT AEMT practice test](/mock-exams/nremt-aemt-readiness-check) or the NREMT Paramedic practice test.",
       ],
     },
     {

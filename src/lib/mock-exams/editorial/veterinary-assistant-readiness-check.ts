@@ -59,7 +59,7 @@ export const veterinaryAssistantEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then restraint. Describe each hold step by step.`,
         "**Week 2:** Nursing assist. Review your programme notes on patient care.",
         "**Week 3:** Hospital procedures, then safety and zoonosis. Write a short checklist for each routine, such as admitting a patient or cleaning an exam room, and say it aloud from memory.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Aiming higher later? See the [VTNE practice test](/mock-exams/veterinary-technician-vtne-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Aiming higher later? See the VTNE practice test.`,
       ],
     },
   ],

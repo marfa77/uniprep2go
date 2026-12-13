@@ -16,7 +16,7 @@ export const coRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying with spaced repetition, in the right order",
       paragraphs: [
-        "**Plan:** finish all your required coursework first. The Division says that if you take either exam portion before completing it, that portion is nullified and you must retake it before a licence is issued. Then take the free start of the [Colorado real estate practice test](/mock-exams/co-real-estate-readiness-check) to find your weaker portion.",
+        "**Plan:** finish all your required coursework first. The Division says that if you take either exam portion before completing it, that portion is nullified and you must retake it before a licence is issued. Then take the free start of the Colorado real estate practice test to find your weaker portion.",
         "Add 15 to 20 new cards a day, starting with Colorado contracts and closings, the two biggest state courses, and review every day. In the final week, stop adding cards and take timed runs. Before you can hold an active licence you also need a background check and errors and omissions insurance, so start those alongside your study.",
       ],
     },

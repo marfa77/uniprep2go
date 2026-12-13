@@ -17,7 +17,7 @@ export const miRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying Michigan real estate with spaced repetition",
       paragraphs: [
-        "**Plan:** take the free start of the [Michigan real estate practice test](/mock-exams/mi-real-estate-readiness-check) to see which topics need work. Add 15 to 20 new cards a day, starting with the licensing steps and civil rights cards, and review every day. In the final week, stop adding cards and take timed runs.",
+        "**Plan:** take the free start of the Michigan real estate practice test to see which topics need work. Add 15 to 20 new cards a day, starting with the licensing steps and civil rights cards, and review every day. In the final week, stop adding cards and take timed runs.",
         "After you pass, the result is posted to your application. You then enter your employing broker's 10-digit licence number in MiPLUS under \"Modification\", and once the broker approves, the licence is issued and you are notified by email. Non-Michigan residents also submit a Consent to Service of Process form. Keep proof of your CE for at least 4 years, because the Department does not keep a record.",
       ],
     },

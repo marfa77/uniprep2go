@@ -4,6 +4,7 @@ import {
   RETIRED_LANGUAGE_DECK_REDIRECTS,
   buildRetiredLanguageDeckRedirects,
 } from "./src/lib/retired-language-decks";
+import { PAUSED_MOCK_VERTICALS } from "./src/lib/mock-exams/paused-mocks";
 
 const LEGACY_PASS_PACK_REDIRECTS = [
   {
@@ -44,7 +45,15 @@ const nextConfig: NextConfig = {
     "/api/telegram": ["./src/data/admin-bot/knowledge.json"],
   },
   async redirects() {
+    // Social work has no live mock left after the pause, so its hub would be empty.
+    const hubFor = (vertical: string) =>
+      vertical === "social-work" ? "/mock-exams" : `/mock-exams/v/${vertical}`;
+    const pausedMockRedirects = Object.entries(PAUSED_MOCK_VERTICALS).flatMap(([slug, vertical]) => [
+      { source: `/mock-exams/${slug}`, destination: hubFor(vertical), permanent: true },
+      { source: `/mock-exams/${slug}/:path*`, destination: hubFor(vertical), permanent: true },
+    ]);
     return [
+      ...pausedMockRedirects,
       // No standalone pricing page — list prices live on the deck catalog.
       {
         source: "/pricing",

@@ -16,7 +16,7 @@ export const ohRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying both portions with spaced repetition",
       paragraphs: [
-        "**Plan:** take the free start of the [Ohio real estate practice test](/mock-exams/oh-real-estate-readiness-check) to see which portion is weaker. Add 15 to 20 new cards a day, starting with Ohio real estate law, the largest state course, and review every day. In the final week, stop adding cards and take timed runs.",
+        "**Plan:** take the free start of the Ohio real estate practice test to see which portion is weaker. Add 15 to 20 new cards a day, starting with Ohio real estate law, the largest state course, and review every day. In the final week, stop adding cards and take timed runs.",
         "Once your application is accepted, the Division sends your details to the testing vendor, which sends you a candidate information bulletin with scheduling instructions. If you have not held a licence in the past four years, your courses must have been completed within the ten years before you apply, so check the dates on your certificates first.",
       ],
     },

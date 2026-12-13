@@ -67,7 +67,7 @@ export const forkliftOperatorEditorial: MockEditorialBundle = {
     {
       heading: "Related practice",
       paragraphs: [
-        "If your job covers wider workplace safety, try the [OSHA 10 General practice test](/mock-exams/osha-10-general-readiness-check).",
+        "If your job covers wider workplace safety, try the OSHA 10 General practice test.",
       ],
     },
   ],

@@ -16,7 +16,7 @@ export const ilRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying both portions with spaced repetition",
       paragraphs: [
-        "**Plan:** take the free start of the [Illinois real estate practice test](/mock-exams/il-real-estate-readiness-check). Add 15 to 20 new cards a day, starting with the state tag, and review every day so national topics stay fresh while you add Illinois rules.",
+        "**Plan:** take the free start of the Illinois real estate practice test. Add 15 to 20 new cards a day, starting with the state tag, and review every day so national topics stay fresh while you add Illinois rules.",
         "If you fail a portion, PSI says you only repeat the portion you failed, and your score report includes diagnostic information to show where to focus. After passing, you must apply to IDFPR within one year, or you lose the passing result. In the final week, stop adding cards and take timed runs at the real pace for each portion.",
       ],
     },

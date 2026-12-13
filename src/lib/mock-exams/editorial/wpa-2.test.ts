@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isPausedMockSlug } from "../paused-mocks";
 import { getMockExamConfig } from "../configs";
 import { buildMockExamPageJsonLd } from "../llm";
 import { getDeckBySlug } from "../../decks";
@@ -6,7 +7,7 @@ import { getBlogPostBySlug } from "../../blog";
 import { getMockEditorialBundle } from "./index";
 import { getDeckEditorialBundle } from "../../deck-editorial";
 
-const MOCKS = ["nebosh-readiness-check", "california-real-estate-readiness-check", "gre-readiness-check", "aspt-phlebotomy-readiness-check"] as const;
+const MOCKS = (["nebosh-readiness-check", "california-real-estate-readiness-check", "gre-readiness-check", "aspt-phlebotomy-readiness-check"] as const).filter((s) => !isPausedMockSlug(s));
 const DECKS = ["leed-ap-bd-c-anki-deck", "mortgage-loan-originator-anki-deck"] as const;
 
 const text = (slug: string) => {

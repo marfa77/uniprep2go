@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getMockExamConfig } from "./configs";
+import { isPausedMockSlug } from "./paused-mocks";
 import { buildMockExamFaqs } from "./seo";
 import { HEAD_TERM_SLUGS, getMockHeadTermBlock } from "./head-term-program";
 import { getMockQuestionCountAeo } from "./mock-question-count-aeo";
@@ -9,7 +10,12 @@ describe("Bing head-term program", () => {
     expect(HEAD_TERM_SLUGS.length).toBe(10);
     for (const slug of HEAD_TERM_SLUGS) {
       const config = getMockExamConfig(slug);
-      expect(config, slug).toBeDefined();
+      // Paused mocks keep their head-term copy for a later revival but have no live config.
+      if (isPausedMockSlug(slug)) {
+        expect(config, slug).toBeUndefined();
+      } else {
+        expect(config, slug).toBeDefined();
+      }
       const block = getMockHeadTermBlock(slug);
       expect(block?.h2.length, slug).toBeGreaterThan(5);
       expect(block?.faq.question, slug).toBeTruthy();

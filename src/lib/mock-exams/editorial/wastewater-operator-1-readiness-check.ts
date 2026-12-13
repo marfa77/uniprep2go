@@ -66,7 +66,7 @@ export const wastewaterOperatorEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Sketch a flow diagram of a plant and label what is removed at each stage.`,
         "**Week 2:** Safety first, then sampling and lab results. Say aloud what each reading tells an operator to do next.",
-        `**Week 3:** Regulations and reporting, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. Access: ${mockAccessLine(config)}. Also studying drinking water? Try the [water treatment operator check](/mock-exams/water-treatment-operator-1-readiness-check).`,
+        `**Week 3:** Regulations and reporting, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. Access: ${mockAccessLine(config)}. Also studying drinking water? Try the water treatment operator check.`,
       ],
     },
   ],
@@ -89,7 +89,7 @@ export const wastewaterOperatorEditorial: MockEditorialBundle = {
     },
     {
       question: "Can I study water and wastewater together?",
-      answer: "They share sampling, safety and reporting themes, but the plants do different work. Use the [water treatment check](/mock-exams/water-treatment-operator-1-readiness-check) if you need the drinking-water side.",
+      answer: "They share sampling, safety and reporting themes, but the plants do different work. Use the water treatment check if you need the drinking-water side.",
     },
     {
       question: "How long is the UniPrep2Go wastewater operator practice test?",

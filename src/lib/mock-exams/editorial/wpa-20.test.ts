@@ -1,18 +1,19 @@
 import { describe, expect, it } from "vitest";
+import { isPausedMockSlug } from "../paused-mocks";
 import { getMockExamConfig } from "../configs";
 import { mockAccessLine, requireMockConfig } from "./config-copy";
 import { buildMockExamPageJsonLd } from "../llm";
 import { getBlogPostBySlug } from "../../blog";
 import { getMockEditorialBundle } from "./index";
 
-const MOCKS = [
+const MOCKS = ([
   "cosmetology-state-readiness-check",
   "barber-state-readiness-check",
   "esthetician-state-readiness-check",
   "nail-technician-state-readiness-check",
   "nha-ccma-readiness-check",
-] as const;
-const BEAUTY = MOCKS.slice(0, 4);
+] as const).filter((s) => !isPausedMockSlug(s));
+const BEAUTY = MOCKS.filter((s) => /-state-readiness-check$/.test(s));
 
 const text = (slug: string, skipLastFaq = false) => {
   const b = getMockEditorialBundle(slug)!;

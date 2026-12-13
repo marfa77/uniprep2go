@@ -16,7 +16,7 @@ export const vaRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying both portions with spaced repetition",
       paragraphs: [
-        "**Plan:** take the free start of the [Virginia real estate practice test](/mock-exams/va-real-estate-readiness-check) to find your weaker portion. Add 15 to 20 new cards a day, starting with that tag, and review every day. In the final week, stop adding cards and take timed runs on fresh questions.",
+        "**Plan:** take the free start of the Virginia real estate practice test to find your weaker portion. Add 15 to 20 new cards a day, starting with that tag, and review every day. In the final week, stop adding cards and take timed runs on fresh questions.",
         "DPOR says to allow about two weeks for your exam application to be processed, so start that while you study rather than after. The Board's pages do not publish the question counts or pass marks; PSI's Virginia real estate candidate information bulletin, linked from DPOR's pre-licence page, sets out the current format, so read it before you book.",
       ],
     },

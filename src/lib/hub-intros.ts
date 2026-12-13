@@ -130,7 +130,7 @@ Federal Motor Carrier Safety Administration rules define commercial driver medic
 
 ## Endorsement sequence
 
-New applicants run [CDL general knowledge readiness](/mock-exams/cdl-general-knowledge-readiness-check), then [air brakes](/mock-exams/cdl-air-brakes-readiness-check) and [combination vehicles](/mock-exams/cdl-combination-readiness-check) when tractor-trailer training begins. Hazmat freight roles add [hazmat endorsement readiness](/mock-exams/cdl-hazmat-readiness-check) only after employer clearance.
+New applicants run [CDL general knowledge readiness](/mock-exams/cdl-general-knowledge-readiness-check), then air brakes and combination vehicles when tractor-trailer training begins. Hazmat freight roles add [hazmat endorsement readiness](/mock-exams/cdl-hazmat-readiness-check) only after employer clearance.
 
 ## Warehouse crossover
 
@@ -194,7 +194,7 @@ National Registry of Emergency Medical Technicians delivers cognitive exams for 
 
 ## Pick the scope you are pursuing
 
-First responders begin [NREMT EMR readiness](/mock-exams/nremt-emr-readiness-check). Ambulance hires use [NREMT EMT readiness](/mock-exams/nremt-emt-readiness-check). Advanced providers stack [NREMT AEMT readiness](/mock-exams/nremt-aemt-readiness-check) before [NREMT Paramedic readiness](/mock-exams/nremt-paramedic-readiness-check).
+First responders begin [NREMT EMR readiness](/mock-exams/nremt-emr-readiness-check). Ambulance hires use [NREMT EMT readiness](/mock-exams/nremt-emt-readiness-check). Advanced providers stack [NREMT AEMT readiness](/mock-exams/nremt-aemt-readiness-check) before NREMT Paramedic readiness.
 
 ## AHA crossover
 
@@ -256,7 +256,7 @@ National Council of State Boards of Nursing develops NCLEX-RN and NCLEX-PN exam 
 
 ## Ladder-specific mocks
 
-Nurse aide students open [NNAAP CNA readiness](/mock-exams/nnaap-cna-readiness-check). Practical nurses use [NCLEX-PN readiness](/mock-exams/nclex-pn-readiness-check). Registered nurses bench [NCLEX-RN readiness](/mock-exams/nclex-rn-readiness-check) when listed for their filing state.
+Nurse aide students open NNAAP CNA readiness. Practical nurses use NCLEX-PN readiness. Registered nurses bench [NCLEX-RN readiness](/mock-exams/nclex-rn-readiness-check) when listed for their filing state.
 
 ## Allied crossover
 
@@ -291,7 +291,7 @@ Outpatient coders bench [AAPC CPC readiness](/mock-exams/aapc-cpc-readiness-chec
 
 ## Clinical tangent
 
-Assistants stacking dual roles sometimes open [NHA CCMA readiness](/mock-exams/nha-ccma-readiness-check) on the [allied-health hub](/mock-exams/v/allied-health).
+Assistants stacking dual roles sometimes open NHA CCMA readiness on the [allied-health hub](/mock-exams/v/allied-health).
 
 ## Study discipline
 
@@ -318,7 +318,7 @@ Federation of State Massage Therapy Boards delivers the Massage & Bodywork Licen
 
 ## MBLEx-focused diagnostic
 
-Massage students run [MBLEx readiness](/mock-exams/mblex-readiness-check) before state jurisprudence exams. Spa managers comparing aesthetics licensing may browse [esthetician readiness](/mock-exams/esthetician-state-readiness-check) on the [beauty hub](/mock-exams/v/beauty).
+Massage students run [MBLEx readiness](/mock-exams/mblex-readiness-check) before state jurisprudence exams. Spa managers comparing aesthetics licensing may browse esthetician readiness on the [beauty hub](/mock-exams/v/beauty).
 
 ## Wellness crossover
 
@@ -351,7 +351,7 @@ State boards of cosmetology and barbering approve curricula and written exams fo
 
 ## License-type selection
 
-Full-service salon candidates run [cosmetology state readiness](/mock-exams/cosmetology-state-readiness-check). Skin care studios focus on [esthetician state readiness](/mock-exams/esthetician-state-readiness-check). Nail salons use [nail technician state readiness](/mock-exams/nail-technician-state-readiness-check); barber shops open [barber state readiness](/mock-exams/barber-state-readiness-check).
+Full-service salon candidates run cosmetology state readiness. Skin care studios focus on esthetician state readiness. Nail salons use nail technician state readiness; barber shops open [barber state readiness](/mock-exams/barber-state-readiness-check).
 
 ## Massage tangent
 
@@ -386,7 +386,7 @@ Gym hires commonly open [NASM CPT readiness](/mock-exams/nasm-cpt-readiness-chec
 
 ## Nutrition tangent
 
-Coaches advising macros sometimes cross-link [Precision Nutrition L1 readiness](/mock-exams/precision-nutrition-l1-readiness-check) beside [nutrition hub](/mock-exams/v/nutrition) dietetics paths.
+Coaches advising macros sometimes cross-link Precision Nutrition L1 readiness beside [nutrition hub](/mock-exams/v/nutrition) dietetics paths.
 
 ## Study discipline
 
@@ -413,7 +413,7 @@ Dental Assisting National Board delivers Infection Control and General Chairside
 
 ## Chairside versus hygiene
 
-Assistants bench [DANB ICE readiness](/mock-exams/danb-ice-readiness-check) and [DANB GC readiness](/mock-exams/danb-gc-readiness-check). Hygiene students run [NBDHE readiness](/mock-exams/nbdhe-readiness-check) before clinical scheduling.
+Assistants bench [DANB ICE readiness](/mock-exams/danb-ice-readiness-check) and [DANB GC readiness](/mock-exams/danb-gc-readiness-check). Hygiene students run NBDHE readiness before clinical scheduling.
 
 ## Sterile processing
 
@@ -446,7 +446,7 @@ National Board of Surgical Technology and Surgical Assisting owns CST exam conte
 
 ## OR versus SPD paths
 
-Scrub tech candidates use [NBSTSA CST readiness](/mock-exams/nbstsa-cst-readiness-check). Sterile processing techs run [CRCST readiness](/mock-exams/crcst-readiness-check). Dialysis clinics sometimes cross-train [CCHT readiness](/mock-exams/ccht-dialysis-readiness-check).
+Scrub tech candidates use NBSTSA CST readiness. Sterile processing techs run [CRCST readiness](/mock-exams/crcst-readiness-check). Dialysis clinics sometimes cross-train [CCHT readiness](/mock-exams/ccht-dialysis-readiness-check).
 
 ## Dental tangent
 
@@ -512,7 +512,7 @@ American Society for Clinical Pathology publishes MLS and MLT exam content outli
 
 ## Bench role selection
 
-Medical laboratory scientists run [ASCP MLS readiness](/mock-exams/ascp-mls-readiness-check). Technicians use [ASCP MLT readiness](/mock-exams/ascp-mlt-readiness-check). Phlebotomy drawers compare [NHA CPT phlebotomy readiness](/mock-exams/nha-cpt-phlebotomy-readiness-check) with [ASPT phlebotomy readiness](/mock-exams/aspt-phlebotomy-readiness-check).
+Medical laboratory scientists run [ASCP MLS readiness](/mock-exams/ascp-mls-readiness-check). Technicians use [ASCP MLT readiness](/mock-exams/ascp-mlt-readiness-check). Phlebotomy drawers compare NHA CPT phlebotomy readiness with [ASPT phlebotomy readiness](/mock-exams/aspt-phlebotomy-readiness-check).
 
 ## Patient care crossover
 
@@ -545,7 +545,7 @@ Commission on Dietetic Registration delivers the Registered Dietitian exam after
 
 ## Dietetics diagnostic
 
-Interns nearing CDR eligibility bench [RD exam readiness](/mock-exams/rd-exam-readiness-check). Fitness coaches exploring lighter nutrition credentials may instead open [Precision Nutrition L1 readiness](/mock-exams/precision-nutrition-l1-readiness-check) on the [fitness hub](/mock-exams/v/fitness).
+Interns nearing CDR eligibility bench [RD exam readiness](/mock-exams/rd-exam-readiness-check). Fitness coaches exploring lighter nutrition credentials may instead open Precision Nutrition L1 readiness on the [fitness hub](/mock-exams/v/fitness).
 
 ## Deck path
 
@@ -578,11 +578,11 @@ Association of Social Work Boards publishes Bachelors, Masters, and Clinical exa
 
 ## Degree-aligned mocks
 
-BSW graduates run [ASWB Bachelors readiness](/mock-exams/aswb-bachelors-readiness-check). MSW licensees use [ASWB Masters readiness](/mock-exams/aswb-masters-readiness-check). Independent clinical social workers bench [ASWB Clinical readiness](/mock-exams/aswb-clinical-readiness-check).
+BSW graduates run ASWB Bachelors readiness. MSW licensees use ASWB Masters readiness. Independent clinical social workers bench ASWB Clinical readiness.
 
 ## Education tangent
 
-School social workers may cross-link [Praxis special education readiness](/mock-exams/praxis-special-education-readiness-check) on the [education hub](/mock-exams/v/education).
+School social workers may cross-link Praxis special education readiness on the [education hub](/mock-exams/v/education).
 
 ## Study discipline
 
@@ -611,7 +611,7 @@ Educational Testing Service delivers Praxis Core and content exams for many stat
 
 ## Classroom role mocks
 
-Teacher candidates open [Praxis Core readiness](/mock-exams/praxis-core-readiness-check) before content specialties such as [Praxis elementary education readiness](/mock-exams/praxis-elementary-education-readiness-check). Paraeducators use [parapro readiness](/mock-exams/parapro-readiness-check). Childcare leads run [CDA childcare readiness](/mock-exams/cda-childcare-readiness-check).
+Teacher candidates open Praxis Core readiness before content specialties such as Praxis elementary education readiness. Paraeducators use [parapro readiness](/mock-exams/parapro-readiness-check). Childcare leads run [CDA childcare readiness](/mock-exams/cda-childcare-readiness-check).
 
 ## Social work crossover
 
@@ -644,7 +644,7 @@ State electrical, plumbing, and pesticide boards adopt NEC or IPC cycles for jou
 
 ## Trade-specific mocks
 
-Electricians bench [electrical journeyman readiness](/mock-exams/electrical-journeyman-readiness-check). Plumbers use [plumbing journeyman readiness](/mock-exams/plumbing-journeyman-readiness-check). Treatment plant trainees open [water treatment operator readiness](/mock-exams/water-treatment-operator-1-readiness-check) and [wastewater operator readiness](/mock-exams/wastewater-operator-1-readiness-check).
+Electricians bench [electrical journeyman readiness](/mock-exams/electrical-journeyman-readiness-check). Plumbers use plumbing journeyman readiness. Treatment plant trainees open water treatment operator readiness and [wastewater operator readiness](/mock-exams/wastewater-operator-1-readiness-check).
 
 ## Warehouse crossover
 
@@ -675,11 +675,11 @@ American Veterinary Medical Association partners with Veterinary Technician Nati
 
 ## Clinic role mocks
 
-Veterinary assistants open [veterinary assistant readiness](/mock-exams/veterinary-assistant-readiness-check) before technician programs. Credentialed tech candidates bench [VTNE readiness](/mock-exams/veterinary-technician-vtne-readiness-check) near graduation.
+Veterinary assistants open [veterinary assistant readiness](/mock-exams/veterinary-assistant-readiness-check) before technician programs. Credentialed tech candidates bench VTNE readiness near graduation. Clinic staff comparing adjacent roles can browse the [allied-health hub](/mock-exams/v/allied-health).
 
 ## Surgical tangent
 
-Surgical support hires may cross-link [NBSTSA CST readiness](/mock-exams/nbstsa-cst-readiness-check) on the [surgical hub](/mock-exams/v/surgical).
+Surgical support hires may cross-link NBSTSA CST readiness on the [surgical hub](/mock-exams/v/surgical).
 
 ## Study discipline
 

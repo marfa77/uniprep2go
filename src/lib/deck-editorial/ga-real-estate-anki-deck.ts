@@ -16,7 +16,7 @@ export const gaRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying with spaced repetition, and after you pass",
       paragraphs: [
-        "**Plan:** take the free start of the [Georgia real estate practice test](/mock-exams/ga-real-estate-readiness-check) to find your weaker portion. Add 15 to 20 new cards a day, starting with the state tag, and review every day. In the final week, stop adding cards and take timed runs.",
+        "**Plan:** take the free start of the Georgia real estate practice test to find your weaker portion. Add 15 to 20 new cards a day, starting with the state tag, and review every day. In the final week, stop adding cards and take timed runs.",
         "Plan beyond exam day too. GREC's licence fee is **$170**, which covers the first four years. Apply within three months of passing to avoid a doubled activation fee, and within twelve months at the latest, or you must retake the exam. In your first year as a salesperson you must also complete a **25-hour postlicense course**, or your licence lapses, so keep reviewing your cards after you pass.",
       ],
     },

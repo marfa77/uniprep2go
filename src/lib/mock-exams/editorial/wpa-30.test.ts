@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { isPausedMockSlug } from "../paused-mocks";
 import { getMockExamConfig } from "../configs";
 import { buildMockExamPageJsonLd } from "../llm";
 import { getDeckBySlug } from "../../decks";
 import { getBlogPostBySlug } from "../../blog";
 import { getMockEditorialBundle } from "./index";
 
-const MOCKS = ["nbdhe-readiness-check"] as const;
+const MOCKS = (["nbdhe-readiness-check"] as const).filter((s) => !isPausedMockSlug(s));
 
 const text = (slug: string) => {
   const b = getMockEditorialBundle(slug)!;
@@ -17,7 +18,7 @@ const words = (slug: string) => {
     .join(" ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "").split(/\s+/).filter(Boolean).length;
 };
 
-describe("WP-A PR 30 — mock editorial", () => {
+describe.skipIf(MOCKS.length === 0)("WP-A PR 30 — mock editorial", () => {
   it.each(MOCKS)("%s: 600–900 words, FAQs in JSON-LD, headings without 2026, config-driven length", (slug) => {
     const b = getMockEditorialBundle(slug)!;
     expect(b).toBeTruthy();

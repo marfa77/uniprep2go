@@ -41,7 +41,7 @@ export const cdlGeneralKnowledgeEditorial: MockEditorialBundle = {
     {
       heading: "Which separate tests matter for your licence?",
       paragraphs: [
-        "Air brakes and combination vehicles have their own knowledge portions, each scored at 80%. If you fail air brakes and are still issued a CLP or CDL, it carries an **air brake restriction**; if you fail combination vehicles, you **cannot be issued a Group A** CLP or CDL (49 CFR 383.135). Plan those tests with the general knowledge test, and see the [combination vehicles practice test](/mock-exams/cdl-combination-readiness-check).",
+        "Air brakes and combination vehicles have their own knowledge portions, each scored at 80%. If you fail air brakes and are still issued a CLP or CDL, it carries an **air brake restriction**; if you fail combination vehicles, you **cannot be issued a Group A** CLP or CDL (49 CFR 383.135). Plan those tests with the general knowledge test, and see the combination vehicles practice test.",
       ],
     },
     {

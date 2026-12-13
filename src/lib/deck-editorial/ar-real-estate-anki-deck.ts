@@ -16,7 +16,7 @@ export const arRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying both portions with spaced repetition",
       paragraphs: [
-        "**Plan:** take the free start of the [Arkansas real estate practice test](/mock-exams/ar-real-estate-readiness-check) to find your weaker portion. Add 15 to 20 new cards a day, starting with that tag, and review every day. In the final week, stop adding cards and take timed runs on fresh questions.",
+        "**Plan:** take the free start of the Arkansas real estate practice test to find your weaker portion. Add 15 to 20 new cards a day, starting with that tag, and review every day. In the final week, stop adding cards and take timed runs on fresh questions.",
         "Keep an eye on the deadlines. Once you pass, the forms and fees must reach the Commission **within 90 days**, and a new salesperson then has **18 hours** of post-licence education to finish by the end of the sixth month after licensing. The Commission also asks you not to get fingerprinted until it emails you to do so, so follow its order rather than booking everything at once.",
       ],
     },

@@ -16,7 +16,7 @@ export const azRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying for the Arizona exams with spaced repetition",
       paragraphs: [
-        "**Plan:** take the free start of the [Arizona real estate practice test](/mock-exams/az-real-estate-readiness-check) to see whether the General or the State-Specific side is weaker. Add 15 to 20 new cards a day and review every day. Give the State-Specific cards extra review time, because they cover rules that do not carry over from other states.",
+        "**Plan:** take the free start of the Arizona real estate practice test to see whether the General or the State-Specific side is weaker. Add 15 to 20 new cards a day and review every day. Give the State-Specific cards extra review time, because they cover rules that do not carry over from other states.",
         "Use the cards on the licence term as a last check. Original salesperson licences are issued for two years, and renewal is due by the last day of the month the licence was issued, for a further two-year period. Detailed requirements sit in A.R.S. §32-2124, so read the statute once after the cards and check the dates on your certificates before you book.",
       ],
     },
