@@ -10,6 +10,7 @@ import {
   POSTMOCK_OFFER_DISCOUNTED_PRICE_USD,
   POSTMOCK_OFFER_LIST_PRICE_USD,
 } from "@/lib/postmock-offer/constants";
+import { postmockOfferPrimaryButtonLabel } from "@/lib/postmock-offer/results-exam-pass-cta";
 import { observePostmockOfferVisibility } from "@/lib/postmock-offer/visibility-tracking";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { getQuestionReviewGateCopy } from "@/lib/mock-exams/question-review-gate";
@@ -26,8 +27,11 @@ function formatCountdown(msLeft: number): string {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-const ghostLink =
-  "inline-flex min-h-10 items-center justify-center text-sm font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f] hover:decoration-[#18140f]/50";
+const primaryBtn =
+  "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#18140f] px-5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-[#2d2923] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18140f] disabled:opacity-50 sm:text-base";
+
+const secondaryBtn =
+  "inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[#18140f]/25 bg-white px-5 text-sm font-semibold text-[#18140f] transition hover:bg-[#f5f1ea] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] disabled:opacity-50";
 
 type PostMockOfferBlockProps = {
   offer: ActivePostmockOffer;
@@ -63,7 +67,7 @@ export function PostMockOfferBlock({
     offer.listPriceUsd === POSTMOCK_OFFER_LIST_PRICE_USD
       ? POSTMOCK_OFFER_LIST_PRICE_USD
       : offer.listPriceUsd;
-  const discountLabel = `$${POSTMOCK_OFFER_DISCOUNTED_PRICE_USD.toFixed(2)} lifetime`;
+  const primaryLabel = postmockOfferPrimaryButtonLabel(mockSlug);
   const explanationsLine = getQuestionReviewGateCopy(mockRunnerUiLocale(mockSlug)).paidIncludesFullExplanations;
 
   const offerVisibilityKey = `${offer.token}:${placement}`;
@@ -166,37 +170,42 @@ export function PostMockOfferBlock({
       ref={sectionRef}
       id={placement === "results" ? POSTMOCK_OFFER_RESULTS_SECTION_ID : undefined}
       aria-label="24-hour Exam Pass offer"
-      className="rounded-2xl border-2 border-[#b5451b] bg-[#fff8f3] p-5 shadow-[0_8px_30px_rgba(181,69,27,0.12)] sm:rounded-3xl sm:p-7"
+      className="rounded-2xl border-2 border-[#b5451b] bg-[#fff8f3] p-4 shadow-[0_8px_30px_rgba(181,69,27,0.12)] sm:rounded-3xl sm:p-6"
     >
-      <p className="inline-flex w-fit items-center rounded-full border border-[#b5451b]/35 bg-[#b5451b]/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#8f3514]">
-        {POSTMOCK_OFFER_COPY.exclusiveBadge}
-      </p>
-      <h2 className="mt-3 text-2xl font-semibold tracking-tight text-balance text-[#18140f] sm:text-3xl">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="inline-flex w-fit items-center rounded-full border border-[#b5451b]/35 bg-[#b5451b]/10 px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#8f3514] sm:px-3 sm:py-1 sm:text-xs">
+          {POSTMOCK_OFFER_COPY.exclusiveBadge}
+        </p>
+        <p className="font-mono text-xs font-semibold tabular-nums tracking-wide text-[#b5451b] sm:text-sm">
+          {POSTMOCK_OFFER_COPY.countdownPrefix}{" "}
+          <span className="text-sm text-[#18140f] sm:text-base">{formatCountdown(msLeft)}</span>
+        </p>
+      </div>
+      <h2 className="mt-2 text-xl font-semibold tracking-tight text-balance text-[#18140f] sm:mt-3 sm:text-2xl">
         {offer.heading}
       </h2>
-      <p className="mt-4 max-w-3xl text-base leading-7 text-[#18140f]">{offer.body}</p>
-      <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-[#18140f]">{explanationsLine}</p>
-
-      <p className="mt-5 font-mono text-sm font-semibold tabular-nums tracking-wide text-[#b5451b] sm:text-base">
-        {POSTMOCK_OFFER_COPY.countdownPrefix}{" "}
-        <span className="text-lg text-[#18140f] sm:text-xl">{formatCountdown(msLeft)}</span>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-[#18140f] sm:mt-3 sm:text-base sm:leading-7">
+        {offer.body}
       </p>
-      <p className="mt-2 text-xs leading-5 text-[#5f5749] sm:text-sm">{POSTMOCK_OFFER_COPY.exclusivityNote}</p>
+      <p className="mt-2 max-w-3xl text-xs font-semibold leading-5 text-[#18140f] sm:text-sm sm:leading-6">
+        {explanationsLine}
+      </p>
 
-      <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="mt-4 flex flex-col gap-2 sm:mt-5">
         <button
-          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#18140f] px-5 text-center text-base font-semibold text-white shadow-sm transition hover:bg-[#2d2923] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18140f] disabled:opacity-50 sm:min-w-[12rem] sm:flex-none"
+          className={primaryBtn}
           disabled={checkoutBusy}
           onClick={() => void onCheckout()}
           type="button"
         >
-          {discountLabel}
+          {checkoutBusy ? "Opening checkout…" : primaryLabel}
         </button>
-        <p className="text-center text-base font-medium text-[#5f5749] sm:text-left">
+        <p className="text-center text-sm font-medium text-[#5f5749]">
           <span className="sr-only">Was </span>
           <span aria-hidden className="line-through decoration-[#7a2e2e]/60">
             ${listPrice}
-          </span>
+          </span>{" "}
+          <span className="text-[#18140f]">→ ${POSTMOCK_OFFER_DISCOUNTED_PRICE_USD.toFixed(2)} lifetime</span>
         </p>
       </div>
       {checkoutError ? (
@@ -205,9 +214,9 @@ export function PostMockOfferBlock({
         </p>
       ) : null}
 
-      <div className="mt-4">
+      <div className="mt-3">
         {emailSent ? (
-          <p className="text-sm text-[#1f3a5f]">Check your inbox — one email per offer.</p>
+          <p className="text-center text-sm text-[#1f3a5f]">Check your inbox — one email per offer.</p>
         ) : emailOpen ? (
           <form className="space-y-2" onSubmit={(e) => void onSendEmail(e)}>
             <label className="sr-only" htmlFor={`postmock-email-${offer.token}`}>
@@ -227,11 +236,11 @@ export function PostMockOfferBlock({
                 onChange={(event) => setEmail(event.target.value)}
               />
               <button
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#18140f]/20 bg-white px-5 text-sm font-semibold text-[#18140f] transition hover:bg-[#f5f1ea] disabled:opacity-50"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#18140f]/20 bg-white px-5 text-sm font-semibold text-[#18140f] transition hover:bg-[#f5f1ea] disabled:opacity-50 sm:shrink-0"
                 disabled={emailBusy}
                 type="submit"
               >
-                {emailBusy ? "Sending…" : "Send"}
+                {emailBusy ? "Sending…" : "Send offer"}
               </button>
             </div>
             {emailError ? (
@@ -241,15 +250,14 @@ export function PostMockOfferBlock({
             ) : null}
           </form>
         ) : (
-          <button
-            className={ghostLink}
-            onClick={() => setEmailOpen(true)}
-            type="button"
-          >
+          <button className={secondaryBtn} onClick={() => setEmailOpen(true)} type="button">
             {POSTMOCK_OFFER_COPY.emailLinkLabel}
           </button>
         )}
       </div>
+      <p className="mt-3 hidden text-xs leading-5 text-[#5f5749] sm:block sm:text-sm">
+        {POSTMOCK_OFFER_COPY.exclusivityNote}
+      </p>
     </section>
   );
 }

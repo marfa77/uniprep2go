@@ -74,6 +74,8 @@ describe("MockResultUpsell with active post-mock offer", () => {
     const text = container.textContent ?? "";
     expect(text).toContain("$18.75");
     expect(text).toContain("$25");
+    expect(text).toContain("Unlock Exam Pass");
+    expect(text).toContain("25% off");
     expect(text).not.toContain("Get Exam Pass — $25 · lifetime");
 
     const button = container.querySelector("button");

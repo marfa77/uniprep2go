@@ -61,6 +61,12 @@ html[data-mock-session] [data-mock-landing] {
   display: none;
 }
 
+/* Session/results shell covers the viewport; hiding the landing collapses the page and
+   would yank the footer under the fixed overlay — keep it out of layout until exit. */
+html[data-mock-session] footer {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {
     scroll-behavior: auto;
