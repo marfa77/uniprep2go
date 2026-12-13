@@ -53,7 +53,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "naturalisation-francaise-anki-deck":
     "Exam Pass 25 $ à vie : simulateur 40 QCM / 45 min, cartes sur le site et deck Anki 200 cartes (.apkg). Commencez par 25 questions gratuites sur /mock-exams/naturalisation-francaise-readiness-check. Entraînement indépendant — non officiel.",
   "belgium-flanders-mo-anki-deck":
-    "Exam Pass $25 · lifetime: full 60-question Dutch mock + on-site flips + 300 Dutch MO civics cards (.apkg) + Telegram in @uniprep2go_bot. Free 25-question diagnostic first. Not NT2 language vocab.",
+    "Exam Pass $25 · lifetime: study 300 Dutch MO civics flashcards in your phone browser on uniprep2go.study (no paid Anki iOS app), full 60-question Dutch mock, on-site flips, and included .apkg download. Free 25-question diagnostic first. Not NT2 language vocab.",
   "luxembourg-vivre-ensemble-anki-deck":
     "239 French + 239 English Vivre ensemble cards in subdecks for the 3 official exam modules, each with a key-point explanation — facts checked against the 2023 Constitution. $16 one-time for both languages, plus a 40-question, 60-minute exam simulation (free 25-question version). Not Sproochentest.",
   "aspt-phlebotomy-anki-deck":
@@ -198,7 +198,7 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "naturalisation-francaise-anki-deck":
     "200 cartes question/réponse en français sur les thèmes du livret du citoyen — institutions, histoire, droits et vie en société. Chaque carte reprend le vocabulaire utile pour l'examen civique obligatoire depuis 2026 (40 QCM / 45 min / 32 bonnes réponses). Commencez par le test gratuit 25 questions sur /mock-exams/naturalisation-francaise-readiness-check, puis enchaînez simulateur chronométré et mode cartes sur le même Exam Pass 25 $ à vie. Entraînement UniPrep2Go — pas les sujets des centres agréés.",
   "belgium-flanders-mo-anki-deck":
-    "Dutch civics recall for Flanders maatschappelijke oriëntatie: Belgian/Flemish institutions, rights and values, work/housing/school/health themes, and how AgII’s MO course + standaardtest fit inburgering. Every card has a short answer plus a teaching line (trap or why it matters). Official AgII standaardtest is 41 digital MCQ / 120 minutes after ~60h course (test 60% + process 40%) — this deck is independent spaced repetition, not AgII items. Run the 60-question Dutch diagnostic (free 25-question version) first, then drill weak topics here. NT2 Dutch lexicon stays on the separate Prep2Go language deck.",
+    "Dutch civics recall for Flanders maatschappelijke oriëntatie: Belgian/Flemish institutions, rights and values, work/housing/school/health themes, and how AgII’s MO course + standaardtest fit inburgering. Every card has a short answer plus a teaching line (trap or why it matters). Official AgII standaardtest is 41 digital MCQ / 120 minutes after ~60h course (test 60% + process 40%) — this pack is independent study, not AgII items. Run the 60-question Dutch diagnostic (free 25-question version) first, then study weak themes in your phone browser or the included .apkg. NT2 Dutch lexicon stays on the separate Prep2Go language deck.",
   "luxembourg-vivre-ensemble-anki-deck":
     "Subdecks follow the official exam split — module 1 fundamental rights (42 cards, 10 exam questions), module 2 state and municipal institutions (104 cards, 20 questions), module 3 history and European integration (49 cards, 10 questions) — plus exam/nationality steps and daily-life context. Every card carries a key-point line; 22 cards flag the classic traps (Council of State does not vote laws, 1839 vs 1867, foreigners and legislative elections). Sit the 40-question, 60-minute exam simulation (free 25-question version; same 10/20/10 split), then study your weakest module in the language you will sit.",
   "rd-exam-anki-deck":
@@ -391,13 +391,13 @@ export const positioningOverrides: Partial<
   },
   "belgium-flanders-mo-anki-deck": {
     ourEdge: [
-      "300 Dutch MO civics cards with a teaching line on every card — not one-word trivia",
+      "300 Dutch MO civics flashcards with a teaching line on every card — study in your phone browser, no paid Anki iOS app",
       "Covers institutions, rights/values, daily services, and AgII pathway honesty vs the official 41Q / 120 min standaardtest",
       "Pairs with a free 60-question Dutch diagnostic (free 25-question version) scored by topic",
-      "Exam Pass $25 · lifetime — mock, flips, .apkg, and Telegram in one SKU",
+      "Exam Pass $25 · lifetime — browser study, full mock, on-site flips, and included .apkg in one SKU",
     ],
     summaryProse:
-      "Flanders MO is course + standaardtest under AgII, not a public free 41-question bank. This deck drills Dutch civics themes with a why on every card, then you diagnose gaps on the timed mock — independent prep, not AgII material.",
+      "Flanders MO is course + standaardtest under AgII, not a public free 41-question bank. Exam Pass gives you browser flashcard study plus an optional .apkg, then you diagnose gaps on the timed mock — independent prep, not AgII material.",
   },
   "luxembourg-vivre-ensemble-anki-deck": {
     ourEdge: [
@@ -1002,17 +1002,17 @@ NHA registration, the official practice test, or a skills lab. Ownable .apkg onl
 
   "belgium-flanders-mo-anki-deck": `### What is inside
 
-One ownable Dutch .apkg with 300 maatschappelijke oriëntatie civics cards: Belgian and Flemish institutions, rights and values, nationality themes, work/housing/school/health, culture, and daily participation. Every card shows a short answer plus a teaching line — the trap, the AgII distinction, or why the fact matters on the MO path.
+Exam Pass unlocks 300 Dutch maatschappelijke oriëntatie civics flashcards you study in your phone browser on uniprep2go.study — no paid AnkiMobile app. Topics cover Belgian and Flemish institutions, rights and values, nationality themes, work/housing/school/health, culture, and daily participation. Every card shows a short answer plus a teaching line — the trap, the AgII distinction, or why the fact matters on the MO path. The same 300 cards ship as an optional Anki .apkg for desktop or AnkiDroid.
 
 ### Why this beats the alternatives
 
-Coverage: 300 unique Dutch prompts with explanations, not a one-word capital/language trivia list. Honesty: the official AgII standaardtest MO is 41 digital MCQ in max 120 minutes (11 sokkelvragen) after a ~60-hour course; the combined MO result is test 60% + process 40%. This deck is spaced-repetition theme drill — not that form and not AgII items.
+Coverage: 300 unique Dutch prompts with explanations, not a one-word capital/language trivia list. Honesty: the official AgII standaardtest MO is 41 digital MCQ in max 120 minutes (11 sokkelvragen) after a ~60-hour course; the combined MO result is test 60% + process 40%. This pack is theme drill in the browser (plus optional .apkg) — not that form and not AgII items.
 
-Price and ownership: Exam Pass $25 (lifetime) once, offline in Anki. NT2 Dutch lexicon for the language pillar is a separate Prep2Go deck — do not confuse language vocab with MO civics.
+Price and ownership: Exam Pass $25 (lifetime) once on uniprep2go.study. NT2 Dutch lexicon for the language pillar is a separate Prep2Go deck — do not confuse language vocab with MO civics.
 
 ### Plan with the free Flanders MO mock
 
-Start with the free Belgium Flanders MO readiness check (/mock-exams/belgium-flanders-mo-readiness-check): free 25-question diagnostic or full 60 questions in 45 minutes, scored by topic. Then add 15–20 new cards a day from your weakest theme. In the final week, reviews only.
+Start with the free Belgium Flanders MO readiness check (/mock-exams/belgium-flanders-mo-readiness-check): free 25-question diagnostic or full 60 questions in 45 minutes, scored by topic. Then study 15–20 browser flashcards a day from your weakest theme (or the .apkg if you prefer Anki). In the final week, reviews only.
 
 ### Pitfalls this deck targets
 
@@ -1020,7 +1020,7 @@ Mixing Flanders MO with Wallonia citoyenneté, treating the UniPrep 60Q mock as 
 
 ### What this does not replace
 
-AgII course registration, the official standaardtest, NT2 language evidence, or commune-specific rules. Confirm current reglement on integratie-inburgering.be. Ownable .apkg only — not government material.`,
+AgII course registration, the official standaardtest, NT2 language evidence, or commune-specific rules. Confirm current reglement on integratie-inburgering.be. Independent study aid — not government material.`,
 
   "luxembourg-vivre-ensemble-anki-deck": `### What is inside
 

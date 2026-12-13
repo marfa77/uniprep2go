@@ -36,6 +36,18 @@ describe("deck page structure", () => {
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   });
 
+  it("frames Flanders MO body copy as browser flashcards plus optional apkg (SEO title/H1 unchanged)", async () => {
+    const markup = await html("belgium-flanders-mo-anki-deck");
+    expect(markup).toContain("Belgium Flanders MO — 300 Dutch Civics Flashcards");
+    const heroStart = markup.indexOf('id="deck-hero-cta"');
+    const heroEnd = markup.indexOf("</section>", heroStart);
+    const hero = markup.slice(heroStart, heroEnd);
+    expect(hero).toMatch(/phone browser/i);
+    expect(hero).toMatch(/\.apkg/i);
+    expect(hero).not.toMatch(/delivered as an Anki/i);
+    expect(markup).toContain("no paid AnkiMobile");
+  });
+
   it("lists the Exam Pass contents and one free diagnostic link in the hero", async () => {
     const markup = await html("cfa-level-1-anki-deck");
     const hero = markup.slice(markup.indexOf('id="deck-hero-cta"'), markup.indexOf('id="sample-cards"'));

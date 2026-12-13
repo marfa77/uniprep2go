@@ -106,6 +106,9 @@ import {
 } from "@/lib/mock-exams/pass-pack-for-deck";
 import {
   FLANDERS_MO_DECK_EXAM_CYCLE,
+  FLANDERS_MO_DECK_FACTS_DELIVERY,
+  FLANDERS_MO_DECK_HOW_IT_WORKS_PASS,
+  FLANDERS_MO_DECK_POST_SAMPLES_LINE,
   FLANDERS_MO_INTEGRATION_LABEL,
   isFlandersMoDeckSlug,
 } from "@/lib/flanders-mo-purchase-path";
@@ -631,8 +634,9 @@ export default async function DeckPage({
                   : "Ready to drill with the full deck?"}
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-7 text-[#5f5749]">
-              Instant {deck.format === "PDF" ? "PDF" : ".apkg"} download after {availableDeck.checkoutProvider}{" "}
-              checkout.
+              {isFlandersMoDeckSlug(deck.slug)
+                ? FLANDERS_MO_DECK_POST_SAMPLES_LINE
+                : `Instant ${deck.format === "PDF" ? "PDF" : ".apkg"} download after ${availableDeck.checkoutProvider} checkout.`}
             </p>
             {hideDeckBuyCta ? (
               <p className="mt-4 text-sm font-medium text-[#1f3a5f]" role="status">
@@ -663,8 +667,9 @@ export default async function DeckPage({
               </h2>
               {repairTopicIds.length > 0 ? (
                 <p className="mt-3 text-sm leading-7 text-[#4f493e]">
-                  Highlighted rows match weak topics from your readiness-check repair plan — prioritize
-                  those tags in Anki after import.
+                  {isFlandersMoDeckSlug(deck.slug)
+                    ? "Highlighted rows match weak topics from your readiness-check repair plan — prioritize those themes in browser study or the included .apkg."
+                    : "Highlighted rows match weak topics from your readiness-check repair plan — prioritize those tags in Anki after import."}
                 </p>
               ) : null}
               <div className="mt-4 overflow-x-auto rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70">
@@ -739,7 +744,10 @@ export default async function DeckPage({
                     "Exam cycle",
                     isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_EXAM_CYCLE : deck.facts.examYear,
                   ],
-                  ["Delivery", deck.facts.delivery],
+                  [
+                    "Delivery",
+                    isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_FACTS_DELIVERY : deck.facts.delivery,
+                  ],
                 ]
             ).map(([label, value]) => (
               <div className="bg-[#fffaf0] px-5 py-4" key={label}>
@@ -755,6 +763,9 @@ export default async function DeckPage({
         {practiceMock ? (
           <DeckHowItWorks
             deckShortName={deck.shortName}
+            examPassStepBody={
+              isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_HOW_IT_WORKS_PASS : undefined
+            }
             freeQuestionCount={freeQuestionCount}
             hasDeck={examSkuHasDeck}
             mockSlug={practiceMock.slug}
