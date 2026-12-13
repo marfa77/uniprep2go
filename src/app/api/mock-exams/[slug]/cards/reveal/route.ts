@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
-import { bankPassIsActive, readFrozenPreview } from "@/lib/bank-pass-store";
-import { BANK_PASS_COOKIE, BANK_PREVIEW_COOKIE, verifyBankPassSession, verifyBankPreview } from "@/lib/bank-pass-token";
+import { readFrozenPreview } from "@/lib/bank-pass-store";
+import { BANK_PREVIEW_COOKIE, verifyBankPreview } from "@/lib/bank-pass-token";
+import { isMockBankCarouselUnlocked } from "@/lib/mock-exams/bank-carousel-access";
 import { revealAccess, usableQuestions } from "@/lib/mock-exams/bank-carousel";
 import { isBankPaywallEnabled } from "@/lib/mock-exams/bank-pass";
 import { trustedClientIp } from "@/lib/mock-exams/free-attempt-ip";
@@ -22,8 +23,7 @@ export async function POST(
   const question = source.questions.find((item) => item.id === id) ?? null;
   const jar = await cookies();
   const paywallEnabled = isBankPaywallEnabled();
-  const session = verifyBankPassSession(jar.get(BANK_PASS_COOKIE)?.value);
-  const unlocked = !paywallEnabled || (session ? await bankPassIsActive(session.licenseHash) : false);
+  const unlocked = !paywallEnabled || (await isMockBankCarouselUnlocked(jar, slug));
   const ip = trustedClientIp(request.headers) ?? "missing-client-ip";
   const freeIds =
     verifyBankPreview(jar.get(BANK_PREVIEW_COOKIE)?.value, slug) ??

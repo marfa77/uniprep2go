@@ -1,5 +1,7 @@
 /** Belgium Flanders MO — Google Ads purchase-path copy (shared mock + deck). */
 
+import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+
 export const FLANDERS_MO_MOCK_SLUG = "belgium-flanders-mo-readiness-check";
 export const FLANDERS_MO_DECK_SLUG = "belgium-flanders-mo-anki-deck";
 
@@ -22,7 +24,7 @@ export function buildFlandersMoHeroPassLine(input: {
   durationMinutes: number;
   deckCardCount: number;
 }): string {
-  return `Free: 25 questions · 19 min · topic report. Exam Pass $25 · lifetime: full ${input.questionCount}-question ${input.durationMinutes}-min mocks, on-site question flips, and the ${input.deckCardCount}-card Dutch Anki deck. Unofficial.`;
+  return `Free: 25 questions · 19 min · topic report. Exam Pass $${EXAM_PASS_PRICE_USD} · lifetime: full ${input.questionCount}-question ${input.durationMinutes}-min mocks, ${input.deckCardCount} browser flashcards + on-site flips, and .apkg download. Unofficial.`;
 }
 
 /** @deprecated Prefer buildFlandersMoHeroPassLine from live mock + deck data. */
@@ -36,7 +38,7 @@ export const FLANDERS_MO_UNOFFICIAL_NOTE =
   "Unofficial practice — not affiliated with Agentschap Integratie & Inburgering (AgII).";
 
 export function buildFlandersMoMockPassIncludes(questionCount: number): string {
-  return `Exam Pass unlocks the full ${questionCount}-question timed mock, unlimited retakes for Flanders MO, on-site question flips, and the Dutch Anki deck download.`;
+  return `Exam Pass unlocks the full ${questionCount}-question timed mock, unlimited retakes for Flanders MO, all 300 on-site flips in your phone browser, browser flashcard study on uniprep2go.study, and the Dutch .apkg download.`;
 }
 
 /** @deprecated Prefer buildFlandersMoMockPassIncludes from mock config questionCount. */
@@ -50,8 +52,25 @@ export const FLANDERS_MO_OFFICIAL_PASS_RULE =
 
 export const FLANDERS_MO_DECK_EXAM_CYCLE = "Flemish inburgering — MO (course + test)";
 
-export const FLANDERS_MO_DECK_DELIVERY_LINE =
-  "Exam Pass $25 · lifetime · full Dutch mock + on-site flips + 300-card .apkg + Telegram in @uniprep2go_bot";
+export const FLANDERS_MO_DECK_DELIVERY_LINE = `Exam Pass $${EXAM_PASS_PRICE_USD} · lifetime · study 300 Dutch flashcards in your phone browser (no paid Anki iOS app) + .apkg download + full timed mock`;
+
+export const FLANDERS_MO_DECK_FACTS_DELIVERY =
+  "Browser flashcards + .apkg download on uniprep2go.study after Exam Pass checkout (EUR or USD)";
+
+export const FLANDERS_MO_DECK_POST_SAMPLES_LINE =
+  "Exam Pass unlocks all 300 browser flashcards on your phone, the full Dutch mock, on-site question flips, and the optional Anki .apkg file — no paid AnkiMobile app required.";
+
+export const FLANDERS_MO_DECK_HOW_IT_WORKS_PASS =
+  "Study weak MO themes in your phone browser on uniprep2go.study, download the .apkg if you use Anki desktop or AnkiDroid, and run unlimited full-length timed mocks.";
+
+export const FLANDERS_MO_WHATS_INSIDE = {
+  browserFlashcards: (cardCount: number) =>
+    `Study all ${cardCount.toLocaleString("en-US")} Dutch civics flashcards in your phone browser on uniprep2go.study — no paid Anki iOS app`,
+  mockFlips: "On-site question flips for the full 300-question bank",
+  anki: (cardCount: number) =>
+    `Anki .apkg download included (${cardCount.toLocaleString("en-US")} cards) for desktop or AnkiDroid`,
+  telegram: "Optional Telegram study in @uniprep2go_bot",
+} as const;
 
 export function isFlandersMoMockSlug(slug: string): boolean {
   return slug === FLANDERS_MO_MOCK_SLUG;

@@ -1,13 +1,12 @@
 import { cookies } from "next/headers";
-import { bankPassIsActive, claimFrozenPreview, readFrozenPreview, refreshFrozenPreview } from "@/lib/bank-pass-store";
+import { claimFrozenPreview, readFrozenPreview, refreshFrozenPreview } from "@/lib/bank-pass-store";
 import {
   BANK_PREVIEW_COOKIE,
-  BANK_PASS_COOKIE,
   BANK_PASS_COOKIE_MAX_AGE,
   signBankPreview,
-  verifyBankPassSession,
   verifyBankPreview,
 } from "@/lib/bank-pass-token";
+import { isMockBankCarouselUnlocked } from "@/lib/mock-exams/bank-carousel-access";
 import {
   carouselWindow,
   freeIdsNeedPersist,
@@ -59,11 +58,8 @@ function stringList(value: unknown, cap: number) {
   return value.filter((item): item is string => typeof item === "string" && item.trim().length > 0).slice(0, cap);
 }
 
-async function access(jar: Awaited<ReturnType<typeof cookies>>) {
-  if (!isBankPaywallEnabled()) return true;
-  const session = verifyBankPassSession(jar.get(BANK_PASS_COOKIE)?.value);
-  if (!session) return false;
-  return bankPassIsActive(session.licenseHash);
+async function access(jar: Awaited<ReturnType<typeof cookies>>, examSlug: string) {
+  return isMockBankCarouselUnlocked(jar, examSlug);
 }
 
 export async function POST(
@@ -83,7 +79,7 @@ export async function POST(
     focusTopicId?: unknown;
   };
   const jar = await cookies();
-  const unlocked = await access(jar);
+  const unlocked = await access(jar, slug);
   const ip = trustedClientIp(request.headers) ?? "missing-client-ip";
   const frozen = verifyBankPreview(jar.get(BANK_PREVIEW_COOKIE)?.value, slug) ?? (await readFrozenPreview(ip, slug));
   let freeIds = issueFreeIds(frozen, {

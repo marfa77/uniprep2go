@@ -7,6 +7,8 @@ type DeckHowItWorksProps = {
   mockSlug: string;
   freeQuestionCount: number;
   hasDeck: boolean;
+  /** Overrides the default Exam Pass step body when set. */
+  examPassStepBody?: string;
   /** Optional small report layout preview. */
   children?: ReactNode;
 };
@@ -17,6 +19,7 @@ export function DeckHowItWorks({
   mockSlug,
   freeQuestionCount,
   hasDeck,
+  examPassStepBody,
   children,
 }: DeckHowItWorksProps) {
   const steps = [
@@ -30,9 +33,11 @@ export function DeckHowItWorks({
     },
     {
       title: "Exam Pass",
-      body: hasDeck
-        ? "Drill the weak topics in Anki or in the Telegram bot, and run unlimited full-length timed mocks to check progress."
-        : "Run unlimited full-length timed mocks and flip through the question bank on the weak topics.",
+      body:
+        examPassStepBody ??
+        (hasDeck
+          ? "Drill the weak topics in Anki or in the Telegram bot, and run unlimited full-length timed mocks to check progress."
+          : "Run unlimited full-length timed mocks and flip through the question bank on the weak topics."),
     },
   ];
 
