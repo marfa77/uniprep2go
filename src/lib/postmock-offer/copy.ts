@@ -65,11 +65,7 @@ export function buildPostmockOfferCopy(input: {
     return {
       passed: true,
       heading: POSTMOCK_OFFER_COPY.passedHeading,
-      body: [
-        "One mock is a good sign, not a guarantee.",
-        `For full confidence on exam day, get the ${exam} Exam Pass: ${includes.pass}.`,
-        POSTMOCK_OFFER_COPY.earnedDiscount,
-      ].join(" "),
+      body: `Great start — lock in the ${exam} Exam Pass (${includes.pass}). ${POSTMOCK_OFFER_COPY.earnedDiscount}`,
     };
   }
 
@@ -81,10 +77,6 @@ export function buildPostmockOfferCopy(input: {
   return {
     passed: false,
     heading,
-    body: [
-      "Now you know exactly what to work on.",
-      `The ${exam} Exam Pass gives you ${includes.fail}, so you can practise until you are ready for exam day.`,
-      POSTMOCK_OFFER_COPY.earnedDiscount,
-    ].join(" "),
+    body: `Drill weak topics with the ${exam} Exam Pass — ${includes.fail}. ${POSTMOCK_OFFER_COPY.earnedDiscount}`,
   };
 }

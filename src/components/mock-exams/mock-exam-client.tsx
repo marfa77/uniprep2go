@@ -61,10 +61,7 @@ const MockReportPanel = dynamic(
   () => import("./mock-report").then((mod) => mod.MockReportPanel),
   { ssr: false },
 );
-const MockResultUpsell = dynamic(
-  () => import("./mock-result-upsell").then((mod) => mod.MockResultUpsell),
-  { ssr: false },
-);
+import { MockResultUpsell } from "./mock-result-upsell";
 import {
   setClarityMockExamTag,
   setClarityMockState,
@@ -97,6 +94,23 @@ import {
 } from "@/lib/mock-exams/mock-start-interactive";
 
 type Screen = "landing" | "exam" | "results";
+
+/** Stable placeholder while grade API runs — avoids exam UI → results layout jump. */
+function MockGradingPlaceholder() {
+  return (
+    <div
+      className="space-y-6 px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-6"
+      role="status"
+      aria-live="polite"
+    >
+      <p className="text-sm font-medium text-[#5f5749]">Scoring your attempt…</p>
+      <div className="space-y-6" aria-hidden>
+        <div className="h-36 rounded-2xl border border-[#18140f]/10 bg-[#fffaf0]/90 sm:h-44" />
+        <div className="h-52 rounded-2xl border border-[#18140f]/10 bg-[#fffaf0]/90 sm:h-60" />
+      </div>
+    </div>
+  );
+}
 
 function MockFocusShell({
   children,
@@ -308,6 +322,7 @@ export function MockExamClient({
   const [sessionQuestions, setSessionQuestions] = useState<PublicMockQuestion[] | null>(null);
   const [sessionLoading, setSessionLoading] = useState(false);
   const [sessionLoadError, setSessionLoadError] = useState<string | null>(null);
+  const [grading, setGrading] = useState(false);
   const [sessionDraft, setSessionDraft] = useState<FreeAttemptDraft | undefined>(undefined);
   const [postmockOffer, setPostmockOffer] = useState<ActivePostmockOffer | null>(null);
   const [postmockBuyerEmail, setPostmockBuyerEmail] = useState<string | null>(null);
@@ -764,6 +779,7 @@ export function MockExamClient({
     elapsedSeconds: number;
     startedAt: string;
   }) {
+    setGrading(true);
     const completedAt = new Date().toISOString();
     const res = await fetch(`/api/mock-exams/${config.slug}/session/grade`, {
       method: "POST",
@@ -786,6 +802,7 @@ export function MockExamClient({
       buyerEmail?: string | null;
     };
     if (!res.ok || !data.ok || !data.report) {
+      setGrading(false);
       setSessionLoadError(data.message || "Could not score this attempt. Try again.");
       setScreen("landing");
       return;
@@ -800,6 +817,7 @@ export function MockExamClient({
       repairTopicIds: nextReport.repairPlan.map((item) => item.topicId),
     });
     setRunnerPhase("question");
+    setGrading(false);
     setScreen("results");
     trackClarityMockFunnelEvent("results_shown");
     setClarityMockState("results");
@@ -865,6 +883,14 @@ export function MockExamClient({
         source: `mock:${config.slug}:${sessionMode}:no_pass`,
       });
     }
+  }
+
+  if (grading) {
+    return (
+      <MockFocusShell scrollResetKey="grading">
+        <MockGradingPlaceholder />
+      </MockFocusShell>
+    );
   }
 
   if (screen === "exam" && attemptSeed) {
@@ -1009,7 +1035,10 @@ export function MockExamClient({
           {cta?.interestCaptureEnabled && !hideInterestCta ? (
             <MockInterestCta config={config} cta={cta} report={report} />
           ) : null}
-          {paywallEnabled && startDecision !== "open" && startDecision !== "paid" ? (
+          {paywallEnabled &&
+          startDecision !== "open" &&
+          startDecision !== "paid" &&
+          !showPostmockOffer ? (
             <p className="text-sm leading-6 text-[#5f5749]">
               {freeIsShort
                 ? `Your free diagnostic is done. Full ${config.questionCount}-question mocks and retakes: ${EXAM_PASS_OFFER}.`

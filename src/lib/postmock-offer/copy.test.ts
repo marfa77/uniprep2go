@@ -34,7 +34,7 @@ describe("buildPostmockOfferCopy", () => {
     });
     expect(copy.heading).toBe("You finished the mock — you are 8% away from a pass.");
     expect(copy.heading).not.toMatch(/thanks|thank-you|gift/i);
-    expect(copy.body).toContain("Now you know exactly what to work on");
+    expect(copy.body).toContain("Drill weak topics");
   });
 
   it("falls back when there is no positive gap", () => {
