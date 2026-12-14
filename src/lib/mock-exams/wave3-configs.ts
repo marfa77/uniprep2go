@@ -701,7 +701,7 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
       { id: "laws", label: "State laws & safety" }
     ]),
     officialSourceNote:
-      "Official NIC National Barber Theory is 60 items (50 scored) / 90 minutes; the practical exam is separate and passing scores are set by the state (often scaled 75). This check is a 60-question / 75-minute theory diagnostic drawn from a 120-item bank (free 25-question version) — not NIC Cosmetology Theory (typically 110 items) and not a skills sitting. Independent UniPrep2Go practice — not NIC or state-board material.",
+      "Official NIC National Barber Styling Theory (2026 CIB) is 110 items (100 scored + 10 unscored pretest) / 90 minutes; the practical exam is separate and passing scores are set by the state (often scaled 75). This check is a 60-question / 75-minute theory diagnostic drawn from a 120-item bank (free 25-question version) — not NIC Cosmetology Theory and not a skills sitting. Independent UniPrep2Go practice — not NIC or state-board material.",
     description:
       "60-question / 75-minute Barber theory readiness check drawn from a 120-item bank (free 25-question version) with topic scoring — not the NIC practical.",
     lastUpdated: "2026-10-21",

@@ -123,7 +123,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "aswb-clinical-anki-deck":
     "Planned 60-card ASWB Clinical Anki (clinical assessment, diagnosis concepts, psychotherapy, ethics). 60Q / 75 min diagnostic live now (free 25-question version) — official from 3 Aug 2026 is 122Q / 4h. ≠ Bachelors/LSW.",
   "barber-state-anki-deck":
-    "Planned 120-card NIC-style barber theory Anki. 60Q / 75 min diagnostic live now from a 120-item bank (free 25-question version) — official NIC Barber theory is 60 items (50 scored) / 90 min; practical separate. ≠ Cosmetology Theory.",
+    "Planned 120-card NIC-style barber theory Anki. 60Q / 75 min diagnostic live now from a 120-item bank (free 25-question version) — official NIC Barber Styling theory (2026 CIB) is 110 items (100 scored) / 90 min; practical separate. ≠ Cosmetology Theory.",
   "medication-aide-anki-deck":
     "Planned 120-card medication-aide Anki (rights, routes, safety, documentation). 60Q / 75 min diagnostic live now (free 25-question version) — typical MACE is 60Q / 2h. ≠ NNAAP CNA.",
   "nail-technician-state-anki-deck":
@@ -244,7 +244,7 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "aswb-clinical-anki-deck":
     "Planned ASWB Clinical Anki for clinical assessment, diagnosis concepts, psychotherapy, and ethics. 60-question / 75-minute readiness check (free 25-question version) is live; official from 3 August 2026 is 122 questions / 4 hours. Not Bachelors/LSW.",
   "barber-state-anki-deck":
-    "Planned 120-card NIC-style barber theory Anki for infection control, cutting/shaving, chemical services, and board-law themes. 60-question / 75-minute readiness check (free 25-question version) drawn from a 120-item bank is live; official NIC Barber theory is 60 items (50 scored) / 90 minutes. Practical exam is separate. Not NIC Cosmetology Theory.",
+    "Planned 120-card NIC-style barber theory Anki for infection control, cutting/shaving, chemical services, and board-law themes. 60-question / 75-minute readiness check (free 25-question version) drawn from a 120-item bank is live; official NIC Barber Styling theory (2026 CIB) is 110 items (100 scored) / 90 minutes. Practical exam is separate. Not NIC Cosmetology Theory.",
   "medication-aide-anki-deck":
     "Planned medication-aide Anki for six rights, routes, safety, and documentation. 60-question / 75-minute readiness check (free 25-question version) is live; typical MACE is 60 questions / 2 hours where a state uses it. Not NNAAP CNA and not LPN/RN.",
   "nail-technician-state-anki-deck":
@@ -584,7 +584,7 @@ export const positioningOverrides: Partial<
     ourEdge: [
       "Planned 120-card NIC-style barber theory Anki",
       "60Q / 75 min timed diagnostic from a 120-item bank (free 25-question version)",
-      "Honest: official NIC Barber theory is 60 items (50 scored) / 90 min",
+      "Honest: official NIC Barber Styling theory is 110 items (100 scored) / 90 min",
       "Theory only — practical/skills exam is separate; ≠ Cosmetology Theory",
     ],
     summaryProse:
@@ -2296,11 +2296,11 @@ Planned **120** flashcards across infection control, cutting/shaving, chemical s
 
 **Start:** Take the [60-question Barber readiness check (free 25-question version)](/mock-exams/barber-state-readiness-check) (75 minutes / 70% diagnostic). **Then:** Read your state CIB and drill practical kit skills separately. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
-Official NIC National Barber Theory: **60 items (50 scored) / 90 minutes**. Our mock is the same item count on a shorter clock. Passing scores are set by the state (often scaled 75).
+Official NIC National Barber Styling Theory (2026 CIB): **110 items (100 scored + 10 unscored pretest) / 90 minutes**. Our mock is **60 questions / 75 minutes** — unofficial practice on a shorter clock. Passing scores are set by the state (often scaled 75).
 
 ### Pitfalls this deck targets (when live)
 
-Candidates confuse sanitation with disinfection, skip blood-exposure steps, or study Cosmetology 110-item banks for a 60-item Barber theory form.
+Candidates confuse sanitation with disinfection, skip blood-exposure steps, or use cosmetology-only banks when their state bulletin assigns NIC Barber Styling theory.
 
 ### What this does not replace
 
