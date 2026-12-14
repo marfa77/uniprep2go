@@ -1347,7 +1347,7 @@ Planned **60** flashcards across scientific concepts & safety, hair care & servi
 
 ### Plan with the free cosmetology mock (live now)
 
-**Start:** Take the [60-question Cosmetology Theory readiness check (free 25-question version)](/mock-exams/cosmetology-state-readiness-check) (75 minutes / 70% diagnostic). **Then:** Drill weak rows with your school notes / Milady or Pivot Point references. **When Anki ships:** 15–20 cards/day on the weakest topic only.
+**Start:** Take the 60-question Cosmetology Theory readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Drill weak rows with your school notes / Milady or Pivot Point references. **When Anki ships:** 15–20 cards/day on the weakest topic only.
 
 Official NIC Cosmetology Theory CIB: **110 items (100 scored + 10 pretest) / 90 minutes** (some state CIBs allot **120 minutes**); pass cuts are state-specific (often ~70–75%). Our mock is a shorter diagnostic — not a full 110Q form. **Practical/skills exams are separate.**
 
@@ -2258,7 +2258,7 @@ Planned **60** flashcards across human development, assessment, intervention, an
 
 ### Plan with the free Bachelors mock (live now)
 
-**Start:** Take the [60-question ASWB Bachelors readiness check (free 25-question version)](/mock-exams/aswb-bachelors-readiness-check) (75 minutes / 70% diagnostic). **Then:** Use the ASWB Examination Guidebook and a 4-hour stamina bank. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
+**Start:** Take the 60-question ASWB Bachelors readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Use the ASWB Examination Guidebook and a 4-hour stamina bank. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
 Official ASWB Bachelors from **3 August 2026: 122 questions (110 scored + 12 pretest) / 4 hours** / form-equated pass. Our mock is a shorter diagnostic. Not Clinical/LCSW.
 
@@ -2276,7 +2276,7 @@ Planned **60** flashcards across clinical assessment, diagnosis concepts, psycho
 
 ### Plan with the free Clinical mock (live now)
 
-**Start:** Take the [60-question ASWB Clinical readiness check (free 25-question version)](/mock-exams/aswb-clinical-readiness-check) (75 minutes / 70% diagnostic). **Then:** Use the Guidebook plus DSM-5-TR / EBP review. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
+**Start:** Take the 60-question ASWB Clinical readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Use the Guidebook plus DSM-5-TR / EBP review. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
 Official ASWB Clinical from **3 August 2026: 122 questions / 4 hours** / form-equated pass. Our mock is shorter. Not Bachelors/LSW.
 
@@ -2330,7 +2330,7 @@ Planned **60** flashcards across infection control, nail anatomy, services, and 
 
 ### Plan with the free Nail Technician mock (live now)
 
-**Start:** Take the [60-question Nail Technician readiness check (free 25-question version)](/mock-exams/nail-technician-state-readiness-check) (75 minutes / 70% diagnostic). **Then:** Use your state CIB. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
+**Start:** Take the 60-question Nail Technician readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Use your state CIB. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
 Official NIC Nail Technology Theory: **110 items (100 scored) / 90 minutes**. Practical is separate. Our mock is a shorter theory diagnostic.
 
@@ -2366,7 +2366,7 @@ Planned **60** flashcards across talent, employee relations, compensation/benefi
 
 ### Plan with the free PHR mock (live now)
 
-**Start:** Take the [60-question PHR readiness check (free 25-question version)](/mock-exams/phr-hrci-readiness-check) (75 minutes / 70% diagnostic). **Then:** Use HRCI’s outline. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
+**Start:** Take the 60-question PHR readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Use HRCI’s outline. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
 Official PHR: **90 scored + 25 pretest / 2 hours / scaled 500**. Our mock is a shorter diagnostic.
 
@@ -2384,7 +2384,7 @@ Planned **60** flashcards across modalities assist, transfers/safety, anatomy, a
 
 ### Plan with the free Physical Therapy Aide mock (live now)
 
-**Start:** Take the [60-question Physical Therapy Aide readiness check (free 25-question version)](/mock-exams/physical-therapy-aide-readiness-check) (75 minutes / 70% diagnostic). **Then:** Follow your clinic’s competency packet. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
+**Start:** Take the 60-question Physical Therapy Aide readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Follow your clinic’s competency packet. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
 There is **no national PT aide exam**. Our mock is a 60-question knowledge diagnostic.
 
@@ -2402,7 +2402,7 @@ Planned **60** flashcards across reading, writing selected-response, math, and s
 
 ### Plan with the free Praxis Core mock (live now)
 
-**Start:** Take the [60-question Praxis Core readiness check (free 25-question version)](/mock-exams/praxis-core-readiness-check) (75 minutes / 70% diagnostic). **Then:** Use ETS PowerPrep / Test at a Glance for each sitting. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
+**Start:** Take the 60-question Praxis Core readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Use ETS PowerPrep / Test at a Glance for each sitting. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
 Official Core is **three tests**. Our mock is a combined selected-response diagnostic with **no essays**.
 
@@ -2420,7 +2420,7 @@ Planned **60** flashcards across development, IEP planning, assessment, and IDEA
 
 ### Plan with the free Praxis Special Education mock (live now)
 
-**Start:** Take the [60-question Praxis Special Education readiness check (free 25-question version)](/mock-exams/praxis-special-education-readiness-check) (75 minutes / 70% diagnostic). **Then:** Confirm your state code (often 5355). **When Anki ships:** 15–20 cards/day on the weakest topic row only.
+**Start:** Take the 60-question Praxis Special Education readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Confirm your state code (often 5355). **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
 Typical 5355: **120 questions / 2 hours**. Our mock is shorter.
 
@@ -2438,7 +2438,7 @@ Planned **60** flashcards across coaching, nutrition science, habits, and scope 
 
 ### Plan with the free Precision Nutrition L1 mock (live now)
 
-**Start:** Take the [60-question Precision Nutrition L1 readiness check (free 25-question version)](/mock-exams/precision-nutrition-l1-readiness-check) (75 minutes / 70% diagnostic). **Then:** Use PN’s curriculum. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
+**Start:** Take the 60-question Precision Nutrition L1 readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Use PN’s curriculum. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
 ### Pitfalls this deck targets (when live)
 
@@ -2508,7 +2508,7 @@ Planned **60** flashcards across HVAC safety, tools/math, electrical basics, and
 
 ### Plan with the free NATE Core mock (live now)
 
-**Start:** Take the [60-question NATE Core readiness check (free 25-question version)](/mock-exams/nate-core-readiness-check) (75 minutes / 70% diagnostic). **Then:** Confirm the Core + specialty pairing on natex.org. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
+**Start:** Take the 60-question NATE Core readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Confirm the Core + specialty pairing on natex.org. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
 Our mock is a 60-question Core-style diagnostic — not a NATE specialty sitting.
 
@@ -2526,7 +2526,7 @@ Planned **60** flashcards across DWV, water supply, fixtures, and code/safety �
 
 ### Plan with the free Plumbing Journeyman mock (live now)
 
-**Start:** Take the [60-question Plumbing Journeyman readiness check (free 25-question version)](/mock-exams/plumbing-journeyman-readiness-check) (75 minutes / 70% diagnostic). **Then:** Confirm IPC vs UPC for your board. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
+**Start:** Take the 60-question Plumbing Journeyman readiness check (free 25-question version) (75 minutes / 70% diagnostic). **Then:** Confirm IPC vs UPC for your board. **When Anki ships:** 15–20 cards/day on the weakest topic row only.
 
 Licensing is **state-specific**. Our mock is a 60-question diagnostic.
 

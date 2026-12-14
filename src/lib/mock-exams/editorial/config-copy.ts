@@ -1,11 +1,11 @@
-import { getMockExamConfig } from "../configs";
+import { getMockExamConfigIncludingPaused } from "../configs";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "../free-diagnostic";
 import { EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD } from "../exam-pass-buyer";
 import type { MockExamConfig } from "../types";
 
 /** Live config for an editorial slug — copy reads counts from here, never hardcodes them. */
 export function requireMockConfig(slug: string): MockExamConfig {
-  const config = getMockExamConfig(slug);
+  const config = getMockExamConfigIncludingPaused(slug);
   if (!config) throw new Error(`Editorial bundle references unknown mock slug: ${slug}`);
   return config;
 }

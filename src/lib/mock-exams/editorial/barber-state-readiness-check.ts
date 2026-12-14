@@ -53,7 +53,7 @@ export const barberStateEditorial: MockEditorialBundle = {
     {
       heading: "If your licence is chemical-free",
       paragraphs: [
-        "Some boards offer a Barber 1 route without chemical services. If yours does, read the outline first and spend less time on chemistry, while keeping the safety basics. For related theory, see the [cosmetology](/mock-exams/cosmetology-state-readiness-check) and [nail technician](/mock-exams/nail-technician-state-readiness-check) checks.",
+        "Some boards offer a Barber 1 route without chemical services. If yours does, read the outline first and spend less time on chemistry, while keeping the safety basics. For related theory, see the cosmetology and nail technician checks.",
       ],
     },
     {

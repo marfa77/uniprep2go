@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isPausedMockSlug } from "../paused-mocks";
 import { getMockExamConfig } from "../configs";
 import { buildMockExamPageJsonLd } from "../llm";
 import { getDeckBySlug } from "../../decks";
@@ -6,7 +7,7 @@ import { getBlogPostBySlug } from "../../blog";
 import { getMockEditorialBundle } from "./index";
 import { getDeckEditorialBundle } from "../../deck-editorial";
 
-const MOCKS = ["cdl-combination-readiness-check", "ardms-spi-readiness-check", "crcst-readiness-check", "nabcep-associate-readiness-check"] as const;
+const MOCKS = (["cdl-combination-readiness-check", "ardms-spi-readiness-check", "crcst-readiness-check", "nabcep-associate-readiness-check"] as const).filter((s) => !isPausedMockSlug(s));
 const DECKS = ["rd-exam-anki-deck"] as const;
 
 const text = (slug: string) => {

@@ -66,7 +66,7 @@ export const nhaCpctEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then patient care, the biggest domain.`,
         "**Week 2:** Safety, infection control and professional responsibility.",
         "**Week 3:** Phlebotomy and EKG theory. Label a lead placement diagram without looking.",
-        `**Week 4:** Complete the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and fix what slipped. Access: ${mockAccessLine(config)}. For blood-draw-only study, the [NHA CPT phlebotomy practice test](/mock-exams/nha-cpt-phlebotomy-readiness-check) goes deeper.`,
+        `**Week 4:** Complete the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and fix what slipped. Access: ${mockAccessLine(config)}. For blood-draw-only study, the NHA CPT phlebotomy practice test goes deeper.`,
       ],
     },
   ],

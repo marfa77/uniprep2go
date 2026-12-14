@@ -16,7 +16,7 @@ export const waRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying against Washington's deadlines",
       paragraphs: [
-        "**Plan:** take the free start of the [Washington real estate practice test](/mock-exams/wa-real-estate-readiness-check) to see which exam needs more work. Add 15 to 20 new cards a day, starting with the weaker tag, and review every day. In the final week, stop adding cards and take timed runs.",
+        "**Plan:** take the free start of the Washington real estate practice test to see which exam needs more work. Add 15 to 20 new cards a day, starting with the weaker tag, and review every day. In the final week, stop adding cards and take timed runs.",
         "Washington's timing rules shape the plan. DOL says you must pass both the state and national exams **within 6 months of each other**, exam results are valid for **1 year**, your exam approval expires **2 years** after you complete your courses, and you must apply for your licence within 1 year of passing. The original broker licence costs $233. Schedule both exams close together so the earlier result does not run out.",
       ],
     },

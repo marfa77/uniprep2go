@@ -2,6 +2,7 @@ import { getLinkedMockForDeck } from "./anki-deck-launch";
 import { getDeckBySlug, getRelatedDecks, type Deck } from "./decks";
 import { getDeckPracticeMock } from "./deck-funnel";
 import { getMockExamConfig, getAllMockExams } from "./mock-exams/configs";
+import { isPausedMockSlug } from "./mock-exams/paused-mocks";
 import { getMocksByVertical } from "./mock-exams/hub-clusters";
 import type { MockVerticalId } from "./mock-exams/types";
 import { shouldIndexDeck, shouldIndexMockExam } from "./seo";
@@ -232,7 +233,8 @@ function defineFamily(
     mockHubHref: hubOverrides?.mockHubHref,
     deckHubHref: hubOverrides?.deckHubHref,
     intro,
-    members,
+    // Paused mocks have no page: drop them so nothing links to a redirected URL.
+    members: members.filter((m) => !m.mock || !isPausedMockSlug(m.mock)),
   };
 }
 
@@ -501,7 +503,7 @@ export const EXAM_FAMILIES: ExamFamily[] = [
     "Citizenship & naturalization",
     CITIZENSHIP_PATHS.flatMap(([mockSlug, deckSlug]) => md(mockSlug, deckSlug)),
   ),
-];
+].filter((family) => family.members.length > 0);
 
 const mockSlugToFamily = new Map<string, ExamFamily>();
 const deckSlugToFamily = new Map<string, ExamFamily>();
@@ -613,6 +615,8 @@ const VERTICAL_FILL_NEIGHBORS: Partial<Record<MockVerticalId, MockVerticalId[]>>
   imaging: ["allied-health"],
   nutrition: ["allied-health"],
   veterinary: ["allied-health"],
+  transport: ["trades"],
+  nursing: ["allied-health"],
 };
 
 function verticalIdsForFill(verticalId: MockVerticalId): MockVerticalId[] {
@@ -727,6 +731,29 @@ function fillFromVerticalForDeck(
   fillFromVerticalMocks(practiceMock.slug, links, seen, selfHref);
 }
 
+/** Last resort once pauses thin out a vertical: other live indexable mocks, in catalog order. */
+function fillFromAnyLiveMocks(
+  slug: string,
+  links: RelatedLink[],
+  seen: Set<string>,
+  selfHref: string,
+) {
+  for (const mock of getAllMockExams()) {
+    if (links.length >= RELATED_MIN) {
+      return;
+    }
+    if (mock.slug === slug || !shouldIndexMockExam(mock.slug)) {
+      continue;
+    }
+    addUnique(
+      links,
+      seen,
+      { href: selfHrefForMock(mock.slug), anchor: defaultAnchorForMock(mock.slug) },
+      selfHref,
+    );
+  }
+}
+
 function buildRelatedLinks(
   family: ExamFamily | undefined,
   slug: string,
@@ -812,6 +839,7 @@ function buildRelatedLinks(
   if (links.length < RELATED_MIN) {
     if (kind === "mock") {
       fillFromVerticalMocks(slug, links, seen, selfHref);
+      fillFromAnyLiveMocks(slug, links, seen, selfHref);
     } else {
       const deck = getDeckBySlug(slug);
       if (deck) {

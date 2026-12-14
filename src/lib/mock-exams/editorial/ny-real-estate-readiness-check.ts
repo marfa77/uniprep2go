@@ -18,7 +18,7 @@ export const nyRealEstateEditorial: MockEditorialBundle = {
     {
       heading: "Who is this check for?",
       paragraphs: [
-        "**New York only.** This check is written for people preparing for the New York salesperson licence. Other states set their own rules, so a New York answer may be wrong elsewhere. If you are studying in another state, try the [New Jersey real estate practice test](/mock-exams/nj-real-estate-readiness-check) or the [Pennsylvania real estate practice test](/mock-exams/pa-real-estate-readiness-check) instead.",
+        "**New York only.** This check is written for people preparing for the New York salesperson licence. Other states set their own rules, so a New York answer may be wrong elsewhere. If you are studying in another state, try the New Jersey real estate practice test or the Pennsylvania real estate practice test instead.",
         `UniPrep2Go is not affiliated with the New York Department of State. The facts below come from its public pages, checked on ${CHECKED}.`,
       ],
     },

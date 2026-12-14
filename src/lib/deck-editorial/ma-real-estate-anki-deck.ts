@@ -16,7 +16,7 @@ export const maRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying for the Massachusetts exam with spaced repetition",
       paragraphs: [
-        "**Plan:** take the free start of the [Massachusetts real estate practice test](/mock-exams/ma-real-estate-readiness-check) to find your weakest topics. Add 15 to 20 new cards a day, review every day, and keep the final week for timed practice rather than new cards.",
+        "**Plan:** take the free start of the Massachusetts real estate practice test to find your weakest topics. Add 15 to 20 new cards a day, review every day, and keep the final week for timed practice rather than new cards.",
         "Plan the paperwork alongside the cards. The salesperson candidate fee is $85, which is non-refundable, non-transferable and valid for one year from payment. If you miss your exam, a $54 retake fee applies to reschedule. Applications, renewals and reinstatements go through the eLIPSE platform online, including a DOL CORI form, and incomplete applications are held for 180 days. A licence is valid for a minimum of 2 and a maximum of 3 years: the issue date is the day you pass the exam and the expiry date is your date of birth.",
       ],
     },

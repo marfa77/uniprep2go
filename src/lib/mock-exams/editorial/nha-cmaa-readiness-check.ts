@@ -63,7 +63,7 @@ export const nhaCmaaEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then scheduling and front-office routines.`,
         "**Week 2:** Records, privacy and legal duties. Write down what you can and cannot disclose, and to whom.",
         "**Week 3:** Billing basics and professional communication, using short role-play scripts.",
-        `**Week 4:** Run the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and revisit missed items. Access: ${mockAccessLine(config)}. For the clinical side of the same employer, try the [NHA CCMA practice test](/mock-exams/nha-ccma-readiness-check) or the [AAMA CMA practice test](/mock-exams/aama-cma-readiness-check).`,
+        `**Week 4:** Run the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and revisit missed items. Access: ${mockAccessLine(config)}. For the clinical side of the same employer, try the NHA CCMA practice test or the [AAMA CMA practice test](/mock-exams/aama-cma-readiness-check).`,
       ],
     },
   ],

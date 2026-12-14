@@ -21,7 +21,7 @@ export const cdlSchoolBusEditorial: MockEditorialBundle = {
         "Federal rule 49 CFR 383.123 sets three requirements for a school bus endorsement. You need all three.",
       ],
       bullets: [
-        "**Passenger endorsement first:** you must qualify for the passenger endorsement by passing its knowledge and skills tests (49 CFR 383.117). See our [CDL passenger practice test](/mock-exams/cdl-passenger-readiness-check).",
+        "**Passenger endorsement first:** you must qualify for the passenger endorsement by passing its knowledge and skills tests (49 CFR 383.117). See our CDL passenger practice test.",
         "**A school bus knowledge test:** a separate test on school bus operation.",
         "**A skills test in a school bus:** it must be a school bus of the same vehicle group (49 CFR 383.91) as the one you will drive.",
       ],

@@ -1,4 +1,5 @@
 import { finalizeMockExamConfigs } from "./taxonomy";
+import { isPausedMockSlug } from "./paused-mocks";
 import type { MockExamConfig, MockExamConfigDraft } from "./types";
 import { wave1MockExamConfigs } from "./wave1-configs";
 import { wave2MockExamConfigs } from "./wave2-configs";
@@ -1700,7 +1701,18 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
   ...wave4MockExamConfigs,
 ];
 
-export const mockExamConfigs: MockExamConfig[] = finalizeMockExamConfigs(mockExamConfigDrafts);
+/** Paused mocks (see paused-mocks.ts) are dropped everywhere: catalog, sitemaps, checkout, LLM docs. */
+const allMockExamConfigsIncludingPaused: MockExamConfig[] =
+  finalizeMockExamConfigs(mockExamConfigDrafts);
+
+export const mockExamConfigs: MockExamConfig[] = allMockExamConfigsIncludingPaused.filter(
+  (config) => !isPausedMockSlug(config.slug),
+);
+
+/** Static content modules (editorial bundles) still reference paused mocks; resolve them here only. */
+export function getMockExamConfigIncludingPaused(slug: string) {
+  return allMockExamConfigsIncludingPaused.find((config) => config.slug === slug);
+}
 
 /** Flagship live mock — used for homepage funnel defaults and LLM primary-product signals. */
 export const primaryMockSlug = "sie-full-mock";

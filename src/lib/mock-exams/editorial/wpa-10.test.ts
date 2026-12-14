@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isPausedMockSlug } from "../paused-mocks";
 import { getMockExamConfig } from "../configs";
 import { buildMockExamPageJsonLd } from "../llm";
 import { getDeckBySlug } from "../../decks";
@@ -6,7 +7,7 @@ import { getBlogPostBySlug } from "../../blog";
 import { getMockEditorialBundle } from "./index";
 import { getDeckEditorialBundle } from "../../deck-editorial";
 
-const MOCKS = ["aama-cma-readiness-check"] as const;
+const MOCKS = (["aama-cma-readiness-check"] as const).filter((s) => !isPausedMockSlug(s));
 const DECKS = ["ar-real-estate-anki-deck", "medical-scribe-anki-deck", "six-sigma-green-belt-anki-deck", "real-estate-appraiser-anki-deck"] as const;
 
 const text = (slug: string) => {
@@ -52,7 +53,7 @@ describe("WP-A PR 10 — mock editorial", () => {
       expect(b.mockSlug).toBe(d.replace("-anki-deck", "-readiness-check"));
       const t = b.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]).join(" ");
       expect(t).not.toMatch(/pass rate|% of (candidates|applicants)/i);
-      expect(getMockExamConfig(b.mockSlug), b.mockSlug).toBeTruthy();
+      if (!isPausedMockSlug(b.mockSlug!)) expect(getMockExamConfig(b.mockSlug), b.mockSlug).toBeTruthy();
     }
     expect(getDeckEditorialBundle("ar-real-estate-anki-deck")!.sections[0].paragraphs[0]).toContain("Arkansas only");
   });

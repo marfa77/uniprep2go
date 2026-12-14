@@ -141,7 +141,7 @@ describe("mock exam SEO", () => {
     for (const slug of [
       "belgium-flanders-mo-readiness-check",
       "cfa-level-1-readiness-check",
-      "osha-10-general-readiness-check",
+      "epa-608-readiness-check",
     ]) {
       const config = getMockExamConfig(slug);
       expect(config).toBeDefined();

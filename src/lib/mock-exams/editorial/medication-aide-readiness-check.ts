@@ -25,7 +25,7 @@ export const medicationAideEditorial: MockEditorialBundle = {
     {
       heading: "How you get there",
       paragraphs: [
-        "The route BLS describes starts with a state-approved education programme and a competency exam, with titles that vary (for example CNA). Those who pass are placed on a state registry and must be on it to work in a nursing home. Some states require continuing education and a criminal background check. If you are still at the nursing assistant stage, see our [NNAAP CNA practice test](/mock-exams/nnaap-cna-readiness-check).",
+        "The route BLS describes starts with a state-approved education programme and a competency exam, with titles that vary (for example CNA). Those who pass are placed on a state registry and must be on it to work in a nursing home. Some states require continuing education and a criminal background check. If you are still at the nursing assistant stage, see our NNAAP CNA practice test.",
       ],
     },
     {

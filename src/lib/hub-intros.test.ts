@@ -9,6 +9,7 @@ import {
   hubIntroWordCount,
   hubIntros,
 } from "./hub-intros";
+import { getMocksByVertical } from "./mock-exams/hub-clusters";
 import { MOCK_VERTICALS } from "./mock-exams/taxonomy";
 import { verticalSeoCopy } from "./mock-exams/vertical-seo";
 
@@ -49,7 +50,10 @@ describe("hub-intros", () => {
 
       expect(words, `${path} word count`).toBeGreaterThanOrEqual(190);
       expect(words, `${path} word count`).toBeLessThanOrEqual(450);
-      expect(links, `${path} links`).toBeGreaterThanOrEqual(3);
+      // A vertical whose mocks are all paused has nothing live to link to.
+      const verticalId = path.replace("/mock-exams/v/", "");
+      const hasLiveMocks = !path.startsWith("/mock-exams/v/") || getMocksByVertical(verticalId as never).length > 0;
+      expect(links, `${path} links`).toBeGreaterThanOrEqual(hasLiveMocks ? 3 : 0);
       expect(links, `${path} links`).toBeLessThanOrEqual(6);
       expect(dollars, `${path} dollar signs`).toBe(1);
       expect(percentPattern, `${path} percent stats`).toBe(false);

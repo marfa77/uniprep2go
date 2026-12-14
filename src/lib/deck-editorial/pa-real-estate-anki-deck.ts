@@ -16,7 +16,7 @@ export const paRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying both portions with spaced repetition",
       paragraphs: [
-        "**Plan:** take the free start of the [Pennsylvania real estate practice test](/mock-exams/pa-real-estate-readiness-check) to see which portion is weaker. Add 15 to 20 new cards a day, starting with that tag, and review every day so national topics stay fresh while you add Pennsylvania rules. In the final week, stop adding cards and take timed runs.",
+        "**Plan:** take the free start of the Pennsylvania real estate practice test to see which portion is weaker. Add 15 to 20 new cards a day, starting with that tag, and review every day so national topics stay fresh while you add Pennsylvania rules. In the final week, stop adding cards and take timed runs.",
         "Keep your cards after you pass: to renew or reactivate, the Commission requires **14 hours** of approved continuing education, and first-time renewals include specific continuing education modules. The Commission's pages do not publish the question counts or pass marks; check the Pearson VUE candidate handbook for the current format.",
       ],
     },

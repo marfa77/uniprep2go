@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getDeckBySlug } from "@/lib/decks";
 import { getBlogPostBySlug } from "@/lib/blog";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
+import { isPausedMockSlug } from "@/lib/mock-exams/paused-mocks";
 import { getMockEditorialBundle } from "@/lib/mock-exams/editorial";
 import { deckEditorialSlugs, getDeckEditorialBundle } from "./index";
 
@@ -34,7 +35,8 @@ describe("deck editorial blocks", () => {
   it.each(deckEditorialSlugs())("%s links to the mock for exam facts and only to real pages", (slug) => {
     const bundle = getDeckEditorialBundle(slug)!;
     const links = [...deckText(slug).join(" ").matchAll(/\]\((\/[^)\s]+)\)/g)].map((m) => m[1]);
-    if (bundle.mockSlug) expect(links).toContain(`/mock-exams/${bundle.mockSlug}`);
+    // Paused mocks have no page to link to; their deck copy names the exam without a link.
+    if (bundle.mockSlug && !isPausedMockSlug(bundle.mockSlug)) expect(links).toContain(`/mock-exams/${bundle.mockSlug}`);
     for (const href of links) {
       const [, kind, target] = href.split("/");
       if (kind === "mock-exams") expect(getMockExamConfig(target), href).toBeTruthy();

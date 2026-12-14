@@ -16,7 +16,7 @@ export const akRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying for the Alaska exam with spaced repetition",
       paragraphs: [
-        "**Plan:** take the free start of the [Alaska real estate practice test](/mock-exams/ak-real-estate-readiness-check) to see which topics need work first. Add 15 to 20 new cards a day and review every day. Check the Commission's pages for pre-licensing hours and exam details, which these notes do not set out.",
+        "**Plan:** take the free start of the Alaska real estate practice test to see which topics need work first. Add 15 to 20 new cards a day and review every day. Check the Commission's pages for pre-licensing hours and exam details, which these notes do not set out.",
         "New licensees must complete 30 hours of post-licensing education within one year of initial licensure (12 AAC 64.064) and submit the Affidavit of Post-Licensing Education with proof within 30 days after that year ends (AS 08.88.095(c)). If they do not, the licence lapses automatically 30 days after the year ends. Before each renewal you need 20 hours of continuing education: an 8-hour designated core curriculum (12 AAC 64.500(b)(1)) and 12 contact hours of elective topics. Reinstating a lapsed licence needs an Employing Broker Information page, verification of E&O insurance, and the reinstatement application and fees.",
       ],
     },

@@ -18,7 +18,11 @@ import {
   isMockExamRunnable,
   validateQuestionBank,
 } from "./question-bank";
-import { wave4MockExamConfigs } from "./wave4-configs";
+import { wave4MockExamConfigs as allWave4MockExamConfigs } from "./wave4-configs";
+import { isPausedMockSlug } from "./paused-mocks";
+
+// Paused mocks are off the catalog (see paused-mocks.ts), so the live/runnable checks skip them.
+const wave4MockExamConfigs = allWave4MockExamConfigs.filter((config) => !isPausedMockSlug(config.slug));
 import { buildMockReport, shuffleQuestions, selectSessionQuestions } from "./scoring";
 import { formulaBelongsOnFront } from "./formula-placement";
 import type { MockQuestion } from "./types";
@@ -886,7 +890,7 @@ describe("llm visibility", () => {
   });
 
   it("keeps Wave 4 mocks live, runnable, and free-access", () => {
-    expect(wave4MockExamConfigs.length).toBe(49);
+    expect(allWave4MockExamConfigs.length).toBe(49);
 
     for (const config of wave4MockExamConfigs) {
       expect(config.status).toBe("live");

@@ -50,7 +50,7 @@ export const homeHealthAideEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then the observed skills: practise vital signs and one personal care task every day.`,
         "**Week 2:** Transfers, ambulation, range of motion and positioning, plus infection control and emergencies.",
-        `**Week 3:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and run full skills practice with a partner. Access: ${mockAccessLine(config)}. Training as a nursing assistant instead? See the [NNAAP CNA practice test](/mock-exams/nnaap-cna-readiness-check).`,
+        `**Week 3:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and run full skills practice with a partner. Access: ${mockAccessLine(config)}. Training as a nursing assistant instead? See the NNAAP CNA practice test.`,
       ],
     },
   ],

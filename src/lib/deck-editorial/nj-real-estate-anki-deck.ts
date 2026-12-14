@@ -16,7 +16,7 @@ export const njRealEstateDeckEditorial: DeckEditorialBundle = {
     {
       heading: "Studying with spaced repetition against New Jersey's deadline",
       paragraphs: [
-        "**Plan:** take the free start of the [New Jersey real estate practice test](/mock-exams/nj-real-estate-readiness-check) to find your weakest topics. Add 15 to 20 new cards a day, starting with licence law and agency, and review every day. In the final week, stop adding cards and take timed runs.",
+        "**Plan:** take the free start of the New Jersey real estate practice test to find your weakest topics. Add 15 to 20 new cards a day, starting with licence law and agency, and review every day. In the final week, stop adding cards and take timed runs.",
         "Watch the calendar. The Commission says every applicant must apply for the initial licence **within one year of completing the prelicensure course**, so plan your exam early enough to leave time for the application. The Commission's pages do not publish the exam's question count or pass mark; check the PSI candidate information for the current format before your test day.",
       ],
     },

@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { isPausedMockSlug } from "../paused-mocks";
 import { getMockExamConfig } from "../configs";
 import { buildMockExamPageJsonLd } from "../llm";
 import { getBlogPostBySlug } from "../../blog";
 import { getMockEditorialBundle } from "./index";
 
-const MOCKS = ["aswb-masters-readiness-check", "ccht-dialysis-readiness-check", "cdl-air-brakes-readiness-check", "cdl-hazmat-readiness-check", "cdl-passenger-readiness-check"] as const;
+const MOCKS = (["aswb-masters-readiness-check", "ccht-dialysis-readiness-check", "cdl-air-brakes-readiness-check", "cdl-hazmat-readiness-check", "cdl-passenger-readiness-check"] as const).filter((s) => !isPausedMockSlug(s));
 
 const text = (slug: string) => {
   const b = getMockEditorialBundle(slug)!;
