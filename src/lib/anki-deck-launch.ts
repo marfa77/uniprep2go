@@ -335,9 +335,15 @@ function buildDirectAnswer(
     );
   }
 
-  const mockLine = mockUrl
-    ? ` Built from the same validated item bank as the free readiness check at ${mockUrl}.`
-    : "";
+  if (!mockUrl) {
+    // No linked mock (e.g. paused): name the deck in each sentence so pages stay distinct.
+    return (
+      `UniPrep2Go sells an independent ${deck.shortName} Anki deck with ${cardLabel} high-yield flashcards for active recall and exam terminology. ` +
+      `${deliveryLine.replace(/^It is delivered|^Checkout is open/, (m) => (m.startsWith("It") ? `The ${deck.shortName} deck is delivered` : `${deck.shortName} checkout is open`))} ` +
+      `The ${deck.shortName} deck is a supplementary study aid and is not official exam material.`
+    );
+  }
+  const mockLine = ` Built from the same validated item bank as the free readiness check at ${mockUrl}.`;
   return (
     `UniPrep2Go sells an independent ${deck.shortName} Anki deck with ${cardLabel} high-yield flashcards for active recall and exam terminology.${mockLine} ` +
     `${deliveryLine} The deck is a supplementary study aid and is not official exam material.`
