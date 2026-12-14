@@ -90,9 +90,17 @@ export function officialSpecsFromExamFacts(
   facts: ExamFactsFields | null | undefined,
 ): OfficialFormatSpecs | null {
   if (!facts) return null;
+  const scoredCount = parseFirstInteger(officialOnly(facts.scored_count));
+  const totalCount = parseFirstInteger(officialOnly(facts.question_count));
+  const questionCountField = officialOnly(facts.question_count) ?? "";
+  const hasPretestUnscored = /\b(pretest|unscored)\b/i.test(questionCountField);
   const questionCount =
-    parseFirstInteger(officialOnly(facts.scored_count)) ??
-    parseFirstInteger(officialOnly(facts.question_count));
+    scoredCount !== undefined &&
+    totalCount !== undefined &&
+    totalCount > scoredCount &&
+    hasPretestUnscored
+      ? totalCount
+      : (scoredCount ?? totalCount);
   const durationMinutes = parseOfficialDurationMinutes(officialOnly(facts.time_limit));
   const passPercent = parseOfficialPassPercent(officialOnly(facts.passing_score));
   if (!questionCount && !durationMinutes && passPercent === undefined) return null;
