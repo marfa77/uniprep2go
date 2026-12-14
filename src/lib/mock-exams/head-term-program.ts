@@ -1,5 +1,6 @@
 import type { MockExamConfig } from "./types";
 import { getExamFactsProfileForDeck } from "../exam-facts";
+import { EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 
 /** Bing week-2 head-term blocks — verified official facts checked 2026-11-16 (see officialFormatLines sources in code comments). */
 export type MockHeadTermBlock = {
@@ -71,7 +72,7 @@ const headTermBySlug: Record<HeadTermMockSlug, MockHeadTermBlock> = {
     h2: "PTCB practice test",
     answerParagraphs: [
       "This PTCB practice test follows the January 2026 PTCE outline with domain-weighted scoring across medications, federal requirements, patient safety, and order entry.",
-      "Start free with 25 timed questions, no signup, then run the full 90-question mock on Mock Pass. Independent prep — not PTCB or Pearson VUE material.",
+      `Start free with 25 timed questions, no signup, then run the full 90-question mock on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam). Independent prep — not PTCB or Pearson VUE material.`,
     ],
     officialFormatLines: factsLines("ptcb-pharmacy-technician-anki-deck")?.lines ?? [],
     officialFormatSourceUrl:

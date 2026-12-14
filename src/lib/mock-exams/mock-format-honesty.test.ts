@@ -47,6 +47,40 @@ describe("mock-format-honesty", () => {
     expect(body).toContain("105 minutes");
   });
 
+  it("uses total PTCE question count when pretest items are listed", () => {
+    const ptcb = getMockExamConfig("ptcb-pharmacy-technician-mock");
+    expect(ptcb).toBeTruthy();
+    const specs = officialSpecsFromExamFacts({
+      exam_name: "PTCE",
+      administered_by: "Pharmacy Technician Certification Board (PTCB)",
+      question_count: "90 multiple-choice (80 scored + 10 unscored pretest)",
+      scored_count: "80",
+      time_limit:
+        "1 hour 50 minutes exam time (~2 hours total with 5-minute tutorial and 5-minute post-exam survey)",
+      passing_score: "1,400 scaled score",
+      verify_at_url: "https://ptcb.org/credentials/certification/certified-pharmacy-technician/",
+    });
+    expect(specs?.questionCount).toBe(90);
+    expect(specs?.durationMinutes).toBe(110);
+    expect(mockSessionMatchesOfficialFormat(ptcb!, specs!)).toBe(true);
+    const body = buildMockOfficialSourceTrustBody({
+      config: ptcb!,
+      examFacts: {
+        exam_name: "PTCE",
+        administered_by: "Pharmacy Technician Certification Board (PTCB)",
+        question_count: "90 multiple-choice (80 scored + 10 unscored pretest)",
+        scored_count: "80",
+        time_limit:
+          "1 hour 50 minutes exam time (~2 hours total with 5-minute tutorial and 5-minute post-exam survey)",
+        passing_score: "1,400 scaled score",
+        verify_at_url: "https://ptcb.org/credentials/certification/certified-pharmacy-technician/",
+      },
+      certifier: "PTCB",
+    });
+    expect(body).toContain("Matches the official format");
+    expect(body).not.toContain("80 questions");
+  });
+
   it("uses not verified yet when format is placeholder and no facts", () => {
     const az = getMockExamConfig("al-real-estate-readiness-check");
     expect(az).toBeTruthy();

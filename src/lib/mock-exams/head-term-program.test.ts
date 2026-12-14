@@ -22,6 +22,14 @@ describe("Bing head-term program", () => {
     }
   });
 
+  it("uses Exam Pass wording on the PTCB head-term block", () => {
+    const block = getMockHeadTermBlock("ptcb-pharmacy-technician-mock");
+    expect(block).toBeTruthy();
+    const text = block!.answerParagraphs.join(" ");
+    expect(text).toMatch(/\$25 Exam Pass/);
+    expect(text).not.toMatch(/Mock Pass/i);
+  });
+
   it("adds question-count FAQ for allied-health priority mocks", () => {
     for (const slug of [
       "abo-optician-readiness-check",
