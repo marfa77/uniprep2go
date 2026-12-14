@@ -310,6 +310,9 @@ export default function AnkiStarterKitPage() {
               <Link className={btnSecondary} href="/decks">
                 Browse purchased decks
               </Link>
+              <Link className={btnSecondary} href="/how-to-import-cfa-anki-deck">
+                Import CFA Anki deck
+              </Link>
             </div>
           </div>
         </section>

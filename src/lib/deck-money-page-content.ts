@@ -1136,7 +1136,7 @@ Ethics cards apply each Standard from I(A) to VII(B), the decision framework and
 
 ### 60-day study plan with the formula reference and free mock
 
-**Days 60–45:** 20 new cards per day across ethics and quant while skimming curriculum readings. **Days 44–30:** Print weak-topic tables from the [matching CFA Level 1 formula sheet](/decks/cfa-level-1-formula-reference-2026); run the [CFA Level 1 practice test](/mock-exams/cfa-level-1-readiness-check) (25 free, then 60 questions / 90 minutes). **Days 29–7:** Review only — take the reference's 80-question recall drill; retake the mock weekly. **Final week:** Ethics-only Anki passes plus flagged formulas from both drill answer keys.
+**Days 60–45:** 20 new cards per day across ethics and quant while skimming curriculum readings. **Days 44–30:** Print weak-topic tables from the [matching CFA Level 1 formula sheet](/decks/cfa-level-1-anki-deck); run the [CFA Level 1 practice test](/mock-exams/cfa-level-1-readiness-check) (25 free, then 60 questions / 90 minutes). **Days 29–7:** Review only — take the reference's 80-question recall drill; retake the mock weekly. **Final week:** Ethics-only Anki passes plus flagged formulas from both drill answer keys.
 
 ### Pitfalls this deck targets
 
@@ -1148,7 +1148,7 @@ Candidates lose points confusing forward vs futures margin flows, mis-stating in
 
 ### Study plan with the free mock and formula reference
 
-**Weeks 1–2:** 20 new cards/day across ethics and FSA. **Week 3:** Run the [CFA Level 2 practice exam](/mock-exams/cfa-level-2-readiness-check) (25 free, then 60 vignette questions / 120 minutes). **Week 4+:** Drill only weak topics from the report; pair with the [Level 2 formula reference PDF](/decks/cfa-level-2-formula-reference-2026) for printable recall tables.
+**Weeks 1–2:** 20 new cards/day across ethics and FSA. **Week 3:** Run the [CFA Level 2 practice exam](/mock-exams/cfa-level-2-readiness-check) (25 free, then 60 vignette questions / 120 minutes). **Week 4+:** Drill only weak topics from the report; pair with the [Level 2 formula reference PDF](/decks/cfa-level-2-anki-deck) for printable recall tables.
 
 Official CFA Level 2 is 88 item-set questions in 22 vignettes (4 hours 24 minutes; 20 scored sets + 2 trial) — this 60-question, 120-minute mock is a shorter diagnostic, not a CFA Institute mock.
 
@@ -2002,7 +2002,7 @@ ETS PowerPrep, official practice books, or tutoring. Independent prep — not ET
 
 ### Shift-friendly study plan with the study guide
 
-**Start:** Take the [90-question PTCB mock (free 25-question version)](/mock-exams/ptcb-pharmacy-technician-mock) for domain-weighted baseline scores. **Weeks 4–3:** Read Medications and Federal Requirements chapters in the [PTCB Study Guide 2026](/decks/ptcb-study-guide-2026); 15 Anki cards per shift. **Week 2:** Take the guide's 80-question practice exam; drill missed domains in Anki only. **Final week:** Print cheat sheets from the guide; mixed Anki review — 10–15 cards per shift.
+**Start:** Take the [90-question PTCB mock (free 25-question version)](/mock-exams/ptcb-pharmacy-technician-mock) for domain-weighted baseline scores. **Weeks 4–3:** Read Medications and Federal Requirements chapters in the [PTCB Study Guide 2026](/decks/ptcb-pharmacy-technician-anki-deck); 15 Anki cards per shift. **Week 2:** Take the guide's 80-question practice exam; drill missed domains in Anki only. **Final week:** Print cheat sheets from the guide; mixed Anki review — 10–15 cards per shift.
 
 ### Pitfalls this deck targets
 

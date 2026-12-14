@@ -36,7 +36,7 @@ export const ptcbPharmacyEditorial: MockEditorialBundle = {
       paragraphs: [
         "**Removed:** nonsterile compounding (former areas 1.9 and 4.1), **alligations**, and NTI as a standalone knowledge area (NTI drugs may still appear inside other topics).",
         "**Added:** DSCSA serialization, tracking, tracing, and quarantine (outline 2.6). Weights shifted toward Federal Requirements and Order Entry; four domains and test length are unchanged. **Skip old alligation-only drill banks** — they no longer match the outline.",
-        "For printable chapter notes, see the [PTCB outline 2026 study guide](/decks/ptcb-study-guide-2026); for timed domain scoring, use this [timed PTCB practice test](/mock-exams/ptcb-pharmacy-technician-mock).",
+        "For printable chapter notes, see the [PTCB outline 2026 study guide](/decks/ptcb-pharmacy-technician-anki-deck); for timed domain scoring, use this [timed PTCB practice test](/mock-exams/ptcb-pharmacy-technician-mock).",
       ],
     },
     {

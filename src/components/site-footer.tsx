@@ -21,6 +21,18 @@ export function SiteFooter() {
         <Link className="hover:text-ink" href="/decks">
           Decks
         </Link>
+        <Link className="hover:text-ink" href="/study-in-telegram">
+          Study in Telegram
+        </Link>
+        <Link className="hover:text-ink" href="/anki-starter-kit">
+          Anki starter kit
+        </Link>
+        <Link className="hover:text-ink" href="/how-to-import-cfa-anki-deck">
+          Import CFA Anki deck
+        </Link>
+        <Link className="hover:text-ink" href="/best-frm-part-1-anki-deck">
+          Best FRM Part 1 Anki deck
+        </Link>
         <Link className="hover:text-ink" href="/faq">
           Questions
         </Link>

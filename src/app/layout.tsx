@@ -39,7 +39,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const headerList = await headers();
-  const lang = headerList.get("x-html-lang") === "fr" ? "fr" : "en";
+  const htmlLangHeader = headerList.get("x-html-lang");
+  const lang =
+    htmlLangHeader === "fr" ? "fr" : htmlLangHeader === "nl" ? "nl-BE" : "en";
   const consentRegion = await getServerConsentRegion();
 
   return (

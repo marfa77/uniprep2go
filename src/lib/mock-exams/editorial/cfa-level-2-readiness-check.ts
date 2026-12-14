@@ -18,7 +18,7 @@ export const cfaLevel2Editorial: MockEditorialBundle = {
     {
       heading: "How to work a vignette in 12 minutes",
       paragraphs: [
-        "Budget **about 12 minutes per item set** (132 minutes ÷ 11 sets per session). Read the **questions before the vignette**, underline the numbers you need, and avoid re-deriving formulas from scratch — keep the [CFA Level 2 formula sheet](/decks/cfa-level-2-formula-reference-2026) handy for lookup under time pressure.",
+        "Budget **about 12 minutes per item set** (132 minutes ÷ 11 sets per session). Read the **questions before the vignette**, underline the numbers you need, and avoid re-deriving formulas from scratch — keep the [CFA Level 2 formula sheet](/decks/cfa-level-2-anki-deck) handy for lookup under time pressure.",
       ],
     },
     {

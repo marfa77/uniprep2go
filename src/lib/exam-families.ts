@@ -5,6 +5,7 @@ import { getMockExamConfig, getAllMockExams } from "./mock-exams/configs";
 import { isPausedMockSlug } from "./mock-exams/paused-mocks";
 import { getMocksByVertical } from "./mock-exams/hub-clusters";
 import type { MockVerticalId } from "./mock-exams/types";
+import { resolveInternalHref } from "./internal-redirects";
 import { shouldIndexDeck, shouldIndexMockExam } from "./seo";
 
 export type ExamFamilyMember = {
@@ -528,11 +529,11 @@ export function getExamFamilyForDeck(slug: string): ExamFamily | undefined {
 }
 
 function selfHrefForMock(slug: string) {
-  return `/mock-exams/${slug}`;
+  return resolveInternalHref(`/mock-exams/${slug}`);
 }
 
 function selfHrefForDeck(slug: string) {
-  return `/decks/${slug}`;
+  return resolveInternalHref(`/decks/${slug}`);
 }
 
 function isIndexableMember(entry: ExamFamilyMember | undefined): boolean {

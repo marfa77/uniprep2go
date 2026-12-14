@@ -92,6 +92,7 @@ import {
   deckMoreAboutHint,
   splitFaqs,
 } from "@/lib/page-layout";
+import { hreflangAlternates } from "@/lib/hreflang-alternates";
 import { deckRobots, finalize, leafPageTitle } from "@/lib/seo";
 import { buildSocialMetadata } from "@/lib/social-metadata";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
@@ -158,6 +159,8 @@ export async function generateMetadata({
   const linkedMockForMeta = getDeckLinkedMock(deck.slug);
   const robots = deckRobots(deck);
   const frDeck = isFrExamenCiviqueDeckSlug(deck.slug);
+  const flandersDeck = isFlandersMoDeckSlug(deck.slug);
+  const deckHreflangLocale = frDeck ? "fr-FR" : flandersDeck ? "nl-BE" : null;
   const frLocaleMeta = frDeck ? getDeckSeoProfile(deck).localeMeta?.["fr-FR"] : null;
 
   return withAiMetadata(
@@ -168,7 +171,9 @@ export async function generateMetadata({
       ...(robots ? { robots } : {}),
       alternates: {
         canonical: `/decks/${deck.slug}`,
-        ...(frDeck ? { languages: { "fr-FR": `/decks/${deck.slug}` } } : {}),
+        ...(deckHreflangLocale
+          ? { languages: hreflangAlternates(deckHreflangLocale, `/decks/${deck.slug}`) }
+          : {}),
       },
       ...buildSocialMetadata({
         title: frLocaleMeta?.title ?? seoTitle,
@@ -382,7 +387,13 @@ export default async function DeckPage({
       <article
         className="mx-auto w-full max-w-4xl px-6 py-10 pb-28 sm:px-10 lg:px-12"
         id="main-content"
-        lang={isFrExamenCiviqueDeckSlug(deck.slug) ? "fr" : undefined}
+        lang={
+          isFrExamenCiviqueDeckSlug(deck.slug)
+            ? "fr"
+            : isFlandersMoDeckSlug(deck.slug)
+              ? "nl"
+              : undefined
+        }
         tabIndex={-1}
       >
         <p className="text-sm text-[#1f3a5f]">
