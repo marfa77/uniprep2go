@@ -13,11 +13,11 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "ace-cpt-readiness-check-program-design-005",
   ],
   "aha-bls-provider-readiness-check": [
-    "aha-bls-provider-readiness-check-adult-cpr-018",
-    "aha-bls-provider-readiness-check-child-infant-017",
-    "aha-bls-provider-readiness-check-choking-opioid-023",
-    "aha-bls-provider-readiness-check-team-special-023",
-    "aha-bls-provider-readiness-check-adult-cpr-026",
+    "aha-bls-provider-readiness-check-adult-cpr-004",
+    "aha-bls-provider-readiness-check-child-infant-002",
+    "aha-bls-provider-readiness-check-choking-opioid-004",
+    "aha-bls-provider-readiness-check-team-special-003",
+    "aha-bls-provider-readiness-check-adult-cpr-005",
   ],
   "ak-real-estate-readiness-check": [
     "ak-real-estate-readiness-check-property-ownership-001",
@@ -60,6 +60,20 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "aswb-masters-readiness-check-human-dev-007",
     "aswb-masters-readiness-check-practice-003",
     "aswb-masters-readiness-check-assessment-006",
+  ],
+  "australian-citizenship-readiness-check": [
+    "australian-citizenship-readiness-check-australia-019",
+    "australian-citizenship-readiness-check-government-003",
+    "australian-citizenship-readiness-check-history-003",
+    "australian-citizenship-readiness-check-values-002",
+    "australian-citizenship-readiness-check-australia-025",
+  ],
+  "canadian-citizenship-readiness-check": [
+    "canadian-citizenship-readiness-check-government-003",
+    "canadian-citizenship-readiness-check-history-002",
+    "canadian-citizenship-readiness-check-rights-003",
+    "canadian-citizenship-readiness-check-symbols-geography-005",
+    "canadian-citizenship-readiness-check-government-013",
   ],
   "cda-childcare-readiness-check": [
     "cda-childcare-readiness-check-families-professional-005",
@@ -139,11 +153,11 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "ct-real-estate-readiness-check-ct-license-law-007",
   ],
   "czech-citizenship-readiness-check": [
-    "czech-citizenship-readiness-check-state-rights-011",
-    "czech-citizenship-readiness-check-state-rights-001",
-    "czech-citizenship-readiness-check-services-extras-010",
-    "czech-citizenship-readiness-check-society-daily-001",
-    "czech-citizenship-readiness-check-history-geo-eu-006",
+    "czech-citizenship-readiness-check-history-geo-eu-003",
+    "czech-citizenship-readiness-check-services-extras-007",
+    "czech-citizenship-readiness-check-society-daily-002",
+    "czech-citizenship-readiness-check-state-rights-005",
+    "czech-citizenship-readiness-check-history-geo-eu-031",
   ],
   "de-real-estate-readiness-check": [
     "de-real-estate-readiness-check-agency-law-004",
@@ -517,11 +531,11 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "physical-therapy-aide-readiness-check-ethics-057",
   ],
   "polish-citizenship-readiness-check": [
-    "polish-citizenship-readiness-check-state-rights-010",
+    "polish-citizenship-readiness-check-history-geo-eu-002",
+    "polish-citizenship-readiness-check-services-extras-001",
+    "polish-citizenship-readiness-check-society-daily-003",
+    "polish-citizenship-readiness-check-state-rights-003",
     "polish-citizenship-readiness-check-history-geo-eu-004",
-    "polish-citizenship-readiness-check-society-daily-002",
-    "polish-citizenship-readiness-check-services-extras-007",
-    "polish-citizenship-readiness-check-state-rights-005",
   ],
   "praxis-core-readiness-check": [
     "praxis-core-readiness-check-reading-001",
@@ -558,6 +572,13 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "sd-real-estate-readiness-check-sd-license-law-009",
     "sd-real-estate-readiness-check-sd-license-law-015",
   ],
+  "series-66-readiness-check": [
+    "series-66-readiness-check-ethics-002",
+    "series-66-readiness-check-products-003",
+    "series-66-readiness-check-recommendations-002",
+    "series-66-readiness-check-state-law-008",
+    "series-66-readiness-check-ethics-005",
+  ],
   "servsafe-manager-mock": [
     "servsafe-manager-mock-personal-hygiene-contamination-212",
     "servsafe-manager-mock-foodborne-illness-212",
@@ -578,6 +599,13 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "tn-real-estate-readiness-check-agency-law-008",
     "tn-real-estate-readiness-check-property-ownership-004",
     "tn-real-estate-readiness-check-finance-closing-004",
+  ],
+  "unarmed-security-officer-readiness-check": [
+    "unarmed-security-officer-readiness-check-emergency-003",
+    "unarmed-security-officer-readiness-check-ethics-004",
+    "unarmed-security-officer-readiness-check-law-004",
+    "unarmed-security-officer-readiness-check-patrol-005",
+    "unarmed-security-officer-readiness-check-emergency-004",
   ],
   "us-citizenship-readiness-check": [
     "us-citizenship-readiness-check-government-037",
