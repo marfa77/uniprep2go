@@ -75,6 +75,13 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "canadian-citizenship-readiness-check-symbols-geography-005",
     "canadian-citizenship-readiness-check-government-013",
   ],
+  "ccse-espana-readiness-check": [
+    "ccse-espana-readiness-check-t1-1013",
+    "ccse-espana-readiness-check-t3-3004",
+    "ccse-espana-readiness-check-t3-3007",
+    "ccse-espana-readiness-check-t5-5002",
+    "ccse-espana-readiness-check-t1-1007",
+  ],
   "cda-childcare-readiness-check": [
     "cda-childcare-readiness-check-families-professional-005",
     "cda-childcare-readiness-check-social-communication-004",
@@ -271,6 +278,13 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "la-real-estate-readiness-check-finance-closing-001",
     "la-real-estate-readiness-check-agency-law-004",
   ],
+  "life-in-the-uk-readiness-check": [
+    "life-in-the-uk-readiness-check-values-004",
+    "life-in-the-uk-readiness-check-history-007",
+    "life-in-the-uk-readiness-check-government-020",
+    "life-in-the-uk-readiness-check-everyday-046",
+    "life-in-the-uk-readiness-check-history-020",
+  ],
   "ma-real-estate-readiness-check": [
     "ma-real-estate-readiness-check-agency-law-004",
     "ma-real-estate-readiness-check-finance-closing-001",
@@ -460,6 +474,13 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "nnaap-cna-readiness-check-adls-safety-014",
     "nnaap-cna-readiness-check-infection-vitals-006",
   ],
+  "norway-statsborgerproven-readiness-check": [
+    "norway-statsborgerproven-readiness-check-state-democracy-005",
+    "norway-statsborgerproven-readiness-check-history-geo-eu-003",
+    "norway-statsborgerproven-readiness-check-rights-society-003",
+    "norway-statsborgerproven-readiness-check-services-extras-012",
+    "norway-statsborgerproven-readiness-check-state-democracy-009",
+  ],
   "notary-public-readiness-check": [
     "notary-public-readiness-check-duties-003",
     "notary-public-readiness-check-id-journals-003",
@@ -536,6 +557,13 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "polish-citizenship-readiness-check-society-daily-003",
     "polish-citizenship-readiness-check-state-rights-003",
     "polish-citizenship-readiness-check-history-geo-eu-004",
+  ],
+  "portugal-nacionalidade-readiness-check": [
+    "portugal-nacionalidade-readiness-check-state-rights-001",
+    "portugal-nacionalidade-readiness-check-nationality-civic-004",
+    "portugal-nacionalidade-readiness-check-history-geo-eu-001",
+    "portugal-nacionalidade-readiness-check-society-services-003",
+    "portugal-nacionalidade-readiness-check-state-rights-002",
   ],
   "praxis-core-readiness-check": [
     "praxis-core-readiness-check-reading-001",
