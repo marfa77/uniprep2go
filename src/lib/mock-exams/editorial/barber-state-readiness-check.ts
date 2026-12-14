@@ -7,7 +7,9 @@ import {
   topicLabel,
 } from "./config-copy";
 
-const CHECKED = "29 Nov 2026";
+const CHECKED = "14 Dec 2026";
+const NIC_BARBER_STYLING_CIB =
+  "https://www.prometric.com/files/nic/nic-barber-styling-theory-cib-2026.pdf";
 const SLUG = "barber-state-readiness-check";
 const config = requireMockConfig(SLUG);
 
@@ -19,7 +21,14 @@ export const barberStateEditorial: MockEditorialBundle = {
       heading: "Barber exams in NIC's catalogue",
       paragraphs: [
         "NIC, the National-Interstate Council of State Boards of Cosmetology, lists several barber options in its Theory exams: Barber, Barber 1 (no chemical) and Barber Styling. Its Practical exams include Barber 1 (no chemical) and Barber Styling, and the Written Practical covers Barber Styling.",
-        "That means the label on your test may differ from the one a friend in another state sat. NIC publishes no national question counts, times or passing scores, so the useful numbers come from your own jurisdiction.",
+        "That means the label on your test may differ from the one a friend in another state sat. Passing scores and eligibility still come from your state board, even when the theory form is NIC-standardised.",
+      ],
+    },
+    {
+      heading: "Official NIC Barber Styling theory format (2026 CIB)",
+      paragraphs: [
+        "The NIC National Barber Styling Theory Candidate Information Bulletin (2026), hosted by Prometric, states **110 items** on screen, of which **100 are scored** and **10 are unscored pretest** items that do not affect your result. Time allowed is **90 minutes**. The practical/skills exam is a separate sitting.",
+        "UniPrep2Go’s check is **unofficial practice**: **60 questions** in **75 minutes** from a 120-item bank (free 25-question start). It is shorter than the official form and does not replace practical training or your state CIB.",
       ],
     },
     {
@@ -69,11 +78,13 @@ export const barberStateEditorial: MockEditorialBundle = {
   faqs: [
     {
       question: "How many questions are on the barber theory exam?",
-      answer: "The number is set at state level. NIC does not publish a national count, so read the Candidate Information Bulletin for your jurisdiction.",
+      answer:
+        "Where a state uses the NIC National Barber Styling Theory form, the 2026 CIB lists 110 items (100 scored + 10 unscored pretest). Confirm your jurisdiction’s bulletin. UniPrep’s full check is 60 questions (free 25-question start).",
     },
     {
       question: "How long is the barber exam?",
-      answer: "Your bulletin states the time allowed. NIC does not publish one national time limit, and administrators and boards can differ.",
+      answer:
+        "The NIC Barber Styling Theory CIB 2026 allows 90 minutes for the official theory sitting. UniPrep’s timed check is 75 minutes for 60 questions — unofficial practice only.",
     },
     {
       question: "How many hours of training does a barber need?",
@@ -93,6 +104,11 @@ export const barberStateEditorial: MockEditorialBundle = {
     },
   ],
   sources: [
+    {
+      label: "NIC National Barber Styling Theory CIB 2026 (Prometric PDF)",
+      url: NIC_BARBER_STYLING_CIB,
+      checked: CHECKED,
+    },
     { label: "NIC — National-Interstate Council of State Boards of Cosmetology", url: "https://nictesting.org/", checked: CHECKED },
     { label: "NIC — Exam types", url: "https://nictesting.org/nic-exam-types/", checked: CHECKED },
     { label: "NIC — Examination information", url: "https://nictesting.org/examination-information/", checked: CHECKED },

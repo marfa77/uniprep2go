@@ -285,10 +285,13 @@ describe("exam facts layer", () => {
     expect(profile!.candidate_qa.some((item) => /Bachelors|LSW/i.test(item.a))).toBe(true);
   });
 
-  it("returns NIC Barber theory 60 items / 90 min honesty", () => {
+  it("returns NIC Barber Styling theory 110 items (100 scored) / 90 min honesty", () => {
     const profile = getExamFactsProfileForDeck("barber-state-anki-deck");
     expect(profile).not.toBeNull();
+    expect(profile!.exam_facts.question_count).toMatch(/110/);
+    expect(profile!.exam_facts.scored_count).toBe("100");
     expect(profile!.exam_facts.time_limit).toMatch(/90/);
+    expect(profile!.exam_facts.verify_at_url).toContain("nic-barber-styling-theory-cib-2026");
     expect(profile!.high_yield_facts.some((item) => /Cosmetology/i.test(item))).toBe(true);
   });
 

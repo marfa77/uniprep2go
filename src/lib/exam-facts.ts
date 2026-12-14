@@ -4242,25 +4242,26 @@ const examProfiles: Record<string, ExamFactsProfile> = {
   },
   "nic-barber-theory": {
     examKey: "nic-barber-theory",
-    pageHeading: "NIC Barber Theory Exam — Facts & Prep",
+    pageHeading: "NIC Barber Styling Theory Exam — Facts & Prep",
     intro:
-      "Many U.S. states use the NIC National Barber Theory examination for the written barber license. The current NIC Barber theory form is 60 items (50 scored + 10 pretest) in 90 minutes; the practical/skills exam is separate. Passing scaled scores are set by the state board (often 75). UniPrep’s check is a 60-question / 75-minute theory diagnostic (free 25-question version). Independent prep — not NIC or a state board exam. Not NIC Cosmetology Theory (typically 110 items).",
+      "Many U.S. states use the NIC National Barber Styling Theory examination for the written barber license. Per the 2026 NIC Barber Styling Theory CIB (Prometric, effective December 2026), the form is 110 items (100 scored + 10 unscored pretest) in 90 minutes; the practical/skills exam is separate. Passing scaled scores are set by the state board (often 75). UniPrep’s check is a 60-question / 75-minute theory diagnostic (free 25-question version). Independent prep — not NIC or a state board exam. Not NIC Cosmetology Theory.",
     exam_facts: {
-      exam_name: "NIC National Barber Theory Examination",
+      exam_name: "NIC National Barber Styling Theory Examination",
       administered_by: "National-Interstate Council of State Boards of Cosmetology (NIC) via state boards",
-      question_count: "60 items (50 scored / weighted + 10 pretest) on the current NIC Barber theory CIB",
-      scored_count: "50",
-      time_limit: "90 minutes (NIC theory)",
+      question_count: "110 items (100 scored / weighted + 10 unscored pretest) per NIC Barber Styling Theory CIB 2026",
+      scored_count: "100",
+      time_limit: "90 minutes (NIC Barber Styling theory)",
       passing_score: "Set by the state board (commonly scaled 75 — verify your CIB)",
       delivery: "Computer-based theory; practical/skills sitting is a separate exam",
-      outline_effective_date: "2025 NIC Barber theory CIB update — verify nictesting.org / your state handbook",
-      verify_at_url: "https://nictesting.org/",
+      outline_effective_date: "NIC Barber Styling Theory CIB effective 1 December 2026 (bulletins 9 Jan 2026 / 1 Dec 2026)",
+      verify_at_url:
+        "https://www.prometric.com/files/nic/nic-barber-styling-theory-cib-2026.pdf",
     },
     official_sources: [
       { label: "NIC testing — candidate bulletins", url: "https://nictesting.org/" },
       {
-        label: "Example 2025 NIC National Barber Theory CIB (Mississippi host PDF)",
-        url: "https://www.msbcb.ms.gov/wp-content/uploads/2025/08/barber_national_theory_english.pdf",
+        label: "NIC National Barber Styling Theory CIB 2026 (Prometric PDF)",
+        url: "https://www.prometric.com/files/nic/nic-barber-styling-theory-cib-2026.pdf",
       },
     ],
     domain_weights: [
@@ -4269,18 +4270,18 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       { domain: "UniPrep buckets", weight: "Infection, cutting/shaving, chemical services, state-law themes — 15 each" },
     ],
     whats_changed: [
-      "NIC Barber theory remains 60 items / 90 minutes (50 scored). Some Barber Styling forms are longer — read your state CIB.",
-      "UniPrep mock is 60Q / 75 min theory only — 15 minutes shorter than NIC theory and not the practical.",
+      "NIC Barber Styling Theory CIB 2026: 110 items / 90 minutes (100 scored + 10 unscored pretest). Confirm your state uses this form.",
+      "UniPrep mock is 60Q / 75 min theory only — shorter than official item count and clock; not the practical.",
     ],
     high_yield_facts: [
-      "Official NIC Barber theory: 60 items (50 scored) / 90 min. UniPrep: 60Q / 75 min / 70%.",
+      "Official NIC Barber Styling theory (2026 CIB): 110 items (100 scored) / 90 min. UniPrep: 60Q / 75 min / 70%.",
       "Practical/skills exam is separate. California and some states use a different written form.",
-      "≠ NIC Cosmetology Theory (typically 110 / 90 min).",
+      "≠ NIC Cosmetology Theory (separate NIC theory form).",
     ],
     candidate_qa: [
       {
         q: "How many questions are on the NIC Barber theory exam?",
-        a: "Current NIC National Barber Theory: 60 items of which 50 are scored, 90 minutes. Your state may use a different form — read the CIB. UniPrep’s check is 60 questions / 75 minutes (free 25-question version).",
+        a: "NIC National Barber Styling Theory CIB 2026: 110 items of which 100 are scored (10 unscored pretest), 90 minutes. Your state may use a different NIC form — read your CIB. UniPrep’s check is 60 questions / 75 minutes (free 25-question version).",
       },
       {
         q: "Is UniPrep’s Barber check the official NIC exam?",

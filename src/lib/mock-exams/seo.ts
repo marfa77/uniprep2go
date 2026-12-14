@@ -829,7 +829,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "barber-state-readiness-check": {
     title: "Free Barber Practice Test 2027 | 60Q NIC Theory Mock",
     description:
-      "Barber theory practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness. Official NIC Barber theory is 60 items (50 scored) / 90 min. Independent — not NIC. Practical separate.",
+      "Barber theory practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness. Official NIC Barber Styling theory (2026 CIB) is 110 items (100 scored) / 90 min. Independent — not NIC. Practical separate.",
     keywords: [
       "barber practice test",
       "free barber exam practice",
@@ -839,7 +839,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Barber Practice Test — 60 Theory Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute theory diagnostic for NIC-style barber licensing — infection control, cutting/shaving, chemical services, and board-law themes. Official NIC National Barber Theory is 60 items (50 scored) in 90 minutes. This check is 15 minutes shorter and is not the practical. Planned 120-card Anki waitlist. Not NIC Cosmetology Theory.",
+      "A timed 60-question / 75-minute theory diagnostic for NIC-style barber licensing — infection control, cutting/shaving, chemical services, and board-law themes. Official NIC National Barber Styling Theory (2026 CIB) is 110 items (100 scored) in 90 minutes. This unofficial check uses fewer items and a shorter clock; it is not the practical. Planned 120-card Anki waitlist. Not NIC Cosmetology Theory.",
     audience:
       "Barber students sitting a NIC-style written exam — not cosmetology theory and not the skills sitting.",
     practiceTestLabel: "Barber practice test",
