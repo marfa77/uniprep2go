@@ -98,6 +98,7 @@ import { PracticeOptionsComparedSection } from "@/components/mock-exams/practice
 import { MockExamEditorialSection } from "@/components/mock-exams/mock-exam-editorial-section";
 import { getMockEditorialBundle } from "@/lib/mock-exams/editorial";
 import { buildSocialMetadata } from "@/lib/social-metadata";
+import { hreflangAlternates } from "@/lib/hreflang-alternates";
 import { finalize, fitMetaDescription, leafPageTitle, mockExamRobots } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import {
@@ -154,9 +155,12 @@ export async function generateMetadata({
   const title = leafPageTitle(seoTitle);
   const description = fitMetaDescription(buildMockSeoDescription(config));
   const keywords = buildMockSeoKeywords(config);
-  const localeMeta = isFrExamenCiviqueMockSlug(config.slug)
-    ? getMockLocaleMeta(config, "fr-FR")
-    : getMockLocaleMeta(config, "nl-BE");
+  const hreflangLocale = isFrExamenCiviqueMockSlug(config.slug)
+    ? "fr-FR"
+    : isFlandersMoMockSlug(config.slug)
+      ? "nl-BE"
+      : null;
+  const localeMeta = hreflangLocale ? getMockLocaleMeta(config, hreflangLocale) : null;
 
   const coverImage = absoluteUrl(
     getLinkedDeckCoverUrl(config.linkedDeckSlug) ?? getMockClusterImage(getVerticalDefinition(config.verticalId)?.imageType ?? config.verticalId),
@@ -172,10 +176,8 @@ export async function generateMetadata({
       ...(robots ? { robots } : {}),
       alternates: {
         canonical: `/mock-exams/${config.slug}`,
-        ...(localeMeta
-          ? isFrExamenCiviqueMockSlug(config.slug)
-            ? { languages: { "fr-FR": `/mock-exams/${config.slug}` } }
-            : { languages: { "nl-BE": `/mock-exams/${config.slug}` } }
+        ...(hreflangLocale
+          ? { languages: hreflangAlternates(hreflangLocale, `/mock-exams/${config.slug}`) }
           : {}),
       },
       ...buildSocialMetadata({
@@ -379,7 +381,13 @@ export default async function MockExamPage({
       <article
         data-mock-landing=""
         id="main-content"
-        lang={isFrExamenCiviqueMockSlug(config.slug) ? "fr" : undefined}
+        lang={
+          isFrExamenCiviqueMockSlug(config.slug)
+            ? "fr"
+            : isFlandersMoMockSlug(config.slug)
+              ? "nl"
+              : undefined
+        }
         tabIndex={-1}
         className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"
       >
