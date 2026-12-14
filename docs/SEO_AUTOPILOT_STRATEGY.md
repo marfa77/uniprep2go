@@ -253,6 +253,15 @@ Already in code (do not redo):
 
 ## Run log
 
+### 2026-12-14 — Weekly US visibility automation — ABORT (no secrets)
+
+**Why:** Cron weekly visibility run. Cloud Agent VM lacked `OPENROUTER_API_KEY` (hard abort for LLM path; OpenRouter also forbidden by repo rule) and lacked GSC + Telegram secrets.  
+**Did:** `audit:seo:rules` + `audit:aeo` → `docs/seo-audits/2026-12-14-*`, `docs/aeo-audits/2026-12-14-*`; brief `docs/seo-weekly/2026-12-14-brief.md`. Live spot-check only on US citizenship mock (no GSC numbers invented).  
+**Shipped content:** none (0 URL title/meta/H1 edits).  
+**Parallel:** [#163](https://github.com/marfa77/uniprep2go/pull/163) already open same UTC week for Ahrefs technical SEO (not visibility copy).  
+**Telegram:** not sent (tokens missing). IndexNow: skipped (no deploy).  
+**Next:** bind GSC + Telegram on Cloud Agents dashboard; re-export GSC before any USCIS/FINRA/CFA point edits; reconcile automation template (USCIS-first) vs this file’s CFA pair lock (measure 2026-12-19) vs prompt FINRA freeze. Recheck **2026-12-28**.
+
 ### 2026-10-24 — CFA pair becomes the only weekly push
 
 **Why:** 28d export 2026-10-18: CFA L1 mock 152 impr @ 14.1 and L2 mock 59 @ 23.3, both 0 clicks, on `cfa level 1 practice test` (pos 11.4) and `cfa level 2 practice exam` (pos 23.8). Series 63 and PTCB sit at pos 2–4 with 2 and 9 impressions.  
