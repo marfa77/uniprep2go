@@ -1038,8 +1038,8 @@ const SLUG_RESOURCES: Partial<Record<string, BodyResource>> = {
     verifyAtUrl: "https://justica.gov.pt/Servicos/Pedir-a-nacionalidade-portuguesa",
   },
   "norway-statsborgerproven-readiness-check": {
-    certifier: "Norway — UDI (Statsborgerprøven)",
-    verifyAtUrl: "https://www.udi.no/en/",
+    certifier: "Norway — HK-dir (Statsborgerprøven)",
+    verifyAtUrl: "https://hkdir.no/",
   },
   "sweden-medborgarskapsprov-readiness-check": {
     certifier: "Sweden — Migrationsverket",
