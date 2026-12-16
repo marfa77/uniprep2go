@@ -1,5 +1,5 @@
 /**
- * Deterministic free tier: first N serveable questions in bank order, same set every time.
+ * Deterministic free tier: topic-weighted N serveable questions, same set every time (stable preview seed).
  */
 
 /** Stable attempt seed so free questions and option order do not change between retakes. */

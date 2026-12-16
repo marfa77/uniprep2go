@@ -15,6 +15,7 @@ import { getPricedDecks, resolveDeckPriceForRender } from "../checkout-pricing";
 import { buildLlmsFullTxt, buildLlmsTxt } from "../llm-docs";
 import { buildSessionQuestionSet } from "./mock-session-server";
 import { getQuestionBank } from "./question-bank";
+import { buildMockReport } from "./scoring";
 
 describe("free diagnostic", () => {
   it("splits 25 questions by blueprint weight", () => {
@@ -44,12 +45,37 @@ describe("free diagnostic", () => {
     }
   });
 
-  it("serves the first 25 serveable PTCB questions in bank order for free sessions", () => {
+  it("serves 25 topic-weighted PTCB questions on free sessions", () => {
     const config = getMockExamConfig("ptcb-pharmacy-technician-mock")!;
     const bank = getQuestionBank(config.slug);
     const session = buildSessionQuestionSet(bank, config, "ignored", true);
     expect(session).toHaveLength(25);
     expect(freeAccessClause(config)).toMatch(/^first 25 questions free in bank order, unlimited retakes$/);
+    const freeCfg = freeDiagnosticConfig(config);
+    const byTopic = new Map<string, number>();
+    for (const q of session) byTopic.set(q.topicId, (byTopic.get(q.topicId) ?? 0) + 1);
+    expect(byTopic.size).toBeGreaterThan(1);
+    for (const topic of freeCfg.topics) {
+      const served = byTopic.get(topic.id) ?? 0;
+      const quota = topic.questionCount ?? 0;
+      if (quota > 0) expect(served).toBeLessThanOrEqual(quota);
+    }
+    const report = buildMockReport(
+      freeCfg,
+      {
+        examSlug: config.slug,
+        attemptSeed: "test",
+        answers: Object.fromEntries(session.map((q) => [q.id, "wrong"])),
+        elapsedSeconds: 0,
+        startedAt: "",
+        completedAt: "",
+      },
+      session,
+    );
+    for (const row of report.topicResults.filter((t) => t.total > 0)) {
+      expect(row.total).toBe(byTopic.get(row.topicId));
+      expect(row.total).toBeLessThan(25);
+    }
   });
 
   it("exposes free session facts on every mock in the API and markdown", () => {

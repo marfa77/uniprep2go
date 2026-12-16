@@ -1,3 +1,6 @@
+import type { MockRunnerUiLocale } from "./runner-ui-locale";
+import { getMockResultCopy } from "./mock-result-copy";
+
 /** Extract " — $11" (or similar) from an existing checkout CTA for reuse on outcome labels. */
 export function extractCheckoutPriceSuffix(ctaLabel: string): string {
   const match = ctaLabel.match(/(\s—\s\$[\d.,]+(?:\s[A-Z]{3})?)\s*$/);
@@ -13,7 +16,9 @@ export function getMockRepairCheckoutCtaLabel(options: {
   existingCtaLabel?: string | null;
   priceLabel?: string;
   maxTopics?: number;
+  locale?: MockRunnerUiLocale;
 }): string {
+  const copy = getMockResultCopy(options.locale ?? "en");
   const fromExisting = options.existingCtaLabel
     ? extractCheckoutPriceSuffix(options.existingCtaLabel)
     : "";
@@ -24,12 +29,12 @@ export function getMockRepairCheckoutCtaLabel(options: {
   const topics = (options.weakTopicLabels ?? []).map((t) => t.trim()).filter(Boolean);
   if (topics.length > 0) {
     const short = topics.slice(0, options.maxTopics ?? 2).join(" + ");
-    return `Fix ${short}${priceSuffix}`;
+    return copy.repairCheckoutWithTopics(short, priceSuffix);
   }
 
   if (options.existingCtaLabel) {
     return options.existingCtaLabel;
   }
 
-  return `Fix your weak topics before retake${priceSuffix}`;
+  return copy.repairCheckoutBeforeRetake(priceSuffix);
 }

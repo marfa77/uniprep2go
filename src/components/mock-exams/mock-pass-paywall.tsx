@@ -131,7 +131,7 @@ export function MockPassPaywall({
                 ? `Collez à nouveau votre clé d’activation pour passer en accès illimité, ou prenez l’Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie pour cet examen.`
                 : activeLabel
                   ? `${activeLabel} — lancez le simulateur ${qCount} questions ou le mode cartes.`
-                  : `${FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON} : simulateur ${qCount} questions, retakes illimités, cartes sur le site et deck Anki inclus${
+                  : `${FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON} : simulateur ${qCount} questions, tentatives illimitées, cartes sur le site et deck Anki inclus${
                       freeAttemptLabel ? ` (départ gratuit : ${freeAttemptLabel})` : ""
                     }.`
               : passExhausted

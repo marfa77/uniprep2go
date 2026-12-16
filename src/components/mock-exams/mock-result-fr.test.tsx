@@ -20,11 +20,18 @@ const FORBIDDEN_EN = [
   "Unlock all explanations",
   "Mock result",
   "Fix weak topics",
+  "Fix your weak topics",
   "On track",
   "Borderline",
   "Too few questions to judge",
   "Correct answer:",
   "Your answer:",
+  "Average ",
+  "status: ahead",
+  "independent readiness diagnostic",
+  "official exam-board",
+  "Was ",
+  "retakes illimit",
 ];
 
 function minimalReport(config: MockExamConfig): MockReport {
@@ -52,10 +59,12 @@ function minimalReport(config: MockExamConfig): MockReport {
     ],
     questionReview: [],
     pacing: {
+      durationMinutes: 45,
+      elapsedSeconds: 1500,
       averageSecondsPerQuestion: 60,
-      recommendedSecondsPerQuestion: 90,
-      pacingStatus: "on_pace",
-      pacingNote: "OK",
+      recommendedSecondsPerQuestion: 67.2,
+      pacingStatus: "ahead",
+      pacingNote: "You moved faster than the recommended pace.",
     },
     repairPlan: [
       {
@@ -115,7 +124,12 @@ describe("French mock results UI", () => {
             report,
             isFreeDiagnostic: true,
             fullQuestionCount: config.questionCount,
-            linkedCheckout: null,
+            linkedCheckout: {
+              deckSlug: config.linkedDeckSlug,
+              checkoutUrl: "https://example.test/checkout",
+              ctaLabel: "Deck — $25",
+            },
+            checkoutPrice: { priceLabel: "$25" },
             uiLocale: "fr",
             paywallEnabled: true,
             sessionWasFree: true,
@@ -130,6 +144,10 @@ describe("French mock results UI", () => {
     }
     expect(container.textContent).toMatch(/Résultat du diagnostic gratuit/i);
     expect(container.textContent).toMatch(/À renforcer|Scores par thème/i);
+    expect(container.textContent).toMatch(/Moyenne 60 s par question/i);
+    expect(container.textContent).toMatch(/statut : en avance/i);
+    expect(container.textContent).toMatch(/diagnostic de préparation indépendant/i);
+    expect(container.textContent).toMatch(/Travailler Principes et valeurs/i);
 
     await act(async () => {
       root.unmount();

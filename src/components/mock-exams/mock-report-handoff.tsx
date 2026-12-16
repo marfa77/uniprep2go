@@ -61,11 +61,13 @@ export function MockReportHandoff({
         weakTopicLabels,
         priceLabel: checkoutPrice.priceLabel,
         maxTopics: 3,
+        locale: uiLocale,
       })
     : getMockRepairCheckoutCtaLabel({
         weakTopicLabels,
         existingCtaLabel: linkedCheckout?.ctaLabel,
         maxTopics: 3,
+        locale: uiLocale,
       });
 
   const primaryDeckLabel = weakLabel ? copy.handoffFixWeakDeck : copy.handoffOpenDeck;
