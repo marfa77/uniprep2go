@@ -3,6 +3,7 @@ import type { DiagnosticTopicLabel } from "./result-upsell";
 import { EXAM_PASS_OFFER } from "./exam-pass-buyer";
 import { EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import { mockPassCheckoutButtonLabel } from "./checkout-cta-labels";
+import type { MockPacingAnalysis } from "./types";
 
 export type MockResultCopy = {
   diagnosticTopicLabels: Record<DiagnosticTopicLabel, string>;
@@ -70,7 +71,18 @@ export type MockResultCopy = {
   repairPlanFooterBefore: string;
   repairPlanFooterAfter: string;
   pacingHeading: string;
+  pacingSummaryLine: (
+    averageSeconds: number,
+    recommendedSeconds: number,
+    status: MockPacingAnalysis["pacingStatus"],
+  ) => string;
+  pacingDetailNote: (status: MockPacingAnalysis["pacingStatus"], serverNote: string) => string;
   sessionModeHeading: string;
+  sessionModeLearnBody: string;
+  resultsFooterDisclaimer: string;
+  strikethroughWasLabel: string;
+  repairCheckoutWithTopics: (topicsShort: string, priceSuffix: string) => string;
+  repairCheckoutBeforeRetake: (priceSuffix: string) => string;
   questionReviewHeading: string;
   handoffCloseGaps: (deckShortName: string) => string;
   handoffKeepMomentum: (deckShortName: string) => string;
@@ -187,7 +199,19 @@ const EN: MockResultCopy = {
     "Biggest gap first: close the weak topics above with targeted review in the linked ",
   repairPlanFooterAfter: " prep, then retake this mock in 3–7 days.",
   pacingHeading: "Pacing",
+  pacingSummaryLine: (averageSeconds, recommendedSeconds, status) => {
+    const statusLabel = status.replace(/_/g, " ");
+    return `Average ${averageSeconds}s per question vs recommended ${recommendedSeconds}s · status: ${statusLabel}`;
+  },
+  pacingDetailNote: (_status, serverNote) => serverNote,
   sessionModeHeading: "Session mode",
+  sessionModeLearnBody:
+    "Learn mode was untimed with instant feedback after each answer. Exam pacing is not scored for this attempt — use Exam mode when you want a timed diagnostic.",
+  resultsFooterDisclaimer:
+    "This is an independent readiness diagnostic from UniPrep2Go. It is not official exam-board material and does not award certification or guarantee a passing score.",
+  strikethroughWasLabel: "Was ",
+  repairCheckoutWithTopics: (topicsShort, priceSuffix) => `Fix ${topicsShort}${priceSuffix}`,
+  repairCheckoutBeforeRetake: (priceSuffix) => `Fix your weak topics before retake${priceSuffix}`,
   questionReviewHeading: "Question review",
   handoffCloseGaps: (deckShortName) => `Close your gaps on ${deckShortName}`,
   handoffKeepMomentum: (deckShortName) => `Keep momentum on ${deckShortName}`,
@@ -289,7 +313,7 @@ const FR: MockResultCopy = {
   resultEyebrowFree: "Résultat du diagnostic gratuit",
   resultEyebrowFull: "Résultat du simulateur",
   bankCarouselLead:
-    "Révisez les thèmes faibles en banque de questions, puis débloquez mocks illimités et deck avec l’Exam Pass.",
+    "Révisez les thèmes faibles en banque de questions, puis débloquez les simulateurs illimités et le deck avec l’Exam Pass.",
   continueBank: "Continuer la banque de questions",
   previewBank: "Réviser en flashcards (aperçu gratuit)",
   seeDeckDetails: "Voir le contenu du deck",
@@ -310,10 +334,40 @@ const FR: MockResultCopy = {
   repairPriority: (n) => `Priorité ${n}`,
   repairScoreLine: (score, target, action) => `${score} % vs cible ${target} % · ${action}`,
   repairPlanFooterBefore:
-    "Commencez par le plus gros écart : révisez les thèmes faibles ci-dessus avec la prep liée ",
+    "Commencez par le plus gros écart : révisez les thèmes faibles ci-dessus avec la révision liée ",
   repairPlanFooterAfter: ", puis refaites ce simulateur dans 3–7 jours.",
   pacingHeading: "Rythme",
+  pacingSummaryLine: (averageSeconds, recommendedSeconds, status) => {
+    const labels: Record<MockPacingAnalysis["pacingStatus"], string> = {
+      ahead: "en avance",
+      on_pace: "dans le rythme",
+      behind: "en retard",
+      very_slow: "trop lent",
+    };
+    return `Moyenne ${averageSeconds} s par question, recommandé ${recommendedSeconds} s · statut : ${labels[status]}`;
+  },
+  pacingDetailNote: (status) => {
+    const notes: Record<MockPacingAnalysis["pacingStatus"], string> = {
+      ahead:
+        "Vous avez avancé plus vite que le rythme conseillé. Utile le jour J, à condition de ne pas bâcler les questions délicates.",
+      on_pace: "Votre rythme est proche de celui recommandé pour l’examen.",
+      behind:
+        "Vous étiez un peu plus lent que le rythme conseillé. Entraînez-vous en chrono pour garder du temps de relecture.",
+      very_slow:
+        "Votre rythme était nettement en dessous du temps officiel. Même avec de bonnes connaissances, des questions non traitées plafonnent le score.",
+    };
+    return notes[status];
+  },
   sessionModeHeading: "Mode de session",
+  sessionModeLearnBody:
+    "Le mode Apprentissage n’était pas chronométré et donnait un retour immédiat après chaque réponse. Le rythme d’examen n’est pas noté sur cette tentative — utilisez le mode Examen pour un diagnostic chronométré.",
+  resultsFooterDisclaimer:
+    "Ceci est un diagnostic de préparation indépendant de UniPrep2Go. Ce n’est pas un document officiel et ne délivre aucune certification ni ne garantit une réussite à l’examen.",
+  strikethroughWasLabel: "Ancien prix ",
+  repairCheckoutWithTopics: (topicsShort, priceSuffix) =>
+    `Travailler ${topicsShort}${priceSuffix}`,
+  repairCheckoutBeforeRetake: (priceSuffix) =>
+    `Travailler vos thèmes faibles avant de refaire${priceSuffix}`,
   questionReviewHeading: "Revue des questions",
   handoffCloseGaps: (deckShortName) => `Comblez vos lacunes sur ${deckShortName}`,
   handoffKeepMomentum: (deckShortName) => `Gardez l’élan sur ${deckShortName}`,
@@ -322,7 +376,7 @@ const FR: MockResultCopy = {
   handoffMomentumBody:
     "Sans révision, une bonne note s’efface en quelques jours. Entretenez la mémoire sur les thèmes manqués pour tenir le jour J.",
   handoffFixWeakDeck: "Travailler les thèmes faibles avant de refaire",
-  handoffOpenDeck: "Ouvrir le deck de prep lié",
+  handoffOpenDeck: "Ouvrir le deck de révision lié",
   handoffViewWeakTopics: "Voir les thèmes faibles sur le deck",
   handoffViewDeck: "Détails du deck",
   handoffRetake: "Refaire ce simulateur",
@@ -330,8 +384,8 @@ const FR: MockResultCopy = {
     `Étape recommandée : travaillez ${weakLabel ?? "vos thèmes les plus faibles"} avec ${deckShortName}, puis refaites dans 3–7 jours.`,
   fullStudySystemEyebrow: "Système de révision complet",
   freeDoneShort: (fullQuestionCount) =>
-    `Diagnostic gratuit terminé. Simulateur ${fullQuestionCount} questions et retakes : Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie.`,
-  freeDoneFull: `Mock gratuit terminé. Retakes pour cet examen : Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie.`,
+    `Diagnostic gratuit terminé. Simulateur ${fullQuestionCount} questions et tentatives illimitées : Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie.`,
+  freeDoneFull: `Simulateur gratuit terminé. Tentatives illimitées pour cet examen : Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie.`,
   freeFinishedShort: (freeCount, fullQuestionCount, examPassOffer) =>
     `Échantillon gratuit de ${freeCount} questions terminé. L’Exam Pass débloque le simulateur ${fullQuestionCount} questions, le score de préparation et toutes les explications d’erreurs : ${examPassOffer}. Vous pouvez refaire l’échantillon gratuit à tout moment.`,
   freeFinishedFull: (examPassOffer) =>

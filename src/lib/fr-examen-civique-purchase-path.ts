@@ -65,7 +65,8 @@ export const FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_LEAD =
 export const FR_EXAMEN_CIVIQUE_WHATS_INSIDE = {
   heading: "Contenu de l'Exam Pass",
   priceHeadline: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ à vie`,
-  mocks: (n: number) => `Simulateurs chronométrés (${n} questions) — retakes illimités pour cet examen`,
+  mocks: (n: number) =>
+    `Simulateurs chronométrés (${n} questions) — tentatives illimitées pour cet examen`,
   flips: "Mode cartes sur le site pour la banque de cet examen",
   anki: (cards: number) => `Deck Anki .apkg (${cards.toLocaleString("fr-FR")} cartes)`,
   refund:

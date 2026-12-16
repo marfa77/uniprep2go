@@ -13,6 +13,7 @@ import {
 import { postmockOfferPrimaryButtonLabel } from "@/lib/postmock-offer/results-exam-pass-cta";
 import { observePostmockOfferVisibility } from "@/lib/postmock-offer/visibility-tracking";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { getQuestionReviewGateCopy } from "@/lib/mock-exams/question-review-gate";
 import { POSTMOCK_OFFER_RESULTS_SECTION_ID } from "@/lib/postmock-offer/results-section-id";
 
@@ -68,6 +69,7 @@ export function PostMockOfferBlock({
       ? POSTMOCK_OFFER_LIST_PRICE_USD
       : offer.listPriceUsd;
   const offerLocale = mockRunnerUiLocale(mockSlug);
+  const resultCopy = getMockResultCopy(offerLocale);
   const offerCopy = getPostmockOfferStaticCopy(offerLocale);
   const primaryLabel = postmockOfferPrimaryButtonLabel(mockSlug);
   const explanationsLine = getQuestionReviewGateCopy(offerLocale).paidIncludesFullExplanations;
@@ -203,7 +205,7 @@ export function PostMockOfferBlock({
           {checkoutBusy ? offerCopy.openingCheckout : primaryLabel}
         </button>
         <p className="text-center text-sm font-medium text-[#5f5749]">
-          <span className="sr-only">Was </span>
+          <span className="sr-only">{resultCopy.strikethroughWasLabel}</span>
           <span aria-hidden className="line-through decoration-[#7a2e2e]/60">
             ${listPrice}
           </span>{" "}

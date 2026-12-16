@@ -8,6 +8,8 @@ import {
   postmockResultsExamPassListPriceLabel,
 } from "@/lib/postmock-offer/results-exam-pass-cta";
 import { trackClarityMockFunnelEvent } from "@/lib/clarity-mock";
+import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
+import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { trackMockEvent } from "./mock-analytics";
 
 type PostmockResultsExamPassCheckoutButtonProps = {
@@ -29,6 +31,7 @@ export function PostmockResultsExamPassCheckoutButton({
   className,
 }: PostmockResultsExamPassCheckoutButtonProps) {
   const [busy, setBusy] = useState(false);
+  const wasLabel = getMockResultCopy(mockRunnerUiLocale(mockSlug)).strikethroughWasLabel;
 
   return (
     <button
@@ -63,7 +66,7 @@ export function PostmockResultsExamPassCheckoutButton({
     >
       <span>{postmockResultsExamPassButtonText(mockSlug)}</span>
       <span className="ml-2 font-normal opacity-90" aria-hidden>
-        <span className="sr-only">Was </span>
+        <span className="sr-only">{wasLabel}</span>
         <s className="decoration-white/70">{postmockResultsExamPassListPriceLabel()}</s>
       </span>
     </button>

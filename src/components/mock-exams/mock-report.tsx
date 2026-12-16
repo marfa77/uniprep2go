@@ -117,18 +117,20 @@ export function MockReportPanel({
     <section className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8">
       <h3 className="text-2xl font-semibold tracking-tight">{copy.pacingHeading}</h3>
       <p className="mt-4 text-sm leading-7 text-[#4f493e]">
-        Average {report.pacing.averageSecondsPerQuestion}s per question vs recommended{" "}
-        {report.pacing.recommendedSecondsPerQuestion}s · status: {report.pacing.pacingStatus.replace("_", " ")}
+        {copy.pacingSummaryLine(
+          report.pacing.averageSecondsPerQuestion,
+          report.pacing.recommendedSecondsPerQuestion,
+          report.pacing.pacingStatus,
+        )}
       </p>
-      <p className="mt-3 text-sm leading-7 text-[#4f493e]">{report.pacing.pacingNote}</p>
+      <p className="mt-3 text-sm leading-7 text-[#4f493e]">
+        {copy.pacingDetailNote(report.pacing.pacingStatus, report.pacing.pacingNote)}
+      </p>
     </section>
   ) : (
     <section className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8">
       <h3 className="text-2xl font-semibold tracking-tight">{copy.sessionModeHeading}</h3>
-      <p className="mt-4 text-sm leading-7 text-[#4f493e]">
-        Learn mode was untimed with instant feedback after each answer. Exam pacing is not scored for this
-        attempt — use Exam mode when you want a timed diagnostic.
-      </p>
+      <p className="mt-4 text-sm leading-7 text-[#4f493e]">{copy.sessionModeLearnBody}</p>
     </section>
   );
 
@@ -175,37 +177,64 @@ export function MockReportPanel({
       </section>
 
       <section className="border border-line bg-white">
-        <h3 className="border-b border-line px-5 py-4 text-xl">{copy.topicScoresHeading}</h3>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[36rem] text-left text-sm">
-            <thead>
-              <tr className="border-b border-line text-xs uppercase tracking-[0.14em] text-muted">
-                <th className="px-5 py-3 font-medium">{copy.topicTableTopic}</th>
-                <th className="px-5 py-3 font-medium">{copy.topicTableQuestions}</th>
-                <th className="px-5 py-3 font-medium">{copy.topicTableAccuracy}</th>
-                <th className="px-5 py-3 font-medium">{copy.topicTableStatus}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {report.topicResults.map((topic) => {
-                const diagnosticLabel = isFreeDiagnostic ? diagnosticTopicLabel(topic) : null;
-                const statusText = diagnosticLabel
-                  ? copy.diagnosticTopicLabels[diagnosticLabel]
-                  : topicStatusLabel(topic.status, copy);
-                return (
-                  <tr className="border-b border-line last:border-b-0" key={topic.topicId}>
-                    <td className="px-5 py-3 text-ink">{topic.label}</td>
-                    <td className="px-5 py-3 text-muted">
+        <h3 className="border-b border-line px-4 py-4 text-xl sm:px-5">{copy.topicScoresHeading}</h3>
+        <ul className="divide-y divide-line sm:hidden">
+          {report.topicResults.map((topic) => {
+            const diagnosticLabel = isFreeDiagnostic ? diagnosticTopicLabel(topic) : null;
+            const statusText = diagnosticLabel
+              ? copy.diagnosticTopicLabels[diagnosticLabel]
+              : topicStatusLabel(topic.status, copy);
+            return (
+              <li className="px-4 py-3" key={topic.topicId}>
+                <p className="font-medium text-ink">{topic.label}</p>
+                <dl className="mt-2 grid grid-cols-3 gap-2 text-xs">
+                  <div>
+                    <dt className="uppercase tracking-[0.12em] text-muted">{copy.topicTableQuestions}</dt>
+                    <dd className="mt-0.5 text-sm text-ink">
                       {topic.correct} / {topic.total}
-                    </td>
-                    <td className="px-5 py-3 text-ink">{topic.scorePercent}%</td>
-                    <td className="px-5 py-3 text-muted">{statusText}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="uppercase tracking-[0.12em] text-muted">{copy.topicTableAccuracy}</dt>
+                    <dd className="mt-0.5 text-sm text-ink">{topic.scorePercent}%</dd>
+                  </div>
+                  <div>
+                    <dt className="uppercase tracking-[0.12em] text-muted">{copy.topicTableStatus}</dt>
+                    <dd className="mt-0.5 text-sm text-muted">{statusText}</dd>
+                  </div>
+                </dl>
+              </li>
+            );
+          })}
+        </ul>
+        <table className="hidden w-full text-left text-sm sm:table">
+          <thead>
+            <tr className="border-b border-line text-xs uppercase tracking-[0.14em] text-muted">
+              <th className="px-4 py-3 font-medium sm:px-5">{copy.topicTableTopic}</th>
+              <th className="px-3 py-3 font-medium sm:px-5">{copy.topicTableQuestions}</th>
+              <th className="px-3 py-3 font-medium sm:px-5">{copy.topicTableAccuracy}</th>
+              <th className="px-3 py-3 font-medium sm:px-5">{copy.topicTableStatus}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {report.topicResults.map((topic) => {
+              const diagnosticLabel = isFreeDiagnostic ? diagnosticTopicLabel(topic) : null;
+              const statusText = diagnosticLabel
+                ? copy.diagnosticTopicLabels[diagnosticLabel]
+                : topicStatusLabel(topic.status, copy);
+              return (
+                <tr className="border-b border-line last:border-b-0" key={topic.topicId}>
+                  <td className="px-4 py-3 text-ink sm:px-5">{topic.label}</td>
+                  <td className="px-3 py-3 text-muted sm:px-5">
+                    {topic.correct} / {topic.total}
+                  </td>
+                  <td className="px-3 py-3 text-ink sm:px-5">{topic.scorePercent}%</td>
+                  <td className="px-3 py-3 text-muted sm:px-5">{statusText}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </section>
 
       {shouldRecommendDeck ? repairPlanSection : pacingSection}
@@ -255,7 +284,9 @@ export function MockReportPanel({
 
       <MockCompanionDecksPanel companions={companionCheckouts} config={config} />
 
-      <p className="text-sm leading-7 text-[#7a6e5a]">{report.disclaimer}</p>
+      <p className="text-sm leading-7 text-[#7a6e5a]">
+        {uiLocale === "fr" ? copy.resultsFooterDisclaimer : report.disclaimer}
+      </p>
     </div>
   );
 }
