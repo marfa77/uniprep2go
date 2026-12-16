@@ -1,15 +1,11 @@
-import {
-  FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON,
-  isFrExamenCiviqueMockSlug,
-} from "@/lib/fr-examen-civique-purchase-path";
 import { EXAM_PASS_CHECKOUT_BUTTON, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
+import { examPassCheckoutLabelForLocale } from "./mock-result-copy";
+import { mockRunnerUiLocale } from "./runner-ui-locale";
 
 export const examPassCheckoutButtonLabel = EXAM_PASS_CHECKOUT_BUTTON;
 
 export function examPassCheckoutButtonLabelForMock(mockSlug: string): string {
-  return isFrExamenCiviqueMockSlug(mockSlug)
-    ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
-    : examPassCheckoutButtonLabel;
+  return examPassCheckoutLabelForLocale(mockRunnerUiLocale(mockSlug));
 }
 
 /** @deprecated Use examPassCheckoutButtonLabel */

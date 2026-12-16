@@ -20,10 +20,8 @@ import {
 } from "@/components/checkout/exam-pass-access-cta";
 import { fetchClientProductAccess } from "@/lib/mock-exams/client-access";
 import { MockPassKeyForm } from "./mock-pass-key-form";
-import {
-  FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON,
-  isFrExamenCiviqueMockSlug,
-} from "@/lib/fr-examen-civique-purchase-path";
+import { FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON } from "@/lib/fr-examen-civique-purchase-path";
+import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
@@ -104,7 +102,7 @@ export function MockPassPaywall({
   }, [deckSlug, mockSlug, passExhausted, placement]);
 
   const freeAttemptLabel = formatFreeAttempt(freeAttempt);
-  const french = isFrExamenCiviqueMockSlug(mockSlug);
+  const french = mockRunnerUiLocale(mockSlug) === "fr";
   const qCount = questionCount ?? 60;
 
   return (
@@ -193,6 +191,7 @@ export function MockPassPaywall({
           cardCount={deckCardCount}
           deckSlug={deckSlug}
           includesAnkiDeck={includesAnkiDeck}
+          locale={french ? "fr" : undefined}
           questionCount={questionCount}
         />
         <p className="text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>

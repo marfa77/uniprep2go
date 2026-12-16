@@ -6,6 +6,8 @@ import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
 import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-href-client";
 import type { ResultUpsell } from "@/lib/mock-exams/result-upsell";
+import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
@@ -49,6 +51,7 @@ type MockResultUpsellProps = {
   fullQuestionCount?: number;
   deckCardCount?: number;
   includesAnkiDeck?: boolean;
+  uiLocale?: MockRunnerUiLocale;
 };
 
 const primaryBtn =
@@ -74,7 +77,9 @@ export function MockResultUpsell({
   fullQuestionCount,
   deckCardCount,
   includesAnkiDeck = true,
+  uiLocale = "en",
 }: MockResultUpsellProps) {
+  const resultCopy = getMockResultCopy(uiLocale);
   const postmockOfferLive = isActivePostmockOffer(activePostmockOffer);
 
   function MockCta({ className }: { className: string }) {
@@ -122,7 +127,7 @@ export function MockResultUpsell({
     }
     return (
       <button className={className} disabled={startBusy} onClick={onMockCta} type="button">
-        {startBusy ? "Starting…" : upsell.mockCtaLabel}
+        {startBusy ? resultCopy.startingMock : upsell.mockCtaLabel}
       </button>
     );
   }
@@ -133,7 +138,7 @@ export function MockResultUpsell({
       className={`rounded-2xl border p-5 sm:rounded-3xl sm:p-8 ${toneStyles[upsell.tone]}`}
     >
       <p className={`font-mono text-xs uppercase tracking-[0.24em] ${toneEyebrow[upsell.tone]}`}>
-        {isFreeDiagnostic ? "Free diagnostic result" : "Mock result"}
+        {isFreeDiagnostic ? resultCopy.resultEyebrowFree : resultCopy.resultEyebrowFull}
       </p>
       <h2
         className="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
@@ -148,9 +153,7 @@ export function MockResultUpsell({
       <p className="mt-4 max-w-3xl text-base leading-7">{upsell.reality}</p>
       <p className="mt-3 max-w-3xl text-base font-semibold leading-7">{upsell.misses}</p>
       <p className="mt-3 max-w-3xl text-base leading-7">
-        {bankCarousel
-          ? `Flip weak topics in the question bank, then unlock unlimited mocks and the deck with Exam Pass.`
-          : upsell.close}
+        {bankCarousel ? resultCopy.bankCarouselLead : upsell.close}
       </p>
 
       <div className="mt-6 space-y-4">
@@ -159,11 +162,12 @@ export function MockResultUpsell({
           cardCount={deckCardCount}
           deckSlug={deckSlug}
           includesAnkiDeck={includesAnkiDeck}
+          locale={uiLocale === "fr" ? "fr" : undefined}
           questionCount={fullQuestionCount}
         />
         {bankCarousel ? (
           <Link className={ghostLink} href={bankCarousel.href}>
-            {bankCarousel.unlocked ? "Continue the question bank" : "Study as flashcards (free preview)"}
+            {bankCarousel.unlocked ? resultCopy.continueBank : resultCopy.previewBank}
           </Link>
         ) : null}
         {packCheckout && upsell.packCtaLabel ? (
@@ -184,7 +188,7 @@ export function MockResultUpsell({
               })
             }
           >
-            See what&apos;s in the deck
+            {resultCopy.seeDeckDetails}
           </Link>
         ) : null}
       </div>

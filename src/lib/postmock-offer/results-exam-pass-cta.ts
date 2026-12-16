@@ -3,7 +3,7 @@ import {
   POSTMOCK_OFFER_DISCOUNTED_PRICE_USD,
   POSTMOCK_OFFER_LIST_PRICE_USD,
 } from "./constants";
-import { isFrExamenCiviqueMockSlug } from "@/lib/fr-examen-civique-purchase-path";
+import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 
 export function isActivePostmockOffer(
   offer: ActivePostmockOffer | null | undefined,
@@ -16,7 +16,7 @@ export function isActivePostmockOffer(
 /** Primary CTA on the exclusive post-mock offer card and matching results-screen buttons. */
 export function postmockOfferPrimaryButtonLabel(mockSlug: string): string {
   const discounted = `$${POSTMOCK_OFFER_DISCOUNTED_PRICE_USD.toFixed(2)}`;
-  if (isFrExamenCiviqueMockSlug(mockSlug)) {
+  if (mockRunnerUiLocale(mockSlug) === "fr") {
     return `Débloquer Exam Pass — ${discounted} (25 % de réduction)`;
   }
   return `Unlock Exam Pass — ${discounted} (25% off)`;

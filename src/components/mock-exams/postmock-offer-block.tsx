@@ -5,7 +5,7 @@ import { trackClarityMockFunnelEvent } from "@/lib/clarity-mock";
 import { trackMockEvent } from "./mock-analytics";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { postPostmockOfferCheckout, postPostmockOfferEmail } from "@/lib/postmock-offer/client";
-import { POSTMOCK_OFFER_COPY } from "@/lib/postmock-offer/copy";
+import { getPostmockOfferStaticCopy } from "@/lib/postmock-offer/copy";
 import {
   POSTMOCK_OFFER_DISCOUNTED_PRICE_USD,
   POSTMOCK_OFFER_LIST_PRICE_USD,
@@ -67,8 +67,10 @@ export function PostMockOfferBlock({
     offer.listPriceUsd === POSTMOCK_OFFER_LIST_PRICE_USD
       ? POSTMOCK_OFFER_LIST_PRICE_USD
       : offer.listPriceUsd;
+  const offerLocale = mockRunnerUiLocale(mockSlug);
+  const offerCopy = getPostmockOfferStaticCopy(offerLocale);
   const primaryLabel = postmockOfferPrimaryButtonLabel(mockSlug);
-  const explanationsLine = getQuestionReviewGateCopy(mockRunnerUiLocale(mockSlug)).paidIncludesFullExplanations;
+  const explanationsLine = getQuestionReviewGateCopy(offerLocale).paidIncludesFullExplanations;
 
   const offerVisibilityKey = `${offer.token}:${placement}`;
 
@@ -133,7 +135,7 @@ export function PostMockOfferBlock({
     } catch (cause) {
       console.error("[postmock-offer] checkout failed", cause);
       setCheckoutBusy(false);
-      setCheckoutError("Checkout could not start — try again in a moment.");
+      setCheckoutError(offerCopy.checkoutError);
     }
   }
 
@@ -169,15 +171,15 @@ export function PostMockOfferBlock({
     <section
       ref={sectionRef}
       id={placement === "results" ? POSTMOCK_OFFER_RESULTS_SECTION_ID : undefined}
-      aria-label="24-hour Exam Pass offer"
+      aria-label={offerCopy.ariaOffer}
       className="rounded-2xl border-2 border-[#b5451b] bg-[#fff8f3] p-4 shadow-[0_8px_30px_rgba(181,69,27,0.12)] sm:rounded-3xl sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="inline-flex w-fit items-center rounded-full border border-[#b5451b]/35 bg-[#b5451b]/10 px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#8f3514] sm:px-3 sm:py-1 sm:text-xs">
-          {POSTMOCK_OFFER_COPY.exclusiveBadge}
+          {offerCopy.exclusiveBadge}
         </p>
         <p className="font-mono text-xs font-semibold tabular-nums tracking-wide text-[#b5451b] sm:text-sm">
-          {POSTMOCK_OFFER_COPY.countdownPrefix}{" "}
+          {offerCopy.countdownPrefix}{" "}
           <span className="text-sm text-[#18140f] sm:text-base">{formatCountdown(msLeft)}</span>
         </p>
       </div>
@@ -198,14 +200,17 @@ export function PostMockOfferBlock({
           onClick={() => void onCheckout()}
           type="button"
         >
-          {checkoutBusy ? "Opening checkout…" : primaryLabel}
+          {checkoutBusy ? offerCopy.openingCheckout : primaryLabel}
         </button>
         <p className="text-center text-sm font-medium text-[#5f5749]">
           <span className="sr-only">Was </span>
           <span aria-hidden className="line-through decoration-[#7a2e2e]/60">
             ${listPrice}
           </span>{" "}
-          <span className="text-[#18140f]">→ ${POSTMOCK_OFFER_DISCOUNTED_PRICE_USD.toFixed(2)} lifetime</span>
+          <span className="text-[#18140f]">
+            → ${POSTMOCK_OFFER_DISCOUNTED_PRICE_USD.toFixed(2)}{" "}
+            {offerLocale === "fr" ? "à vie" : "lifetime"}
+          </span>
         </p>
       </div>
       {checkoutError ? (
@@ -216,7 +221,7 @@ export function PostMockOfferBlock({
 
       <div className="mt-3">
         {emailSent ? (
-          <p className="text-center text-sm text-[#1f3a5f]">Check your inbox — one email per offer.</p>
+          <p className="text-center text-sm text-[#1f3a5f]">{offerCopy.emailSent}</p>
         ) : emailOpen ? (
           <form className="space-y-2" onSubmit={(e) => void onSendEmail(e)}>
             <label className="sr-only" htmlFor={`postmock-email-${offer.token}`}>
@@ -240,7 +245,7 @@ export function PostMockOfferBlock({
                 disabled={emailBusy}
                 type="submit"
               >
-                {emailBusy ? "Sending…" : "Send offer"}
+                {emailBusy ? offerCopy.sending : offerCopy.sendOffer}
               </button>
             </div>
             {emailError ? (
@@ -251,12 +256,12 @@ export function PostMockOfferBlock({
           </form>
         ) : (
           <button className={secondaryBtn} onClick={() => setEmailOpen(true)} type="button">
-            {POSTMOCK_OFFER_COPY.emailLinkLabel}
+            {offerCopy.emailLinkLabel}
           </button>
         )}
       </div>
       <p className="mt-3 hidden text-xs leading-5 text-[#5f5749] sm:block sm:text-sm">
-        {POSTMOCK_OFFER_COPY.exclusivityNote}
+        {offerCopy.exclusivityNote}
       </p>
     </section>
   );

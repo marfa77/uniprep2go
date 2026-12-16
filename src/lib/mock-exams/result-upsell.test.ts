@@ -34,6 +34,31 @@ describe("free diagnostic topic labels", () => {
   });
 });
 
+describe("free diagnostic gap line", () => {
+  it("lists weak topics from the topic table even when repair plan is empty", () => {
+    const weak = topic("Histoire", 4);
+    const strong = { ...topic("Institutions", 0), scorePercent: 100, correct: 6 };
+    const topicResults = [weak, strong];
+    const upsell = buildResultUpsell({
+      report: {
+        verdict: "PASS",
+        scorePercent: 82,
+        passThresholdPercent: 80,
+        totalCount: 25,
+        topicResults,
+        repairPlan: [],
+      },
+      isFreeDiagnostic: true,
+      fullQuestionCount: 40,
+      examBody: "France",
+      passRemaining: 0,
+      paywallEnabled: true,
+    });
+    expect(upsell.misses).toContain("Histoire");
+    expect(upsell.misses).not.toMatch(/No topic fell below target/i);
+  });
+});
+
 describe("result upsell", () => {
   it("uses the concrete PTCE pass line from exam facts", () => {
     const line = officialPassLineFromFacts(getExamFactsProfileForDeck("ptcb-pharmacy-technician-anki-deck")?.exam_facts);

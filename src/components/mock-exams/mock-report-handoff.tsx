@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
 import { getMockRepairCheckoutCtaLabel } from "@/lib/mock-exams/mock-repair-cta-label";
+import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { trackMockEvent } from "./mock-analytics";
 
 export type LinkedDeckCheckout = {
@@ -22,6 +24,7 @@ type MockReportHandoffProps = {
   onRetake?: () => void;
   weakTopicLabels?: string[];
   checkoutPrice?: { priceLabel: string; fullPriceLabel?: string };
+  uiLocale?: MockRunnerUiLocale;
 };
 
 export function MockReportHandoff({
@@ -35,7 +38,9 @@ export function MockReportHandoff({
   onRetake,
   weakTopicLabels = [],
   checkoutPrice,
+  uiLocale = "en",
 }: MockReportHandoffProps) {
+  const copy = getMockResultCopy(uiLocale);
   function trackDeckClick(source: string) {
     trackMockEvent({
       name: "mock_deck_cta_click",
@@ -63,9 +68,7 @@ export function MockReportHandoff({
         maxTopics: 3,
       });
 
-  const primaryDeckLabel = weakLabel
-    ? "Fix your weak topics before retake"
-    : "Open linked exam prep deck";
+  const primaryDeckLabel = weakLabel ? copy.handoffFixWeakDeck : copy.handoffOpenDeck;
 
   return (
     <div className="mt-6 flex flex-wrap gap-3">
@@ -96,7 +99,7 @@ export function MockReportHandoff({
           href={deckPageUrl}
           onClick={() => trackDeckClick(`mock_report:${mockSlug}:deck_details`)}
         >
-          {weakLabel ? "View weak topics on deck" : "View deck details"}
+          {weakLabel ? copy.handoffViewWeakTopics : copy.handoffViewDeck}
         </Link>
       ) : null}
       {onRetake ? (
@@ -105,20 +108,19 @@ export function MockReportHandoff({
           onClick={onRetake}
           type="button"
         >
-          Retake this mock
+          {copy.handoffRetake}
         </button>
       ) : (
         <Link
           className="inline-flex rounded-lg border border-[#18140f]/20 px-5 py-2.5 text-sm font-semibold text-[#18140f] transition hover:border-[#18140f]"
           href={retakeHref}
         >
-          Retake this mock
+          {copy.handoffRetake}
         </Link>
       )}
       {recommendDeck ? (
         <p className="w-full text-sm leading-7 text-[#4f493e]">
-          Recommended next step: fix {weakLabel ?? "your weakest topics"} with {deckShortName}
-          , then retake in 3–7 days.
+          {copy.handoffRecommend(weakLabel, deckShortName)}
         </p>
       ) : null}
     </div>

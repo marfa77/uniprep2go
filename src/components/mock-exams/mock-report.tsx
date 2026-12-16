@@ -5,11 +5,8 @@ import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { MockReportHandoff, type LinkedDeckCheckout } from "./mock-report-handoff";
 import { MockQuestionReviewSection } from "./mock-question-review-section";
 import { MockCompanionDecksPanel, type MockCompanionCheckout } from "./mock-companion-decks-panel";
-import {
-  DIAGNOSTIC_TOPIC_LABEL_TEXT,
-  diagnosticSampleNote,
-  diagnosticTopicLabel,
-} from "@/lib/mock-exams/result-upsell";
+import { diagnosticSampleNote, diagnosticTopicLabel } from "@/lib/mock-exams/result-upsell";
+import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 
 function verdictStyles(verdict: MockReport["verdict"]) {
   switch (verdict) {
@@ -23,16 +20,19 @@ function verdictStyles(verdict: MockReport["verdict"]) {
   }
 }
 
-function topicStatusLabel(status: MockReport["topicResults"][number]["status"]) {
+function topicStatusLabel(
+  status: MockReport["topicResults"][number]["status"],
+  copy: ReturnType<typeof getMockResultCopy>,
+) {
   switch (status) {
     case "strong":
-      return "Strong";
+      return copy.topicStatusStrong;
     case "on_track":
-      return "On track";
+      return copy.topicStatusOnTrack;
     case "weak":
-      return "Weak";
+      return copy.topicStatusWeak;
     case "critical":
-      return "Critical";
+      return copy.topicStatusCritical;
   }
 }
 
@@ -78,6 +78,7 @@ export function MockReportPanel({
   attemptSeed,
   mockPassCheckoutUrl = null,
 }: MockReportPanelProps) {
+  const copy = getMockResultCopy(uiLocale);
   const deckShortName =
     linkedDeckShortName ?? config.linkedDeckSlug.replace(/-anki-deck$/, "").replace(/-/g, " ");
   const shouldRecommendDeck =
@@ -89,32 +90,32 @@ export function MockReportPanel({
       className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8"
       id="repair"
     >
-      <h3 className="text-2xl font-semibold tracking-tight">Repair plan</h3>
+      <h3 className="text-2xl font-semibold tracking-tight">{copy.repairPlanHeading}</h3>
       <ol className="mt-5 space-y-4">
         {report.repairPlan.map((item, index) => (
           <li key={item.topicId} className="rounded-2xl border border-[#18140f]/10 bg-[#f7f3ea] p-4">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#1f3a5f]">
-              Priority {index + 1}
+              {copy.repairPriority(index + 1)}
             </p>
             <p className="mt-2 font-semibold text-[#18140f]">{item.topicLabel}</p>
             <p className="mt-2 text-sm leading-7 text-[#4f493e]">
-              {item.scorePercent}% vs {item.targetPercent}% target · {item.action}
+              {copy.repairScoreLine(item.scorePercent, item.targetPercent, item.action)}
             </p>
           </li>
         ))}
       </ol>
       <p className="mt-6 text-sm leading-7 text-[#4f493e]">
-        Biggest gap first: close the weak topics above with targeted review in the linked{" "}
+        {copy.repairPlanFooterBefore}
         <a className="font-medium underline decoration-[#18140f]/20 underline-offset-4" href={report.linkedDeckUrl}>
           {deckShortName}
-        </a>{" "}
-        prep, then retake this mock in 3–7 days.
+        </a>
+        {copy.repairPlanFooterAfter}
       </p>
     </section>
   );
   const pacingSection = showExamPacing ? (
     <section className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8">
-      <h3 className="text-2xl font-semibold tracking-tight">Pacing</h3>
+      <h3 className="text-2xl font-semibold tracking-tight">{copy.pacingHeading}</h3>
       <p className="mt-4 text-sm leading-7 text-[#4f493e]">
         Average {report.pacing.averageSecondsPerQuestion}s per question vs recommended{" "}
         {report.pacing.recommendedSecondsPerQuestion}s · status: {report.pacing.pacingStatus.replace("_", " ")}
@@ -123,7 +124,7 @@ export function MockReportPanel({
     </section>
   ) : (
     <section className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8">
-      <h3 className="text-2xl font-semibold tracking-tight">Session mode</h3>
+      <h3 className="text-2xl font-semibold tracking-tight">{copy.sessionModeHeading}</h3>
       <p className="mt-4 text-sm leading-7 text-[#4f493e]">
         Learn mode was untimed with instant feedback after each answer. Exam pacing is not scored for this
         attempt — use Exam mode when you want a timed diagnostic.
@@ -134,8 +135,8 @@ export function MockReportPanel({
   const isPass = report.verdict === "PASS" || report.verdict === "READINESS PASS";
   const verdictLabel = isFreeDiagnostic
     ? isPass
-      ? `At or above ${report.passThresholdPercent}% target`
-      : `Below ${report.passThresholdPercent}% target`
+      ? copy.verdictAtOrAbove(report.passThresholdPercent)
+      : copy.verdictBelow(report.passThresholdPercent)
     : report.verdict;
   const verdictClass = isFreeDiagnostic
     ? isPass
@@ -148,40 +149,49 @@ export function MockReportPanel({
       <section className={`rounded-2xl border p-4 sm:rounded-3xl sm:p-8 ${verdictClass}`}>
         <p className="font-mono text-xs uppercase tracking-[0.28em]">
           {isFreeDiagnostic
-            ? "Free diagnostic · quick read"
-            : `${sessionMode === "learn" ? "Learn report" : "Exam report"} · readiness verdict`}
+            ? copy.freeDiagnosticEyebrow
+            : copy.examReportEyebrow(sessionMode === "learn" ? "learn" : "exam")}
         </p>
         <h2 className="mt-3 text-4xl font-semibold tracking-tight">{verdictLabel}</h2>
         <p className="mt-4 text-lg font-semibold">
-          {report.correctCount}/{report.totalCount} correct · {report.scorePercent}% · threshold{" "}
-          {report.passThresholdPercent}%
+          {copy.scoreSummary(
+            report.correctCount,
+            report.totalCount,
+            report.scorePercent,
+            report.passThresholdPercent,
+          )}
         </p>
         {isFreeDiagnostic ? (
           <p className="mt-2 max-w-3xl text-sm leading-6">
-            {diagnosticSampleNote(report.topicResults, report.totalCount, fullQuestionCount)}
+            {diagnosticSampleNote(
+              report.topicResults,
+              report.totalCount,
+              fullQuestionCount,
+              uiLocale,
+            )}
           </p>
         ) : null}
         <p className="mt-4 max-w-3xl text-sm leading-7">{report.verdictExplanation}</p>
       </section>
 
       <section className="border border-line bg-white">
-        <h3 className="border-b border-line px-5 py-4 text-xl">Topic scores</h3>
+        <h3 className="border-b border-line px-5 py-4 text-xl">{copy.topicScoresHeading}</h3>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[36rem] text-left text-sm">
             <thead>
               <tr className="border-b border-line text-xs uppercase tracking-[0.14em] text-muted">
-                <th className="px-5 py-3 font-medium">Topic</th>
-                <th className="px-5 py-3 font-medium">Questions</th>
-                <th className="px-5 py-3 font-medium">Accuracy</th>
-                <th className="px-5 py-3 font-medium">Status</th>
+                <th className="px-5 py-3 font-medium">{copy.topicTableTopic}</th>
+                <th className="px-5 py-3 font-medium">{copy.topicTableQuestions}</th>
+                <th className="px-5 py-3 font-medium">{copy.topicTableAccuracy}</th>
+                <th className="px-5 py-3 font-medium">{copy.topicTableStatus}</th>
               </tr>
             </thead>
             <tbody>
               {report.topicResults.map((topic) => {
                 const diagnosticLabel = isFreeDiagnostic ? diagnosticTopicLabel(topic) : null;
                 const statusText = diagnosticLabel
-                  ? DIAGNOSTIC_TOPIC_LABEL_TEXT[diagnosticLabel]
-                  : topicStatusLabel(topic.status);
+                  ? copy.diagnosticTopicLabels[diagnosticLabel]
+                  : topicStatusLabel(topic.status, copy);
                 return (
                   <tr className="border-b border-line last:border-b-0" key={topic.topicId}>
                     <td className="px-5 py-3 text-ink">{topic.label}</td>
@@ -216,16 +226,16 @@ export function MockReportPanel({
 
       {linkedCheckout ? (
         <section className="rounded-3xl border border-[#1f3a5f]/20 bg-[#fffaf0] p-6 sm:p-8">
-          <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">Full study system</p>
+          <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">
+            {copy.fullStudySystemEyebrow}
+          </p>
           <h3 className="mt-3 text-2xl font-semibold tracking-tight">
             {shouldRecommendDeck
-              ? `Close your gaps on ${deckShortName}`
-              : `Keep momentum on ${deckShortName}`}
+              ? copy.handoffCloseGaps(deckShortName)
+              : copy.handoffKeepMomentum(deckShortName)}
           </h3>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-[#4f493e]">
-            {shouldRecommendDeck
-              ? "Your mock score shows gaps this report cannot fix alone. Targeted daily review on the same topic map — then retake this mock in 3–7 days."
-              : "A practice pass fades in days without review. Keep daily spaced recall on the topics you missed so the score holds on exam day."}
+            {shouldRecommendDeck ? copy.handoffGapsBody : copy.handoffMomentumBody}
           </p>
           <MockReportHandoff
             deckPageUrl={report.linkedDeckUrl}
@@ -237,6 +247,7 @@ export function MockReportPanel({
             recommendDeck={shouldRecommendDeck}
             onRetake={onRetake}
             retakeHref={`/mock-exams/${config.slug}`}
+            uiLocale={uiLocale}
             weakTopicLabels={weakTopicLabels}
           />
         </section>

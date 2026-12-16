@@ -3,6 +3,7 @@ import { resolveExamSkuFromExamSlug } from "@/lib/exam-sku";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
 import type { MockReport } from "@/lib/mock-exams/types";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
+import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { isPostmockOfferConfigured } from "./config";
 import { buildPostmockOfferCopy } from "./copy";
 import {
@@ -57,6 +58,7 @@ export async function createPostmockOfferAfterGrade(input: {
   const config = getMockExamConfig(input.examSlug);
   const examShortName = config?.shortTitle?.trim() || input.report.examTitle.trim() || sku.productTitle;
   const copy = buildPostmockOfferCopy({
+    locale: mockRunnerUiLocale(input.examSlug),
     report: input.report,
     examShortName,
     examSlug: input.examSlug,
