@@ -2,6 +2,7 @@ import type { ExamFactsFields } from "../exam-facts";
 import { isUnlimitedMockPassBalance } from "./mock-pass-buyer";
 import { examPassCheckoutLabelForLocale, getMockResultCopy } from "./mock-result-copy";
 import type { MockRunnerUiLocale } from "./runner-ui-locale";
+import { getResultUpsellDeckPhrases } from "./result-upsell-locale-phrases";
 import type { MockReport, MockTopicResult } from "./types";
 
 /** Official pass line shown on the result screen; only concrete published thresholds qualify. */
@@ -143,7 +144,9 @@ function gapLine(
 /** Result-screen copy: never reassuring, always points at the weak topics and the next paid step. */
 export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
   const { report, isFreeDiagnostic, fullQuestionCount, officialPass, deck, pack } = input;
-  const copy = getMockResultCopy(input.locale ?? "en");
+  const locale = input.locale ?? "en";
+  const copy = getMockResultCopy(locale);
+  const deckPhrases = getResultUpsellDeckPhrases(locale);
   const pass = isPassVerdict(report.verdict);
   /** Pass Packs are not sold on the storefront; ignore legacy pack props from old callers. */
   const packLive = false;
@@ -170,19 +173,10 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
       : copy.realityPassFull(official)
     : copy.realityFail(official);
 
-  const cards =
-    input.locale === "fr"
-      ? deck?.cardCount
-        ? `${deck.cardCount} cartes à répétition espacée`
-        : "les cartes à répétition espacée"
-      : deck?.cardCount
-        ? `${deck.cardCount} spaced-repetition flashcards`
-        : "the spaced-repetition flashcards";
+  const cards = deckPhrases.spacedRepCards(deck?.cardCount);
   const discounted = Boolean(deck?.priceLabel && deck.fullPriceLabel && deck.percentOff);
   const price = deck?.priceLabel
-    ? input.locale === "fr"
-      ? ` pour ${deck.priceLabel}${discounted ? ` (${deck.percentOff} % de réduction après votre diagnostic)` : ""}`
-      : ` for ${deck.priceLabel}${discounted ? ` (${deck.percentOff}% off after your diagnostic)` : ""}`
+    ? deckPhrases.deckPriceSuffix(deck.priceLabel, discounted, deck.percentOff)
     : "";
   const packPrice = pack?.priceLabel ? ` for ${pack.priceLabel}` : "";
   const packSavings = pack?.savingsNote ? ` (${pack.savingsNote})` : "";
@@ -204,14 +198,7 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
     close = copy.closeNoDeck(fullQuestionCount);
   }
 
-  const deckCardLabel =
-    input.locale === "fr"
-      ? deck?.cardCount
-        ? `${deck.cardCount} cartes`
-        : "deck Anki"
-      : deck?.cardCount
-        ? `${deck.cardCount} cards`
-        : "Anki deck";
+  const deckCardLabel = deckPhrases.deckShort(deck?.cardCount);
   const deckCtaLabel =
     deck?.available && !input.paywallEnabled
       ? pass
@@ -223,20 +210,12 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
       ? copy.deckCtaPass(pack!.shortName, pack?.priceLabel ? ` — ${pack.priceLabel}` : "")
       : copy.deckCtaFail(pack!.shortName, pack?.priceLabel ? ` — ${pack.priceLabel}` : "")
     : null;
-  const packNote = packLive
-    ? input.locale === "fr"
-      ? `Anki + PDF compagnon en un paiement${pack?.savingsNote ? ` · ${pack.savingsNote}` : ""}. Anki seul reste disponible ci-dessous.`
-      : `Anki + companion PDF in one checkout${pack?.savingsNote ? ` · ${pack.savingsNote}` : ""}. Anki alone stays available below.`
-    : null;
+  const packNote = packLive ? deckPhrases.packBundleNote(pack?.savingsNote) : null;
 
   const fullMockVerb =
     pass && isFreeDiagnostic
-      ? input.locale === "fr"
-        ? "Confirmer sur"
-        : "Confirm on"
-      : input.locale === "fr"
-        ? "Lancer"
-        : "Take";
+      ? deckPhrases.fullMockVerbPassDiagnostic
+      : deckPhrases.fullMockVerbDefault;
   const mockCtaLabel = !input.paywallEnabled
     ? copy.mockCtaRetake(fullQuestionCount)
     : isFreeDiagnostic && input.passRemaining === 0

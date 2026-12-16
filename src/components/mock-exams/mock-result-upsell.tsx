@@ -162,7 +162,7 @@ export function MockResultUpsell({
           cardCount={deckCardCount}
           deckSlug={deckSlug}
           includesAnkiDeck={includesAnkiDeck}
-          locale={uiLocale === "fr" ? "fr" : undefined}
+          locale={uiLocale !== "en" ? uiLocale : undefined}
           questionCount={fullQuestionCount}
         />
         {bankCarousel ? (

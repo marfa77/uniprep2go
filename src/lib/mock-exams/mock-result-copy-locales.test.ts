@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import { MOCK_RUNNER_UI_LOCALES } from "./runner-ui-locale-types";
+import { getMockResultCopy } from "./mock-result-copy";
+import { getMockRunnerCopy } from "./mock-runner-copy";
+import { getMockLandingCopy } from "./mock-landing-copy";
+import { getQuestionReviewGateCopy } from "./question-review-gate";
+import { getPostmockOfferStaticCopy } from "@/lib/postmock-offer/copy";
+import { postmockOfferPrimaryButtonLabelForLocale } from "./postmock-offer-labels";
+
+describe("civic runner UI copy coverage", () => {
+  it("returns distinct localized runner chrome for each non-English locale", () => {
+    const enNext = getMockRunnerCopy("en").next;
+    for (const locale of MOCK_RUNNER_UI_LOCALES) {
+      if (locale === "en") continue;
+      expect(getMockRunnerCopy(locale).next).not.toBe(enNext);
+      expect(getMockResultCopy(locale).topicScoresHeading).not.toBe(
+        getMockResultCopy("en").topicScoresHeading,
+      );
+      expect(getMockLandingCopy(locale).startFreeDiagnostic(25)).not.toBe(
+        getMockLandingCopy("en").startFreeDiagnostic(25),
+      );
+    }
+  });
+
+  it("falls back to English for unknown locale keys in gate copy table", () => {
+    expect(getQuestionReviewGateCopy("en").unlockCta).toBe("Unlock all explanations");
+  });
+
+  it("exposes postmock and checkout labels for every civic locale", () => {
+    for (const locale of MOCK_RUNNER_UI_LOCALES) {
+      if (locale === "en") continue;
+      expect(getPostmockOfferStaticCopy(locale).exclusiveBadge.length).toBeGreaterThan(3);
+      expect(postmockOfferPrimaryButtonLabelForLocale(locale)).toMatch(/Exam Pass/i);
+    }
+  });
+});

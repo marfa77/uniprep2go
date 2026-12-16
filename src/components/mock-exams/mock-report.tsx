@@ -285,7 +285,7 @@ export function MockReportPanel({
       <MockCompanionDecksPanel companions={companionCheckouts} config={config} />
 
       <p className="text-sm leading-7 text-[#7a6e5a]">
-        {uiLocale === "fr" ? copy.resultsFooterDisclaimer : report.disclaimer}
+        {uiLocale !== "en" ? copy.resultsFooterDisclaimer : report.disclaimer}
       </p>
     </div>
   );

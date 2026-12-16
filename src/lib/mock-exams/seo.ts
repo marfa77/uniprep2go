@@ -40,6 +40,12 @@ import {
   getMockEditorialFaqs,
   getMockEditorialMetaDescriptionOverride,
 } from "./editorial";
+import { mockRunnerUiLocale } from "./runner-ui-locale";
+import {
+  freeDiagnosticFirstQuestionsFaqSnippet,
+  freeDiagnosticWhyFaqAnswer,
+} from "./free-diagnostic-faq-copy";
+import { isCivicMockRunnerUiSlug } from "./civic-mock-ui-slugs";
 
 function normalizeFaqQuestionKey(question: string): string {
   return question.trim().toLowerCase().replace(/[^a-z0-9]+/g, " ");
@@ -2029,17 +2035,16 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
       question: `How many questions are on this free ${profile.practiceTestLabel}?`,
       answer: waitlist
         ? `The planned UniPrep2Go readiness check will have ${config.questionCount} multiple-choice questions timed against a ${config.durationMinutes}-minute target. ${config.officialSourceNote}`
-        : `This UniPrep2Go ${config.status === "live" ? "practice test" : "readiness check"} has ${config.questionCount} multiple-choice questions timed against a ${config.durationMinutes}-minute target.${hasShortFreeDiagnostic(config) ? ` The free first attempt is a ${resolveFreeQuestionCount(config)}-question / ${freeDiagnosticMinutes(config)}-minute diagnostic with the same topic weights; the full session runs on the $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} for this exam.` : ""} ${config.officialSourceNote}`,
+        : `This UniPrep2Go ${config.status === "live" ? "practice test" : "readiness check"} has ${config.questionCount} multiple-choice questions timed against a ${config.durationMinutes}-minute target.${hasShortFreeDiagnostic(config) ? freeDiagnosticFirstQuestionsFaqSnippet(config) : ""} ${config.officialSourceNote}`,
     },
     ...(waitlist || !hasShortFreeDiagnostic(config)
       ? []
       : [
           {
             question: `Why is the free ${profile.practiceTestLabel} ${resolveFreeQuestionCount(config)} questions?`,
-            answer:
-              resolveFreeQuestionCount(config) > config.questionCount
-                ? `The free first attempt is ${resolveFreeQuestionCount(config)} questions on the same topic weights as this check — a longer baseline than most free CFA mocks so you see more weak topics in one sitting. It finishes in about ${freeDiagnosticMinutes(config)} minutes at the same pace as the ${config.questionCount}-question / ${config.durationMinutes}-minute Exam Pass session used for pacing and retakes on this exam.`
-                : `It is a diagnostic: ${resolveFreeQuestionCount(config)} questions drawn by the same topic weights as the full ${config.questionCount}-question mock — enough to rank your weakest topics, short enough to finish in ${freeDiagnosticMinutes(config)} minutes in one sitting. With 1–6 questions per topic it is a quick read, not a verdict; for a full-length timed score, run the ${config.questionCount}-question / ${config.durationMinutes}-minute mock.`,
+            answer: isCivicMockRunnerUiSlug(config.slug)
+              ? freeDiagnosticWhyFaqAnswer(config, mockRunnerUiLocale(config.slug))
+              : freeDiagnosticWhyFaqAnswer(config, "en"),
           },
           {
             question: `What do I get for $${EXAM_PASS_PRICE_USD}?`,

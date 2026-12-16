@@ -19,6 +19,7 @@ import { fetchClientProductAccess } from "@/lib/mock-exams/client-access";
 import { MockPassKeyForm } from "./mock-pass-key-form";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { getMockPaywallChromeCopy } from "@/lib/mock-exams/paywall-chrome-copy";
+import { paywallFreeAttemptSuffix } from "@/lib/mock-exams/paywall-free-attempt-suffix";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
 import { PostmockResultsExamPassCheckoutButton } from "./postmock-results-exam-pass-cta";
@@ -101,11 +102,7 @@ export function MockPassPaywall({
   const uiLocale = mockRunnerUiLocale(mockSlug);
   const chrome = getMockPaywallChromeCopy(uiLocale);
   const qCount = questionCount ?? 60;
-  const freeSuffix = freeAttemptLabel
-    ? uiLocale === "fr"
-      ? ` (départ gratuit : ${freeAttemptLabel})`
-      : ` (free sample: ${freeAttemptLabel})`
-    : "";
+  const freeSuffix = paywallFreeAttemptSuffix(uiLocale, freeAttemptLabel);
 
   return (
     <section
@@ -178,7 +175,7 @@ export function MockPassPaywall({
           cardCount={deckCardCount}
           deckSlug={deckSlug}
           includesAnkiDeck={includesAnkiDeck}
-          locale={uiLocale === "fr" ? "fr" : undefined}
+          locale={uiLocale !== "en" ? uiLocale : undefined}
           questionCount={questionCount}
         />
         <p className="text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
