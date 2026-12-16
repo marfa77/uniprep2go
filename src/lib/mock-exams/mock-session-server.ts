@@ -44,40 +44,13 @@ export function buildSessionQuestionSet(
   const target = requiredSessionQuestionCount(config, free);
 
   if (free) {
-    const cfg = sessionConfig(config, true);
-    const cappedConfig: MockExamConfig =
-      bank.length < cfg.questionCount
-        ? { ...cfg, questionCount: Math.min(cfg.questionCount, bank.length) }
-        : cfg;
-    const previewSeed = freePreviewAttemptSeed(config.slug);
-    let selected = selectSessionQuestions(bank, cappedConfig, previewSeed);
-    if (selected.length < target) {
-      const selectedIds = new Set(selected.map((question) => question.id));
-      const remainder = bank.filter((question) => !selectedIds.has(question.id));
-      const random = (() => {
-        let h = 0;
-        for (let i = 0; i < previewSeed.length; i += 1) {
-          h = (Math.imul(31, h) + previewSeed.charCodeAt(i)) | 0;
-        }
-        return () => {
-          h = (Math.imul(h, 1103515245) + 12345) | 0;
-          return (h >>> 0) / 4294967296;
-        };
-      })();
-      while (selected.length < target && remainder.length > 0) {
-        const index = Math.floor(random() * remainder.length);
-        selected.push(remainder.splice(index, 1)[0]!);
-      }
-    }
-    if (selected.length > target) {
-      selected = selected.slice(0, target);
-    }
-    if (selected.length < target) {
+    const preview = bank.slice(0, target);
+    if (preview.length < target) {
       console.warn(
-        `[mock-session] ${config.slug} free: serving ${selected.length}/${target} questions (serveability-filtered bank)`,
+        `[mock-session] ${config.slug} free: serving ${preview.length}/${target} questions (serveability-filtered bank)`,
       );
     }
-    return shuffleSessionOptionsOnly(selected, previewSeed);
+    return shuffleSessionOptionsOnly(preview, freePreviewAttemptSeed(config.slug));
   }
 
   const cfg = sessionConfig(config, false);
