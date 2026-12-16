@@ -100,7 +100,7 @@ describe("mock session API", () => {
     expect(gData.report?.questionReview?.length).toBeGreaterThan(0);
   });
 
-  it("reveals learn-mode feedback only after answer post", async () => {
+  it("returns correctness without explanations on free learn reveal", async () => {
     const grant = signMockAttemptGrant(SLUG, true);
     jar.set(MOCK_ATTEMPT_GRANT_COOKIE, grant!);
     const attemptSeed = `reveal_${Date.now()}`;
@@ -131,6 +131,6 @@ describe("mock session API", () => {
     const rData = (await rRes.json()) as { ok?: boolean; correctOptionId?: string; explanation?: string };
     expect(rRes.ok).toBe(true);
     expect(rData.correctOptionId).toBeTruthy();
-    expect((rData.explanation ?? "").length).toBeGreaterThan(10);
+    expect(rData.explanation ?? "").toBe("");
   });
 });

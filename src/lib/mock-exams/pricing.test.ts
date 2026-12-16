@@ -7,7 +7,9 @@ import {
 
 describe("mock pricing policy", () => {
   it("states one free mock, then the $25 Exam Pass", () => {
-    expect(mockFreeAccessPriceLabel).toBe("Free 25-question diagnostic, then Exam Pass $25 · lifetime");
+    expect(mockFreeAccessPriceLabel).toBe(
+      "First 25 questions free · unlimited retakes · Exam Pass $25 · lifetime",
+    );
     expect(mockFreeAccessNotice).toMatch(/\$25 Exam Pass/);
     expect(mockFreeAccessNotice.toLowerCase()).not.toContain("mock pass $19");
     expect(mockFreeAccessNotice).toMatch(/Anki deck/i);

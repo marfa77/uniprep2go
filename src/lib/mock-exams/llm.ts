@@ -87,7 +87,8 @@ export function buildMockExamFacts(config: MockExamConfig) {
     pass_threshold_percent: config.passRule.passPercent,
     price: mockFreeAccessPriceLabel,
     pricing_note: pricingNote,
-    free_attempts_per_visitor: 1,
+    free_attempts_per_visitor: "unlimited",
+    free_questions_order: "first_in_bank_fixed_order",
     free_question_count: freeSessionFacts(config).freeQuestionCount,
     free_duration_minutes: freeSessionFacts(config).freeDurationMinutes,
     mock_pass: {

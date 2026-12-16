@@ -7,7 +7,13 @@ import {
   hasServeableMockBank,
   requiredSessionQuestionCount,
 } from "./serveable-mock-questions";
-import { buildMockReport, selectSessionQuestions, shuffleQuestions } from "./scoring";
+import { freePreviewAttemptSeed } from "./free-preview";
+import {
+  buildMockReport,
+  selectSessionQuestions,
+  shuffleQuestions,
+  shuffleSessionOptionsOnly,
+} from "./scoring";
 import { toPublicMockQuestion, type PublicMockQuestion } from "./public-question";
 import type { MockAttemptInput, MockExamConfig, MockQuestion, MockReport } from "./types";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
@@ -35,8 +41,19 @@ export function buildSessionQuestionSet(
   free: boolean,
 ): MockQuestion[] {
   const bank = filterServeableMockQuestions(questions);
-  const cfg = sessionConfig(config, free);
   const target = requiredSessionQuestionCount(config, free);
+
+  if (free) {
+    const preview = bank.slice(0, target);
+    if (preview.length < target) {
+      console.warn(
+        `[mock-session] ${config.slug} free: serving ${preview.length}/${target} questions (serveability-filtered bank)`,
+      );
+    }
+    return shuffleSessionOptionsOnly(preview, freePreviewAttemptSeed(config.slug));
+  }
+
+  const cfg = sessionConfig(config, false);
   const cappedConfig: MockExamConfig =
     bank.length < cfg.questionCount
       ? { ...cfg, questionCount: Math.min(cfg.questionCount, bank.length) }
@@ -63,7 +80,7 @@ export function buildSessionQuestionSet(
   }
   if (selected.length < target) {
     console.warn(
-      `[mock-session] ${config.slug} ${free ? "free" : "full"}: serving ${selected.length}/${target} questions (serveability-filtered bank)`,
+      `[mock-session] ${config.slug} full: serving ${selected.length}/${target} questions (serveability-filtered bank)`,
     );
   }
   return shuffleQuestions(selected, attemptSeed);

@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { MOCK_ATTEMPT_GRANT_COOKIE } from "@/lib/mock-attempt-grant";
 import { mockBankUnavailableJson } from "@/lib/mock-exams/mock-bank-api";
+import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
+import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
 import {
   buildSessionQuestionSet,
   canLoadFreeMockSession,
@@ -8,6 +10,7 @@ import {
   loadMockSessionBank,
   revealMockAnswer,
 } from "@/lib/mock-exams/mock-session-server";
+import { hasFullQuestionReviewAccess } from "@/lib/mock-exams/question-review-gate";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +54,23 @@ export async function POST(
   const revealed = revealMockAnswer(sessionQuestions, questionId, optionId);
   if (!revealed) {
     return Response.json({ ok: false, message: "Question not in this session." }, { status: 404 });
+  }
+
+  const access = await snapshotExamSkuAccess(slug);
+  const fullExplanations = hasFullQuestionReviewAccess({
+    paywallEnabled: isMockPaywallEnabled(),
+    examPassUnlocked: access.examPassActive,
+    sessionWasFree: free,
+  });
+  if (!fullExplanations) {
+    return Response.json({
+      ok: true,
+      correctOptionId: revealed.correctOptionId,
+      isCorrect: revealed.isCorrect,
+      explanation: "",
+      distractorExplanation: null,
+      formula: null,
+    });
   }
 
   return Response.json({ ok: true, ...revealed });

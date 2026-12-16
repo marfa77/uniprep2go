@@ -32,45 +32,30 @@ describe("POST /api/mock-exams/free-start", () => {
     delete process.env.VERCEL_ENV;
   });
 
-  it("returns free_used when this address already completed the diagnostic", async () => {
+  it("always allows another free start regardless of prior IP use", async () => {
     begin.mockResolvedValue("used");
     const res = await POST(
       new Request("https://uniprep2go.study/api/mock-exams/free-start", {
         method: "POST",
         headers: { "x-real-ip": "203.0.113.10", "content-type": "application/json" },
-        body: "{}",
+        body: JSON.stringify({ mockSlug: "cfa-level-1-readiness-check" }),
       }),
     );
-    expect(res.status).toBe(402);
-    expect(await res.json()).toMatchObject({ ok: false, code: "free_used" });
-    expect(begin).toHaveBeenCalledWith("203.0.113.10", undefined);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ ok: true, unlimited: true });
+    expect(begin).not.toHaveBeenCalled();
   });
 
-  it("lets the first address start", async () => {
-    begin.mockResolvedValue("claimed");
+  it("issues a grant when the mock slug is known", async () => {
     const res = await POST(
       new Request("https://uniprep2go.study/api/mock-exams/free-start", {
         method: "POST",
         headers: { "x-vercel-forwarded-for": "203.0.113.11, 198.51.100.1" },
+        body: JSON.stringify({ mockSlug: "cfa-level-1-readiness-check" }),
       }),
     );
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ ok: true, resume: false });
-    expect(begin).toHaveBeenCalledWith("203.0.113.11", undefined);
-  });
-
-  it("returns resume for an in-progress diagnostic on the same address", async () => {
-    begin.mockResolvedValue("resume");
-    const res = await POST(
-      new Request("https://uniprep2go.study/api/mock-exams/free-start", {
-        method: "POST",
-        headers: { "x-real-ip": "203.0.113.12", "content-type": "application/json" },
-        body: JSON.stringify({ mockSlug: "belgium-flanders-mo-readiness-check" }),
-      }),
-    );
-    expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ ok: true, resume: true });
-    expect(begin).toHaveBeenCalledWith("203.0.113.12", "belgium-flanders-mo-readiness-check");
+    expect(await res.json()).toMatchObject({ ok: true, unlimited: true });
   });
 
   it("skips IP claim on preview when QA header is set", async () => {

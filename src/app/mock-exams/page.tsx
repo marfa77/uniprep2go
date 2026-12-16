@@ -166,7 +166,7 @@ export default function MockExamsIndexPage() {
       >
         <h1 className="text-5xl tracking-tight text-ink">Practice tests</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">
-          The first attempt is a free 25-question diagnostic. Full mocks and retakes for an exam are one $25 Exam Pass, lifetime.
+          The first 25 questions of every mock are free in fixed bank order with unlimited retakes. Full mocks, readiness score, and complete error explanations are one $25 Exam Pass, lifetime.
           The first nine question-bank cards are free; Exam Pass unlocks the rest of that exam&apos;s bank on-site and the Anki deck when the SKU includes one.
           Start with the{" "}
           <Link className="font-medium text-navy underline-offset-4 hover:underline" href="/mock-exams/cfa-level-1-readiness-check">

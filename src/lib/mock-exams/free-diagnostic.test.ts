@@ -13,7 +13,7 @@ import { buildMockExamFacts, buildMockExamMarkdown } from "./llm";
 import { getCatalogDeckBySlug } from "../decks";
 import { getPricedDecks, resolveDeckPriceForRender } from "../checkout-pricing";
 import { buildLlmsFullTxt, buildLlmsTxt } from "../llm-docs";
-import { createAttemptSeed, selectSessionQuestions } from "./scoring";
+import { buildSessionQuestionSet } from "./mock-session-server";
 import { getQuestionBank } from "./question-bank";
 
 describe("free diagnostic", () => {
@@ -44,13 +44,12 @@ describe("free diagnostic", () => {
     }
   });
 
-  it("draws 25 stratified questions from the PTCB bank", () => {
+  it("serves the first 25 serveable PTCB questions in bank order for free sessions", () => {
     const config = getMockExamConfig("ptcb-pharmacy-technician-mock")!;
     const bank = getQuestionBank(config.slug);
-    const session = selectSessionQuestions(bank, freeDiagnosticConfig(config), createAttemptSeed());
+    const session = buildSessionQuestionSet(bank, config, "ignored", true);
     expect(session).toHaveLength(25);
-    expect(new Set(session.map((q) => q.topicId)).size).toBe(config.topics.length);
-    expect(freeAccessClause(config)).toMatch(/^free 25-question \/ \d+-minute diagnostic$/);
+    expect(freeAccessClause(config)).toMatch(/^first 25 questions free in bank order, unlimited retakes$/);
   });
 
   it("exposes free session facts on every mock in the API and markdown", () => {
@@ -65,12 +64,13 @@ describe("free diagnostic", () => {
     expect(buildMockExamFacts(getMockExamConfig("sie-full-mock")!).free_duration_minutes).toBe(35);
   });
 
-  it("draws 25 stratified questions for the CFA Level 1 free diagnostic", () => {
+  it("serves the first 25 CFA Level 1 questions in bank order for free sessions", () => {
     const config = getMockExamConfig("cfa-level-1-readiness-check")!;
     const bank = getQuestionBank(config.slug);
-    const session = selectSessionQuestions(bank, freeDiagnosticConfig(config), createAttemptSeed());
-    expect(session).toHaveLength(FREE_DIAGNOSTIC_QUESTIONS);
-    expect(new Set(session.map((q) => q.topicId)).size).toBe(config.topics.length);
+    const a = buildSessionQuestionSet(bank, config, "seed-a", true);
+    const b = buildSessionQuestionSet(bank, config, "seed-b", true);
+    expect(a).toHaveLength(FREE_DIAGNOSTIC_QUESTIONS);
+    expect(a.map((q) => q.id)).toEqual(b.map((q) => q.id));
   });
 
   it("keeps hard-coded deck prices in mock copy equal to the linked deck price", () => {

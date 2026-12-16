@@ -3,7 +3,9 @@ import type { MockQuestionReview } from "./types";
 import {
   FREE_QUESTION_REVIEW_PREVIEW_COUNT,
   gateMockReportQuestionReview,
+  gateMockReportReadiness,
   getQuestionReviewGateCopy,
+  hasFullMockReportAccess,
   hasFullQuestionReviewAccess,
   lockedQuestionExplanationCount,
   orderQuestionReviewForPreview,
@@ -114,6 +116,27 @@ describe("preview question pick", () => {
     const ids = pickPreviewUnlockedQuestionIds(review);
     expect([...ids]).toEqual(["c", "a", "b"]);
     expect(lockedQuestionExplanationCount(review.length, ids.size)).toBe(0);
+  });
+});
+
+describe("gateMockReportReadiness", () => {
+  it("clears readiness copy and repair plan for gated users", () => {
+    const gated = gateMockReportReadiness(miniReport, false);
+    expect(gated.verdictExplanation).toBe("");
+    expect(gated.repairPlan).toEqual([]);
+    expect(gateMockReportReadiness(miniReport, true)).toEqual(miniReport);
+  });
+});
+
+describe("hasFullMockReportAccess", () => {
+  it("matches question review access rules", () => {
+    expect(
+      hasFullMockReportAccess({
+        paywallEnabled: true,
+        examPassUnlocked: false,
+        sessionWasFree: true,
+      }),
+    ).toBe(false);
   });
 });
 

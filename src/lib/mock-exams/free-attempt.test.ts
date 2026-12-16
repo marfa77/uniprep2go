@@ -14,7 +14,7 @@ describe("free attempt consumption", () => {
     vi.useRealTimers();
   });
 
-  it("treats an in-progress attempt as not consumed until completion or expiry", () => {
+  it("does not block retakes after completion or expiry", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-07T12:00:00Z"));
     const record = {
@@ -35,17 +35,18 @@ describe("free attempt consumption", () => {
     ).toBe("free");
 
     vi.setSystemTime(new Date("2026-12-08T12:01:00Z"));
-    expect(isFreeAttemptConsumed(record)).toBe(true);
+    expect(isFreeAttemptConsumed(record)).toBe(false);
+    expect(freeAttemptInProgress(record, "belgium-flanders-mo-readiness-check")).toBe(false);
     expect(
       decideMockStart({
         paywallEnabled: true,
         freeAttemptUsed: isFreeAttemptConsumed(record),
         remaining: 0,
       }),
-    ).toBe("paywall");
+    ).toBe("free");
   });
 
-  it("shows paywall after a completed free diagnostic", () => {
+  it("marks completion without blocking future free starts", () => {
     const record = {
       slug: "belgium-flanders-mo-readiness-check",
       mode: "exam" as const,
@@ -59,7 +60,7 @@ describe("free attempt consumption", () => {
         freeAttemptUsed: isFreeAttemptConsumed(record),
         remaining: 0,
       }),
-    ).toBe("paywall");
+    ).toBe("free");
   });
 
   it("keeps unlimited access for exam pass holders", () => {

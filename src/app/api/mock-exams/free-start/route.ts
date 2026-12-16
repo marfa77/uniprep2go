@@ -4,7 +4,6 @@ import {
   MOCK_ATTEMPT_GRANT_MAX_AGE,
   signMockAttemptGrant,
 } from "@/lib/mock-attempt-grant";
-import { beginOrResumeFreeAttemptIp } from "@/lib/mock-exams/free-attempt-ip-store";
 import { trustedClientIp } from "@/lib/mock-exams/free-attempt-ip";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
@@ -63,18 +62,6 @@ export async function POST(request: Request) {
       return Response.json({ ok: true, skipped: true });
     }
 
-    const begin = await beginOrResumeFreeAttemptIp(ip, mockSlug || undefined);
-    if (begin === "used") {
-      return Response.json(
-        {
-          ok: false,
-          code: "free_used",
-          message: "Your free mock is used. Unlock unlimited attempts to continue.",
-        },
-        { status: 402 },
-      );
-    }
-
     if (mockSlug && getMockExamConfig(mockSlug)) {
       const jar = await cookies();
       issueFreeGrant(mockSlug, jar);
@@ -82,8 +69,8 @@ export async function POST(request: Request) {
 
     return Response.json({
       ok: true,
-      skipped: begin === "unavailable",
-      resume: begin === "resume",
+      skipped: false,
+      unlimited: true,
     });
   } catch (error) {
     console.error("[mock-exams/free-start] failed", error);

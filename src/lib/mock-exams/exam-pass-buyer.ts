@@ -55,9 +55,8 @@ export function examPassFreePracticeYesWithDiagnostic(
   freeMinutes: number,
 ): string {
   return (
-    `Yes — your first ${siteConfig.name} attempt is free, and it can be this one: a ${freeCount}-question / ${freeMinutes}-minute timed diagnostic ` +
-    `drawn by the same topic weights, a ${config.passRule.passPercent}% readiness target, topic scoring, and a full answer review report. ` +
-    `No signup, Exam or Learn mode. ${examPassFullMockRunsLine(config)}`
+    `Yes — the first ${freeCount} questions are free on every mock, in fixed bank order: a ${freeMinutes}-minute timed sample with unlimited retakes, topic scores, and a short answer preview. ` +
+    `No signup, Exam or Learn mode. ${EXAM_PASS_PRODUCT_NAME} adds the full ${config.questionCount}-question mock, readiness score, and complete error explanations. ${examPassFullMockRunsLine(config)}`
   );
 }
 
@@ -65,10 +64,8 @@ export function examPassFreePracticeYesFullMock(
   config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "passRule">,
 ): string {
   return (
-    `Yes — your first ${siteConfig.name} mock is free, and it can be this one: ${config.questionCount} timed questions, ${config.durationMinutes} minutes, ` +
-    `a ${config.passRule.passPercent}% pass target, topic scoring, and a full answer review report. ` +
-    `The free attempt is one diagnostic on this exam in Exam or Learn mode, with no signup; after that, the $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} ` +
-    `unlocks unlimited full-length retakes for this exam only.`
+    `Yes — the first ${config.questionCount} questions are free on this mock in fixed bank order (${config.durationMinutes} minutes) with unlimited retakes, topic scoring, and a short answer preview. ` +
+    `Exam or Learn mode, no signup. The $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} unlocks readiness score and full error explanations when you need them.`
   );
 }
 

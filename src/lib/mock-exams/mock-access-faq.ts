@@ -2,22 +2,24 @@ import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
 import { EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD, EXAM_PASS_PRODUCT_NAME } from "./exam-pass-buyer";
 
 const MOCK_ACCESS_TAIL =
-  `is a free ${FREE_DIAGNOSTIC_QUESTIONS}-question timed diagnostic (Exam or Learn mode, no signup); ` +
-  `full-length mocks and retakes for this exam use one $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} (${EXAM_PASS_OFFER}).`;
+  `includes the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free in fixed bank order (Exam or Learn mode, no signup) with unlimited retakes on that sample; ` +
+  `full-length mocks, readiness score, and complete error explanations use one $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} (${EXAM_PASS_OFFER}).`;
 
-export const MOCK_ACCESS_FAQ_SUFFIX = `Your first UniPrep2Go mock ${MOCK_ACCESS_TAIL}`;
+export const MOCK_ACCESS_FAQ_SUFFIX = `Every UniPrep2Go mock ${MOCK_ACCESS_TAIL}`;
 
 /** Names the exam so the disclosure is not one identical sentence across every deck page. */
 export function mockAccessSuffixFor(exam?: string): string {
   const name = exam?.trim();
-  return name ? `Your first UniPrep2Go mock, including this ${name} one, ${MOCK_ACCESS_TAIL}` : MOCK_ACCESS_FAQ_SUFFIX;
+  return name
+    ? `Every UniPrep2Go mock, including this ${name} one, ${MOCK_ACCESS_TAIL}`
+    : MOCK_ACCESS_FAQ_SUFFIX;
 }
 
 const FREE_PRACTICE_QUESTION =
   /^(is there|are there|where is|where can i (take|find)|which .+ have|do you have)\b[^?]*\bfree\b([^?]*)\b(practice tests?|mocks?|readiness checks?|diagnostics?)\b/i;
 
 const ALREADY_DISCLOSED =
-  /first (UniPrep2Go )?(timed )?(mock|attempt)\b[^.;]{0,60}\bfree|first mock free|free \d+-question diagnostic/i;
+  /first \d+ questions|\d+ questions free|unlimited retakes|first (UniPrep2Go )?(timed )?(mock|attempt)\b[^.;]{0,60}\bfree|first mock free|free \d+-question diagnostic/i;
 
 function examFromQuestion(match: RegExpMatchArray): string | undefined {
   const name = match[3]

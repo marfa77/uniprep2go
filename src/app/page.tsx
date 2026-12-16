@@ -63,7 +63,7 @@ const howItWorksSteps = [
 const ledgerFacts = [
   {
     title: "Live practice tests",
-    body: "Timed sessions follow the published topic weights. The first attempt is a free 25-question diagnostic.",
+    body: "Timed sessions follow the published topic weights. The first 25 questions are free in bank order with unlimited retakes.",
   },
   {
     title: "Anki and PDF catalog",
@@ -71,7 +71,7 @@ const ledgerFacts = [
   },
   {
     title: "Exam Pass $25 lifetime",
-    body: "The first attempt is a free 25-question diagnostic. Each exam SKU has one $25 Exam Pass for unlimited mocks, on-site flips, and the deck when included.",
+    body: "The first 25 questions are free with unlimited retakes. Each exam SKU has one $25 Exam Pass for full mocks, readiness score, error explanations, on-site flips, and the deck when included.",
   },
 ] as const;
 

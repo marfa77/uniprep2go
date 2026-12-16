@@ -40,6 +40,7 @@ import {
   hasShortFreeDiagnostic,
   resolveFreeQuestionCount,
 } from "@/lib/mock-exams/free-diagnostic";
+import { freePreviewAttemptSeed } from "@/lib/mock-exams/free-preview";
 import { buildResultUpsell, type OfficialPassLine } from "@/lib/mock-exams/result-upsell";
 import { writeBankHandoff, readBankHandoff } from "./bank-handoff";
 import { writeBankWindow, type CachedBankWindow } from "./bank-window-cache";
@@ -619,21 +620,8 @@ export function MockExamClient({
           resume = true;
         }
         if (interpretFreeStartHttp(res.status, data.code) === "paywall") {
-          if (inProgress) {
-            resume = true;
-          } else {
-            allowed = false;
-            const completedAt = new Date().toISOString();
-            const record: FreeAttemptRecord = {
-              slug: config.slug,
-              mode,
-              at: completedAt,
-              completed: true,
-            };
-            markFreeAttemptCompleted(storage, record);
-            setFreeAttempt(record);
-            openPaywall(placement, mode);
-          }
+          // Legacy IP gate — treat as allowed; server no longer returns free_used.
+          resume = Boolean(inProgress);
         }
       } catch {
         // Store unreachable — keep the browser token. A second network still needs the server.
@@ -645,7 +633,9 @@ export function MockExamClient({
         return;
       }
       const seed =
-        resume && inProgress?.attemptSeed ? inProgress.attemptSeed : createAttemptSeed();
+        resume && inProgress?.attemptSeed
+          ? inProgress.attemptSeed
+          : freePreviewAttemptSeed(config.slug);
       const startedAt = inProgress?.at ?? new Date().toISOString();
       const record: FreeAttemptRecord = {
         slug: config.slug,
@@ -1041,8 +1031,8 @@ export function MockExamClient({
           !showPostmockOffer ? (
             <p className="text-sm leading-6 text-[#5f5749]">
               {freeIsShort
-                ? `Your free diagnostic is done. Full ${config.questionCount}-question mocks and retakes: ${EXAM_PASS_OFFER}.`
-                : `Your free mock is done. Retakes for this exam: ${EXAM_PASS_OFFER}.`}
+                ? `Finished the free ${resolveFreeQuestionCount(config)}-question sample. Exam Pass unlocks the full ${config.questionCount}-question mock, readiness score, and every error explanation: ${EXAM_PASS_OFFER}. You can retake the free sample anytime.`
+                : `Finished the free questions. Exam Pass unlocks readiness score and full explanations: ${EXAM_PASS_OFFER}.`}
             </p>
           ) : null}
           {paywallOpen ? (

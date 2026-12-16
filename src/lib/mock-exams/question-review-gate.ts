@@ -3,16 +3,25 @@ import type { MockRunnerUiLocale } from "./runner-ui-locale";
 
 export const FREE_QUESTION_REVIEW_PREVIEW_COUNT = 3;
 
-export function hasFullQuestionReviewAccess(input: {
+export function hasFullMockReportAccess(input: {
   paywallEnabled: boolean;
   examPassUnlocked: boolean;
-  /** True when this attempt used the free diagnostic session (not a paid / pass session). */
+  /** True when this attempt used the free preview session (not a paid / pass session). */
   sessionWasFree: boolean;
 }): boolean {
   if (!input.paywallEnabled) return true;
   if (input.examPassUnlocked) return true;
   if (!input.sessionWasFree) return true;
   return false;
+}
+
+export function hasFullQuestionReviewAccess(input: {
+  paywallEnabled: boolean;
+  examPassUnlocked: boolean;
+  /** True when this attempt used the free diagnostic session (not a paid / pass session). */
+  sessionWasFree: boolean;
+}): boolean {
+  return hasFullMockReportAccess(input);
 }
 
 /** Incorrect items first, then correct — preview shows teaching value immediately. */
@@ -71,6 +80,23 @@ function redactReviewItem(item: MockQuestionReview): MockQuestionReview {
     ...item,
     explanation: "",
     distractorExplanation: null,
+  };
+}
+
+/** Server: readiness verdict notes and repair plan require Exam Pass on free sessions. */
+export function gateMockReportReadiness(
+  report: MockReport,
+  fullAccess: boolean,
+): MockReport {
+  if (fullAccess) return report;
+  return {
+    ...report,
+    verdictExplanation: "",
+    repairPlan: [],
+    pacing: {
+      ...report.pacing,
+      pacingNote: "",
+    },
   };
 }
 
