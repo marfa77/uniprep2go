@@ -39,11 +39,11 @@ describe("mock pass rules", () => {
     expect(isMockPaywallEnabled()).toBe(false);
   });
 
-  it("gives one free mock, then needs paid attempts", () => {
+  it("keeps the free preview unlimited and routes full mocks through Exam Pass or pass credits", () => {
     expect(decideMockStart({ paywallEnabled: true, freeAttemptUsed: false, remaining: 0 })).toBe("free");
+    expect(decideMockStart({ paywallEnabled: true, freeAttemptUsed: true, remaining: 0 })).toBe("free");
     expect(decideMockStart({ paywallEnabled: true, freeAttemptUsed: false, remaining: 5 })).toBe("paid");
     expect(decideMockStart({ paywallEnabled: true, freeAttemptUsed: true, remaining: 3 })).toBe("paid");
-    expect(decideMockStart({ paywallEnabled: true, freeAttemptUsed: true, remaining: 0 })).toBe("paywall");
     expect(decideMockStart({ paywallEnabled: false, freeAttemptUsed: true, remaining: 0 })).toBe("open");
   });
 
@@ -52,7 +52,7 @@ describe("mock pass rules", () => {
     expect(mockPassAttemptsForQuantity(2)).toBe(UNLIMITED_MOCK_PASS_ATTEMPTS);
     expect(mockPassAttemptsForQuantity(undefined)).toBe(UNLIMITED_MOCK_PASS_ATTEMPTS);
     expect(MOCK_PASS_CHECKOUT_URL).toContain("wanted=true");
-    expect(MOCK_ACCESS_RULE).toMatch(/first UniPrep2Go attempt is free: a 25-question timed diagnostic/);
+    expect(MOCK_ACCESS_RULE).toMatch(/first 25 questions of every UniPrep2Go mock are free/);
     expect(MOCK_ACCESS_RULE).toMatch(/\$25/);
     expect(MOCK_ACCESS_RULE).toMatch(/Exam Pass/);
   });

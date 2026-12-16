@@ -25,11 +25,11 @@ export const MAX_MOCK_PASS_QUANTITY = 50;
 export const MOCK_PASS_OFFER = EXAM_PASS_OFFER;
 
 /** One-line access rule for badges, buttons and meta snippets. */
-export const MOCK_ACCESS_SHORT = `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic · then ${MOCK_PASS_OFFER}`;
+export const MOCK_ACCESS_SHORT = `First ${FREE_DIAGNOSTIC_QUESTIONS} questions free · unlimited retakes · ${MOCK_PASS_OFFER}`;
 
 /** Canonical access rule for landings, FAQs and LLM-visible docs. */
 export const MOCK_ACCESS_RULE =
-  `Your first UniPrep2Go attempt is free: a ${FREE_DIAGNOSTIC_QUESTIONS}-question timed diagnostic on any exam (Exam or Learn mode, no signup) with the full topic report. ` +
+  `The first ${FREE_DIAGNOSTIC_QUESTIONS} questions of every UniPrep2Go mock are free in fixed bank order (Exam or Learn mode, no signup) with unlimited retakes — topic scores on that sample only. ` +
   EXAM_PASS_ACCESS_RULE;
 
 /** Per-mock access copy when the free diagnostic count differs from the global default. */
@@ -41,7 +41,7 @@ export function mockAccessRuleFor(
     return MOCK_ACCESS_RULE;
   }
   return (
-    `Your first UniPrep2Go attempt is free: a ${freeCount}-question / ${freeDiagnosticMinutes(config)}-minute timed diagnostic on this mock (Exam or Learn mode, no signup) with the full topic report. ` +
+    `The first ${freeCount} questions of this mock are free in fixed bank order (${freeDiagnosticMinutes(config)} minutes at exam pace, Exam or Learn mode, no signup) with unlimited retakes — topic scores on that sample only. ` +
     EXAM_PASS_ACCESS_RULE
   );
 }
@@ -74,7 +74,8 @@ export type MockStartDecision = "open" | "free" | "paid" | "paywall";
  */
 export function decideMockStart(input: {
   paywallEnabled: boolean;
-  freeAttemptUsed: boolean;
+  /** @deprecated No longer gates access — free tier retakes are unlimited. */
+  freeAttemptUsed?: boolean;
   remaining: number;
   /** Session cookie present (pass/status `hasPass`). */
   hasPassSession?: boolean;
@@ -85,11 +86,10 @@ export function decideMockStart(input: {
 }): MockStartDecision {
   if (!input.paywallEnabled) return "open";
   if (input.examPassUnlocked) return "paid";
-  // A key already on this browser runs the full mock, even if the free diagnostic is unused.
+  // A key already on this browser runs the full mock.
   if (input.remaining > 0) return "paid";
   if (input.hasPassSession && typeof input.granted === "number" && isUnlimitedMockPassBalance(input.granted)) {
     return "paid";
   }
-  if (!input.freeAttemptUsed) return "free";
-  return "paywall";
+  return "free";
 }

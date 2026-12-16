@@ -122,10 +122,10 @@ export function MockPassPaywall({
             {french
               ? passExhausted
                 ? "Toutes les tentatives de votre pass sont utilisées"
-                : `Vos ${freeQuestionCount} questions gratuites sont utilisées`
+                : `Débloquez le simulateur complet ${qCount} questions`
               : passExhausted
                 ? `All attempts on your pass are used`
-                : `Your free ${freeQuestionCount} questions are used`}
+                : `Unlock the full ${qCount}-question mock`}
           </h3>
           <p className="mt-2 text-sm leading-6 text-[#4f493e]">
             {french
@@ -140,9 +140,9 @@ export function MockPassPaywall({
                 ? `Paste your activation key again to switch it to unlimited access, or get ${EXAM_PASS_OFFER} for this exam.`
                 : activeLabel
                   ? `${activeLabel} — start the full ${qCount}-question mock or flip the question bank.`
-                  : `Get ${EXAM_PASS_OFFER} for the full ${qCount}-question mock, unlimited retakes, on-site flips, and the linked deck when included${
-                      freeAttemptLabel ? ` (your free start: ${freeAttemptLabel})` : ""
-                    }.`}
+                  : `Get ${EXAM_PASS_OFFER} for the full ${qCount}-question mock, readiness score, complete error explanations, unlimited retakes, on-site flips, and the linked deck when included${
+                      freeAttemptLabel ? ` (free sample: ${freeAttemptLabel})` : ""
+                    }. The first ${freeQuestionCount} questions stay free with unlimited retakes.`}
           </p>
         </div>
         {onClose ? (

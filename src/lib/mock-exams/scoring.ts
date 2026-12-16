@@ -74,6 +74,12 @@ export function shuffleQuestions(questions: MockQuestion[], attemptSeed: string)
   return shuffleInPlace([...questions], random).map((question) => shuffleQuestionOptions(question, optionRandom));
 }
 
+/** Keep bank order; only relabel/shuffle options (deterministic per seed). */
+export function shuffleSessionOptionsOnly(questions: MockQuestion[], attemptSeed: string) {
+  const optionRandom = mulberry32(hashSeed(`${attemptSeed}:options`));
+  return questions.map((question) => shuffleQuestionOptions(question, optionRandom));
+}
+
 function sampleWithoutReplacement<T>(items: T[], count: number, random: () => number) {
   if (count >= items.length) {
     return [...items];

@@ -79,7 +79,7 @@ describe("result upsell", () => {
     expect(upsell.close).toContain("90-question mock");
     expect(upsell.deckCtaLabel).toBeNull();
     expect(upsell.packCtaLabel).toBeNull();
-    expect(upsell.mockCtaLabel).toBe("Get Exam Pass — $25 · lifetime");
+    expect(upsell.mockCtaLabel).toBe("Retake the free 25-question sample");
     expect(upsell.mockPathEyebrow).toBe("Confirm the score");
     expect(upsell.studyPathEyebrow).toBe("Fix weak topics");
   });
@@ -99,7 +99,7 @@ describe("result upsell", () => {
     expect(upsell.misses).toBe("Your biggest gaps: Federal requirements, Medications.");
     expect(upsell.close).toContain("$25 Exam Pass");
     expect(upsell.close).toContain("90-question mock");
-    expect(upsell.mockCtaLabel).toBe("Get Exam Pass — $25 · lifetime");
+    expect(upsell.mockCtaLabel).toBe("Retake the free 25-question sample");
   });
 
   it("routes free-diagnostic misses to Exam Pass when the deck is on sale", () => {

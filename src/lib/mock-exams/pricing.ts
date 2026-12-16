@@ -2,11 +2,11 @@ import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
 import { EXAM_PASS_ACCESS_RULE, EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import type { MockExamConfig } from "./types";
 
-/** Public price label for timed mocks: short free diagnostic, then Exam Pass for full length. */
-export const mockFreeAccessPriceLabel = `Free ${FREE_DIAGNOSTIC_QUESTIONS}-question diagnostic, then Exam Pass $${EXAM_PASS_PRICE_USD} · lifetime`;
+/** Public price label for timed mocks: first questions free, then Exam Pass for full length. */
+export const mockFreeAccessPriceLabel = `First ${FREE_DIAGNOSTIC_QUESTIONS} questions free · unlimited retakes · Exam Pass $${EXAM_PASS_PRICE_USD} · lifetime`;
 
 /**
- * Hub / generic funnel copy: one free mock per visitor, then the Exam Pass for that exam SKU.
+ * Hub / generic funnel copy: first 25 questions free with unlimited retakes, then Exam Pass per SKU.
  */
 export const mockFreeAccessNotice = `${EXAM_PASS_ACCESS_RULE} Every attempt ends with a full topic report; drill weak topics with spaced repetition when a deck is included.`;
 
@@ -36,8 +36,8 @@ export function mockAccessRuleFor(
     return EXAM_PASS_ACCESS_RULE;
   }
   return (
-    `Your first UniPrep2Go attempt is free: a ${config.freeQuestionCount}-question timed diagnostic on this mock (Exam or Learn mode, no signup) with the full topic report. ` +
-    `Full-length mocks and retakes for this exam run on one $${EXAM_PASS_PRICE_USD} Exam Pass (${EXAM_PASS_OFFER}).`
+    `The first ${config.freeQuestionCount} questions of this mock are free in fixed bank order (Exam or Learn mode, no signup) with unlimited retakes and topic scores on that sample. ` +
+    `Full-length mocks, readiness score, error explanations, and bank flips run on one $${EXAM_PASS_PRICE_USD} Exam Pass (${EXAM_PASS_OFFER}).`
   );
 }
 

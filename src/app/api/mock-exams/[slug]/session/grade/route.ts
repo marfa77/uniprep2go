@@ -1,7 +1,5 @@
 import { cookies } from "next/headers";
 import { MOCK_ATTEMPT_GRANT_COOKIE } from "@/lib/mock-attempt-grant";
-import { completeFreeAttemptIp } from "@/lib/mock-exams/free-attempt-ip-store";
-import { trustedClientIp } from "@/lib/mock-exams/free-attempt-ip";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
 import {
   canLoadFreeMockSession,
@@ -13,6 +11,8 @@ import { getBuyerSession } from "@/lib/buyer/get-buyer-session";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 import {
   gateMockReportQuestionReview,
+  gateMockReportReadiness,
+  hasFullMockReportAccess,
   hasFullQuestionReviewAccess,
 } from "@/lib/mock-exams/question-review-gate";
 
@@ -66,13 +66,6 @@ export async function POST(
 
   jar.delete(MOCK_ATTEMPT_GRANT_COOKIE);
 
-  if (free && isMockPaywallEnabled()) {
-    const ip = trustedClientIp(request.headers);
-    if (ip) {
-      await completeFreeAttemptIp(ip);
-    }
-  }
-
   const visitorId = typeof body.visitorId === "string" ? body.visitorId.trim() : "";
   let postmockOffer = null;
   try {
@@ -88,12 +81,18 @@ export async function POST(
 
   const buyerSession = await getBuyerSession();
   const access = await snapshotExamSkuAccess(slug);
+  const fullReportAccess = hasFullMockReportAccess({
+    paywallEnabled: isMockPaywallEnabled(),
+    examPassUnlocked: access.examPassActive,
+    sessionWasFree: free,
+  });
   const fullQuestionReview = hasFullQuestionReviewAccess({
     paywallEnabled: isMockPaywallEnabled(),
     examPassUnlocked: access.examPassActive,
     sessionWasFree: free,
   });
-  const report = gateMockReportQuestionReview(result.report, fullQuestionReview);
+  let report = gateMockReportReadiness(result.report, fullReportAccess);
+  report = gateMockReportQuestionReview(report, fullQuestionReview);
 
   return Response.json({
     ok: true,

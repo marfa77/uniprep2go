@@ -185,11 +185,13 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
   const fullMockVerb = pass && isFreeDiagnostic ? "Confirm on" : "Take";
   const mockCtaLabel = !input.paywallEnabled
     ? `Retake the ${fullQuestionCount}-question mock`
-    : isUnlimitedMockPassBalance(input.passRemaining)
-      ? `${fullMockVerb} the full ${fullQuestionCount}-question mock`
-      : input.passRemaining > 0
-        ? `${fullMockVerb} the full ${fullQuestionCount}-question mock · ${input.passRemaining} attempt${input.passRemaining === 1 ? "" : "s"} left`
-        : mockPassCheckoutButtonLabel;
+    : isFreeDiagnostic && input.passRemaining === 0
+      ? `Retake the free ${report.totalCount}-question sample`
+      : isUnlimitedMockPassBalance(input.passRemaining)
+        ? `${fullMockVerb} the full ${fullQuestionCount}-question mock`
+        : input.passRemaining > 0
+          ? `${fullMockVerb} the full ${fullQuestionCount}-question mock · ${input.passRemaining} attempt${input.passRemaining === 1 ? "" : "s"} left`
+          : mockPassCheckoutButtonLabel;
 
   return {
     tone: pass ? "pass" : isFreeDiagnostic || report.verdict === "BORDERLINE RISK" ? "risk" : "fail",

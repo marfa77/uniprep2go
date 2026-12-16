@@ -12,10 +12,10 @@ import { formatMockStatLine, mockReadinessTargetLabel } from "./mock-exams/mock-
 describe("mock labels", () => {
   it("leads with the free 25-question diagnostic and names the full Exam Pass length", () => {
     expect(formatMockStatLine({ questionCount: 75, durationMinutes: 105, passPercent: 70 })).toMatch(
-      /Free 25-question diagnostic · 35 min · full 75Q on .*Exam Pass/,
+      /First 25 questions free · unlimited retakes · 35 min · full 75Q on .*Exam Pass/,
     );
     expect(formatMockStatLine({ questionCount: 25, durationMinutes: 35, passPercent: 70 })).toBe(
-      "Free 25-question diagnostic · 35 min",
+      "First 25 questions free · unlimited retakes · 35 min",
     );
     expect(mockReadinessTargetLabel(70)).toBe("UniPrep2Go readiness target: 70%");
   });

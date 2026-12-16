@@ -2,7 +2,7 @@ import { EXAM_PASS_GENERIC_LABEL } from "./exam-pass-buyer";
 import type { MockExamConfig } from "./types";
 
 /**
- * The free first attempt is a short diagnostic; Exam Pass unlocks the full session.
+ * The first questions in bank order are free with unlimited retakes; Exam Pass unlocks the full session.
  *
  * Timer rule (all mocks): FREE_DIAGNOSTIC_QUESTIONS = 25 when the full session is longer.
  * `freeDiagnosticMinutes` scales linearly from the full mock pace:
@@ -48,16 +48,16 @@ export function freeSessionFacts(
 export function freeVersionLine(config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   return hasShortFreeDiagnostic(config)
-    ? `free ${freeQuestionCount}-question / ${freeDurationMinutes}-minute diagnostic (1 attempt, no signup); full ${config.questionCount}-question mock on ${EXAM_PASS_GENERIC_LABEL}`
-    : `free ${freeQuestionCount}-question / ${freeDurationMinutes}-minute mock (1 attempt, no signup)`;
+    ? `first ${freeQuestionCount} questions free in fixed bank order / ${freeDurationMinutes}-minute diagnostic (unlimited retakes, no signup); full ${config.questionCount}-question mock, readiness score, and error explanations on ${EXAM_PASS_GENERIC_LABEL}`
+    : `first ${freeQuestionCount} questions free in fixed bank order / ${freeDurationMinutes}-minute mock (unlimited retakes, no signup)`;
 }
 
 /** Card/stat line for hubs and catalog cards. */
 export function freeMockStatLine(config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   return hasShortFreeDiagnostic(config)
-    ? `Free ${freeQuestionCount}-question diagnostic · ${freeDurationMinutes} min · full ${config.questionCount}Q on ${EXAM_PASS_GENERIC_LABEL}`
-    : `Free ${freeQuestionCount}-question diagnostic · ${freeDurationMinutes} min`;
+    ? `First ${freeQuestionCount} questions free · unlimited retakes · ${freeDurationMinutes} min · full ${config.questionCount}Q on ${EXAM_PASS_GENERIC_LABEL}`
+    : `First ${freeQuestionCount} questions free · unlimited retakes · ${freeDurationMinutes} min`;
 }
 
 /** "Free 25-question diagnostic · full 60Q timed mock" — short note for cross-link cards. */
@@ -90,8 +90,8 @@ export function freeAccessClause(
 ) {
   const freeCount = resolveFreeQuestionCount(config);
   return hasShortFreeDiagnostic(config)
-    ? `free ${freeCount}-question / ${freeDiagnosticMinutes(config)}-minute diagnostic`
-    : "first mock free";
+    ? `first ${freeCount} questions free in bank order, unlimited retakes`
+    : "first questions free in bank order, unlimited retakes";
 }
 
 /** "free 60-question practice test" is no longer true past 25 Q: "60-question practice test (free 25-question version)". */

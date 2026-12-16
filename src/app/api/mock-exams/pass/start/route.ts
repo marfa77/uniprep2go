@@ -48,7 +48,12 @@ export async function POST(request: Request) {
     const session = verifyMockPassSession(jar.get(MOCK_PASS_COOKIE)?.value);
     if (!session) {
       return Response.json(
-        { ok: false, code: "no_pass", message: "Your free mock is used. Unlock unlimited attempts to continue.", remaining: 0 },
+        {
+          ok: false,
+          code: "no_pass",
+          message: "Full-length mocks require Exam Pass for this exam. The first 25 questions stay free with unlimited retakes.",
+          remaining: 0,
+        },
         { status: 402 },
       );
     }

@@ -55,13 +55,9 @@ export function writeFreeAttempt(
   }
 }
 
+/** True when a free diagnostic was completed in this browser (does not block retakes). */
 export function isFreeAttemptConsumed(record: FreeAttemptRecord | null | undefined): boolean {
-  if (!record) return false;
-  if (record.completed === true) return true;
-  const started = Date.parse(record.at);
-  if (!Number.isFinite(started)) return true;
-  const ageMs = Date.now() - started;
-  return ageMs > FREE_ATTEMPT_IP_TTL_SECONDS * 1000;
+  return record?.completed === true;
 }
 
 export function freeAttemptInProgress(
@@ -69,7 +65,11 @@ export function freeAttemptInProgress(
   mockSlug: string,
 ): boolean {
   if (!record || record.slug !== mockSlug) return false;
-  return !isFreeAttemptConsumed(record);
+  if (record.completed === true) return false;
+  const started = Date.parse(record.at);
+  if (!Number.isFinite(started)) return false;
+  const ageMs = Date.now() - started;
+  return ageMs <= FREE_ATTEMPT_IP_TTL_SECONDS * 1000;
 }
 
 export function markFreeAttemptStarted(
