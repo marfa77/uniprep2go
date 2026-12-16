@@ -5,156 +5,156 @@ import type { MockPacingAnalysis } from "../types";
 
 export const DA: MockResultCopy = {
   diagnosticTopicLabels: {
-    too_few: "Zu wenige Fragen für eine Einschätzung",
-    needs_work: "Nacharbeit nötig",
-    borderline: "Grenzbereich",
-    on_track: "Im Zielbereich",
+    too_few: "For få spørgsmål til at vurdere",
+    needs_work: "Skal forbedres",
+    borderline: "På grænsen",
+    on_track: "På sporet",
   },
   diagnosticSampleNote: (topics, totalCount, fullQuestionCount) => {
     const sizes = topics.map((topic) => topic.total).filter((total) => total > 0);
     const min = sizes.length > 0 ? Math.min(...sizes) : 0;
     const max = sizes.length > 0 ? Math.max(...sizes) : 0;
     const perTopic =
-      min === max ? `${min} pro Thema` : `${min}–${max} pro Thema`;
-    return `Basierend auf ${totalCount} Fragen (${perTopic}) — kurzer Überblick, kein Urteil. Machen Sie den vollständigen ${fullQuestionCount}-Fragen-Simulator für verlässliche Themenergebnisse.`;
+      min === max ? `${min} per emne` : `${min}–${max} per emne`;
+    return `Baseret på ${totalCount} spørgsmål (${perTopic}) — hurtigt overblik, ikke en dom. Tag den fulde ${fullQuestionCount}-spørgsmåls-simulator for pålidelige emnescorer.`;
   },
   gapLineNone: (fullQuestionCount) =>
-    `Kein Thema lag in dieser Stichprobe unter dem Ziel — prüfen Sie es im vollständigen ${fullQuestionCount}-Fragen-Simulator.`,
+    `Intet emne lå under målet i denne stikprøve — bekræft i den fulde ${fullQuestionCount}-spørgsmåls-simulator.`,
   gapLineSome: (gaps) =>
-    `Ihre größte Lücke${gaps.length === 1 ? "" : "n"}: ${gaps.join(", ")}.`,
+    `Dit største hul${gaps.length === 1 ? "" : "er"}: ${gaps.join(", ")}.`,
   headlinePassFree: (score, threshold, totalCount) =>
-    `Sie haben ${score} % — auf oder über dem Ziel ${threshold} % im ${totalCount}-Fragen-Diagnose-Test.`,
-  headlinePassFull: (score) => `Sie haben ${score} % — BESTANDEN in diesem Simulator.`,
+    `Du scorede ${score} % — på eller over målet ${threshold} % i ${totalCount}-spørgsmåls-diagnosen.`,
+  headlinePassFull: (score) => `Du scorede ${score} % — BESTÅET i denne simulator.`,
   headlineBorderline: (score, totalCount, isFree) =>
-    `Sie haben ${score} % — Grenzbereich bei ${isFree ? `dem ${totalCount}-Fragen-Diagnose-Test` : "diesem Simulator"}, noch nicht sicher.`,
+    `Du scorede ${score} % — på grænsen i ${isFree ? `${totalCount}-spørgsmåls-diagnosen` : "denne simulator"}, endnu ikke sikkert.`,
   headlineFail: (score, threshold) =>
-    `Sie haben ${score} % — unter dem Vorbereitungsziel ${threshold} %.`,
+    `Du scorede ${score} % — under forberedelsesmålet ${threshold} %.`,
   realityPassFree: (totalCount, official) =>
-    `Aber ${totalCount} Fragen sind eine Stichprobe, nicht die Prüfung. ${official}`,
-  realityPassFull: (official) => `Aber Bestehen im Übungstest ist nicht die Prüfung. ${official}`,
-  realityFail: (official) => `${official} Schließen Sie diese Lücken, bevor Sie anmelden oder antreten.`,
+    `Men ${totalCount} spørgsmål er en stikprøve, ikke eksamen. ${official}`,
+  realityPassFull: (official) => `Men at bestå i øvelse er ikke eksamen. ${official}`,
+  realityFail: (official) => `${official} Luk disse huller, før du tilmelder dig eller går til eksamen.`,
   officialPassLine: (examName, passingScore, questionCount) =>
-    `Offizielle Bestehensgrenze ${examName}: ${passingScore}${questionCount ? ` bei ${questionCount} Fragen` : ""}.`,
+    `Officiel beståelsesgrænse ${examName}: ${passingScore}${questionCount ? ` ved ${questionCount} spørgsmål` : ""}.`,
   officialFallback: (examBody) =>
-    `Die echte Grenze legt ${examBody.replace(/\.+$/, "")} fest, nicht dieses Übungsziel.`,
+    `Den reelle grænse fastsættes af ${examBody.replace(/\.+$/, "")}, ikke dette øvelsesmål.`,
   closePackPass: (fullQuestionCount, packName, packPrice, packSavings) =>
-    `Zwei klare Schritte: im ${fullQuestionCount}-Fragen-Simulator bestätigen und Themen mit ${packName}${packPrice}${packSavings} festigen.`,
+    `To tydelige trin: bekræft i ${fullQuestionCount}-spørgsmåls-simulatoren og fastgør emner med ${packName}${packPrice}${packSavings}.`,
   closePackFail: (fullQuestionCount, packName, packPrice, packSavings) =>
-    `Zwei klare Schritte: Lücken mit ${packName}${packPrice}${packSavings} üben, dann im ${fullQuestionCount}-Fragen-Simulator bestätigen.`,
+    `To tydelige trin: øv huller med ${packName}${packPrice}${packSavings}, bekræft derefter i ${fullQuestionCount}-spørgsmåls-simulatoren.`,
   closeExamPassPass: (fullQuestionCount) =>
-    `Nächster Schritt: Exam Pass umfasst den vollständigen Simulator, Karten auf der Website und das Anki-Deck — bestätigen Sie im ${fullQuestionCount}-Fragen-Simulator.`,
+    `Næste trin: Exam Pass omfatter den fulde simulator, kort på sitet og Anki-decket — bekræft i ${fullQuestionCount}-spørgsmåls-simulatoren.`,
   closeExamPassFail: (fullQuestionCount) =>
-    `Nächster Schritt: Exam Pass — Lücken mit Website-Karten und Deck üben, dann im ${fullQuestionCount}-Fragen-Simulator bestätigen.`,
+    `Næste trin: Exam Pass — øv huller med kort på sitet og deck, bekræft derefter i ${fullQuestionCount}-spørgsmåls-simulatoren.`,
   closeDeckPass: (fullQuestionCount, cards, price) =>
-    `Nächster Schritt: halten Sie diese Themen mit ${cards}${price} frisch für den Prüfungstag — und bestätigen Sie im ${fullQuestionCount}-Fragen-Simulator.`,
+    `Næste trin: hold disse emner skarpe med ${cards}${price} til eksamensdagen — og bekræft i ${fullQuestionCount}-spørgsmåls-simulatoren.`,
   closeDeckFail: (fullQuestionCount, cards, price) =>
-    `Nächster Schritt: üben Sie genau diese Themen mit ${cards}${price}, dann bestätigen Sie im ${fullQuestionCount}-Fragen-Simulator.`,
+    `Næste trin: øv netop disse emner med ${cards}${price}, bekræft derefter i ${fullQuestionCount}-spørgsmåls-simulatoren.`,
   closeNoDeck: (fullQuestionCount) =>
-    `Nächster Schritt: wiederholen Sie den ${fullQuestionCount}-Fragen-Simulator nach gezielter Wiederholung dieser Themen.`,
-  deckCtaPass: (cards, price) => `Festigen: ${cards}${price}`,
-  deckCtaFail: (cards, price) => `Schwache Themen üben: ${cards}${price}`,
+    `Næste trin: gentag ${fullQuestionCount}-spørgsmåls-simulatoren efter målrettet repetition af disse emner.`,
+  deckCtaPass: (cards, price) => `Fastgør: ${cards}${price}`,
+  deckCtaFail: (cards, price) => `Øv svage emner: ${cards}${price}`,
   deckOfferNote: (percentOff) =>
-    `${percentOff} % Rabatt werden automatisch beim Bezahlen angewendet — Einmalzahlung, kein Abo.`,
-  mockCtaRetake: (fullQuestionCount) => `Den ${fullQuestionCount}-Fragen-Simulator wiederholen`,
+    `${percentOff} % rabat anvendes automatisk ved betaling — engangsbetaling, intet abonnement.`,
+  mockCtaRetake: (fullQuestionCount) => `Gentag ${fullQuestionCount}-spørgsmåls-simulatoren`,
   mockCtaRetakeFreeSample: (totalCount) =>
-    `Die kostenlose ${totalCount}-Fragen-Stichprobe wiederholen`,
-  mockCtaUnlimited: (verb, fullQuestionCount) => `${verb} den ${fullQuestionCount}-Fragen-Simulator`,
+    `Gentag den gratis ${totalCount}-spørgsmåls-stikprøve`,
+  mockCtaUnlimited: (verb, fullQuestionCount) => `${verb} ${fullQuestionCount}-spørgsmåls-simulatoren`,
   mockCtaAttempts: (verb, fullQuestionCount, remaining) =>
-    `${verb} den ${fullQuestionCount}-Fragen-Simulator · ${remaining} Versuch${remaining === 1 ? "" : "e"} übrig`,
-  mockPathConfirm: "Ergebnis bestätigen",
-  mockPathFull: "Zeitgesteuerter Simulator",
-  studyPathPack: "Anki- + PDF-Paket",
-  studyPathFix: "Schwache Themen üben",
-  studyPathNext: "Weiter lernen",
-  samplePhraseFree: (totalCount) => `dem ${totalCount}-Fragen-Diagnose-Test`,
-  samplePhraseFull: "diesem Simulator",
-  resultEyebrowFree: "Ergebnis der kostenlosen Diagnose",
-  resultEyebrowFull: "Simulator-Ergebnis",
+    `${verb} ${fullQuestionCount}-spørgsmåls-simulatoren · ${remaining} forsøg tilbage`,
+  mockPathConfirm: "Bekræft score",
+  mockPathFull: "Tidsbegrænset simulator",
+  studyPathPack: "Anki- + PDF-pakke",
+  studyPathFix: "Øv svage emner",
+  studyPathNext: "Fortsæt studiet",
+  samplePhraseFree: (totalCount) => `${totalCount}-spørgsmåls-diagnosen`,
+  samplePhraseFull: "denne simulator",
+  resultEyebrowFree: "Resultat af gratis diagnose",
+  resultEyebrowFull: "Simulatorresultat",
   bankCarouselLead:
-    "Üben Sie schwache Themen in der Fragenbank und schalten Sie unbegrenzte Simulatoren und das Deck mit Exam Pass frei.",
-  continueBank: "Fragenbank fortsetzen",
-  previewBank: "Als Karteikarten lernen (kostenlose Vorschau)",
-  seeDeckDetails: "Deck-Inhalt ansehen",
-  startingMock: "Start…",
-  verdictAtOrAbove: (threshold) => `Auf oder über Ziel ${threshold} %`,
-  verdictBelow: (threshold) => `Unter Ziel ${threshold} %`,
-  freeDiagnosticEyebrow: "Kostenlose Diagnose · Kurzüberblick",
+    "Øv svage emner i spørgsmålsbanken, og lås op for ubegrænsede simulatorer og deck med Exam Pass.",
+  continueBank: "Fortsæt spørgsmålsbank",
+  previewBank: "Studer som flashcards (gratis forhåndsvisning)",
+  seeDeckDetails: "Se deck-indhold",
+  startingMock: "Starter…",
+  verdictAtOrAbove: (threshold) => `På eller over mål ${threshold} %`,
+  verdictBelow: (threshold) => `Under mål ${threshold} %`,
+  freeDiagnosticEyebrow: "Gratis diagnose · hurtigt overblik",
   examReportEyebrow: (mode) =>
-    `${mode === "learn" ? "Lernbericht" : "Prüfungsbericht"} · Vorbereitungsurteil`,
+    `${mode === "learn" ? "Lærerapport" : "Eksamensrapport"} · beredskabsdom`,
   scoreSummary: (correct, total, score, threshold) =>
-    `${correct}/${total} richtig · ${score} % · Ziel ${threshold} %`,
-  topicScoresHeading: "Themen-Ergebnisse",
-  topicTableTopic: "Thema",
-  topicTableQuestions: "Fragen",
-  topicTableAccuracy: "Genauigkeit",
+    `${correct}/${total} rigtige · ${score} % · mål ${threshold} %`,
+  topicScoresHeading: "Emnescorer",
+  topicTableTopic: "Emne",
+  topicTableQuestions: "Spørgsmål",
+  topicTableAccuracy: "Præcision",
   topicTableStatus: "Status",
-  repairPlanHeading: "Nachholplan",
-  repairPriority: (n) => `Priorität ${n}`,
-  repairScoreLine: (score, target, action) => `${score} % vs Ziel ${target} % · ${action}`,
+  repairPlanHeading: "Genopretningsplan",
+  repairPriority: (n) => `Prioritet ${n}`,
+  repairScoreLine: (score, target, action) => `${score} % vs mål ${target} % · ${action}`,
   repairPlanFooterBefore:
-    "Zuerst die größte Lücke: schwache Themen oben mit der verknüpften Vorbereitung ",
-  repairPlanFooterAfter: " wiederholen, dann diesen Simulator in 3–7 Tagen erneut machen.",
+    "Start med det største hul: gentag svage emner ovenfor med den tilknyttede forberedelse ",
+  repairPlanFooterAfter: ", gentag derefter denne simulator om 3–7 dage.",
   pacingHeading: "Tempo",
   pacingSummaryLine: (averageSeconds, recommendedSeconds, status) => {
     const labels: Record<MockPacingAnalysis["pacingStatus"], string> = {
-      ahead: "voraus",
-      on_pace: "im Tempo",
-      behind: "zurück",
-      very_slow: "zu langsam",
+      ahead: "foran",
+      on_pace: "i tempo",
+      behind: "bagud",
+      very_slow: "for langsomt",
     };
-    return `Durchschnitt ${averageSeconds} s pro Frage, empfohlen ${recommendedSeconds} s · Status: ${labels[status]}`;
+    return `Gennemsnit ${averageSeconds} s pr. spørgsmål, anbefalet ${recommendedSeconds} s · status: ${labels[status]}`;
   },
   pacingDetailNote: (status) => {
     const notes: Record<MockPacingAnalysis["pacingStatus"], string> = {
       ahead:
-        "Sie waren schneller als das empfohlene Tempo. Hilfreich am Prüfungstag, wenn schwierige Fragen nicht zu kurz kommen.",
-      on_pace: "Ihr Tempo liegt nahe am empfohlenen Prüfungstempo.",
+        "Du var hurtigere end det anbefalede tempo. Nyttigt på eksamensdagen, hvis svære spørgsmål ikke skæres væk.",
+      on_pace: "Dit tempo er tæt på det anbefalede eksamenstempo.",
       behind:
-        "Sie waren etwas langsamer als empfohlen. Üben Sie mit Zeitlimit, um Prüfungsreserve zu haben.",
+        "Du var lidt langsommere end anbefalet. Øv med tidsgrænse for at have tid til at tjekke til sidst.",
       very_slow:
-        "Ihr Tempo lag deutlich unter der offiziellen Zeit. Offene Fragen begrenzen die Punktzahl auch bei gutem Wissen.",
+        "Dit tempo var markant under den officielle tid. Ubesvarede spørgsmål begrænser scoren, selv med god viden.",
     };
     return notes[status];
   },
-  sessionModeHeading: "Sitzungsmodus",
+  sessionModeHeading: "Sessionsmodus",
   sessionModeLearnBody:
-    "Der Lernmodus war ohne Zeitlimit mit sofortigem Feedback nach jeder Antwort. Prüfungstempo wird für diesen Versuch nicht bewertet — nutzen Sie den Prüfungsmodus für eine zeitgesteuerte Diagnose.",
+    "Læringsmodus var uden tidsgrænse med øjeblikkelig feedback efter hvert svar. Eksamenstempo scoredes ikke i dette forsøg — brug eksamensmodus til tidsbegrænset diagnose.",
   resultsFooterDisclaimer:
-    "Dies ist eine unabhängige Vorbereitungsdiagnose von UniPrep2Go. Kein offizielles Prüfungsmaterial — keine Zertifizierung und keine Garantie für Bestehen.",
-  strikethroughWasLabel: "Vorher ",
+    "Dette er en uafhængig beredskabsdiagnose fra UniPrep2Go. Ikke officielt eksamensmateriale — ingen certificering eller garanti for at bestå.",
+  strikethroughWasLabel: "Før ",
   repairCheckoutWithTopics: (topicsShort, priceSuffix) =>
-    `${topicsShort} üben${priceSuffix}`,
+    `Øv ${topicsShort}${priceSuffix}`,
   repairCheckoutBeforeRetake: (priceSuffix) =>
-    `Schwache Themen vor dem Wiederholen üben${priceSuffix}`,
-  questionReviewHeading: "Fragenüberprüfung",
-  handoffCloseGaps: (deckShortName) => `Schließen Sie Lücken mit ${deckShortName}`,
-  handoffKeepMomentum: (deckShortName) => `Momentum halten mit ${deckShortName}`,
+    `Øv svage emner før gentagelse${priceSuffix}`,
+  questionReviewHeading: "Gennemgang af spørgsmål",
+  handoffCloseGaps: (deckShortName) => `Luk huller med ${deckShortName}`,
+  handoffKeepMomentum: (deckShortName) => `Hold momentum med ${deckShortName}`,
   handoffGapsBody:
-    "Ihr Ergebnis zeigt Lücken, die dieser Bericht allein nicht schließt. Tägliches gezieltes Üben zu denselben Themen — dann diesen Simulator in 3–7 Tagen wiederholen.",
+    "Din score viser huller, som denne rapport ikke lukker alene. Daglig målrettet repetition af de samme emner — gentag derefter denne simulator om 3–7 dage.",
   handoffMomentumBody:
-    "Ohne Wiederholung verblasst ein gutes Ergebnis in wenigen Tagen. Tägliches spaced recall zu verpassten Themen hält die Punktzahl am Prüfungstag.",
-  handoffFixWeakDeck: "Schwache Themen vor dem Wiederholen üben",
-  handoffOpenDeck: "Verknüpftes Vorbereitungs-Deck öffnen",
-  handoffViewWeakTopics: "Schwache Themen im Deck ansehen",
-  handoffViewDeck: "Deck-Details",
-  handoffRetake: "Diesen Simulator wiederholen",
+    "Uden repetition falmer en god score på få dage. Hold daglig spaced recall på missede emner frem til eksamensdagen.",
+  handoffFixWeakDeck: "Øv svage emner før gentagelse",
+  handoffOpenDeck: "Åbn tilknyttet forberedelsesdeck",
+  handoffViewWeakTopics: "Se svage emner i deck",
+  handoffViewDeck: "Deck-detaljer",
+  handoffRetake: "Gentag denne simulator",
   handoffRecommend: (weakLabel, deckShortName) =>
-    `Empfohlener nächster Schritt: ${weakLabel ?? "Ihre schwächsten Themen"} mit ${deckShortName} üben, dann in 3–7 Tagen wiederholen.`,
-  fullStudySystemEyebrow: "Volles Lernsystem",
+    `Anbefalet næste trin: arbejd med ${weakLabel ?? "dine svageste emner"} via ${deckShortName}, gentag om 3–7 dage.`,
+  fullStudySystemEyebrow: "Fuld studiesystem",
   freeDoneShort: (fullQuestionCount) =>
-    `Kostenlose Diagnose abgeschlossen. ${fullQuestionCount}-Fragen-Simulator und unbegrenzte Wiederholungen: Exam Pass ${EXAM_PASS_PRICE_USD} $ lebenslang.`,
-  freeDoneFull: `Kostenloser Simulator abgeschlossen. Unbegrenzte Wiederholungen für diese Prüfung: Exam Pass ${EXAM_PASS_PRICE_USD} $ lebenslang.`,
+    `Gratis diagnose fuldført. ${fullQuestionCount}-spørgsmåls-simulator og ubegrænsede gentagelser: Exam Pass ${EXAM_PASS_PRICE_USD} $ livstid.`,
+  freeDoneFull: `Gratis simulator fuldført. Ubegrænsede gentagelser for denne eksamen: Exam Pass ${EXAM_PASS_PRICE_USD} $ livstid.`,
   freeFinishedShort: (freeCount, fullQuestionCount, examPassOffer) =>
-    `Kostenlose ${freeCount}-Fragen-Stichprobe abgeschlossen. Exam Pass schaltet den ${fullQuestionCount}-Fragen-Simulator, Vorbereitungsscore und alle Fehlererklärungen frei: ${examPassOffer}. Die kostenlose Stichprobe können Sie jederzeit wiederholen.`,
+    `Gratis ${freeCount}-spørgsmåls-stikprøve fuldført. Exam Pass låser op for ${fullQuestionCount}-spørgsmåls-simulatoren, beredskabsscore og alle fejl-forklaringer: ${examPassOffer}. Du kan altid gentage den gratis stikprøve.`,
   freeFinishedFull: (examPassOffer) =>
-    `Kostenlose Fragen abgeschlossen. Exam Pass schaltet Vorbereitungsscore und alle Erklärungen frei: ${examPassOffer}.`,
-  topicStatusStrong: "Stark",
-  topicStatusOnTrack: "Im Zielbereich",
-  topicStatusWeak: "Schwach",
-  topicStatusCritical: "Kritisch",
-  reviewCorrectTag: "Richtig",
-  reviewIncorrectTag: "Falsch",
-  reviewNoAnswer: "Keine Antwort",
-  reviewCorrectAnswerLabel: "Richtige Antwort:",
-  reviewYourAnswerLabel: "Ihre Antwort:",
+    `Gratis spørgsmål fuldført. Exam Pass låser op for beredskabsscore og alle forklaringer: ${examPassOffer}.`,
+  topicStatusStrong: "Stærk",
+  topicStatusOnTrack: "På sporet",
+  topicStatusWeak: "Svag",
+  topicStatusCritical: "Kritisk",
+  reviewCorrectTag: "Korrekt",
+  reviewIncorrectTag: "Forkert",
+  reviewNoAnswer: "Intet svar",
+  reviewCorrectAnswerLabel: "Korrekt svar:",
+  reviewYourAnswerLabel: "Dit svar:",
 };

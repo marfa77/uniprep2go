@@ -5,156 +5,156 @@ import type { MockPacingAnalysis } from "../types";
 
 export const FI: MockResultCopy = {
   diagnosticTopicLabels: {
-    too_few: "Zu wenige Fragen für eine Einschätzung",
-    needs_work: "Nacharbeit nötig",
-    borderline: "Grenzbereich",
-    on_track: "Im Zielbereich",
+    too_few: "Liian vähän kysymyksiä arviointiin",
+    needs_work: "Tarvitsee harjoittelua",
+    borderline: "Rajalla",
+    on_track: "Tavoitteessa",
   },
   diagnosticSampleNote: (topics, totalCount, fullQuestionCount) => {
     const sizes = topics.map((topic) => topic.total).filter((total) => total > 0);
     const min = sizes.length > 0 ? Math.min(...sizes) : 0;
     const max = sizes.length > 0 ? Math.max(...sizes) : 0;
     const perTopic =
-      min === max ? `${min} pro Thema` : `${min}–${max} pro Thema`;
-    return `Basierend auf ${totalCount} Fragen (${perTopic}) — kurzer Überblick, kein Urteil. Machen Sie den vollständigen ${fullQuestionCount}-Fragen-Simulator für verlässliche Themenergebnisse.`;
+      min === max ? `${min} / aihe` : `${min}–${max} / aihe`;
+    return `${totalCount} kysymyksen perusteella (${perTopic}) — nopea silmäys, ei tuomiota. Tee täysi ${fullQuestionCount} kysymyksen simulaattori luotettavia aihekohtaisia tuloksia varten.`;
   },
   gapLineNone: (fullQuestionCount) =>
-    `Kein Thema lag in dieser Stichprobe unter dem Ziel — prüfen Sie es im vollständigen ${fullQuestionCount}-Fragen-Simulator.`,
+    `Yksikään aihe ei jäänyt tavoitteen alle tässä otoksessa — varmista täydessä ${fullQuestionCount} kysymyksen simulaattorissa.`,
   gapLineSome: (gaps) =>
-    `Ihre größte Lücke${gaps.length === 1 ? "" : "n"}: ${gaps.join(", ")}.`,
+    `${gaps.length === 1 ? "Suurin puute" : "Suurimmat puutteet"}: ${gaps.join(", ")}.`,
   headlinePassFree: (score, threshold, totalCount) =>
-    `Sie haben ${score} % — auf oder über dem Ziel ${threshold} % im ${totalCount}-Fragen-Diagnose-Test.`,
-  headlinePassFull: (score) => `Sie haben ${score} % — BESTANDEN in diesem Simulator.`,
+    `Sait ${score} % — tavoitteessa ${threshold} % tai sen yläpuolella ${totalCount} kysymyksen diagnostiikassa.`,
+  headlinePassFull: (score) => `Sait ${score} % — LÄPÄISY tässä simulaattorissa.`,
   headlineBorderline: (score, totalCount, isFree) =>
-    `Sie haben ${score} % — Grenzbereich bei ${isFree ? `dem ${totalCount}-Fragen-Diagnose-Test` : "diesem Simulator"}, noch nicht sicher.`,
+    `Sait ${score} % — rajalla ${isFree ? `${totalCount} kysymyksen diagnostiikassa` : "tässä simulaattorissa"}, ei vielä varmasti.`,
   headlineFail: (score, threshold) =>
-    `Sie haben ${score} % — unter dem Vorbereitungsziel ${threshold} %.`,
+    `Sait ${score} % — valmistautumistavoitteen ${threshold} % alapuolella.`,
   realityPassFree: (totalCount, official) =>
-    `Aber ${totalCount} Fragen sind eine Stichprobe, nicht die Prüfung. ${official}`,
-  realityPassFull: (official) => `Aber Bestehen im Übungstest ist nicht die Prüfung. ${official}`,
-  realityFail: (official) => `${official} Schließen Sie diese Lücken, bevor Sie anmelden oder antreten.`,
+    `Mutta ${totalCount} kysymystä on otos, ei koe. ${official}`,
+  realityPassFull: (official) => `Mutta läpäisy harjoituksessa ei ole koe. ${official}`,
+  realityFail: (official) => `${official} Sulje nämä aukot ennen ilmoittautumista tai koetta.`,
   officialPassLine: (examName, passingScore, questionCount) =>
-    `Offizielle Bestehensgrenze ${examName}: ${passingScore}${questionCount ? ` bei ${questionCount} Fragen` : ""}.`,
+    `Virallinen läpäisyraja ${examName}: ${passingScore}${questionCount ? ` ${questionCount} kysymyksellä` : ""}.`,
   officialFallback: (examBody) =>
-    `Die echte Grenze legt ${examBody.replace(/\.+$/, "")} fest, nicht dieses Übungsziel.`,
+    `Todellisen rajan määrittää ${examBody.replace(/\.+$/, "")}, ei tämä harjoitustavoite.`,
   closePackPass: (fullQuestionCount, packName, packPrice, packSavings) =>
-    `Zwei klare Schritte: im ${fullQuestionCount}-Fragen-Simulator bestätigen und Themen mit ${packName}${packPrice}${packSavings} festigen.`,
+    `Kaksi selkeää askelta: varmista ${fullQuestionCount} kysymyksen simulaattorissa ja vahvista aiheet paketilla ${packName}${packPrice}${packSavings}.`,
   closePackFail: (fullQuestionCount, packName, packPrice, packSavings) =>
-    `Zwei klare Schritte: Lücken mit ${packName}${packPrice}${packSavings} üben, dann im ${fullQuestionCount}-Fragen-Simulator bestätigen.`,
+    `Kaksi selkeää askelta: harjoittele aukot paketilla ${packName}${packPrice}${packSavings}, varmista sitten ${fullQuestionCount} kysymyksen simulaattorissa.`,
   closeExamPassPass: (fullQuestionCount) =>
-    `Nächster Schritt: Exam Pass umfasst den vollständigen Simulator, Karten auf der Website und das Anki-Deck — bestätigen Sie im ${fullQuestionCount}-Fragen-Simulator.`,
+    `Seuraava askel: Exam Pass sisältää täyden simulaattorin, kortit sivustolla ja Anki-pakan — varmista ${fullQuestionCount} kysymyksen simulaattorissa.`,
   closeExamPassFail: (fullQuestionCount) =>
-    `Nächster Schritt: Exam Pass — Lücken mit Website-Karten und Deck üben, dann im ${fullQuestionCount}-Fragen-Simulator bestätigen.`,
+    `Seuraava askel: Exam Pass — harjoittele aukot sivuston korteilla ja pakalla, varmista sitten ${fullQuestionCount} kysymyksen simulaattorissa.`,
   closeDeckPass: (fullQuestionCount, cards, price) =>
-    `Nächster Schritt: halten Sie diese Themen mit ${cards}${price} frisch für den Prüfungstag — und bestätigen Sie im ${fullQuestionCount}-Fragen-Simulator.`,
+    `Seuraava askel: pidä nämä aiheet tuoreina pakalla ${cards}${price} koepäivään asti — ja varmista ${fullQuestionCount} kysymyksen simulaattorissa.`,
   closeDeckFail: (fullQuestionCount, cards, price) =>
-    `Nächster Schritt: üben Sie genau diese Themen mit ${cards}${price}, dann bestätigen Sie im ${fullQuestionCount}-Fragen-Simulator.`,
+    `Seuraava askel: harjoittele nämä aiheet pakalla ${cards}${price}, varmista sitten ${fullQuestionCount} kysymyksen simulaattorissa.`,
   closeNoDeck: (fullQuestionCount) =>
-    `Nächster Schritt: wiederholen Sie den ${fullQuestionCount}-Fragen-Simulator nach gezielter Wiederholung dieser Themen.`,
-  deckCtaPass: (cards, price) => `Festigen: ${cards}${price}`,
-  deckCtaFail: (cards, price) => `Schwache Themen üben: ${cards}${price}`,
+    `Seuraava askel: toista ${fullQuestionCount} kysymyksen simulaattori kohdennetun kertauksen jälkeen näistä aiheista.`,
+  deckCtaPass: (cards, price) => `Vahvista: ${cards}${price}`,
+  deckCtaFail: (cards, price) => `Harjoittele heikkoja aiheita: ${cards}${price}`,
   deckOfferNote: (percentOff) =>
-    `${percentOff} % Rabatt werden automatisch beim Bezahlen angewendet — Einmalzahlung, kein Abo.`,
-  mockCtaRetake: (fullQuestionCount) => `Den ${fullQuestionCount}-Fragen-Simulator wiederholen`,
+    `${percentOff} % alennus käytössä automaattisesti maksussa — kertamaksu, ei tilausta.`,
+  mockCtaRetake: (fullQuestionCount) => `Toista ${fullQuestionCount} kysymyksen simulaattori`,
   mockCtaRetakeFreeSample: (totalCount) =>
-    `Die kostenlose ${totalCount}-Fragen-Stichprobe wiederholen`,
-  mockCtaUnlimited: (verb, fullQuestionCount) => `${verb} den ${fullQuestionCount}-Fragen-Simulator`,
+    `Toista ilmainen ${totalCount} kysymyksen otos`,
+  mockCtaUnlimited: (verb, fullQuestionCount) => `${verb} ${fullQuestionCount} kysymyksen simulaattori`,
   mockCtaAttempts: (verb, fullQuestionCount, remaining) =>
-    `${verb} den ${fullQuestionCount}-Fragen-Simulator · ${remaining} Versuch${remaining === 1 ? "" : "e"} übrig`,
-  mockPathConfirm: "Ergebnis bestätigen",
-  mockPathFull: "Zeitgesteuerter Simulator",
-  studyPathPack: "Anki- + PDF-Paket",
-  studyPathFix: "Schwache Themen üben",
-  studyPathNext: "Weiter lernen",
-  samplePhraseFree: (totalCount) => `dem ${totalCount}-Fragen-Diagnose-Test`,
-  samplePhraseFull: "diesem Simulator",
-  resultEyebrowFree: "Ergebnis der kostenlosen Diagnose",
-  resultEyebrowFull: "Simulator-Ergebnis",
+    `${verb} ${fullQuestionCount} kysymyksen simulaattori · ${remaining} yritystä jäljellä`,
+  mockPathConfirm: "Vahvista tulos",
+  mockPathFull: "Ajastettu simulaattori",
+  studyPathPack: "Anki- + PDF-paketti",
+  studyPathFix: "Harjoittele heikkoja aiheita",
+  studyPathNext: "Jatka opiskelua",
+  samplePhraseFree: (totalCount) => `${totalCount} kysymyksen diagnostiikassa`,
+  samplePhraseFull: "tässä simulaattorissa",
+  resultEyebrowFree: "Ilmaisen diagnostiikan tulos",
+  resultEyebrowFull: "Simulaattorin tulos",
   bankCarouselLead:
-    "Üben Sie schwache Themen in der Fragenbank und schalten Sie unbegrenzte Simulatoren und das Deck mit Exam Pass frei.",
-  continueBank: "Fragenbank fortsetzen",
-  previewBank: "Als Karteikarten lernen (kostenlose Vorschau)",
-  seeDeckDetails: "Deck-Inhalt ansehen",
-  startingMock: "Start…",
-  verdictAtOrAbove: (threshold) => `Auf oder über Ziel ${threshold} %`,
-  verdictBelow: (threshold) => `Unter Ziel ${threshold} %`,
-  freeDiagnosticEyebrow: "Kostenlose Diagnose · Kurzüberblick",
+    "Harjoittele heikkoja aiheita kysymyspankissa ja avaa rajattomat simulaattorit ja pakka Exam Passilla.",
+  continueBank: "Jatka kysymyspankkia",
+  previewBank: "Opiskele flashcardeina (ilmainen esikatselu)",
+  seeDeckDetails: "Näytä pakka",
+  startingMock: "Käynnistetään…",
+  verdictAtOrAbove: (threshold) => `Tavoitteessa ${threshold} % tai yläpuolella`,
+  verdictBelow: (threshold) => `Tavoitteen ${threshold} % alapuolella`,
+  freeDiagnosticEyebrow: "Ilmainen diagnostiikka · nopea silmäys",
   examReportEyebrow: (mode) =>
-    `${mode === "learn" ? "Lernbericht" : "Prüfungsbericht"} · Vorbereitungsurteil`,
+    `${mode === "learn" ? "Oppimisraportti" : "Koeraportti"} · valmiustuomio`,
   scoreSummary: (correct, total, score, threshold) =>
-    `${correct}/${total} richtig · ${score} % · Ziel ${threshold} %`,
-  topicScoresHeading: "Themen-Ergebnisse",
-  topicTableTopic: "Thema",
-  topicTableQuestions: "Fragen",
-  topicTableAccuracy: "Genauigkeit",
-  topicTableStatus: "Status",
-  repairPlanHeading: "Nachholplan",
-  repairPriority: (n) => `Priorität ${n}`,
-  repairScoreLine: (score, target, action) => `${score} % vs Ziel ${target} % · ${action}`,
+    `${correct}/${total} oikein · ${score} % · tavoite ${threshold} %`,
+  topicScoresHeading: "Tulokset aiheittain",
+  topicTableTopic: "Aihe",
+  topicTableQuestions: "Kysymykset",
+  topicTableAccuracy: "Tarkkuus",
+  topicTableStatus: "Tila",
+  repairPlanHeading: "Korjaussuunnitelma",
+  repairPriority: (n) => `Prioriteetti ${n}`,
+  repairScoreLine: (score, target, action) => `${score} % vs tavoite ${target} % · ${action}`,
   repairPlanFooterBefore:
-    "Zuerst die größte Lücke: schwache Themen oben mit der verknüpften Vorbereitung ",
-  repairPlanFooterAfter: " wiederholen, dann diesen Simulator in 3–7 Tagen erneut machen.",
-  pacingHeading: "Tempo",
+    "Aloita suurimmasta aukosta: kertaa heikot aiheet yllä linkitetyn valmistautumisen kanssa ",
+  repairPlanFooterAfter: ", toista sitten tämä simulaattori 3–7 päivän kuluttua.",
+  pacingHeading: "Tahti",
   pacingSummaryLine: (averageSeconds, recommendedSeconds, status) => {
     const labels: Record<MockPacingAnalysis["pacingStatus"], string> = {
-      ahead: "voraus",
-      on_pace: "im Tempo",
-      behind: "zurück",
-      very_slow: "zu langsam",
+      ahead: "edellä",
+      on_pace: "tahdissa",
+      behind: "jäljessä",
+      very_slow: "liian hidas",
     };
-    return `Durchschnitt ${averageSeconds} s pro Frage, empfohlen ${recommendedSeconds} s · Status: ${labels[status]}`;
+    return `Keskimäärin ${averageSeconds} s / kysymys, suositus ${recommendedSeconds} s · tila: ${labels[status]}`;
   },
   pacingDetailNote: (status) => {
     const notes: Record<MockPacingAnalysis["pacingStatus"], string> = {
       ahead:
-        "Sie waren schneller als das empfohlene Tempo. Hilfreich am Prüfungstag, wenn schwierige Fragen nicht zu kurz kommen.",
-      on_pace: "Ihr Tempo liegt nahe am empfohlenen Prüfungstempo.",
+        "Olit nopeampi kuin suositeltu tahti. Hyödyllistä koepäivänä, jos et ohita vaikeita kysymyksiä.",
+      on_pace: "Tahtisi on lähellä suositeltua koetahtia.",
       behind:
-        "Sie waren etwas langsamer als empfohlen. Üben Sie mit Zeitlimit, um Prüfungsreserve zu haben.",
+        "Olit hieman hitaampi kuin suositus. Harjoittele aikarajalla, jotta jää aikaa tarkistukseen.",
       very_slow:
-        "Ihr Tempo lag deutlich unter der offiziellen Zeit. Offene Fragen begrenzen die Punktzahl auch bei gutem Wissen.",
+        "Tahtisi oli selvästi virallista aikaa alhaisempi. Vastaamattomat kysymykset rajoittavat tulosta hyvästä tiedosta huolimatta.",
     };
     return notes[status];
   },
-  sessionModeHeading: "Sitzungsmodus",
+  sessionModeHeading: "Istuntotila",
   sessionModeLearnBody:
-    "Der Lernmodus war ohne Zeitlimit mit sofortigem Feedback nach jeder Antwort. Prüfungstempo wird für diesen Versuch nicht bewertet — nutzen Sie den Prüfungsmodus für eine zeitgesteuerte Diagnose.",
+    "Oppimistilassa ei ollut aikarajaa ja palaute tuli heti jokaisen vastauksen jälkeen. Koetahtia ei arvioida tässä yrityksessä — käytä koetilaa ajastettuun diagnostiikkaan.",
   resultsFooterDisclaimer:
-    "Dies ist eine unabhängige Vorbereitungsdiagnose von UniPrep2Go. Kein offizielles Prüfungsmaterial — keine Zertifizierung und keine Garantie für Bestehen.",
-  strikethroughWasLabel: "Vorher ",
+    "Tämä on UniPrep2Gon riippumaton valmiusdiagnostiikka. Ei virallista koemateriaalia — ei sertifiointia eikä takuuta kokeen läpäisystä.",
+  strikethroughWasLabel: "Ennen ",
   repairCheckoutWithTopics: (topicsShort, priceSuffix) =>
-    `${topicsShort} üben${priceSuffix}`,
+    `Harjoittele ${topicsShort}${priceSuffix}`,
   repairCheckoutBeforeRetake: (priceSuffix) =>
-    `Schwache Themen vor dem Wiederholen üben${priceSuffix}`,
-  questionReviewHeading: "Fragenüberprüfung",
-  handoffCloseGaps: (deckShortName) => `Schließen Sie Lücken mit ${deckShortName}`,
-  handoffKeepMomentum: (deckShortName) => `Momentum halten mit ${deckShortName}`,
+    `Harjoittele heikot aiheet ennen uusintaa${priceSuffix}`,
+  questionReviewHeading: "Kysymysten läpikäynti",
+  handoffCloseGaps: (deckShortName) => `Sulje aukot pakalla ${deckShortName}`,
+  handoffKeepMomentum: (deckShortName) => `Pidä vauhti pakalla ${deckShortName}`,
   handoffGapsBody:
-    "Ihr Ergebnis zeigt Lücken, die dieser Bericht allein nicht schließt. Tägliches gezieltes Üben zu denselben Themen — dann diesen Simulator in 3–7 Tagen wiederholen.",
+    "Tuloksesi näyttää aukkoja, joita tämä raportti ei yksin sulje. Päivittäinen kohdennettu kertaus samoista aiheista — toista sitten tämä simulaattori 3–7 päivän kuluttua.",
   handoffMomentumBody:
-    "Ohne Wiederholung verblasst ein gutes Ergebnis in wenigen Tagen. Tägliches spaced recall zu verpassten Themen hält die Punktzahl am Prüfungstag.",
-  handoffFixWeakDeck: "Schwache Themen vor dem Wiederholen üben",
-  handoffOpenDeck: "Verknüpftes Vorbereitungs-Deck öffnen",
-  handoffViewWeakTopics: "Schwache Themen im Deck ansehen",
-  handoffViewDeck: "Deck-Details",
-  handoffRetake: "Diesen Simulator wiederholen",
+    "Ilman kertausta hyvä tulos haalistuu muutamassa päivässä. Ylläpidä päivittäistä spaced recallia menneistä aiheista koepäivään asti.",
+  handoffFixWeakDeck: "Harjoittele heikot aiheet ennen uusintaa",
+  handoffOpenDeck: "Avaa linkitetty valmistautumispakka",
+  handoffViewWeakTopics: "Näytä heikot aiheet pakassa",
+  handoffViewDeck: "Pakka",
+  handoffRetake: "Toista tämä simulaattori",
   handoffRecommend: (weakLabel, deckShortName) =>
-    `Empfohlener nächster Schritt: ${weakLabel ?? "Ihre schwächsten Themen"} mit ${deckShortName} üben, dann in 3–7 Tagen wiederholen.`,
-  fullStudySystemEyebrow: "Volles Lernsystem",
+    `Suositeltu seuraava askel: harjoittele ${weakLabel ?? "heikoimpia aiheitasi"} pakalla ${deckShortName}, toista 3–7 päivän kuluttua.`,
+  fullStudySystemEyebrow: "Koko opiskelujärjestelmä",
   freeDoneShort: (fullQuestionCount) =>
-    `Kostenlose Diagnose abgeschlossen. ${fullQuestionCount}-Fragen-Simulator und unbegrenzte Wiederholungen: Exam Pass ${EXAM_PASS_PRICE_USD} $ lebenslang.`,
-  freeDoneFull: `Kostenloser Simulator abgeschlossen. Unbegrenzte Wiederholungen für diese Prüfung: Exam Pass ${EXAM_PASS_PRICE_USD} $ lebenslang.`,
+    `Ilmainen diagnostiikka valmis. ${fullQuestionCount} kysymyksen simulaattori ja rajattomat uusinnat: Exam Pass ${EXAM_PASS_PRICE_USD} $ ikuisesti.`,
+  freeDoneFull: `Ilmainen simulaattori valmis. Rajattomat uusinnat tähän kokeeseen: Exam Pass ${EXAM_PASS_PRICE_USD} $ ikuisesti.`,
   freeFinishedShort: (freeCount, fullQuestionCount, examPassOffer) =>
-    `Kostenlose ${freeCount}-Fragen-Stichprobe abgeschlossen. Exam Pass schaltet den ${fullQuestionCount}-Fragen-Simulator, Vorbereitungsscore und alle Fehlererklärungen frei: ${examPassOffer}. Die kostenlose Stichprobe können Sie jederzeit wiederholen.`,
+    `Ilmainen ${freeCount} kysymyksen otos valmis. Exam Pass avaa ${fullQuestionCount} kysymyksen simulaattorin, valmiuspisteen ja kaikki virheiden selitykset: ${examPassOffer}. Voit aina toistaa ilmaisen otoksen.`,
   freeFinishedFull: (examPassOffer) =>
-    `Kostenlose Fragen abgeschlossen. Exam Pass schaltet Vorbereitungsscore und alle Erklärungen frei: ${examPassOffer}.`,
-  topicStatusStrong: "Stark",
-  topicStatusOnTrack: "Im Zielbereich",
-  topicStatusWeak: "Schwach",
-  topicStatusCritical: "Kritisch",
-  reviewCorrectTag: "Richtig",
-  reviewIncorrectTag: "Falsch",
-  reviewNoAnswer: "Keine Antwort",
-  reviewCorrectAnswerLabel: "Richtige Antwort:",
-  reviewYourAnswerLabel: "Ihre Antwort:",
+    `Ilmaiset kysymykset valmiit. Exam Pass avaa valmiuspisteen ja kaikki selitykset: ${examPassOffer}.`,
+  topicStatusStrong: "Vahva",
+  topicStatusOnTrack: "Tavoitteessa",
+  topicStatusWeak: "Heikko",
+  topicStatusCritical: "Kriittinen",
+  reviewCorrectTag: "Oikein",
+  reviewIncorrectTag: "Väärin",
+  reviewNoAnswer: "Ei vastausta",
+  reviewCorrectAnswerLabel: "Oikea vastaus:",
+  reviewYourAnswerLabel: "Vastauksesi:",
 };
