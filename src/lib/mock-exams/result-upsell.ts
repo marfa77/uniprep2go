@@ -1,8 +1,8 @@
 import type { ExamFactsFields } from "../exam-facts";
 import { isUnlimitedMockPassBalance } from "./mock-pass-buyer";
-import { mockPassCheckoutButtonLabel } from "./checkout-cta-labels";
-import { EXAM_PASS_OFFER } from "./exam-pass-buyer";
-import type { MockReport } from "./types";
+import { examPassCheckoutLabelForLocale, getMockResultCopy } from "./mock-result-copy";
+import type { MockRunnerUiLocale } from "./runner-ui-locale";
+import type { MockReport, MockTopicResult } from "./types";
 
 /** Official pass line shown on the result screen; only concrete published thresholds qualify. */
 export type OfficialPassLine = {
@@ -36,23 +36,17 @@ export function diagnosticTopicLabel(topic: { total: number; scorePercent: numbe
   return "on_track";
 }
 
-export const DIAGNOSTIC_TOPIC_LABEL_TEXT: Record<DiagnosticTopicLabel, string> = {
-  too_few: "Too few questions to judge",
-  needs_work: "Needs work",
-  borderline: "Borderline",
-  on_track: "On track",
-};
+/** @deprecated Import labels via getMockResultCopy(locale).diagnosticTopicLabels */
+export const DIAGNOSTIC_TOPIC_LABEL_TEXT: Record<DiagnosticTopicLabel, string> =
+  getMockResultCopy("en").diagnosticTopicLabels;
 
 export function diagnosticSampleNote(
   topics: Array<{ total: number }>,
   totalCount: number,
   fullQuestionCount: number,
+  locale: MockRunnerUiLocale = "en",
 ): string {
-  const sizes = topics.map((topic) => topic.total).filter((total) => total > 0);
-  const min = sizes.length > 0 ? Math.min(...sizes) : 0;
-  const max = sizes.length > 0 ? Math.max(...sizes) : 0;
-  const perTopic = min === max ? `${min} per topic` : `${min}–${max} per topic`;
-  return `Based on ${totalCount} questions (${perTopic}) — a quick read, not a verdict. Run the full ${fullQuestionCount}-question mock for a reliable topic score.`;
+  return getMockResultCopy(locale).diagnosticSampleNote(topics, totalCount, fullQuestionCount);
 }
 
 export type ResultUpsellInput = {
@@ -78,6 +72,7 @@ export type ResultUpsellInput = {
   /** Paid attempts left on this browser's Mock Pass (0 when none). */
   passRemaining: number;
   paywallEnabled: boolean;
+  locale?: MockRunnerUiLocale;
 };
 
 export type ResultUpsell = {
@@ -105,51 +100,89 @@ function isPassVerdict(verdict: MockReport["verdict"]) {
   return verdict === "PASS" || verdict === "READINESS PASS";
 }
 
-/** Same ranked list as the Repair plan, the Fix CTA and the deck `?topics=` link. */
-export function biggestGapLabels(repairPlan: ResultUpsellInput["report"]["repairPlan"]): string[] {
-  return repairPlan.filter((item) => item.scorePercent < item.targetPercent).map((item) => item.topicLabel);
+/** Free diagnostic: same thresholds as the topic table (needs_work / borderline). */
+export function isDiagnosticWeakTopic(topic: { total: number; scorePercent: number }): boolean {
+  const label = diagnosticTopicLabel(topic);
+  return label === "needs_work" || label === "borderline";
 }
 
-function gapLine(repairPlan: ResultUpsellInput["report"]["repairPlan"], fullQuestionCount: number) {
-  const gaps = biggestGapLabels(repairPlan);
-  if (gaps.length === 0) {
-    return `No topic fell below target on this sample — confirm it holds on the full ${fullQuestionCount}-question mock.`;
+export function diagnosticWeakTopicLabels(topicResults: MockTopicResult[]): string[] {
+  return topicResults
+    .filter(isDiagnosticWeakTopic)
+    .sort((left, right) => left.scorePercent - right.scorePercent)
+    .map((topic) => topic.label);
+}
+
+/** Same ranked list as the Repair plan, the Fix CTA and the deck `?topics=` link. */
+export function biggestGapLabels(
+  repairPlan: ResultUpsellInput["report"]["repairPlan"],
+  options?: { isFreeDiagnostic?: boolean; topicResults?: MockTopicResult[] },
+): string[] {
+  if (options?.isFreeDiagnostic && options.topicResults) {
+    return diagnosticWeakTopicLabels(options.topicResults);
   }
-  return `Your biggest gap${gaps.length === 1 ? "" : "s"}: ${gaps.join(", ")}.`;
+  return repairPlan
+    .filter((item) => item.scorePercent < item.targetPercent)
+    .map((item) => item.topicLabel);
+}
+
+function gapLine(
+  repairPlan: ResultUpsellInput["report"]["repairPlan"],
+  fullQuestionCount: number,
+  copy: ReturnType<typeof getMockResultCopy>,
+  isFreeDiagnostic: boolean,
+  topicResults: MockTopicResult[],
+) {
+  const gaps = biggestGapLabels(repairPlan, { isFreeDiagnostic, topicResults });
+  if (gaps.length === 0) {
+    return copy.gapLineNone(fullQuestionCount);
+  }
+  return copy.gapLineSome(gaps);
 }
 
 /** Result-screen copy: never reassuring, always points at the weak topics and the next paid step. */
 export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
   const { report, isFreeDiagnostic, fullQuestionCount, officialPass, deck, pack } = input;
+  const copy = getMockResultCopy(input.locale ?? "en");
   const pass = isPassVerdict(report.verdict);
-  const sample = isFreeDiagnostic ? `the ${report.totalCount}-question diagnostic` : "this mock";
   /** Pass Packs are not sold on the storefront; ignore legacy pack props from old callers. */
   const packLive = false;
   void pack;
 
   const headline = pass
     ? isFreeDiagnostic
-      ? `You scored ${report.scorePercent}% — at or above the ${report.passThresholdPercent}% target on ${sample}.`
-      : `You scored ${report.scorePercent}% — PASS on ${sample}.`
+      ? copy.headlinePassFree(report.scorePercent, report.passThresholdPercent, report.totalCount)
+      : copy.headlinePassFull(report.scorePercent)
     : report.verdict === "BORDERLINE RISK"
-      ? `You scored ${report.scorePercent}% — borderline on ${sample}, not yet safe.`
-      : `You scored ${report.scorePercent}% — below the ${report.passThresholdPercent}% readiness target.`;
+      ? copy.headlineBorderline(report.scorePercent, report.totalCount, isFreeDiagnostic)
+      : copy.headlineFail(report.scorePercent, report.passThresholdPercent);
 
   const official = officialPass
-    ? `Official ${officialPass.examName} pass mark: ${officialPass.passingScore}${
-        officialPass.questionCount ? ` on ${officialPass.questionCount} questions` : ""
-      }.`
-    : `The real cut score is set by ${input.examBody.replace(/\.+$/, "")}, not by this practice target.`;
+    ? copy.officialPassLine(
+        officialPass.examName,
+        officialPass.passingScore,
+        officialPass.questionCount,
+      )
+    : copy.officialFallback(input.examBody);
   const reality = pass
     ? isFreeDiagnostic
-      ? `But ${report.totalCount} questions are a sample, not your exam. ${official}`
-      : `But a practice pass is not the exam. ${official}`
-    : `${official} Close these gaps before you book or sit it.`;
+      ? copy.realityPassFree(report.totalCount, official)
+      : copy.realityPassFull(official)
+    : copy.realityFail(official);
 
-  const cards = deck?.cardCount ? `${deck.cardCount} spaced-repetition flashcards` : "the spaced-repetition flashcards";
+  const cards =
+    input.locale === "fr"
+      ? deck?.cardCount
+        ? `${deck.cardCount} cartes à répétition espacée`
+        : "les cartes à répétition espacée"
+      : deck?.cardCount
+        ? `${deck.cardCount} spaced-repetition flashcards`
+        : "the spaced-repetition flashcards";
   const discounted = Boolean(deck?.priceLabel && deck.fullPriceLabel && deck.percentOff);
   const price = deck?.priceLabel
-    ? ` for ${deck.priceLabel}${discounted ? ` (${deck.percentOff}% off after your diagnostic)` : ""}`
+    ? input.locale === "fr"
+      ? ` pour ${deck.priceLabel}${discounted ? ` (${deck.percentOff} % de réduction après votre diagnostic)` : ""}`
+      : ` for ${deck.priceLabel}${discounted ? ` (${deck.percentOff}% off after your diagnostic)` : ""}`
     : "";
   const packPrice = pack?.priceLabel ? ` for ${pack.priceLabel}` : "";
   const packSavings = pack?.savingsNote ? ` (${pack.savingsNote})` : "";
@@ -157,61 +190,97 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
   let close: string;
   if (packLive) {
     close = pass
-      ? `Two clean next steps: confirm on the full ${fullQuestionCount}-question mock, and lock the topics with the ${pack!.shortName}${packPrice}${packSavings}.`
-      : `Two clean next steps: drill the gaps with the ${pack!.shortName}${packPrice}${packSavings}, then confirm on the full ${fullQuestionCount}-question mock.`;
+      ? copy.closePackPass(fullQuestionCount, pack!.shortName, packPrice, packSavings)
+      : copy.closePackFail(fullQuestionCount, pack!.shortName, packPrice, packSavings);
   } else if (deck?.available && input.paywallEnabled) {
     close = pass
-      ? `Next step: ${EXAM_PASS_OFFER} covers the full mock, on-site flips, and the Anki deck — confirm on the full ${fullQuestionCount}-question mock.`
-      : `Next step: ${EXAM_PASS_OFFER} — drill gaps with on-site flips and the deck, then confirm on the full ${fullQuestionCount}-question mock.`;
+      ? copy.closeExamPassPass(fullQuestionCount)
+      : copy.closeExamPassFail(fullQuestionCount);
   } else if (deck?.available) {
     close = pass
-      ? `Next step: keep these topics fresh with ${cards}${price} so the score holds on exam day — and confirm on the full ${fullQuestionCount}-question mock.`
-      : `Next step: drill these exact topics with ${cards}${price}, then confirm on the full ${fullQuestionCount}-question mock.`;
+      ? copy.closeDeckPass(fullQuestionCount, cards, price)
+      : copy.closeDeckFail(fullQuestionCount, cards, price);
   } else {
-    close = `Next step: rerun the full ${fullQuestionCount}-question mock after a focused review of these topics.`;
+    close = copy.closeNoDeck(fullQuestionCount);
   }
 
+  const deckCardLabel =
+    input.locale === "fr"
+      ? deck?.cardCount
+        ? `${deck.cardCount} cartes`
+        : "deck Anki"
+      : deck?.cardCount
+        ? `${deck.cardCount} cards`
+        : "Anki deck";
   const deckCtaLabel =
     deck?.available && !input.paywallEnabled
-      ? `${pass ? "Lock it in" : "Drill weak topics"}: ${deck.cardCount ? `${deck.cardCount} cards` : "Anki deck"}${deck.priceLabel ? ` — ${deck.priceLabel}` : ""}`
+      ? pass
+        ? copy.deckCtaPass(deckCardLabel, deck.priceLabel ? ` — ${deck.priceLabel}` : "")
+        : copy.deckCtaFail(deckCardLabel, deck.priceLabel ? ` — ${deck.priceLabel}` : "")
       : null;
   const packCtaLabel = packLive
-    ? `${pass ? "Lock it in" : "Fix gaps"}: ${pack!.shortName}${pack?.priceLabel ? ` — ${pack.priceLabel}` : ""}`
+    ? pass
+      ? copy.deckCtaPass(pack!.shortName, pack?.priceLabel ? ` — ${pack.priceLabel}` : "")
+      : copy.deckCtaFail(pack!.shortName, pack?.priceLabel ? ` — ${pack.priceLabel}` : "")
     : null;
   const packNote = packLive
-    ? `Anki + companion PDF in one checkout${pack?.savingsNote ? ` · ${pack.savingsNote}` : ""}. Anki alone stays available below.`
+    ? input.locale === "fr"
+      ? `Anki + PDF compagnon en un paiement${pack?.savingsNote ? ` · ${pack.savingsNote}` : ""}. Anki seul reste disponible ci-dessous.`
+      : `Anki + companion PDF in one checkout${pack?.savingsNote ? ` · ${pack.savingsNote}` : ""}. Anki alone stays available below.`
     : null;
 
-  const fullMockVerb = pass && isFreeDiagnostic ? "Confirm on" : "Take";
+  const fullMockVerb =
+    pass && isFreeDiagnostic
+      ? input.locale === "fr"
+        ? "Confirmer sur"
+        : "Confirm on"
+      : input.locale === "fr"
+        ? "Lancer"
+        : "Take";
   const mockCtaLabel = !input.paywallEnabled
-    ? `Retake the ${fullQuestionCount}-question mock`
+    ? copy.mockCtaRetake(fullQuestionCount)
     : isFreeDiagnostic && input.passRemaining === 0
-      ? `Retake the free ${report.totalCount}-question sample`
+      ? copy.mockCtaRetakeFreeSample(report.totalCount)
       : isUnlimitedMockPassBalance(input.passRemaining)
-        ? `${fullMockVerb} the full ${fullQuestionCount}-question mock`
+        ? copy.mockCtaUnlimited(fullMockVerb, fullQuestionCount)
         : input.passRemaining > 0
-          ? `${fullMockVerb} the full ${fullQuestionCount}-question mock · ${input.passRemaining} attempt${input.passRemaining === 1 ? "" : "s"} left`
-          : mockPassCheckoutButtonLabel;
+          ? copy.mockCtaAttempts(fullMockVerb, fullQuestionCount, input.passRemaining)
+          : examPassCheckoutLabelForLocale(input.locale ?? "en");
 
   return {
     tone: pass ? "pass" : isFreeDiagnostic || report.verdict === "BORDERLINE RISK" ? "risk" : "fail",
     headline,
     sampleNote: isFreeDiagnostic
-      ? diagnosticSampleNote(report.topicResults, report.totalCount, fullQuestionCount)
+      ? diagnosticSampleNote(
+          report.topicResults,
+          report.totalCount,
+          fullQuestionCount,
+          input.locale ?? "en",
+        )
       : null,
     reality,
-    misses: gapLine(report.repairPlan, fullQuestionCount),
+    misses: gapLine(
+      report.repairPlan,
+      fullQuestionCount,
+      copy,
+      isFreeDiagnostic,
+      report.topicResults,
+    ),
     close,
     deckCtaLabel,
     deckCtaFullPrice: deckCtaLabel && discounted && !packLive ? deck!.fullPriceLabel! : null,
     deckOfferNote:
       deckCtaLabel && discounted && !packLive && !input.paywallEnabled
-        ? `${deck!.percentOff}% off is applied automatically at checkout — one-time payment, no subscription.`
+        ? copy.deckOfferNote(deck!.percentOff!)
         : null,
     packCtaLabel,
     packNote,
     mockCtaLabel,
-    mockPathEyebrow: pass && isFreeDiagnostic ? "Confirm the score" : "Full timed mock",
-    studyPathEyebrow: packLive ? "Anki + PDF pack" : deck?.available ? "Fix weak topics" : "Study next",
+    mockPathEyebrow: pass && isFreeDiagnostic ? copy.mockPathConfirm : copy.mockPathFull,
+    studyPathEyebrow: packLive
+      ? copy.studyPathPack
+      : deck?.available
+        ? copy.studyPathFix
+        : copy.studyPathNext,
   };
 }

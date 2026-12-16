@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import type { MockQuestionReview } from "@/lib/mock-exams/types";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { getMockRunnerCopy } from "@/lib/mock-exams/mock-runner-copy";
+import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import {
   FREE_QUESTION_REVIEW_PREVIEW_COUNT,
   getQuestionReviewGateCopy,
@@ -41,11 +42,13 @@ function QuestionReviewCard({
   item,
   index,
   runnerLocale,
+  resultCopy,
   explanationUnlocked,
 }: {
   item: MockQuestionReview;
   index: number;
   runnerLocale: MockRunnerUiLocale;
+  resultCopy: ReturnType<typeof getMockResultCopy>;
   explanationUnlocked: boolean;
 }) {
   const runnerCopy = getMockRunnerCopy(runnerLocale);
@@ -56,7 +59,8 @@ function QuestionReviewCard({
       open={index < FREE_QUESTION_REVIEW_PREVIEW_COUNT && explanationUnlocked ? true : undefined}
     >
       <summary className="cursor-pointer text-sm font-semibold text-[#18140f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]">
-        Q{index + 1} · {item.topicLabel} · {item.isCorrect ? "Correct" : "Incorrect"}
+        Q{index + 1} · {item.topicLabel} ·{" "}
+        {item.isCorrect ? resultCopy.reviewCorrectTag : resultCopy.reviewIncorrectTag}
       </summary>
       <p className="mt-3 text-sm leading-7 text-[#4f493e]">
         <QuestionContent text={item.prompt} />
@@ -69,7 +73,7 @@ function QuestionReviewCard({
       {explanationUnlocked ? (
         <>
           <p className="mt-3 text-sm leading-7">
-            <span className="font-medium">Correct answer:</span>{" "}
+            <span className="font-medium">{resultCopy.reviewCorrectAnswerLabel}</span>{" "}
             <span className="font-semibold uppercase">{item.correctOptionId}.</span>{" "}
             <MathContent
               text={item.options.find((option) => option.id === item.correctOptionId)?.text ?? ""}
@@ -77,7 +81,7 @@ function QuestionReviewCard({
           </p>
           {!item.isCorrect ? (
             <p className="mt-2 text-sm leading-7">
-              <span className="font-medium">Your answer:</span>{" "}
+              <span className="font-medium">{resultCopy.reviewYourAnswerLabel}</span>{" "}
               {item.userOptionId ? (
                 <>
                   <span className="font-semibold uppercase">{item.userOptionId}.</span>{" "}
@@ -86,7 +90,7 @@ function QuestionReviewCard({
                   />
                 </>
               ) : (
-                "No answer selected"
+                resultCopy.reviewNoAnswer
               )}
             </p>
           ) : null}
@@ -126,6 +130,7 @@ export function MockQuestionReviewSection({
 }: MockQuestionReviewSectionProps) {
   const highlightRef = useRef<HTMLDivElement>(null);
   const gateCopy = getQuestionReviewGateCopy(locale);
+  const resultCopy = getMockResultCopy(locale);
   const fullAccess = hasFullQuestionReviewAccess({
     paywallEnabled,
     examPassUnlocked,
@@ -199,7 +204,7 @@ export function MockQuestionReviewSection({
 
   return (
     <section className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8">
-      <h3 className="text-2xl font-semibold tracking-tight">Question review</h3>
+      <h3 className="text-2xl font-semibold tracking-tight">{resultCopy.questionReviewHeading}</h3>
       {!fullAccess ? (
         <p className="mt-3 text-sm font-medium leading-6 text-[#18140f]">
           {gateCopy.paidIncludesFullExplanations}
@@ -214,6 +219,7 @@ export function MockQuestionReviewSection({
               explanationUnlocked={isQuestionReviewExplanationUnlocked(item, unlockedIds, fullAccess)}
               index={index}
               item={item}
+              resultCopy={resultCopy}
               runnerLocale={locale}
             />
           );

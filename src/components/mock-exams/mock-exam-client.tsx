@@ -87,6 +87,7 @@ import { createPortal } from "react-dom";
 import { parseMockSessionMode } from "@/lib/mock-exams/session-mode";
 import { getOrCreateVisitorId } from "@/lib/visitor-id";
 import { getMockLandingCopy } from "@/lib/mock-exams/mock-landing-copy";
+import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import {
   isMockStartInteractiveReady,
@@ -912,9 +913,11 @@ export function MockExamClient({
   if (screen === "results" && report) {
     const hideInterestCta = Boolean(linkedCheckout?.checkoutUrl);
     const isFreeDiagnostic = sessionFree && freeIsShort;
+    const resultsLocale = mockRunnerUiLocale(config.slug);
     const upsell = buildResultUpsell({
       report,
       isFreeDiagnostic,
+      locale: resultsLocale,
       fullQuestionCount: config.questionCount,
       examBody: config.examBody,
       officialPass,
@@ -980,6 +983,7 @@ export function MockExamClient({
             mockSlug={config.slug}
             onMockCta={() => void startMock(sessionMode, "retake")}
             startBusy={startBusy}
+            uiLocale={resultsLocale}
             upsell={upsell}
             bankCarousel={
               hasQuestionBank
@@ -1031,8 +1035,12 @@ export function MockExamClient({
           !showPostmockOffer ? (
             <p className="text-sm leading-6 text-[#5f5749]">
               {freeIsShort
-                ? `Finished the free ${resolveFreeQuestionCount(config)}-question sample. Exam Pass unlocks the full ${config.questionCount}-question mock, readiness score, and every error explanation: ${EXAM_PASS_OFFER}. You can retake the free sample anytime.`
-                : `Finished the free questions. Exam Pass unlocks readiness score and full explanations: ${EXAM_PASS_OFFER}.`}
+                ? getMockResultCopy(resultsLocale).freeFinishedShort(
+                    resolveFreeQuestionCount(config),
+                    config.questionCount,
+                    EXAM_PASS_OFFER,
+                  )
+                : getMockResultCopy(resultsLocale).freeFinishedFull(EXAM_PASS_OFFER)}
             </p>
           ) : null}
           {paywallOpen ? (
