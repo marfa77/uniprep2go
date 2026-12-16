@@ -1,16 +1,8 @@
-import { isFrExamenCiviqueMockSlug } from "@/lib/fr-examen-civique-purchase-path";
+import { civicMockRunnerUiLocale } from "./civic-mock-ui-slugs";
 
-/** Live mocks whose question bank and landing use French — runner chrome matches. */
-const FRENCH_MOCK_RUNNER_SLUGS = new Set([
-  "naturalisation-suisse-readiness-check",
-  "belgium-wallonie-citoyennete-readiness-check",
-  "luxembourg-vivre-ensemble-readiness-check",
-]);
+export type { MockRunnerUiLocale } from "./runner-ui-locale-types";
+export { MOCK_RUNNER_UI_LOCALES, isNonEnglishRunnerUiLocale } from "./runner-ui-locale-types";
 
-export type MockRunnerUiLocale = "en" | "fr";
-
-export function mockRunnerUiLocale(mockSlug: string): MockRunnerUiLocale {
-  if (isFrExamenCiviqueMockSlug(mockSlug)) return "fr";
-  if (FRENCH_MOCK_RUNNER_SLUGS.has(mockSlug)) return "fr";
-  return "en";
+export function mockRunnerUiLocale(mockSlug: string): import("./runner-ui-locale-types").MockRunnerUiLocale {
+  return civicMockRunnerUiLocale(mockSlug) ?? "en";
 }

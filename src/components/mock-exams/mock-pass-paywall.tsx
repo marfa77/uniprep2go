@@ -4,9 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
-import {
-  EXAM_PASS_OFFER,
-} from "@/lib/mock-exams/exam-pass-buyer";
 import { oneTimeLifetimeAccessNote } from "@/lib/mock-exams/checkout-cta-labels";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import type { FreeAttemptRecord } from "@/lib/mock-exams/free-attempt";
@@ -20,9 +17,8 @@ import {
 } from "@/components/checkout/exam-pass-access-cta";
 import { fetchClientProductAccess } from "@/lib/mock-exams/client-access";
 import { MockPassKeyForm } from "./mock-pass-key-form";
-import { FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON } from "@/lib/fr-examen-civique-purchase-path";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
-import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+import { getMockPaywallChromeCopy } from "@/lib/mock-exams/paywall-chrome-copy";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
 import { PostmockResultsExamPassCheckoutButton } from "./postmock-results-exam-pass-cta";
@@ -102,8 +98,14 @@ export function MockPassPaywall({
   }, [deckSlug, mockSlug, passExhausted, placement]);
 
   const freeAttemptLabel = formatFreeAttempt(freeAttempt);
-  const french = mockRunnerUiLocale(mockSlug) === "fr";
+  const uiLocale = mockRunnerUiLocale(mockSlug);
+  const chrome = getMockPaywallChromeCopy(uiLocale);
   const qCount = questionCount ?? 60;
+  const freeSuffix = freeAttemptLabel
+    ? uiLocale === "fr"
+      ? ` (départ gratuit : ${freeAttemptLabel})`
+      : ` (free sample: ${freeAttemptLabel})`
+    : "";
 
   return (
     <section
@@ -114,39 +116,24 @@ export function MockPassPaywall({
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
-            {french ? "Étape suivante" : "Next step"}
+            {chrome.nextStepEyebrow}
           </p>
           <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#18140f]" id={titleId}>
-            {french
-              ? passExhausted
-                ? "Toutes les tentatives de votre pass sont utilisées"
-                : `Débloquez le simulateur complet ${qCount} questions`
-              : passExhausted
-                ? `All attempts on your pass are used`
-                : `Unlock the full ${qCount}-question mock`}
+            {passExhausted ? chrome.titlePassExhausted : chrome.titleUnlockFull(qCount)}
           </h3>
           <p className="mt-2 text-sm leading-6 text-[#4f493e]">
-            {french
-              ? passExhausted
-                ? `Collez à nouveau votre clé d’activation pour passer en accès illimité, ou prenez l’Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie pour cet examen.`
-                : activeLabel
-                  ? `${activeLabel} — lancez le simulateur ${qCount} questions ou le mode cartes.`
-                  : `${FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON} : simulateur ${qCount} questions, tentatives illimitées, cartes sur le site et deck Anki inclus${
-                      freeAttemptLabel ? ` (départ gratuit : ${freeAttemptLabel})` : ""
-                    }.`
-              : passExhausted
-                ? `Paste your activation key again to switch it to unlimited access, or get ${EXAM_PASS_OFFER} for this exam.`
-                : activeLabel
-                  ? `${activeLabel} — start the full ${qCount}-question mock or flip the question bank.`
-                  : `Get ${EXAM_PASS_OFFER} for the full ${qCount}-question mock, readiness score, complete error explanations, unlimited retakes, on-site flips, and the linked deck when included${
-                      freeAttemptLabel ? ` (free sample: ${freeAttemptLabel})` : ""
-                    }. The first ${freeQuestionCount} questions stay free with unlimited retakes.`}
+            {passExhausted
+              ? chrome.bodyPassExhausted
+              : activeLabel
+                ? chrome.bodyActiveLabel(activeLabel, qCount)
+                : chrome.bodyCheckoutOffer(qCount, freeQuestionCount, freeSuffix, chrome.checkoutButtonLabel)}
           </p>
         </div>
         {onClose ? (
           <button
-            aria-label="Close paywall"
+            aria-label={chrome.closePaywallAria}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#18140f]/15 text-lg leading-none text-[#4f493e] transition hover:border-[#18140f] hover:text-[#18140f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
+            data-mock-paywall-close=""
             onClick={onClose}
             type="button"
           >
@@ -172,7 +159,7 @@ export function MockPassPaywall({
         ) : (
           <ExamPassCheckoutCta
             access={accessUi}
-            checkoutLabel={french ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON : undefined}
+            checkoutLabel={uiLocale !== "en" ? chrome.checkoutButtonLabel : undefined}
             checkoutPath={mockPassCheckoutUrl}
             className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-[#18140f] px-5 py-3 text-base font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
             onActivate={() =>
@@ -191,15 +178,15 @@ export function MockPassPaywall({
           cardCount={deckCardCount}
           deckSlug={deckSlug}
           includesAnkiDeck={includesAnkiDeck}
-          locale={french ? "fr" : undefined}
+          locale={uiLocale === "fr" ? "fr" : undefined}
           questionCount={questionCount}
         />
         <p className="text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
 
         <p className="text-sm leading-6 text-[#4f493e]">
-          Already bought?{" "}
+          {chrome.alreadyBoughtLead}{" "}
           <Link className="font-medium text-[#1f3a5f] underline underline-offset-2" href={loginNext}>
-            Sign in with email
+            {chrome.signInLink}
           </Link>
         </p>
 
@@ -218,7 +205,7 @@ export function MockPassPaywall({
               className="inline-flex min-h-11 items-center text-sm font-medium text-[#1f3a5f] underline decoration-[#1f3a5f]/30 underline-offset-4 hover:decoration-[#1f3a5f]"
               href={bankCarouselHref}
             >
-              Study as flashcards (free preview)
+              {chrome.studyFlashcardsPreview}
             </a>
             {bankTopicLine ? (
               <p className="text-sm leading-6 text-[#4f493e]">{bankTopicLine}.</p>
@@ -242,13 +229,17 @@ export function MockPassPaywall({
 /** Full-screen dialog: opens when Start is clicked and the free diagnostic (or pass) is spent. */
 export function MockPassPaywallModal({
   onClose,
+  mockSlug,
   ...props
 }: MockPassPaywallProps & { onClose: () => void }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const closeAria = getMockPaywallChromeCopy(mockRunnerUiLocale(mockSlug)).closePaywallAria;
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    const closeButton = panelRef.current?.querySelector<HTMLElement>('button[aria-label="Close paywall"]');
+    const closeButton = panelRef.current?.querySelector<HTMLElement>(
+      "button[data-mock-paywall-close]",
+    );
     closeButton?.focus();
 
     function onKeyDown(event: KeyboardEvent) {
@@ -268,7 +259,7 @@ export function MockPassPaywallModal({
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-[#18140f]/45 p-0 sm:items-center sm:p-6">
       <button
-        aria-label="Close paywall"
+        aria-label={closeAria}
         className="absolute inset-0 cursor-default"
         onClick={onClose}
         type="button"
@@ -279,7 +270,7 @@ export function MockPassPaywallModal({
         ref={panelRef}
         role="dialog"
       >
-        <MockPassPaywall {...props} onClose={onClose} />
+        <MockPassPaywall {...props} mockSlug={mockSlug} onClose={onClose} />
       </div>
     </div>
   );

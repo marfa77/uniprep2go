@@ -1,9 +1,6 @@
 import type { ActivePostmockOffer } from "./client";
-import {
-  POSTMOCK_OFFER_DISCOUNTED_PRICE_USD,
-  POSTMOCK_OFFER_LIST_PRICE_USD,
-} from "./constants";
-import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import { POSTMOCK_OFFER_LIST_PRICE_USD } from "./constants";
+import { postmockOfferPrimaryButtonLabel } from "@/lib/mock-exams/postmock-offer-labels";
 
 export function isActivePostmockOffer(
   offer: ActivePostmockOffer | null | undefined,
@@ -13,14 +10,7 @@ export function isActivePostmockOffer(
   return Date.parse(offer.expiresAt) > nowMs;
 }
 
-/** Primary CTA on the exclusive post-mock offer card and matching results-screen buttons. */
-export function postmockOfferPrimaryButtonLabel(mockSlug: string): string {
-  const discounted = `$${POSTMOCK_OFFER_DISCOUNTED_PRICE_USD.toFixed(2)}`;
-  if (mockRunnerUiLocale(mockSlug) === "fr") {
-    return `Débloquer Exam Pass — ${discounted} (25 % de réduction)`;
-  }
-  return `Unlock Exam Pass — ${discounted} (25% off)`;
-}
+export { postmockOfferPrimaryButtonLabel } from "@/lib/mock-exams/postmock-offer-labels";
 
 /** Results-screen Exam Pass button copy when the 24h post-mock offer applies. */
 export function postmockResultsExamPassButtonText(mockSlug: string): string {
