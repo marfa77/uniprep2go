@@ -3,7 +3,7 @@
     "id": "aapc-cpc-readiness-check-coding-guidelines-001",
     "examSlug": "aapc-cpc-readiness-check",
     "topicId": "coding-guidelines",
-    "prompt": "ICD-10-CM codes are used primarily to report",
+    "prompt": "ICD-10-CM codes are used primarily to report:",
     "options": [
       {
         "id": "a",
@@ -36,7 +36,7 @@
     "id": "aapc-cpc-readiness-check-coding-guidelines-002",
     "examSlug": "aapc-cpc-readiness-check",
     "topicId": "coding-guidelines",
-    "prompt": "When a definitive diagnosis is established after workup, outpatient coding generally reports?",
+    "prompt": "When a definitive diagnosis is established after workup, what does outpatient coding generally report?",
     "options": [
       {
         "id": "a",
@@ -44,7 +44,7 @@
       },
       {
         "id": "b",
-        "text": "The confirmed diagnosis rather than the previously suspected rule-out alone when confirmed"
+        "text": "The confirmed diagnosis, rather than the previously suspected rule-out condition"
       },
       {
         "id": "c",
@@ -58,9 +58,9 @@
     "correctOptionId": "b",
     "explanation": "Outpatient rules differ from inpatient uncertain diagnosis rules; code confirmed conditions to the highest specificity supported.",
     "distractorExplanations": {
-      "a": "Do not code uncertain outpatient diagnoses as if confirmed.",
-      "c": "Symptoms used when no confirmed DX.",
-      "d": "Claims need diagnosis codes."
+      "a": "\"Rule out\" is an uncertain diagnosis, and outpatient coding does not report uncertain diagnoses as confirmed.",
+      "c": "Signs and symptoms are coded only while no confirmed diagnosis exists; once the diagnosis is confirmed, the confirmed code replaces them.",
+      "d": "Every outpatient claim needs a diagnosis code that supports medical necessity, and it must be the confirmed diagnosis when one is documented."
     },
     "difficulty": "hard",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1)."
@@ -69,7 +69,7 @@
     "id": "aapc-cpc-readiness-check-coding-guidelines-003",
     "examSlug": "aapc-cpc-readiness-check",
     "topicId": "coding-guidelines",
-    "prompt": "CPT Category I codes generally describe",
+    "prompt": "CPT Category I codes generally describe:",
     "options": [
       {
         "id": "a",
@@ -168,7 +168,7 @@
     "id": "aapc-cpc-readiness-check-coding-guidelines-006",
     "examSlug": "aapc-cpc-readiness-check",
     "topicId": "coding-guidelines",
-    "prompt": "Sequencing the principal/first-listed diagnosis should reflect",
+    "prompt": "Sequencing the principal/first-listed diagnosis should reflect:",
     "options": [
       {
         "id": "a",
@@ -191,8 +191,8 @@
     "explanation": "Code sequencing follows official guidelines and documentation—not reimbursement maximization schemes.",
     "distractorExplanations": {
       "a": "Upcoding/sequencing for payment only is noncompliant.",
-      "c": "Alpha order isn't sequencing.",
-      "d": "Patient preference isn't coding rule."
+      "c": "Codes are sequenced by the official guidelines and the documented reason for the encounter, not by alphabetical order in the code book.",
+      "d": "The patient's preference does not decide sequencing; the condition chiefly responsible for the encounter does."
     },
     "difficulty": "easy",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1). · Local QA repair (stems/distractors)"
@@ -201,7 +201,7 @@
     "id": "aapc-cpc-readiness-check-coding-guidelines-007",
     "examSlug": "aapc-cpc-readiness-check",
     "topicId": "coding-guidelines",
-    "prompt": "CPT guidelines and notes at section/heading levels are",
+    "prompt": "CPT guidelines and notes at section/heading levels are:",
     "options": [
       {
         "id": "a",
@@ -267,7 +267,7 @@
     "id": "aapc-cpc-readiness-check-coding-guidelines-009",
     "examSlug": "aapc-cpc-readiness-check",
     "topicId": "coding-guidelines",
-    "prompt": "Laterality in ICD-10-CM means coding must capture",
+    "prompt": "Laterality in ICD-10-CM means coding must capture:",
     "options": [
       {
         "id": "a",
@@ -333,7 +333,7 @@
     "id": "aapc-cpc-readiness-check-coding-guidelines-011",
     "examSlug": "aapc-cpc-readiness-check",
     "topicId": "coding-guidelines",
-    "prompt": "When a definitive diagnosis has not been established for an outpatient encounter, ICD-10-CM coding should?",
+    "prompt": "When a definitive diagnosis has not been established for an outpatient encounter, what should ICD-10-CM coding report?",
     "options": [
       {
         "id": "a",
@@ -399,7 +399,7 @@
     "id": "aapc-cpc-readiness-check-coding-guidelines-013",
     "examSlug": "aapc-cpc-readiness-check",
     "topicId": "coding-guidelines",
-    "prompt": "Excludes1 notes in ICD-10-CM generally mean",
+    "prompt": "Excludes1 notes in ICD-10-CM generally mean:",
     "options": [
       {
         "id": "a",
@@ -465,7 +465,7 @@
     "id": "aapc-cpc-readiness-check-coding-guidelines-015",
     "examSlug": "aapc-cpc-readiness-check",
     "topicId": "coding-guidelines",
-    "prompt": "Place of service codes on professional claims indicate",
+    "prompt": "Place of service codes on professional claims indicate:",
     "options": [
       {
         "id": "a",
