@@ -33,7 +33,7 @@ const FAQ_BY_LOCALE: Partial<Record<MockRunnerUiLocale, FaqStrings>> = {
       const freeCount = resolveFreeQuestionCount(config);
       const freeMin = freeDiagnosticMinutes(config);
       const fullCount = config.questionCount;
-      return `Es un diagnóstico: las ${freeCount} preguntas gratuitas son siempre las ${freeCount} primeras del banco, en el mismo orden (repeticiones gratuitas ilimitadas). Exam Pass desbloquea el simulacro cronometrado completo de ${fullCount} preguntas. Sirve para ordenar tus temas débiles y cabe en unos ${freeMin} minutos. Con 1–6 preguntas por tema es una lectura rápida, no un veredicto; para una nota cronometrada completa, haz el simulacro de ${fullCount} preguntas / ${config.durationMinutes} minutos.`;
+      return `Es un diagnóstico: las ${freeCount} preguntas gratuitas son siempre las ${freeCount} primeras del banco de preguntas, en el mismo orden (repeticiones gratuitas ilimitadas). Exam Pass desbloquea el simulacro cronometrado completo de ${fullCount} preguntas. Sirve para ordenar tus temas débiles y cabe en unos ${freeMin} minutos. Con 1–6 preguntas por tema es una lectura rápida, no un veredicto; para una puntuación a tiempo en la sesión completa, haz el simulacro de ${fullCount} preguntas / ${config.durationMinutes} minutos.`;
     },
   },
   de: {
@@ -73,7 +73,7 @@ const FAQ_BY_LOCALE: Partial<Record<MockRunnerUiLocale, FaqStrings>> = {
       const freeCount = resolveFreeQuestionCount(config);
       const freeMin = freeDiagnosticMinutes(config);
       const fullCount = config.questionCount;
-      return `Jde o diagnostiku: ${freeCount} bezplatných otázek jsou vždy prvních ${freeCount} v bance ve stejném pořadí (neomezené bezplatné opakování). Exam Pass odemkne celý časovaný simulátor ${fullCount} otázek. Stačí na slabá témata, zvládnutelné asi za ${freeMin} minut. S 1–6 otázkami na téma jde o rychlý přehled; pro plné časované skóre spusťte simulátor ${fullCount} otázek / ${config.durationMinutes} min.`;
+      return `Jde o diagnostiku: ${freeCount} bezplatných otázek jsou vždy prvních ${freeCount} otázek z banky ve stejném pořadí (neomezené bezplatné opakování). Exam Pass odemkne celý časovaný simulátor ${fullCount} otázek. Stačí na slabá témata, zvládnutelné asi za ${freeMin} minut. S 1–6 otázkami na téma jde o rychlý přehled; pro celé časované hodnocení spusťte simulátor ${fullCount} otázek / ${config.durationMinutes} min.`;
     },
   },
   pl: {
@@ -89,7 +89,7 @@ const FAQ_BY_LOCALE: Partial<Record<MockRunnerUiLocale, FaqStrings>> = {
       const freeCount = resolveFreeQuestionCount(config);
       const freeMin = freeDiagnosticMinutes(config);
       const fullCount = config.questionCount;
-      return `Det er en diagnostisk test: de ${freeCount} gratis spørgsmål er altid de første ${freeCount} i banken i samme rækkefølge (ubegrænsede gratis genforsøg). Exam Pass låser den fulde timed mock op med ${fullCount} spørgsmål. Nok til at se svage emner, kort nok til ca. ${freeMin} minutter. Med 1–6 spørgsmål pr. emne er det et hurtigt overblik; for fuld timed score, kør ${fullCount} spørgsmål / ${config.durationMinutes} min.`;
+      return `Det er en diagnostisk test: de ${freeCount} gratis spørgsmål er altid de første ${freeCount} i banken i samme rækkefølge (ubegrænsede gratis genforsøg). Exam Pass låser den fulde tidsafgrænsede prøve op med ${fullCount} spørgsmål. Nok til at se svage emner, kort nok til ca. ${freeMin} minutter. Med 1–6 spørgsmål pr. emne er det et hurtigt overblik; for fuld pointscore under tid, kør ${fullCount} spørgsmål / ${config.durationMinutes} min.`;
     },
   },
   fi: {
@@ -105,7 +105,7 @@ const FAQ_BY_LOCALE: Partial<Record<MockRunnerUiLocale, FaqStrings>> = {
       const freeCount = resolveFreeQuestionCount(config);
       const freeMin = freeDiagnosticMinutes(config);
       const fullCount = config.questionCount;
-      return `Dette er en diagnostisk test: de ${freeCount} gratis spørsmålene er alltid de første ${freeCount} i banken i samme rekkefølge (ubegrenset med gratis forsøk). Exam Pass låser opp den fulle tidsbegrensede simulatoren med ${fullCount} spørsmål. Nok til å se svake temaer, kort nok til ca. ${freeMin} minutter. Med 1–6 spørsmål per tema er det et raskt overblikk; for full timed score, kjør ${fullCount} spørsmål / ${config.durationMinutes} min.`;
+      return `Dette er en diagnostisk test: de ${freeCount} gratis spørsmålene er alltid de første ${freeCount} i banken i samme rekkefølge (ubegrenset med gratis forsøk). Exam Pass låser opp den fulle tidsbegrensede prøven med ${fullCount} spørsmål. Nok til å se svake temaer, kort nok til ca. ${freeMin} minutter. Med 1–6 spørsmål per tema er det et raskt overblikk; for full poengsum under tid, kjør ${fullCount} spørsmål / ${config.durationMinutes} min.`;
     },
   },
   sv: {
@@ -113,7 +113,7 @@ const FAQ_BY_LOCALE: Partial<Record<MockRunnerUiLocale, FaqStrings>> = {
       const freeCount = resolveFreeQuestionCount(config);
       const freeMin = freeDiagnosticMinutes(config);
       const fullCount = config.questionCount;
-      return `Det är en diagnostisk körning: de ${freeCount} gratis frågorna är alltid de första ${freeCount} i banken i samma ordning (obegränsade gratis omtag). Exam Pass låser upp hela den tidsatta simuleringen med ${fullCount} frågor. Räcker för att se svaga ämnen, kort nog för cirka ${freeMin} minuter. Med 1–6 frågor per ämne är det en snabb läsning; för full timed poäng, kör ${fullCount} frågor / ${config.durationMinutes} min.`;
+      return `Det är en diagnostisk körning: de ${freeCount} gratis frågorna är alltid de första ${freeCount} i banken i samma ordning (obegränsade gratis omtag). Exam Pass låser upp hela den tidsatta simuleringen med ${fullCount} frågor. Räcker för att se svaga ämnen, kort nog för cirka ${freeMin} minuter. Med 1–6 frågor per ämne är det en snabb läsning; för full poäng under tidspress, kör ${fullCount} frågor / ${config.durationMinutes} min.`;
     },
   },
 };

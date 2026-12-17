@@ -31,8 +31,8 @@ describe("French examen civique surfaces", () => {
   it("uses French document lang and JSON-LD on FR money URLs", () => {
     expect(htmlLangForPathname("/mock-exams/naturalisation-francaise-readiness-check")).toBe("fr");
     expect(htmlLangForPathname("/decks/naturalisation-francaise-anki-deck")).toBe("fr");
-    expect(htmlLangForPathname("/mock-exams/belgium-flanders-mo-readiness-check")).toBe("nl");
-    expect(htmlLangForPathname("/decks/belgium-flanders-mo-anki-deck")).toBe("nl");
+    expect(htmlLangForPathname("/mock-exams/belgium-flanders-mo-readiness-check")).toBe("nl-BE");
+    expect(htmlLangForPathname("/decks/belgium-flanders-mo-anki-deck")).toBe("nl-BE");
     expect(mock).toBeDefined();
     const ld = JSON.stringify(buildMockExamPageJsonLd(mock!));
     expect(ld).toMatch(/fr-FR/);

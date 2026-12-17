@@ -37,9 +37,9 @@ const ES: CivicWhatsInsideCopy = {
   heading: "Qué incluye",
   mocks: (q) =>
     `Simulacros cronometrados completos${q ? ` (${q} preguntas)` : ""} con repeticiones ilimitadas para este examen`,
-  flips: "Tarjetas volteables en el sitio para la banca de este examen",
+  flips: "Tarjetas volteables en el sitio para el banco de preguntas de este examen",
   anki: (n) => `Mazo Anki .apkg (${n.toLocaleString("es-ES")} tarjetas)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "Reembolso en 14 días si no lo has usado (sin simulacro completo iniciado ni baraja descargada).",
 };
 
 const DE: CivicWhatsInsideCopy = {
@@ -49,7 +49,7 @@ const DE: CivicWhatsInsideCopy = {
     `Vollständige zeitgesteuerte Simulatoren${q ? ` (${q} Fragen)` : ""} mit unbegrenzten Wiederholungen für diese Prüfung`,
   flips: "Karten zum Umdrehen auf der Website für diese Fragenbank",
   anki: (n) => `Anki-.apkg-Deck (${n.toLocaleString("de-DE")} Karten)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "14 Tage Rückerstattung, wenn unbenutzt (kein vollständiger Simulator gestartet, kein Deck heruntergeladen).",
 };
 
 const NL: CivicWhatsInsideCopy = {
@@ -59,7 +59,7 @@ const NL: CivicWhatsInsideCopy = {
     `Volledige getimede simulatoren${q ? ` (${q} vragen)` : ""} met onbeperkte herkansen voor dit examen`,
   flips: "Omkeerkaarten op de site voor deze vragenbank",
   anki: (n) => `Anki-.apkg-deck (${n.toLocaleString("nl-NL")} kaarten)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "14 dagen restitutie indien ongebruikt (geen volledige simulator gestart, geen deck gedownload).",
 };
 
 const IT: CivicWhatsInsideCopy = {
@@ -69,7 +69,7 @@ const IT: CivicWhatsInsideCopy = {
     `Simulazioni a tempo complete${q ? ` (${q} domande)` : ""} con ripetizioni illimitate per questo esame`,
   flips: "Card da girare sul sito per il banco di questo esame",
   anki: (n) => `Mazzo Anki .apkg (${n.toLocaleString("it-IT")} carte)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "Rimborso entro 14 giorni se non usato (nessun simulatore completo avviato, nessun mazzo scaricato).",
 };
 
 const PT: CivicWhatsInsideCopy = {
@@ -79,7 +79,7 @@ const PT: CivicWhatsInsideCopy = {
     `Simulacros cronometrados completos${q ? ` (${q} perguntas)` : ""} com repetições ilimitadas para este exame`,
   flips: "Cartões para virar no site para o banco deste exame",
   anki: (n) => `Baralho Anki .apkg (${n.toLocaleString("pt-PT")} cartões)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "Reembolso em 14 dias se não tiver usado (sem simulacro completo iniciado nem baralho descarregado).",
 };
 
 const CS: CivicWhatsInsideCopy = {
@@ -89,7 +89,7 @@ const CS: CivicWhatsInsideCopy = {
     `Plné časované simulátory${q ? ` (${q} otázek)` : ""} s neomezenými opakováními pro tuto zkoušku`,
   flips: "Kartičky na webu pro tuto banku otázek",
   anki: (n) => `Balíček Anki .apkg (${n.toLocaleString("cs-CZ")} kartiček)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "Vrácení peněz do 14 dnů, pokud jste produkt nepoužili (nezahájený plný simulátor, nestažený balíček).",
 };
 
 const PL: CivicWhatsInsideCopy = {
@@ -99,17 +99,17 @@ const PL: CivicWhatsInsideCopy = {
     `Pełne testy na czas${q ? ` (${q} pytań)` : ""} z nieograniczonymi powtórkami dla tego egzaminu`,
   flips: "Fiszki na stronie dla banku tego egzaminu",
   anki: (n) => `Talie Anki .apkg (${n.toLocaleString("pl-PL")} fiszek)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "Zwrot w ciągu 14 dni, jeśli nie użyto (bez rozpoczętego pełnego symulatora, bez pobranej talii).",
 };
 
 const DA: CivicWhatsInsideCopy = {
   priceHeadline: `Exam Pass — $${EXAM_PASS_PRICE_USD} · livstid`,
   heading: "Indhold",
   mocks: (q) =>
-    `Fuld timed mock${q ? ` (${q} spørgsmål)` : ""} med ubegrænsede forsøg for denne prøve`,
+    `Fuld tidsafgrænset prøve${q ? ` (${q} spørgsmål)` : ""} med ubegrænsede forsøg for denne prøve`,
   flips: "Spørgsmålskort på sitet for denne bank",
   anki: (n) => `Anki .apkg (${n.toLocaleString("da-DK")} kort)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "14 dages refusion, hvis ubrugt (intet fuldt forsøg startet, intet deck hentet).",
 };
 
 const FI: CivicWhatsInsideCopy = {
@@ -119,17 +119,17 @@ const FI: CivicWhatsInsideCopy = {
     `Täydet ajastetut simulaattorit${q ? ` (${q} kysymystä)` : ""} rajoittamattomilla uusinnoilla tälle kokeelle`,
   flips: "Sivuston kysymyskortit tälle pankille",
   anki: (n) => `Anki .apkg -paketti (${n.toLocaleString("fi-FI")} korttia)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "14 päivän palautus, jos et ole käyttänyt (ei täyttä simulaattoria käynnistetty, pakettia ei ladattu).",
 };
 
 const NB: CivicWhatsInsideCopy = {
   priceHeadline: `Exam Pass — $${EXAM_PASS_PRICE_USD} · livstid`,
   heading: "Innhold",
   mocks: (q) =>
-    `Full tidsbegrenset mock${q ? ` (${q} spørsmål)` : ""} med ubegrensede forsøk for denne prøven`,
+    `Full tidsbegrenset prøve${q ? ` (${q} spørsmål)` : ""} med ubegrensede forsøk for denne prøven`,
   flips: "Kort på nettstedet for denne banken",
   anki: (n) => `Anki .apkg (${n.toLocaleString("nb-NO")} kort)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "14 dagers refusjon hvis ubrukt (ingen full prøve startet, ingen kortstokk lastet ned).",
 };
 
 const SV: CivicWhatsInsideCopy = {
@@ -139,7 +139,7 @@ const SV: CivicWhatsInsideCopy = {
     `Fullständiga tidsatta simuleringar${q ? ` (${q} frågor)` : ""} med obegränsade försök för detta prov`,
   flips: "Frågekort på webbplatsen för denna bank",
   anki: (n) => `Anki .apkg (${n.toLocaleString("sv-SE")} kort)`,
-  refund: EXAM_PASS_REFUND_SHORT,
+  refund: "14 dagars återbetalning om oanvänd (ingen full provkörning startad, inget kortlek nedladdad).",
 };
 
 const TABLE: Partial<Record<MockRunnerUiLocale, CivicWhatsInsideCopy>> = {
