@@ -7,6 +7,7 @@ export const SV: MockLandingCopy = {
   readinessTargetLabel: "Beredskapsmål",
   timedLearnSubtitle: "Utan tidsgräns · omedelbar återkoppling",
   practiceModeAria: "Övningsläge",
+  startPanelAria: "Start av tidsbegränsat övningsprov",
   examModeTitle: "Provläge",
   examModeSubtitle: "Tidstest, återkoppling efter inlämning",
   learnModeTitle: "Lärläge",

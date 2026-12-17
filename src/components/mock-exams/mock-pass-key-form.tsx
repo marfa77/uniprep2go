@@ -4,6 +4,9 @@ import { useState } from "react";
 import { ActivationKeyCollapsible } from "./activation-key-collapsible";
 import { notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import { trackMockEvent } from "./mock-analytics";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import { getCivicMockFlowCopy } from "@/lib/mock-exams/civic-mock-flow-copy";
+import { resolveCivicClientErrorMessage } from "@/lib/mock-exams/civic-mock-client-error-locale";
 
 export function MockPassKeyForm({
   placement,
@@ -12,6 +15,7 @@ export function MockPassKeyForm({
   onRedeemed,
   summaryClassName,
   haveKeySummary,
+  uiLocale,
   useStripeCheckout: _useStripeCheckout,
 }: {
   placement: "landing" | "retake" | "start";
@@ -20,8 +24,10 @@ export function MockPassKeyForm({
   onRedeemed: (remaining: number) => void;
   summaryClassName?: string;
   haveKeySummary?: string;
+  uiLocale?: MockRunnerUiLocale;
   useStripeCheckout: boolean;
 }) {
+  const flow = uiLocale && uiLocale !== "en" ? getCivicMockFlowCopy(uiLocale) : null;
   const [licenseKey, setLicenseKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +54,12 @@ export function MockPassKeyForm({
         alreadyRedeemed?: boolean;
       };
       if (!res.ok || !data.ok) {
-        setError(data.message || "Could not unlock with this key.");
+        setError(
+          resolveCivicClientErrorMessage(uiLocale, {
+            kind: "key_redeem",
+            message: data.message,
+          }),
+        );
         return;
       }
       const remaining =
@@ -58,7 +69,10 @@ export function MockPassKeyForm({
             ? 999
             : 0;
       if (remaining <= 0) {
-        setError("This key is valid, but all its attempts are already used. Get a new Exam Pass to continue.");
+        setError(
+          flow?.keyExhausted ||
+            "This key is valid, but all its attempts are already used. Get a new Exam Pass to continue.",
+        );
         return;
       }
       setLicenseKey("");
@@ -71,7 +85,7 @@ export function MockPassKeyForm({
       notifyProductAccessRefresh();
       onRedeemed(remaining);
     } catch {
-      setError("Network error. Try again.");
+      setError(flow?.keyNetworkError || "Network error. Try again.");
     } finally {
       setBusy(false);
     }
@@ -94,7 +108,7 @@ export function MockPassKeyForm({
             onKeyDown={(event) => {
               if (event.key === "Enter" && licenseKey.trim() && !busy) void redeem();
             }}
-            placeholder="Activation key"
+            placeholder={flow?.activationKeyPlaceholder || "Activation key"}
             spellCheck={false}
             value={licenseKey}
           />
@@ -104,7 +118,9 @@ export function MockPassKeyForm({
             onClick={() => void redeem()}
             type="button"
           >
-            {busy ? "Checking…" : "Unlock"}
+            {busy
+              ? flow?.activationKeyChecking || "Checking…"
+              : flow?.activationKeyUnlock || "Unlock"}
           </button>
         </div>
         {error ? (

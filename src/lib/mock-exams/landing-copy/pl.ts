@@ -7,6 +7,7 @@ export const PL: MockLandingCopy = {
   readinessTargetLabel: "Cel gotowości",
   timedLearnSubtitle: "Bez limitu czasu · natychmiastowa informacja zwrotna",
   practiceModeAria: "Tryb ćwiczeń",
+  startPanelAria: "Start testu na czas",
   examModeTitle: "Tryb egzaminu",
   examModeSubtitle: "Test na czas, wyniki po wysłaniu",
   learnModeTitle: "Tryb nauki",

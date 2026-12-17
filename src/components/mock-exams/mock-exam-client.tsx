@@ -89,9 +89,15 @@ import { getOrCreateVisitorId } from "@/lib/visitor-id";
 import { getMockLandingCopy } from "@/lib/mock-exams/mock-landing-copy";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
 import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
 import { getCivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
+import { getCivicMockFlowCopy } from "@/lib/mock-exams/civic-mock-flow-copy";
+import {
+  civicExamPassActiveDisplayLabel,
+  resolveCivicClientErrorMessage,
+} from "@/lib/mock-exams/civic-mock-client-error-locale";
 import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import {
   civicDisplayExamBody,
@@ -107,14 +113,14 @@ import {
 type Screen = "landing" | "exam" | "results";
 
 /** Stable placeholder while grade API runs — avoids exam UI → results layout jump. */
-function MockGradingPlaceholder() {
+function MockGradingPlaceholder({ statusMessage }: { statusMessage: string }) {
   return (
     <div
       className="space-y-6 px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-6"
       role="status"
       aria-live="polite"
     >
-      <p className="text-sm font-medium text-[#5f5749]">Scoring your attempt…</p>
+      <p className="text-sm font-medium text-[#5f5749]">{statusMessage}</p>
       <div className="space-y-6" aria-hidden>
         <div className="h-36 rounded-2xl border border-[#18140f]/10 bg-[#fffaf0]/90 sm:h-44" />
         <div className="h-52 rounded-2xl border border-[#18140f]/10 bg-[#fffaf0]/90 sm:h-60" />
@@ -234,6 +240,7 @@ async function fetchSessionQuestionsOnce(
   slug: string,
   attemptSeed: string,
   free: boolean,
+  uiLocale?: MockRunnerUiLocale,
 ): Promise<
   | { ok: true; questions: PublicMockQuestion[] }
   | { ok: false; message: string; retryable: boolean }
@@ -254,7 +261,11 @@ async function fetchSessionQuestionsOnce(
     const retryable = res.status === 403 || data.code === "forbidden";
     return {
       ok: false,
-      message: data.message || "Could not load this mock session. Try starting again.",
+      message: resolveCivicClientErrorMessage(uiLocale, {
+        kind: "session_load",
+        code: data.code,
+        message: data.message,
+      }),
       retryable,
     };
   }
@@ -265,14 +276,15 @@ async function fetchSessionQuestions(
   slug: string,
   attemptSeed: string,
   free: boolean,
+  uiLocale?: MockRunnerUiLocale,
 ): Promise<{ ok: true; questions: PublicMockQuestion[] } | { ok: false; message: string }> {
-  const first = await fetchSessionQuestionsOnce(slug, attemptSeed, free);
+  const first = await fetchSessionQuestionsOnce(slug, attemptSeed, free, uiLocale);
   if (first.ok) return first;
   if (!first.retryable) {
     return { ok: false, message: first.message };
   }
   await new Promise((resolve) => window.setTimeout(resolve, 120));
-  const second = await fetchSessionQuestionsOnce(slug, attemptSeed, free);
+  const second = await fetchSessionQuestionsOnce(slug, attemptSeed, free, uiLocale);
   if (second.ok) return second;
   return { ok: false, message: second.message };
 }
@@ -346,6 +358,7 @@ export function MockExamClient({
   const startInFlightRef = useRef(false);
 
   const uiLocale = mockRunnerUiLocale(config.slug);
+  const flowCopy = uiLocale !== "en" ? getCivicMockFlowCopy(uiLocale) : null;
   const civicChrome = uiLocale !== "en" ? getCivicChromeCopy(uiLocale) : null;
   const landingCopy = useMemo(() => getMockLandingCopy(uiLocale), [uiLocale]);
 
@@ -519,7 +532,7 @@ export function MockExamClient({
       setRunnerPhase("question");
       setScreen("exam");
 
-      const loaded = await fetchSessionQuestions(config.slug, seed, free);
+      const loaded = await fetchSessionQuestions(config.slug, seed, free, uiLocale);
       setSessionLoading(false);
       if (!loaded.ok) {
         setSessionLoadError(loaded.message);
@@ -547,7 +560,7 @@ export function MockExamClient({
         fireFreeTestStartGtag(config.slug);
       }
     },
-    [config.linkedDeckSlug, config.slug],
+    [config.linkedDeckSlug, config.slug, uiLocale],
   );
 
   const freeIsShort = hasShortFreeDiagnostic(config);
@@ -725,9 +738,17 @@ export function MockExamClient({
         openPaywall(placement, mode);
         return;
       }
-      setStartError(data.message || "Could not start the mock. Try again.");
+      setStartError(
+        resolveCivicClientErrorMessage(uiLocale, {
+          kind: "start",
+          code: data.code,
+          message: data.message,
+        }),
+      );
     } catch {
-      setStartError("Network error — could not start the mock. Try again.");
+      setStartError(
+        flowCopy?.networkStartError || "Network error — could not start the mock. Try again.",
+      );
     } finally {
       setStartBusy(false);
       startInFlightRef.current = false;
@@ -804,12 +825,19 @@ export function MockExamClient({
       ok?: boolean;
       report?: MockReport;
       message?: string;
+      code?: string;
       postmockOffer?: ActivePostmockOffer | null;
       buyerEmail?: string | null;
     };
     if (!res.ok || !data.ok || !data.report) {
       setGrading(false);
-      setSessionLoadError(data.message || "Could not score this attempt. Try again.");
+      setSessionLoadError(
+        resolveCivicClientErrorMessage(uiLocale, {
+          kind: "score",
+          code: data.code,
+          message: data.message,
+        }),
+      );
       setScreen("landing");
       return;
     }
@@ -894,7 +922,7 @@ export function MockExamClient({
   if (grading) {
     return (
       <MockFocusShell scrollResetKey="grading">
-        <MockGradingPlaceholder />
+        <MockGradingPlaceholder statusMessage={getMockResultCopy(uiLocale).scoringAttempt} />
       </MockFocusShell>
     );
   }
@@ -1127,15 +1155,17 @@ export function MockExamClient({
     !paywallEnabled
       ? null
       : examPassUnlocked
-        ? (examPassAccessLabel(examPassAccessUi) ?? "Exam Pass · active")
+        ? civicExamPassActiveDisplayLabel(uiLocale, true, examPassAccessUi)
         : unlimitedMockPass
-          ? "Unlimited access active."
+          ? (flowCopy?.unlimitedAccessActive ?? "Unlimited access active.")
           : startDecision === "paid"
             ? isUnlimitedMockPassBalance(pass.remaining)
-              ? "Unlimited access active."
-              : `Pass active: ${pass.remaining} attempt${pass.remaining === 1 ? "" : "s"} left.`
+              ? (flowCopy?.unlimitedAccessActive ?? "Unlimited access active.")
+              : (flowCopy?.passAttemptsLeft(pass.remaining) ??
+                `Pass active: ${pass.remaining} attempt${pass.remaining === 1 ? "" : "s"} left.`)
             : needsPaywall
-              ? `Free diagnostic used on this browser. Full mocks need ${EXAM_PASS_OFFER}.`
+              ? (flowCopy?.freeDiagnosticNeedsExamPass(EXAM_PASS_OFFER) ??
+                `Free diagnostic used on this browser. Full mocks need ${EXAM_PASS_OFFER}.`)
               : null;
   const startButtonClass = (primary: boolean) =>
     primary
@@ -1154,7 +1184,10 @@ export function MockExamClient({
         </p>
       ) : null}
 
-      <section className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-5 sm:p-6">
+      <section
+        aria-label={landingCopy.startPanelAria}
+        className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-5 sm:p-6"
+      >
         <dl className="grid gap-4 sm:grid-cols-3">
           <div>
             <dt className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
@@ -1257,6 +1290,7 @@ export function MockExamClient({
                   mockSlug={config.slug}
                   onRedeemed={handleRedeemed}
                   placement="start"
+                  uiLocale={uiLocale !== "en" ? uiLocale : undefined}
                   useStripeCheckout={useStripeCheckout}
                 />
               ) : null}
@@ -1303,7 +1337,7 @@ export function MockExamClient({
                 ) : null}
                 {examPassUnlocked ? (
                   <span className={`${deckButtonClass(false)} pointer-events-none opacity-90`} role="status">
-                    {examPassAccessLabel(examPassAccessUi) ?? "Exam Pass · active"}
+                    {civicExamPassActiveDisplayLabel(uiLocale, true, examPassAccessUi)}
                   </span>
                 ) : paywallEnabled && mockPassCheckoutUrl && startDecision === "paywall" ? (
                   <ExamPassCheckoutCta

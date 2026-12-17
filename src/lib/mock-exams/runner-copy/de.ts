@@ -27,6 +27,7 @@ export const DE: MockRunnerCopy = {
   continueExam: "Prüfung fortsetzen",
   correct: "Richtig",
   incorrect: "Falsch",
+  learnYourAnswerPrefix: "Ihre Antwort · ",
   correctAnswer: "Richtige Antwort:",
   whyCorrect: "Warum das richtig ist",
   whyWrong: "Warum Ihre Antwort falsch war",

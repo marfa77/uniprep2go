@@ -70,6 +70,8 @@ export const NL: MockResultCopy = {
   samplePhraseFull: "deze simulator",
   resultEyebrowFree: "Resultaat gratis diagnostiek",
   resultEyebrowFull: "Simulatorresultaat",
+  resultSectionAria: "Uw resultaat en volgende stap",
+  scoringAttempt: "Uw poging wordt nagekeken…",
   bankCarouselLead:
     "Oefen zwakke onderwerpen in de vragenbank en ontgrendel onbeperkte simulatoren en het deck met Exam Pass.",
   continueBank: "Vragenbank voortzetten",

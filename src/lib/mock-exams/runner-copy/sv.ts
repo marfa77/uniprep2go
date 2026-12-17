@@ -27,6 +27,7 @@ export const SV: MockRunnerCopy = {
   continueExam: "Fortsätt provet",
   correct: "Rätt",
   incorrect: "Fel",
+  learnYourAnswerPrefix: "Ditt svar · ",
   correctAnswer: "Rätt svar:",
   whyCorrect: "Varför det är rätt",
   whyWrong: "Varför ditt svar var fel",

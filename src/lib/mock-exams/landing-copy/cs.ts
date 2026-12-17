@@ -7,6 +7,7 @@ export const CS: MockLandingCopy = {
   readinessTargetLabel: "Cíl připravenosti",
   timedLearnSubtitle: "Bez časového limitu · okamžitá zpětná vazba",
   practiceModeAria: "Režim procvičování",
+  startPanelAria: "Spuštění časovaného testu",
   examModeTitle: "Režim zkoušky",
   examModeSubtitle: "Test na čas, vyhodnocení po odeslání",
   learnModeTitle: "Režim učení",

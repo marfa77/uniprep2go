@@ -7,6 +7,7 @@ export const FR: MockLandingCopy = {
   readinessTargetLabel: "Seuil de réussite",
   timedLearnSubtitle: "Sans chronomètre · retour immédiat",
   practiceModeAria: "Mode d'entraînement",
+  startPanelAria: "Démarrage du test d'entraînement chronométré",
   examModeTitle: "Mode examen",
   examModeSubtitle: "Test chronométré, corrections après envoi",
   learnModeTitle: "Mode apprentissage",

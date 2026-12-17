@@ -27,6 +27,7 @@ export const CS: MockRunnerCopy = {
   continueExam: "Pokračovat ve zkoušce",
   correct: "Správně",
   incorrect: "Špatně",
+  learnYourAnswerPrefix: "Vaše odpověď · ",
   correctAnswer: "Správná odpověď:",
   whyCorrect: "Proč je to správně",
   whyWrong: "Proč byla vaše odpověď špatně",

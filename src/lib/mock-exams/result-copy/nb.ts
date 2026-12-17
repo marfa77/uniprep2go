@@ -70,6 +70,8 @@ export const NB: MockResultCopy = {
   samplePhraseFull: "denne simulatoren",
   resultEyebrowFree: "Resultat av gratis diagnose",
   resultEyebrowFull: "Simulatorresultat",
+  resultSectionAria: "Resultatet ditt og neste steg",
+  scoringAttempt: "Vurderer forsøket ditt…",
   bankCarouselLead:
     "Øv svake tema i spørsmålsbanken, og lås opp ubegrensede simulatorer og deck med Exam Pass.",
   continueBank: "Fortsett spørsmålsbank",

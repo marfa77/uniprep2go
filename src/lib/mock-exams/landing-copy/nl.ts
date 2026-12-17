@@ -7,6 +7,7 @@ export const NL: MockLandingCopy = {
   readinessTargetLabel: "Gereedheidsdoel",
   timedLearnSubtitle: "Zonder tijdslimiet · directe feedback",
   practiceModeAria: "Oefenmodus",
+  startPanelAria: "Start van de getimede oefentest",
   examModeTitle: "Examenmodus",
   examModeSubtitle: "Getimede test, feedback na inzenden",
   learnModeTitle: "Leermodus",

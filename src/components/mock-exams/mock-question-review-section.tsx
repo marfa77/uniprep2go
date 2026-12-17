@@ -206,7 +206,10 @@ export function MockQuestionReviewSection({
   }
 
   return (
-    <section className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8">
+    <section
+      aria-label={resultCopy.questionReviewHeading}
+      className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8"
+    >
       <h3 className="text-2xl font-semibold tracking-tight">{resultCopy.questionReviewHeading}</h3>
       {!fullAccess ? (
         <p className="mt-3 text-sm font-medium leading-6 text-[#18140f]">

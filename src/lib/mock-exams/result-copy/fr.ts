@@ -70,6 +70,8 @@ export const FR: MockResultCopy = {
   samplePhraseFull: "ce simulateur",
   resultEyebrowFree: "Résultat du diagnostic gratuit",
   resultEyebrowFull: "Résultat du simulateur",
+  resultSectionAria: "Votre résultat et prochaine étape",
+  scoringAttempt: "Calcul de votre tentative…",
   bankCarouselLead:
     "Révisez les thèmes faibles en banque de questions, puis débloquez les simulateurs illimités et le deck avec l’Exam Pass.",
   continueBank: "Continuer la banque de questions",

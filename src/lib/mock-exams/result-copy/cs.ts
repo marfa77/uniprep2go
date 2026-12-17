@@ -70,6 +70,8 @@ export const CS: MockResultCopy = {
   samplePhraseFull: "tomto simulátoru",
   resultEyebrowFree: "Výsledek bezplatné diagnostiky",
   resultEyebrowFull: "Výsledek simulátoru",
+  resultSectionAria: "Váš výsledek a další krok",
+  scoringAttempt: "Vyhodnocování pokusu…",
   bankCarouselLead:
     "Procvičujte slabá témata v banku otázek a odemkněte neomezené simulátory i deck s Exam Pass.",
   continueBank: "Pokračovat v bance otázek",

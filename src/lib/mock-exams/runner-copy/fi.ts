@@ -27,6 +27,7 @@ export const FI: MockRunnerCopy = {
   continueExam: "Jatka koetta",
   correct: "Oikein",
   incorrect: "Väärin",
+  learnYourAnswerPrefix: "Vastauksesi · ",
   correctAnswer: "Oikea vastaus:",
   whyCorrect: "Miksi tämä on oikein",
   whyWrong: "Miksi vastauksesi oli väärin",
