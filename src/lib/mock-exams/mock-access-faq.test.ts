@@ -23,7 +23,7 @@ describe("mock access FAQ disclosure", () => {
         .filter((faq) => /^is there a free .*practice test/i.test(faq.question))
         .filter(
           (faq) =>
-            !/first \d+ questions|\d+ questions free|unlimited retakes|first (UniPrep2Go )?(timed )?mock\b[^.;]{0,60}\bfree|first mock free|free \d+-question diagnostic/i.test(
+            !/first \d+ questions free in fixed bank order|first \d+ questions|\d+ questions free in fixed bank order|unlimited retakes on that sample|first (UniPrep2Go )?(timed )?mock\b[^.;]{0,80}\bfree|first mock free|free \d+-question diagnostic/i.test(
               faq.answer,
             ),
         )

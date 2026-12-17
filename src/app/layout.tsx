@@ -40,8 +40,7 @@ export default async function RootLayout({
 }>) {
   const headerList = await headers();
   const htmlLangHeader = headerList.get("x-html-lang");
-  const lang =
-    htmlLangHeader === "fr" ? "fr" : htmlLangHeader === "nl" ? "nl-BE" : "en";
+  const lang = htmlLangHeader && htmlLangHeader !== "en" ? htmlLangHeader : "en";
   const consentRegion = await getServerConsentRegion();
 
   return (

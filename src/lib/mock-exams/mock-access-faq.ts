@@ -19,7 +19,7 @@ const FREE_PRACTICE_QUESTION =
   /^(is there|are there|where is|where can i (take|find)|which .+ have|do you have)\b[^?]*\bfree\b([^?]*)\b(practice tests?|mocks?|readiness checks?|diagnostics?)\b/i;
 
 const ALREADY_DISCLOSED =
-  /first \d+ questions|\d+ questions free|unlimited retakes|first (UniPrep2Go )?(timed )?(mock|attempt)\b[^.;]{0,60}\bfree|first mock free|free \d+-question diagnostic/i;
+  /first \d+ questions free in fixed bank order|first \d+ questions|\d+ questions free in fixed bank order|unlimited retakes on that sample|first (UniPrep2Go )?(timed )?(mock|attempt)\b[^.;]{0,80}\bfree|first mock free|free \d+-question diagnostic/i;
 
 function examFromQuestion(match: RegExpMatchArray): string | undefined {
   const name = match[3]

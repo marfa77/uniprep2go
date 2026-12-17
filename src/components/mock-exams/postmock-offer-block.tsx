@@ -16,6 +16,7 @@ import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { getQuestionReviewGateCopy } from "@/lib/mock-exams/question-review-gate";
 import { POSTMOCK_OFFER_RESULTS_SECTION_ID } from "@/lib/postmock-offer/results-section-id";
+import { postmockOfferLifetimeLabel } from "@/lib/postmock-offer/lifetime-label";
 
 const postmockOfferViewSeen = new Set<string>();
 
@@ -211,7 +212,7 @@ export function PostMockOfferBlock({
           </span>{" "}
           <span className="text-[#18140f]">
             → ${POSTMOCK_OFFER_DISCOUNTED_PRICE_USD.toFixed(2)}{" "}
-            {offerLocale === "fr" ? "à vie" : "lifetime"}
+            {postmockOfferLifetimeLabel(offerLocale)}
           </span>
         </p>
       </div>
