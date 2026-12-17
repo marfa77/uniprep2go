@@ -1,5 +1,9 @@
 import { getCivicChromeCopy } from "./civic-mock-chrome-copy";
-import { civicMockRunnerUiLocale, isCivicMockRunnerUiSlug } from "./civic-mock-ui-slugs";
+import {
+  civicMockRunnerUiLocale,
+  isCivicMockRunnerUiSlug,
+  isNonEnglishCivicMockPage,
+} from "./civic-mock-ui-slugs";
 
 const EXAM_BODY_BY_SLUG: Readonly<Record<string, string>> = {
   "ccse-espana-readiness-check":
@@ -106,8 +110,15 @@ export function civicDisplayTopicLabel(
   topicId: string,
   fallback: string,
 ): string {
-  if (!isCivicMockRunnerUiSlug(mockSlug)) return fallback;
+  if (!isNonEnglishCivicMockPage(mockSlug) && !isCivicMockRunnerUiSlug(mockSlug)) return fallback;
   return TOPIC_LABELS_BY_SLUG[mockSlug]?.[topicId] ?? fallback;
+}
+
+export function civicLocalizedTopicLabels(
+  mockSlug: string,
+  items: ReadonlyArray<{ topicId: string; topicLabel: string }>,
+): string[] {
+  return items.map((item) => resolveMockTopicDisplayLabel(mockSlug, item.topicId, item.topicLabel));
 }
 
 export function mockTopicFallbackLabel(mockSlug: string): string {

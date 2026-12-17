@@ -4,6 +4,10 @@ import { mockReadinessTargetLabel } from "@/lib/mock-exams/mock-labels";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { buildMockExamFaqs, buildMockSeoPageCopy } from "@/lib/mock-exams/seo";
 import { civicDisplayTopicLabel } from "@/lib/mock-exams/civic-mock-display-labels";
+import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
+import { buildCivicMockExamFaqs } from "@/lib/mock-exams/civic-mock-faq";
+import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
+import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import { mockFunnelNoticeForLinkedDeck } from "@/lib/mock-exams/pricing";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { SimpleMarkdownBlock, renderInlineMarkdown } from "@/lib/simple-markdown";
@@ -107,24 +111,46 @@ export function MockExamHowToPrepareSection({ config }: { config: MockExamConfig
   );
 }
 
-export function MockExamTopicOutlineSection({ config }: { config: MockExamConfig }) {
+export function MockExamTopicOutlineSection({
+  config,
+  enrichment,
+}: {
+  config: MockExamConfig;
+  enrichment?: CivicPageEnrichmentCopy;
+}) {
   const copy = buildMockSeoPageCopy(config);
+  const civicLocale = civicMockPageUiLocale(config.slug);
+  const localizedBlurbs =
+    civicLocale != null
+      ? getLocalizedCitizenshipExplainer(config.slug, civicLocale)?.topicBlurbs
+      : undefined;
   const blurbs: Array<{ id: string; label: string; blurb: string }> = copy.topicBlurbs ?? [];
+  const topicSummary =
+    enrichment != null
+      ? config.topics
+          .map((topic) => civicDisplayTopicLabel(config.slug, topic.id, topic.label))
+          .join(" · ")
+      : copy.topicSummary;
 
   return (
     <section className="mt-10" id="topic-outline">
-      <h2 className="text-2xl font-semibold tracking-tight">Topic outline</h2>
+      <h2 className="text-2xl font-semibold tracking-tight">
+        {enrichment?.topicOutlineHeading ?? "Topic outline"}
+      </h2>
       <p className="mt-4 text-base leading-8 text-[#4f493e]">
-        Core domains candidates usually study for {config.shortTitle}: {copy.topicSummary}.
+        {enrichment?.topicOutlineLead(config.shortTitle, topicSummary) ??
+          `Core domains candidates usually study for ${config.shortTitle}: ${topicSummary}.`}
       </p>
       <ul className="mt-5 space-y-4">
         {config.topics.map((topic) => {
-          const blurb = blurbs.find((item) => item.id === topic.id)?.blurb;
+          const label = civicDisplayTopicLabel(config.slug, topic.id, topic.label);
+          const blurb =
+            localizedBlurbs?.find((item) => item.id === topic.id)?.blurb ??
+            blurbs.find((item) => item.id === topic.id)?.blurb ??
+            (localizedBlurbs == null ? enrichment?.topicBlurbTemplate(label) : undefined);
           return (
             <li key={topic.id} className="border-l-2 border-[#1f3a5f]/25 pl-4">
-              <p className="font-semibold text-[#18140f]">
-                {civicDisplayTopicLabel(config.slug, topic.id, topic.label)}
-              </p>
+              <p className="font-semibold text-[#18140f]">{label}</p>
               {blurb ? <p className="mt-1 text-sm leading-7 text-[#4f493e]">{blurb}</p> : null}
             </li>
           );
@@ -208,7 +234,10 @@ export function MockExamFaqSection({
   config: MockExamConfig;
   skip?: number;
 }) {
-  const faqs = buildMockExamFaqs(config).slice(skip);
+  const civicLocale = civicMockPageUiLocale(config.slug);
+  const faqs = (
+    civicLocale ? buildCivicMockExamFaqs(config, civicLocale) : buildMockExamFaqs(config)
+  ).slice(skip);
 
   return (
     <dl className="space-y-5">
@@ -226,16 +255,23 @@ export function MockExamFaqSection({
 export function MockExamFeaturedFaqSection({
   config,
   limit = 4,
+  featuredFaqHeading,
 }: {
   config: MockExamConfig;
   limit?: number;
+  featuredFaqHeading?: string;
 }) {
   const copy = buildMockSeoPageCopy(config);
-  const faqs = buildMockExamFaqs(config).slice(0, limit);
+  const civicLocale = civicMockPageUiLocale(config.slug);
+  const faqs = (
+    civicLocale ? buildCivicMockExamFaqs(config, civicLocale) : buildMockExamFaqs(config)
+  ).slice(0, limit);
 
   return (
     <section className="mt-10" id="mock-faq-featured">
-      <h2 className="text-2xl font-semibold tracking-tight">{copy.practiceTestLabel} — quick answers</h2>
+      <h2 className="text-2xl font-semibold tracking-tight">
+        {featuredFaqHeading ?? `${copy.practiceTestLabel} — quick answers`}
+      </h2>
       <div className="mt-6 space-y-6">
         {faqs.map((faq) => (
           <article key={faq.question}>

@@ -7,7 +7,10 @@ import { MockQuestionReviewSection } from "./mock-question-review-section";
 import { MockCompanionDecksPanel, type MockCompanionCheckout } from "./mock-companion-decks-panel";
 import { diagnosticSampleNote, diagnosticTopicLabel } from "@/lib/mock-exams/result-upsell";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
-import { civicDisplayTopicLabel } from "@/lib/mock-exams/civic-mock-display-labels";
+import {
+  civicDisplayTopicLabel,
+  civicLocalizedTopicLabels,
+} from "@/lib/mock-exams/civic-mock-display-labels";
 
 function verdictStyles(verdict: MockReport["verdict"]) {
   switch (verdict) {
@@ -85,7 +88,7 @@ export function MockReportPanel({
   const shouldRecommendDeck =
     report.verdict === "NO PASS" || report.verdict === "BORDERLINE RISK";
   const showExamPacing = sessionMode === "exam";
-  const weakTopicLabels = report.repairPlan.map((item) => item.topicLabel);
+  const weakTopicLabels = civicLocalizedTopicLabels(config.slug, report.repairPlan);
   const repairPlanSection = (
     <section
       className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8"

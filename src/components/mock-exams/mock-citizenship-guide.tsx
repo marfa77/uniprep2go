@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
 import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
 import type { CitizenshipGuideContent } from "@/lib/mock-exams/citizenship-guide-content";
+import type { CivicGuideChromeCopy } from "@/lib/mock-exams/civic-mock-guide-chrome";
 import type { PublicLinkedDeckRef } from "@/lib/public-buyer-wire";
 
 type GuideCtaBarProps = {
@@ -9,19 +10,21 @@ type GuideCtaBarProps = {
   linkedCheckout: LinkedDeckCheckout | null;
   linkedDeck: PublicLinkedDeckRef | undefined;
   variant: "top" | "bottom";
+  guideChrome?: CivicGuideChromeCopy;
 };
 
 function deckSecondaryLabel(
   linkedDeck: PublicLinkedDeckRef | undefined,
   linkedCheckout: LinkedDeckCheckout | null,
+  guideChrome: CivicGuideChromeCopy,
 ) {
   if (linkedCheckout?.ctaLabel) {
     return linkedCheckout.ctaLabel;
   }
   if (linkedDeck?.status === "available") {
-    return "Get Anki deck";
+    return guideChrome.deckLiveFallback;
   }
-  return "Anki deck";
+  return guideChrome.deckPlannedFallback;
 }
 
 export function MockCitizenshipGuideCtaBar({
@@ -29,7 +32,18 @@ export function MockCitizenshipGuideCtaBar({
   linkedCheckout,
   linkedDeck,
   variant,
+  guideChrome,
 }: GuideCtaBarProps) {
+  const chrome = guideChrome ?? {
+    ctaEyebrowTop: "Free practice",
+    ctaEyebrowBottom: "Ready to score your weak topics?",
+    startFreeMock: (examLabel: string) => `Start free ${examLabel} mock`,
+    deckLiveFallback: "Get Anki deck",
+    deckPlannedFallback: "Anki deck",
+    blogLead: "Deeper angle:",
+    blogFallback: "Read the guide",
+    officialFactsNote: "Official format facts stay on this page.",
+  };
   const showDeck = guide.deckCta === "live" && Boolean(linkedDeck);
   const deckHref = linkedCheckout?.checkoutUrl
     ? linkedCheckout.checkoutUrl
@@ -45,14 +59,14 @@ export function MockCitizenshipGuideCtaBar({
       }`}
     >
       <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#1f3a5f]">
-        {variant === "top" ? "Free practice" : "Ready to score your weak topics?"}
+        {variant === "top" ? chrome.ctaEyebrowTop : chrome.ctaEyebrowBottom}
       </p>
       <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <a
           className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#18140f] px-6 text-sm font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
           href="#start-mock"
         >
-          Start free {guide.examLabel} mock
+          {chrome.startFreeMock(guide.examLabel)}
         </a>
         {showDeck && deckHref ? (
           linkedCheckout?.checkoutUrl ? (
@@ -62,28 +76,28 @@ export function MockCitizenshipGuideCtaBar({
               href={linkedCheckout.checkoutUrl}
               source={`mock:${guide.slug}:guide:${variant}:deck`}
             >
-              {deckSecondaryLabel(linkedDeck, linkedCheckout)}
+              {deckSecondaryLabel(linkedDeck, linkedCheckout, chrome)}
             </TrackedCheckoutLink>
           ) : (
             <Link
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#18140f]/20 px-6 text-sm font-semibold text-[#18140f] transition hover:border-[#18140f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]"
               href={deckHref}
             >
-              {deckSecondaryLabel(linkedDeck, linkedCheckout)}
+              {deckSecondaryLabel(linkedDeck, linkedCheckout, chrome)}
             </Link>
           )
         ) : null}
       </div>
       {variant === "bottom" && guide.blogAngleSlug ? (
         <p className="mt-3 text-sm text-[#5f5749]">
-          Deeper angle:{" "}
+          {chrome.blogLead}{" "}
           <Link
             className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
             href={`/blog/${guide.blogAngleSlug}`}
           >
-            {guide.blogAngleLabel ?? "Read the guide"}
+            {guide.blogAngleLabel ?? chrome.blogFallback}
           </Link>
-          . Official format facts stay on this page.
+          . {chrome.officialFactsNote}
         </p>
       ) : null}
     </section>

@@ -90,9 +90,12 @@ import { getMockLandingCopy } from "@/lib/mock-exams/mock-landing-copy";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
+import { getCivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
+import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import {
   civicDisplayExamBody,
   civicDisplayTopicLabel,
+  civicLocalizedTopicLabels,
 } from "@/lib/mock-exams/civic-mock-display-labels";
 import {
   isMockStartInteractiveReady,
@@ -302,6 +305,10 @@ export function MockExamClient({
     skuFullyOwned: initialExamPassOwned,
     useStripeCheckout,
   };
+  const civicPageLocale = civicMockPageUiLocale(config.slug);
+  const civicHaveKeySummary = civicPageLocale
+    ? getCivicPageEnrichmentCopy(civicPageLocale).haveActivationKey
+    : undefined;
   const resolvedInitialMode = initialMode === "learn" ? "learn" : "exam";
   const [screen, setScreen] = useState<Screen>("landing");
   const [runnerPhase, setRunnerPhase] = useState<MockRunnerPhase>("question");
@@ -921,6 +928,7 @@ export function MockExamClient({
     const isFreeDiagnostic = sessionFree && freeIsShort;
     const resultsLocale = mockRunnerUiLocale(config.slug);
     const upsell = buildResultUpsell({
+      mockSlug: config.slug,
       report,
       isFreeDiagnostic,
       locale: resultsLocale,
@@ -996,7 +1004,7 @@ export function MockExamClient({
                 ? {
                     href: `/mock-exams/${config.slug}/cards`,
                     unlocked: bankUnlocked,
-                    topicLine: report.repairPlan.map((item) => item.topicLabel).filter(Boolean).join(", "),
+                    topicLine: civicLocalizedTopicLabels(config.slug, report.repairPlan).filter(Boolean).join(", "),
                   }
                 : null
             }
@@ -1055,7 +1063,7 @@ export function MockExamClient({
               activePostmockOffer={activePostmockOffer}
               attemptSeed={attemptSeed}
               bankCarouselHref={hasQuestionBank ? `/mock-exams/${config.slug}/cards` : null}
-              bankTopicLine={report.repairPlan.map((item) => item.topicLabel).filter(Boolean).join(", ")}
+              bankTopicLine={civicLocalizedTopicLabels(config.slug, report.repairPlan).filter(Boolean).join(", ")}
               deckCardCount={linkedDeckCardCount}
               deckSlug={config.linkedDeckSlug}
               includesAnkiDeck={Boolean(linkedCheckout?.checkoutUrl)}
@@ -1236,6 +1244,7 @@ export function MockExamClient({
               {paywallEnabled && startDecision === "free" && !unlimitedMockPass ? (
                 <MockPassKeyForm
                   deckSlug={config.linkedDeckSlug}
+                  haveKeySummary={civicHaveKeySummary}
                   mockSlug={config.slug}
                   onRedeemed={handleRedeemed}
                   placement="start"

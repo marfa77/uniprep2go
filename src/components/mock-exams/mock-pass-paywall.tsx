@@ -19,6 +19,8 @@ import { fetchClientProductAccess } from "@/lib/mock-exams/client-access";
 import { MockPassKeyForm } from "./mock-pass-key-form";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { getMockPaywallChromeCopy } from "@/lib/mock-exams/paywall-chrome-copy";
+import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
+import { getCivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
 import { paywallFreeAttemptSuffix } from "@/lib/mock-exams/paywall-free-attempt-suffix";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
@@ -101,6 +103,10 @@ export function MockPassPaywall({
   const freeAttemptLabel = formatFreeAttempt(freeAttempt);
   const uiLocale = mockRunnerUiLocale(mockSlug);
   const chrome = getMockPaywallChromeCopy(uiLocale);
+  const civicPageLocale = civicMockPageUiLocale(mockSlug);
+  const haveKeySummary = civicPageLocale
+    ? getCivicPageEnrichmentCopy(civicPageLocale).haveActivationKey
+    : undefined;
   const qCount = questionCount ?? 60;
   const freeSuffix = paywallFreeAttemptSuffix(uiLocale, freeAttemptLabel);
 
@@ -189,6 +195,7 @@ export function MockPassPaywall({
 
         <MockPassKeyForm
           deckSlug={deckSlug}
+          haveKeySummary={haveKeySummary}
           mockSlug={mockSlug}
           onRedeemed={onRedeemed}
           placement={placement}

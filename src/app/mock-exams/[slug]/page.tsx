@@ -142,7 +142,14 @@ import {
   civicUnofficialNote,
   usesGenericCivicLandingSurface,
 } from "@/lib/mock-exams/civic-mock-landing-surface";
-import { civicMockRunnerUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
+import {
+  civicMockPageUiLocale,
+  civicMockRunnerUiLocale,
+} from "@/lib/mock-exams/civic-mock-ui-slugs";
+import { getCivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
+import { getCivicGuideChrome } from "@/lib/mock-exams/civic-mock-guide-chrome";
+import { buildCivicMockOfficialTrustStrip } from "@/lib/mock-exams/civic-mock-trust-strip";
+import { examPassCheckoutLabelForLocale } from "@/lib/mock-exams/mock-result-copy";
 
 export const revalidate = 3600;
 
@@ -259,6 +266,12 @@ export default async function MockExamPage({
         deckCardCount: flandersDeckCardCount ?? 0,
       })
     : null;
+  const civicPageLocale = civicMockPageUiLocale(config.slug);
+  const civicEnrichment = civicPageLocale ? getCivicPageEnrichmentCopy(civicPageLocale) : null;
+  const civicGuideChrome = civicPageLocale ? getCivicGuideChrome(civicPageLocale) : null;
+  const civicExamPassCheckoutCta = civicPageLocale
+    ? examPassCheckoutLabelForLocale(civicPageLocale)
+    : null;
   const genericCivicLocale = usesGenericCivicLandingSurface(config.slug)
     ? civicMockRunnerUiLocale(config.slug)
     : null;
@@ -318,10 +331,9 @@ export default async function MockExamPage({
       ? {
           deckSlug: pricedLinkedDeck.slug,
           checkoutUrl: pricedLinkedDeck.checkoutUrl,
-          ctaLabel: getDeckCheckoutCtaLabel(
-            pricedLinkedDeck,
-            formatDeckPriceLabel(pricedLinkedDeck),
-          ),
+          ctaLabel:
+            civicExamPassCheckoutCta ??
+            getDeckCheckoutCtaLabel(pricedLinkedDeck, formatDeckPriceLabel(pricedLinkedDeck)),
         }
       : null,
   );
@@ -348,10 +360,9 @@ export default async function MockExamPage({
       ? {
           deckSlug: pricedPassPack.slug,
           checkoutUrl: pricedPassPack.checkoutUrl,
-          ctaLabel: getDeckCheckoutCtaLabel(
-            pricedPassPack,
-            formatDeckPriceLabel(pricedPassPack),
-          ),
+          ctaLabel:
+            civicExamPassCheckoutCta ??
+            getDeckCheckoutCtaLabel(pricedPassPack, formatDeckPriceLabel(pricedPassPack)),
         }
       : null;
   const packPriceLabel =
@@ -421,6 +432,7 @@ export default async function MockExamPage({
       >
         <MockExamBreadcrumb
           config={clientConfig}
+          enrichment={civicEnrichment ?? undefined}
           verticalLabelOverride={
             isFrExamenCiviqueMockSlug(config.slug)
               ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
@@ -541,10 +553,15 @@ export default async function MockExamPage({
               ? FR_EXAMEN_CIVIQUE_TRUST_STRIP
               : isFlandersMoMockSlug(config.slug)
                 ? FLANDERS_MO_TRUST_STRIP
-                : buildMockOfficialSourceTrustStripForConfig(clientConfig, {
-                    officialFormat: getMockSeoProfile(clientConfig).officialFormat,
-                    certifier: official.certifier,
-                  })
+                : civicPageLocale
+                  ? buildCivicMockOfficialTrustStrip(clientConfig, civicPageLocale, {
+                      officialFormat: getMockSeoProfile(clientConfig).officialFormat,
+                      certifier: official.certifier,
+                    })
+                  : buildMockOfficialSourceTrustStripForConfig(clientConfig, {
+                      officialFormat: getMockSeoProfile(clientConfig).officialFormat,
+                      certifier: official.certifier,
+                    })
           }
         />
 
@@ -556,6 +573,7 @@ export default async function MockExamPage({
             {showHeroAccessCta ? null : (
               <MockCitizenshipGuideCtaBar
                 guide={citizenshipGuide}
+                guideChrome={civicGuideChrome ?? undefined}
                 linkedCheckout={linkedCheckout}
                 linkedDeck={linkedDeck}
                 variant="top"
@@ -651,7 +669,10 @@ export default async function MockExamPage({
         {config.slug === "cfa-level-1-readiness-check" ? (
           <ReportLayoutPreview freeQuestionCount={resolveFreeQuestionCount(config)} />
         ) : (
-          <MockExamTopicOutlineSection config={clientConfig} />
+          <MockExamTopicOutlineSection
+            config={clientConfig}
+            enrichment={civicEnrichment ?? undefined}
+          />
         )}
 
         {showSampleQuestions ? (
@@ -700,7 +721,7 @@ export default async function MockExamPage({
           </>
         ) : null}
 
-        <MockExamSnapshot config={clientConfig} />
+        <MockExamSnapshot config={clientConfig} enrichment={civicEnrichment ?? undefined} />
         <MockMissCohortPanel config={clientConfig} cohort={missCohort} />
         {mockExamVersion ? <DeckExamVersionBlock model={mockExamVersion} /> : null}
 
@@ -711,12 +732,16 @@ export default async function MockExamPage({
           variant="mock"
         />
 
-        <MockExamFeaturedFaqSection config={clientConfig} limit={6} />
+        <MockExamFeaturedFaqSection
+          config={clientConfig}
+          featuredFaqHeading={civicEnrichment?.featuredFaqHeading(config.shortTitle)}
+          limit={6}
+        />
 
         <CollapsibleDetails
-          hint="Additional format, scoring, and disclaimer questions"
+          hint={civicEnrichment?.moreFaqHint ?? "Additional format, scoring, and disclaimer questions"}
           id="mock-faq"
-          summary="More FAQ"
+          summary={civicEnrichment?.moreFaqSummary ?? "More FAQ"}
         >
           <MockExamFaqSection config={clientConfig} skip={6} />
         </CollapsibleDetails>
@@ -729,7 +754,11 @@ export default async function MockExamPage({
           summary={`About the ${examFactsProfile?.exam_facts.exam_name ?? config.shortTitle} exam`}
         >
           <div className="space-y-10 [&_aside]:!mt-0 [&_section]:!mt-0">
-            <MockOfficialResourcesPanel config={clientConfig} resources={official} />
+            <MockOfficialResourcesPanel
+              config={clientConfig}
+              enrichment={civicEnrichment ?? undefined}
+              resources={official}
+            />
             <MockExamWhatIsSection config={clientConfig} />
             <MockExamWhoForSection config={clientConfig} />
             {editorialBundle?.howToPrepare ? null : (
@@ -773,13 +802,16 @@ export default async function MockExamPage({
 
         <MockRelatedExamsSection config={clientConfig} />
         <RelatedExamGuidesSection
-          heading="Guides for this exam"
+          browseAllLabel={civicEnrichment?.relatedGuidesBrowseAll}
+          heading={civicEnrichment?.relatedGuidesHeading ?? "Guides for this exam"}
+          lead={civicEnrichment?.relatedGuidesLead}
           mockSlug={config.slug}
         />
 
         {citizenshipGuide ? (
           <MockCitizenshipGuideCtaBar
             guide={citizenshipGuide}
+            guideChrome={civicGuideChrome ?? undefined}
             linkedCheckout={linkedCheckout}
             linkedDeck={linkedDeck}
             variant="bottom"

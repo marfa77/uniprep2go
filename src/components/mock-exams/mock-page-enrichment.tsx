@@ -15,6 +15,8 @@ import { getMocksByVertical } from "@/lib/mock-exams/hub-clusters";
 import { shouldIndexMockExam } from "@/lib/seo";
 import { getMockOfficialResources, type MockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
+import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
+import { civicDisplayExamBody } from "@/lib/mock-exams/civic-mock-display-labels";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 
 function ExternalLink({
@@ -42,16 +44,19 @@ function ExternalLink({
 export function MockExamBreadcrumb({
   config,
   verticalLabelOverride,
+  enrichment,
 }: {
   config: MockExamConfig;
   verticalLabelOverride?: string;
+  enrichment?: CivicPageEnrichmentCopy;
 }) {
   const vertical = getVerticalDefinition(config.verticalId);
-  const verticalLabel = verticalLabelOverride ?? vertical?.label;
+  const verticalLabel =
+    verticalLabelOverride ?? enrichment?.breadcrumbVertical ?? vertical?.label;
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-[#5f5749]">
       <Link className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline" href="/mock-exams">
-        Free mocks
+        {enrichment?.breadcrumbHub ?? "Free mocks"}
       </Link>
       <span aria-hidden className="mx-2">
         /
@@ -75,34 +80,59 @@ export function MockExamBreadcrumb({
 }
 
 /** Compact fact strip — unique numbers per exam, not a shared marketing blurb. */
-export function MockExamSnapshot({ config }: { config: MockExamConfig }) {
+export function MockExamSnapshot({
+  config,
+  enrichment,
+}: {
+  config: MockExamConfig;
+  enrichment?: CivicPageEnrichmentCopy;
+}) {
   const waitlist = config.status === "coming_soon";
   const shortFree = !waitlist && hasShortFreeDiagnostic(config);
+  const freeCount = resolveFreeQuestionCount(config);
+  const freeMin = freeDiagnosticMinutes(config);
   const items = [
     {
-      label: waitlist ? "Planned questions" : "Questions",
+      label: waitlist ? enrichment?.labelPlannedQuestions ?? "Planned questions" : enrichment?.labelQuestions ?? "Questions",
       value: shortFree
-        ? `${resolveFreeQuestionCount(config)} free · ${config.questionCount} full`
+        ? enrichment?.questionsShortFree(freeCount, config.questionCount) ??
+          `${freeCount} free · ${config.questionCount} full`
         : String(config.questionCount),
     },
     {
-      label: "Time",
+      label: enrichment?.labelTime ?? "Time",
       value: shortFree
-        ? `${freeDiagnosticMinutes(config)} min free · ${config.durationMinutes} min full`
+        ? enrichment?.timeShortFree(freeMin, config.durationMinutes) ??
+          `${freeMin} min free · ${config.durationMinutes} min full`
         : `${config.durationMinutes} min`,
     },
-    { label: "UniPrep2Go readiness target", value: `${config.passRule.passPercent}%` },
-    { label: "Domains", value: String(config.topics.length) },
-    { label: "Exam body", value: config.examBody },
     {
-      label: "Status",
-      value: waitlist ? "Coming soon" : config.status === "live" ? `Live · ${freeAccessClause(config)}` : "Preview",
+      label: enrichment?.labelReadinessTarget ?? "UniPrep2Go readiness target",
+      value: `${config.passRule.passPercent}%`,
+    },
+    { label: enrichment?.labelDomains ?? "Domains", value: String(config.topics.length) },
+    {
+      label: enrichment?.labelExamBody ?? "Exam body",
+      value: civicDisplayExamBody(config.slug, config.examBody),
+    },
+    {
+      label: enrichment?.labelStatus ?? "Status",
+      value: waitlist
+        ? enrichment?.labelComingSoon ?? "Coming soon"
+        : config.status === "live"
+          ? `${enrichment?.statusLivePrefix ?? "Live · "}${
+              enrichment?.freeAccessClause(freeCount) ?? freeAccessClause(config)
+            }`
+          : enrichment?.labelPreview ?? "Preview",
     },
   ];
 
   return (
-    <section className="mt-8" aria-label="What this session is">
-      <h2 className="text-xl text-ink">What this session is</h2>
+    <section
+      className="mt-8"
+      aria-label={enrichment?.sessionSnapshotAria ?? "What this session is"}
+    >
+      <h2 className="text-xl text-ink">{enrichment?.sessionSnapshotHeading ?? "What this session is"}</h2>
       <dl className="mt-4 grid gap-px border border-line bg-line sm:grid-cols-3">
         {items.map((item) => (
           <div className="bg-white px-4 py-4" key={item.label}>
@@ -119,9 +149,11 @@ export function MockExamSnapshot({ config }: { config: MockExamConfig }) {
 export function MockOfficialResourcesPanel({
   config,
   resources,
+  enrichment,
 }: {
   config: MockExamConfig;
   resources?: MockOfficialResources;
+  enrichment?: CivicPageEnrichmentCopy;
 }) {
   const resolved = resources ?? getMockOfficialResources(config);
 
@@ -132,7 +164,7 @@ export function MockOfficialResourcesPanel({
       id="official-resources"
     >
       <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#1f3a5f]">
-        Who certifies this exam
+        {enrichment?.certifierEyebrow ?? "Who certifies this exam"}
       </p>
       <p className="mt-2 text-base font-semibold text-[#18140f]">{resolved.certifier}</p>
       <p className="mt-2 text-sm leading-6 text-[#4f493e]">{resolved.trustLine}</p>
@@ -151,7 +183,8 @@ export function MockOfficialResourcesPanel({
         </ul>
       ) : null}
       <p className="mt-3 text-xs leading-5 text-[#7a6e5a]">
-        UniPrep2Go is independent prep — not affiliated with or endorsed by {resolved.certifier}.
+        {enrichment?.certifierIndependence(resolved.certifier) ??
+          `UniPrep2Go is independent prep — not affiliated with or endorsed by ${resolved.certifier}.`}
       </p>
     </aside>
   );

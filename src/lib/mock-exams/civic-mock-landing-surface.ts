@@ -125,7 +125,7 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
   "denmark-indfoedsretsproeven-readiness-check": {
     headline: "Indfødsretsprøven — gratis øvelsesprøve",
     eyebrow: "Danmark — Indfødsretsprøven · øvelsesprøve",
-    heroLine: "Tidsafgrænset tematræning — ikke den officielle værdidelen.",
+    heroLine: "Tidsafgrænset tematræning — ikke den officielle værdidel.",
     headerCta: "Gratis prøve",
     unofficialNote: "Uafhængig forberedelse — ikke officielt dansk materiale.",
     heroPassLine: (config, cards) =>

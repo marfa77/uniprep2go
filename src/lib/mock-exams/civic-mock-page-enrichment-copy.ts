@@ -1,0 +1,550 @@
+import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
+import { localeCopyOrEn } from "./locale-copy-fallback";
+
+export type CivicPageEnrichmentCopy = {
+  breadcrumbHub: string;
+  breadcrumbVertical: string;
+  haveActivationKey: string;
+  topicOutlineHeading: string;
+  topicOutlineLead: (shortTitle: string, topicSummary: string) => string;
+  topicBlurbTemplate: (topicLabel: string) => string;
+  sessionSnapshotAria: string;
+  sessionSnapshotHeading: string;
+  labelQuestions: string;
+  labelTime: string;
+  labelReadinessTarget: string;
+  labelDomains: string;
+  labelExamBody: string;
+  labelStatus: string;
+  labelPlannedQuestions: string;
+  labelComingSoon: string;
+  labelPreview: string;
+  questionsShortFree: (free: number, full: number) => string;
+  timeShortFree: (freeMin: number, fullMin: number) => string;
+  statusLivePrefix: string;
+  freeAccessClause: (freeCount: number) => string;
+  certifierEyebrow: string;
+  certifierIndependence: (certifier: string) => string;
+  moreFaqSummary: string;
+  moreFaqHint: string;
+  relatedGuidesHeading: string;
+  relatedGuidesLead: string;
+  relatedGuidesBrowseAll: string;
+  featuredFaqHeading: (shortTitle: string) => string;
+  jsonLdFreeOfferName: (freeCount: number) => string;
+  jsonLdFreeOfferDescription: (freeCount: number, freeMin: number) => string;
+};
+
+const EN: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Free mocks",
+  breadcrumbVertical: "Citizenship & naturalization",
+  haveActivationKey: "Have a key?",
+  topicOutlineHeading: "Topic outline",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Core domains candidates usually study for ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Practice questions on ${topicLabel}.`,
+  sessionSnapshotAria: "What this session is",
+  sessionSnapshotHeading: "What this session is",
+  labelQuestions: "Questions",
+  labelTime: "Time",
+  labelReadinessTarget: "UniPrep2Go readiness target",
+  labelDomains: "Domains",
+  labelExamBody: "Exam body",
+  labelStatus: "Status",
+  labelPlannedQuestions: "Planned questions",
+  labelComingSoon: "Coming soon",
+  labelPreview: "Preview",
+  questionsShortFree: (free, full) => `${free} free · ${full} full`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min free · ${fullMin} min full`,
+  statusLivePrefix: "Live · ",
+  freeAccessClause: (freeCount) =>
+    `first ${freeCount} questions free in bank order, unlimited retakes`,
+  certifierEyebrow: "Who certifies this exam",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go is independent prep — not affiliated with or endorsed by ${certifier}.`,
+  moreFaqSummary: "More FAQ",
+  moreFaqHint: "Additional format, scoring, and disclaimer questions",
+  relatedGuidesHeading: "Exam prep guides",
+  relatedGuidesLead:
+    "State rules, test-day logistics, and study plans that point back to this practice path.",
+  relatedGuidesBrowseAll: "Browse all exam prep guides →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — quick answers`,
+  jsonLdFreeOfferName: (freeCount) => `Free ${freeCount}-question diagnostic`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `First ${freeCount} questions free in fixed bank order / ${freeMin}-minute diagnostic (unlimited retakes). Full topic report and answer review included.`,
+};
+
+const FR: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Tests gratuits",
+  breadcrumbVertical: "Citoyenneté et naturalisation",
+  haveActivationKey: "Vous avez une clé ?",
+  topicOutlineHeading: "Plan des thèmes",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Domaines que les candidats révisent pour ${shortTitle} : ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Questions d'entraînement sur : ${topicLabel}.`,
+  sessionSnapshotAria: "Ce qu'est cette simulation",
+  sessionSnapshotHeading: "Ce qu'est cette simulation",
+  labelQuestions: "Questions",
+  labelTime: "Durée",
+  labelReadinessTarget: "Objectif de préparation UniPrep2Go",
+  labelDomains: "Domaines",
+  labelExamBody: "Organisme / cadre",
+  labelStatus: "Statut",
+  labelPlannedQuestions: "Questions prévues",
+  labelComingSoon: "Bientôt",
+  labelPreview: "Aperçu",
+  questionsShortFree: (free, full) => `${free} gratuites · ${full} complètes`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratuites · ${fullMin} min complètes`,
+  statusLivePrefix: "En ligne · ",
+  freeAccessClause: (freeCount) =>
+    `${freeCount} premières questions gratuites (ordre fixe), répétitions illimitées`,
+  certifierEyebrow: "Qui organise l'examen",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go est une préparation indépendante — non affiliée ni approuvée par ${certifier}.`,
+  moreFaqSummary: "Autres questions",
+  moreFaqHint: "Format, barème et mentions légales",
+  relatedGuidesHeading: "Guides de préparation",
+  relatedGuidesLead: "Démarches, jour J et plans d'étude liés à ce parcours.",
+  relatedGuidesBrowseAll: "Tous les guides →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — réponses rapides`,
+  jsonLdFreeOfferName: (freeCount) => `Diagnostic gratuit · ${freeCount} questions`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `${freeCount} premières questions gratuites dans l'ordre de la banque · ${freeMin} min · répétitions illimitées. Rapport par thème et revue des réponses inclus.`,
+};
+
+const ES: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Simulacros gratuitos",
+  breadcrumbVertical: "Ciudadanía y nacionalidad",
+  haveActivationKey: "¿Tiene una clave?",
+  topicOutlineHeading: "Temario",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Ámbitos que suelen estudiarse para ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Preguntas de práctica sobre ${topicLabel}.`,
+  sessionSnapshotAria: "Qué es esta sesión",
+  sessionSnapshotHeading: "Qué es esta sesión",
+  labelQuestions: "Preguntas",
+  labelTime: "Tiempo",
+  labelReadinessTarget: "Objetivo de preparación UniPrep2Go",
+  labelDomains: "Bloques",
+  labelExamBody: "Organismo",
+  labelStatus: "Estado",
+  labelPlannedQuestions: "Preguntas previstas",
+  labelComingSoon: "Próximamente",
+  labelPreview: "Vista previa",
+  questionsShortFree: (free, full) => `${free} gratis · ${full} completas`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min completas`,
+  statusLivePrefix: "Activo · ",
+  freeAccessClause: (freeCount) =>
+    `${freeCount} primeras preguntas gratis (orden fijo), repeticiones ilimitadas`,
+  certifierEyebrow: "Quién certifica el examen",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go es preparación independiente — no afiliada ni avalada por ${certifier}.`,
+  moreFaqSummary: "Más preguntas frecuentes",
+  moreFaqHint: "Formato, puntuación y avisos legales",
+  relatedGuidesHeading: "Guías de preparación",
+  relatedGuidesLead: "Trámites, día del examen y planes de estudio enlazados a esta ruta.",
+  relatedGuidesBrowseAll: "Ver todas las guías →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — respuestas rápidas`,
+  jsonLdFreeOfferName: (freeCount) => `Diagnóstico gratuito · ${freeCount} preguntas`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `${freeCount} primeras preguntas gratis en orden fijo · ${freeMin} min · repeticiones ilimitadas. Informe por tema y revisión de respuestas incluidos.`,
+};
+
+const DE: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Kostenlose Übungstests",
+  breadcrumbVertical: "Einbürgerung und Staatsbürgerschaft",
+  haveActivationKey: "Schlüssel vorhanden?",
+  topicOutlineHeading: "Themenüberblick",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Kernthemen für ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Übungsfragen zu: ${topicLabel}.`,
+  sessionSnapshotAria: "Was diese Prüfungssimulation ist",
+  sessionSnapshotHeading: "Was diese Prüfungssimulation ist",
+  labelQuestions: "Fragen",
+  labelTime: "Zeit",
+  labelReadinessTarget: "UniPrep2Go-Vorbereitungsziel",
+  labelDomains: "Themenbereiche",
+  labelExamBody: "Prüfungsträger",
+  labelStatus: "Status",
+  labelPlannedQuestions: "Geplante Fragen",
+  labelComingSoon: "Demnächst",
+  labelPreview: "Vorschau",
+  questionsShortFree: (free, full) => `${free} kostenlos · ${full} vollständig`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} Min. kostenlos · ${fullMin} Min. vollständig`,
+  statusLivePrefix: "Live · ",
+  freeAccessClause: (freeCount) =>
+    `erste ${freeCount} Fragen kostenlos (feste Reihenfolge), unbegrenzte Wiederholungen`,
+  certifierEyebrow: "Wer den Test vergibt",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go ist unabhängige Vorbereitung — nicht verbunden mit oder befürwortet von ${certifier}.`,
+  moreFaqSummary: "Weitere FAQ",
+  moreFaqHint: "Format, Bewertung und Hinweise",
+  relatedGuidesHeading: "Vorbereitungsguides",
+  relatedGuidesLead: "Ablauf, Prüfungstag und Lernpläne zu diesem Pfad.",
+  relatedGuidesBrowseAll: "Alle Guides →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — Kurzantworten`,
+  jsonLdFreeOfferName: (freeCount) => `Kostenlose Diagnose · ${freeCount} Fragen`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `Erste ${freeCount} Fragen kostenlos in fester Bankreihenfolge · ${freeMin} Min. · unbegrenzte Wiederholungen. Themenbericht und Antwortauswertung inklusive.`,
+};
+
+const NL: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Gratis oefentests",
+  breadcrumbVertical: "Burgerschap en naturalisatie",
+  haveActivationKey: "Sleutel bij de hand?",
+  topicOutlineHeading: "Thema-overzicht",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Kernonderwerpen voor ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Oefenvragen over ${topicLabel}.`,
+  sessionSnapshotAria: "Wat deze simulatie is",
+  sessionSnapshotHeading: "Wat deze simulatie is",
+  labelQuestions: "Vragen",
+  labelTime: "Tijd",
+  labelReadinessTarget: "UniPrep2Go-voorbereidingsdoel",
+  labelDomains: "Thema's",
+  labelExamBody: "Instantie",
+  labelStatus: "Status",
+  labelPlannedQuestions: "Geplande vragen",
+  labelComingSoon: "Binnenkort",
+  labelPreview: "Voorbeeld",
+  questionsShortFree: (free, full) => `${free} gratis · ${full} volledig`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min volledig`,
+  statusLivePrefix: "Live · ",
+  freeAccessClause: (freeCount) =>
+    `eerste ${freeCount} vragen gratis (vaste volgorde), onbeperkt herhalen`,
+  certifierEyebrow: "Wie het examen afneemt",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go is onafhankelijke voorbereiding — niet gelieerd aan of goedgekeurd door ${certifier}.`,
+  moreFaqSummary: "Meer FAQ",
+  moreFaqHint: "Formaat, scoring en disclaimers",
+  relatedGuidesHeading: "Voorbereidingsgidsen",
+  relatedGuidesLead: "Praktische tips en studieplannen bij dit traject.",
+  relatedGuidesBrowseAll: "Alle gidsen →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — korte antwoorden`,
+  jsonLdFreeOfferName: (freeCount) => `Gratis diagnostische toets · ${freeCount} vragen`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `Eerste ${freeCount} vragen gratis in vaste volgorde · ${freeMin} min · onbeperkt herhalen. Themarapport en antwoordreview inbegrepen.`,
+};
+
+const IT: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Simulazioni gratuite",
+  breadcrumbVertical: "Cittadinanza e naturalizzazione",
+  haveActivationKey: "Hai una chiave?",
+  topicOutlineHeading: "Programma dei temi",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Ambiti di studio per ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Domande di allenamento su ${topicLabel}.`,
+  sessionSnapshotAria: "Cos'è questa simulazione",
+  sessionSnapshotHeading: "Cos'è questa simulazione",
+  labelQuestions: "Domande",
+  labelTime: "Tempo",
+  labelReadinessTarget: "Obiettivo di preparazione UniPrep2Go",
+  labelDomains: "Aree",
+  labelExamBody: "Ente",
+  labelStatus: "Stato",
+  labelPlannedQuestions: "Domande previste",
+  labelComingSoon: "In arrivo",
+  labelPreview: "Anteprima",
+  questionsShortFree: (free, full) => `${free} gratuite · ${full} complete`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratuite · ${fullMin} min complete`,
+  statusLivePrefix: "Online · ",
+  freeAccessClause: (freeCount) =>
+    `prime ${freeCount} domande gratuite (ordine fisso), ripetizioni illimitate`,
+  certifierEyebrow: "Chi certifica l'esame",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go è preparazione indipendente — non affiliata né approvata da ${certifier}.`,
+  moreFaqSummary: "Altre FAQ",
+  moreFaqHint: "Formato, punteggio e note legali",
+  relatedGuidesHeading: "Guide di preparazione",
+  relatedGuidesLead: "Passi pratici e piani di studio collegati a questo percorso.",
+  relatedGuidesBrowseAll: "Tutte le guide →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — risposte rapide`,
+  jsonLdFreeOfferName: (freeCount) => `Diagnostico gratuito · ${freeCount} domande`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `Prime ${freeCount} domande gratuite in ordine fisso · ${freeMin} min · ripetizioni illimitate. Rapporto per tema e revisione risposte inclusi.`,
+};
+
+const PT: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Simulacros gratuitos",
+  breadcrumbVertical: "Nacionalidade e cidadania",
+  haveActivationKey: "Tem uma chave?",
+  topicOutlineHeading: "Temas do exame",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Domínios estudados para ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Perguntas de treino sobre ${topicLabel}.`,
+  sessionSnapshotAria: "O que é esta simulação",
+  sessionSnapshotHeading: "O que é esta simulação",
+  labelQuestions: "Perguntas",
+  labelTime: "Tempo",
+  labelReadinessTarget: "Meta de preparação UniPrep2Go",
+  labelDomains: "Temas",
+  labelExamBody: "Entidade",
+  labelStatus: "Estado",
+  labelPlannedQuestions: "Perguntas planeadas",
+  labelComingSoon: "Em breve",
+  labelPreview: "Pré-visualização",
+  questionsShortFree: (free, full) => `${free} grátis · ${full} completas`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min grátis · ${fullMin} min completas`,
+  statusLivePrefix: "Ativo · ",
+  freeAccessClause: (freeCount) =>
+    `primeiras ${freeCount} perguntas grátis (ordem fixa), repetições ilimitadas`,
+  certifierEyebrow: "Quem certifica o exame",
+  certifierIndependence: (certifier) =>
+    `A UniPrep2Go é preparação independente — não afiliada nem endossada por ${certifier}.`,
+  moreFaqSummary: "Mais FAQ",
+  moreFaqHint: "Formato, pontuação e avisos",
+  relatedGuidesHeading: "Guias de preparação",
+  relatedGuidesLead: "Passos práticos e planos de estudo ligados a este percurso.",
+  relatedGuidesBrowseAll: "Ver todos os guias →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — respostas rápidas`,
+  jsonLdFreeOfferName: (freeCount) => `Diagnóstico gratuito · ${freeCount} perguntas`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `Primeiras ${freeCount} perguntas grátis em ordem fixa · ${freeMin} min · repetições ilimitadas. Relatório por tema e revisão incluídos.`,
+};
+
+const CS: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Bezplatné tréninkové testy",
+  breadcrumbVertical: "Občanství a naturalizace",
+  haveActivationKey: "Máte klíč?",
+  topicOutlineHeading: "Přehled témat",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Hlavní oblasti pro ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Cvičné otázky k tématu ${topicLabel}.`,
+  sessionSnapshotAria: "Co tato simulace znamená",
+  sessionSnapshotHeading: "Co tato simulace znamená",
+  labelQuestions: "Otázky",
+  labelTime: "Čas",
+  labelReadinessTarget: "Cíl připravenosti UniPrep2Go",
+  labelDomains: "Oblasti",
+  labelExamBody: "Organizátor",
+  labelStatus: "Stav",
+  labelPlannedQuestions: "Plánované otázky",
+  labelComingSoon: "Připravujeme",
+  labelPreview: "Náhled",
+  questionsShortFree: (free, full) => `${free} zdarma · ${full} celkem`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min zdarma · ${fullMin} min celkem`,
+  statusLivePrefix: "Aktivní · ",
+  freeAccessClause: (freeCount) =>
+    `prvních ${freeCount} otázek zdarma (pevné pořadí), neomezené opakování`,
+  certifierEyebrow: "Kdo zkoušku pořádá",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go je nezávislá příprava — není spojena s ${certifier} ani jím schválena.`,
+  moreFaqSummary: "Další FAQ",
+  moreFaqHint: "Formát, bodování a upozornění",
+  relatedGuidesHeading: "Průvodci přípravou",
+  relatedGuidesLead: "Praktické kroky a studijní plány k této cestě.",
+  relatedGuidesBrowseAll: "Všechny průvodce →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — stručné odpovědi`,
+  jsonLdFreeOfferName: (freeCount) => `Bezplatný diagnostický test · ${freeCount} otázek`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `Prvních ${freeCount} otázek zdarma v pevném pořadí · ${freeMin} min · neomezené opakování. Přehled podle témat a kontrola odpovědí zahrnuty.`,
+};
+
+const PL: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Bezpłatne testy",
+  breadcrumbVertical: "Obywatelstwo i naturalizacja",
+  haveActivationKey: "Masz klucz?",
+  topicOutlineHeading: "Zakres tematyczny",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Główne obszary dla ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Pytania treningowe: ${topicLabel}.`,
+  sessionSnapshotAria: "Czym jest ta symulacja",
+  sessionSnapshotHeading: "Czym jest ta symulacja",
+  labelQuestions: "Pytania",
+  labelTime: "Czas",
+  labelReadinessTarget: "Cel gotowości UniPrep2Go",
+  labelDomains: "Dziedziny",
+  labelExamBody: "Organ egzaminujący",
+  labelStatus: "Status",
+  labelPlannedQuestions: "Planowane pytania",
+  labelComingSoon: "Wkrótce",
+  labelPreview: "Podgląd",
+  questionsShortFree: (free, full) => `${free} gratis · ${full} pełny test`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min pełny`,
+  statusLivePrefix: "Aktywny · ",
+  freeAccessClause: (freeCount) =>
+    `pierwsze ${freeCount} pytań gratis (stała kolejność), nieograniczone powtórki`,
+  certifierEyebrow: "Kto organizuje egzamin",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go to niezależne przygotowanie — bez powiązań z ${certifier} i bez jej rekomendacji.`,
+  moreFaqSummary: "Więcej FAQ",
+  moreFaqHint: "Format, punktacja i zastrzeżenia",
+  relatedGuidesHeading: "Poradniki",
+  relatedGuidesLead: "Praktyczne kroki i plany nauki powiązane z tą ścieżką.",
+  relatedGuidesBrowseAll: "Wszystkie poradniki →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — krótkie odpowiedzi`,
+  jsonLdFreeOfferName: (freeCount) => `Bezpłatna diagnoza · ${freeCount} pytań`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `Pierwsze ${freeCount} pytań gratis w stałej kolejności · ${freeMin} min · nieograniczone powtórki. Raport tematyczny i przegląd odpowiedzi w zestawie.`,
+};
+
+const DA: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Gratis prøver",
+  breadcrumbVertical: "Statsborgerskab og naturalisation",
+  haveActivationKey: "Har du en nøgle?",
+  topicOutlineHeading: "Emneoversigt",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Kernemner for ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Øvelsesspørgsmål om ${topicLabel}.`,
+  sessionSnapshotAria: "Hvad denne simulation er",
+  sessionSnapshotHeading: "Hvad denne simulation er",
+  labelQuestions: "Spørgsmål",
+  labelTime: "Tid",
+  labelReadinessTarget: "UniPrep2Go-klarhedsmål",
+  labelDomains: "Emner",
+  labelExamBody: "Prøveansvarlig",
+  labelStatus: "Status",
+  labelPlannedQuestions: "Planlagte spørgsmål",
+  labelComingSoon: "Kommer snart",
+  labelPreview: "Forhåndsvisning",
+  questionsShortFree: (free, full) => `${free} gratis · ${full} fuld`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min fuld`,
+  statusLivePrefix: "Live · ",
+  freeAccessClause: (freeCount) =>
+    `første ${freeCount} spørgsmål gratis (fast rækkefølge), ubegrænsede forsøg`,
+  certifierEyebrow: "Hvem står for prøven",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go er uafhængig forberedelse — ikke tilknyttet eller godkendt af ${certifier}.`,
+  moreFaqSummary: "Flere FAQ",
+  moreFaqHint: "Format, scoring og ansvarsfraskrivelser",
+  relatedGuidesHeading: "Forberedelsesguides",
+  relatedGuidesLead: "Praktiske trin og studieplaner til denne rute.",
+  relatedGuidesBrowseAll: "Alle guides →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — korte svar`,
+  jsonLdFreeOfferName: (freeCount) => `Gratis diagnostisk test · ${freeCount} spørgsmål`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `Første ${freeCount} spørgsmål gratis i fast rækkefølge · ${freeMin} min · ubegrænsede forsøg. Emnerapport og gennemgang inkluderet.`,
+};
+
+const FI: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Ilmaiset harjoitukset",
+  breadcrumbVertical: "Kansalaisuus ja naturalisaatio",
+  haveActivationKey: "Onko avainta?",
+  topicOutlineHeading: "Aihealueet",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Keskeiset aiheet: ${shortTitle} — ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Harjoituskysymyksiä: ${topicLabel}.`,
+  sessionSnapshotAria: "Mitä tämä simulaatio on",
+  sessionSnapshotHeading: "Mitä tämä simulaatio on",
+  labelQuestions: "Kysymykset",
+  labelTime: "Aika",
+  labelReadinessTarget: "UniPrep2Go-valmiustavoite",
+  labelDomains: "Aiheet",
+  labelExamBody: "Toteuttaja",
+  labelStatus: "Tila",
+  labelPlannedQuestions: "Suunnitellut kysymykset",
+  labelComingSoon: "Tulossa",
+  labelPreview: "Esikatselu",
+  questionsShortFree: (free, full) => `${free} ilmaiseksi · ${full} koko simulaatio`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min ilmaiseksi · ${fullMin} min koko`,
+  statusLivePrefix: "Käytössä · ",
+  freeAccessClause: (freeCount) =>
+    `ensimmäiset ${freeCount} kysymystä ilmaiseksi (kiinteä järjestys), rajattomat uusinnat`,
+  certifierEyebrow: "Kuka järjestää kokeen",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go on itsenäinen valmennus — ei sidoksissa ${certifier}iin eikä sen hyväksymä.`,
+  moreFaqSummary: "Lisää UKK",
+  moreFaqHint: "Muoto, pisteytys ja vastuuvapauslausekkeet",
+  relatedGuidesHeading: "Valmisteluoppaat",
+  relatedGuidesLead: "Käytännön ohjeet ja opiskelusuunnitelmat tälle polulle.",
+  relatedGuidesBrowseAll: "Kaikki oppaat →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — pikavastaukset`,
+  jsonLdFreeOfferName: (freeCount) => `Ilmainen diagnoosi · ${freeCount} kysymystä`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `Ensimmäiset ${freeCount} kysymystä ilmaiseksi kiinteässä järjestyksessä · ${freeMin} min · rajattomat uusinnat. Aiheraportti ja vastausten läpikäynti mukana.`,
+};
+
+const NB: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Gratis øvelsestester",
+  breadcrumbVertical: "Statsborgerskap og naturalisasjon",
+  haveActivationKey: "Har du en nøkkel?",
+  topicOutlineHeading: "Emneoversikt",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Kjerneområder for ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Øvingsspørsmål om ${topicLabel}.`,
+  sessionSnapshotAria: "Hva denne simuleringen er",
+  sessionSnapshotHeading: "Hva denne simuleringen er",
+  labelQuestions: "Spørsmål",
+  labelTime: "Tid",
+  labelReadinessTarget: "UniPrep2Go-klarhetsmål",
+  labelDomains: "Temaer",
+  labelExamBody: "Ansvarlig organ",
+  labelStatus: "Status",
+  labelPlannedQuestions: "Planlagte spørsmål",
+  labelComingSoon: "Kommer snart",
+  labelPreview: "Forhåndsvisning",
+  questionsShortFree: (free, full) => `${free} gratis · ${full} full`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min full`,
+  statusLivePrefix: "Live · ",
+  freeAccessClause: (freeCount) =>
+    `første ${freeCount} spørsmål gratis (fast rekkefølge), ubegrensede forsøk`,
+  certifierEyebrow: "Hvem arrangerer prøven",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go er uavhengig forberedelse — ikke tilknyttet eller godkjent av ${certifier}.`,
+  moreFaqSummary: "Flere FAQ",
+  moreFaqHint: "Format, poengsum og ansvarsfraskrivelser",
+  relatedGuidesHeading: "Forberedelsesguider",
+  relatedGuidesLead: "Praktiske steg og studieplaner for denne ruten.",
+  relatedGuidesBrowseAll: "Alle guider →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — korte svar`,
+  jsonLdFreeOfferName: (freeCount) => `Gratis diagnostisk test · ${freeCount} spørsmål`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `Første ${freeCount} spørsmål gratis i fast rekkefølge · ${freeMin} min · ubegrensede forsøk. Emnerapport og gjennomgang inkludert.`,
+};
+
+const SV: CivicPageEnrichmentCopy = {
+  breadcrumbHub: "Gratis övningstester",
+  breadcrumbVertical: "Medborgarskap och naturalisation",
+  haveActivationKey: "Har du en nyckel?",
+  topicOutlineHeading: "Ämnesöversikt",
+  topicOutlineLead: (shortTitle, topicSummary) =>
+    `Kärnområden för ${shortTitle}: ${topicSummary}.`,
+  topicBlurbTemplate: (topicLabel) => `Övningsfrågor om ${topicLabel}.`,
+  sessionSnapshotAria: "Vad den här simuleringen är",
+  sessionSnapshotHeading: "Vad den här simuleringen är",
+  labelQuestions: "Frågor",
+  labelTime: "Tid",
+  labelReadinessTarget: "UniPrep2Go-beredskapsmål",
+  labelDomains: "Ämnesområden",
+  labelExamBody: "Examensansvarig",
+  labelStatus: "Status",
+  labelPlannedQuestions: "Planerade frågor",
+  labelComingSoon: "Kommer snart",
+  labelPreview: "Förhandsvisning",
+  questionsShortFree: (free, full) => `${free} gratis · ${full} fullständigt`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min fullständigt`,
+  statusLivePrefix: "Live · ",
+  freeAccessClause: (freeCount) =>
+    `första ${freeCount} frågorna gratis (fast ordning), obegränsade försök`,
+  certifierEyebrow: "Vem arrangerar provet",
+  certifierIndependence: (certifier) =>
+    `UniPrep2Go är oberoende förberedelse — inte knuten till eller godkänd av ${certifier}.`,
+  moreFaqSummary: "Fler FAQ",
+  moreFaqHint: "Format, poäng och ansvarsfriskrivningar",
+  relatedGuidesHeading: "Förberedelseguider",
+  relatedGuidesLead: "Praktiska steg och studieplaner kopplade till den här vägen.",
+  relatedGuidesBrowseAll: "Alla guider →",
+  featuredFaqHeading: (shortTitle) => `${shortTitle} — snabba svar`,
+  jsonLdFreeOfferName: (freeCount) => `Gratis diagnostik · ${freeCount} frågor`,
+  jsonLdFreeOfferDescription: (freeCount, freeMin) =>
+    `Första ${freeCount} frågorna gratis i fast ordning · ${freeMin} min · obegränsade försök. Ämnesrapport och svarsgranskning ingår.`,
+};
+
+const TABLE: Partial<Record<MockRunnerUiLocale, CivicPageEnrichmentCopy>> = {
+  fr: FR,
+  es: ES,
+  de: DE,
+  nl: NL,
+  it: IT,
+  pt: PT,
+  cs: CS,
+  pl: PL,
+  da: DA,
+  fi: FI,
+  nb: NB,
+  sv: SV,
+};
+
+export function getCivicPageEnrichmentCopy(locale: MockRunnerUiLocale): CivicPageEnrichmentCopy {
+  return localeCopyOrEn(locale, TABLE, EN);
+}
