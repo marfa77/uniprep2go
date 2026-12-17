@@ -3,6 +3,8 @@
  * Only rows with a verified public source + checked date. No guessed counts.
  */
 
+import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
+
 export type PracticeOptionRow = {
   name: string;
   href: string;
@@ -19,6 +21,16 @@ export type PracticeOptionsCompared = {
   lead: string;
   rows: PracticeOptionRow[];
   sources: { label: string; url: string }[];
+};
+
+export type PracticeOptionsComparedChrome = {
+  option: string;
+  format: string;
+  access: string;
+  notes: string;
+  checkedPrefix: string;
+  checkedSuffix: string;
+  sourcePrefix: string;
 };
 
 const TABLES: Record<string, PracticeOptionsCompared> = {
@@ -754,8 +766,97 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
   },
 };
 
+const FINLAND_FI: PracticeOptionsCompared = {
+  mockSlug: "finland-kansalaisuuskoe-readiness-check",
+  examLabel: "Kansalaisuuskoe (Suomi 2027)",
+  heading: "Ilmaiset kansalaisuuskoe-harjoitteluvaihtoehdot vertailussa",
+  checkedDate: "2026-11-07",
+  lead:
+    "Migrin virallinen oppimateriaalipaketti julkaistaan vähitellen migri.fi:ssä — kolmannen osapuolen harjoitussivut kilpailevat jo pituudesta ja palautteesta. UniPrep2Go tarjoaa pidemmän aikarajatun testin (25 kysymystä ilmaiseksi ilman tiliä, sitten 60 kysymystä / 45 min, 120 kysymyksen pankista neljällä aihepisteellä) ja 120 kortin suomenkielisen Anki-paketin — rehellinen suhteessa lain valtaosa-sääntöön ja arvioituihin ~20–40 viralliseen monivalintaan.",
+  rows: [
+    {
+      name: "UniPrep2Go kansalaisuuskoe-valmiustarkistus",
+      href: "/mock-exams/finland-kansalaisuuskoe-readiness-check",
+      format:
+        "25 ilmaiseksi ilman tiliä; täysi aikarajatettu 60 kysymystä / 45 min neljällä aihepisteellä",
+      access: "Ilmainen aloitus; Exam Pass uusintoja varten",
+      notes:
+        "Suomenkieliset vastaavaisuudet; 120 uniikkia kysymystä (30 per aihe); sama pankki kuin 120 kortin Anki-paketissa. Itsenäinen — ei Migrin materiaalia.",
+    },
+    {
+      name: "Maahanmuuttovirasto — kansalaisuuskoe",
+      href: "https://migri.fi/kansalaisuuskoe",
+      format: "Viralliset tiedot; koko julkinen kysymyspankki ei ollut vielä julkaistu tarkistuspäivänä",
+      access: "Ilmaiset tiedot",
+      notes: "Sitova kysymysmäärä, maksu ja läpäisyraja voivat tulla asetuksella — tarkista täältä.",
+    },
+    {
+      name: "ENB Consulting — aiheharjoitukset",
+      href: "https://www.enb.fi/fi/tyokalut/kansalaisuuskoe-harjoitus/",
+      format: "15 kysymystä per aihe (kuusi aihetta sivun mukaan), selitys jokaisen vastauksen jälkeen",
+      access: "Ilmainen, ei tiliä (sivun mukaan, tarkistettu 2026-11-07)",
+      notes: "Itsenäinen harjoitusmateriaali — ei virallisia Migrin kysymyksiä.",
+    },
+    {
+      name: "Kansalaisuuskoulu",
+      href: "https://kansalaisuuskoulu.fi/",
+      format: "Ilmainen suomenkielinen harjoitustesti selityksillä ja lähteillä",
+      access: "Ilmainen, ei tiliä (sivun mukaan, tarkistettu 2026-11-07)",
+      notes: "Progressiivinen opintopolku; väittää linjautuvansa Migrin aiheluetteloon.",
+    },
+    {
+      name: "Selkoraha — 20 kysymyksen arvonta",
+      href: "https://selkoraha.fi/fi/laskurit/kansalaisuuskoe-harjoitus",
+      format: "20 monivalintaa 40 kysymyksen poolista; harjoitusläpäisy 75 % sivulla",
+      access: "Ilmainen selaimessa (tarkistettu 2026-11-07)",
+      notes: "Lyhyempi satunnaisotto — virallista läpäisyrajaa ei julkaistu tarkistuspäivänä.",
+    },
+    {
+      name: "Kansalaisuuskurssi",
+      href: "https://kansalaisuuskurssi.fi/",
+      format: "Kurssin jonotuslista + ilmainen harjoitus (sivun mukaan); seitsemän testikaupunkia listattu",
+      access: "Ilmainen harjoitus ilman tiliä (tarkistettu 2026-11-07)",
+      notes: "Seuraa Migrin julkaisuaikataulua 2026/2027.",
+    },
+  ],
+  sources: [
+    { label: "Migri — kansalaisuuskoe", url: "https://migri.fi/kansalaisuuskoe" },
+    {
+      label: "Migri — kansalaisuuslaki 1.1.2027",
+      url: "https://migri.fi/-/kansalaisuuslaki-muuttuu-1.1.2027-suomessa-otetaan-kayttoon-kansalaisuuskoe",
+    },
+    { label: "ENB — harjoitus", url: "https://www.enb.fi/fi/tyokalut/kansalaisuuskoe-harjoitus/" },
+    { label: "Kansalaisuuskoulu", url: "https://kansalaisuuskoulu.fi/" },
+    { label: "Selkoraha — harjoitus", url: "https://selkoraha.fi/fi/laskurit/kansalaisuuskoe-harjoitus" },
+    { label: "Kansalaisuuskurssi", url: "https://kansalaisuuskurssi.fi/" },
+  ],
+};
+
+const PRACTICE_COMPARE_CHROME: Partial<Record<MockRunnerUiLocale, PracticeOptionsComparedChrome>> = {
+  fi: {
+    option: "Vaihtoehto",
+    format: "Muoto",
+    access: "Pääsy",
+    notes: "Huomiot",
+    checkedPrefix: "Tarkistettu",
+    checkedSuffix: "· vain julkiset lähteet",
+    sourcePrefix: "Lähde:",
+  },
+};
+
+export function getPracticeOptionsComparedChrome(
+  locale?: MockRunnerUiLocale | null,
+): PracticeOptionsComparedChrome | null {
+  if (!locale) return null;
+  return PRACTICE_COMPARE_CHROME[locale] ?? null;
+}
+
 export function getPracticeOptionsCompared(
   mockSlug: string,
+  locale?: MockRunnerUiLocale | null,
 ): PracticeOptionsCompared | null {
+  if (mockSlug === "finland-kansalaisuuskoe-readiness-check" && locale === "fi") {
+    return FINLAND_FI;
+  }
   return TABLES[mockSlug] ?? null;
 }

@@ -5,8 +5,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import { HeaderMockSearch } from "@/components/header-mock-search";
 import { SiteAccessBadges } from "@/components/site-access-badges";
 import { btnFocus, cx } from "@/lib/ui-button-classes";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
+import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
 
-const navLinks = [
+const navLinksEn = [
   { href: "/mock-exams", label: "Practice tests" },
   { href: "/decks", label: "Decks" },
   { href: "/blog", label: "Blog" },
@@ -22,12 +24,32 @@ export function MobileSiteNav({
   authHref = "/login",
   authLabel = "Sign in",
   menuLabel = "Menu",
+  chromeLocale,
+  defaultOpen = false,
 }: {
   authHref?: string;
   authLabel?: string;
   menuLabel?: string;
+  chromeLocale?: MockRunnerUiLocale | null;
+  /** Test / Storybook: render the panel open on first paint. */
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const nav =
+    chromeLocale && chromeLocale !== "en" ? getCivicSiteNavCopy(chromeLocale) : null;
+  const navLinks = nav
+    ? [
+        { href: "/mock-exams", label: nav.practiceTests },
+        { href: "/decks", label: nav.decks },
+        { href: "/blog", label: nav.blog },
+        { href: "/faq", label: nav.questions },
+        { href: "/finance-anki-decks", label: nav.finance },
+        { href: "/mock-exams/v/licensing", label: nav.securities },
+        { href: "/mock-exams/v/real-estate", label: nav.stateLicenses },
+        { href: "/sell-anki-deck", label: nav.sellADeck },
+        { href: "/contact", label: nav.contact },
+      ]
+    : navLinksEn;
+  const [open, setOpen] = useState(defaultOpen);
   const menuId = useId();
   const panelRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -86,7 +108,11 @@ export function MobileSiteNav({
         ref={buttonRef}
         aria-controls={menuId}
         aria-expanded={open}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={
+          open
+            ? (nav?.closeMenuAriaLabel ?? "Close menu")
+            : (nav?.openMenuAriaLabel ?? "Open menu")
+        }
         className={cx(
           "inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border border-[#18140f]/15 px-3 text-sm font-semibold text-[#18140f] transition hover:border-[#18140f]/30",
           btnFocus,
@@ -99,7 +125,7 @@ export function MobileSiteNav({
       {open ? (
         <>
           <button
-            aria-label="Close menu"
+            aria-label={nav?.closeMenuAriaLabel ?? "Close menu"}
             className="fixed inset-0 z-40 bg-[#18140f]/25"
             onClick={() => setOpen(false)}
             type="button"
@@ -112,7 +138,11 @@ export function MobileSiteNav({
           >
             <div className="px-2 pb-2 pt-1">
               <SiteAccessBadges className="mb-2 px-1" layout="stack" />
-              <HeaderMockSearch compact onSubmitted={() => setOpen(false)} />
+              <HeaderMockSearch
+                compact
+                onSubmitted={() => setOpen(false)}
+                placeholder={nav?.searchExamsPlaceholder ?? "Search exams…"}
+              />
             </div>
             <Link
               className={cx(

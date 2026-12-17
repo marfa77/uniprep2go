@@ -32,6 +32,10 @@ function parseFirstInteger(text: string | undefined): number | undefined {
 export function parseOfficialDurationMinutes(timeLimit: string | undefined): number | undefined {
   if (!timeLimit?.trim()) return undefined;
   const t = timeLimit.toLowerCase();
+  const maximumMinutes = t.match(/maximum\s+(\d+)\s*minutes?/);
+  if (maximumMinutes) {
+    return Number(maximumMinutes[1]);
+  }
   const totalHours = t.match(/(\d+(?:\.\d+)?)\s*hours?\s+(\d+)\s*minutes?/);
   if (totalHours) {
     return Math.round(Number(totalHours[1]) * 60 + Number(totalHours[2]));

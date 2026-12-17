@@ -37,12 +37,18 @@ export function MockCitizenshipGuideCtaBar({
   const chrome = guideChrome ?? {
     ctaEyebrowTop: "Free practice",
     ctaEyebrowBottom: "Ready to score your weak topics?",
+    sectionAriaStartPractice: "Start practice",
+    sectionAriaPracticeAgain: "Practice again",
     startFreeMock: (examLabel: string) => `Start free ${examLabel} mock`,
     deckLiveFallback: "Get Anki deck",
     deckPlannedFallback: "Anki deck",
     blogLead: "Deeper angle:",
     blogFallback: "Read the guide",
     officialFactsNote: "Official format facts stay on this page.",
+    formatTableHeading: (examLabel: string) => `Official ${examLabel} vs this diagnostic`,
+    formatTableDetail: "Detail",
+    formatTableOfficial: "Official exam",
+    formatTableMock: "UniPrep2Go mock",
   };
   const showDeck = guide.deckCta === "live" && Boolean(linkedDeck);
   const deckHref = linkedCheckout?.checkoutUrl
@@ -53,7 +59,11 @@ export function MockCitizenshipGuideCtaBar({
 
   return (
     <section
-      aria-label={variant === "top" ? "Start practice" : "Practice again"}
+      aria-label={
+        variant === "top"
+          ? chrome.sectionAriaStartPractice
+          : chrome.sectionAriaPracticeAgain
+      }
       className={`rounded-2xl border border-[#1f3a5f]/15 bg-[#fffaf0] px-4 py-4 sm:px-5 sm:py-5 ${
         variant === "top" ? "mt-5" : "mt-10"
       }`}
@@ -104,11 +114,23 @@ export function MockCitizenshipGuideCtaBar({
   );
 }
 
-export function MockCitizenshipGuideFormatTable({ guide }: { guide: CitizenshipGuideContent }) {
+export function MockCitizenshipGuideFormatTable({
+  guide,
+  guideChrome,
+}: {
+  guide: CitizenshipGuideContent;
+  guideChrome?: CivicGuideChromeCopy;
+}) {
+  const chrome = guideChrome ?? {
+    formatTableHeading: (examLabel: string) => `Official ${examLabel} vs this diagnostic`,
+    formatTableDetail: "Detail",
+    formatTableOfficial: "Official exam",
+    formatTableMock: "UniPrep2Go mock",
+  } as CivicGuideChromeCopy;
   return (
     <section className="mt-6" id="official-vs-diagnostic">
       <h2 className="text-2xl font-semibold tracking-tight">
-        Official {guide.examLabel} vs this diagnostic
+        {chrome.formatTableHeading(guide.examLabel)}
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-7 text-[#5f5749]">{guide.comparisonNote}</p>
       <div className="mt-4 overflow-x-auto rounded-2xl border border-[#18140f]/10">
@@ -116,13 +138,13 @@ export function MockCitizenshipGuideFormatTable({ guide }: { guide: CitizenshipG
           <thead>
             <tr className="bg-[#18140f] text-[#fffaf0]">
               <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em]" scope="col">
-                Detail
+                {chrome.formatTableDetail}
               </th>
               <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em]" scope="col">
-                Official exam
+                {chrome.formatTableOfficial}
               </th>
               <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em]" scope="col">
-                UniPrep2Go mock
+                {chrome.formatTableMock}
               </th>
             </tr>
           </thead>

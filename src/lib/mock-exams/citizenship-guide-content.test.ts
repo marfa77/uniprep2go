@@ -17,8 +17,19 @@ describe("citizenship guide pilots", () => {
   });
 
   it("shows deck CTA on Finland mock + Anki pathway", () => {
-    const finland = getCitizenshipGuideContent("finland-kansalaisuuskoe-readiness-check");
+    const finland = getCitizenshipGuideContent("finland-kansalaisuuskoe-readiness-check", "fi");
     expect(finland?.deckCta).toBe("live");
+    expect(finland?.comparisonNote).toMatch(/Migri/i);
+  });
+
+  it("returns Finnish guide on fi civic landing", () => {
+    const finland = getCitizenshipGuideContent("finland-kansalaisuuskoe-readiness-check", "fi");
+    expect(finland?.languageVsCivics.heading).toMatch(/yhteiskuntatietoa/i);
+  });
+
+  it("returns German guide on de LiD civic landing", () => {
+    const lid = getCitizenshipGuideContent("leben-in-deutschland-readiness-check", "de");
+    expect(lid?.failTrapsHeading).toMatch(/BAMF/i);
   });
 
   it("shows live deck CTA on Life in the UK and LiD pilots", () => {

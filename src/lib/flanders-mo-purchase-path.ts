@@ -1,6 +1,7 @@
 /** Belgium Flanders MO — Google Ads purchase-path copy (shared mock + deck). */
 
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 
 export const FLANDERS_MO_MOCK_SLUG = "belgium-flanders-mo-readiness-check";
 export const FLANDERS_MO_DECK_SLUG = "belgium-flanders-mo-anki-deck";
@@ -71,6 +72,28 @@ export const FLANDERS_MO_WHATS_INSIDE = {
     `Anki .apkg download included (${cardCount.toLocaleString("en-US")} cards) for desktop or AnkiDroid`,
   telegram: "Optional Telegram study in @uniprep2go_bot",
 } as const;
+
+export const FLANDERS_MO_WHATS_INSIDE_NL = {
+  browserFlashcards: (cardCount: number) =>
+    `Bestudeer alle ${cardCount.toLocaleString("nl-BE")} Nederlandse maatschappijleer-flashcards in de browser op je telefoon op uniprep2go.study — geen betaalde Anki iOS-app`,
+  mockFlips: "Vraagkaarten op de site voor de volledige bank van 300 vragen",
+  anki: (cardCount: number) =>
+    `Anki .apkg-download inbegrepen (${cardCount.toLocaleString("nl-BE")} kaarten) voor desktop of AnkiDroid`,
+  telegram: "Optioneel studeren via Telegram in @uniprep2go_bot",
+} as const;
+
+export type FlandersMoWhatsInsideCopy = {
+  browserFlashcards: (cardCount: number) => string;
+  mockFlips: string;
+  anki: (cardCount: number) => string;
+  telegram: string;
+};
+
+export function flandersMoWhatsInsideCopy(
+  locale?: MockRunnerUiLocale | null,
+): FlandersMoWhatsInsideCopy {
+  return locale === "nl" ? FLANDERS_MO_WHATS_INSIDE_NL : FLANDERS_MO_WHATS_INSIDE;
+}
 
 export function isFlandersMoMockSlug(slug: string): boolean {
   return slug === FLANDERS_MO_MOCK_SLUG;

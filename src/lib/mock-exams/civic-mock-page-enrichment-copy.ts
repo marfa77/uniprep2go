@@ -1,5 +1,6 @@
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { localeCopyOrEn } from "./locale-copy-fallback";
+import { EXAM_PASS_PRICE_USD, EXAM_PASS_PRODUCT_NAME } from "./exam-pass-buyer";
 
 export type CivicPageEnrichmentCopy = {
   breadcrumbHub: string;
@@ -30,6 +31,21 @@ export type CivicPageEnrichmentCopy = {
   relatedGuidesHeading: string;
   relatedGuidesLead: string;
   relatedGuidesBrowseAll: string;
+  sampleSectionLead: (practiceLabel: string) => string;
+  aboutExamSummary: (examName: string) => string;
+  aboutExamHint: string;
+  relatedExamsHeading: string;
+  relatedExamsBrowseHub: string;
+  landingAnswerBlock: (
+    practiceLabel: string,
+    freeCount: number,
+    freeMinutes: number,
+    examPassTail: string,
+  ) => string;
+  examPassAnswerBlockTail: (questionCount: number, durationMinutes: number) => string;
+  sampleSectionHeading: (practiceLabel: string) => string;
+  sampleCardLabel: (index: number) => string;
+  verifyOfficialSiteLabel: string;
   featuredFaqHeading: (shortTitle: string) => string;
   jsonLdFreeOfferName: (freeCount: number) => string;
   jsonLdFreeOfferDescription: (freeCount: number, freeMin: number) => string;
@@ -68,6 +84,19 @@ const EN: CivicPageEnrichmentCopy = {
   relatedGuidesLead:
     "State rules, test-day logistics, and study plans that point back to this practice path.",
   relatedGuidesBrowseAll: "Browse all exam prep guides →",
+  sampleSectionLead: (practiceLabel) =>
+    `These sample items mirror the domains in the timed ${practiceLabel} mock. Correct answers and explanations unlock inside the practice session.`,
+  aboutExamSummary: (examName) => `About the ${examName} exam`,
+  aboutExamHint: "What it is, who it is for, how to prepare, official facts and sources",
+  relatedExamsHeading: "Related exams in this path",
+  relatedExamsBrowseHub: "All citizenship & naturalization practice tests →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `UniPrep2Go's free ${practiceLabel} is a ${freeCount}-question, ${freeMinutes}-minute timed diagnostic with a free topic report and answer review — no email, no account. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `The full mock is ${q} questions / ${min} minutes on the $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} (lifetime for this exam; unlimited retakes, on-site flips, and the Anki deck when included).`,
+  sampleSectionHeading: (label) => `Sample ${label} practice questions`,
+  sampleCardLabel: (i) => `Sample ${i}`,
+  verifyOfficialSiteLabel: "Verify on the official site ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — quick answers`,
   jsonLdFreeOfferName: (freeCount) => `Free ${freeCount}-question diagnostic`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -106,6 +135,22 @@ const FR: CivicPageEnrichmentCopy = {
   relatedGuidesHeading: "Guides de préparation",
   relatedGuidesLead: "Démarches, jour J et plans d'étude liés à ce parcours.",
   relatedGuidesBrowseAll: "Tous les guides →",
+  sampleSectionLead: (practiceLabel) =>
+    `Ces exemples reprennent les thèmes du simulateur chronométré « ${practiceLabel} ». Les bonnes réponses et les explications se débloquent dans la session.`,
+  aboutExamSummary: (examName) =>
+    examName === "examen civique"
+      ? "À propos de l'examen civique"
+      : `À propos de l'examen ${examName}`,
+  aboutExamHint: "Cadre, public visé, préparation, faits officiels et sources",
+  relatedExamsHeading: "Examens liés dans ce parcours",
+  relatedExamsBrowseHub: "Tous les tests citoyenneté et naturalisation →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `Sur UniPrep2Go, ${practiceLabel} gratuite : ${freeCount} questions chronométrées (≈${freeMinutes} min), rapport par thème et aperçu des réponses — sans compte. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `Le simulateur complet compte ${q} questions en ${min} minutes avec l'${EXAM_PASS_PRODUCT_NAME} à ${EXAM_PASS_PRICE_USD} $ (à vie pour cet examen ; répétitions illimitées, cartes sur le site et paquet Anki si inclus).`,
+  sampleSectionHeading: (label) => `Exemples de questions — ${label}`,
+  sampleCardLabel: (i) => `Exemple ${i}`,
+  verifyOfficialSiteLabel: "Vérifier sur le site officiel ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — réponses rapides`,
   jsonLdFreeOfferName: (freeCount) => `Diagnostic gratuit · ${freeCount} questions`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -144,6 +189,19 @@ const ES: CivicPageEnrichmentCopy = {
   relatedGuidesHeading: "Guías de preparación",
   relatedGuidesLead: "Trámites, día del examen y planes de estudio enlazados a esta ruta.",
   relatedGuidesBrowseAll: "Ver todas las guías →",
+  sampleSectionLead: (practiceLabel) =>
+    `Estas muestras reflejan los bloques del simulacro cronometrado « ${practiceLabel} ». Las respuestas correctas y las explicaciones se desbloquean en la sesión.`,
+  aboutExamSummary: (examName) => `Sobre el examen ${examName}`,
+  aboutExamHint: "Qué es, para quién es, cómo prepararse, datos oficiales y fuentes",
+  relatedExamsHeading: "Exámenes relacionados en esta ruta",
+  relatedExamsBrowseHub: "Todos los simulacros de ciudadanía y nacionalidad →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `En UniPrep2Go, ${practiceLabel} gratuita: ${freeCount} preguntas cronometradas (≈${freeMinutes} min), informe por tema y vista previa de respuestas — sin registro. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `El simulacro completo tiene ${q} preguntas / ${min} minutos con el ${EXAM_PASS_PRODUCT_NAME} de ${EXAM_PASS_PRICE_USD} $ (de por vida para este examen; repeticiones ilimitadas, tarjetas en el sitio y mazo Anki si está incluido).`,
+  sampleSectionHeading: (label) => `Preguntas de práctica de ejemplo — ${label}`,
+  sampleCardLabel: (i) => `Ejemplo ${i}`,
+  verifyOfficialSiteLabel: "Comprobar en el sitio oficial ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — respuestas rápidas`,
   jsonLdFreeOfferName: (freeCount) => `Diagnóstico gratuito · ${freeCount} preguntas`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -171,7 +229,7 @@ const DE: CivicPageEnrichmentCopy = {
   labelPreview: "Vorschau",
   questionsShortFree: (free, full) => `${free} kostenlos · ${full} vollständig`,
   timeShortFree: (freeMin, fullMin) => `${freeMin} Min. kostenlos · ${fullMin} Min. vollständig`,
-  statusLivePrefix: "Live · ",
+  statusLivePrefix: "Aktiv · ",
   freeAccessClause: (freeCount) =>
     `erste ${freeCount} Fragen kostenlos (feste Reihenfolge), unbegrenzte Wiederholungen`,
   certifierEyebrow: "Wer den Test vergibt",
@@ -182,6 +240,19 @@ const DE: CivicPageEnrichmentCopy = {
   relatedGuidesHeading: "Vorbereitungsguides",
   relatedGuidesLead: "Ablauf, Prüfungstag und Lernpläne zu diesem Pfad.",
   relatedGuidesBrowseAll: "Alle Guides →",
+  sampleSectionLead: (practiceLabel) =>
+    `Diese Beispiele spiegeln die Themen des zeitgesteuerten Simulators « ${practiceLabel} » wider. Richtige Antworten und Erklärungen werden in der Sitzung freigeschaltet.`,
+  aboutExamSummary: (examName) => `Über die Prüfung ${examName}`,
+  aboutExamHint: "Was es ist, für wen es gedacht ist, Vorbereitung, offizielle Fakten und Quellen",
+  relatedExamsHeading: "Verwandte Prüfungen in diesem Pfad",
+  relatedExamsBrowseHub: "Alle Übungstests zu Einbürgerung und Staatsbürgerschaft →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `Bei UniPrep2Go: kostenlose ${practiceLabel} mit ${freeCount} Fragen (≈${freeMinutes} Min.), Themenbericht und Antwortvorschau — ohne Konto. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `Der vollständige Simulator hat ${q} Fragen / ${min} Minuten mit dem ${EXAM_PASS_PRODUCT_NAME} für ${EXAM_PASS_PRICE_USD} $ (lebenslang für diese Prüfung; unbegrenzte Versuche, Karten auf der Website und Anki-Deck wenn enthalten).`,
+  sampleSectionHeading: (label) => `Beispielfragen — ${label}`,
+  sampleCardLabel: (i) => `Beispiel ${i}`,
+  verifyOfficialSiteLabel: "Auf der offiziellen Website prüfen ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — Kurzantworten`,
   jsonLdFreeOfferName: (freeCount) => `Kostenlose Diagnose · ${freeCount} Fragen`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -209,7 +280,7 @@ const NL: CivicPageEnrichmentCopy = {
   labelPreview: "Voorbeeld",
   questionsShortFree: (free, full) => `${free} gratis · ${full} volledig`,
   timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min volledig`,
-  statusLivePrefix: "Live · ",
+  statusLivePrefix: "Actief · ",
   freeAccessClause: (freeCount) =>
     `eerste ${freeCount} vragen gratis (vaste volgorde), onbeperkt herhalen`,
   certifierEyebrow: "Wie het examen afneemt",
@@ -220,6 +291,19 @@ const NL: CivicPageEnrichmentCopy = {
   relatedGuidesHeading: "Voorbereidingsgidsen",
   relatedGuidesLead: "Praktische tips en studieplannen bij dit traject.",
   relatedGuidesBrowseAll: "Alle gidsen →",
+  sampleSectionLead: (practiceLabel) =>
+    `Deze voorbeelden volgen de thema's van de getimede simulatie « ${practiceLabel} ». Juiste antwoorden en uitleg ontgrendel je in de sessie.`,
+  aboutExamSummary: (examName) => `Over het examen ${examName}`,
+  aboutExamHint: "Wat het is, voor wie het is, voorbereiding, officiële feiten en bronnen",
+  relatedExamsHeading: "Gerelateerde examens in dit traject",
+  relatedExamsBrowseHub: "Alle oefentests burgerschap en naturalisatie →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `Op UniPrep2Go: gratis ${practiceLabel} met ${freeCount} vragen (≈${freeMinutes} min), themarapport en antwoordvoorbeeld — zonder account. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `De volledige simulator telt ${q} vragen / ${min} minuten via de ${EXAM_PASS_PRODUCT_NAME} voor ${EXAM_PASS_PRICE_USD} $ (levenslang voor dit examen; onbeperkte pogingen, kaarten op de site en Anki-deck indien inbegrepen).`,
+  sampleSectionHeading: (label) => `Voorbeeldvragen — ${label}`,
+  sampleCardLabel: (i) => `Voorbeeld ${i}`,
+  verifyOfficialSiteLabel: "Controleren op de officiële site ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — korte antwoorden`,
   jsonLdFreeOfferName: (freeCount) => `Gratis diagnostische toets · ${freeCount} vragen`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -258,6 +342,19 @@ const IT: CivicPageEnrichmentCopy = {
   relatedGuidesHeading: "Guide di preparazione",
   relatedGuidesLead: "Passi pratici e piani di studio collegati a questo percorso.",
   relatedGuidesBrowseAll: "Tutte le guide →",
+  sampleSectionLead: (practiceLabel) =>
+    `Questi esempi riflettono i temi della simulazione a tempo « ${practiceLabel} ». Risposte corrette e spiegazioni si sbloccano nella sessione.`,
+  aboutExamSummary: (examName) => `Informazioni sull'esame ${examName}`,
+  aboutExamHint: "Cos'è, per chi è, preparazione, dati ufficiali e fonti",
+  relatedExamsHeading: "Esami collegati in questo percorso",
+  relatedExamsBrowseHub: "Tutte le simulazioni cittadinanza e naturalizzazione →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `Su UniPrep2Go, ${practiceLabel} gratuita: ${freeCount} domande a tempo (≈${freeMinutes} min), rapporto per tema e anteprima risposte — senza account. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `La simulazione completa ha ${q} domande / ${min} minuti con l'${EXAM_PASS_PRODUCT_NAME} a ${EXAM_PASS_PRICE_USD} $ (a vita per questo esame; tentativi illimitati, card sul sito e mazzo Anki se incluso).`,
+  sampleSectionHeading: (label) => `Domande di esempio — ${label}`,
+  sampleCardLabel: (i) => `Esempio ${i}`,
+  verifyOfficialSiteLabel: "Verifica sul sito ufficiale ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — risposte rapide`,
   jsonLdFreeOfferName: (freeCount) => `Diagnostico gratuito · ${freeCount} domande`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -296,6 +393,19 @@ const PT: CivicPageEnrichmentCopy = {
   relatedGuidesHeading: "Guias de preparação",
   relatedGuidesLead: "Passos práticos e planos de estudo ligados a este percurso.",
   relatedGuidesBrowseAll: "Ver todos os guias →",
+  sampleSectionLead: (practiceLabel) =>
+    `Estas amostras espelham os temas da simulação cronometrada « ${practiceLabel} ». Respostas corretas e explicações desbloqueiam na sessão.`,
+  aboutExamSummary: (examName) => `Sobre o exame ${examName}`,
+  aboutExamHint: "O que é, para quem é, preparação, factos oficiais e fontes",
+  relatedExamsHeading: "Exames relacionados neste percurso",
+  relatedExamsBrowseHub: "Todos os simulacros de nacionalidade e cidadania →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `Na UniPrep2Go, ${practiceLabel} gratuita: ${freeCount} perguntas cronometradas (≈${freeMinutes} min), relatório por tema e pré-visualização de respostas — sem registo. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `O simulacro completo tem ${q} perguntas / ${min} minutos no ${EXAM_PASS_PRODUCT_NAME} por ${EXAM_PASS_PRICE_USD} $ (vitalício para este exame; tentativas ilimitadas, cartões no site e baralho Anki quando incluído).`,
+  sampleSectionHeading: (label) => `Perguntas de exemplo — ${label}`,
+  sampleCardLabel: (i) => `Exemplo ${i}`,
+  verifyOfficialSiteLabel: "Confirmar no site oficial ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — respostas rápidas`,
   jsonLdFreeOfferName: (freeCount) => `Diagnóstico gratuito · ${freeCount} perguntas`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -328,12 +438,33 @@ const CS: CivicPageEnrichmentCopy = {
     `prvních ${freeCount} otázek zdarma (pevné pořadí), neomezené opakování`,
   certifierEyebrow: "Kdo zkoušku pořádá",
   certifierIndependence: (certifier) =>
-    `UniPrep2Go je nezávislá příprava — není spojena s ${certifier} ani jím schválena.`,
+    certifier.trimStart().toLowerCase().startsWith("česká republika")
+      ? "UniPrep2Go je nezávislá příprava — není spojena s Českou republikou ani jím schválena."
+      : `UniPrep2Go je nezávislá příprava — není spojena s ${certifier} ani jím schválena.`,
   moreFaqSummary: "Další FAQ",
   moreFaqHint: "Formát, bodování a upozornění",
   relatedGuidesHeading: "Průvodci přípravou",
   relatedGuidesLead: "Praktické kroky a studijní plány k této cestě.",
   relatedGuidesBrowseAll: "Všechny průvodce →",
+  sampleSectionLead: (practiceLabel) =>
+    `Tyto ukázky odpovídají tématům časované simulace « ${practiceLabel} ». Správné odpovědi a vysvětlení se odemknou v relaci.`,
+  aboutExamSummary: (examName) => {
+    const trimmed = examName.trim();
+    if (trimmed.toLowerCase().startsWith("zkouška z ")) {
+      return `O zkoušce ${trimmed.slice("zkouška ".length)}`;
+    }
+    return `O zkoušce ${examName}`;
+  },
+  aboutExamHint: "Co to je, pro koho je, příprava, oficiální údaje a zdroje",
+  relatedExamsHeading: "Související zkoušky na této cestě",
+  relatedExamsBrowseHub: "Všechny tréninkové testy občanství a naturalizace →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `Na UniPrep2Go: bezplatná ${practiceLabel} — ${freeCount} otázek (≈${freeMinutes} min), přehled témat a náhled odpovědí — bez účtu. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `Plný simulátor má ${q} otázek / ${min} minut na ${EXAM_PASS_PRODUCT_NAME} za ${EXAM_PASS_PRICE_USD} $ (navždy pro tuto zkoušku; neomezené pokusy, kartičky na webu a Anki balíček, pokud je součástí).`,
+  sampleSectionHeading: (label) => `Ukázkové otázky — ${label}`,
+  sampleCardLabel: (i) => `Ukázka ${i}`,
+  verifyOfficialSiteLabel: "Ověřit na oficiálních stránkách ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — stručné odpovědi`,
   jsonLdFreeOfferName: (freeCount) => `Bezplatný diagnostický test · ${freeCount} otázek`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -372,6 +503,19 @@ const PL: CivicPageEnrichmentCopy = {
   relatedGuidesHeading: "Poradniki",
   relatedGuidesLead: "Praktyczne kroki i plany nauki powiązane z tą ścieżką.",
   relatedGuidesBrowseAll: "Wszystkie poradniki →",
+  sampleSectionLead: (practiceLabel) =>
+    `Te próbki odzwierciedlają tematy symulacji na czas « ${practiceLabel} ». Poprawne odpowiedzi i wyjaśnienia odblokujesz w sesji.`,
+  aboutExamSummary: (examName) => `O egzaminie ${examName}`,
+  aboutExamHint: "Czym jest, dla kogo, przygotowanie, oficjalne fakty i źródła",
+  relatedExamsHeading: "Powiązane egzaminy na tej ścieżce",
+  relatedExamsBrowseHub: "Wszystkie symulacje obywatelstwa i naturalizacji →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `W UniPrep2Go: darmowa ${practiceLabel} — ${freeCount} pytań na czas (≈${freeMinutes} min), raport tematyczny i podgląd odpowiedzi — bez konta. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `Pełny symulator ma ${q} pytań / ${min} minut na ${EXAM_PASS_PRODUCT_NAME} za ${EXAM_PASS_PRICE_USD} $ (na zawsze dla tego egzaminu; nieograniczone podejścia, fiszki na stronie i talia Anki, gdy jest w pakiecie).`,
+  sampleSectionHeading: (label) => `Przykładowe pytania — ${label}`,
+  sampleCardLabel: (i) => `Przykład ${i}`,
+  verifyOfficialSiteLabel: "Sprawdź na stronie urzędowej ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — krótkie odpowiedzi`,
   jsonLdFreeOfferName: (freeCount) => `Bezpłatna diagnoza · ${freeCount} pytań`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -397,9 +541,9 @@ const DA: CivicPageEnrichmentCopy = {
   labelPlannedQuestions: "Planlagte spørgsmål",
   labelComingSoon: "Kommer snart",
   labelPreview: "Forhåndsvisning",
-  questionsShortFree: (free, full) => `${free} gratis · ${full} fuld`,
+  questionsShortFree: (free, full) => `${free} gratis · ${full} fuld prøve`,
   timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min fuld`,
-  statusLivePrefix: "Live · ",
+  statusLivePrefix: "Aktiv · ",
   freeAccessClause: (freeCount) =>
     `første ${freeCount} spørgsmål gratis (fast rækkefølge), ubegrænsede forsøg`,
   certifierEyebrow: "Hvem står for prøven",
@@ -410,6 +554,19 @@ const DA: CivicPageEnrichmentCopy = {
   relatedGuidesHeading: "Forberedelsesguides",
   relatedGuidesLead: "Praktiske trin og studieplaner til denne rute.",
   relatedGuidesBrowseAll: "Alle guides →",
+  sampleSectionLead: (practiceLabel) =>
+    `Disse prøver spejler temaerne i den tidsstyrerede simulering « ${practiceLabel} ». Korrekte svar og forklaringer låses op i sessionen.`,
+  aboutExamSummary: (examName) => `Om ${examName}`,
+  aboutExamHint: "Hvad det er, hvem det er til, forberedelse, officielle fakta og kilder",
+  relatedExamsHeading: "Relaterede prøver på denne rute",
+  relatedExamsBrowseHub: "Alle øvelsestests til statsborgerskab og naturalisation →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `På UniPrep2Go: gratis ${practiceLabel} med ${freeCount} spørgsmål (≈${freeMinutes} min), emnerapport og svarforhåndsvisning — uden konto. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `Den fulde prøve har ${q} spørgsmål / ${min} minutter på ${EXAM_PASS_PRODUCT_NAME} for ${EXAM_PASS_PRICE_USD} $ (livstid for denne prøve; ubegrænsede forsøg, kort på sitet og Anki, når det følger med).`,
+  sampleSectionHeading: (label) => `Eksempelspørgsmål — ${label}`,
+  sampleCardLabel: (i) => `Eksempel ${i}`,
+  verifyOfficialSiteLabel: "Tjek på den officielle hjemmeside ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — korte svar`,
   jsonLdFreeOfferName: (freeCount) => `Gratis diagnostisk test · ${freeCount} spørgsmål`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -442,12 +599,30 @@ const FI: CivicPageEnrichmentCopy = {
     `ensimmäiset ${freeCount} kysymystä ilmaiseksi (kiinteä järjestys), rajattomat uusinnat`,
   certifierEyebrow: "Kuka järjestää kokeen",
   certifierIndependence: (certifier) =>
-    `UniPrep2Go on itsenäinen valmennus — ei sidoksissa ${certifier}iin eikä sen hyväksymä.`,
+    /migri|maahanmuuttovirasto/i.test(certifier)
+      ? "UniPrep2Go on itsenäinen valmennus — ei sidoksissa Maahanmuuttovirastoon (Migri) eikä sen hyväksymä."
+      : `UniPrep2Go on itsenäinen valmennus — ei sidoksissa ${certifier}iin eikä sen hyväksymä.`,
   moreFaqSummary: "Lisää UKK",
   moreFaqHint: "Muoto, pisteytys ja vastuuvapauslausekkeet",
   relatedGuidesHeading: "Valmisteluoppaat",
   relatedGuidesLead: "Käytännön ohjeet ja opiskelusuunnitelmat tälle polulle.",
   relatedGuidesBrowseAll: "Kaikki oppaat →",
+  sampleSectionLead: (practiceLabel) =>
+    `Nämä esimerkit heijastavat aikataulutetun simulaation « ${practiceLabel} » aiheita. Oikeat vastaukset ja selitykset avautuvat harjoituksessa.`,
+  aboutExamSummary: (examName) =>
+    examName.trim().toLowerCase() === "kansalaisuuskoe"
+      ? "Tietoa kansalaisuuskokeesta"
+      : `Tietoa kokeesta ${examName}`,
+  aboutExamHint: "Mitä se on, kenelle se on, valmistautuminen, viralliset tiedot ja lähteet",
+  relatedExamsHeading: "Liittyvät kokeet tällä polulla",
+  relatedExamsBrowseHub: "Kaikki kansalaisuuden ja naturalisaation harjoitukset →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `UniPrep2Go: ilmainen ${practiceLabel} — ${freeCount} kysymystä (≈${freeMinutes} min), aiheraportti ja vastausesikatselu — ilman tiliä. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `Täysi simulaattori on ${q} kysymystä / ${min} minuuttia ${EXAM_PASS_PRODUCT_NAME} hintaan ${EXAM_PASS_PRICE_USD} $ (elinikäinen tämän kokeen osalta; rajattomat yritykset, kortit sivustolla ja Anki-paketti mukana ollessa).`,
+  sampleSectionHeading: (label) => `Esimerkkikysymyksiä — ${label}`,
+  sampleCardLabel: (i) => `Esimerkki ${i}`,
+  verifyOfficialSiteLabel: "Tarkista viralliselta sivustolta ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — pikavastaukset`,
   jsonLdFreeOfferName: (freeCount) => `Ilmainen diagnoosi · ${freeCount} kysymystä`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -473,9 +648,9 @@ const NB: CivicPageEnrichmentCopy = {
   labelPlannedQuestions: "Planlagte spørsmål",
   labelComingSoon: "Kommer snart",
   labelPreview: "Forhåndsvisning",
-  questionsShortFree: (free, full) => `${free} gratis · ${full} full`,
-  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min full`,
-  statusLivePrefix: "Live · ",
+  questionsShortFree: (free, full) => `${free} gratis · ${full} i full prøve`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min full prøve`,
+  statusLivePrefix: "Aktiv · ",
   freeAccessClause: (freeCount) =>
     `første ${freeCount} spørsmål gratis (fast rekkefølge), ubegrensede forsøk`,
   certifierEyebrow: "Hvem arrangerer prøven",
@@ -486,6 +661,19 @@ const NB: CivicPageEnrichmentCopy = {
   relatedGuidesHeading: "Forberedelsesguider",
   relatedGuidesLead: "Praktiske steg og studieplaner for denne ruten.",
   relatedGuidesBrowseAll: "Alle guider →",
+  sampleSectionLead: (practiceLabel) =>
+    `Disse eksemplene speiler temaene i den tidsstyrte simuleringen « ${practiceLabel} ». Riktige svar og forklaringer låses opp i økten.`,
+  aboutExamSummary: (examName) => `Om ${examName}`,
+  aboutExamHint: "Hva det er, hvem det er for, forberedelse, offisielle fakta og kilder",
+  relatedExamsHeading: "Relaterte prøver på denne ruten",
+  relatedExamsBrowseHub: "Alle øvingstester for statsborgerskap og naturalisasjon →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `På UniPrep2Go: gratis ${practiceLabel} med ${freeCount} spørsmål (≈${freeMinutes} min), emnerapport og svarforhåndsvisning — uten konto. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `Den fulle prøven har ${q} spørsmål / ${min} minutter på ${EXAM_PASS_PRODUCT_NAME} for ${EXAM_PASS_PRICE_USD} $ (livstid for denne prøven; ubegrensede forsøk, kort på nettstedet og Anki når det følger med).`,
+  sampleSectionHeading: (label) => `Eksempelspørsmål — ${label}`,
+  sampleCardLabel: (i) => `Eksempel ${i}`,
+  verifyOfficialSiteLabel: "Sjekk på den offisielle nettsiden ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — korte svar`,
   jsonLdFreeOfferName: (freeCount) => `Gratis diagnostisk test · ${freeCount} spørsmål`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
@@ -513,7 +701,7 @@ const SV: CivicPageEnrichmentCopy = {
   labelPreview: "Förhandsvisning",
   questionsShortFree: (free, full) => `${free} gratis · ${full} fullständigt`,
   timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min fullständigt`,
-  statusLivePrefix: "Live · ",
+  statusLivePrefix: "Aktiv · ",
   freeAccessClause: (freeCount) =>
     `första ${freeCount} frågorna gratis (fast ordning), obegränsade försök`,
   certifierEyebrow: "Vem arrangerar provet",
@@ -524,6 +712,19 @@ const SV: CivicPageEnrichmentCopy = {
   relatedGuidesHeading: "Förberedelseguider",
   relatedGuidesLead: "Praktiska steg och studieplaner kopplade till den här vägen.",
   relatedGuidesBrowseAll: "Alla guider →",
+  sampleSectionLead: (practiceLabel) =>
+    `Dessa exempel speglar teman i den tidsatta simuleringen « ${practiceLabel} ». Rätta svar och förklaringar låses upp i passet.`,
+  aboutExamSummary: (examName) => `Om provet ${examName}`,
+  aboutExamHint: "Vad det är, för vem, förberedelse, officiella fakta och källor",
+  relatedExamsHeading: "Relaterade prov på den här vägen",
+  relatedExamsBrowseHub: "Alla övningstester för medborgarskap och naturalisering →",
+  landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
+    `På UniPrep2Go: gratis ${practiceLabel} med ${freeCount} frågor (≈${freeMinutes} min), ämnesrapport och svarsförhandsvisning — utan konto. ${examPassTail}`,
+  examPassAnswerBlockTail: (q, min) =>
+    `Hela simuleringen har ${q} frågor / ${min} minuter på ${EXAM_PASS_PRODUCT_NAME} för ${EXAM_PASS_PRICE_USD} $ (livstid för detta prov; obegränsade försök, kort på webbplatsen och Anki-kortlek när den ingår).`,
+  sampleSectionHeading: (label) => `Exempelfrågor — ${label}`,
+  sampleCardLabel: (i) => `Exempel ${i}`,
+  verifyOfficialSiteLabel: "Kontrollera på den officiella webbplatsen ↗",
   featuredFaqHeading: (shortTitle) => `${shortTitle} — snabba svar`,
   jsonLdFreeOfferName: (freeCount) => `Gratis diagnostik · ${freeCount} frågor`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>

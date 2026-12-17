@@ -17,7 +17,16 @@ import type { MockExamConfig } from "./types";
 type Faq = { question: string; answer: string };
 
 function normalizeFaqQuestionKey(question: string): string {
-  return question.trim().toLowerCase().replace(/[^a-z0-9]+/g, " ");
+  const words = question
+    .trim()
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .sort();
+  return words.join(" ");
 }
 
 function scrubFaq(faq: Faq): Faq {

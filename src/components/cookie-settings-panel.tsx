@@ -6,10 +6,20 @@ import { COOKIE_SETTINGS_OPEN_EVENT } from "@/lib/analytics-consent";
 import { useAnalyticsConsentState } from "@/lib/use-analytics-consent-state";
 import { writeCookieConsent } from "@/lib/cookie-consent";
 import { btnPrimarySm, btnSecondarySm } from "@/lib/ui-button-classes";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
+import { getCivicCookieConsentCopy } from "@/lib/mock-exams/civic-cookie-consent-copy";
 
-export function CookieSettingsFooterLink() {
+export function CookieSettingsFooterLink({
+  label,
+  chromeLocale,
+}: {
+  label?: string;
+  chromeLocale?: MockRunnerUiLocale | null;
+} = {}) {
   const [open, setOpen] = useState(false);
   const { storedConsent, analyticsGranted } = useAnalyticsConsentState();
+  const copy =
+    chromeLocale && chromeLocale !== "en" ? getCivicCookieConsentCopy(chromeLocale) : null;
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
@@ -17,8 +27,13 @@ export function CookieSettingsFooterLink() {
     return () => window.removeEventListener(COOKIE_SETTINGS_OPEN_EVENT, onOpen);
   }, []);
 
-  const statusLabel =
-    storedConsent === "accepted"
+  const statusLabel = copy
+    ? storedConsent === "accepted"
+      ? copy.statusAccepted
+      : storedConsent === "rejected" || !analyticsGranted
+        ? copy.statusRejected
+        : copy.statusDefault
+    : storedConsent === "accepted"
       ? "Analytics on"
       : storedConsent === "rejected" || !analyticsGranted
         ? "Analytics off"
@@ -31,7 +46,7 @@ export function CookieSettingsFooterLink() {
         className="text-left hover:text-ink focus:outline-none focus:ring-2 focus:ring-[#1f3a5f]"
         onClick={() => setOpen(true)}
       >
-        Do not track / Cookie settings
+        {label ?? "Do not track / Cookie settings"}
       </button>
       {open ? (
         <div
@@ -47,23 +62,51 @@ export function CookieSettingsFooterLink() {
             onClick={(event: React.MouseEvent) => event.stopPropagation()}
           >
             <h2 id="cookie-settings-title" className="text-base font-semibold text-[#18140f]">
-              Cookie settings
+              {copy?.dialogTitle ?? "Cookie settings"}
             </h2>
             <p className="mt-2 text-sm leading-6 text-[#4f493e]">
-              Current status: <span className="font-medium text-[#18140f]">{statusLabel}</span>.
-              Optional analytics include Google Analytics, Ahrefs Analytics, and Microsoft Clarity
-              session recording. First-party /api/events metrics always run without third-party cookies.
+              {copy ? (
+                <>
+                  <span className="font-medium text-[#18140f]">{statusLabel}</span>. {copy.bodyIntro}
+                </>
+              ) : (
+                <>
+                  Current status: <span className="font-medium text-[#18140f]">{statusLabel}</span>.
+                  Optional analytics include Google Analytics, Ahrefs Analytics, and Microsoft Clarity
+                  session recording. First-party /api/events metrics always run without third-party cookies.
+                </>
+              )}
             </p>
             <p className="mt-2 text-xs leading-5 text-[#6d6252]">
-              See our{" "}
-              <Link className="underline" href="/cookies">
-                Cookie Policy
-              </Link>{" "}
-              and{" "}
-              <Link className="underline" href="/privacy">
-                Privacy Policy
-              </Link>
-              .
+              {copy ? (
+                <>
+                  {copy.policyLead}{" "}
+                  <Link className="underline" href="/cookies">
+                    {copy.cookiePolicy}
+                  </Link>{" "}
+                  {copy.privacyPolicy ? (
+                    <>
+                      ·{" "}
+                      <Link className="underline" href="/privacy">
+                        {copy.privacyPolicy}
+                      </Link>
+                    </>
+                  ) : null}
+                  .
+                </>
+              ) : (
+                <>
+                  See our{" "}
+                  <Link className="underline" href="/cookies">
+                    Cookie Policy
+                  </Link>{" "}
+                  and{" "}
+                  <Link className="underline" href="/privacy">
+                    Privacy Policy
+                  </Link>
+                  .
+                </>
+              )}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button
@@ -74,7 +117,7 @@ export function CookieSettingsFooterLink() {
                   setOpen(false);
                 }}
               >
-                Turn off analytics
+                {copy?.turnOff ?? "Turn off analytics"}
               </button>
               <button
                 type="button"
@@ -84,10 +127,10 @@ export function CookieSettingsFooterLink() {
                   setOpen(false);
                 }}
               >
-                Allow analytics
+                {copy?.allow ?? "Allow analytics"}
               </button>
               <button type="button" className={btnSecondarySm} onClick={() => setOpen(false)}>
-                Close
+                {copy?.close ?? "Close"}
               </button>
             </div>
           </div>

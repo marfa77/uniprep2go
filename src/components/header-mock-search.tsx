@@ -6,9 +6,14 @@ import { useState, type FormEvent } from "react";
 type HeaderMockSearchProps = {
   compact?: boolean;
   onSubmitted?: () => void;
+  placeholder?: string;
 };
 
-export function HeaderMockSearch({ compact = false, onSubmitted }: HeaderMockSearchProps) {
+export function HeaderMockSearch({
+  compact = false,
+  onSubmitted,
+  placeholder = "Search exams…",
+}: HeaderMockSearchProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
 
@@ -36,7 +41,7 @@ export function HeaderMockSearch({ compact = false, onSubmitted }: HeaderMockSea
         }
         id={compact ? "mobile-mock-search" : "header-mock-search"}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Search exams…"
+        placeholder={placeholder}
         type="search"
         value={query}
       />

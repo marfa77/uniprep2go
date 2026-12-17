@@ -1,16 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
 import { useAnalyticsConsentState } from "@/lib/use-analytics-consent-state";
 import { writeCookieConsent } from "@/lib/cookie-consent";
 import { btnPrimarySm, btnSecondarySm } from "@/lib/ui-button-classes";
+import { civicMockPageUiLocaleForPathname } from "@/lib/mock-exams/civic-mock-ui-slugs";
+import { getCivicCookieConsentCopy } from "@/lib/mock-exams/civic-cookie-consent-copy";
 
 const COOKIE_OFFSET_VAR = "--cookie-banner-offset";
 
 export function CookieConsentBanner() {
   const bannerRef = useRef<HTMLDivElement>(null);
   const { bannerOpen } = useAnalyticsConsentState();
+  const pathname = usePathname() ?? "/";
+  const civicLocale = civicMockPageUiLocaleForPathname(pathname);
+  const copy = civicLocale ? getCivicCookieConsentCopy(civicLocale) : null;
 
   useLayoutEffect(() => {
     if (!bannerOpen) {
@@ -46,32 +52,41 @@ export function CookieConsentBanner() {
     return null;
   }
 
+  const ariaLabel = copy?.bannerAriaLabel ?? "Cookie consent";
+  const title = copy?.bannerTitle ?? "Cookies and analytics";
+  const mobileLead = copy?.bannerMobileLead ?? "Optional analytics cookies.";
+  const detailsLink = copy?.bannerDetailsLink ?? "Details";
+  const body = copy?.bannerBody ??
+    "We use strictly necessary local storage for your cookie choice. Optional Google Analytics, Ahrefs Analytics, and Microsoft Clarity session recording load only when you accept. Basic first-party page metrics run without cookies. See our";
+  const cookiePolicy = copy?.cookiePolicy ?? "Cookie Policy";
+  const privacyPolicy = copy?.privacyPolicy ?? "Privacy Policy";
+  const rejectLabel = copy?.rejectAnalytics ?? "Reject analytics";
+  const acceptLabel = copy?.acceptAnalytics ?? "Accept analytics";
+
   return (
     <div
       ref={bannerRef}
       className="fixed inset-x-0 bottom-0 z-50 border-t border-[#18140f]/15 bg-[#fffaf0]/95 px-4 py-2 backdrop-blur-sm sm:p-5 [html[data-mock-session]_&]:px-4 [html[data-mock-session]_&]:py-2"
       role="dialog"
-      aria-label="Cookie consent"
+      aria-label={ariaLabel}
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4 [html[data-mock-session]_&]:flex-row [html[data-mock-session]_&]:items-center [html[data-mock-session]_&]:gap-3">
         <div className="max-w-3xl space-y-0 text-sm leading-6 sm:space-y-2 text-[#4f493e]">
-          <p className="hidden font-semibold text-[#18140f] sm:block [html[data-mock-session]_&]:hidden">Cookies and analytics</p>
+          <p className="hidden font-semibold text-[#18140f] sm:block [html[data-mock-session]_&]:hidden">{title}</p>
           <p className="text-xs leading-5 sm:hidden [html[data-mock-session]_&]:block">
-            Optional analytics cookies.{" "}
+            {mobileLead}{" "}
             <Link className="underline decoration-[#18140f]/30 underline-offset-4" href="/cookies">
-              Details
+              {detailsLink}
             </Link>
           </p>
           <p className="hidden sm:block [html[data-mock-session]_&]:hidden">
-            We use strictly necessary local storage for your cookie choice. Optional Google
-            Analytics, Ahrefs Analytics, and Microsoft Clarity session recording load only when you
-            accept. Basic first-party page metrics run without cookies. See our{" "}
+            {body}{" "}
             <Link className="underline decoration-[#18140f]/30 underline-offset-4" href="/cookies">
-              Cookie Policy
+              {cookiePolicy}
             </Link>{" "}
-            and{" "}
+            {copy?.policyAnd ?? "and"}{" "}
             <Link className="underline decoration-[#18140f]/30 underline-offset-4" href="/privacy">
-              Privacy Policy
+              {privacyPolicy}
             </Link>
             .
           </p>
@@ -83,14 +98,14 @@ export function CookieConsentBanner() {
             type="button"
             onClick={() => writeCookieConsent("rejected")}
           >
-            Reject analytics
+            {rejectLabel}
           </button>
           <button
             className={btnPrimarySm}
             type="button"
             onClick={() => writeCookieConsent("accepted")}
           >
-            Accept analytics
+            {acceptLabel}
           </button>
         </div>
       </div>

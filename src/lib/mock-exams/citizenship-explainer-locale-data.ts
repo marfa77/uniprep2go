@@ -19,6 +19,8 @@ import { CIVIC_MOCK_RUNNER_UI_LOCALE_BY_SLUG } from "./civic-mock-ui-slugs";
 export type LocalizedCitizenshipExplainer = {
   locale: MockRunnerUiLocale;
   practiceTestLabel: string;
+  /** When set, used in «denne/dieser/questa» FAQ headings (e.g. Norwegian definite form). */
+  practiceTestLabelDefinite?: string;
   audience: string;
   disclaimer: string;
   questionSourceNote: string;

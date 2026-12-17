@@ -33,6 +33,17 @@ function civicLocalizedProductName(config: MockExamConfig, locale: MockRunnerUiL
   return bySlug[config.slug]?.[locale] ?? config.shortTitle;
 }
 
+/** Genitive (or «dla …» form) — only where grammar requires it; host-lines keep nominative. */
+function civicLocalizedProductNameGenitive(
+  config: MockExamConfig,
+  locale: MockRunnerUiLocale,
+): string {
+  const bySlug: Partial<Record<string, Partial<Record<MockRunnerUiLocale, string>>>> = {
+    "polish-citizenship-readiness-check": { pl: "polskiego obywatelstwa" },
+  };
+  return bySlug[config.slug]?.[locale] ?? civicLocalizedProductName(config, locale);
+}
+
 function localizedFreePracticeYes(config: MockExamConfig, locale: MockRunnerUiLocale, label: string): string {
   const freeCount = resolveFreeQuestionCount(config);
   const freeMin = freeDiagnosticMinutes(config);
@@ -57,7 +68,7 @@ function localizedFreePracticeYes(config: MockExamConfig, locale: MockRunnerUiLo
 }
 
 function examPassWhatYouGetLocalized(config: MockExamConfig, locale: MockRunnerUiLocale): string {
-  const product = civicLocalizedProductName(config, locale);
+  const product = civicLocalizedProductNameGenitive(config, locale);
   const byLocale: Partial<Record<MockRunnerUiLocale, string>> = {
     fr: `Exam Pass pour cet examen : paiement unique ${EXAM_PASS_PRICE_USD} $ sur uniprep2go.study (paiement sécurisé, accès à vie pour ${product}). Simulateurs chronométrés illimités de ${config.questionCount} questions, mode cartes sur le site et deck Anki téléchargeable quand il est inclus. Chaque tentative inclut le rapport thématique complet et la revue des réponses — pas d'abonnement.`,
     es: `Exam Pass para este examen: pago único ${EXAM_PASS_PRICE_USD} $ en uniprep2go.study (pago seguro, acceso de por vida para ${product}). Simulacros cronometrados ilimitados de ${config.questionCount} preguntas, modo tarjetas en el sitio y mazo Anki descargable cuando está incluido. Cada intento incluye informe temático completo y revisión de respuestas — sin suscripción.`,
@@ -129,30 +140,42 @@ export function buildCivicMockSearchFaqs(
   explainer: LocalizedCitizenshipExplainer,
 ): Faq[] {
   const waitlist = config.status === "coming_soon";
-  const label = explainer.practiceTestLabel;
+  const indefinite = explainer.practiceTestLabel;
+  const definite = explainer.practiceTestLabelDefinite ?? indefinite;
+  const label = definite;
+  const deMasculineUebungstest =
+    locale === "de" &&
+    (config.slug === "leben-in-deutschland-readiness-check" ||
+      config.slug === "swiss-citizenship-readiness-check");
+  const itMasculineTest =
+    locale === "it" && config.slug === "naturalizzazione-svizzera-readiness-check";
 
   const qHowManyFreeAttempts: Faq = {
     question:
       locale === "es"
         ? `¿Cuántos intentos gratuitos hay en esta ${label}?`
         : locale === "de"
-          ? `Wie viele kostenlose Versuche gibt es bei dieser ${label}?`
+          ? deMasculineUebungstest
+            ? `Wie viele kostenlose Versuche gibt es bei diesem ${label}?`
+            : `Wie viele kostenlose Versuche gibt es bei dieser ${label}?`
           : locale === "fr"
             ? `Combien de tentatives gratuites sur ce ${label} ?`
             : locale === "nl"
               ? `Hoeveel gratis pogingen bij deze ${label}?`
               : locale === "it"
-                ? `Quanti tentativi gratuiti su questa ${label}?`
+                ? itMasculineTest
+                  ? `Quanti tentativi gratuiti su questo ${label}?`
+                  : `Quanti tentativi gratuiti su questa ${label}?`
                 : locale === "pt"
-                  ? `Quantas tentativas gratuitas nesta ${label}?`
+                  ? `Quantas tentativas gratuitas neste ${label}?`
                   : locale === "cs"
-                    ? `Kolik bezplatných pokusů u této ${label}?`
+                    ? `Kolik bezplatných pokusů u této zkoušky z reálií?`
                     : locale === "pl"
                       ? `Ile bezpłatnych prób w tej ${label}?`
                       : locale === "da"
                         ? `Hvor mange gratis forsøg på denne ${label}?`
-                        : locale === "fi"
-                          ? `Montako ilmaista yritystä tässä ${label}?`
+                          : locale === "fi"
+                            ? `Montako ilmaista yritystä tässä kansalaisuuskokeen harjoitustestissä?`
                           : locale === "nb"
                             ? `Hvor mange gratis forsøk på denne ${label}?`
                             : locale === "sv"
@@ -192,15 +215,19 @@ export function buildCivicMockSearchFaqs(
         locale === "es"
           ? `¿Hay una ${label} gratuita?`
           : locale === "de"
-            ? `Gibt es eine kostenlose ${label}?`
+            ? deMasculineUebungstest
+              ? `Gibt es einen kostenlosen ${indefinite}?`
+              : `Gibt es eine kostenlose ${indefinite}?`
             : locale === "fr"
               ? `Y a-t-il un ${label} gratuit ?`
               : locale === "nl"
                 ? `Is er een gratis ${label}?`
                 : locale === "it"
-                  ? `C'è una ${label} gratuita?`
+                  ? itMasculineTest
+                    ? `C'è un ${indefinite} gratuito?`
+                    : `C'è una ${indefinite} gratuita?`
                   : locale === "pt"
-                    ? `Há uma ${label} gratuita?`
+                    ? `Há um ${label} gratuito?`
                     : locale === "cs"
                       ? `Je k dispozici bezplatná ${label}?`
                       : locale === "pl"
@@ -208,11 +235,11 @@ export function buildCivicMockSearchFaqs(
                         : locale === "da"
                           ? `Findes der en gratis ${label}?`
                           : locale === "fi"
-                            ? `Onko ilmainen ${label}?`
+                            ? `Onko ilmainen kansalaisuuskokeen harjoitustesti?`
                             : locale === "nb"
-                              ? `Finnes det en gratis ${label}?`
+                              ? `Finnes det en gratis ${indefinite}?`
                               : locale === "sv"
-                                ? `Finns det en gratis ${label}?`
+                                ? `Finns det en gratis ${indefinite}?`
                                 : `Is there a free ${label}?`,
       answer: waitlist
         ? `Coming soon`
@@ -231,15 +258,19 @@ export function buildCivicMockSearchFaqs(
       locale === "es"
         ? `¿Cuántas preguntas tiene esta ${label} gratuita?`
         : locale === "de"
-          ? `Wie viele Fragen hat diese kostenlose ${label}?`
+          ? deMasculineUebungstest
+            ? `Wie viele Fragen hat dieser kostenlose ${label}?`
+            : `Wie viele Fragen hat diese kostenlose ${label}?`
           : locale === "fr"
             ? `Combien de questions compte ce ${label} gratuit ?`
             : locale === "nl"
               ? `Hoeveel vragen heeft deze gratis ${label}?`
               : locale === "it"
-                ? `Quante domande ha questa ${label} gratuita?`
+                ? itMasculineTest
+                  ? `Quante domande ha questo ${label} gratuito?`
+                  : `Quante domande ha questa ${label} gratuita?`
                 : locale === "pt"
-                  ? `Quantas perguntas tem esta ${label} gratuita?`
+                  ? `Quantas perguntas tem este ${label} gratuito?`
                   : locale === "cs"
                     ? `Kolik otázek má tato bezplatná ${label}?`
                     : locale === "pl"
@@ -247,7 +278,7 @@ export function buildCivicMockSearchFaqs(
                       : locale === "da"
                         ? `Hvor mange spørgsmål har denne gratis ${label}?`
                         : locale === "fi"
-                          ? `Montako kysymystä tässä ilmaisessa ${label}?`
+                          ? `Montako kysymystä tässä ilmaisessa kansalaisuuskokeen harjoitustestissä?`
                           : locale === "nb"
                             ? `Hvor mange spørsmål har denne gratis ${label}?`
                             : locale === "sv"
@@ -264,15 +295,19 @@ export function buildCivicMockSearchFaqs(
         locale === "es"
           ? `¿Por qué la ${label} gratuita tiene ${resolveFreeQuestionCount(config)} preguntas?`
           : locale === "de"
-            ? `Warum hat die kostenlose ${label} ${resolveFreeQuestionCount(config)} Fragen?`
+            ? deMasculineUebungstest
+              ? `Warum hat der kostenlose ${label} ${resolveFreeQuestionCount(config)} Fragen?`
+              : `Warum hat die kostenlose ${label} ${resolveFreeQuestionCount(config)} Fragen?`
             : locale === "fr"
               ? `Pourquoi le ${label} gratuit compte ${resolveFreeQuestionCount(config)} questions ?`
               : locale === "nl"
                 ? `Waarom heeft de gratis ${label} ${resolveFreeQuestionCount(config)} vragen?`
                 : locale === "it"
-                  ? `Perché la ${label} gratuita ha ${resolveFreeQuestionCount(config)} domande?`
+                  ? itMasculineTest
+                    ? `Perché il ${label} gratuito ha ${resolveFreeQuestionCount(config)} domande?`
+                    : `Perché la ${label} gratuita ha ${resolveFreeQuestionCount(config)} domande?`
                   : locale === "pt"
-                    ? `Porque é que a ${label} gratuita tem ${resolveFreeQuestionCount(config)} perguntas?`
+                    ? `Porque é que o ${label} gratuito tem ${resolveFreeQuestionCount(config)} perguntas?`
                     : locale === "cs"
                       ? `Proč má bezplatná ${label} ${resolveFreeQuestionCount(config)} otázek?`
                       : locale === "pl"
@@ -326,23 +361,27 @@ export function buildCivicMockSearchFaqs(
       locale === "es"
         ? `¿Qué puntuación necesitas en esta ${label}?`
         : locale === "de"
-          ? `Welche Punktzahl brauchst du bei dieser ${label}?`
+          ? deMasculineUebungstest
+            ? `Welche Punktzahl brauchst du bei diesem ${label}?`
+            : `Welche Punktzahl brauchst du bei dieser ${label}?`
           : locale === "fr"
             ? `Quel score viser sur ce ${label} ?`
             : locale === "nl"
               ? `Welke score heb je nodig op deze ${label}?`
               : locale === "it"
-                ? `Che punteggio serve su questa ${label}?`
+                ? itMasculineTest
+                  ? `Che punteggio serve su questo ${label}?`
+                  : `Che punteggio serve su questa ${label}?`
                 : locale === "pt"
-                  ? `Que pontuação precisa nesta ${label}?`
+                  ? `Que pontuação precisa neste ${label}?`
                   : locale === "cs"
-                    ? `Jaké skóre potřebujete v této ${label}?`
+                    ? `Jaké skóre potřebujete v této zkoušce z reálií?`
                     : locale === "pl"
                       ? `Jaki wynik jest potrzebny w tej ${label}?`
                       : locale === "da"
                         ? `Hvilken score skal du bruge på denne ${label}?`
                         : locale === "fi"
-                          ? `Minkä tuloksen tarvitset tässä ${label}?`
+                          ? `Minkä tuloksen tarvitset tässä kansalaisuuskokeen harjoitustestissä?`
                           : locale === "nb"
                             ? `Hvilken score trenger du på denne ${label}?`
                             : locale === "sv"
@@ -381,15 +420,19 @@ export function buildCivicMockSearchFaqs(
       locale === "es"
         ? `¿Quién debería hacer esta ${label}?`
         : locale === "de"
-          ? `Für wen ist diese ${label} gedacht?`
+          ? deMasculineUebungstest
+            ? `Für wen ist dieser ${label} gedacht?`
+            : `Für wen ist diese ${label} gedacht?`
           : locale === "fr"
             ? `Pour qui est ce ${label} ?`
             : locale === "nl"
               ? `Voor wie is deze ${label}?`
               : locale === "it"
-                ? `Per chi è questa ${label}?`
+                ? itMasculineTest
+                  ? `Per chi è questo ${label}?`
+                  : `Per chi è questa ${label}?`
                 : locale === "pt"
-                  ? `Para quem é esta ${label}?`
+                  ? `Para quem é este ${label}?`
                   : locale === "cs"
                     ? `Pro koho je tato ${label}?`
                     : locale === "pl"
@@ -458,21 +501,33 @@ export function buildCivicMockFaqTail(
 ): Faq[] {
   const pageUrl = absoluteUrl(`/mock-exams/${config.slug}`);
   const profileHeadline = civicLocalizedProductName(config, locale);
-  const label = explainer.practiceTestLabel;
+  const indefinite = explainer.practiceTestLabel;
+  const label = explainer.practiceTestLabelDefinite ?? indefinite;
 
   const onlineQ: Partial<Record<MockRunnerUiLocale, string>> = {
     fr: `Où passer un ${label} en ligne ?`,
     es: `¿Dónde puedo hacer una ${label} en línea?`,
-    de: `Wo kann ich eine ${label} online machen?`,
+    de: (() => {
+      const slug = config.slug;
+      const masculine =
+        slug === "leben-in-deutschland-readiness-check" ||
+        slug === "swiss-citizenship-readiness-check";
+      return masculine
+        ? `Wo kann ich einen ${label} online machen?`
+        : `Wo kann ich eine ${label} online machen?`;
+    })(),
     nl: `Waar kan ik online een ${label} doen?`,
-    it: `Dove posso fare una ${label} online?`,
-    pt: `Onde posso fazer uma ${label} online?`,
-    cs: `Kde mohu absolvovat ${label} online?`,
+    it:
+      config.slug === "naturalizzazione-svizzera-readiness-check"
+        ? `Dove posso fare un ${label} online?`
+        : `Dove posso fare una ${label} online?`,
+    pt: `Onde posso fazer um ${label} online?`,
+    cs: `Kde mohu absolvovat zkoušku z reálií online?`,
     pl: `Gdzie mogę zrobić ${label} online?`,
     da: `Hvor kan jeg tage en ${label} online?`,
-    fi: `Missä voin tehdä ${label} verkossa?`,
-    nb: `Hvor kan jeg ta en ${label} på nett?`,
-    sv: `Var kan jag göra en ${label} online?`,
+    fi: `Missä voin tehdä kansalaisuuskokeen harjoitustestin verkossa?`,
+    nb: `Hvor kan jeg ta en ${indefinite} på nett?`,
+    sv: `Var kan jag göra en ${indefinite} online?`,
   };
   const onlineA: Partial<Record<MockRunnerUiLocale, string>> = {
     fr: `${siteConfig.name} héberge ${profileHeadline} sur ${pageUrl} avec chronomètre et rapport de préparation complet.`,

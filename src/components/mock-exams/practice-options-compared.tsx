@@ -1,5 +1,8 @@
 import Link from "next/link";
-import type { PracticeOptionsCompared } from "@/lib/mock-exams/practice-options-compared";
+import type {
+  PracticeOptionsCompared,
+  PracticeOptionsComparedChrome,
+} from "@/lib/mock-exams/practice-options-compared";
 
 function isExternal(href: string) {
   return href.startsWith("http://") || href.startsWith("https://");
@@ -7,25 +10,35 @@ function isExternal(href: string) {
 
 export function PracticeOptionsComparedSection({
   table,
+  chrome,
 }: {
   table: PracticeOptionsCompared;
+  chrome?: PracticeOptionsComparedChrome | null;
 }) {
+  const colOption = chrome?.option ?? "Option";
+  const colFormat = chrome?.format ?? "Format";
+  const colAccess = chrome?.access ?? "Access";
+  const colNotes = chrome?.notes ?? "Notes";
+  const checkedLine = chrome
+    ? `${chrome.checkedPrefix} ${table.checkedDate} ${chrome.checkedSuffix}`
+    : `Checked ${table.checkedDate} · public sources only`;
+
   return (
     <section className="mt-10" id="practice-options-compared" data-llm="practice-options-compared">
       <h2 className="text-2xl font-semibold tracking-tight">{table.heading}</h2>
       <p className="mt-2 text-sm leading-7 text-[#5f5749]">{table.lead}</p>
       <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#8a8274]">
-        Checked {table.checkedDate} · public sources only
+        {checkedLine}
       </p>
 
       <div className="mt-5 overflow-x-auto rounded-xl border border-[#18140f]/12">
         <table className="min-w-full text-left text-sm">
           <thead className="bg-[#f7f3ea] text-[#1f3a5f]">
             <tr>
-              <th className="px-3 py-2.5 font-semibold">Option</th>
-              <th className="px-3 py-2.5 font-semibold">Format</th>
-              <th className="px-3 py-2.5 font-semibold">Access</th>
-              <th className="px-3 py-2.5 font-semibold">Notes</th>
+              <th className="px-3 py-2.5 font-semibold">{colOption}</th>
+              <th className="px-3 py-2.5 font-semibold">{colFormat}</th>
+              <th className="px-3 py-2.5 font-semibold">{colAccess}</th>
+              <th className="px-3 py-2.5 font-semibold">{colNotes}</th>
             </tr>
           </thead>
           <tbody>
@@ -59,7 +72,7 @@ export function PracticeOptionsComparedSection({
       <ul className="mt-4 space-y-1 text-xs leading-6 text-[#5f5749]">
         {table.sources.map((s) => (
           <li key={s.url}>
-            Source:{" "}
+            {chrome?.sourcePrefix ?? "Source:"}{" "}
             <a
               className="underline-offset-2 hover:underline"
               href={s.url}

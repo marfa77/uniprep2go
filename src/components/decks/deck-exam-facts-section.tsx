@@ -1,5 +1,6 @@
 import type { Deck } from "@/lib/decks";
 import { getExamFactsProfileForDeck, type ExamFactsProfile } from "@/lib/exam-facts";
+import type { CivicExamFactsChrome } from "@/lib/mock-exams/civic-exam-facts-locale";
 
 type DeckExamFactsSectionProps = {
   deck?: Deck;
@@ -12,6 +13,8 @@ type DeckExamFactsSectionProps = {
    */
   sessionQuestions?: Array<{ domain: string; questions: number }>;
   hideDomainWeights?: boolean;
+  /** Localized dl/table labels on non-English civic mock landings. */
+  fieldChrome?: CivicExamFactsChrome;
 };
 
 export function DeckExamFactsSection({
@@ -20,6 +23,7 @@ export function DeckExamFactsSection({
   compact = false,
   sessionQuestions,
   hideDomainWeights = false,
+  fieldChrome,
 }: DeckExamFactsSectionProps) {
   const profile =
     profileProp ?? (deck ? getExamFactsProfileForDeck(deck.slug) : null);
@@ -43,12 +47,12 @@ export function DeckExamFactsSection({
 
       <dl className={`grid gap-px overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#18140f]/10 sm:grid-cols-2 ${compact ? "mt-4" : "mt-6"}`}>
         {[
-          ["Questions", facts.question_count],
-          ["Time", facts.time_limit],
-          ["Passing score", facts.passing_score],
-          ["Scoring", facts.scoring_scale],
-          ["Delivery", facts.delivery],
-          ["Administered by", facts.administered_by],
+          [fieldChrome?.questions ?? "Questions", facts.question_count],
+          [fieldChrome?.time ?? "Time", facts.time_limit],
+          [fieldChrome?.passingScore ?? "Passing score", facts.passing_score],
+          [fieldChrome?.scoring ?? "Scoring", facts.scoring_scale],
+          [fieldChrome?.delivery ?? "Delivery", facts.delivery],
+          [fieldChrome?.administeredBy ?? "Administered by", facts.administered_by],
         ]
           .filter(([, value]) => Boolean(value))
           .map(([label, value]) => (
@@ -66,16 +70,24 @@ export function DeckExamFactsSection({
       deck?.slug !== "cfa-level-1-anki-deck" ? (
         <div className="mt-8">
           <h3 className="text-lg font-semibold tracking-tight">
-            {sessionQuestions ? "Topics, official weights, and this check" : "Knowledge domains and weights"}
+            {sessionQuestions
+              ? fieldChrome
+                ? `${fieldChrome.domainColumn}, ${fieldChrome.weightColumn.toLowerCase()} — ${fieldChrome.sessionColumn.toLowerCase()}`
+                : "Topics, official weights, and this check"
+              : fieldChrome?.domainHeading ?? "Knowledge domains and weights"}
           </h3>
           <div className="mt-4 overflow-x-auto rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70">
             <table className="w-full min-w-[480px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-[#18140f]/15 font-mono text-xs uppercase tracking-[0.18em] text-[#7a6e5a]">
-                  <th className="px-5 py-4 font-medium">Domain</th>
-                  <th className="px-5 py-4 font-medium">Official weight</th>
+                  <th className="px-5 py-4 font-medium">{fieldChrome?.domainColumn ?? "Domain"}</th>
+                  <th className="px-5 py-4 font-medium">
+                    {fieldChrome?.weightColumn ?? "Official weight"}
+                  </th>
                   {sessionQuestions ? (
-                    <th className="px-5 py-4 font-medium">Questions on this check</th>
+                    <th className="px-5 py-4 font-medium">
+                      {fieldChrome?.sessionColumn ?? "Questions on this check"}
+                    </th>
                   ) : null}
                 </tr>
               </thead>
@@ -100,7 +112,9 @@ export function DeckExamFactsSection({
 
       {profile.whats_changed && profile.whats_changed.length > 0 ? (
         <div className="mt-8">
-          <h3 className="text-lg font-semibold tracking-tight">What changed in the current exam cycle</h3>
+          <h3 className="text-lg font-semibold tracking-tight">
+            {fieldChrome?.whatChangedHeading ?? "What changed in the current exam cycle"}
+          </h3>
           <ul className="mt-4 space-y-2 text-sm leading-7 text-[#4f493e]">
             {profile.whats_changed.map((line) => (
               <li className="rounded-2xl bg-[#18140f]/5 px-4 py-3" key={line}>
@@ -113,7 +127,9 @@ export function DeckExamFactsSection({
 
       {profile.high_yield_facts.length > 0 ? (
         <div className="mt-8">
-          <h3 className="text-lg font-semibold tracking-tight">High-yield facts (commonly tested)</h3>
+          <h3 className="text-lg font-semibold tracking-tight">
+            {fieldChrome?.highYieldHeading ?? "High-yield facts (commonly tested)"}
+          </h3>
           <ul className="mt-4 space-y-2 text-sm leading-7 text-[#4f493e]">
             {profile.high_yield_facts.map((line) => (
               <li className="rounded-2xl bg-[#18140f]/5 px-4 py-3" key={line}>
@@ -146,7 +162,7 @@ export function DeckExamFactsSection({
       ) : null}
 
       <p className="mt-6 text-xs leading-6 text-[#7a6e5a]">
-        Verify current exam fees, scheduling, and administrative details at{" "}
+        {fieldChrome?.verifyFooterPrefix ?? "Verify current exam fees, scheduling, and administrative details at"}{" "}
         <a
           className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
           href={facts.verify_at_url}
@@ -155,7 +171,7 @@ export function DeckExamFactsSection({
         >
           {facts.verify_at_url.replace(/^https?:\/\//, "")}
         </a>
-        . Independent study aid — not official exam material.
+        . {fieldChrome?.verifyFooterSuffix ?? "Independent study aid — not official exam material."}
       </p>
     </>
   );

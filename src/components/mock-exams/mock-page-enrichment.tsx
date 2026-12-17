@@ -16,6 +16,12 @@ import { shouldIndexMockExam } from "@/lib/seo";
 import { getMockOfficialResources, type MockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
 import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
+import { civicRelatedLinkLabelForViewer } from "@/lib/mock-exams/civic-related-link-labels";
+import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
+import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
+import { civicRelatedExamLinkLabel } from "@/lib/mock-exams/civic-mock-landing-surface";
+import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { civicDisplayExamBody } from "@/lib/mock-exams/civic-mock-display-labels";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 
@@ -45,16 +51,27 @@ export function MockExamBreadcrumb({
   config,
   verticalLabelOverride,
   enrichment,
+  chromeLocale,
 }: {
   config: MockExamConfig;
   verticalLabelOverride?: string;
   enrichment?: CivicPageEnrichmentCopy;
+  /** Localized breadcrumb aria (civic mock pages). */
+  chromeLocale?: MockRunnerUiLocale | null;
 }) {
   const vertical = getVerticalDefinition(config.verticalId);
   const verticalLabel =
     verticalLabelOverride ?? enrichment?.breadcrumbVertical ?? vertical?.label;
+  const breadcrumbAria =
+    chromeLocale && chromeLocale !== "en"
+      ? getCivicSiteNavCopy(chromeLocale).breadcrumbAriaLabel
+      : "Breadcrumb";
+  const currentTitle =
+    chromeLocale && chromeLocale !== "en"
+      ? (civicRelatedExamLinkLabel(config.slug) ?? config.shortTitle)
+      : config.shortTitle;
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-[#5f5749]">
+    <nav aria-label={breadcrumbAria} className="text-sm text-[#5f5749]">
       <Link className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline" href="/mock-exams">
         {enrichment?.breadcrumbHub ?? "Free mocks"}
       </Link>
@@ -74,7 +91,7 @@ export function MockExamBreadcrumb({
           </span>
         </>
       ) : null}
-      <span className="text-[#18140f]">{config.shortTitle}</span>
+      <span className="text-[#18140f]">{currentTitle}</span>
     </nav>
   );
 }
@@ -150,16 +167,22 @@ export function MockOfficialResourcesPanel({
   config,
   resources,
   enrichment,
+  chromeLocale,
 }: {
   config: MockExamConfig;
   resources?: MockOfficialResources;
   enrichment?: CivicPageEnrichmentCopy;
+  chromeLocale?: MockRunnerUiLocale | null;
 }) {
   const resolved = resources ?? getMockOfficialResources(config);
+  const resourcesAria =
+    chromeLocale && chromeLocale !== "en"
+      ? getCivicChromeAria(chromeLocale).officialResourcesAside
+      : "Official certification resources";
 
   return (
     <aside
-      aria-label="Official certification resources"
+      aria-label={resourcesAria}
       className="mt-6 border-l-2 border-[#1f3a5f] bg-[#fffaf0]/90 py-4 pl-5 pr-4"
       id="official-resources"
     >
@@ -190,7 +213,13 @@ export function MockOfficialResourcesPanel({
   );
 }
 
-export function MockRelatedExamsSection({ config }: { config: MockExamConfig }) {
+export function MockRelatedExamsSection({
+  config,
+  enrichment,
+}: {
+  config: MockExamConfig;
+  enrichment?: CivicPageEnrichmentCopy;
+}) {
   const family = getExamFamilyForMock(config.slug);
   const familyLinks = getRelatedForMock(config.slug);
   const verticalFallback =
@@ -221,12 +250,17 @@ export function MockRelatedExamsSection({ config }: { config: MockExamConfig }) 
 
   const hubLink = getFamilyHubLinkForMock(config.slug);
   const vertical = getVerticalDefinition(config.verticalId);
+  const viewerLocale = enrichment ? civicMockPageUiLocale(config.slug) : null;
 
   return (
     <section className="mt-12" id="related-exams">
       <h2 className="text-2xl font-semibold tracking-tight">
-        Related exams in this path
-        {family ? (
+        {enrichment?.relatedExamsHeading ?? "Related exams in this path"}
+        {enrichment?.breadcrumbVertical ? (
+          <span className="mt-1 block text-base font-normal text-[#5f5749]">
+            {enrichment.breadcrumbVertical}
+          </span>
+        ) : family ? (
           <span className="mt-1 block text-base font-normal text-[#5f5749]">{family.label}</span>
         ) : vertical ? (
           <span className="mt-1 block text-base font-normal text-[#5f5749]">{vertical.label}</span>
@@ -239,7 +273,11 @@ export function MockRelatedExamsSection({ config }: { config: MockExamConfig }) 
               className="block py-3 transition hover:bg-[#fffaf0]/60"
               href={link.href}
             >
-              <span className="font-medium text-[#18140f]">{link.anchor}</span>
+              <span className="font-medium text-[#18140f]">
+                {viewerLocale && viewerLocale !== "en"
+                  ? civicRelatedLinkLabelForViewer(viewerLocale, link.href, link.anchor)
+                  : link.anchor}
+              </span>
               {link.relation ? (
                 <span className="mt-1 block text-sm text-[#5f5749]">{link.relation}</span>
               ) : null}
@@ -253,7 +291,7 @@ export function MockRelatedExamsSection({ config }: { config: MockExamConfig }) 
             className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
             href={hubLink.href}
           >
-            {hubLink.anchor}
+            {enrichment?.relatedExamsBrowseHub ?? hubLink.anchor}
           </Link>
         </p>
       ) : vertical ? (

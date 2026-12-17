@@ -1,0 +1,707 @@
+{
+  "czech-citizenship": {
+    "cs": {
+      "exam_facts": {
+        "administered_by": "Zkušební centra pod Ministerstvem vnitra ČR / rámcem NPI ČR (např. ÚJOP UK a krajská centra)",
+        "question_count": "30 otázek s výběrem odpovědi (jedna z každého oficiálního tématu)",
+        "time_limit": "30 minut",
+        "passing_score": "60 % (18 z 30)",
+        "delivery": "Písemný test v brožurce + odpovědním archu ve schválených centrech"
+      },
+      "domain_weights": [
+        {
+          "domain": "Občanský základ (základy občanství)",
+          "weight": "16 z 30 témat ve skutečné zkoušce"
+        },
+        {
+          "domain": "Geografie České republiky",
+          "weight": "7 z 30 témat"
+        },
+        {
+          "domain": "Historie a kultura",
+          "weight": "7 z 30 témat"
+        }
+      ],
+      "high_yield_facts": [
+        "Občanství obvykle vyžaduje češtinu na úrovni B1 a zároveň reálie — jde o dva oddělené termíny.",
+        "Trvalý pobyt obvykle vyžaduje jazyk (často A2), ne reálie.",
+        "Všechny živé otázky reálií vycházejí z publikované databanky NPI (~300 položek).",
+        "Typický poplatek za reálie je cca 2 000 Kč za pokus — ověřte u zkušebního centra.",
+        "Kontrola UniPrep2Go: 60 otázek / 45 minut / 70 % — není oficiální formát 30/30/60 %."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Kolik otázek má oficiální zkouška z reálií?",
+          "a": "30 otázek s výběrem odpovědi za 30 minut, úspěch 60 % (18/30), jedna otázka z každého z 30 oficiálních témat."
+        },
+        {
+          "q": "Potřebuji reálie k trvalému pobytu?",
+          "a": "Obvykle ne. Trvalý pobyt typicky vyžaduje jazyk (často A2). Občanství obvykle vyžaduje B1 jazyk a reálie — ověřte výjimky na oficiálních stránkách MV ČR."
+        },
+        {
+          "q": "Je kontrola UniPrep2Go oficiální zkouškou?",
+          "a": "Ne. Nezávislá diagnostika 60 otázek / 45 minut / 70 %. Pro shodu s formátem použijte oficiální interaktivní modelový test a databanku NPI."
+        }
+      ]
+    }
+  },
+  "belgium-flanders-mo": {
+    "nl": {
+      "exam_facts": {
+        "exam_name": "Maatschappelijke oriëntatie (MO) — standaardtest binnen het Vlaamse inburgeringstraject",
+        "administered_by": "Agentschap Integratie & Inburgering (AgII) en lokale inburgeringspartners in Vlaanderen",
+        "question_count": "41 digitale meerkeuzevragen op de standaardtest MO (11 sokkelvragen over waarden en normen + 30 overige items; Vlaams Parlement 14 mrt 2023)",
+        "time_limit": "Officiële standaardtest: maximaal 120 minuten op computer (AgII-reglement). MO-cursus: typisch circa 60 uur vóór de test",
+        "passing_score": "Minstens 70 % op de hele test en minstens 80 % op vragen over waarden en normen; standaardtest telt 60 %, klassevaluatie 40 % (reglement vanaf 1 mei 2026)",
+        "delivery": "Verplicht inburgeringstraject: Nederlands (NT2 A2-doel) + MO-cursus; test na de cursus in de taal van de cursist"
+      },
+      "domain_weights": [
+        {
+          "weight": "Thema’s MO-cursus en -test"
+        },
+        {
+          "weight": "Thema’s MO-cursus en -test"
+        },
+        {
+          "domain": "Belgische / Vlaamse instellingen en dagelijkse participatie",
+          "weight": "Thema’s MO-cursus en -test"
+        }
+      ],
+      "high_yield_facts": [
+        "België heeft vandaag geen landelijke naturalisatie-MCQ — Vlaanderen combineert MO + Nederlands binnen inburgering.",
+        "MO is cursusgebonden: de standaardtest volgt na de cursus.",
+        "Standaardtest MO: 41 digitale MCQ, max. 120 minuten (11 sokkelvragen).",
+        "NT2 A2 is een aparte inburgeringspijler — Nederlandse KNM-decks vervangen geen Vlaamse MO.",
+        "UniPrep2Go: 60 vragen / 45 min / 70 % — onafhankelijke oefening, geen AgII-items."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Is er een gratis officiële MO-oefentest online?",
+          "a": "AgII publiceert reglement en leerdoelen, geen volledige openbare bank van 41 vragen."
+        },
+        {
+          "q": "Welk slagingspercentage geldt voor de standaardtest MO?",
+          "a": "Minstens 70 % totaal en 80 % op waarden/normen; 60/40 met klassevaluatie (reglement 2026)."
+        },
+        {
+          "q": "Is de UniPrep2Go Vlaanderen MO-check de officiële test?",
+          "a": "Nee — onafhankelijke 60-vraag diagnose, niet de 41/120 officiële vorm."
+        }
+      ]
+    }
+  },
+  "leben-in-deutschland": {
+    "de": {
+      "exam_facts": {
+        "administered_by": "Bundesamt für Migration und Flüchtlinge (BAMF) / zugelassene Testzentren",
+        "question_count": "33 Multiple-Choice-Fragen (typisches veröffentlichtes Format)",
+        "time_limit": "60 Minuten",
+        "passing_score": "17 von 33 richtig (typische Schwelle — aktuelle BAMF-Regeln prüfen)",
+        "delivery": "Schriftlicher Test in zugelassenen Zentren"
+      },
+      "domain_weights": [
+        {
+          "domain": "Leben in der Demokratie",
+          "weight": "Themenbereich im Fragenkatalog"
+        },
+        {
+          "domain": "Geschichte und Verantwortung",
+          "weight": "Themenbereich im Fragenkatalog"
+        },
+        {
+          "domain": "Mensch und Gesellschaft",
+          "weight": "Themenbereich im Fragenkatalog"
+        },
+        {
+          "domain": "Bundeslandfragen (Bundesland)",
+          "weight": "Landesspezifische Aufgaben"
+        }
+      ],
+      "high_yield_facts": [
+        "Leben in Deutschland ist ein Staatsbürgerkunde-Test — kein Goethe-, telc- oder DTZ-Sprachzertifikat.",
+        "Naturalisation verlangt oft zusätzlich einen separaten Deutschnachweis.",
+        "Fragen umfassen Bundes- und Bundeslandthemen — Listen des eigenen Landes prüfen.",
+        "Aktuelle Fragenzahl, Bestehensgrenze und Anmeldung immer bei BAMF / Testzentrum verifizieren."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Ist Leben in Deutschland dasselbe wie ein Deutsch-Sprachzertifikat?",
+          "a": "Nein — Staatsbürgerkunde. Sprachzertifikate sind getrennte Anforderungen."
+        },
+        {
+          "q": "Wo verifiziere ich die offiziellen Regeln?",
+          "a": "BAMF (bamf.de) und Ihr lokales Testzentrum."
+        }
+      ]
+    }
+  },
+  "luxembourg-vivre-ensemble": {
+    "fr": {
+      "exam_facts": {
+        "exam_name": "Vivre ensemble au Grand-Duché de Luxembourg (certificat par examen ou cours)",
+        "administered_by": "Service de la formation des adultes (SFA), Ministère de l'Éducation nationale, de l'Enfance et de la Jeunesse",
+        "question_count": "Parcours examen : 40 questions à choix multiples (parcours cours : 24 heures)",
+        "time_limit": "60 minutes (parcours examen)",
+        "passing_score": "Non publié dans le règlement de 2017 ; les sites de préparation citent souvent 28/40 (70 %) — confirmer auprès du SFA",
+        "delivery": "Examen sur ordinateur organisé par le SFA — ou cours reconnu de 24 heures"
+      },
+      "domain_weights": [
+        {
+          "domain": "Droits fondamentaux des citoyens",
+          "weight": "Environ 10 des 40 questions / 6 h de cours"
+        },
+        {
+          "domain": "Institutions étatiques et communales",
+          "weight": "Environ 20 des 40 questions / 12 h de cours"
+        },
+        {
+          "domain": "Histoire du Grand-Duché et intégration européenne",
+          "weight": "Environ 10 des 40 questions / 6 h de cours"
+        }
+      ],
+      "high_yield_facts": [
+        "Vous pouvez satisfaire Vivre ensemble en réussissant l'examen de 40 questions ou en complétant le cours reconnu de 24 heures — le même type de certificat.",
+        "Le règlement grand-ducal du 7 avril 2017 fixe 1 heure et quatre langues ; aucune note de passage officielle (28/40 souvent cité).",
+        "Le Sproochentest (luxembourgeois) est une exigence distincte de la nationalité.",
+        "Les thèmes officiels couvrent droits fondamentaux, institutions étatiques/communales, histoire du Grand-Duché et intégration européenne.",
+        "L'inscription au cours ou à l'examen passe en général par le SFA — confirmez dates et centres sur les pages officielles.",
+        "Un certificat de cours CAI ou le module Luxembourg de 6 h du pacte citoyen dispense seulement du module histoire du cours (18 h au lieu de 24 h), pas de l'examen où les 40 questions comptent.",
+        "La simulation UniPrep2Go reprend le format officiel — 40 questions (25 gratuites), 60 minutes, répartition 10/20/10, score par module — pratique indépendante."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Combien de questions compte l'examen officiel Vivre ensemble ?",
+          "a": "40 QCM en 1 heure : 10 sur les droits fondamentaux, 20 sur les institutions de l'État et des communes, 10 sur l'histoire et l'intégration européenne. Le règlement ne publie pas de note de passage — les sites de préparation citent souvent 28/40 (70 %) ; confirmer auprès du SFA."
+        },
+        {
+          "q": "Puis-je suivre un cours au lieu de l'examen ?",
+          "a": "Oui. La réussite du cours Vivre ensemble de 24 heures délivre le même certificat — vérifiez places et langue d'enseignement sur les pages officielles du SFA."
+        },
+        {
+          "q": "Le certificat CAI m'exempte-t-il des questions d'histoire à l'examen Vivre ensemble ?",
+          "a": "Non. Le certificat de cours civique CAI ou le module Luxembourg de 6 h du pacte citoyen ne dispense que du module histoire du cours (18 h au lieu de 24 h). À l'examen, vous devez réussir les 40 questions, histoire incluse."
+        },
+        {
+          "q": "Le Sproochentest est-il la même chose que Vivre ensemble ?",
+          "a": "Non. Le Sproochentest est l'exigence de langue luxembourgeoise ; Vivre ensemble est le certificat de connaissances « vivre ensemble » (examen ou cours)."
+        },
+        {
+          "q": "Le contrôle UniPrep2Go est-il l'examen officiel au Luxembourg ?",
+          "a": "Non. La simulation française de 40 questions (version 25 gratuites) et la paire Anki (239 cartes FR + 239 EN) sont des aides d'étude indépendantes alignées sur les trois modules officiels — pas des examens Guichet.lu / SFA."
+        },
+        {
+          "q": "Que contient la paire Anki UniPrep2Go Vivre ensemble ?",
+          "a": "Deux fichiers .apkg, 239 cartes en français et 239 en anglais, avec sous-paquets par module officiel (droits 42, institutions 104, histoire et UE 49) plus contexte examen/nationalité et vie quotidienne. Chaque carte a une explication ; 22 cartes signalent les pièges courants."
+        }
+      ]
+    }
+  },
+  "finland-kansalaisuuskoe": {
+    "fi": {
+      "exam_facts": {
+        "exam_name": "Kansalaisuuskoe (Suomen kansalaisuuden tietotesti)",
+        "administered_by": "Maahanmuuttovirasto (Migri); oppimateriaalit Helsingin yliopisto",
+        "question_count": "Hallituksen esityksissä noin 20–40 monivalintaa — vahvista lopullinen luku migri.fi-sivuilta",
+        "time_limit": "Tietokonepohjainen testi; virallista aikarajaa ei ole vielä vakaasti julkaistu",
+        "passing_score": "Uusi kansalaisuuslaki (552/2026): läpäisy useimpien oikein; ehdotuksissa noin 70 % — vahvista migri.fi",
+        "delivery": "Digitaalinen monivalintatesti paikan päällä suomeksi tai ruotsiksi (hakemukset 1.3.2027 alkaen, 18–64-v.)"
+      },
+      "domain_weights": [
+        {
+          "domain": "Lainsäädäntö ja valtio/demokratia",
+          "weight": "Migri-julkaisemat teemat"
+        },
+        {
+          "domain": "Perus- ja ihmisoikeudet sekä tasa-arvo",
+          "weight": "Migri-julkaisemat teemat"
+        },
+        {
+          "domain": "Suomen historia ja kulttuuri",
+          "weight": "Migri-julkaisemat teemat"
+        },
+        {
+          "domain": "Julkiset palvelut ja arkinen kansalaisuus",
+          "weight": "Migri-julkaisemat teemat"
+        }
+      ],
+      "high_yield_facts": [
+        "Kansalaisuuslaki (SäädK 552/2026) astuu voimaan 1.1.2027; kansalaisuuskoe koskee hakemuksia, jotka jätetään 1.3.2027 alkaen.",
+        "Siirtymä: hakemukset 28.2.2027 mennessä käsitellään vanhojen sääntöjen mukaan — tarkista hakemuspäivä migri.fi-sivuilta.",
+        "Koskee 18–64-vuotiaita hakijoita; alle 18-v. ja 65+ ovat testin ulkopuolella.",
+        "Migri järjestää kokeen; Helsingin yliopisto kirjoittaa oppimateriaalin ja kysymykset — julkaisu noin 2026–2027 vaihteessa, ensimmäiset suoritukset noin maaliskuussa 2027.",
+        "Koe suomeksi tai ruotsiksi — ei englanniksi. Digitaalinen monivalinta seitsemässä suunnitellussa paikassa (pääkaupunkiseutu, Tampere, Turku, Oulu, Vaasa, Kuopio, Rovaniemi).",
+        "Vapautukset: suomen- tai ruotsinkielinen ylioppilastutkinto, Suomessa suoritettu korkeakoulututkinto suomeksi/ruotsiksi tai erittäin painavat syyt.",
+        "UniPrep2Go: 60 kysymystä / 45 min / 70 % — ilmainen 25 kysymyksen aloitus — 120 kysymyksen pankista (30 per teema) sekä 120 kortin Anki-paketti samasta pankista."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Milloin kansalaisuuskoe alkaa?",
+          "a": "Hakemuksille 1.3.2027 alkaen, ellei vapautusta ole. Laki voimaan 1.1.2027."
+        },
+        {
+          "q": "Onko virallista ilmaista kysymäpankkia?",
+          "a": "Ei vielä täyttä julkista ajoitettua pankkia — seuraa migri.fi ja HY-oppimateriaaleja."
+        },
+        {
+          "q": "Mikä on läpäisyraja?",
+          "a": "Muutettu laki: läpäisy useimpien oikein; hallituksen esityksissä noin 70 % — vahvista migri.fi."
+        },
+        {
+          "q": "Myykö UniPrep2Go Anki-paketin?",
+          "a": "Kyllä — 120 kortin suomenkielinen paketti samasta pankista kuin /mock-exams/finland-kansalaisuuskoe-readiness-check. Itsenäinen harjoitus — ei Migri-materiaalia."
+        }
+      ]
+    }
+  },
+  "polish-citizenship": {
+    "pl": {
+      "exam_facts": {
+        "exam_name": "Naturalizacja w Polsce (język + proponowany test wiedzy obywatelskiej)",
+        "administered_by": "Urzędy wojewódzkie / MSWiA; język PaF przez NAWA / certyfikatpolski.pl",
+        "delivery": "Dziś: ścieżka MSWiA; egzamin PaF B1 gdy wymagany. Proponowany test obywatelski: nieobowiązkowy do czasu ustawy."
+      },
+      "domain_weights": [
+        {
+          "domain": "Państwo, konstytucja i prawa",
+          "weight": "Temat obywatelski (propozycja / Prep2Go)"
+        },
+        {
+          "domain": "Historia, geografia i UE",
+          "weight": "Temat obywatelski (propozycja / Prep2Go)"
+        },
+        {
+          "domain": "Społeczeństwo, kultura i codzienność",
+          "weight": "Temat obywatelski (propozycja / Prep2Go)"
+        },
+        {
+          "domain": "Edukacja, zdrowie i usługi publiczne",
+          "weight": "Temat obywatelski (propozycja / Prep2Go)"
+        }
+      ],
+      "high_yield_facts": [
+        "PaF B1 pozostaje żywą barierą dla wielu wniosków — nie ten test wiedzy obywatelskiej.",
+        "Projekty ustaw wspominały ~30–35 MCQ — traktuj jako propozycję, nie specyfikację egzaminu.",
+        "UniPrep2Go: niezależna diagnoza po polsku na przyszłe tematy „wiedza o Polsce”."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Czy jest dziś urzędowy test wiedzy obywatelskiej?",
+          "a": "Nie ma stabilnego narodowego MCQ w 2026 — sprawdź PaF B1 i MSWiA."
+        },
+        {
+          "q": "Co przygotować najpierw?",
+          "a": "Dla wielu ścieżek PaF B1 i wymogi pobytu/pliku — wiedza obywatelska jako uzupełnienie."
+        }
+      ]
+    }
+  },
+  "portugal-nacionalidade": {
+    "pt": {
+      "exam_facts": {
+        "exam_name": "Teste de conhecimentos cívicos da nacionalidade (especificação pendente)",
+        "administered_by": "Justiça / IRN (ou entidade designada); língua via CAPLE / CIPLE",
+        "delivery": "Requisito cívico em implementação — confirmar formato em justica.gov.pt. CIPLE A2 é separado."
+      },
+      "domain_weights": [
+        {
+          "domain": "Estado, direitos e participação",
+          "weight": "Tema cívico (banco oficial pendente)"
+        },
+        {
+          "domain": "Nacionalidade e vida cívica",
+          "weight": "Tema cívico (banco oficial pendente)"
+        },
+        {
+          "domain": "História, geografia e UE",
+          "weight": "Tema cívico (banco oficial pendente)"
+        },
+        {
+          "domain": "Sociedade e serviços públicos",
+          "weight": "Tema cívico (banco oficial pendente)"
+        }
+      ],
+      "high_yield_facts": [
+        "Número de perguntas, tempo e nota de corte ainda não são especificação pública estável.",
+        "CIPLE A2 (ou equivalente) permanece requisito de língua separado.",
+        "Simulacro UniPrep2Go: 60 perguntas / 45 min / 70 % — mudar para amostras oficiais quando publicadas."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Qual é o formato oficial do teste cívico?",
+          "a": "Ainda não publicado de forma estável — confirme em justica.gov.pt."
+        },
+        {
+          "q": "Este teste UniPrep2Go é material do IRN?",
+          "a": "Não — prática independente nos cinco temas legais mapeados."
+        }
+      ]
+    }
+  },
+  "naturalisation-francaise": {
+    "fr": {
+      "exam_facts": {
+        "exam_name": "Examen civique (France)",
+        "administered_by": "Centres agréés (CCI Paris Île-de-France, France Éducation international) sous cadre ministériel",
+        "question_count": "40 questions à choix multiples",
+        "time_limit": "45 minutes maximum",
+        "passing_score": "32 bonnes réponses sur 40 (80 %)",
+        "delivery": "40 questions à choix multiples en français sur support numérique, 45 minutes maximum, 32 bonnes réponses sur 40 requises (80 %)"
+      },
+      "domain_weights": [
+        {
+          "domain": "Naturalisation par décret (4 domaines — F39426)",
+          "weight": "1) Grands repères histoire · 2) Principes, symboles et institutions · 3) Exercice de la citoyenneté · 4) France en Europe et dans le monde"
+        },
+        {
+          "domain": "Première carte pluriannuelle / de résident (5 thèmes — F39530)",
+          "weight": "Principes et valeurs · Droits et devoirs · Histoire, géo et culture · Système institutionnel · Vivre dans la société française"
+        },
+        {
+          "domain": "Format d'épreuve (les deux parcours)",
+          "weight": "40 QCM · 45 min max · 32 bonnes réponses (80 %)"
+        }
+      ],
+      "high_yield_facts": [
+        "L'examen civique n'est pas un examen de langue : DELF, DALF, TCF, TEF et preuves B1/B2 restent distinctes.",
+        "Naturalisation par décret : programme en 4 domaines sur service-public.gouv.fr/F39426. Première carte pluriannuelle ou de résident : mêmes 40/32/45 avec 5 thèmes sur F39530.",
+        "Le français requis pour la naturalisation par décret est en principe B2 — vérifiez les exceptions sur Service Public.",
+        "UniPrep2Go propose des questions d'entraînement originales, pas les sujets officiels des centres agréés."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Le DELF remplace-t-il l'examen civique ?",
+          "a": "Non. Le DELF/DALF/TCF attestent le niveau de langue. L'examen civique vérifie les connaissances sur l'histoire, les institutions et la vie en société."
+        },
+        {
+          "q": "Où vérifier le format officiel ?",
+          "a": "Service Public F39426 (naturalisation) et F39530 (titre de séjour) : 40 QCM, 45 min, 32 bonnes réponses. Formation officielle : formation-civique.interieur.gouv.fr."
+        }
+      ]
+    }
+  },
+  "ccse-espana": {
+    "es": {
+      "exam_facts": {
+        "administered_by": "Instituto Cervantes y centros de examen autorizados; nacionalidad decide España",
+        "question_count": "25 preguntas en 5 tareas (opción múltiple / verdadero-falso)",
+        "time_limit": "45 minutos",
+        "passing_score": "15 de 25 (las erróneas o en blanco no restan)",
+        "delivery": "Prueba escrita en centros del Instituto Cervantes"
+      },
+      "domain_weights": [
+        {
+          "domain": "Gobierno, legislación y participación cívica",
+          "weight": "Cerca del 60 % del examen oficial"
+        },
+        {
+          "domain": "Cultura, historia y sociedad",
+          "weight": "Cerca del 40 % del examen oficial"
+        }
+      ],
+      "high_yield_facts": [
+        "CCSE es conocimiento cívico — DELE A2 (o equivalente) es requisito de idioma aparte.",
+        "Formato publicado CCSE: 25 preguntas, 45 minutos, 15/25; sin penalización por error.",
+        "Mezcla ítems de 3 opciones y verdadero/falso — manual CCSE vigente en examenes.cervantes.es.",
+        "Simulacro UniPrep2Go: 60 preguntas / 45 min — no es el papel oficial de 25 preguntas del Cervantes."
+      ],
+      "candidate_qa": [
+        {
+          "q": "¿CCSE es lo mismo que DELE A2?",
+          "a": "No. DELE prueba idioma; CCSE conocimientos constitucionales y socioculturales."
+        },
+        {
+          "q": "¿Cuál es la nota oficial del CCSE?",
+          "a": "15 de 25 en 45 minutos. Confirme manual y tasa en examenes.cervantes.es."
+        }
+      ]
+    }
+  },
+  "belgium-wallonie-citoyennete": {
+    "fr": {
+      "exam_facts": {
+        "exam_name": "Parcours d'intégration / citoyenneté wallon (pas de QCM régional unique)",
+        "administered_by": "Partenaires du parcours d'intégration / citoyenneté (Fédération Wallonie-Bruxelles)",
+        "delivery": "Parcours en français et étapes communales — pas de QCM wallon unique aujourd'hui"
+      },
+      "domain_weights": [
+        {
+          "weight": "Thème parcours / citoyenneté"
+        },
+        {
+          "weight": "Thème parcours / citoyenneté"
+        },
+        {
+          "weight": "Thème parcours / citoyenneté"
+        },
+        {
+          "weight": "Thème parcours / citoyenneté"
+        }
+      ],
+      "high_yield_facts": [
+        "Pas de QCM wallon aujourd'hui — priorité au parcours officiel et au français A2.",
+        "Test civique fédéral belge proposé : pas de QCM national stable avant loi.",
+        "UniPrep2Go : diagnostic 60 questions en français — pratique thématique indépendante."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Existe-t-il un QCM officiel wallon ?",
+          "a": "Non — intégration combine souvent français et parcours citoyenneté."
+        },
+        {
+          "q": "Cette page est-elle officielle ?",
+          "a": "Non — diagnostic indépendant ; confirmez avec votre CRI."
+        }
+      ]
+    }
+  },
+  "naturalisation-suisse": {
+    "fr": {
+      "exam_facts": {
+        "exam_name": "Naturalisation ordinaire suisse — Staatskunde fédérale (+ canton/commune)",
+        "administered_by": "Secrétariat d'État aux migrations (SEM) / cantons et communes",
+        "delivery": "Thèmes fédéraux + exigences locales variables (format selon canton)"
+      },
+      "domain_weights": [
+        {
+          "domain": "Institutions fédérales et géographie",
+          "weight": "Thème Staatskunde"
+        },
+        {
+          "domain": "Histoire et société",
+          "weight": "Thème Staatskunde"
+        },
+        {
+          "domain": "Connaissances cantonales / communales",
+          "weight": "Exigence locale"
+        }
+      ],
+      "high_yield_facts": [
+        "La Staatskunde fédérale est distincte des preuves de langue fide / séjour.",
+        "Le canton et la commune peuvent ajouter des questions ou entretiens locaux — vérifiez auprès de votre commune.",
+        "UniPrep2Go propose des contrôles fédéraux DE/FR/IT et un bundle Anki trilingue.",
+        "Les decks de langue ne remplacent pas la Staatskunde suisse."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Existe-t-il un QCM national suisse ?",
+          "a": "Non. Cantons et communes organisent leurs contrôles."
+        },
+        {
+          "q": "Où vérifier les règles ?",
+          "a": "SEM (sem.admin.ch) et votre office communal."
+        }
+      ]
+    }
+  },
+  "swiss-citizenship": {
+    "de": {
+      "exam_facts": {
+        "exam_name": "Ordentliche Einbürgerung Schweiz — Bundes-Staatskunde (+ Kanton/Gemeinde)",
+        "administered_by": "Staatssekretariat für Migration (SEM) / Kantone und Gemeinden",
+        "delivery": "Bundesthemen + lokale Kantons-/Gemeindevorgaben (Format variiert)"
+      },
+      "domain_weights": [
+        {
+          "domain": "Bundesinstitutionen und Geographie",
+          "weight": "Staatskunde-Thema"
+        },
+        {
+          "domain": "Geschichte und Gesellschaft",
+          "weight": "Staatskunde-Thema"
+        },
+        {
+          "domain": "Kantonale / kommunale Kenntnisse",
+          "weight": "Lokale Anforderung"
+        }
+      ],
+      "high_yield_facts": [
+        "Föderale Staatskunde ist getrennt vom fide-/Aufenthalts-Sprachnachweis.",
+        "Kanton und Gemeinde können lokale Fragen oder Gespräche hinzufügen — bei Ihrer Gemeinde nachfragen.",
+        "UniPrep2Go bietet deutsche, französische und italienische Bundes-Checks sowie ein dreisprachiges Anki-Bündel.",
+        "Sprachdecks (Französisch/Deutsch) helfen beim Wortschatz, ersetzen aber keine Staatskunde."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Gibt es einen bundesweiten Einbürgerungs-MCQ?",
+          "a": "Nein — Kantone und Gemeinden entscheiden lokal."
+        },
+        {
+          "q": "Wo Regeln prüfen?",
+          "a": "SEM und Ihr Einwohnerkontrolle-/Naturalisationsamt."
+        }
+      ]
+    }
+  },
+  "denmark-indfoedsretsproven": {
+    "da": {
+      "exam_facts": {
+        "exam_name": "Indfødsretsprøven (dansk statsborgerskabstest)",
+        "administered_by": "Autoriserede centre under danske integrations-/indvandringsrammer (Ny i Danmark)",
+        "question_count": "45 flervalsspørgsmål (typisk officielt format)",
+        "time_limit": "45 minutter",
+        "passing_score": "Dobbelt krav: typisk ~36/45 samlet plus værdidel — bekræft nyidanmark.dk",
+        "delivery": "Skriftlig flervalgsprøve i autoriserede centre"
+      },
+      "domain_weights": [
+        {
+          "domain": "Grundlov og demokrati",
+          "weight": "Officielt emne"
+        },
+        {
+          "domain": "Samfund, kultur og historie",
+          "weight": "Officielt emne"
+        },
+        {
+          "domain": "Velfærd og dagligliv",
+          "weight": "Officielt emne"
+        },
+        {
+          "domain": "Geografi, EU og øvrigt",
+          "weight": "Officielt emne"
+        }
+      ],
+      "high_yield_facts": [
+        "Dobbelt beståelseskrav: samlet score plus værdier/demokrati — samlet bestå alene kan fejle på værdier.",
+        "Gebyr historisk omkring 946 DKK — bekræft på nyidanmark.dk.",
+        "Dansk sprogprøve er separat fra denne videnstest.",
+        "UniPrep2Go: 60 spørgsmål / 45 min / 70 % — ikke officiel dual-gate 45-spørgsmåls form."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Hvad er det officielle format?",
+          "a": "Typisk 45 MCQ på 45 minutter med dobbelt beståelseskrav (~36/45 + værdier)."
+        },
+        {
+          "q": "Er denne UniPrep2Go-test den officielle?",
+          "a": "Nej — uafhængig længere diagnose med enkelt 70 %-grænse."
+        }
+      ]
+    }
+  },
+  "norway-statsborgerproven": {
+    "nb": {
+      "exam_facts": {
+        "exam_name": "Statsborgerprøven (norsk statsborgerskapstest)",
+        "administered_by": "HK-dir / Kompetanse Norge (kunnskapstest); naturalisering via UDI",
+        "question_count": "36 spørsmål (typisk 32 tellende)",
+        "time_limit": "60 minutter",
+        "passing_score": "75 % på det tellende settet (HK-dir) — bekreft før påmelding",
+        "delivery": "Datamaskinbasert i autoriserede centre"
+      },
+      "domain_weights": [
+        {
+          "domain": "Stat og demokrati",
+          "weight": "HK-dir-publiserte temaer"
+        },
+        {
+          "domain": "Historie, geografi og EØS",
+          "weight": "HK-dir-publiserte temaer"
+        },
+        {
+          "domain": "Rettigheter og samfunn",
+          "weight": "HK-dir-publiserte temaer"
+        },
+        {
+          "domain": "Offentlige tjenester og hverdagsliv",
+          "weight": "HK-dir-publiserte temaer"
+        }
+      ],
+      "high_yield_facts": [
+        "Typisk 36 spørsmål på 60 minutter, 32 tellende, 75 % beståttgrense — bekreft hkdir.no.",
+        "Norsk språkkrav er et separat spor fra Statsborgerprøven.",
+        "UniPrep2Go: 60/45/70 — lengre og annen timing enn offisiell prøve."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Hva er beståelsesgrensen?",
+          "a": "Vanligvis 75 % på de 32 tellende oppgavene — bekreft på hkdir.no."
+        },
+        {
+          "q": "Hvem arrangerer kunnskapstesten?",
+          "a": "HK-dir / Kompetanse Norge; UDI avgjør naturalisering."
+        }
+      ]
+    }
+  },
+  "sweden-medborgarskapsprov": {
+    "sv": {
+      "exam_facts": {
+        "exam_name": "Medborgarskapsprov (föreslaget svenskt kunskapsprov)",
+        "administered_by": "Förväntad ansvarig myndighet: Migrationsverket / utsedd aktör när regler fastställts",
+        "delivery": "Föreslagen digital MCQ — frågeantal, tid och gräns inte stabilt publicerat (migrationsverket.se)"
+      },
+      "domain_weights": [
+        {
+          "domain": "Stat och demokrati",
+          "weight": "Föreslaget / Prep2Go-tema"
+        },
+        {
+          "domain": "Historia, geografi och EU",
+          "weight": "Föreslaget / Prep2Go-tema"
+        },
+        {
+          "domain": "Rättigheter och samhälle",
+          "weight": "Föreslaget / Prep2Go-tema"
+        },
+        {
+          "domain": "Tjänster och vardagsliv",
+          "weight": "Föreslaget / Prep2Go-tema"
+        }
+      ],
+      "high_yield_facts": [
+        "Officiellt format inte stabilt publicerat — ignorera gissningar tills Migrationsverket släpper regler.",
+        "Språk- och bosättningskrav gäller under nuvarande regler parallellt med eventuellt prov.",
+        "UniPrep2Go: 60/45/70 endast som diagnostisk stomme — inte officiellt prov."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Finns ett officiellt Medborgarskapsprov idag?",
+          "a": "Föreslaget — behandla som förslag tills bindande regler publiceras."
+        },
+        {
+          "q": "Är detta Migrationsverkets material?",
+          "a": "Nej — oberoende beredskapskontroll för medborgerlig kunskap."
+        }
+      ]
+    }
+  },
+  "naturalizzazione-svizzera": {
+    "it": {
+      "exam_facts": {
+        "exam_name": "Naturalizzazione ordinaria svizzera — Staatskunde federale (+ cantone/comune)",
+        "administered_by": "Segreteria di Stato della migrazione (SEM) / cantoni e comuni",
+        "delivery": "Temi federali + requisiti locali variabili (formato per cantone)"
+      },
+      "domain_weights": [
+        {
+          "domain": "Istituzioni federali e geografia",
+          "weight": "Tema Staatskunde"
+        },
+        {
+          "domain": "Storia e società",
+          "weight": "Tema Staatskunde"
+        },
+        {
+          "domain": "Conoscenze cantonali / comunali",
+          "weight": "Requisito locale"
+        }
+      ],
+      "high_yield_facts": [
+        "La Staatskunde federale è separata dalle prove linguistiche fide / residenza.",
+        "Cantone e comune possono aggiungere domande o colloqui locali — verificare presso il comune.",
+        "UniPrep2Go offre controlli federali DE/FR/IT e un bundle Anki in tre lingue.",
+        "I mazzi lingua non sostituiscono la Staatskunde svizzera."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Esiste un MCQ nazionale svizzero?",
+          "a": "No — cantoni e comuni organizzano i controlli."
+        },
+        {
+          "q": "Dove verificare le regole?",
+          "a": "SEM (sem.admin.ch) e il vostro ufficio comunale."
+        }
+      ]
+    }
+  }
+}

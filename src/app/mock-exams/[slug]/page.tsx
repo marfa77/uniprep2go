@@ -44,7 +44,15 @@ import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-insi
 import { CollapsibleDetails } from "@/components/ui/collapsible-details";
 import { SiteFooter } from "@/components/site-footer";
 import { resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
-import { resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
+import {
+  freeDiagnosticMinutes,
+  resolveFreeQuestionCount,
+} from "@/lib/mock-exams/free-diagnostic";
+import { scrubExamPassBuyerSurface } from "@/lib/public-buy-surfaces";
+import { civicLocalizedAboutExamName } from "@/lib/mock-exams/civic-localized-about-exam-name";
+import { getCivicAboutBlockLabels } from "@/lib/mock-exams/civic-mock-about-block-labels";
+import { buildCivicAboutSeoOverrides } from "@/lib/mock-exams/civic-mock-about-copy-overrides";
+import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
 import { SiteHeader } from "@/components/site-header";
 import { getCatalogDeckBySlug } from "@/lib/decks";
 import {
@@ -63,6 +71,10 @@ import {
   buildMockAiDescription,
 } from "@/lib/exam-llm-layer";
 import { buildMockExamVersionModel } from "@/lib/deck-exam-version";
+import {
+  getCivicDeckExamVersionChrome,
+  localizeCivicMockExamVersionModel,
+} from "@/lib/mock-exams/civic-deck-exam-version-locale";
 import { getExamFactsProfileForDeck } from "@/lib/exam-facts";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { getMockAccessState } from "@/lib/mock-exams/access";
@@ -73,6 +85,11 @@ import {
 import { buildMockExamPageJsonLd } from "@/lib/mock-exams/llm";
 import { buildMockCompanionCheckouts } from "@/lib/mock-exams/mock-companion-decks";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
+import { resolveCivicOfficialResources } from "@/lib/mock-exams/civic-official-resources-locale";
+import {
+  getCivicExamFactsChrome,
+  localizeCivicExamFactsProfile,
+} from "@/lib/mock-exams/civic-exam-facts-locale";
 import { pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-questions";
 import { getPinnedSampleQuestionIds } from "@/lib/mock-exams/sample-pins";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
@@ -93,7 +110,10 @@ import { getLinkedDeckCoverUrl } from "@/lib/mock-exams/linked-deck-cover";
 import { getMockClusterImage } from "@/lib/mock-exams/cluster-images";
 import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
 import { getCitizenshipGuideContent } from "@/lib/mock-exams/citizenship-guide-content";
-import { getPracticeOptionsCompared } from "@/lib/mock-exams/practice-options-compared";
+import {
+  getPracticeOptionsCompared,
+  getPracticeOptionsComparedChrome,
+} from "@/lib/mock-exams/practice-options-compared";
 import { PracticeOptionsComparedSection } from "@/components/mock-exams/practice-options-compared";
 import { MockExamEditorialSection } from "@/components/mock-exams/mock-exam-editorial-section";
 import { getMockEditorialBundle } from "@/lib/mock-exams/editorial";
@@ -101,19 +121,7 @@ import { buildSocialMetadata } from "@/lib/social-metadata";
 import { hreflangAlternates } from "@/lib/hreflang-alternates";
 import { finalize, fitMetaDescription, leafPageTitle, mockExamRobots } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
-import {
-  FLANDERS_MO_CHECKOUT_CURRENCY_NOTE,
-  FLANDERS_MO_DECK_SLUG,
-  FLANDERS_MO_EN_HERO_LINE,
-  FLANDERS_MO_LANGUAGE_NOTE,
-  FLANDERS_MO_INTEGRATION_LABEL,
-  FLANDERS_MO_MOCK_EYEBROW,
-  FLANDERS_MO_NL_HERO_LINE,
-  FLANDERS_MO_TRUST_STRIP,
-  FLANDERS_MO_UNOFFICIAL_NOTE,
-  buildFlandersMoHeroPassLine,
-  isFlandersMoMockSlug,
-} from "@/lib/flanders-mo-purchase-path";
+import { FLANDERS_MO_MOCK_EYEBROW, isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
 import {
   FR_EXAMEN_CIVIQUE_AUDIENCE_LINE,
   FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON,
@@ -148,6 +156,7 @@ import {
 } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import { getCivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
 import { getCivicGuideChrome } from "@/lib/mock-exams/civic-mock-guide-chrome";
+import { getCivicMockHeroLead } from "@/lib/mock-exams/civic-mock-hero-leads";
 import { buildCivicMockOfficialTrustStrip } from "@/lib/mock-exams/civic-mock-trust-strip";
 import { examPassCheckoutLabelForLocale } from "@/lib/mock-exams/mock-result-copy";
 
@@ -252,22 +261,28 @@ export default async function MockExamPage({
     ...resolveMockExamCheckoutLinks(slug),
     skuFullyOwned: examSkuAccess.examPassActive,
   });
-  const flandersDeckCardCount =
-    resolveDeckCardCount(FLANDERS_MO_DECK_SLUG) ?? config.ankiDeckCardCount ?? null;
   const frDeckCardCount =
     resolveDeckCardCount(FR_EXAMEN_CIVIQUE_DECK_SLUG) ?? config.ankiDeckCardCount ?? 200;
   const frHeroPassLine = isFrExamenCiviqueMockSlug(config.slug)
     ? frExamenCiviqueHeroPassLine(config)
     : null;
-  const flandersHeroPassLine = isFlandersMoMockSlug(config.slug)
-    ? buildFlandersMoHeroPassLine({
-        questionCount: config.questionCount,
-        durationMinutes: config.durationMinutes,
-        deckCardCount: flandersDeckCardCount ?? 0,
-      })
-    : null;
   const civicPageLocale = civicMockPageUiLocale(config.slug);
   const civicEnrichment = civicPageLocale ? getCivicPageEnrichmentCopy(civicPageLocale) : null;
+  const civicExplainer =
+    civicPageLocale && !isFrExamenCiviqueMockSlug(config.slug)
+      ? getLocalizedCitizenshipExplainer(config.slug, civicPageLocale)
+      : null;
+  const civicAboutLabels = civicPageLocale ? getCivicAboutBlockLabels(civicPageLocale) : null;
+  const civicAboutSeoOverrides =
+    civicAboutLabels && civicPageLocale
+      ? buildCivicAboutSeoOverrides(
+          config.slug,
+          civicPageLocale,
+          config,
+          civicExplainer,
+          civicAboutLabels,
+        )
+      : null;
   const civicGuideChrome = civicPageLocale ? getCivicGuideChrome(civicPageLocale) : null;
   const civicExamPassCheckoutCta = civicPageLocale
     ? examPassCheckoutLabelForLocale(civicPageLocale)
@@ -285,7 +300,10 @@ export default async function MockExamPage({
       : null;
   const civicUnofficial = civicUnofficialNote(config.slug);
   const accessState = deepScrubBuyerPayload(getMockAccessState(slug));
-  const clientConfig = deepScrubBuyerPayload(config);
+  const clientConfig = deepScrubBuyerPayload({
+    ...config,
+    ...(civicExplainer?.disclaimer ? { disclaimer: civicExplainer.disclaimer } : {}),
+  });
   const bankLoad = await loadLiveQuestionBank(slug);
   const questions = bankLoad.ok ? bankLoad.questions : [];
   const runnable = bankLoad.ok && hasServeableMockBank(slug, questions);
@@ -310,8 +328,38 @@ export default async function MockExamPage({
   const showSampleQuestions = sampleQuestions.length > 0;
   const linkedDeckCatalog = getCatalogDeckBySlug(config.linkedDeckSlug);
   const examFactsProfile = getExamFactsProfileForDeck(config.linkedDeckSlug);
-  const mockExamVersion = buildMockExamVersionModel(config, examFactsProfile);
-  const official = getMockOfficialResources(config);
+  const official = civicPageLocale
+    ? resolveCivicOfficialResources(config, civicPageLocale)
+    : getMockOfficialResources(config);
+  const civicLocalizedExamFactsProfile =
+    examFactsProfile && civicPageLocale
+      ? localizeCivicExamFactsProfile(
+          config.slug,
+          civicPageLocale,
+          examFactsProfile,
+          config,
+        )
+      : examFactsProfile;
+  const mockExamVersionBase = buildMockExamVersionModel(config, examFactsProfile);
+  const mockExamVersion =
+    mockExamVersionBase && civicPageLocale && civicPageLocale !== "en"
+      ? localizeCivicMockExamVersionModel(
+          config.slug,
+          civicPageLocale,
+          mockExamVersionBase,
+          config,
+          {
+            sourceLabel:
+              official.sources.find((s) => s.url === mockExamVersionBase.sourceUrl)
+                ?.label ?? official.sources[0]?.label,
+            profile: civicLocalizedExamFactsProfile ?? examFactsProfile,
+          },
+        )
+      : mockExamVersionBase;
+  const civicDeckExamVersionChrome =
+    civicPageLocale && civicPageLocale !== "en"
+      ? getCivicDeckExamVersionChrome(civicPageLocale)
+      : undefined;
   const pricedLinkedDeck = await getPricedDeckBySlug(config.linkedDeckSlug);
   const linkedDeck = toPublicLinkedDeckRef(linkedDeckCatalog);
   const linkedDeckForFacts = deepScrubBuyerPayload(
@@ -379,18 +427,36 @@ export default async function MockExamPage({
     };
   });
   const heroLead =
-    nicheLead ??
+    (civicPageLocale && getCivicMockHeroLead(config.slug)) ||
+    (civicPageLocale && civicAboutSeoOverrides?.mockAboutIntro?.trim()) ||
+    nicheLead ||
     (seoCopy.whatIsExam.length > 280
       ? `${seoCopy.whatIsExam.slice(0, 280).replace(/\s+\S*$/, "")}…`
       : seoCopy.whatIsExam);
-  const citizenshipGuide = getCitizenshipGuideContent(config.slug);
-  const practiceOptionsCompared = getPracticeOptionsCompared(config.slug);
+  const citizenshipGuide = getCitizenshipGuideContent(
+    config.slug,
+    civicPageLocale ?? undefined,
+  );
+  const practiceOptionsCompared = getPracticeOptionsCompared(config.slug, civicPageLocale);
+  const practiceOptionsChrome = getPracticeOptionsComparedChrome(civicPageLocale);
   const editorialBundle = getMockEditorialBundle(config.slug);
   const missCohort = await getPublicMissCohort(config.slug);
   const showHeroAccessCta =
     Boolean(accessState) && config.status !== "coming_soon" && runnable && isMockPaywallEnabled();
   const heroDeckHidden = citizenshipGuide?.deckCta === "hidden";
-  const answerBlock = runnable ? buildMockAnswerBlock(config) : null;
+  let answerBlock = runnable ? buildMockAnswerBlock(config) : null;
+  if (answerBlock && civicEnrichment && civicPageLocale && !isFrExamenCiviqueMockSlug(config.slug)) {
+    const practiceLabel =
+      civicExplainer?.practiceTestLabel ?? getMockSeoProfile(config).practiceTestLabel;
+    answerBlock = scrubExamPassBuyerSurface(
+      civicEnrichment.landingAnswerBlock(
+        practiceLabel,
+        resolveFreeQuestionCount(config),
+        freeDiagnosticMinutes(config),
+        civicEnrichment.examPassAnswerBlockTail(config.questionCount, config.durationMinutes),
+      ),
+    );
+  }
 
   return (
     <main className="min-h-screen bg-[#f7f3ea] text-[#18140f]">
@@ -399,7 +465,7 @@ export default async function MockExamPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteHeader
-        chromeLocale={genericCivicLocale ?? (isFrExamenCiviqueMockSlug(config.slug) ? "fr" : null)}
+        chromeLocale={civicPageLocale}
         cta={{
           href: "#start-mock",
           label: isFrExamenCiviqueMockSlug(config.slug)
@@ -423,22 +489,19 @@ export default async function MockExamPage({
         lang={
           isFrExamenCiviqueMockSlug(config.slug)
             ? "fr"
-            : isFlandersMoMockSlug(config.slug)
-              ? "nl"
-              : civicLandingArticleLang(config.slug)
+            : civicLandingArticleLang(config.slug)
         }
         tabIndex={-1}
         className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"
       >
         <MockExamBreadcrumb
+          chromeLocale={civicPageLocale}
           config={clientConfig}
           enrichment={civicEnrichment ?? undefined}
           verticalLabelOverride={
             isFrExamenCiviqueMockSlug(config.slug)
               ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
-              : isFlandersMoMockSlug(config.slug)
-                ? FLANDERS_MO_INTEGRATION_LABEL
-                : undefined
+              : undefined
           }
         />
 
@@ -457,13 +520,6 @@ export default async function MockExamPage({
         {genericCivicLocale && civicHeroLine(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
             <p className="text-base font-medium leading-7 text-[#18140f]">{civicHeroLine(config.slug)}</p>
-          </div>
-        ) : null}
-        {isFlandersMoMockSlug(config.slug) ? (
-          <div className="mt-4 max-w-3xl space-y-2">
-            <p className="text-base font-medium leading-7 text-[#18140f]">{FLANDERS_MO_NL_HERO_LINE}</p>
-            <p className="text-base leading-7 text-[#4f493e]">{FLANDERS_MO_EN_HERO_LINE}</p>
-            <p className="text-sm leading-6 text-[#5f5749]">{FLANDERS_MO_LANGUAGE_NOTE}</p>
           </div>
         ) : null}
         {showHeroAccessCta ? (
@@ -522,48 +578,30 @@ export default async function MockExamPage({
             ) : null}
           </div>
         ) : null}
-        {isFlandersMoMockSlug(config.slug) ? (
-          <div className="mt-4 max-w-3xl space-y-2">
-            <p className="text-sm leading-6 text-[#4f493e]">{flandersHeroPassLine}</p>
-            <ExamPassWhatsInside
-              cardCount={flandersDeckCardCount ?? undefined}
-              deckSlug={FLANDERS_MO_DECK_SLUG}
-              includesAnkiDeck
-              questionCount={config.questionCount}
-            />
-            <p className="text-sm leading-6 text-[#5f5749]">
-              {FLANDERS_MO_CHECKOUT_CURRENCY_NOTE} {FLANDERS_MO_UNOFFICIAL_NOTE}{" "}
-              <a
-                className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-                href="mailto:support@uniprep2go.study"
-              >
-                support@uniprep2go.study
-              </a>
-            </p>
-          </div>
-        ) : null}
 
         <OfficialSourceTrustStrip
           className="mt-4 max-w-3xl"
           compact
           certifier={official.certifier}
           verifyAtUrl={official.verifyAtUrl}
+          verifyLinkLabel={civicEnrichment?.verifyOfficialSiteLabel}
           compactBody={
             isFrExamenCiviqueMockSlug(config.slug)
               ? FR_EXAMEN_CIVIQUE_TRUST_STRIP
-              : isFlandersMoMockSlug(config.slug)
-                ? FLANDERS_MO_TRUST_STRIP
-                : civicPageLocale
-                  ? buildCivicMockOfficialTrustStrip(clientConfig, civicPageLocale, {
-                      officialFormat: getMockSeoProfile(clientConfig).officialFormat,
-                      certifier: official.certifier,
-                    })
-                  : buildMockOfficialSourceTrustStripForConfig(clientConfig, {
-                      officialFormat: getMockSeoProfile(clientConfig).officialFormat,
-                      certifier: official.certifier,
-                    })
+              : civicPageLocale
+                ? buildCivicMockOfficialTrustStrip(clientConfig, civicPageLocale, {
+                    officialFormat: getMockSeoProfile(clientConfig).officialFormat,
+                    certifier: official.certifier,
+                  })
+                : buildMockOfficialSourceTrustStripForConfig(clientConfig, {
+                    officialFormat: getMockSeoProfile(clientConfig).officialFormat,
+                    certifier: official.certifier,
+                  })
           }
         />
+        {civicExplainer?.disclaimer ? (
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#5f5749]">{civicExplainer.disclaimer}</p>
+        ) : null}
 
         <MockHeadTermBlock config={clientConfig} />
         <MockQuestionCountBlock config={clientConfig} />
@@ -579,7 +617,10 @@ export default async function MockExamPage({
                 variant="top"
               />
             )}
-            <MockCitizenshipGuideFormatTable guide={citizenshipGuide} />
+            <MockCitizenshipGuideFormatTable
+              guide={citizenshipGuide}
+              guideChrome={civicGuideChrome ?? undefined}
+            />
           </>
         ) : null}
 
@@ -682,21 +723,30 @@ export default async function MockExamPage({
             heading={
               isFrExamenCiviqueMockSlug(config.slug)
                 ? FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_HEADING
-                : config.slug === "cfa-level-1-readiness-check"
-                ? "CFA Level 1 practice test questions"
-                : config.slug === "cfa-level-2-readiness-check"
-                  ? "CFA Level 2 practice exam questions"
-                  : undefined
+                : civicEnrichment
+                  ? civicEnrichment.sampleSectionHeading(
+                      civicExplainer?.practiceTestLabel ?? config.shortTitle,
+                    )
+                  : config.slug === "cfa-level-1-readiness-check"
+                    ? "CFA Level 1 practice test questions"
+                    : config.slug === "cfa-level-2-readiness-check"
+                      ? "CFA Level 2 practice exam questions"
+                      : undefined
             }
+            sampleCardLabel={civicEnrichment?.sampleCardLabel}
             lead={
               isFrExamenCiviqueMockSlug(config.slug)
                 ? FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_LEAD
-                : config.slug === "sie-quick-diagnostic"
-                ? "These sample items mirror FINRA SIE domains. Correct answers and explanations unlock inside the 25-question diagnostic session."
-                : config.slug === "cfa-level-1-readiness-check" ||
-                    config.slug === "cfa-level-2-readiness-check"
-                  ? "Three worked items from this bank. The rest of the answer key unlocks inside the timed session."
-                  : `These sample items mirror the domains in the timed ${config.shortTitle} mock. Correct answers and explanations unlock inside the practice session.`
+                : civicEnrichment
+                  ? civicEnrichment.sampleSectionLead(
+                      civicExplainer?.practiceTestLabel ?? config.shortTitle,
+                    )
+                  : config.slug === "sie-quick-diagnostic"
+                    ? "These sample items mirror FINRA SIE domains. Correct answers and explanations unlock inside the 25-question diagnostic session."
+                    : config.slug === "cfa-level-1-readiness-check" ||
+                        config.slug === "cfa-level-2-readiness-check"
+                      ? "Three worked items from this bank. The rest of the answer key unlocks inside the timed session."
+                      : `These sample items mirror the domains in the timed ${config.shortTitle} mock. Correct answers and explanations unlock inside the practice session.`
             }
             pinnedQuestionIds={
               isFrExamenCiviqueMockSlug(config.slug)
@@ -723,7 +773,9 @@ export default async function MockExamPage({
 
         <MockExamSnapshot config={clientConfig} enrichment={civicEnrichment ?? undefined} />
         <MockMissCohortPanel config={clientConfig} cohort={missCohort} />
-        {mockExamVersion ? <DeckExamVersionBlock model={mockExamVersion} /> : null}
+        {mockExamVersion ? (
+          <DeckExamVersionBlock chrome={civicDeckExamVersionChrome} model={mockExamVersion} />
+        ) : null}
 
         <LlmFactsStrip
           config={clientConfig}
@@ -749,40 +801,78 @@ export default async function MockExamPage({
         {/* Exam reference, editorial and comparisons stay in the DOM for search and LLM crawlers but
             behind one toggle, so the page after the start block is short. */}
         <CollapsibleDetails
-          hint="What it is, who it is for, how to prepare, official facts and sources"
+          hint={
+            civicEnrichment?.aboutExamHint ??
+            "What it is, who it is for, how to prepare, official facts and sources"
+          }
           id="about-exam"
-          summary={`About the ${examFactsProfile?.exam_facts.exam_name ?? config.shortTitle} exam`}
+          summary={
+            civicEnrichment?.aboutExamSummary(
+              civicLocalizedAboutExamName(config.slug) ??
+                examFactsProfile?.exam_facts.exam_name ??
+                config.shortTitle,
+            ) ?? `About the ${examFactsProfile?.exam_facts.exam_name ?? config.shortTitle} exam`
+          }
         >
           <div className="space-y-10 [&_aside]:!mt-0 [&_section]:!mt-0">
             <MockOfficialResourcesPanel
+              chromeLocale={civicPageLocale}
               config={clientConfig}
               enrichment={civicEnrichment ?? undefined}
               resources={official}
             />
-            <MockExamWhatIsSection config={clientConfig} />
-            <MockExamWhoForSection config={clientConfig} />
+            <MockExamWhatIsSection
+              aboutLabels={civicAboutLabels ?? undefined}
+              config={clientConfig}
+              seoOverrides={civicAboutSeoOverrides ?? undefined}
+            />
+            <MockExamWhoForSection
+              aboutLabels={civicAboutLabels ?? undefined}
+              config={clientConfig}
+              seoOverrides={civicAboutSeoOverrides ?? undefined}
+            />
             {editorialBundle?.howToPrepare ? null : (
-              <MockExamHowToPrepareSection config={clientConfig} />
+              <MockExamHowToPrepareSection
+                aboutLabels={civicAboutLabels ?? undefined}
+                config={clientConfig}
+                seoOverrides={civicAboutSeoOverrides ?? undefined}
+              />
             )}
             {editorialBundle ? (
               <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
             ) : null}
             {practiceOptionsCompared ? (
-              <PracticeOptionsComparedSection table={practiceOptionsCompared} />
+              <PracticeOptionsComparedSection
+                chrome={practiceOptionsChrome}
+                table={practiceOptionsCompared}
+              />
             ) : null}
-            <MockExamAboutVisibleSection config={clientConfig} />
+            <MockExamAboutVisibleSection
+              aboutLabels={civicAboutLabels ?? undefined}
+              chromeLocale={civicPageLocale ?? undefined}
+              config={clientConfig}
+              seoOverrides={civicAboutSeoOverrides ?? undefined}
+            />
             {examFactsProfile ? (
               <section className="mt-10" id="mock-exam-facts">
                 <h2 className="text-2xl font-semibold tracking-tight">
-                  Official {examFactsProfile.exam_facts.exam_name} facts
+                  {civicAboutLabels
+                    ? civicAboutLabels.headingOfficialFacts(
+                        civicLocalizedAboutExamName(config.slug) ??
+                          examFactsProfile.exam_facts.exam_name,
+                      )
+                    : `Official ${examFactsProfile.exam_facts.exam_name} facts`}
                 </h2>
                 <p className="mt-2 text-sm leading-7 text-[#5f5749]">
-                  Structure and domain weights candidates verify against the certifying body before exam
-                  day.
+                  {civicAboutLabels?.leadOfficialFacts ??
+                    "Structure and domain weights candidates verify against the certifying body before exam day."}
                 </p>
                 <div className="mt-5">
                   <DeckExamFactsSection
-                    profile={examFactsProfile}
+                    fieldChrome={
+                      civicPageLocale ? getCivicExamFactsChrome(civicPageLocale) : undefined
+                    }
+                    profile={civicLocalizedExamFactsProfile ?? examFactsProfile}
                     compact
                     hideDomainWeights={Boolean(editorialBundle?.replaceExamFactsDomainWeights)}
                     sessionQuestions={
@@ -800,13 +890,13 @@ export default async function MockExamPage({
           </div>
         </CollapsibleDetails>
 
-        <MockRelatedExamsSection config={clientConfig} />
-        <RelatedExamGuidesSection
-          browseAllLabel={civicEnrichment?.relatedGuidesBrowseAll}
-          heading={civicEnrichment?.relatedGuidesHeading ?? "Guides for this exam"}
-          lead={civicEnrichment?.relatedGuidesLead}
-          mockSlug={config.slug}
-        />
+        <MockRelatedExamsSection config={clientConfig} enrichment={civicEnrichment ?? undefined} />
+        {civicEnrichment ? null : (
+          <RelatedExamGuidesSection
+            heading="Guides for this exam"
+            mockSlug={config.slug}
+          />
+        )}
 
         {citizenshipGuide ? (
           <MockCitizenshipGuideCtaBar
@@ -845,7 +935,7 @@ export default async function MockExamPage({
         </details>
       </article>
 
-      <SiteFooter />
+      <SiteFooter chromeLocale={civicPageLocale} />
     </main>
   );
 }

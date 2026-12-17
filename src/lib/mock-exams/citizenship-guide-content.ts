@@ -184,8 +184,149 @@ export function isCitizenshipGuidePilot(slug: string): slug is CitizenshipGuideP
   return (CITIZENSHIP_GUIDE_PILOT_SLUGS as readonly string[]).includes(slug);
 }
 
-export function getCitizenshipGuideContent(slug: string): CitizenshipGuideContent | null {
+const LEben_GUIDE_DE: CitizenshipGuideContent = {
+  slug: "leben-in-deutschland-readiness-check",
+  examLabel: "Einbürgerungstest / Leben in Deutschland",
+  comparisonNote:
+    "Das BAMF veröffentlicht den offiziellen 33-Fragen-Einbürgerungstest. Diese Seite ist ein längerer kostenloser Diagnosetest zu ähnlichen Themen — kein Prüfungszentrumsmaterial.",
+  rows: [
+    { label: "Fragen", official: "33 Multiple-Choice", diagnostic: "60 Multiple-Choice" },
+    { label: "Zeit", official: "60 Minuten", diagnostic: "60 Minuten" },
+    {
+      label: "Bestehensgrenze",
+      official: "17 von 33 für Einbürgerung (15 für manche Aufenthaltswege)",
+      diagnostic: "55 % in dieser Übung",
+    },
+    { label: "Gebühr", official: "Gebühr im Testzentrum (BAMF prüfen)", diagnostic: "Kostenlos" },
+    {
+      label: "Durchführung",
+      official: "Autorisierte BAMF-Testzentren",
+      diagnostic: "Browser — Zeit- oder Lernmodus",
+    },
+    {
+      label: "Bundesland-Aufgaben",
+      official: "Ja — landesspezifische Fragen",
+      diagnostic: "Bundes- und Allgemeinthemen (Landesliste separat prüfen)",
+    },
+  ],
+  languageVsCivics: {
+    heading: "Einbürgerungstest ist Staatskunde — nicht Goethe, telc, ÖSD oder DTZ",
+    paragraphs: [
+      "Leben in Deutschland / Einbürgerungstest prüft Gesellschafts- und Verfassungswissen auf Deutsch. Das ist getrennt von Deutschsprachzertifikaten (Goethe, telc, ÖSD, DTZ), die viele Einbürgerungsdossiers zusätzlich verlangen.",
+      "Manche Integrationswege nutzen eine kürzere LiD-Variante (15 richtig) — klären Sie vor der Anmeldung, ob Sie Einbürgerungstest (17) oder Integrations-LiD brauchen.",
+    ],
+  },
+  failTrapsHeading: "Typische Fehler vor dem BAMF-Termin",
+  failTraps: [
+    {
+      title: "Nur Bundesthemen und kein Bundesland",
+      detail:
+        "Etwa ein Drittel der offiziellen Aufgaben kann landesspezifisch sein. Laden Sie den Fragenkatalog für Ihr Bundesland von BAMF herunter und üben Sie ihn getrennt von diesem Bundes-Diagnoseblock.",
+    },
+    {
+      title: "Deutsch-A2-Vokabeldeck als Staatskunde-Ersatz",
+      detail:
+        "Sprachkarten ersetzen nicht den Einbürgerungstest-Katalog. Kombinieren Sie Sprache mit Staatskunde-MCQs — das verknüpfte Anki-Bündel deckt Staatskunde ab, keine telc-Grammatik.",
+    },
+    {
+      title: "Einbürgerungstest mit allgemeinem Integrations-LiD verwechseln",
+      detail:
+        "Einbürgerung braucht meist 17/33. Manche Aufenthalts-/Integrationswege akzeptieren 15/33. Prüfen Sie Ihren Weg auf bamf.de, bevor Sie für die falsche Grenze optimieren.",
+    },
+    {
+      title: "55 % in dieser 60-Fragen-Übung mit 17/33 am Prüfungstag gleichsetzen",
+      detail:
+        "Andere Länge, andere Bestehensregel. Nutzen Sie diese Übung für Themen-Scores, dann einen strengen 33-Fragen-Block zur offiziellen Schwelle, bevor Sie die Testgebühr zahlen.",
+    },
+  ],
+  blogAngleSlug: "germany-einbuergerungstest-vs-leben-in-deutschland-difference",
+  blogAngleLabel: "Einbürgerungstest vs Leben in Deutschland (Vergleich)",
+  deckCta: "live",
+};
+
+const FINLAND_GUIDE_FI: CitizenshipGuideContent = {
+  slug: "finland-kansalaisuuskoe-readiness-check",
+  examLabel: "Kansalaisuuskoe",
+  comparisonNote:
+    "Migri julkaisee sitovat säännöt ja oppimateriaalit ennen ensimmäistä koetta. Alla olevat luvut yhdistävät vahvistettuja lakipäiviä ja alustavaa keskustelua — tarkista migri.fi.",
+  rows: [
+    {
+      label: "Voimaan",
+      official: "Hakemukset 1.3.2027 alkaen, ikä 18–64",
+      diagnostic: "Harjoittele milloin tahansa (valmennussivu)",
+    },
+    {
+      label: "Kysymykset",
+      official: "Noin 20–40 monivalintaa (alustava — vahvista Migri)",
+      diagnostic: "60 kysymystä / yritys, 120 kysymyksen pankki",
+    },
+    { label: "Aika", official: "Ei vielä vakaasti julkaistu", diagnostic: "45 minuuttia" },
+    {
+      label: "Läpäisyraja",
+      official: "Laki: useimmat vastaukset oikein; ehdotus ~70 % — vahvista Migri",
+      diagnostic: "70 % tässä harjoituksessa",
+    },
+    { label: "Kieli", official: "Suomi tai ruotsi, digitaalinen paikan päällä", diagnostic: "Suomi (tämä sivu)" },
+    {
+      label: "Toistuva opinto",
+      official: "Oppimispaketti migri.fi (kun julkaistaan)",
+      diagnostic: "120 kortin suomenkielinen Anki-paketti (9 $) — sama kysymyspankki kuin tässä harjoituksessa",
+    },
+    {
+      label: "Lähde",
+      official: "Migri + Helsingin yliopiston materiaali ja kysymykset",
+      diagnostic: "Itsenäinen harjoitus — ei Migri-kysymyksiä",
+    },
+  ],
+  languageVsCivics: {
+    heading: "Kansalaisuuskoe on yhteiskuntatietoa — ei englannin harjoittelua",
+    paragraphs: [
+      "Kansalaisuuskoe käsittelee lainsäädäntöä, oikeuksia, tasa-arvoa, historiaa ja kulttuuria suomeksi tai ruotsiksi. Pelkät englanninkieliset oppaat eivät vastaa koepäivän kielivaatimusta.",
+      "Vapautuksia on esimerkiksi suomen/ruotsin ylioppilaskirjoituksella tai Suomessa suomeksi/ruotsiksi suoritetulla korkeakoulututkinnolla — tarkista oma tilanne migri.fi ennen kuin oletat, että koetta ei tarvita.",
+    ],
+  },
+  failTrapsHeading: "Yleiset virheet ennen maaliskuuta 2027",
+  failTraps: [
+    {
+      title: "Hakemuspäivä vs lain voimaantulo",
+      detail:
+        "Laki astuu voimaan 1.1.2027, mutta koe koskee hakemuksia, jotka jätetään 1.3.2027 alkaen. 28.2.2027 mennessä jätetyt hakemukset voivat noudattaa siirtymäsääntöjä — varmista aikataulu.",
+    },
+    {
+      title: "Blogien kysymysmäärät ulkoa opittuna",
+      detail:
+        "Tiedotusmaininnoissa ~20–40 kysymystä ja ~70 % — lopullinen muoto vasta Migri julkaisee materiaalit. Harjoittele teemoja (eduskunta, oikeudet, EU 1995, Kela) eikä keksittyjä pankkeja.",
+    },
+    {
+      title: "Englannin opiskelu kun koe on FI/SV",
+      detail:
+        "Tämä harjoitus on suomeksi. Tarvitsetko ruotsia, rakenna sanasto ruotsiksi ja seuraa migri.fi:n virallista kaksikielistä pakettia.",
+    },
+    {
+      title: "Virallisen pankin odottelu ilman kansalaisuuslukutaitoa",
+      detail:
+        "Julkista aikataulutettua pankkia ei vielä ole. Käytä Migri-uutisia ja tätä ilmaista harjoitusta heikkojen teemojen löytämiseen — vaihda virallisiin näytteisiin heti kun ne julkaistaan.",
+    },
+  ],
+  blogAngleSlug: "finland-kansalaisuuskoe-2027-new-test",
+  blogAngleLabel: "Suomen 2027 aikajana ja vapautukset",
+  deckCta: "live",
+};
+
+export function getCitizenshipGuideContent(
+  slug: string,
+  locale?: string,
+): CitizenshipGuideContent | null {
   if (!isCitizenshipGuidePilot(slug)) {
+    return null;
+  }
+  if (slug === "leben-in-deutschland-readiness-check" && locale === "de") {
+    return LEben_GUIDE_DE;
+  }
+  if (slug === "finland-kansalaisuuskoe-readiness-check" && locale === "fi") {
+    return FINLAND_GUIDE_FI;
+  }
+  if (locale && locale !== "en") {
     return null;
   }
   return GUIDE_CONTENT[slug];

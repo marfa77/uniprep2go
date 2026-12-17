@@ -21,6 +21,11 @@ const LANDING_ENGLISH_CHROME = [
   "More FAQ",
   "quick answers",
   "25 free · 60 full",
+  "Unofficial practice",
+  "These sample items mirror",
+  "Related exams in this path",
+  "About the ",
+  "This is an independent readiness diagnostic",
 ] as const;
 
 describe("civic mock page enrichment", () => {

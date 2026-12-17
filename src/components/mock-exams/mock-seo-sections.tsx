@@ -2,14 +2,24 @@ import Link from "next/link";
 import { getCatalogDeckBySlug, getDeckBySlug } from "@/lib/decks";
 import { mockReadinessTargetLabel } from "@/lib/mock-exams/mock-labels";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
+import { resolveCivicOfficialResources } from "@/lib/mock-exams/civic-official-resources-locale";
 import { buildMockExamFaqs, buildMockSeoPageCopy } from "@/lib/mock-exams/seo";
-import { civicDisplayTopicLabel } from "@/lib/mock-exams/civic-mock-display-labels";
+import {
+  civicDisplayExamBody,
+  civicDisplayTopicLabel,
+} from "@/lib/mock-exams/civic-mock-display-labels";
 import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
 import { buildCivicMockExamFaqs } from "@/lib/mock-exams/civic-mock-faq";
 import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
 import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
+import { civicVerifyContactCertifier } from "@/lib/mock-exams/civic-mock-chrome-aria";
 import { mockFunnelNoticeForLinkedDeck } from "@/lib/mock-exams/pricing";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
+import type { CivicAboutBlockLabels } from "@/lib/mock-exams/civic-mock-about-block-labels";
+import type { CivicAboutSeoOverrides } from "@/lib/mock-exams/civic-mock-about-copy-overrides";
+import { civicLocalizedDeckTitle } from "@/lib/mock-exams/civic-related-link-labels";
+import { civicMockAccessRuleOneAttempt } from "@/lib/mock-exams/civic-mock-access-faq-locale";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { SimpleMarkdownBlock, renderInlineMarkdown } from "@/lib/simple-markdown";
 
 type MockSeoSectionsProps = {
@@ -19,18 +29,42 @@ type MockSeoSectionsProps = {
 };
 
 /** Always-visible exam context for SEO / AEO — not buried in a collapsible. */
-export function MockExamWhatIsSection({ config }: { config: MockExamConfig }) {
+export function MockExamWhatIsSection({
+  config,
+  aboutLabels,
+  seoOverrides,
+}: {
+  config: MockExamConfig;
+  aboutLabels?: CivicAboutBlockLabels;
+  seoOverrides?: CivicAboutSeoOverrides;
+}) {
   const copy = buildMockSeoPageCopy(config);
-  const official = getMockOfficialResources(config);
+  const civicLocale = civicMockPageUiLocale(config.slug);
+  const official = civicLocale
+    ? resolveCivicOfficialResources(config, civicLocale)
+    : getMockOfficialResources(config);
+  const whatIsHeading = seoOverrides?.whatIsHeading ?? copy.whatIsHeading;
+  const whatIsExam = civicLocale
+    ? seoOverrides?.whatIsExam
+    : seoOverrides?.whatIsExam ?? copy.whatIsExam;
+  const officialFormat = civicLocale
+    ? seoOverrides?.officialFormat
+    : seoOverrides?.officialFormat ?? copy.officialFormat;
+  const administeredBy = civicLocale
+    ? seoOverrides?.administeredBy
+    : seoOverrides?.administeredBy ?? copy.administeredBy;
 
   return (
     <section className="mt-10" id="what-is-exam">
-      <h2 className="text-2xl font-semibold tracking-tight">{copy.whatIsHeading}</h2>
+      <h2 className="text-2xl font-semibold tracking-tight">{whatIsHeading}</h2>
       <div className="mt-4 space-y-4 text-base leading-8 text-[#4f493e]">
-        <p>{copy.whatIsExam}</p>
-        {copy.administeredBy ? (
+        <p>{whatIsExam}</p>
+        {administeredBy ? (
           <p>
-            <span className="font-medium text-[#18140f]">Administered by:</span> {copy.administeredBy}
+            <span className="font-medium text-[#18140f]">
+              {aboutLabels?.labelAdministeredBy ?? "Administered by:"}
+            </span>{" "}
+            {administeredBy}
             {official.verifyAtUrl ? (
               <>
                 {" "}
@@ -41,21 +75,26 @@ export function MockExamWhatIsSection({ config }: { config: MockExamConfig }) {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  official site ↗
+                  {aboutLabels?.labelOfficialSite ?? "official site ↗"}
                 </a>
                 )
               </>
             ) : null}
           </p>
         ) : null}
-        {copy.officialFormat ? (
+        {officialFormat ? (
           <p>
-            <span className="font-medium text-[#18140f]">Official format:</span> {copy.officialFormat}
+            <span className="font-medium text-[#18140f]">
+              {aboutLabels?.labelOfficialFormat ?? "Official format:"}
+            </span>{" "}
+            {officialFormat}
           </p>
         ) : null}
         {official.sources.length > 1 ? (
           <p>
-            <span className="font-medium text-[#18140f]">Official resources:</span>{" "}
+            <span className="font-medium text-[#18140f]">
+              {aboutLabels?.labelOfficialResources ?? "Official resources:"}
+            </span>{" "}
             {official.sources.map((source, index) => (
               <span key={source.url}>
                 {index > 0 ? " · " : null}
@@ -76,35 +115,65 @@ export function MockExamWhatIsSection({ config }: { config: MockExamConfig }) {
   );
 }
 
-export function MockExamWhoForSection({ config }: { config: MockExamConfig }) {
+export function MockExamWhoForSection({
+  config,
+  aboutLabels,
+  seoOverrides,
+}: {
+  config: MockExamConfig;
+  aboutLabels?: CivicAboutBlockLabels;
+  seoOverrides?: CivicAboutSeoOverrides;
+}) {
   const copy = buildMockSeoPageCopy(config);
+  const whoFor = seoOverrides?.whoFor ?? copy.whoFor;
   return (
     <section className="mt-10" id="who-for">
-      <h2 className="text-2xl font-semibold tracking-tight">Who this exam is for</h2>
-      <p className="mt-4 text-base leading-8 text-[#4f493e]">{copy.whoFor}</p>
+      <h2 className="text-2xl font-semibold tracking-tight">
+        {aboutLabels?.headingWhoFor ?? "Who this exam is for"}
+      </h2>
+      <p className="mt-4 text-base leading-8 text-[#4f493e]">{whoFor}</p>
     </section>
   );
 }
 
-export function MockExamHowToPrepareSection({ config }: { config: MockExamConfig }) {
+export function MockExamHowToPrepareSection({
+  config,
+  aboutLabels,
+  seoOverrides,
+}: {
+  config: MockExamConfig;
+  aboutLabels?: CivicAboutBlockLabels;
+  seoOverrides?: CivicAboutSeoOverrides;
+}) {
   const copy = buildMockSeoPageCopy(config);
-  const official = getMockOfficialResources(config);
+  const civicLocale = civicMockPageUiLocale(config.slug);
+  const official = civicLocale
+    ? resolveCivicOfficialResources(config, civicLocale)
+    : getMockOfficialResources(config);
+  const howToPrepareRaw = civicLocale
+    ? seoOverrides?.howToPrepare
+    : seoOverrides?.howToPrepare ?? copy.howToPrepare;
+  const howToPrepare = howToPrepareRaw?.trim() ?? "";
+  if (civicLocale && !howToPrepare) {
+    return null;
+  }
+  if (!howToPrepare) {
+    return null;
+  }
+  const verifyCertifierRaw = seoOverrides?.verifyCertifier ?? official.certifier;
+  const verifyCertifier = civicLocale
+    ? civicVerifyContactCertifier(civicLocale, verifyCertifierRaw)
+    : civicDisplayExamBody(config.slug, verifyCertifierRaw);
   return (
     <section className="mt-10" id="how-to-prepare">
-      <h2 className="text-2xl font-semibold tracking-tight">How to prepare</h2>
-      <p className="mt-4 text-base leading-8 text-[#4f493e]">{renderInlineMarkdown(copy.howToPrepare)}</p>
+      <h2 className="text-2xl font-semibold tracking-tight">
+        {aboutLabels?.headingHowToPrepare ?? "How to prepare"}
+      </h2>
+      <p className="mt-4 text-base leading-8 text-[#4f493e]">{renderInlineMarkdown(howToPrepare)}</p>
       {official.verifyAtUrl ? (
         <p className="mt-3 text-sm leading-7 text-[#5f5749]">
-          Confirm current fees, eligibility, and scheduling with{" "}
-          <a
-            className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-            href={official.verifyAtUrl}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {official.certifier}
-          </a>{" "}
-          before you book the real exam.
+          {aboutLabels?.howToPrepareVerifyLead(verifyCertifier) ??
+            `Confirm current fees, eligibility, and scheduling with ${verifyCertifier} before you book the real exam.`}
         </p>
       ) : null}
     </section>
@@ -160,68 +229,136 @@ export function MockExamTopicOutlineSection({
   );
 }
 
-export function MockExamAboutSection({ config }: { config: MockExamConfig }) {
+export function MockExamAboutSection({
+  config,
+  aboutLabels,
+  chromeLocale,
+  seoOverrides,
+}: {
+  config: MockExamConfig;
+  aboutLabels?: CivicAboutBlockLabels;
+  chromeLocale?: MockRunnerUiLocale;
+  seoOverrides?: CivicAboutSeoOverrides;
+}) {
   const copy = buildMockSeoPageCopy(config);
   const availableDeck = getCatalogDeckBySlug(config.linkedDeckSlug);
   const linkedDeck = availableDeck ?? getDeckBySlug(config.linkedDeckSlug);
   const waitlist = copy.isWaitlist;
   const deckBuyable = linkedDeck?.status === "available" && Boolean(linkedDeck.checkoutUrl);
+  const deckShort = linkedDeck?.shortName ?? "linked";
+  const deckDisplayName =
+    aboutLabels && chromeLocale && chromeLocale !== "en"
+      ? civicLocalizedDeckTitle(chromeLocale, config.linkedDeckSlug, deckShort)
+      : deckShort;
+  const audience = seoOverrides?.audience ?? copy.audience;
+  const passPercent = config.passRule.passPercent;
+
+  const introText =
+    chromeLocale && chromeLocale !== "en"
+      ? seoOverrides?.mockAboutIntro
+      : seoOverrides?.mockAboutIntro ?? copy.intro;
 
   return (
     <div className="space-y-4 text-sm leading-7 text-[#4f493e]">
-      <SimpleMarkdownBlock className="text-sm leading-7 text-[#4f493e]" text={copy.intro} />
+      {introText ? (
+        <SimpleMarkdownBlock className="text-sm leading-7 text-[#4f493e]" text={introText} />
+      ) : null}
       <p>
-        <span className="font-medium text-[#18140f]">Built for:</span> {copy.audience}
+        <span className="font-medium text-[#18140f]">{aboutLabels?.labelBuiltFor ?? "Built for:"}</span>{" "}
+        {audience}
       </p>
       <p>
         <span className="font-medium text-[#18140f]">
-          {waitlist ? "Planned topics on this practice test:" : "Topics on this practice test:"}
+          {waitlist
+            ? (aboutLabels?.labelPlannedTopicsOnTest ?? "Planned topics on this practice test:")
+            : (aboutLabels?.labelTopicsOnTest ?? "Topics on this practice test:")}
         </span>{" "}
-        {copy.topicSummary}.
+        {aboutLabels
+          ? config.topics
+              .map((topic) => civicDisplayTopicLabel(config.slug, topic.id, topic.label))
+              .join(", ")
+          : copy.topicSummary}
+        .
       </p>
       <ul className="grid gap-2 sm:grid-cols-2">
         <li className="rounded-2xl bg-[#18140f]/5 px-4 py-3">
           {waitlist ? "Planned: " : ""}
-          {config.questionCount} timed multiple-choice questions
+          {aboutLabels
+            ? aboutLabels.statTimedMcq(config.questionCount)
+            : `${config.questionCount} timed multiple-choice questions`}
         </li>
         <li className="rounded-2xl bg-[#18140f]/5 px-4 py-3">
-          {config.durationMinutes}-minute pacing target
+          {aboutLabels
+            ? aboutLabels.statPacingMinutes(config.durationMinutes)
+            : `${config.durationMinutes}-minute pacing target`}
         </li>
         <li className="rounded-2xl bg-[#18140f]/5 px-4 py-3">
-          {mockReadinessTargetLabel(config.passRule.passPercent)} with topic breakdown
+          {aboutLabels
+            ? aboutLabels.statReadinessTarget(passPercent)
+            : `${mockReadinessTargetLabel(passPercent)} with topic breakdown`}
         </li>
         <li className="rounded-2xl bg-[#18140f]/5 px-4 py-3">
-          {waitlist ? "Notify when the bank launches" : "Full answer review after you submit"}
+          {waitlist
+            ? (aboutLabels?.statNotifyWhenLaunch ?? "Notify when the bank launches")
+            : (aboutLabels?.statFullAnswerReview ?? "Full answer review after you submit")}
         </li>
       </ul>
       {!waitlist ? (
-        <p className="text-[#5f5749]">{mockFunnelNoticeForLinkedDeck(linkedDeck, config)}</p>
+        <p className="text-[#5f5749]">
+          {aboutLabels && chromeLocale && chromeLocale !== "en"
+            ? `${civicMockAccessRuleOneAttempt(config, chromeLocale)} ${
+                linkedDeck?.status === "available" && linkedDeck.checkoutUrl
+                  ? aboutLabels.deckDownloadNote
+                  : ""
+              }`.trim()
+            : mockFunnelNoticeForLinkedDeck(linkedDeck, config)}
+        </p>
       ) : null}
       <Link
         className="inline-flex font-semibold text-[#1f3a5f] underline-offset-4 hover:underline"
         href={`/decks/${config.linkedDeckSlug}`}
       >
         {waitlist || !deckBuyable
-          ? `Join the ${linkedDeck?.shortName ?? "linked"} Anki waitlist`
-          : `Exam Pass includes the ${linkedDeck?.shortName ?? "linked"} Anki deck — see product page`}
+          ? (aboutLabels?.deckWaitlistLink(deckDisplayName) ??
+            `Join the ${deckDisplayName} Anki waitlist`)
+          : (aboutLabels?.deckIncludedLink(deckDisplayName) ??
+            `Exam Pass includes the ${deckDisplayName} Anki deck — see product page`)}
       </Link>
     </div>
   );
 }
 
 /** Visible about block with H2 (not a details/summary). */
-export function MockExamAboutVisibleSection({ config }: { config: MockExamConfig }) {
+export function MockExamAboutVisibleSection({
+  config,
+  aboutLabels,
+  chromeLocale,
+  seoOverrides,
+}: {
+  config: MockExamConfig;
+  aboutLabels?: CivicAboutBlockLabels;
+  chromeLocale?: MockRunnerUiLocale;
+  seoOverrides?: CivicAboutSeoOverrides;
+}) {
   const copy = buildMockSeoPageCopy(config);
+  const practiceLabel = seoOverrides?.practiceTestLabel ?? copy.practiceTestLabel;
 
   return (
     <section className="mt-10" id="mock-about">
       <h2 className="text-2xl font-semibold tracking-tight">
         {copy.isWaitlist
-          ? `About the planned free ${copy.practiceTestLabel}`
-          : `About this free ${copy.practiceTestLabel}`}
+          ? (aboutLabels?.headingAboutPlannedPractice(practiceLabel) ??
+            `About the planned free ${practiceLabel}`)
+          : (aboutLabels?.headingAboutFreePractice(practiceLabel) ??
+            `About this free ${practiceLabel}`)}
       </h2>
       <div className="mt-4">
-        <MockExamAboutSection config={config} />
+        <MockExamAboutSection
+          aboutLabels={aboutLabels}
+          chromeLocale={chromeLocale}
+          config={config}
+          seoOverrides={seoOverrides}
+        />
       </div>
     </section>
   );

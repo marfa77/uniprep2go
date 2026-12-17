@@ -75,27 +75,27 @@ function formatOfficialSegmentLocalized(specs: OfficialFormatSpecs, locale: Mock
 function studyAidsTail(locale: MockRunnerUiLocale): string {
   switch (locale) {
     case "fr":
-      return "Questions originales d'entraînement UniPrep2Go — pas d'items officiels divulgués.";
+      return "Questions originales d'entraînement UniPrep2Go — pas de questions officielles divulguées.";
     case "es":
-      return "Preguntas originales de práctica UniPrep2Go — no son ítems oficiales filtrados.";
+      return "Preguntas originales de práctica UniPrep2Go — no son preguntas oficiales filtradas.";
     case "de":
-      return "Originale UniPrep2Go-Übungsfragen — keine geleakten offiziellen Prüfungsitems.";
+      return "Originale UniPrep2Go-Übungsfragen — keine geleakten offiziellen Prüfungsfragen.";
     case "nl":
-      return "Originele UniPrep2Go-oefenvragen — geen gelekte officiële examenitems.";
+      return "Originele UniPrep2Go-oefenvragen — geen gelekte officiële examenvragen.";
     case "it":
-      return "Domande di allenamento originali UniPrep2Go — non item ufficiali trapelati.";
+      return "Domande di allenamento originali UniPrep2Go — non domande ufficiali trapelate.";
     case "pt":
-      return "Perguntas originais de treino UniPrep2Go — não são itens oficiais vazados.";
+      return "Perguntas originais de treino UniPrep2Go — não são perguntas oficiais vazadas.";
     case "cs":
-      return "Originální cvičné otázky UniPrep2Go — nejde o uniklé oficiální položky.";
+      return "Originální cvičné otázky UniPrep2Go — nejde o uniklé oficiální otázky.";
     case "pl":
-      return "Oryginalne pytania treningowe UniPrep2Go — nie są to wyciekłe oficjalne itemy.";
+      return "Oryginalne pytania treningowe UniPrep2Go — nie są to wyciekłe oficjalne pytania.";
     case "da":
-      return "Originale UniPrep2Go-øvelsesspørgsmål — ikke lækkede officielle eksamensitems.";
+      return "Originale UniPrep2Go-øvelsesspørgsmål — ikke lækkede officielle prøvespørgsmål.";
     case "fi":
-      return "Alkuperäiset UniPrep2Go-harjoituskysymykset — eivät ole vuotaneita virallisia kohteita.";
+      return "Alkuperäiset UniPrep2Go-harjoituskysymykset — eivät ole vuotaneita virallisia kysymyksiä.";
     case "nb":
-      return "Originale UniPrep2Go-øvingsspørsmål — ikke lekkede offisielle eksamensitems.";
+      return "Originale UniPrep2Go-øvingsspørsmål — ikke lekkede offisielle prøvespørsmål.";
     case "sv":
       return "Originella UniPrep2Go-övningsfrågor — inte läckta officiella provfrågor.";
     default:
@@ -123,8 +123,12 @@ export function buildCivicMockOfficialTrustStrip(
   const officialFormat = options.officialFormat;
   const facts: ExamFactsFields | null =
     config.linkedDeckSlug ? getExamFactsProfileForDeck(config.linkedDeckSlug)?.exam_facts ?? null : null;
-  const specs = officialSpecsFromExamFacts(facts);
   const certifier = options.certifier?.trim();
+  const specsRaw = officialSpecsFromExamFacts(facts);
+  const specs =
+    specsRaw && certifier
+      ? { ...specsRaw, sourceHint: certifier }
+      : specsRaw;
   const tail = studyAidsTail(locale);
   const passPart = ` · ${config.passRule.passPercent} %`;
 
@@ -283,15 +287,37 @@ export function buildCivicMockOfficialTrustStrip(
                           : locale === "nb"
                             ? `Uoffisiell øving: simulering med ${config.questionCount} spørsmål / ${config.durationMinutes} min${passPart}; offisiell prøve: ${officialSeg}. `
                             : locale === "sv"
-                              ? `Oofficiell övning: simulering med ${config.questionCount} frågor / ${config.durationMinutes} min${passPart}; officiellt prov: ${officialSeg}. `
+                              ? `Inofficiell övning: simulering med ${config.questionCount} frågor / ${config.durationMinutes} min${passPart}; officiellt prov: ${officialSeg}. `
                               : `Unofficial practice: ${config.questionCount}-question, ${config.durationMinutes}-minute practice run${passPart}; official exam is ${officialSeg}. `;
     return `${mockLead}${tail}`;
   }
 
-  return buildMockOfficialSourceTrustBody({
-    config,
-    officialFormat,
-    certifier,
-    examFacts: facts,
-  });
+  const fallbackLead =
+    locale === "fr"
+      ? `Entraînement non officiel : simulateur ${config.questionCount} questions / ${config.durationMinutes} minutes${passPart}. `
+      : locale === "es"
+        ? `Práctica no oficial: simulacro de ${config.questionCount} preguntas / ${config.durationMinutes} minutos${passPart}. `
+        : locale === "de"
+          ? `Inoffizielle Übung: Simulator mit ${config.questionCount} Fragen / ${config.durationMinutes} Minuten${passPart}. `
+          : locale === "nl"
+            ? `Onofficiële oefening: simulatie ${config.questionCount} vragen / ${config.durationMinutes} minuten${passPart}. `
+            : locale === "it"
+              ? `Pratica non ufficiale: simulazione ${config.questionCount} domande / ${config.durationMinutes} minuti${passPart}. `
+              : locale === "pt"
+                ? `Prática não oficial: simulação de ${config.questionCount} perguntas / ${config.durationMinutes} minutos${passPart}. `
+                : locale === "cs"
+                  ? `Neoficiální příprava: simulace ${config.questionCount} otázek / ${config.durationMinutes} min${passPart}. `
+                  : locale === "pl"
+                    ? `Nieoficjalne przygotowanie: symulacja ${config.questionCount} pytań / ${config.durationMinutes} min${passPart}. `
+                    : locale === "da"
+                      ? `Uofficiel træning: simulation med ${config.questionCount} spørgsmål / ${config.durationMinutes} min${passPart}. `
+                      : locale === "fi"
+                        ? `Epävirallinen harjoittelu: ${config.questionCount} kysymyksen simulaatio / ${config.durationMinutes} min${passPart}. `
+                        : locale === "nb"
+                          ? `Uoffisiell øving: simulering med ${config.questionCount} spørsmål / ${config.durationMinutes} min${passPart}. `
+                          : locale === "sv"
+                            ? `Inofficiell övning: simulering med ${config.questionCount} frågor / ${config.durationMinutes} min${passPart}. `
+                            : `Unofficial practice: ${config.questionCount}-question, ${config.durationMinutes}-minute practice run${passPart}. `;
+
+  return `${fallbackLead}${tail}`;
 }
