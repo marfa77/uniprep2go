@@ -22,6 +22,12 @@ import { resolveDeckCardCount } from "@/lib/deck-card-count";
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
 import { examPassCheckoutLabelForLocale } from "@/lib/mock-exams/mock-result-copy";
 import { resolveMockTopicDisplayLabel } from "@/lib/mock-exams/civic-mock-display-labels";
+import { getCivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
+import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
+import {
+  MockExamBreadcrumb,
+  MockExamSnapshot,
+} from "@/components/mock-exams/mock-page-enrichment";
 import { getQuestionReviewGateCopy } from "@/lib/mock-exams/question-review-gate";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
@@ -44,6 +50,14 @@ vi.mock("@/lib/mock-exams/client-access", () => ({
   PRODUCT_ACCESS_REFRESH_EVENT: "product-access-refresh",
   mockPassIsActive: () => false,
 }));
+
+const ENGLISH_LANDING_CHROME = [
+  "Free mocks",
+  "Citizenship & naturalization",
+  "Have a key?",
+  "What this session is",
+  "Guides for this exam",
+] as const;
 
 const ENGLISH_HERO_CHROME = [
   "What's inside",
@@ -150,6 +164,21 @@ describe("civic mock landing hero SSR", () => {
 
     for (const needle of ENGLISH_HERO_CHROME) {
       expect(html, `found English chrome "${needle}" on ${slug}`).not.toContain(needle);
+    }
+
+    const pageLocale = civicMockPageUiLocale(slug);
+    if (pageLocale) {
+      const enrichment = getCivicPageEnrichmentCopy(pageLocale);
+      const scrubbed = deepScrubBuyerPayload(getMockExamConfig(slug)!);
+      const landingHtml = renderToStaticMarkup(
+        <div>
+          <MockExamBreadcrumb config={scrubbed} enrichment={enrichment} />
+          <MockExamSnapshot config={scrubbed} enrichment={enrichment} />
+        </div>,
+      );
+      for (const needle of ENGLISH_LANDING_CHROME) {
+        expect(landingHtml, `landing English "${needle}" on ${slug}`).not.toContain(needle);
+      }
     }
 
     expect(examPassCheckoutLabelForLocale(locale!)).toContain(String(EXAM_PASS_PRICE_USD));

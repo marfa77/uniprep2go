@@ -3,6 +3,8 @@ import { isUnlimitedMockPassBalance } from "./mock-pass-buyer";
 import { examPassCheckoutLabelForLocale, getMockResultCopy } from "./mock-result-copy";
 import type { MockRunnerUiLocale } from "./runner-ui-locale";
 import { getResultUpsellDeckPhrases } from "./result-upsell-locale-phrases";
+import { civicLocalizedTopicLabels } from "./civic-mock-display-labels";
+import { isNonEnglishCivicMockPage } from "./civic-mock-ui-slugs";
 import type { MockReport, MockTopicResult } from "./types";
 
 /** Official pass line shown on the result screen; only concrete published thresholds qualify. */
@@ -51,6 +53,7 @@ export function diagnosticSampleNote(
 }
 
 export type ResultUpsellInput = {
+  mockSlug?: string;
   report: Pick<
     MockReport,
     "verdict" | "scorePercent" | "passThresholdPercent" | "topicResults" | "totalCount" | "repairPlan"
@@ -107,24 +110,39 @@ export function isDiagnosticWeakTopic(topic: { total: number; scorePercent: numb
   return label === "needs_work" || label === "borderline";
 }
 
-export function diagnosticWeakTopicLabels(topicResults: MockTopicResult[]): string[] {
-  return topicResults
+export function diagnosticWeakTopicLabels(
+  topicResults: MockTopicResult[],
+  mockSlug?: string,
+): string[] {
+  const weak = topicResults
     .filter(isDiagnosticWeakTopic)
-    .sort((left, right) => left.scorePercent - right.scorePercent)
-    .map((topic) => topic.label);
+    .sort((left, right) => left.scorePercent - right.scorePercent);
+  if (mockSlug && isNonEnglishCivicMockPage(mockSlug)) {
+    return civicLocalizedTopicLabels(
+      mockSlug,
+      weak.map((topic) => ({ topicId: topic.topicId, topicLabel: topic.label })),
+    );
+  }
+  return weak.map((topic) => topic.label);
 }
 
 /** Same ranked list as the Repair plan, the Fix CTA and the deck `?topics=` link. */
 export function biggestGapLabels(
   repairPlan: ResultUpsellInput["report"]["repairPlan"],
-  options?: { isFreeDiagnostic?: boolean; topicResults?: MockTopicResult[] },
+  options?: {
+    mockSlug?: string;
+    isFreeDiagnostic?: boolean;
+    topicResults?: MockTopicResult[];
+  },
 ): string[] {
   if (options?.isFreeDiagnostic && options.topicResults) {
-    return diagnosticWeakTopicLabels(options.topicResults);
+    return diagnosticWeakTopicLabels(options.topicResults, options.mockSlug);
   }
-  return repairPlan
-    .filter((item) => item.scorePercent < item.targetPercent)
-    .map((item) => item.topicLabel);
+  const gaps = repairPlan.filter((item) => item.scorePercent < item.targetPercent);
+  if (options?.mockSlug && isNonEnglishCivicMockPage(options.mockSlug)) {
+    return civicLocalizedTopicLabels(options.mockSlug, gaps);
+  }
+  return gaps.map((item) => item.topicLabel);
 }
 
 function gapLine(
@@ -133,8 +151,9 @@ function gapLine(
   copy: ReturnType<typeof getMockResultCopy>,
   isFreeDiagnostic: boolean,
   topicResults: MockTopicResult[],
+  mockSlug?: string,
 ) {
-  const gaps = biggestGapLabels(repairPlan, { isFreeDiagnostic, topicResults });
+  const gaps = biggestGapLabels(repairPlan, { mockSlug, isFreeDiagnostic, topicResults });
   if (gaps.length === 0) {
     return copy.gapLineNone(fullQuestionCount);
   }
@@ -244,6 +263,7 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
       copy,
       isFreeDiagnostic,
       report.topicResults,
+      input.mockSlug,
     ),
     close,
     deckCtaLabel,

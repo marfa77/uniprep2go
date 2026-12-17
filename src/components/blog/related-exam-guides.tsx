@@ -10,6 +10,8 @@ type RelatedExamGuidesSectionProps = {
   deckSlug?: string;
   /** Heading override for context (mock vs deck page). */
   heading?: string;
+  lead?: string;
+  browseAllLabel?: string;
 };
 
 function resolveGuides({
@@ -30,6 +32,8 @@ export function RelatedExamGuidesSection({
   mockSlug,
   deckSlug,
   heading = "Exam prep guides",
+  lead = "State rules, test-day logistics, and study plans that point back to this practice path.",
+  browseAllLabel = "Browse all exam prep guides →",
 }: RelatedExamGuidesSectionProps) {
   const guides = resolveGuides({ mockSlug, deckSlug });
   if (guides.length === 0) {
@@ -39,9 +43,7 @@ export function RelatedExamGuidesSection({
   return (
     <section className="mt-12" id="exam-prep-guides">
       <h2 className="text-2xl font-semibold tracking-tight">{heading}</h2>
-      <p className="mt-3 text-sm leading-7 text-[#4f493e]">
-        State rules, test-day logistics, and study plans that point back to this practice path.
-      </p>
+      <p className="mt-3 text-sm leading-7 text-[#4f493e]">{lead}</p>
       <ul className="mt-5 divide-y divide-[#18140f]/10 border-y border-[#18140f]/10">
         {guides.map((guide) => (
           <li key={guide.slug}>
@@ -62,7 +64,7 @@ export function RelatedExamGuidesSection({
           className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
           href="/blog"
         >
-          Browse all exam prep guides →
+          {browseAllLabel}
         </Link>
       </p>
     </section>

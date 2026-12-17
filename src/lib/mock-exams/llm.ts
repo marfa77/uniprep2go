@@ -28,6 +28,10 @@ import {
 } from "@/lib/payments-client-checkout";
 import { publicDeckCheckoutBySlug } from "@/lib/public-buy-surfaces";
 import { absoluteUrl, siteConfig } from "../site";
+import { civicMockPageUiLocale } from "./civic-mock-ui-slugs";
+import { getCivicPageEnrichmentCopy } from "./civic-mock-page-enrichment-copy";
+import { buildCivicMockExamFaqs, civicJsonLdExamPassOfferDescription } from "./civic-mock-faq";
+import { examPassCheckoutLabelForLocale } from "./mock-result-copy";
 import {
   buildExamFactsMarkdownSection,
   getExamFactsProfileForDeck,
@@ -307,7 +311,12 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
   if (isFrExamenCiviqueMockSlug(config.slug)) {
     return buildFrExamenCiviqueMockPageJsonLd(config);
   }
-  const faqs = buildMockExamFaqs(config);
+  const civicLocale = civicMockPageUiLocale(config.slug);
+  const civicEnrichment = civicLocale ? getCivicPageEnrichmentCopy(civicLocale) : null;
+  const faqs =
+    civicLocale !== null
+      ? buildCivicMockExamFaqs(config, civicLocale)
+      : buildMockExamFaqs(config);
   const pageUrl = absoluteUrl(`/mock-exams/${config.slug}`);
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   const mockOffers =
@@ -316,8 +325,12 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
       : [
           {
             "@type": "Offer",
-            name: `Free ${freeQuestionCount}-question diagnostic`,
-            description: `${freeVersionLine(config).replace(/^free/, "Free")}. Full topic report and answer review included, Exam or Learn mode.`,
+            name:
+              civicEnrichment?.jsonLdFreeOfferName(freeQuestionCount) ??
+              `Free ${freeQuestionCount}-question diagnostic`,
+            description:
+              civicEnrichment?.jsonLdFreeOfferDescription(freeQuestionCount, freeDurationMinutes) ??
+              `${freeVersionLine(config).replace(/^free/, "Free")}. Full topic report and answer review included, Exam or Learn mode.`,
             price: 0,
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
@@ -327,10 +340,14 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
             ? [
                 {
                   "@type": "Offer",
-                  name: `${EXAM_PASS_PRODUCT_NAME} — this exam`,
-                  description: scrubExamPassBuyerSurface(
-                    `${EXAM_PASS_SCOPE_LINE} Stripe checkout on uniprep2go.study.`,
-                  ),
+                  name: civicLocale
+                    ? examPassCheckoutLabelForLocale(civicLocale)
+                    : `${EXAM_PASS_PRODUCT_NAME} — this exam`,
+                  description: civicLocale
+                    ? civicJsonLdExamPassOfferDescription(config, civicLocale)
+                    : scrubExamPassBuyerSurface(
+                        `${EXAM_PASS_SCOPE_LINE} Stripe checkout on uniprep2go.study.`,
+                      ),
                   price: EXAM_PASS_PRICE_USD,
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock",

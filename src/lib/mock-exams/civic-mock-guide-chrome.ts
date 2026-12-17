@@ -1,0 +1,181 @@
+import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
+import { localeCopyOrEn } from "./locale-copy-fallback";
+import { examPassCheckoutLabelForLocale } from "./mock-result-copy-types";
+
+export type CivicGuideChromeCopy = {
+  ctaEyebrowTop: string;
+  ctaEyebrowBottom: string;
+  startFreeMock: (examLabel: string) => string;
+  deckLiveFallback: string;
+  deckPlannedFallback: string;
+  blogLead: string;
+  blogFallback: string;
+  officialFactsNote: string;
+};
+
+const EN: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Free practice",
+  ctaEyebrowBottom: "Ready to score your weak topics?",
+  startFreeMock: (examLabel) => `Start free ${examLabel} mock`,
+  deckLiveFallback: "Get Anki deck",
+  deckPlannedFallback: "Anki deck",
+  blogLead: "Deeper angle:",
+  blogFallback: "Read the guide",
+  officialFactsNote: "Official format facts stay on this page.",
+};
+
+const FR: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Entraînement gratuit",
+  ctaEyebrowBottom: "Repérez vos thèmes faibles ?",
+  startFreeMock: (examLabel) => `Commencer le mock gratuit ${examLabel}`,
+  deckLiveFallback: "Obtenir le deck Anki",
+  deckPlannedFallback: "Deck Anki",
+  blogLead: "Pour aller plus loin :",
+  blogFallback: "Lire le guide",
+  officialFactsNote: "Le format officiel reste documenté sur cette page.",
+};
+
+const ES: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Práctica gratuita",
+  ctaEyebrowBottom: "¿Listo para medir tus temas débiles?",
+  startFreeMock: (examLabel) => `Empezar mock gratuito ${examLabel}`,
+  deckLiveFallback: "Obtener mazo Anki",
+  deckPlannedFallback: "Mazo Anki",
+  blogLead: "Más contexto:",
+  blogFallback: "Leer la guía",
+  officialFactsNote: "Los datos del formato oficial siguen en esta página.",
+};
+
+const DE: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Kostenlose Übung",
+  ctaEyebrowBottom: "Schwache Themen gezielt üben?",
+  startFreeMock: (examLabel) => `Kostenlosen ${examLabel}-Mock starten`,
+  deckLiveFallback: "Anki-Deck holen",
+  deckPlannedFallback: "Anki-Deck",
+  blogLead: "Vertiefung:",
+  blogFallback: "Zum Ratgeber",
+  officialFactsNote: "Offizielle Formatangaben stehen auf dieser Seite.",
+};
+
+const NL: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Gratis oefenen",
+  ctaEyebrowBottom: "Zwakke thema's inschatten?",
+  startFreeMock: (examLabel) => `Start gratis ${examLabel}-mock`,
+  deckLiveFallback: "Anki-deck halen",
+  deckPlannedFallback: "Anki-deck",
+  blogLead: "Meer achtergrond:",
+  blogFallback: "Lees de gids",
+  officialFactsNote: "Officiële formatfeiten blijven op deze pagina.",
+};
+
+const IT: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Pratica gratuita",
+  ctaEyebrowBottom: "Vuoi misurare i temi deboli?",
+  startFreeMock: (examLabel) => `Avvia mock gratuito ${examLabel}`,
+  deckLiveFallback: "Ottieni mazzo Anki",
+  deckPlannedFallback: "Mazzo Anki",
+  blogLead: "Approfondimento:",
+  blogFallback: "Leggi la guida",
+  officialFactsNote: "I fatti sul formato ufficiale restano su questa pagina.",
+};
+
+const PT: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Prática gratuita",
+  ctaEyebrowBottom: "Pronto para ver os temas fracos?",
+  startFreeMock: (examLabel) => `Começar mock gratuito ${examLabel}`,
+  deckLiveFallback: "Obter baralho Anki",
+  deckPlannedFallback: "Baralho Anki",
+  blogLead: "Mais contexto:",
+  blogFallback: "Ler o guia",
+  officialFactsNote: "Os factos oficiais do formato ficam nesta página.",
+};
+
+const CS: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Bezplatný trénink",
+  ctaEyebrowBottom: "Chcete změřit slabá témata?",
+  startFreeMock: (examLabel) => `Spustit bezplatný mock ${examLabel}`,
+  deckLiveFallback: "Získat balíček Anki",
+  deckPlannedFallback: "Balíček Anki",
+  blogLead: "Hlouběji:",
+  blogFallback: "Přečíst průvodce",
+  officialFactsNote: "Oficiální formát zůstává na této stránce.",
+};
+
+const PL: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Bezpłatna praktyka",
+  ctaEyebrowBottom: "Chcesz zmierzyć słabe tematy?",
+  startFreeMock: (examLabel) => `Rozpocznij darmowy mock ${examLabel}`,
+  deckLiveFallback: "Pobierz talię Anki",
+  deckPlannedFallback: "Talia Anki",
+  blogLead: "Więcej kontekstu:",
+  blogFallback: "Czytaj przewodnik",
+  officialFactsNote: "Fakty o formacie oficjalnym są na tej stronie.",
+};
+
+const DA: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Gratis træning",
+  ctaEyebrowBottom: "Klar til at måle svage emner?",
+  startFreeMock: (examLabel) => `Start gratis ${examLabel}-mock`,
+  deckLiveFallback: "Hent Anki-kort",
+  deckPlannedFallback: "Anki-kort",
+  blogLead: "Mere baggrund:",
+  blogFallback: "Læs guiden",
+  officialFactsNote: "Officielle formatoplysninger står på denne side.",
+};
+
+const FI: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Ilmainen harjoittelu",
+  ctaEyebrowBottom: "Mittaatko heikot aiheet?",
+  startFreeMock: (examLabel) => `Aloita ilmainen ${examLabel}-mock`,
+  deckLiveFallback: "Hanki Anki-pakka",
+  deckPlannedFallback: "Anki-pakka",
+  blogLead: "Lisää taustaa:",
+  blogFallback: "Lue opas",
+  officialFactsNote: "Viralliset formaattitiedot ovat tällä sivulla.",
+};
+
+const NB: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Gratis trening",
+  ctaEyebrowBottom: "Klar for å måle svake temaer?",
+  startFreeMock: (examLabel) => `Start gratis ${examLabel}-mock`,
+  deckLiveFallback: "Skaff Anki-kort",
+  deckPlannedFallback: "Anki-kort",
+  blogLead: "Mer bakgrunn:",
+  blogFallback: "Les guiden",
+  officialFactsNote: "Offisielle formatfakta står på denne siden.",
+};
+
+const SV: CivicGuideChromeCopy = {
+  ctaEyebrowTop: "Gratis träning",
+  ctaEyebrowBottom: "Redo att mäta svaga ämnen?",
+  startFreeMock: (examLabel) => `Starta gratis ${examLabel}-mock`,
+  deckLiveFallback: "Skaffa Anki-kortlek",
+  deckPlannedFallback: "Anki-kortlek",
+  blogLead: "Mer bakgrund:",
+  blogFallback: "Läs guiden",
+  officialFactsNote: "Officiella formatfakta finns på den här sidan.",
+};
+
+const TABLE: Partial<Record<MockRunnerUiLocale, CivicGuideChromeCopy>> = {
+  fr: FR,
+  es: ES,
+  de: DE,
+  nl: NL,
+  it: IT,
+  pt: PT,
+  cs: CS,
+  pl: PL,
+  da: DA,
+  fi: FI,
+  nb: NB,
+  sv: SV,
+};
+
+export function getCivicGuideChrome(locale: MockRunnerUiLocale): CivicGuideChromeCopy {
+  return localeCopyOrEn(locale, TABLE, EN);
+}
+
+/** Stripe Exam Pass checkout on linked-deck/guide bars for civic mocks. */
+export function civicGuideExamPassDeckCta(locale: MockRunnerUiLocale): string {
+  return examPassCheckoutLabelForLocale(locale);
+}
