@@ -12,7 +12,7 @@ import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-e
 import { buildCivicMockExamFaqs } from "@/lib/mock-exams/civic-mock-faq";
 import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
 import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
-import { civicTrustLineCertifier } from "@/lib/mock-exams/civic-mock-chrome-aria";
+import { civicVerifyContactCertifier } from "@/lib/mock-exams/civic-mock-chrome-aria";
 import { mockFunnelNoticeForLinkedDeck } from "@/lib/mock-exams/pricing";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import type { CivicAboutBlockLabels } from "@/lib/mock-exams/civic-mock-about-block-labels";
@@ -162,7 +162,7 @@ export function MockExamHowToPrepareSection({
   }
   const verifyCertifierRaw = seoOverrides?.verifyCertifier ?? official.certifier;
   const verifyCertifier = civicLocale
-    ? civicTrustLineCertifier(civicLocale, verifyCertifierRaw)
+    ? civicVerifyContactCertifier(civicLocale, verifyCertifierRaw)
     : civicDisplayExamBody(config.slug, verifyCertifierRaw);
   return (
     <section className="mt-10" id="how-to-prepare">

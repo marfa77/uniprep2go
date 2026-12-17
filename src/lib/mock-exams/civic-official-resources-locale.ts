@@ -8,14 +8,14 @@ import {
 import { civicDisplayExamBody } from "./civic-mock-display-labels";
 import { getCivicLocaleAboutSeo } from "./civic-locale-about-seo";
 import { civicMockPageUiLocale } from "./civic-mock-ui-slugs";
-import { civicTrustLineCertifier } from "./civic-mock-chrome-aria";
+import { civicVerifyContactCertifier } from "./civic-mock-chrome-aria";
 
 /** Localized trust-line template when slug map has no custom trustLine. */
 export const LOCALIZED_TRUST_LINE: Readonly<
   Record<Exclude<MockRunnerUiLocale, "en">, (certifier: string) => string>
 > = {
   fr: (c) =>
-    `Vérifiez frais, format et inscription auprès de ${c} — poids des thèmes selon les programmes officiels quand ils sont publiés.`,
+    `Vérifiez frais, format et inscription auprès ${c} — poids des thèmes selon les programmes officiels quand ils sont publiés.`,
   es: (c) =>
     `Confirme tasas, formato e inscripción con ${c}; los pesos temáticos siguen el programa oficial cuando está publicado.`,
   de: (c) =>
@@ -243,7 +243,7 @@ export function resolveCivicOfficialResources(
     aboutSeo?.verifyCertifier ?? base.certifier,
   );
   const trustCertifierRaw = aboutSeo?.verifyCertifier ?? certifier;
-  const trustCertifier = civicTrustLineCertifier(pageLocale, trustCertifierRaw);
+  const trustCertifier = civicVerifyContactCertifier(pageLocale, trustCertifierRaw);
   const trustLine = base.trustLine.includes("Topic weights and timing follow published")
     ? LOCALIZED_TRUST_LINE[pageLocale](trustCertifier)
     : base.trustLine.includes("Verify fees and scheduling")

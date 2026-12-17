@@ -26,11 +26,22 @@ type Faq = { question: string; answer: string };
 function civicLocalizedProductName(config: MockExamConfig, locale: MockRunnerUiLocale): string {
   const bySlug: Partial<Record<string, Partial<Record<MockRunnerUiLocale, string>>>> = {
     "czech-citizenship-readiness-check": { cs: "české občanství" },
-    "polish-citizenship-readiness-check": { pl: "polskiego obywatelstwa" },
+    "polish-citizenship-readiness-check": { pl: "polskie obywatelstwo" },
     "leben-in-deutschland-readiness-check": { de: "Leben in Deutschland" },
     "swiss-citizenship-readiness-check": { de: "Einbürgerung Schweiz" },
   };
   return bySlug[config.slug]?.[locale] ?? config.shortTitle;
+}
+
+/** Genitive (or «dla …» form) — only where grammar requires it; host-lines keep nominative. */
+function civicLocalizedProductNameGenitive(
+  config: MockExamConfig,
+  locale: MockRunnerUiLocale,
+): string {
+  const bySlug: Partial<Record<string, Partial<Record<MockRunnerUiLocale, string>>>> = {
+    "polish-citizenship-readiness-check": { pl: "polskiego obywatelstwa" },
+  };
+  return bySlug[config.slug]?.[locale] ?? civicLocalizedProductName(config, locale);
 }
 
 function localizedFreePracticeYes(config: MockExamConfig, locale: MockRunnerUiLocale, label: string): string {
@@ -57,7 +68,7 @@ function localizedFreePracticeYes(config: MockExamConfig, locale: MockRunnerUiLo
 }
 
 function examPassWhatYouGetLocalized(config: MockExamConfig, locale: MockRunnerUiLocale): string {
-  const product = civicLocalizedProductName(config, locale);
+  const product = civicLocalizedProductNameGenitive(config, locale);
   const byLocale: Partial<Record<MockRunnerUiLocale, string>> = {
     fr: `Exam Pass pour cet examen : paiement unique ${EXAM_PASS_PRICE_USD} $ sur uniprep2go.study (paiement sécurisé, accès à vie pour ${product}). Simulateurs chronométrés illimités de ${config.questionCount} questions, mode cartes sur le site et deck Anki téléchargeable quand il est inclus. Chaque tentative inclut le rapport thématique complet et la revue des réponses — pas d'abonnement.`,
     es: `Exam Pass para este examen: pago único ${EXAM_PASS_PRICE_USD} $ en uniprep2go.study (pago seguro, acceso de por vida para ${product}). Simulacros cronometrados ilimitados de ${config.questionCount} preguntas, modo tarjetas en el sitio y mazo Anki descargable cuando está incluido. Cada intento incluye informe temático completo y revisión de respuestas — sin suscripción.`,

@@ -10,12 +10,29 @@ import {
 import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
 import { isFrExamenCiviqueMockSlug } from "@/lib/fr-examen-civique-purchase-path";
 
-/** Minimum visible FAQ counts observed on production JSON-LD (2026-12). */
-const PROD_MIN_FAQ_COUNT: Readonly<Partial<Record<string, number>>> = {
+/** Visible FAQ counts on production JSON-LD (2026-12 civic audit). */
+const PROD_FAQ_COUNT: Readonly<Partial<Record<string, number>>> = {
   "ccse-espana-readiness-check": 17,
+  "naturalisation-francaise-readiness-check": 6,
+  "luxembourg-vivre-ensemble-readiness-check": 18,
+  "belgium-wallonie-citoyennete-readiness-check": 17,
+  "naturalisation-suisse-readiness-check": 18,
+  "leben-in-deutschland-readiness-check": 18,
+  "swiss-citizenship-readiness-check": 18,
   "belgium-flanders-mo-readiness-check": 18,
+  "naturalizzazione-svizzera-readiness-check": 18,
+  "portugal-nacionalidade-readiness-check": 18,
+  "czech-citizenship-readiness-check": 18,
+  "polish-citizenship-readiness-check": 18,
   "denmark-indfoedsretsproeven-readiness-check": 18,
+  "finland-kansalaisuuskoe-readiness-check": 18,
+  "norway-statsborgerproven-readiness-check": 18,
+  "sweden-medborgarskapsprov-readiness-check": 18,
 };
+
+function prodFaqCountForSlug(slug: string, englishFaqsLength: number): number {
+  return PROD_FAQ_COUNT[slug] ?? englishFaqsLength;
+}
 
 const FORBIDDEN_FAQ_PATTERNS = [
   /\bmock\b/i,
@@ -50,9 +67,9 @@ describe("civic localized FAQs", () => {
       expect(config).toBeTruthy();
       const uiFaqs = buildCivicMockExamFaqs(config!, locale);
       const englishFaqs = buildMockExamFaqs(config!);
-      const prodMin = PROD_MIN_FAQ_COUNT[slug] ?? englishFaqs.length;
+      const prodCount = prodFaqCountForSlug(slug, englishFaqs.length);
 
-      expect(uiFaqs.length).toBeGreaterThanOrEqual(prodMin);
+      expect(uiFaqs.length).toBe(prodCount);
       if (!isFrExamenCiviqueMockSlug(slug)) {
         expect(uiFaqs.length).toBeGreaterThanOrEqual(10);
       }
@@ -93,6 +110,10 @@ describe("civic localized FAQs", () => {
       if (slug === "leben-in-deutschland-readiness-check") {
         expect(howMany?.answer).toMatch(/17 richtig/);
         expect(howMany?.answer).toMatch(/15 für einige/);
+        expect(uiFaqs.some((f) => f.answer.includes("Antwortvorschau"))).toBe(true);
+      }
+      if (slug === "swiss-citizenship-readiness-check") {
+        expect(uiFaqs.some((f) => f.answer.includes("Antwortvorschau"))).toBe(true);
       }
       if (slug === "belgium-flanders-mo-readiness-check") {
         expect(howMany?.answer).toMatch(/300/);

@@ -71,7 +71,7 @@ const FR: CivicAboutBlockLabels = {
   headingWhoFor: "À qui s'adresse cet examen",
   headingHowToPrepare: "Comment se préparer",
   howToPrepareVerifyLead: (certifier) =>
-    `Vérifiez frais, éligibilité et inscription auprès de ${certifier} avant de réserver l'examen réel.`,
+    `Vérifiez frais, éligibilité et inscription auprès ${certifier} avant de réserver l'examen réel.`,
   labelBuiltFor: "Public visé :",
   labelTopicsOnTest: "Thèmes de ce test d'entraînement :",
   labelPlannedTopicsOnTest: "Thèmes prévus sur ce test :",
@@ -424,7 +424,7 @@ const SV: CivicAboutBlockLabels = {
   statReadinessTarget: (p) => `UniPrep2Go-mål: ${p} % med ämnesrapport`,
   statFullAnswerReview: "Fullständig svarsgenomgång efter inlämning",
   statNotifyWhenLaunch: "Meddela när frågebanken är klar",
-  headingAboutFreePractice: (label) => `Om detta gratis ${label}`,
+  headingAboutFreePractice: (label) => `Om denna gratis ${label}`,
   headingAboutPlannedPractice: (label) => `Om det planerade gratis ${label}`,
   deckWaitlistLink: (name) => `Väntelista för Anki-kortlek « ${name} »`,
   deckIncludedLink: (name) => `Exam Pass inkluderar Anki-kortlek « ${name} » — produktsida`,

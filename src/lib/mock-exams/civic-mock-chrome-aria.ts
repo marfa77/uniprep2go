@@ -43,7 +43,7 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicChromeAriaCopy>> = {
   it: {
     navProduct: "Prodotto",
     navLegalLinks: "Link legali, contatti e leggibili da macchina",
-    navSisterProducts: "Prodotti sorelle PixID",
+    navSisterProducts: "Altri prodotti PixID",
     officialResourcesAside: "Risorse ufficiali di certificazione",
   },
   pt: {
@@ -94,10 +94,49 @@ export function getCivicChromeAria(locale: MockRunnerUiLocale): CivicChromeAriaC
   return localeCopyOrEn(locale, TABLE, EN);
 }
 
-/** Czech trust line: genitive after «u». */
+/** Czech/PL trust line: genitive after «u»; ES/IT/FR contact phrases for verify/trust copy. */
 export function civicTrustLineCertifier(locale: MockRunnerUiLocale, certifier: string): string {
-  if (locale === "cs" && certifier === "Česká republika") {
+  const c = certifier.trim();
+  if (locale === "cs" && c === "Česká republika") {
     return "České republiky";
   }
+  if (locale === "pl" && c === "Rząd RP") {
+    return "Rządu RP";
+  }
   return certifier;
+}
+
+/** Fragment after French «auprès » (includes de/du/de la). */
+export function civicFrenchAupresPhrase(certifier: string): string {
+  const c = certifier.trim();
+  if (c === "Fédération Wallonie-Bruxelles") return `de la ${c}`;
+  if (c.startsWith("Confédération suisse")) return `de la ${c}`;
+  if (c.startsWith("Ministère")) return `du ${c}`;
+  return `de ${c}`;
+}
+
+/** Name after Spanish «con ». */
+export function civicSpanishConPhrase(certifier: string): string {
+  const c = certifier.trim();
+  if (c === "Instituto Cervantes") return `el ${c}`;
+  return c;
+}
+
+/** Name after Italian «con ». */
+export function civicItalianConPhrase(certifier: string): string {
+  const c = certifier.trim();
+  if (c.startsWith("Confederazione svizzera")) return `la ${c}`;
+  return c;
+}
+
+/** Verify / trust copy: certifier formatted for locale contact templates. */
+export function civicVerifyContactCertifier(
+  locale: MockRunnerUiLocale,
+  certifier: string,
+): string {
+  const c = certifier.trim();
+  if (locale === "fr") return civicFrenchAupresPhrase(c);
+  if (locale === "es") return civicSpanishConPhrase(c);
+  if (locale === "it") return civicItalianConPhrase(c);
+  return civicTrustLineCertifier(locale, c);
 }

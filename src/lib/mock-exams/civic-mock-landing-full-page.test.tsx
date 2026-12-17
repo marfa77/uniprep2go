@@ -254,6 +254,15 @@ const ENGLISH_LEAKS = [
   "Oofficiell",
   "Live ·",
   "36 tellende",
+  "polskiego obywatelstwa pod adresem",
+  "u Rząd RP",
+  "Prodotti sorelle PixID",
+  "auprès de Fédération Wallonie-Bruxelles",
+  "auprès de Confédération suisse",
+  "auprès de Ministère",
+  "con Instituto Cervantes",
+  "con Confederazione svizzera",
+  "Om detta gratis övning",
 ] as const;
 
 async function renderFullCivicLandingHtml(slug: string): Promise<string> {
