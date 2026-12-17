@@ -7,6 +7,7 @@ export const NB: MockLandingCopy = {
   readinessTargetLabel: "Beredskapsmål",
   timedLearnSubtitle: "Uten tidsbegrensning · umiddelbar tilbakemelding",
   practiceModeAria: "Øvingsmodus",
+  startPanelAria: "Start av tidsbegrenset øvelsesprøve",
   examModeTitle: "Eksamensmodus",
   examModeSubtitle: "Timet test, tilbakemelding etter innsending",
   learnModeTitle: "Læremodus",

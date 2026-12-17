@@ -7,6 +7,7 @@ export const DA: MockLandingCopy = {
   readinessTargetLabel: "Beredskabsmål",
   timedLearnSubtitle: "Uden tidslimit · øjeblikkelig feedback",
   practiceModeAria: "Øvetilstand",
+  startPanelAria: "Start af tidsbegrænset øvelsesprøve",
   examModeTitle: "Eksamentilstand",
   examModeSubtitle: "Timet test, feedback efter indsendelse",
   learnModeTitle: "Læretilstand",

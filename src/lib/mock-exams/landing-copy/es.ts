@@ -7,6 +7,7 @@ export const ES: MockLandingCopy = {
   readinessTargetLabel: "Objetivo de preparación",
   timedLearnSubtitle: "Sin cronómetro · feedback al instante",
   practiceModeAria: "Modo práctica",
+  startPanelAria: "Inicio del simulacro cronometrado",
   examModeTitle: "Modo examen",
   examModeSubtitle: "Diagnóstico cronometrado, correcciones al enviar",
   learnModeTitle: "Modo aprendizaje",

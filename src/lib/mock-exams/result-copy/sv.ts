@@ -70,6 +70,8 @@ export const SV: MockResultCopy = {
   samplePhraseFull: "den här simulatorn",
   resultEyebrowFree: "Resultat av gratis diagnostik",
   resultEyebrowFull: "Simulatorresultat",
+  resultSectionAria: "Ditt resultat och nästa steg",
+  scoringAttempt: "Rättar ditt försök…",
   bankCarouselLead:
     "Öva svaga ämnen i frågebanken och lås upp obegränsade simulatorer och kortleken med Exam Pass.",
   continueBank: "Fortsätt i frågebanken",

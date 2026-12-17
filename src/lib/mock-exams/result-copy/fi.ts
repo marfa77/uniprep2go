@@ -70,6 +70,8 @@ export const FI: MockResultCopy = {
   samplePhraseFull: "tässä simulaattorissa",
   resultEyebrowFree: "Ilmaisen diagnostiikan tulos",
   resultEyebrowFull: "Simulaattorin tulos",
+  resultSectionAria: "Tuloksesi ja seuraava askel",
+  scoringAttempt: "Arvioidaan yritystäsi…",
   bankCarouselLead:
     "Harjoittele heikkoja aiheita kysymyspankissa ja avaa rajattomat simulaattorit ja pakka Exam Passilla.",
   continueBank: "Jatka kysymyspankkia",

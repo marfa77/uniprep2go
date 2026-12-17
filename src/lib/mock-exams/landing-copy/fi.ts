@@ -7,6 +7,7 @@ export const FI: MockLandingCopy = {
   readinessTargetLabel: "Valmiustavoite",
   timedLearnSubtitle: "Ei aikarajaa · välitön palaute",
   practiceModeAria: "Harjoittelutila",
+  startPanelAria: "Ajastetun harjoituskokeen aloitus",
   examModeTitle: "Koetila",
   examModeSubtitle: "Aikatesti, palaute lähetyksen jälkeen",
   learnModeTitle: "Oppimistila",

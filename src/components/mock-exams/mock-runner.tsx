@@ -68,9 +68,12 @@ function learnOptionClass(tone: ReturnType<typeof learnOptionFeedback>, selected
   }
 }
 
-function learnOptionPrefix(tone: ReturnType<typeof learnOptionFeedback>) {
-  if (tone === "correct") return "Correct · ";
-  if (tone === "incorrect") return "Your answer · ";
+function learnOptionPrefix(
+  tone: ReturnType<typeof learnOptionFeedback>,
+  copy: ReturnType<typeof getMockRunnerCopy>,
+) {
+  if (tone === "correct") return `${copy.correct} · `;
+  if (tone === "incorrect") return copy.learnYourAnswerPrefix;
   return "";
 }
 
@@ -425,7 +428,8 @@ export function MockRunner({
                   revealed: currentRevealed && Boolean(reveal?.correctOptionId),
                 })
               : "neutral";
-            const prefix = isLearn && currentRevealed ? learnOptionPrefix(tone) : "";
+            const prefix =
+              isLearn && currentRevealed ? learnOptionPrefix(tone, runnerCopy) : "";
 
             return (
               <button

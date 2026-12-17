@@ -27,6 +27,7 @@ export const DA: MockRunnerCopy = {
   continueExam: "Fortsæt eksamen",
   correct: "Korrekt",
   incorrect: "Forkert",
+  learnYourAnswerPrefix: "Dit svar · ",
   correctAnswer: "Korrekt svar:",
   whyCorrect: "Hvorfor det er korrekt",
   whyWrong: "Hvorfor dit svar var forkert",

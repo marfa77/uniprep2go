@@ -66,6 +66,8 @@ export const EN: MockResultCopy = {
   samplePhraseFull: "this mock",
   resultEyebrowFree: "Free diagnostic result",
   resultEyebrowFull: "Mock result",
+  resultSectionAria: "Your result and next step",
+  scoringAttempt: "Scoring your attempt…",
   bankCarouselLead:
     "Flip weak topics in the question bank, then unlock unlimited mocks and the deck with Exam Pass.",
   continueBank: "Continue the question bank",

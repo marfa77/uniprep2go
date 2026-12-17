@@ -49,6 +49,9 @@ export type MockResultCopy = {
   samplePhraseFull: string;
   resultEyebrowFree: string;
   resultEyebrowFull: string;
+  /** Results upsell section aria (`mock-result-upsell`). */
+  resultSectionAria: string;
+  scoringAttempt: string;
   bankCarouselLead: string;
   continueBank: string;
   previewBank: string;

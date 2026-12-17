@@ -22,6 +22,8 @@ export type MockRunnerCopy = {
   continueExam: string;
   correct: string;
   incorrect: string;
+  /** Learn mode option prefix when the learner picked a wrong answer (includes trailing middle dot). */
+  learnYourAnswerPrefix: string;
   correctAnswer: string;
   whyCorrect: string;
   whyWrong: string;

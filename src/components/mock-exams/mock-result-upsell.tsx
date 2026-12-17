@@ -134,7 +134,7 @@ export function MockResultUpsell({
 
   return (
     <section
-      aria-label="Your result and next step"
+      aria-label={resultCopy.resultSectionAria}
       className={`rounded-2xl border p-5 sm:rounded-3xl sm:p-8 ${toneStyles[upsell.tone]}`}
     >
       <p className={`font-mono text-xs uppercase tracking-[0.24em] ${toneEyebrow[upsell.tone]}`}>

@@ -200,6 +200,7 @@ export function MockPassPaywall({
           onRedeemed={onRedeemed}
           placement={placement}
           summaryClassName="text-xs font-medium text-[#5f5749]"
+          uiLocale={civicPageLocale ?? undefined}
           useStripeCheckout={useStripeCheckout}
         />
 

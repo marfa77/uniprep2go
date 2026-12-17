@@ -5,6 +5,8 @@ export type MockLandingCopy = {
   readinessTargetLabel: string;
   timedLearnSubtitle: string;
   practiceModeAria: string;
+  /** Start panel on mock landing (`#start-mock` inner section). */
+  startPanelAria: string;
   examModeTitle: string;
   examModeSubtitle: string;
   learnModeTitle: string;
