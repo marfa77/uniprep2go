@@ -43,9 +43,15 @@ export function MockExamWhatIsSection({
     ? resolveCivicOfficialResources(config, civicLocale)
     : getMockOfficialResources(config);
   const whatIsHeading = seoOverrides?.whatIsHeading ?? copy.whatIsHeading;
-  const whatIsExam = seoOverrides?.whatIsExam ?? copy.whatIsExam;
-  const officialFormat = seoOverrides?.officialFormat ?? copy.officialFormat;
-  const administeredBy = seoOverrides?.administeredBy ?? copy.administeredBy;
+  const whatIsExam = civicLocale
+    ? seoOverrides?.whatIsExam
+    : seoOverrides?.whatIsExam ?? copy.whatIsExam;
+  const officialFormat = civicLocale
+    ? seoOverrides?.officialFormat
+    : seoOverrides?.officialFormat ?? copy.officialFormat;
+  const administeredBy = civicLocale
+    ? seoOverrides?.administeredBy
+    : seoOverrides?.administeredBy ?? copy.administeredBy;
 
   return (
     <section className="mt-10" id="what-is-exam">
@@ -143,7 +149,12 @@ export function MockExamHowToPrepareSection({
   const official = civicLocale
     ? resolveCivicOfficialResources(config, civicLocale)
     : getMockOfficialResources(config);
-  const howToPrepare = seoOverrides?.howToPrepare ?? copy.howToPrepare;
+  const howToPrepare = civicLocale
+    ? seoOverrides?.howToPrepare
+    : seoOverrides?.howToPrepare ?? copy.howToPrepare;
+  if (civicLocale && !howToPrepare?.trim()) {
+    return null;
+  }
   const verifyCertifier = civicDisplayExamBody(
     config.slug,
     seoOverrides?.verifyCertifier ?? official.certifier,
@@ -238,9 +249,9 @@ export function MockExamAboutSection({
   const passPercent = config.passRule.passPercent;
 
   const introText =
-    aboutLabels && (seoOverrides?.mockAboutIntro ?? seoOverrides?.whatIsExam)
-      ? (seoOverrides?.mockAboutIntro ?? copy.intro)
-      : copy.intro;
+    chromeLocale && chromeLocale !== "en"
+      ? seoOverrides?.mockAboutIntro
+      : seoOverrides?.mockAboutIntro ?? copy.intro;
 
   return (
     <div className="space-y-4 text-sm leading-7 text-[#4f493e]">

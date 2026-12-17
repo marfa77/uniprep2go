@@ -366,7 +366,7 @@ const FI: CivicAboutBlockLabels = {
   leadOfficialFacts:
     "Rakenne ja aihepainot kannattaa varmistaa sertifioijalta ennen koepäivää.",
   howToPrepareLive: (certifier, practiceLabel) =>
-    `Aloita ilmaisella aikarajatulla testillä ja näe heikot aiheet: ${practiceLabel}. Tarkista ${certifier}n julkaistu ohjelma viralliselta sivulta ja harjoittele linkityllä Anki-paketilla.`,
+    `Aloita ilmaisella aikarajatulla testillä ja näe heikot aiheet: ${practiceLabel}. Tarkista ${certifier}n julkaistu ohjelma viralliselta sivulta ja harjoittele linkitetyllä Anki-paketilla.`,
   deckDownloadNote:
     "Jos mukana on Anki-paketti, sama Exam Pass toimittaa .apkg-latauksen.",
 };

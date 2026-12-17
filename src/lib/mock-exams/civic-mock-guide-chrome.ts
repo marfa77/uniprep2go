@@ -11,6 +11,10 @@ export type CivicGuideChromeCopy = {
   blogLead: string;
   blogFallback: string;
   officialFactsNote: string;
+  formatTableHeading: (examLabel: string) => string;
+  formatTableDetail: string;
+  formatTableOfficial: string;
+  formatTableMock: string;
 };
 
 const EN: CivicGuideChromeCopy = {
@@ -22,6 +26,10 @@ const EN: CivicGuideChromeCopy = {
   blogLead: "Deeper angle:",
   blogFallback: "Read the guide",
   officialFactsNote: "Official format facts stay on this page.",
+  formatTableHeading: (examLabel) => `Official ${examLabel} vs this diagnostic`,
+  formatTableDetail: "Detail",
+  formatTableOfficial: "Official exam",
+  formatTableMock: "UniPrep2Go mock",
 };
 
 const FR: CivicGuideChromeCopy = {
@@ -33,6 +41,10 @@ const FR: CivicGuideChromeCopy = {
   blogLead: "Pour aller plus loin :",
   blogFallback: "Lire le guide",
   officialFactsNote: "Le format officiel reste documenté sur cette page.",
+  formatTableHeading: (examLabel) => `Examen officiel ${examLabel} vs ce diagnostic`,
+  formatTableDetail: "Détail",
+  formatTableOfficial: "Examen officiel",
+  formatTableMock: "Mock UniPrep2Go",
 };
 
 const ES: CivicGuideChromeCopy = {
@@ -44,6 +56,10 @@ const ES: CivicGuideChromeCopy = {
   blogLead: "Más contexto:",
   blogFallback: "Leer la guía",
   officialFactsNote: "Los datos del formato oficial siguen en esta página.",
+  formatTableHeading: (examLabel) => `Examen oficial ${examLabel} frente a este simulacro`,
+  formatTableDetail: "Detalle",
+  formatTableOfficial: "Examen oficial",
+  formatTableMock: "Simulacro UniPrep2Go",
 };
 
 const DE: CivicGuideChromeCopy = {
@@ -55,6 +71,10 @@ const DE: CivicGuideChromeCopy = {
   blogLead: "Vertiefung:",
   blogFallback: "Zum Ratgeber",
   officialFactsNote: "Offizielle Formatangaben stehen auf dieser Seite.",
+  formatTableHeading: (examLabel) => `Offizieller ${examLabel} vs. diese Übung`,
+  formatTableDetail: "Merkmal",
+  formatTableOfficial: "Offizielle Prüfung",
+  formatTableMock: "UniPrep2Go-Übung",
 };
 
 const NL: CivicGuideChromeCopy = {
@@ -66,6 +86,10 @@ const NL: CivicGuideChromeCopy = {
   blogLead: "Meer achtergrond:",
   blogFallback: "Lees de gids",
   officialFactsNote: "Officiële formatfeiten blijven op deze pagina.",
+  formatTableHeading: (examLabel) => `Officieel ${examLabel} vs. deze oefentest`,
+  formatTableDetail: "Detail",
+  formatTableOfficial: "Officieel examen",
+  formatTableMock: "UniPrep2Go-oefentest",
 };
 
 const IT: CivicGuideChromeCopy = {
@@ -77,6 +101,10 @@ const IT: CivicGuideChromeCopy = {
   blogLead: "Approfondimento:",
   blogFallback: "Leggi la guida",
   officialFactsNote: "I fatti sul formato ufficiale restano su questa pagina.",
+  formatTableHeading: (examLabel) => `Esame ufficiale ${examLabel} vs. questa simulazione`,
+  formatTableDetail: "Dettaglio",
+  formatTableOfficial: "Esame ufficiale",
+  formatTableMock: "Simulazione UniPrep2Go",
 };
 
 const PT: CivicGuideChromeCopy = {
@@ -88,6 +116,10 @@ const PT: CivicGuideChromeCopy = {
   blogLead: "Mais contexto:",
   blogFallback: "Ler o guia",
   officialFactsNote: "Os factos oficiais do formato ficam nesta página.",
+  formatTableHeading: (examLabel) => `Exame oficial ${examLabel} vs. este simulacro`,
+  formatTableDetail: "Detalhe",
+  formatTableOfficial: "Exame oficial",
+  formatTableMock: "Simulacro UniPrep2Go",
 };
 
 const CS: CivicGuideChromeCopy = {
@@ -99,6 +131,10 @@ const CS: CivicGuideChromeCopy = {
   blogLead: "Hlouběji:",
   blogFallback: "Přečíst průvodce",
   officialFactsNote: "Oficiální formát zůstává na této stránce.",
+  formatTableHeading: (examLabel) => `Oficiální ${examLabel} vs. tento test`,
+  formatTableDetail: "Položka",
+  formatTableOfficial: "Oficiální zkouška",
+  formatTableMock: "UniPrep2Go test",
 };
 
 const PL: CivicGuideChromeCopy = {
@@ -110,6 +146,10 @@ const PL: CivicGuideChromeCopy = {
   blogLead: "Więcej kontekstu:",
   blogFallback: "Czytaj przewodnik",
   officialFactsNote: "Fakty o formacie oficjalnym są na tej stronie.",
+  formatTableHeading: (examLabel) => `Oficjalny ${examLabel} vs. ten test`,
+  formatTableDetail: "Szczegół",
+  formatTableOfficial: "Egzamin urzędowy",
+  formatTableMock: "Test UniPrep2Go",
 };
 
 const DA: CivicGuideChromeCopy = {
@@ -121,6 +161,10 @@ const DA: CivicGuideChromeCopy = {
   blogLead: "Mere baggrund:",
   blogFallback: "Læs guiden",
   officialFactsNote: "Officielle formatoplysninger står på denne side.",
+  formatTableHeading: (examLabel) => `Officiel ${examLabel} vs. denne test`,
+  formatTableDetail: "Detalje",
+  formatTableOfficial: "Officiel prøve",
+  formatTableMock: "UniPrep2Go-test",
 };
 
 const FI: CivicGuideChromeCopy = {
@@ -132,6 +176,10 @@ const FI: CivicGuideChromeCopy = {
   blogLead: "Lisää taustaa:",
   blogFallback: "Lue opas",
   officialFactsNote: "Viralliset formaattitiedot ovat tällä sivulla.",
+  formatTableHeading: (examLabel) => `Virallinen ${examLabel} vs. tämä harjoitus`,
+  formatTableDetail: "Kohta",
+  formatTableOfficial: "Virallinen koe",
+  formatTableMock: "UniPrep2Go-harjoitus",
 };
 
 const NB: CivicGuideChromeCopy = {
@@ -143,6 +191,10 @@ const NB: CivicGuideChromeCopy = {
   blogLead: "Mer bakgrunn:",
   blogFallback: "Les guiden",
   officialFactsNote: "Offisielle formatfakta står på denne siden.",
+  formatTableHeading: (examLabel) => `Offisiell ${examLabel} vs. denne testen`,
+  formatTableDetail: "Detalj",
+  formatTableOfficial: "Offisiell prøve",
+  formatTableMock: "UniPrep2Go-test",
 };
 
 const SV: CivicGuideChromeCopy = {
@@ -154,6 +206,10 @@ const SV: CivicGuideChromeCopy = {
   blogLead: "Mer bakgrund:",
   blogFallback: "Läs guiden",
   officialFactsNote: "Officiella formatfakta finns på den här sidan.",
+  formatTableHeading: (examLabel) => `Officiellt ${examLabel} vs. detta prov`,
+  formatTableDetail: "Detalj",
+  formatTableOfficial: "Officiellt prov",
+  formatTableMock: "UniPrep2Go-prov",
 };
 
 const TABLE: Partial<Record<MockRunnerUiLocale, CivicGuideChromeCopy>> = {

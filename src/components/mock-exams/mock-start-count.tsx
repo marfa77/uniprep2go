@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { civicMockStartCountLines } from "@/lib/mock-exams/civic-mock-start-count-copy";
 import { mockStartCountCopy } from "@/lib/mock-exams/mock-start-count";
 
 export function MockStartCountNote({ slug }: { slug: string }) {
@@ -25,6 +26,15 @@ export function MockStartCountNote({ slug }: { slug: string }) {
 
   if (count == null) {
     return null;
+  }
+
+  const civic = civicMockStartCountLines(slug, count);
+  if (civic) {
+    return (
+      <p className="mt-4 text-sm leading-6 text-[#5f5749]" id="mock-start-count">
+        {civic.main}. {civic.footnote}
+      </p>
+    );
   }
 
   return (

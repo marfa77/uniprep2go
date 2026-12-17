@@ -71,6 +71,10 @@ import {
   buildMockAiDescription,
 } from "@/lib/exam-llm-layer";
 import { buildMockExamVersionModel } from "@/lib/deck-exam-version";
+import {
+  getCivicDeckExamVersionChrome,
+  localizeCivicMockExamVersionModel,
+} from "@/lib/mock-exams/civic-deck-exam-version-locale";
 import { getExamFactsProfileForDeck } from "@/lib/exam-facts";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { getMockAccessState } from "@/lib/mock-exams/access";
@@ -343,6 +347,9 @@ export default async function MockExamPage({
   const showSampleQuestions = sampleQuestions.length > 0;
   const linkedDeckCatalog = getCatalogDeckBySlug(config.linkedDeckSlug);
   const examFactsProfile = getExamFactsProfileForDeck(config.linkedDeckSlug);
+  const official = civicPageLocale
+    ? resolveCivicOfficialResources(config, civicPageLocale)
+    : getMockOfficialResources(config);
   const civicLocalizedExamFactsProfile =
     examFactsProfile && civicPageLocale
       ? localizeCivicExamFactsProfile(
@@ -352,10 +359,25 @@ export default async function MockExamPage({
           config,
         )
       : examFactsProfile;
-  const mockExamVersion = buildMockExamVersionModel(config, examFactsProfile);
-  const official = civicPageLocale
-    ? resolveCivicOfficialResources(config, civicPageLocale)
-    : getMockOfficialResources(config);
+  const mockExamVersionBase = buildMockExamVersionModel(config, examFactsProfile);
+  const mockExamVersion =
+    mockExamVersionBase && civicPageLocale && civicPageLocale !== "en"
+      ? localizeCivicMockExamVersionModel(
+          config.slug,
+          civicPageLocale,
+          mockExamVersionBase,
+          config,
+          {
+            sourceLabel:
+              official.sources.find((s) => s.url === mockExamVersionBase.sourceUrl)
+                ?.label ?? official.sources[0]?.label,
+          },
+        )
+      : mockExamVersionBase;
+  const civicDeckExamVersionChrome =
+    civicPageLocale && civicPageLocale !== "en"
+      ? getCivicDeckExamVersionChrome(civicPageLocale)
+      : undefined;
   const pricedLinkedDeck = await getPricedDeckBySlug(config.linkedDeckSlug);
   const linkedDeck = toPublicLinkedDeckRef(linkedDeckCatalog);
   const linkedDeckForFacts = deepScrubBuyerPayload(
@@ -427,7 +449,10 @@ export default async function MockExamPage({
     (seoCopy.whatIsExam.length > 280
       ? `${seoCopy.whatIsExam.slice(0, 280).replace(/\s+\S*$/, "")}…`
       : seoCopy.whatIsExam);
-  const citizenshipGuide = getCitizenshipGuideContent(config.slug);
+  const citizenshipGuide = getCitizenshipGuideContent(
+    config.slug,
+    civicPageLocale ?? undefined,
+  );
   const practiceOptionsCompared = getPracticeOptionsCompared(config.slug, civicPageLocale);
   const practiceOptionsChrome = getPracticeOptionsComparedChrome(civicPageLocale);
   const editorialBundle = getMockEditorialBundle(config.slug);
@@ -638,7 +663,10 @@ export default async function MockExamPage({
                 variant="top"
               />
             )}
-            <MockCitizenshipGuideFormatTable guide={citizenshipGuide} />
+            <MockCitizenshipGuideFormatTable
+              guide={citizenshipGuide}
+              guideChrome={civicGuideChrome ?? undefined}
+            />
           </>
         ) : null}
 
@@ -791,7 +819,9 @@ export default async function MockExamPage({
 
         <MockExamSnapshot config={clientConfig} enrichment={civicEnrichment ?? undefined} />
         <MockMissCohortPanel config={clientConfig} cohort={missCohort} />
-        {mockExamVersion ? <DeckExamVersionBlock model={mockExamVersion} /> : null}
+        {mockExamVersion ? (
+          <DeckExamVersionBlock chrome={civicDeckExamVersionChrome} model={mockExamVersion} />
+        ) : null}
 
         <LlmFactsStrip
           config={clientConfig}

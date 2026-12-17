@@ -11,6 +11,19 @@ import {
 import { DeckExamFactsSection } from "@/components/decks/deck-exam-facts-section";
 import { PracticeOptionsComparedSection } from "@/components/mock-exams/practice-options-compared";
 import { CookieConsentBanner } from "@/components/cookie-consent-banner";
+import { DeckExamVersionBlock } from "@/components/decks/deck-exam-version-block";
+import {
+  MockCitizenshipGuideFailTraps,
+  MockCitizenshipGuideFormatTable,
+  MockCitizenshipGuideLanguageNote,
+} from "@/components/mock-exams/mock-citizenship-guide";
+import { buildMockExamVersionModel } from "@/lib/deck-exam-version";
+import {
+  getCivicDeckExamVersionChrome,
+  localizeCivicMockExamVersionModel,
+} from "@/lib/mock-exams/civic-deck-exam-version-locale";
+import { getCitizenshipGuideContent } from "@/lib/mock-exams/citizenship-guide-content";
+import { getCivicGuideChrome } from "@/lib/mock-exams/civic-mock-guide-chrome";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { getMockAccessState } from "@/lib/mock-exams/access";
 import { getQuestionBank } from "@/lib/mock-exams/question-bank";
@@ -143,6 +156,24 @@ const ENGLISH_LEAKS = [
   "Federal Office",
   "State Secretariat",
   "Citizenship resources",
+  "Exam version",
+  "Last reviewed",
+  "What this covers",
+  "Does not replace",
+  "what this product is",
+  "topics on the live form",
+  "MO course / test themes",
+  "Civics pool theme",
+  "exam items / 6h",
+  "naturalization / Einbürgerung",
+  "Swiss migration",
+  "Acquiring Luxembourgish",
+  "PDF index",
+  "14 Mar ",
+  "people have started",
+  "What people miss",
+  "vs this diagnostic",
+  "Common mistakes before",
 ] as const;
 
 function renderFullCivicLandingHtml(slug: string): string {
@@ -185,6 +216,19 @@ function renderFullCivicLandingHtml(slug: string): string {
     explainer,
     aboutLabels,
   );
+  const examVersionBase = buildMockExamVersionModel(config, examFactsProfile);
+  const examVersionModel =
+    examVersionBase && locale !== "en"
+      ? localizeCivicMockExamVersionModel(slug, locale, examVersionBase, config, {
+          sourceLabel:
+            official.sources.find((s) => s.url === examVersionBase.sourceUrl)?.label ??
+            official.sources[0]?.label,
+        })
+      : examVersionBase;
+  const deckExamVersionChrome =
+    locale !== "en" ? getCivicDeckExamVersionChrome(locale) : undefined;
+  const citizenshipGuide = getCitizenshipGuideContent(slug, locale);
+  const guideChrome = getCivicGuideChrome(locale);
   const answerBlock = enrichment.landingAnswerBlock(
     practiceLabel,
     25,
@@ -258,6 +302,19 @@ function renderFullCivicLandingHtml(slug: string): string {
           chrome={practiceOptionsChrome}
           table={practiceOptionsCompared}
         />
+      ) : null}
+      {citizenshipGuide ? (
+        <>
+          <MockCitizenshipGuideFormatTable
+            guide={citizenshipGuide}
+            guideChrome={guideChrome}
+          />
+          <MockCitizenshipGuideLanguageNote guide={citizenshipGuide} />
+          <MockCitizenshipGuideFailTraps guide={citizenshipGuide} />
+        </>
+      ) : null}
+      {examVersionModel ? (
+        <DeckExamVersionBlock chrome={deckExamVersionChrome} model={examVersionModel} />
       ) : null}
       <MockRelatedExamsSection config={clientConfig} enrichment={enrichment} />
       <SiteFooter chromeLocale={locale} />
