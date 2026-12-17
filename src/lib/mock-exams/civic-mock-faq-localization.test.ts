@@ -77,6 +77,7 @@ describe("civic localized FAQs", () => {
       if (locale !== "nl") {
         expect(blob, `Dutch simulatie on non-NL ${slug}`).not.toMatch(/\bsimulatie\b/i);
       }
+      expect(blob, `English items/Items on ${slug}`).not.toMatch(/\bitems?\b/i);
 
       if (!isFrExamenCiviqueMockSlug(slug)) {
         expect(explainer?.disclaimer.length).toBeGreaterThan(20);
@@ -95,6 +96,15 @@ describe("civic localized FAQs", () => {
       }
       if (slug === "belgium-flanders-mo-readiness-check") {
         expect(howMany?.answer).toMatch(/300/);
+      }
+      if (slug === "belgium-wallonie-citoyennete-readiness-check") {
+        expect(howMany?.answer).toMatch(/1er janvier 2025/);
+        expect(howMany?.answer).toMatch(/60 heures/);
+        expect(howMany?.answer).toMatch(/400 heures/);
+        expect(howMany?.answer).toMatch(/18 mois/);
+      }
+      if (slug === "ccse-espana-readiness-check") {
+        expect(howMany?.answer).toMatch(/40\s*%.*cultura/i);
       }
     },
   );
