@@ -16,7 +16,8 @@ import { shouldIndexMockExam } from "@/lib/seo";
 import { getMockOfficialResources, type MockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
 import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
-import { civicRelatedExamLinkLabel } from "@/lib/mock-exams/civic-mock-landing-surface";
+import { civicRelatedLinkLabelForViewer } from "@/lib/mock-exams/civic-related-link-labels";
+import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import { civicDisplayExamBody } from "@/lib/mock-exams/civic-mock-display-labels";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 
@@ -207,7 +208,7 @@ export function MockRelatedExamsSection({
           .slice(0, 6)
           .map((mock) => ({
             href: `/mock-exams/${mock.slug}`,
-            anchor: civicRelatedExamLinkLabel(mock.slug) ?? mock.shortTitle,
+            anchor: mock.shortTitle,
           }))
       : [];
 
@@ -228,6 +229,7 @@ export function MockRelatedExamsSection({
 
   const hubLink = getFamilyHubLinkForMock(config.slug);
   const vertical = getVerticalDefinition(config.verticalId);
+  const viewerLocale = enrichment ? civicMockPageUiLocale(config.slug) : null;
 
   return (
     <section className="mt-12" id="related-exams">
@@ -251,10 +253,9 @@ export function MockRelatedExamsSection({
               href={link.href}
             >
               <span className="font-medium text-[#18140f]">
-                {(() => {
-                  const slug = link.href.replace(/^\/mock-exams\//, "");
-                  return civicRelatedExamLinkLabel(slug) ?? link.anchor;
-                })()}
+                {viewerLocale && viewerLocale !== "en"
+                  ? civicRelatedLinkLabelForViewer(viewerLocale, link.href, link.anchor)
+                  : link.anchor}
               </span>
               {link.relation ? (
                 <span className="mt-1 block text-sm text-[#5f5749]">{link.relation}</span>

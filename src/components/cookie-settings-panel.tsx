@@ -7,7 +7,7 @@ import { useAnalyticsConsentState } from "@/lib/use-analytics-consent-state";
 import { writeCookieConsent } from "@/lib/cookie-consent";
 import { btnPrimarySm, btnSecondarySm } from "@/lib/ui-button-classes";
 
-export function CookieSettingsFooterLink() {
+export function CookieSettingsFooterLink({ label }: { label?: string } = {}) {
   const [open, setOpen] = useState(false);
   const { storedConsent, analyticsGranted } = useAnalyticsConsentState();
 
@@ -31,7 +31,7 @@ export function CookieSettingsFooterLink() {
         className="text-left hover:text-ink focus:outline-none focus:ring-2 focus:ring-[#1f3a5f]"
         onClick={() => setOpen(true)}
       >
-        Do not track / Cookie settings
+        {label ?? "Do not track / Cookie settings"}
       </button>
       {open ? (
         <div

@@ -17,6 +17,8 @@ type MockSampleQuestionsSectionProps = {
   workedCount?: number;
   /** Pin explicit question IDs (landing coherence). */
   pinnedQuestionIds?: readonly string[];
+  /** Localized « sample N » labels (1-based index). */
+  sampleCardLabel?: (index: number) => string;
 };
 
 const TEMPLATE_RE =
@@ -87,6 +89,7 @@ export function MockSampleQuestionsSection({
   heading,
   workedCount = 0,
   pinnedQuestionIds,
+  sampleCardLabel,
 }: MockSampleQuestionsSectionProps) {
   const samples = pickMockSampleQuestions(
     questions,
@@ -114,7 +117,7 @@ export function MockSampleQuestionsSection({
             className="border-t border-[#18140f]/10 pt-6 first:border-t-0 first:pt-0"
           >
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
-              Sample {index + 1}
+              {sampleCardLabel ? sampleCardLabel(index + 1) : `Sample ${index + 1}`}
             </p>
             <p className="mt-2 text-base font-medium leading-7 text-[#18140f]">{question.prompt}</p>
             {question.formula && formulaBelongsOnFront(question) ? (

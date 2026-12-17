@@ -49,7 +49,7 @@ import {
   resolveFreeQuestionCount,
 } from "@/lib/mock-exams/free-diagnostic";
 import { scrubExamPassBuyerSurface } from "@/lib/public-buy-surfaces";
-import { examPassAnswerBlockTail } from "@/lib/mock-exams/exam-pass-buyer";
+import { civicLocalizedAboutExamName } from "@/lib/mock-exams/civic-localized-about-exam-name";
 import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
 import { SiteHeader } from "@/components/site-header";
 import { getCatalogDeckBySlug } from "@/lib/decks";
@@ -411,7 +411,7 @@ export default async function MockExamPage({
         practiceLabel,
         resolveFreeQuestionCount(config),
         freeDiagnosticMinutes(config),
-        examPassAnswerBlockTail(config),
+        civicEnrichment.examPassAnswerBlockTail(config.questionCount, config.durationMinutes),
       ),
     );
   }
@@ -572,6 +572,7 @@ export default async function MockExamPage({
           compact
           certifier={official.certifier}
           verifyAtUrl={official.verifyAtUrl}
+          verifyLinkLabel={civicEnrichment?.verifyOfficialSiteLabel}
           compactBody={
             isFrExamenCiviqueMockSlug(config.slug)
               ? FR_EXAMEN_CIVIQUE_TRUST_STRIP
@@ -707,12 +708,17 @@ export default async function MockExamPage({
             heading={
               isFrExamenCiviqueMockSlug(config.slug)
                 ? FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_HEADING
-                : config.slug === "cfa-level-1-readiness-check"
-                ? "CFA Level 1 practice test questions"
-                : config.slug === "cfa-level-2-readiness-check"
-                  ? "CFA Level 2 practice exam questions"
-                  : undefined
+                : civicEnrichment
+                  ? civicEnrichment.sampleSectionHeading(
+                      civicExplainer?.practiceTestLabel ?? config.shortTitle,
+                    )
+                  : config.slug === "cfa-level-1-readiness-check"
+                    ? "CFA Level 1 practice test questions"
+                    : config.slug === "cfa-level-2-readiness-check"
+                      ? "CFA Level 2 practice exam questions"
+                      : undefined
             }
+            sampleCardLabel={civicEnrichment?.sampleCardLabel}
             lead={
               isFrExamenCiviqueMockSlug(config.slug)
                 ? FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_LEAD
@@ -785,7 +791,9 @@ export default async function MockExamPage({
           id="about-exam"
           summary={
             civicEnrichment?.aboutExamSummary(
-              examFactsProfile?.exam_facts.exam_name ?? config.shortTitle,
+              civicLocalizedAboutExamName(config.slug) ??
+                examFactsProfile?.exam_facts.exam_name ??
+                config.shortTitle,
             ) ?? `About the ${examFactsProfile?.exam_facts.exam_name ?? config.shortTitle} exam`
           }
         >
@@ -837,12 +845,9 @@ export default async function MockExamPage({
         </CollapsibleDetails>
 
         <MockRelatedExamsSection config={clientConfig} enrichment={civicEnrichment ?? undefined} />
-        <RelatedExamGuidesSection
-          browseAllLabel={civicEnrichment?.relatedGuidesBrowseAll}
-          heading={civicEnrichment?.relatedGuidesHeading ?? "Guides for this exam"}
-          lead={civicEnrichment?.relatedGuidesLead}
-          mockSlug={config.slug}
-        />
+        {civicEnrichment ? null : (
+          <RelatedExamGuidesSection mockSlug={config.slug} />
+        )}
 
         {citizenshipGuide ? (
           <MockCitizenshipGuideCtaBar

@@ -48,7 +48,13 @@ function renderCivicLandingChromeHtml(slug: string): string {
 
   return renderToStaticMarkup(
     <div>
-      <OfficialSourceTrustStrip compact compactBody={trustBody} certifier={official.certifier} />
+      <OfficialSourceTrustStrip
+        compact
+        compactBody={trustBody}
+        certifier={official.certifier}
+        verifyAtUrl="https://example.gov"
+        verifyLinkLabel={enrichment.verifyOfficialSiteLabel}
+      />
       {explainer?.disclaimer ? <p data-testid="disclaimer">{explainer.disclaimer}</p> : null}
       <p data-testid="sample-lead">{enrichment.sampleSectionLead(practiceLabel)}</p>
       <p data-testid="about-summary">{enrichment.aboutExamSummary(examName)}</p>

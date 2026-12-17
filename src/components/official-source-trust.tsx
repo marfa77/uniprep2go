@@ -5,6 +5,7 @@ export function OfficialSourceTrustStrip({
   certifier,
   verifyAtUrl,
   compactBody,
+  verifyLinkLabel = "Verify on the official site ↗",
 }: {
   className?: string;
   compact?: boolean;
@@ -13,6 +14,7 @@ export function OfficialSourceTrustStrip({
   verifyAtUrl?: string | null;
   /** Replaces default compact trust copy when set (e.g. MO honesty). */
   compactBody?: string;
+  verifyLinkLabel?: string;
 }) {
   if (compact) {
     if (compactBody) {
@@ -28,7 +30,7 @@ export function OfficialSourceTrustStrip({
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                Verify on the official site ↗
+                {verifyLinkLabel}
               </a>
             </>
           ) : null}
@@ -56,7 +58,7 @@ export function OfficialSourceTrustStrip({
               rel="noopener noreferrer"
               target="_blank"
             >
-              Verify on the official site ↗
+              {verifyLinkLabel}
             </a>
           </>
         ) : null}

@@ -80,7 +80,7 @@ export function SiteFooter({
             </Link>
           </>
         )}
-        <CookieSettingsFooterLink />
+        <CookieSettingsFooterLink label={civicFooter?.cookieSettingsLabel} />
       </nav>
       <div className="border-t border-line pt-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
@@ -136,7 +136,18 @@ export function SiteFooter({
 
           <nav aria-label="Legal, contact, and machine-readable links" className="flex flex-col gap-4 text-sm">
             <div className="flex flex-col gap-2">
-              {legalLinks.map((link) => (
+              {(
+                civicFooter
+                  ? [
+                      { href: "/about", label: civicFooter.legalAbout },
+                      { href: "/privacy", label: civicFooter.legalPrivacy },
+                      { href: "/terms", label: civicFooter.legalTerms },
+                      { href: "/cookies", label: civicFooter.legalCookies },
+                      { href: "/contact", label: civicFooter.legalContact },
+                      { href: "/press", label: civicFooter.legalPress },
+                    ]
+                  : legalLinks
+              ).map((link) => (
                 <Link
                   key={link.href}
                   className="font-medium text-[#4f493e] transition hover:text-[#18140f] focus:outline-none focus:ring-2 focus:ring-[#1f3a5f]"
@@ -233,7 +244,10 @@ export function SiteFooter({
           &copy; {new Date().getFullYear()}{" "}
           {siteConfig.name}
         </p>
-        <FooterCredit className="footer-credit mt-3 text-xs text-[#6d6252]" />
+        <FooterCredit
+          className="footer-credit mt-3 text-xs text-[#6d6252]"
+          siteByLabel={civicFooter?.siteByLabel}
+        />
       </div>
     </footer>
   );

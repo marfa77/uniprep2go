@@ -306,9 +306,10 @@ export function MockExamClient({
     useStripeCheckout,
   };
   const civicPageLocale = civicMockPageUiLocale(config.slug);
-  const civicHaveKeySummary = civicPageLocale
-    ? getCivicPageEnrichmentCopy(civicPageLocale).haveActivationKey
-    : undefined;
+  const civicPageEnrichment = civicPageLocale
+    ? getCivicPageEnrichmentCopy(civicPageLocale)
+    : null;
+  const civicHaveKeySummary = civicPageEnrichment?.haveActivationKey;
   const resolvedInitialMode = initialMode === "learn" ? "learn" : "exam";
   const [screen, setScreen] = useState<Screen>("landing");
   const [runnerPhase, setRunnerPhase] = useState<MockRunnerPhase>("question");
@@ -1159,7 +1160,14 @@ export function MockExamClient({
               {landingCopy.questionsLabel}
             </dt>
             <dd className="mt-1 text-lg font-semibold">
-              {showFreeDiagnostic ? `${landingConfig.questionCount} free · ${config.questionCount} full` : config.questionCount}
+              {showFreeDiagnostic
+                ? civicPageEnrichment
+                  ? civicPageEnrichment.questionsShortFree(
+                      landingConfig.questionCount,
+                      config.questionCount,
+                    )
+                  : `${landingConfig.questionCount} free · ${config.questionCount} full`
+                : config.questionCount}
             </dd>
           </div>
           <div>
@@ -1354,7 +1362,11 @@ export function MockExamClient({
         </details>
       </section>
 
-      <p className="text-xs leading-6 text-[#7a6e5a]">{config.disclaimer}</p>
+      <p className="text-xs leading-6 text-[#7a6e5a]">
+        {uiLocale !== "en"
+          ? config.disclaimer || getMockResultCopy(uiLocale).resultsFooterDisclaimer
+          : config.disclaimer}
+      </p>
 
       {paywallOpen ? (
         <MockPassPaywallModal

@@ -17,6 +17,14 @@ export type CivicFooterCopy = {
   sisterProducts: string;
   independenceDisclaimer: string;
   trademarksDisclaimer: string;
+  legalAbout: string;
+  legalPrivacy: string;
+  legalTerms: string;
+  legalCookies: string;
+  legalContact: string;
+  legalPress: string;
+  cookieSettingsLabel: string;
+  siteByLabel: string;
 };
 
 const EN: CivicFooterCopy = {
@@ -38,11 +46,19 @@ const EN: CivicFooterCopy = {
     "UniPrep2Go is independent exam prep. We are not affiliated with, endorsed by, or sponsored by any exam body, certifier, or government agency.",
   trademarksDisclaimer:
     "All trademarks belong to their owners. Exam names are used for identification only.",
+  legalAbout: "About & methodology",
+  legalPrivacy: "Privacy Policy",
+  legalTerms: "Terms of Service",
+  legalCookies: "Cookie Policy",
+  legalContact: "Contact",
+  legalPress: "Press & citations",
+  cookieSettingsLabel: "Do not track / Cookie settings",
+  siteByLabel: "Site by",
 };
 
 const FR: CivicFooterCopy = {
   navPracticeTests: "Tests gratuits",
-  navDecks: "Decks",
+  navDecks: "Jeux de cartes",
   navQuestions: "Questions",
   navSignIn: "Connexion",
   navAccount: "Compte",
@@ -59,6 +75,14 @@ const FR: CivicFooterCopy = {
     "UniPrep2Go est une préparation indépendante. Aucun lien ni approbation avec un organisme d'examen, certificateur ou autorité publique.",
   trademarksDisclaimer:
     "Les marques appartiennent à leurs titulaires. Les noms d'examens servent uniquement à l'identification.",
+  legalAbout: "À propos et méthodologie",
+  legalPrivacy: "Politique de confidentialité",
+  legalTerms: "Conditions d'utilisation",
+  legalCookies: "Politique de cookies",
+  legalContact: "Contact",
+  legalPress: "Presse et citations",
+  cookieSettingsLabel: "Ne pas suivre / Paramètres cookies",
+  siteByLabel: "Site par",
 };
 
 const ES: CivicFooterCopy = {
@@ -80,11 +104,19 @@ const ES: CivicFooterCopy = {
     "UniPrep2Go es preparación independiente. No está afiliada ni avalada por ningún organismo examinador ni autoridad pública.",
   trademarksDisclaimer:
     "Las marcas pertenecen a sus titulares. Los nombres de exámenes solo identifican el servicio.",
+  legalAbout: "Acerca de y metodología",
+  legalPrivacy: "Política de privacidad",
+  legalTerms: "Términos del servicio",
+  legalCookies: "Política de cookies",
+  legalContact: "Contacto",
+  legalPress: "Prensa y citas",
+  cookieSettingsLabel: "No rastrear / Ajustes de cookies",
+  siteByLabel: "Sitio de",
 };
 
 const DE: CivicFooterCopy = {
   navPracticeTests: "Übungstests",
-  navDecks: "Decks",
+  navDecks: "Karteikarten",
   navQuestions: "Fragen",
   navSignIn: "Anmelden",
   navAccount: "Konto",
@@ -101,11 +133,19 @@ const DE: CivicFooterCopy = {
     "UniPrep2Go ist unabhängige Vorbereitung — nicht verbunden mit oder befürwortet von Prüfungsträgern oder Behörden.",
   trademarksDisclaimer:
     "Marken gehören den jeweiligen Inhabern. Prüfungsnamen dienen nur der Orientierung.",
+  legalAbout: "Über uns und Methodik",
+  legalPrivacy: "Datenschutzerklärung",
+  legalTerms: "Nutzungsbedingungen",
+  legalCookies: "Cookie-Richtlinie",
+  legalContact: "Kontakt",
+  legalPress: "Presse und Zitate",
+  cookieSettingsLabel: "Nicht verfolgen / Cookie-Einstellungen",
+  siteByLabel: "Website von",
 };
 
 const NL: CivicFooterCopy = {
   navPracticeTests: "Oefentests",
-  navDecks: "Decks",
+  navDecks: "Kortspellen",
   navQuestions: "Vragen",
   navSignIn: "Inloggen",
   navAccount: "Account",
@@ -122,6 +162,14 @@ const NL: CivicFooterCopy = {
     "UniPrep2Go is onafhankelijke voorbereiding — niet gelieerd aan of goedgekeurd door exameninstanties of overheden.",
   trademarksDisclaimer:
     "Merken blijven eigendom van hun houders. Examennamen dienen alleen ter identificatie.",
+  legalAbout: "Over ons en methodiek",
+  legalPrivacy: "Privacybeleid",
+  legalTerms: "Servicevoorwaarden",
+  legalCookies: "Cookiebeleid",
+  legalContact: "Contact",
+  legalPress: "Pers en vermeldingen",
+  cookieSettingsLabel: "Niet volgen / Cookie-instellingen",
+  siteByLabel: "Site door",
 };
 
 const IT: CivicFooterCopy = {
@@ -143,6 +191,14 @@ const IT: CivicFooterCopy = {
     "UniPrep2Go è preparazione indipendente — non affiliata né approvata da enti d'esame o autorità pubbliche.",
   trademarksDisclaimer:
     "I marchi appartengono ai rispettivi titolari. I nomi degli esami servono solo a identificare il servizio.",
+  legalAbout: "Chi siamo e metodo",
+  legalPrivacy: "Informativa sulla privacy",
+  legalTerms: "Termini di servizio",
+  legalCookies: "Informativa sui cookie",
+  legalContact: "Contatti",
+  legalPress: "Stampa e citazioni",
+  cookieSettingsLabel: "Non tracciare / Impostazioni cookie",
+  siteByLabel: "Sito di",
 };
 
 const PT: CivicFooterCopy = {
@@ -158,12 +214,20 @@ const PT: CivicFooterCopy = {
   customDecksLead: "Falta algo no catálogo?",
   customDecksLink: "Criamos baralhos Anki sob pedido",
   partnerLead: "Autores com um baralho forte também podem",
-  partnerLink: "parceria connosco",
+  partnerLink: "fazer parceria connosco",
   sisterProducts: "Produtos relacionados",
   independenceDisclaimer:
     "UniPrep2Go é preparação independente — sem ligação nem aval de entidades examinadoras ou autoridades públicas.",
   trademarksDisclaimer:
     "As marcas pertencem aos respetivos titulares. Os nomes dos exames servem só para identificação.",
+  legalAbout: "Sobre nós e metodologia",
+  legalPrivacy: "Política de privacidade",
+  legalTerms: "Termos de serviço",
+  legalCookies: "Política de cookies",
+  legalContact: "Contacto",
+  legalPress: "Imprensa e citações",
+  cookieSettingsLabel: "Não rastrear / Definições de cookies",
+  siteByLabel: "Site de",
 };
 
 const CS: CivicFooterCopy = {
@@ -185,6 +249,14 @@ const CS: CivicFooterCopy = {
     "UniPrep2Go je nezávislá příprava — bez vazby ani schválení od zkušebních orgánů či úřadů.",
   trademarksDisclaimer:
     "Ochranné známky patří jejich vlastníkům. Názvy zkoušek slouží jen k orientaci.",
+  legalAbout: "O nás a metodika",
+  legalPrivacy: "Zásady ochrany soukromí",
+  legalTerms: "Podmínky služby",
+  legalCookies: "Zásady cookies",
+  legalContact: "Kontakt",
+  legalPress: "Tisk a citace",
+  cookieSettingsLabel: "Nesledovat / Nastavení cookies",
+  siteByLabel: "Web od",
 };
 
 const PL: CivicFooterCopy = {
@@ -206,11 +278,19 @@ const PL: CivicFooterCopy = {
     "UniPrep2Go to niezależne przygotowanie — bez powiązań ani aprobaty organów egzaminacyjnych czy urzędów.",
   trademarksDisclaimer:
     "Znaki towarowe należą do właścicieli. Nazwy egzaminów służą wyłącznie identyfikacji.",
+  legalAbout: "O nas i metodologia",
+  legalPrivacy: "Polityka prywatności",
+  legalTerms: "Regulamin",
+  legalCookies: "Polityka plików cookie",
+  legalContact: "Kontakt",
+  legalPress: "Prasa i cytowania",
+  cookieSettingsLabel: "Nie śledź / Ustawienia cookie",
+  siteByLabel: "Strona autorstwa",
 };
 
 const DA: CivicFooterCopy = {
   navPracticeTests: "Øvelsestests",
-  navDecks: "Decks",
+  navDecks: "Kortspil",
   navQuestions: "Spørgsmål",
   navSignIn: "Log ind",
   navAccount: "Konto",
@@ -227,6 +307,14 @@ const DA: CivicFooterCopy = {
     "UniPrep2Go er uafhængig forberedelse — ikke tilknyttet eller godkendt af eksamensorganer eller myndigheder.",
   trademarksDisclaimer:
     "Varemærker tilhører deres ejere. Eksamensnavne bruges kun til identifikation.",
+  legalAbout: "Om os og metode",
+  legalPrivacy: "Privatlivspolitik",
+  legalTerms: "Servicevilkår",
+  legalCookies: "Cookiepolitik",
+  legalContact: "Kontakt",
+  legalPress: "Presse og citater",
+  cookieSettingsLabel: "Spor ikke / Cookieindstillinger",
+  siteByLabel: "Site af",
 };
 
 const FI: CivicFooterCopy = {
@@ -247,12 +335,20 @@ const FI: CivicFooterCopy = {
   independenceDisclaimer:
     "UniPrep2Go on itsenäinen valmennus — ei sidoksissa koeviranomaisiin tai virastoihin eikä niiden hyväksymä.",
   trademarksDisclaimer:
-    "Tavaramerkit kuuluvat haltijoilleen. Koennimet palvelevat vain tunnistusta.",
+    "Tavaramerkit kuuluvat haltijoilleen. Koenimet palvelevat vain tunnistusta.",
+  legalAbout: "Tietoa ja menetelmä",
+  legalPrivacy: "Tietosuojakäytäntö",
+  legalTerms: "Käyttöehdot",
+  legalCookies: "Evästekäytäntö",
+  legalContact: "Yhteystiedot",
+  legalPress: "Lehdistö ja viittaukset",
+  cookieSettingsLabel: "Älä seuraa / Evästeasetukset",
+  siteByLabel: "Sivusto:",
 };
 
 const NB: CivicFooterCopy = {
   navPracticeTests: "Øvingstester",
-  navDecks: "Decks",
+  navDecks: "Kortstokker",
   navQuestions: "Spørsmål",
   navSignIn: "Logg inn",
   navAccount: "Konto",
@@ -269,6 +365,14 @@ const NB: CivicFooterCopy = {
     "UniPrep2Go er uavhengig forberedelse — ikke tilknyttet eller godkjent av eksamensorganer eller myndigheter.",
   trademarksDisclaimer:
     "Varemerker tilhører eierne. Eksamensnavn brukes bare til identifikasjon.",
+  legalAbout: "Om oss og metode",
+  legalPrivacy: "Personvernerklæring",
+  legalTerms: "Tjenestevilkår",
+  legalCookies: "Informasjonskapsler",
+  legalContact: "Kontakt",
+  legalPress: "Presse og sitater",
+  cookieSettingsLabel: "Ikke spor / Informasjonskapsler",
+  siteByLabel: "Nettsted av",
 };
 
 const SV: CivicFooterCopy = {
@@ -290,6 +394,14 @@ const SV: CivicFooterCopy = {
     "UniPrep2Go är oberoende förberedelse — inte knuten till eller godkänd av provgivare eller myndigheter.",
   trademarksDisclaimer:
     "Varumärken tillhör respektive innehavare. Provnamn används bara för identifiering.",
+  legalAbout: "Om oss och metod",
+  legalPrivacy: "Integritetspolicy",
+  legalTerms: "Användarvillkor",
+  legalCookies: "Cookiepolicy",
+  legalContact: "Kontakt",
+  legalPress: "Press och citat",
+  cookieSettingsLabel: "Spåra inte / Cookieinställningar",
+  siteByLabel: "Webbplats av",
 };
 
 const TABLE: Partial<Record<MockRunnerUiLocale, CivicFooterCopy>> = {
