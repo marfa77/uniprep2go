@@ -1,9 +1,28 @@
 import type { DeckExamVersionModel } from "@/lib/deck-exam-version";
 import { formatLastReviewed } from "@/lib/deck-exam-version";
+import type { ExamFactsProfile } from "@/lib/exam-facts";
+import {
+  freeDiagnosticMinutes,
+  hasShortFreeDiagnostic,
+  resolveFreeQuestionCount,
+} from "./free-diagnostic";
 import type { MockExamConfig } from "./types";
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { civicLocalizedAboutExamName } from "./civic-localized-about-exam-name";
+import {
+  civicExamFactsOverrideExamKey,
+  getCivicExamFactsOverrides,
+} from "./civic-locale-exam-facts-overrides";
+import { getCivicLocaleAboutSeo } from "./civic-locale-about-seo";
 import { civicMockPageUiLocale } from "./civic-mock-ui-slugs";
+
+const VERSION_TEXT_BY_SLUG: Partial<
+  Record<string, Partial<Record<MockRunnerUiLocale, string>>>
+> = {
+  "czech-citizenship-readiness-check": {
+    cs: "Databanka NPI se pravidelně aktualizuje (ověřte aktuální PDF na cestina-pro-cizince.cz).",
+  },
+};
 
 export type CivicDeckExamVersionChrome = {
   kicker: string;
@@ -384,40 +403,148 @@ export function getCivicDeckExamVersionChrome(
   return BY_LOCALE[locale] ?? EN_CHROME;
 }
 
+function localizedMockCovers(
+  locale: MockRunnerUiLocale,
+  config: MockExamConfig,
+  profile: ExamFactsProfile | null,
+  chrome: CivicDeckExamVersionChrome,
+): string {
+  const freeCount = resolveFreeQuestionCount(config);
+  const freeMin = freeDiagnosticMinutes(config);
+  const freeEn = hasShortFreeDiagnostic(config)
+    ? `; free ${freeCount}-question / ${freeMin}-min version`
+    : "";
+  const officialForm = profile?.exam_facts.question_count?.trim() ?? "verify current bulletin";
+  const topicCount = config.topics.length;
+  const q = config.questionCount;
+  const m = config.durationMinutes;
+  const suffix = chrome.independentStudy;
+
+  const byLocale: Record<MockRunnerUiLocale, string> = {
+    en: `${q}-question timed diagnostic (${m} min${freeEn}) across ${topicCount} topic areas, with topic scoring and answer review. Official form: ${officialForm}. ${suffix}`,
+    fr: `Diagnostic chronométré de ${q} questions (${m} min${hasShortFreeDiagnostic(config) ? ` ; gratuit ${freeCount} questions / ${freeMin} min` : ""}) sur ${topicCount} domaines, avec scores par thème et correction. Format officiel : ${officialForm}. ${suffix}`,
+    es: `Simulacro cronometrado de ${q} preguntas (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} preguntas / ${freeMin} min` : ""}) en ${topicCount} áreas, con puntuación por tema y revisión. Formato oficial: ${officialForm}. ${suffix}`,
+    de: `${q} Fragen zeitgesteuert (${m} Min.${hasShortFreeDiagnostic(config) ? `; kostenlos ${freeCount} Fragen / ${freeMin} Min.` : ""}) über ${topicCount} Themenbereiche mit Themenbewertung und Auswertung. Offizielle Form: ${officialForm}. ${suffix}`,
+    nl: `Getimede oefentest van ${q} vragen (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} vragen / ${freeMin} min` : ""}) over ${topicCount} domeinen, met topicscores en antwoordcontrole. Officieel format: ${officialForm}. ${suffix}`,
+    it: `Simulazione cronometrata di ${q} domande (${m} min${hasShortFreeDiagnostic(config) ? `; gratuito ${freeCount} domande / ${freeMin} min` : ""}) su ${topicCount} ambiti, con punteggi per tema e revisione. Formato ufficiale: ${officialForm}. ${suffix}`,
+    pt: `Simulacro cronometrado de ${q} perguntas (${m} min${hasShortFreeDiagnostic(config) ? `; gratuito ${freeCount} perguntas / ${freeMin} min` : ""}) em ${topicCount} áreas, com pontuação por tema e revisão. Formato oficial: ${officialForm}. ${suffix}`,
+    cs: `Časovaný test ${q} otázek (${m} min${hasShortFreeDiagnostic(config) ? `; zdarma ${freeCount} otázek / ${freeMin} min` : ""}) v ${topicCount} oblastech se skóre podle témat a kontrolou odpovědí. Oficiální formát: ${officialForm}. ${suffix}`,
+    pl: `Symulacja na czas ${q} pytań (${m} min${hasShortFreeDiagnostic(config) ? `; bezpłatnie ${freeCount} pytań / ${freeMin} min` : ""}) w ${topicCount} działach, z oceną tematów i przeglądem odpowiedzi. Format urzędowy: ${officialForm}. ${suffix}`,
+    da: `Tidsafgrænset test med ${q} spørgsmål (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} spørgsmål / ${freeMin} min` : ""}) på ${topicCount} emneområder med emnescoring og gennemgang. Officielt format: ${officialForm}. ${suffix}`,
+    fi: `${q} kysymyksen aikarajattu harjoitus (${m} min${hasShortFreeDiagnostic(config) ? `; ilmainen ${freeCount} kysymystä / ${freeMin} min` : ""}) ${topicCount} aiheessa, teemakohtaiset pisteet ja vastauspalaute. Virallinen muoto: ${officialForm}. ${suffix}`,
+    nb: `Tidsbegrenset test med ${q} spørsmål (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} spørsmål / ${freeMin} min` : ""}) på ${topicCount} temaer, med tema scoring og gjennomgang. Offisielt format: ${officialForm}. ${suffix}`,
+    sv: `Tidsatt övning med ${q} frågor (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} frågor / ${freeMin} min` : ""}) över ${topicCount} ämnesområden, med ämnespoäng och genomgång. Officiellt format: ${officialForm}. ${suffix}`,
+  };
+  return byLocale[locale] ?? byLocale.en;
+}
+
+function resolveCivicAdministeredByLong(
+  slug: string,
+  locale: MockRunnerUiLocale,
+  profile: ExamFactsProfile | null,
+): string {
+  const about = getCivicLocaleAboutSeo(slug, locale);
+  const overrideKey = civicExamFactsOverrideExamKey(
+    slug,
+    profile?.examKey ?? slug,
+  );
+  const overrides =
+    getCivicExamFactsOverrides(overrideKey, locale) ??
+    (profile?.examKey
+      ? getCivicExamFactsOverrides(profile.examKey, locale)
+      : null);
+  return (
+    overrides?.exam_facts?.administered_by?.trim() ??
+    about?.administeredBy?.trim() ??
+    profile?.exam_facts.administered_by?.trim() ??
+    "the certifying body"
+  );
+}
+
+function localizedPassRule(
+  locale: MockRunnerUiLocale,
+  model: DeckExamVersionModel,
+  config: MockExamConfig,
+  profile: ExamFactsProfile | null,
+): string | undefined {
+  if (!model.passRule?.trim()) return model.passRule;
+  const officialPassFromProfile = profile?.exam_facts.passing_score?.trim();
+  const officialMatch = model.passRule.match(/Official exam:\s*([^.]+)\./i);
+  const officialPass = officialPassFromProfile ?? officialMatch?.[1]?.trim();
+  const pct = config.passRule.passPercent;
+  const templates: Record<MockRunnerUiLocale, (o: string | undefined, p: number) => string> = {
+    en: (o, p) =>
+      `${o ? `Official exam: ${o}. ` : ""}UniPrep2Go mock: ${p}% readiness target (not an official pass score).`,
+    fr: (o, p) =>
+      `${o ? `Examen officiel : ${o}. ` : ""}Simulateur UniPrep2Go : objectif ${p} % (pas une note officielle).`,
+    es: (o, p) =>
+      `${o ? `Examen oficial: ${o}. ` : ""}Simulacro UniPrep2Go: objetivo ${p} % (no es nota oficial).`,
+    de: (o, p) =>
+      `${o ? `Offizielle Prüfung: ${o}. ` : ""}UniPrep2Go-Mock: ${p} %-Ziel (keine offizielle Bestehensgrenze).`,
+    nl: (o, p) =>
+      `${o ? `Officieel examen: ${o}. ` : ""}UniPrep2Go-mock: ${p} % streefdoel (geen officiële norm).`,
+    it: (o, p) =>
+      `${o ? `Esame ufficiale: ${o}. ` : ""}Mock UniPrep2Go: obiettivo ${p} % (non voto ufficiale).`,
+    pt: (o, p) =>
+      `${o ? `Exame oficial: ${o}. ` : ""}Simulacro UniPrep2Go: meta ${p} % (não é nota oficial).`,
+    cs: (o, p) =>
+      `${o ? `Oficiální zkouška: ${o}. ` : ""}UniPrep2Go mock: cíl ${p} % (není úřední hranice).`,
+    pl: (o, p) =>
+      `${o ? `Egzamin urzędowy: ${o}. ` : ""}Mock UniPrep2Go: cel ${p} % (nie próg urzędowy).`,
+    da: (o, p) =>
+      `${o ? `Officiel prøve: ${o}. ` : ""}UniPrep2Go-mock: mål ${p} % (ikke officiel beståelsesgrænse).`,
+    fi: (o, p) =>
+      `${o ? `Virallinen koe: ${o}. ` : ""}UniPrep2Go-harjoitus: tavoite ${p} % (ei virallinen rajapiste).`,
+    nb: (o, p) =>
+      `${o ? `Offisiell prøve: ${o}. ` : ""}UniPrep2Go-mock: mål ${p} % (ikke offisiell grense).`,
+    sv: (o, p) =>
+      `${o ? `Officiellt prov: ${o}. ` : ""}UniPrep2Go-mock: mål ${p} % (inte officiell gräns).`,
+  };
+  const build = templates[locale] ?? templates.en;
+  return build(officialPass, pct);
+}
+
+function localizedDoesNotReplace(
+  slug: string,
+  locale: MockRunnerUiLocale,
+  profile: ExamFactsProfile | null,
+): string {
+  const body = resolveCivicAdministeredByLong(slug, locale, profile);
+  const byLocale: Record<MockRunnerUiLocale, string> = {
+    en: `Independent study aid — it does not replace official ${body} materials, practice exams, or required training.`,
+    fr: `Aide d'étude indépendante — ne remplace pas les supports officiels, examens blancs ou formations obligatoires de ${body}.`,
+    es: `Ayuda de estudio independiente: no sustituye materiales oficiales, simulacros ni formación obligatoria de ${body}.`,
+    de: `Unabhängige Lernhilfe — ersetzt keine offiziellen Materialien, Übungsprüfungen oder Pflichtkurse von ${body}.`,
+    nl: `Onafhankelijk studiehulpmiddel — vervangt geen officiële materialen, proefexamens of verplichte opleiding van ${body}.`,
+    it: `Supporto di studio indipendente — non sostituisce materiali ufficiali, simulazioni o corsi obbligatori di ${body}.`,
+    pt: `Apoio de estudo independente — não substitui materiais oficiais, simulacros ou formação obrigatória de ${body}.`,
+    cs: `Nezávislá studijní pomůcka — nenahrazuje oficiální materiály, zkoušky ani povinná školení ${body}.`,
+    pl: `Niezależna pomoc naukowa — nie zastępuje oficjalnych materiałów, egzaminów próbnych ani szkoleń ${body}.`,
+    da: `Uafhængig studiehjælp — erstatter ikke officielle materialer, prøver eller obligatorisk træning hos ${body}.`,
+    fi: `Riippumaton opiskelutuki — ei korvaa virallisia materiaaleja, koetilaisuuksia tai pakollisia kursseja (${body}).`,
+    nb: `Uavhengig studiehjelp — erstatter ikke offisielt materiell, prøveeksamener eller obligatorisk opplæring hos ${body}.`,
+    sv: `Oberoende studiestöd — ersätter inte officiellt material, övningsprov eller obligatorisk utbildning hos ${body}.`,
+  };
+  return byLocale[locale] ?? byLocale.en;
+}
+
 export function localizeCivicMockExamVersionModel(
   slug: string,
   locale: MockRunnerUiLocale,
   model: DeckExamVersionModel,
   config: MockExamConfig,
-  options?: { sourceLabel?: string },
+  options?: { sourceLabel?: string; profile?: ExamFactsProfile | null },
 ): DeckExamVersionModel {
   if (civicMockPageUiLocale(slug) !== locale || locale === "en") {
     return model;
   }
   const chrome = getCivicDeckExamVersionChrome(locale);
+  const profile = options?.profile ?? null;
 
+  const slugVersion = VERSION_TEXT_BY_SLUG[slug]?.[locale];
   const version =
-    model.version === "Current official outline"
-      ? chrome.currentOutline
-      : model.version;
-
-  const coversSuffix = chrome.independentStudy;
-  let covers = model.covers;
-  if (locale === "de") {
-    covers = `${config.questionCount} Fragen zeitgesteuert (${config.durationMinutes} Min.) über ${config.topics.length} Themenbereiche mit Themenbewertung. Offizielle Form: siehe Faktenblock oben. ${coversSuffix}`;
-  } else if (locale === "fr") {
-    covers = `Diagnostic chronométré de ${config.questionCount} questions (${config.durationMinutes} min) sur ${config.topics.length} domaines, avec scores par thème. Format officiel : voir les faits ci-dessus. ${coversSuffix}`;
-  } else if (locale === "nl") {
-    covers = `Getimede oefentest van ${config.questionCount} vragen (${config.durationMinutes} min) over ${config.topics.length} domeinen, met topicscores. Officieel format: zie feitenblok hierboven. ${coversSuffix}`;
-  } else if (locale === "fi") {
-    covers = `${config.questionCount} kysymyksen aikarajattu harjoitus (${config.durationMinutes} min) ${config.topics.length} aiheessa, teemakohtaiset pisteet. Virallinen muoto: katso tiedot yllä. ${coversSuffix}`;
-  } else if (locale === "cs") {
-    covers = `Časovaný test ${config.questionCount} otázek (${config.durationMinutes} min) v ${config.topics.length} oblastech se skóre podle témat. Oficiální formát: viz blok faktů výše. ${coversSuffix}`;
-  } else {
-    covers = `${config.questionCount}-question timed diagnostic (${config.durationMinutes} min) across ${config.topics.length} topic areas. Official form: see exam facts above. ${coversSuffix}`;
-  }
-
-  const passRule = `${config.passRule.passPercent} % — ${coversSuffix}`;
+    slugVersion ??
+    (model.version === "Current official outline" ? chrome.currentOutline : model.version);
 
   const sourceLabel = options?.sourceLabel ?? model.sourceLabel;
 
@@ -427,8 +554,8 @@ export function localizeCivicMockExamVersionModel(
     sourceLabel,
     version,
     lastReviewed: formatLastReviewedLocale(config.lastUpdated, locale),
-    covers,
-    passRule,
-    doesNotReplace: coversSuffix,
+    covers: localizedMockCovers(locale, config, profile, chrome),
+    passRule: localizedPassRule(locale, model, config, profile),
+    doesNotReplace: localizedDoesNotReplace(slug, locale, profile),
   };
 }

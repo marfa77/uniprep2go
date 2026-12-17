@@ -121,18 +121,7 @@ import { buildSocialMetadata } from "@/lib/social-metadata";
 import { hreflangAlternates } from "@/lib/hreflang-alternates";
 import { finalize, fitMetaDescription, leafPageTitle, mockExamRobots } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
-import {
-  FLANDERS_MO_CHECKOUT_CURRENCY_NOTE,
-  FLANDERS_MO_DECK_SLUG,
-  FLANDERS_MO_EN_HERO_LINE,
-  FLANDERS_MO_LANGUAGE_NOTE,
-  FLANDERS_MO_INTEGRATION_LABEL,
-  FLANDERS_MO_MOCK_EYEBROW,
-  FLANDERS_MO_NL_HERO_LINE,
-  FLANDERS_MO_UNOFFICIAL_NOTE,
-  buildFlandersMoHeroPassLine,
-  isFlandersMoMockSlug,
-} from "@/lib/flanders-mo-purchase-path";
+import { FLANDERS_MO_MOCK_EYEBROW, isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
 import {
   FR_EXAMEN_CIVIQUE_AUDIENCE_LINE,
   FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON,
@@ -167,6 +156,7 @@ import {
 } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import { getCivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
 import { getCivicGuideChrome } from "@/lib/mock-exams/civic-mock-guide-chrome";
+import { getCivicMockHeroLead } from "@/lib/mock-exams/civic-mock-hero-leads";
 import { buildCivicMockOfficialTrustStrip } from "@/lib/mock-exams/civic-mock-trust-strip";
 import { examPassCheckoutLabelForLocale } from "@/lib/mock-exams/mock-result-copy";
 
@@ -271,19 +261,10 @@ export default async function MockExamPage({
     ...resolveMockExamCheckoutLinks(slug),
     skuFullyOwned: examSkuAccess.examPassActive,
   });
-  const flandersDeckCardCount =
-    resolveDeckCardCount(FLANDERS_MO_DECK_SLUG) ?? config.ankiDeckCardCount ?? null;
   const frDeckCardCount =
     resolveDeckCardCount(FR_EXAMEN_CIVIQUE_DECK_SLUG) ?? config.ankiDeckCardCount ?? 200;
   const frHeroPassLine = isFrExamenCiviqueMockSlug(config.slug)
     ? frExamenCiviqueHeroPassLine(config)
-    : null;
-  const flandersHeroPassLine = isFlandersMoMockSlug(config.slug)
-    ? buildFlandersMoHeroPassLine({
-        questionCount: config.questionCount,
-        durationMinutes: config.durationMinutes,
-        deckCardCount: flandersDeckCardCount ?? 0,
-      })
     : null;
   const civicPageLocale = civicMockPageUiLocale(config.slug);
   const civicEnrichment = civicPageLocale ? getCivicPageEnrichmentCopy(civicPageLocale) : null;
@@ -371,6 +352,7 @@ export default async function MockExamPage({
             sourceLabel:
               official.sources.find((s) => s.url === mockExamVersionBase.sourceUrl)
                 ?.label ?? official.sources[0]?.label,
+            profile: civicLocalizedExamFactsProfile ?? examFactsProfile,
           },
         )
       : mockExamVersionBase;
@@ -445,7 +427,9 @@ export default async function MockExamPage({
     };
   });
   const heroLead =
-    nicheLead ??
+    (civicPageLocale && civicAboutSeoOverrides?.mockAboutIntro?.trim()) ||
+    getCivicMockHeroLead(config.slug) ||
+    nicheLead ||
     (seoCopy.whatIsExam.length > 280
       ? `${seoCopy.whatIsExam.slice(0, 280).replace(/\s+\S*$/, "")}…`
       : seoCopy.whatIsExam);
@@ -481,7 +465,7 @@ export default async function MockExamPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteHeader
-        chromeLocale={genericCivicLocale ?? (isFrExamenCiviqueMockSlug(config.slug) ? "fr" : null)}
+        chromeLocale={civicPageLocale}
         cta={{
           href: "#start-mock",
           label: isFrExamenCiviqueMockSlug(config.slug)
@@ -505,9 +489,7 @@ export default async function MockExamPage({
         lang={
           isFrExamenCiviqueMockSlug(config.slug)
             ? "fr"
-            : isFlandersMoMockSlug(config.slug)
-              ? "nl"
-              : civicLandingArticleLang(config.slug)
+            : civicLandingArticleLang(config.slug)
         }
         tabIndex={-1}
         className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"
@@ -518,9 +500,7 @@ export default async function MockExamPage({
           verticalLabelOverride={
             isFrExamenCiviqueMockSlug(config.slug)
               ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
-              : isFlandersMoMockSlug(config.slug)
-                ? FLANDERS_MO_INTEGRATION_LABEL
-                : undefined
+              : undefined
           }
         />
 
@@ -539,13 +519,6 @@ export default async function MockExamPage({
         {genericCivicLocale && civicHeroLine(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
             <p className="text-base font-medium leading-7 text-[#18140f]">{civicHeroLine(config.slug)}</p>
-          </div>
-        ) : null}
-        {isFlandersMoMockSlug(config.slug) ? (
-          <div className="mt-4 max-w-3xl space-y-2">
-            <p className="text-base font-medium leading-7 text-[#18140f]">{FLANDERS_MO_NL_HERO_LINE}</p>
-            <p className="text-base leading-7 text-[#4f493e]">{FLANDERS_MO_EN_HERO_LINE}</p>
-            <p className="text-sm leading-6 text-[#5f5749]">{FLANDERS_MO_LANGUAGE_NOTE}</p>
           </div>
         ) : null}
         {showHeroAccessCta ? (
@@ -602,26 +575,6 @@ export default async function MockExamPage({
                 </a>
               </p>
             ) : null}
-          </div>
-        ) : null}
-        {isFlandersMoMockSlug(config.slug) ? (
-          <div className="mt-4 max-w-3xl space-y-2">
-            <p className="text-sm leading-6 text-[#4f493e]">{flandersHeroPassLine}</p>
-            <ExamPassWhatsInside
-              cardCount={flandersDeckCardCount ?? undefined}
-              deckSlug={FLANDERS_MO_DECK_SLUG}
-              includesAnkiDeck
-              questionCount={config.questionCount}
-            />
-            <p className="text-sm leading-6 text-[#5f5749]">
-              {FLANDERS_MO_CHECKOUT_CURRENCY_NOTE} {FLANDERS_MO_UNOFFICIAL_NOTE}{" "}
-              <a
-                className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-                href="mailto:support@uniprep2go.study"
-              >
-                support@uniprep2go.study
-              </a>
-            </p>
           </div>
         ) : null}
 
@@ -937,7 +890,10 @@ export default async function MockExamPage({
 
         <MockRelatedExamsSection config={clientConfig} enrichment={civicEnrichment ?? undefined} />
         {civicEnrichment ? null : (
-          <RelatedExamGuidesSection mockSlug={config.slug} />
+          <RelatedExamGuidesSection
+            heading="Guides for this exam"
+            mockSlug={config.slug}
+          />
         )}
 
         {citizenshipGuide ? (

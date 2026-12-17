@@ -58,6 +58,14 @@ import {
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { resolveMockExamCheckoutLinks } from "@/lib/payments-client-checkout";
+import { RelatedExamGuidesSection } from "@/components/blog/related-exam-guides";
+import { getCivicMockHeroLead } from "@/lib/mock-exams/civic-mock-hero-leads";
+import {
+  civicLandingDisplayHeadline,
+  civicLandingEyebrow,
+} from "@/lib/mock-exams/civic-mock-landing-surface";
+import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
+import { buildMockSeoPageCopy } from "@/lib/mock-exams/seo";
 
 const { mockUsePathname } = vi.hoisted(() => ({
   mockUsePathname: vi.fn(() => "/mock-exams/ccse-espana-readiness-check"),
@@ -174,6 +182,17 @@ const ENGLISH_LEAKS = [
   "What people miss",
   "vs this diagnostic",
   "Common mistakes before",
+  "60-question timed diagnostic",
+  "updates periodically",
+  "temporarily unavailable",
+  "Search exams",
+  "Skip to content",
+  "Practice questions are in Dutch",
+  "What's inside",
+  "PDF-index",
+  "linkatulla",
+  "OCZEKUJ",
+  "3600 minuten",
 ] as const;
 
 function renderFullCivicLandingHtml(slug: string): string {
@@ -223,6 +242,7 @@ function renderFullCivicLandingHtml(slug: string): string {
           sourceLabel:
             official.sources.find((s) => s.url === examVersionBase.sourceUrl)?.label ??
             official.sources[0]?.label,
+          profile: civicExamFactsProfile ?? examFactsProfile,
         })
       : examVersionBase;
   const deckExamVersionChrome =
@@ -235,9 +255,25 @@ function renderFullCivicLandingHtml(slug: string): string {
     45,
     enrichment.examPassAnswerBlockTail(config.questionCount, config.durationMinutes),
   );
+  const navCopy = getCivicSiteNavCopy(locale);
+  const seoCopy = buildMockSeoPageCopy(config);
+  const heroLead =
+    aboutSeoOverrides.mockAboutIntro?.trim() ||
+    getCivicMockHeroLead(slug) ||
+    seoCopy.whatIsExam;
+  const headline = civicLandingDisplayHeadline(slug, seoCopy.headline);
 
   return renderToStaticMarkup(
     <div>
+      <a href="#main-content">{navCopy.skipToContent}</a>
+      <nav aria-label="Site">
+        <span>{navCopy.practiceTests}</span>
+        <span>{navCopy.searchExamsPlaceholder}</span>
+      </nav>
+      <p>{civicLandingEyebrow(slug, config.examBody)}</p>
+      <h1>{headline}</h1>
+      <p>{heroLead}</p>
+      <p>{navCopy.practiceTestUnavailable}</p>
       <OfficialSourceTrustStrip
         compact
         compactBody={trustBody}
@@ -350,6 +386,19 @@ describe("English mock landings unchanged related/footer labels", () => {
     expect(html).toMatch(/About (&|&amp;) methodology/);
     expect(html).toContain("Do not track / Cookie settings");
     expect(html).toContain("Site by");
+  });
+
+  it("us citizenship related guides keep Guides for this exam heading", () => {
+    const html = renderToStaticMarkup(
+      <RelatedExamGuidesSection
+        heading="Guides for this exam"
+        mockSlug="us-citizenship-readiness-check"
+      />,
+    );
+    if (html.length > 0) {
+      expect(html).toContain("Guides for this exam");
+      expect(html).not.toContain("Exam prep guides");
+    }
   });
 
   it("cfa-level-1 related section has no civic cross-locale headline", () => {

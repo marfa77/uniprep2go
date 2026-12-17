@@ -1,4 +1,3 @@
-import { isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
 import {
   isFrExamenCiviqueMockSlug,
   FR_EXAMEN_CIVIQUE_MOCK_SLUG,
@@ -153,6 +152,18 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
     unofficialNote: "Uavhengig forberedelse — ikke offisielt UDI-materiale.",
     heroPassLine: (config, cards) =>
       `Gratis: 25 spørsmål · emnerapport. Exam Pass ${EXAM_PASS_PRICE_USD} $ livstid: full prøve ${config.questionCount} spørsmål / ${config.durationMinutes} min, Anki ${cards} kort. Ikke offisiell.`,
+  },
+  "belgium-flanders-mo-readiness-check": {
+    headline: "Maatschappelijke oriëntatie (Vlaanderen) — gratis oefentest",
+    eyebrow:
+      "Vlaamse inburgering — MO (officieel 41 items na 60 u cursus) · onofficiële oefentest",
+    heroLine:
+      "Getimede oefening over MO-thema's — geen officiële AgII-computertest; bevestig reglement op integratie-inburgering.be.",
+    headerCta: "Gratis oefentest",
+    unofficialNote:
+      "Onafhankelijke oefening — niet gelieerd aan Agentschap Integratie & Inburgering (AgII).",
+    heroPassLine: (config, cards) =>
+      `Gratis: 25 vragen · themarapport. Exam Pass ${EXAM_PASS_PRICE_USD} $ levenslang: simulator ${config.questionCount} vragen / ${config.durationMinutes} min, kaarten op de site, Anki-deck ${cards} kaarten. Niet officieel.`,
   },
   "sweden-medborgarskapsprov-readiness-check": {
     headline: "Medborgarskapsprov — gratis övningsprov",
@@ -337,7 +348,7 @@ export function civicHeroLine(slug: string): string | null {
 
 /** Document lang for civic mock pages not covered by FR civique / Flanders only paths. */
 export function civicLandingArticleLang(slug: string): string | undefined {
-  if (!isCivicMockRunnerUiSlug(slug) || isFrExamenCiviqueMockSlug(slug) || isFlandersMoMockSlug(slug)) {
+  if (!isCivicMockRunnerUiSlug(slug) || isFrExamenCiviqueMockSlug(slug)) {
     return undefined;
   }
   const locale = CIVIC_MOCK_RUNNER_UI_LOCALE_BY_SLUG[slug];
@@ -355,9 +366,6 @@ export function localizedCivicExamBodyForRunner(slug: string, examBody: string):
 export function civicRelatedExamLinkLabel(mockSlug: string): string | null {
   if (mockSlug === FR_EXAMEN_CIVIQUE_MOCK_SLUG) {
     return FR_EXAMEN_CIVIQUE_SEO.headline;
-  }
-  if (isFlandersMoMockSlug(mockSlug)) {
-    return "Oefentest maatschappelijke oriëntatie (Vlaanderen)";
   }
   const surface = getCivicLandingSurface(mockSlug);
   if (surface?.headline) {

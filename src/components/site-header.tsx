@@ -7,8 +7,9 @@ import { btnFocus, btnLinkNav, btnPrimarySm, cx } from "@/lib/ui-button-classes"
 import { siteConfig } from "@/lib/site";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
+import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
 
-const headerLinks = [
+const headerLinksEn = [
   { href: "/mock-exams", label: "Practice tests" },
   { href: "/decks", label: "Decks" },
   { href: "/blog", label: "Blog" },
@@ -39,7 +40,17 @@ export async function SiteHeader({
   const jar = await cookies();
   const buyer = verifyBuyerSession(jar.get(BUYER_SESSION_COOKIE)?.value);
   const authHref = buyer ? "/account" : "/login";
-  const authLabel = buyer ? "Account" : "Sign in";
+  const nav =
+    chromeLocale && chromeLocale !== "en" ? getCivicSiteNavCopy(chromeLocale) : null;
+  const headerLinks = nav
+    ? [
+        { href: "/mock-exams", label: nav.practiceTests },
+        { href: "/decks", label: nav.decks },
+        { href: "/blog", label: nav.blog },
+        { href: "/faq", label: nav.questions },
+      ]
+    : headerLinksEn;
+  const authLabel = buyer ? (nav?.account ?? "Account") : (nav?.signIn ?? "Sign in");
   return (
     <header className="border-b border-line bg-paper">
       <div className="h-1 bg-navy" />
@@ -68,6 +79,7 @@ export async function SiteHeader({
         <MobileSiteNav
           authHref={authHref}
           authLabel={authLabel}
+          chromeLocale={chromeLocale}
           menuLabel={
             chromeLocale && chromeLocale !== "en"
               ? getCivicChromeCopy(chromeLocale).menu

@@ -90,6 +90,7 @@ import { getMockLandingCopy } from "@/lib/mock-exams/mock-landing-copy";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
+import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
 import { getCivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
 import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import {
@@ -1334,7 +1335,9 @@ export function MockExamClient({
             <MockInterestCta compact config={config} cta={cta} />
           ) : (
             <p className="text-sm font-medium text-[#5f5749]" role="status">
-              This practice test is temporarily unavailable.
+              {uiLocale && uiLocale !== "en"
+                ? getCivicSiteNavCopy(uiLocale).practiceTestUnavailable
+                : "This practice test is temporarily unavailable."}
             </p>
           )}
         </div>
