@@ -448,10 +448,13 @@ const CS: CivicPageEnrichmentCopy = {
   relatedGuidesBrowseAll: "Všechny průvodce →",
   sampleSectionLead: (practiceLabel) =>
     `Tyto ukázky odpovídají tématům časované simulace « ${practiceLabel} ». Správné odpovědi a vysvětlení se odemknou v relaci.`,
-  aboutExamSummary: (examName) =>
-    examName.trimStart().toLowerCase().startsWith("zkouška ")
-      ? `O zkoušce ${examName.replace(/^zkouška\s+/i, "z ")}`
-      : `O zkoušce ${examName}`,
+  aboutExamSummary: (examName) => {
+    const trimmed = examName.trim();
+    if (trimmed.toLowerCase().startsWith("zkouška z ")) {
+      return `O zkoušce ${trimmed.slice("zkouška ".length)}`;
+    }
+    return `O zkoušce ${examName}`;
+  },
   aboutExamHint: "Co to je, pro koho je, příprava, oficiální údaje a zdroje",
   relatedExamsHeading: "Související zkoušky na této cestě",
   relatedExamsBrowseHub: "Všechny tréninkové testy občanství a naturalizace →",

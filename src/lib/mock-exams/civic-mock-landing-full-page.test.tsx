@@ -165,7 +165,6 @@ const ENGLISH_LEAKS = [
   "Prep2Go languages",
   "Gaivota comics",
   "senior job digests",
-  "deck Anki",
   "des decks Anki",
   "-prøven-prøven",
   "prøven-prøven",

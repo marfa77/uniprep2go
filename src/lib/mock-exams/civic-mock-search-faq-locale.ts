@@ -208,11 +208,11 @@ export function buildCivicMockSearchFaqs(
                         : locale === "da"
                           ? `Findes der en gratis ${label}?`
                           : locale === "fi"
-                            ? `Onko ilmainen kansalaisuuskoe-harjoitustesti saatavilla?`
+                            ? `Onko ilmainen kansalaisuuskokeen harjoitustesti?`
                             : locale === "nb"
                               ? `Finnes det en gratis ${label}?`
                               : locale === "sv"
-                                ? `Finns det en gratis øvingsprøve i statsborgerprøven?`
+                                ? `Finns det en gratis ${label}?`
                                 : `Is there a free ${label}?`,
       answer: waitlist
         ? `Coming soon`
@@ -389,7 +389,7 @@ export function buildCivicMockSearchFaqs(
               : locale === "it"
                 ? `Per chi è questa ${label}?`
                 : locale === "pt"
-                  ? `Para quem é esta ${label}?`
+                  ? `Para quem é este ${label}?`
                   : locale === "cs"
                     ? `Pro koho je tato ${label}?`
                     : locale === "pl"
@@ -466,7 +466,7 @@ export function buildCivicMockFaqTail(
     de: `Wo kann ich eine ${label} online machen?`,
     nl: `Waar kan ik online een ${label} doen?`,
     it: `Dove posso fare una ${label} online?`,
-    pt: `Onde posso fazer uma ${label} online?`,
+    pt: `Onde posso fazer um ${label} online?`,
     cs: `Kde mohu absolvovat zkoušku z reálií online?`,
     pl: `Gdzie mogę zrobić ${label} online?`,
     da: `Hvor kan jeg tage en ${label} online?`,

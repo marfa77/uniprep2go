@@ -361,7 +361,8 @@ const FI: CivicAboutBlockLabels = {
   statReadinessTarget: (p) => `UniPrep2Go-tavoite: ${p} % aiheraportin kanssa`,
   statFullAnswerReview: "Täysi vastausten läpikäynti lähetyksen jälkeen",
   statNotifyWhenLaunch: "Ilmoita kun kysymyspankki on valmis",
-  headingAboutFreePractice: (label) => `Tietoa tästä ilmaisesta ${label}`,
+  headingAboutFreePractice: (label) =>
+    `Tietoa tästä ilmaisesta ${label}${label.endsWith("harjoitustesti") ? "stä" : ""}`,
   headingAboutPlannedPractice: (label) => `Tietoa suunnitellusta ilmaisesta ${label}`,
   deckWaitlistLink: (name) => `Anki-paketin « ${name} » jonotuslista`,
   deckIncludedLink: (name) => `Exam Pass sisältää Anki-paketin « ${name} » — tuotesivu`,

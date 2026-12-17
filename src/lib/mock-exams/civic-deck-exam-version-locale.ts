@@ -448,7 +448,10 @@ function localizedMockCovers(
   const freeEn = hasShortFreeDiagnostic(config)
     ? `; free ${freeCount}-question / ${freeMin}-min version`
     : "";
-  const officialForm = resolveOfficialFormForCovers(slug, locale, profile);
+  const officialForm = resolveOfficialFormForCovers(slug, locale, profile).replace(
+    /\.+$/,
+    "",
+  );
   const topicCount = config.topics.length;
   const q = config.questionCount;
   const m = config.durationMinutes;
