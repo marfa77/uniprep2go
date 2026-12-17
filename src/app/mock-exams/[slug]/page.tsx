@@ -44,7 +44,13 @@ import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-insi
 import { CollapsibleDetails } from "@/components/ui/collapsible-details";
 import { SiteFooter } from "@/components/site-footer";
 import { resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
-import { resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
+import {
+  freeDiagnosticMinutes,
+  resolveFreeQuestionCount,
+} from "@/lib/mock-exams/free-diagnostic";
+import { scrubExamPassBuyerSurface } from "@/lib/public-buy-surfaces";
+import { examPassAnswerBlockTail } from "@/lib/mock-exams/exam-pass-buyer";
+import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
 import { SiteHeader } from "@/components/site-header";
 import { getCatalogDeckBySlug } from "@/lib/decks";
 import {
@@ -109,7 +115,6 @@ import {
   FLANDERS_MO_INTEGRATION_LABEL,
   FLANDERS_MO_MOCK_EYEBROW,
   FLANDERS_MO_NL_HERO_LINE,
-  FLANDERS_MO_TRUST_STRIP,
   FLANDERS_MO_UNOFFICIAL_NOTE,
   buildFlandersMoHeroPassLine,
   isFlandersMoMockSlug,
@@ -268,6 +273,10 @@ export default async function MockExamPage({
     : null;
   const civicPageLocale = civicMockPageUiLocale(config.slug);
   const civicEnrichment = civicPageLocale ? getCivicPageEnrichmentCopy(civicPageLocale) : null;
+  const civicExplainer =
+    civicPageLocale && !isFrExamenCiviqueMockSlug(config.slug)
+      ? getLocalizedCitizenshipExplainer(config.slug, civicPageLocale)
+      : null;
   const civicGuideChrome = civicPageLocale ? getCivicGuideChrome(civicPageLocale) : null;
   const civicExamPassCheckoutCta = civicPageLocale
     ? examPassCheckoutLabelForLocale(civicPageLocale)
@@ -285,7 +294,10 @@ export default async function MockExamPage({
       : null;
   const civicUnofficial = civicUnofficialNote(config.slug);
   const accessState = deepScrubBuyerPayload(getMockAccessState(slug));
-  const clientConfig = deepScrubBuyerPayload(config);
+  const clientConfig = deepScrubBuyerPayload({
+    ...config,
+    ...(civicExplainer?.disclaimer ? { disclaimer: civicExplainer.disclaimer } : {}),
+  });
   const bankLoad = await loadLiveQuestionBank(slug);
   const questions = bankLoad.ok ? bankLoad.questions : [];
   const runnable = bankLoad.ok && hasServeableMockBank(slug, questions);
@@ -390,7 +402,19 @@ export default async function MockExamPage({
   const showHeroAccessCta =
     Boolean(accessState) && config.status !== "coming_soon" && runnable && isMockPaywallEnabled();
   const heroDeckHidden = citizenshipGuide?.deckCta === "hidden";
-  const answerBlock = runnable ? buildMockAnswerBlock(config) : null;
+  let answerBlock = runnable ? buildMockAnswerBlock(config) : null;
+  if (answerBlock && civicEnrichment && civicPageLocale && !isFrExamenCiviqueMockSlug(config.slug)) {
+    const practiceLabel =
+      civicExplainer?.practiceTestLabel ?? getMockSeoProfile(config).practiceTestLabel;
+    answerBlock = scrubExamPassBuyerSurface(
+      civicEnrichment.landingAnswerBlock(
+        practiceLabel,
+        resolveFreeQuestionCount(config),
+        freeDiagnosticMinutes(config),
+        examPassAnswerBlockTail(config),
+      ),
+    );
+  }
 
   return (
     <main className="min-h-screen bg-[#f7f3ea] text-[#18140f]">
@@ -551,19 +575,20 @@ export default async function MockExamPage({
           compactBody={
             isFrExamenCiviqueMockSlug(config.slug)
               ? FR_EXAMEN_CIVIQUE_TRUST_STRIP
-              : isFlandersMoMockSlug(config.slug)
-                ? FLANDERS_MO_TRUST_STRIP
-                : civicPageLocale
-                  ? buildCivicMockOfficialTrustStrip(clientConfig, civicPageLocale, {
-                      officialFormat: getMockSeoProfile(clientConfig).officialFormat,
-                      certifier: official.certifier,
-                    })
-                  : buildMockOfficialSourceTrustStripForConfig(clientConfig, {
-                      officialFormat: getMockSeoProfile(clientConfig).officialFormat,
-                      certifier: official.certifier,
-                    })
+              : civicPageLocale
+                ? buildCivicMockOfficialTrustStrip(clientConfig, civicPageLocale, {
+                    officialFormat: getMockSeoProfile(clientConfig).officialFormat,
+                    certifier: official.certifier,
+                  })
+                : buildMockOfficialSourceTrustStripForConfig(clientConfig, {
+                    officialFormat: getMockSeoProfile(clientConfig).officialFormat,
+                    certifier: official.certifier,
+                  })
           }
         />
+        {civicExplainer?.disclaimer ? (
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#5f5749]">{civicExplainer.disclaimer}</p>
+        ) : null}
 
         <MockHeadTermBlock config={clientConfig} />
         <MockQuestionCountBlock config={clientConfig} />
@@ -691,12 +716,16 @@ export default async function MockExamPage({
             lead={
               isFrExamenCiviqueMockSlug(config.slug)
                 ? FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_LEAD
-                : config.slug === "sie-quick-diagnostic"
-                ? "These sample items mirror FINRA SIE domains. Correct answers and explanations unlock inside the 25-question diagnostic session."
-                : config.slug === "cfa-level-1-readiness-check" ||
-                    config.slug === "cfa-level-2-readiness-check"
-                  ? "Three worked items from this bank. The rest of the answer key unlocks inside the timed session."
-                  : `These sample items mirror the domains in the timed ${config.shortTitle} mock. Correct answers and explanations unlock inside the practice session.`
+                : civicEnrichment
+                  ? civicEnrichment.sampleSectionLead(
+                      civicExplainer?.practiceTestLabel ?? config.shortTitle,
+                    )
+                  : config.slug === "sie-quick-diagnostic"
+                    ? "These sample items mirror FINRA SIE domains. Correct answers and explanations unlock inside the 25-question diagnostic session."
+                    : config.slug === "cfa-level-1-readiness-check" ||
+                        config.slug === "cfa-level-2-readiness-check"
+                      ? "Three worked items from this bank. The rest of the answer key unlocks inside the timed session."
+                      : `These sample items mirror the domains in the timed ${config.shortTitle} mock. Correct answers and explanations unlock inside the practice session.`
             }
             pinnedQuestionIds={
               isFrExamenCiviqueMockSlug(config.slug)
@@ -749,9 +778,16 @@ export default async function MockExamPage({
         {/* Exam reference, editorial and comparisons stay in the DOM for search and LLM crawlers but
             behind one toggle, so the page after the start block is short. */}
         <CollapsibleDetails
-          hint="What it is, who it is for, how to prepare, official facts and sources"
+          hint={
+            civicEnrichment?.aboutExamHint ??
+            "What it is, who it is for, how to prepare, official facts and sources"
+          }
           id="about-exam"
-          summary={`About the ${examFactsProfile?.exam_facts.exam_name ?? config.shortTitle} exam`}
+          summary={
+            civicEnrichment?.aboutExamSummary(
+              examFactsProfile?.exam_facts.exam_name ?? config.shortTitle,
+            ) ?? `About the ${examFactsProfile?.exam_facts.exam_name ?? config.shortTitle} exam`
+          }
         >
           <div className="space-y-10 [&_aside]:!mt-0 [&_section]:!mt-0">
             <MockOfficialResourcesPanel
@@ -800,7 +836,7 @@ export default async function MockExamPage({
           </div>
         </CollapsibleDetails>
 
-        <MockRelatedExamsSection config={clientConfig} />
+        <MockRelatedExamsSection config={clientConfig} enrichment={civicEnrichment ?? undefined} />
         <RelatedExamGuidesSection
           browseAllLabel={civicEnrichment?.relatedGuidesBrowseAll}
           heading={civicEnrichment?.relatedGuidesHeading ?? "Guides for this exam"}
@@ -845,7 +881,7 @@ export default async function MockExamPage({
         </details>
       </article>
 
-      <SiteFooter />
+      <SiteFooter chromeLocale={civicPageLocale} />
     </main>
   );
 }

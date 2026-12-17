@@ -16,6 +16,7 @@ import { shouldIndexMockExam } from "@/lib/seo";
 import { getMockOfficialResources, type MockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
 import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
+import { civicRelatedExamLinkLabel } from "@/lib/mock-exams/civic-mock-landing-surface";
 import { civicDisplayExamBody } from "@/lib/mock-exams/civic-mock-display-labels";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 
@@ -190,7 +191,13 @@ export function MockOfficialResourcesPanel({
   );
 }
 
-export function MockRelatedExamsSection({ config }: { config: MockExamConfig }) {
+export function MockRelatedExamsSection({
+  config,
+  enrichment,
+}: {
+  config: MockExamConfig;
+  enrichment?: CivicPageEnrichmentCopy;
+}) {
   const family = getExamFamilyForMock(config.slug);
   const familyLinks = getRelatedForMock(config.slug);
   const verticalFallback =
@@ -200,7 +207,7 @@ export function MockRelatedExamsSection({ config }: { config: MockExamConfig }) 
           .slice(0, 6)
           .map((mock) => ({
             href: `/mock-exams/${mock.slug}`,
-            anchor: mock.shortTitle,
+            anchor: civicRelatedExamLinkLabel(mock.slug) ?? mock.shortTitle,
           }))
       : [];
 
@@ -225,8 +232,12 @@ export function MockRelatedExamsSection({ config }: { config: MockExamConfig }) 
   return (
     <section className="mt-12" id="related-exams">
       <h2 className="text-2xl font-semibold tracking-tight">
-        Related exams in this path
-        {family ? (
+        {enrichment?.relatedExamsHeading ?? "Related exams in this path"}
+        {enrichment?.breadcrumbVertical ? (
+          <span className="mt-1 block text-base font-normal text-[#5f5749]">
+            {enrichment.breadcrumbVertical}
+          </span>
+        ) : family ? (
           <span className="mt-1 block text-base font-normal text-[#5f5749]">{family.label}</span>
         ) : vertical ? (
           <span className="mt-1 block text-base font-normal text-[#5f5749]">{vertical.label}</span>
@@ -239,7 +250,12 @@ export function MockRelatedExamsSection({ config }: { config: MockExamConfig }) 
               className="block py-3 transition hover:bg-[#fffaf0]/60"
               href={link.href}
             >
-              <span className="font-medium text-[#18140f]">{link.anchor}</span>
+              <span className="font-medium text-[#18140f]">
+                {(() => {
+                  const slug = link.href.replace(/^\/mock-exams\//, "");
+                  return civicRelatedExamLinkLabel(slug) ?? link.anchor;
+                })()}
+              </span>
               {link.relation ? (
                 <span className="mt-1 block text-sm text-[#5f5749]">{link.relation}</span>
               ) : null}
@@ -253,7 +269,7 @@ export function MockRelatedExamsSection({ config }: { config: MockExamConfig }) 
             className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
             href={hubLink.href}
           >
-            {hubLink.anchor}
+            {enrichment?.relatedExamsBrowseHub ?? hubLink.anchor}
           </Link>
         </p>
       ) : vertical ? (

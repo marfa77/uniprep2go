@@ -4,75 +4,134 @@ import { FooterCredit } from "@/components/footer-credit";
 import { PUBLIC_DECK_PRICE_USD } from "@/lib/public-buy-surfaces";
 import { legalLinks, siteConfig } from "@/lib/site";
 import { siteCheckoutProvidersFooterLine } from "@/lib/payments-client-checkout";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
+import { getCivicFooterCopy } from "@/lib/mock-exams/civic-mock-footer-copy";
 
-export function SiteFooter() {
+export function SiteFooter({
+  chromeLocale,
+}: {
+  /** Localized product/footer chrome on civic mock landings. */
+  chromeLocale?: MockRunnerUiLocale | null;
+}) {
+  const civicFooter =
+    chromeLocale && chromeLocale !== "en" ? getCivicFooterCopy(chromeLocale) : null;
+
   return (
     <footer className="mx-auto w-full max-w-6xl px-6 pb-10 pt-4 sm:px-10 lg:px-12">
       <nav aria-label="Product" className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line py-5 text-sm text-muted">
-        <Link className="hover:text-ink" href="/mock-exams/cfa-level-1-readiness-check">
-          CFA Level 1 practice test
-        </Link>
-        <Link className="hover:text-ink" href="/mock-exams">
-          Practice tests
-        </Link>
-        <Link className="hover:text-ink" href="/decks/cfa-level-1-anki-deck">
-          CFA Level 1 deck · ${PUBLIC_DECK_PRICE_USD}
-        </Link>
-        <Link className="hover:text-ink" href="/decks">
-          Decks
-        </Link>
-        <Link className="hover:text-ink" href="/study-in-telegram">
-          Study in Telegram
-        </Link>
-        <Link className="hover:text-ink" href="/anki-starter-kit">
-          Anki starter kit
-        </Link>
-        <Link className="hover:text-ink" href="/how-to-import-cfa-anki-deck">
-          Import CFA Anki deck
-        </Link>
-        <Link className="hover:text-ink" href="/best-frm-part-1-anki-deck">
-          Best FRM Part 1 Anki deck
-        </Link>
-        <Link className="hover:text-ink" href="/faq">
-          Questions
-        </Link>
-        <Link className="hover:text-ink" href="/login">
-          Sign in
-        </Link>
-        <Link className="hover:text-ink" href="/privacy">
-          Privacy
-        </Link>
-        <Link className="hover:text-ink" href="/terms">
-          Terms
-        </Link>
+        {civicFooter ? (
+          <>
+            <Link className="hover:text-ink" href="/mock-exams">
+              {civicFooter.navPracticeTests}
+            </Link>
+            <Link className="hover:text-ink" href="/decks">
+              {civicFooter.navDecks}
+            </Link>
+            <Link className="hover:text-ink" href="/faq">
+              {civicFooter.navQuestions}
+            </Link>
+            <Link className="hover:text-ink" href="/login">
+              {civicFooter.navSignIn}
+            </Link>
+            <Link className="hover:text-ink" href="/privacy">
+              {civicFooter.navPrivacy}
+            </Link>
+            <Link className="hover:text-ink" href="/terms">
+              {civicFooter.navTerms}
+            </Link>
+          </>
+        ) : (
+          <>
+            <Link className="hover:text-ink" href="/mock-exams/cfa-level-1-readiness-check">
+              CFA Level 1 practice test
+            </Link>
+            <Link className="hover:text-ink" href="/mock-exams">
+              Practice tests
+            </Link>
+            <Link className="hover:text-ink" href="/decks/cfa-level-1-anki-deck">
+              CFA Level 1 deck · ${PUBLIC_DECK_PRICE_USD}
+            </Link>
+            <Link className="hover:text-ink" href="/decks">
+              Decks
+            </Link>
+            <Link className="hover:text-ink" href="/study-in-telegram">
+              Study in Telegram
+            </Link>
+            <Link className="hover:text-ink" href="/anki-starter-kit">
+              Anki starter kit
+            </Link>
+            <Link className="hover:text-ink" href="/how-to-import-cfa-anki-deck">
+              Import CFA Anki deck
+            </Link>
+            <Link className="hover:text-ink" href="/best-frm-part-1-anki-deck">
+              Best FRM Part 1 Anki deck
+            </Link>
+            <Link className="hover:text-ink" href="/faq">
+              Questions
+            </Link>
+            <Link className="hover:text-ink" href="/login">
+              Sign in
+            </Link>
+            <Link className="hover:text-ink" href="/privacy">
+              Privacy
+            </Link>
+            <Link className="hover:text-ink" href="/terms">
+              Terms
+            </Link>
+          </>
+        )}
         <CookieSettingsFooterLink />
       </nav>
       <div className="border-t border-line pt-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-2xl space-y-3 text-xs leading-6 text-[#6d6252]">
-            <p>{siteConfig.footerDisclaimer.independence}</p>
-            <p>{siteConfig.footerDisclaimer.trademarks}</p>
+            <p>{civicFooter?.independenceDisclaimer ?? siteConfig.footerDisclaimer.independence}</p>
+            <p>{civicFooter?.trademarksDisclaimer ?? siteConfig.footerDisclaimer.trademarks}</p>
             <p>
-              Checkout and payment processing: {siteCheckoutProvidersFooterLine()}. Digital products are
-              licensed for personal study use only.
+              {civicFooter?.checkoutLine ?? (
+                <>
+                  Checkout and payment processing: {siteCheckoutProvidersFooterLine()}. Digital products are
+                  licensed for personal study use only.
+                </>
+              )}
             </p>
-            <p>
-              Need something not in the catalog?{" "}
-              <Link
-                className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
-                href="/contact#custom-decks"
-              >
-                We build custom Anki decks on request
-              </Link>
-              . Authors with a strong exam deck can also{" "}
-              <Link
-                className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
-                href="/sell-anki-deck"
-              >
-                partner with us
-              </Link>{" "}
-              — QC, mock, SEO/GEO publish, 70% net, monthly payout from $100.
-            </p>
+            {civicFooter ? (
+              <p>
+                {civicFooter.customDecksLead}{" "}
+                <Link
+                  className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
+                  href="/contact#custom-decks"
+                >
+                  {civicFooter.customDecksLink}
+                </Link>
+                . {civicFooter.partnerLead}{" "}
+                <Link
+                  className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
+                  href="/sell-anki-deck"
+                >
+                  {civicFooter.partnerLink}
+                </Link>
+                .
+              </p>
+            ) : (
+              <p>
+                Need something not in the catalog?{" "}
+                <Link
+                  className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
+                  href="/contact#custom-decks"
+                >
+                  We build custom Anki decks on request
+                </Link>
+                . Authors with a strong exam deck can also{" "}
+                <Link
+                  className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
+                  href="/sell-anki-deck"
+                >
+                  partner with us
+                </Link>{" "}
+                — QC, mock, SEO/GEO publish, 70% net, monthly payout from $100.
+              </p>
+            )}
           </div>
 
           <nav aria-label="Legal, contact, and machine-readable links" className="flex flex-col gap-4 text-sm">
@@ -129,7 +188,7 @@ export function SiteFooter() {
           className="mt-8 border-t border-[#18140f]/08 pt-4 text-[11px] leading-5 text-[#8a7f6e]"
         >
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9a8f7c]">
-            Sister products
+            {civicFooter?.sisterProducts ?? "Sister products"}
           </p>
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
             <a

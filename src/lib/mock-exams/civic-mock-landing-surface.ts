@@ -1,5 +1,10 @@
 import { isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
-import { isFrExamenCiviqueMockSlug } from "@/lib/fr-examen-civique-purchase-path";
+import {
+  isFrExamenCiviqueMockSlug,
+  FR_EXAMEN_CIVIQUE_MOCK_SLUG,
+} from "@/lib/fr-examen-civique-purchase-path";
+import { FR_EXAMEN_CIVIQUE_SEO } from "@/lib/fr-examen-civique-mock-surface";
+import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 import { freeDiagnosticMinutes, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
 import { getMockLandingCopy } from "@/lib/mock-exams/landing-copy";
@@ -344,4 +349,23 @@ export function civicLandingArticleLang(slug: string): string | undefined {
 
 export function localizedCivicExamBodyForRunner(slug: string, examBody: string): string {
   return civicDisplayExamBody(slug, examBody);
+}
+
+/** Localized mock title for related-exam links (falls back to catalog shortTitle). */
+export function civicRelatedExamLinkLabel(mockSlug: string): string | null {
+  if (mockSlug === FR_EXAMEN_CIVIQUE_MOCK_SLUG) {
+    return FR_EXAMEN_CIVIQUE_SEO.headline;
+  }
+  if (isFlandersMoMockSlug(mockSlug)) {
+    return "Oefentest maatschappelijke oriëntatie (Vlaanderen)";
+  }
+  const surface = getCivicLandingSurface(mockSlug);
+  if (surface?.headline) {
+    return surface.headline;
+  }
+  const config = getMockExamConfig(mockSlug);
+  if (!config || !isCivicMockRunnerUiSlug(mockSlug)) {
+    return null;
+  }
+  return config.shortTitle;
 }

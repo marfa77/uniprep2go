@@ -1,0 +1,312 @@
+import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
+import { localeCopyOrEn } from "./locale-copy-fallback";
+
+export type CivicFooterCopy = {
+  navPracticeTests: string;
+  navDecks: string;
+  navQuestions: string;
+  navSignIn: string;
+  navAccount: string;
+  navPrivacy: string;
+  navTerms: string;
+  checkoutLine: string;
+  customDecksLead: string;
+  customDecksLink: string;
+  partnerLead: string;
+  partnerLink: string;
+  sisterProducts: string;
+  independenceDisclaimer: string;
+  trademarksDisclaimer: string;
+};
+
+const EN: CivicFooterCopy = {
+  navPracticeTests: "Practice tests",
+  navDecks: "Decks",
+  navQuestions: "Questions",
+  navSignIn: "Sign in",
+  navAccount: "Account",
+  navPrivacy: "Privacy",
+  navTerms: "Terms",
+  checkoutLine:
+    "Checkout and payment processing via our payment partners. Digital products are licensed for personal study use only.",
+  customDecksLead: "Need something not in the catalog?",
+  customDecksLink: "We build custom Anki decks on request",
+  partnerLead: "Authors with a strong exam deck can also",
+  partnerLink: "partner with us",
+  sisterProducts: "Sister products",
+  independenceDisclaimer:
+    "UniPrep2Go is independent exam prep. We are not affiliated with, endorsed by, or sponsored by any exam body, certifier, or government agency.",
+  trademarksDisclaimer:
+    "All trademarks belong to their owners. Exam names are used for identification only.",
+};
+
+const FR: CivicFooterCopy = {
+  navPracticeTests: "Tests gratuits",
+  navDecks: "Decks",
+  navQuestions: "Questions",
+  navSignIn: "Connexion",
+  navAccount: "Compte",
+  navPrivacy: "Confidentialité",
+  navTerms: "Conditions",
+  checkoutLine:
+    "Paiement sécurisé via nos prestataires. Produits numériques réservés à un usage personnel d'étude.",
+  customDecksLead: "Il vous manque un produit au catalogue ?",
+  customDecksLink: "Nous créons des decks Anki sur demande",
+  partnerLead: "Vous avez un deck solide ? Vous pouvez aussi",
+  partnerLink: "collaborer avec nous",
+  sisterProducts: "Produits associés",
+  independenceDisclaimer:
+    "UniPrep2Go est une préparation indépendante. Aucun lien ni approbation avec un organisme d'examen, certificateur ou autorité publique.",
+  trademarksDisclaimer:
+    "Les marques appartiennent à leurs titulaires. Les noms d'examens servent uniquement à l'identification.",
+};
+
+const ES: CivicFooterCopy = {
+  navPracticeTests: "Simulacros",
+  navDecks: "Mazos",
+  navQuestions: "Preguntas",
+  navSignIn: "Entrar",
+  navAccount: "Cuenta",
+  navPrivacy: "Privacidad",
+  navTerms: "Términos",
+  checkoutLine:
+    "Pago seguro con nuestros proveedores. Productos digitales solo para estudio personal.",
+  customDecksLead: "¿Falta algo en el catálogo?",
+  customDecksLink: "Creamos mazos Anki bajo pedido",
+  partnerLead: "Si tienes un mazo sólido, también puedes",
+  partnerLink: "colaborar con nosotros",
+  sisterProducts: "Productos hermanos",
+  independenceDisclaimer:
+    "UniPrep2Go es preparación independiente. No está afiliada ni avalada por ningún organismo examinador ni autoridad pública.",
+  trademarksDisclaimer:
+    "Las marcas pertenecen a sus titulares. Los nombres de exámenes solo identifican el servicio.",
+};
+
+const DE: CivicFooterCopy = {
+  navPracticeTests: "Übungstests",
+  navDecks: "Decks",
+  navQuestions: "Fragen",
+  navSignIn: "Anmelden",
+  navAccount: "Konto",
+  navPrivacy: "Datenschutz",
+  navTerms: "Nutzungsbedingungen",
+  checkoutLine:
+    "Sichere Zahlung über unsere Anbieter. Digitale Produkte nur für persönliches Lernen.",
+  customDecksLead: "Fehlt etwas im Katalog?",
+  customDecksLink: "Wir erstellen Anki-Decks auf Anfrage",
+  partnerLead: "Autoren mit starkem Deck können auch",
+  partnerLink: "mit uns zusammenarbeiten",
+  sisterProducts: "Schwesterprodukte",
+  independenceDisclaimer:
+    "UniPrep2Go ist unabhängige Vorbereitung — nicht verbunden mit oder befürwortet von Prüfungsträgern oder Behörden.",
+  trademarksDisclaimer:
+    "Marken gehören den jeweiligen Inhabern. Prüfungsnamen dienen nur der Orientierung.",
+};
+
+const NL: CivicFooterCopy = {
+  navPracticeTests: "Oefentests",
+  navDecks: "Decks",
+  navQuestions: "Vragen",
+  navSignIn: "Inloggen",
+  navAccount: "Account",
+  navPrivacy: "Privacy",
+  navTerms: "Voorwaarden",
+  checkoutLine:
+    "Veilig betalen via onze partners. Digitale producten alleen voor persoonlijk studiegebruik.",
+  customDecksLead: "Ontbreekt er iets in de catalogus?",
+  customDecksLink: "We bouwen Anki-decks op aanvraag",
+  partnerLead: "Auteurs met een sterk deck kunnen ook",
+  partnerLink: "met ons samenwerken",
+  sisterProducts: "Zusterproducten",
+  independenceDisclaimer:
+    "UniPrep2Go is onafhankelijke voorbereiding — niet gelieerd aan of goedgekeurd door exameninstanties of overheden.",
+  trademarksDisclaimer:
+    "Merken blijven eigendom van hun houders. Examennamen dienen alleen ter identificatie.",
+};
+
+const IT: CivicFooterCopy = {
+  navPracticeTests: "Simulazioni",
+  navDecks: "Mazzi",
+  navQuestions: "Domande",
+  navSignIn: "Accedi",
+  navAccount: "Account",
+  navPrivacy: "Privacy",
+  navTerms: "Termini",
+  checkoutLine:
+    "Pagamento sicuro tramite i nostri partner. Prodotti digitali solo per studio personale.",
+  customDecksLead: "Manca qualcosa nel catalogo?",
+  customDecksLink: "Creiamo mazzi Anki su richiesta",
+  partnerLead: "Autori con un mazzo solido possono anche",
+  partnerLink: "collaborare con noi",
+  sisterProducts: "Prodotti collegati",
+  independenceDisclaimer:
+    "UniPrep2Go è preparazione indipendente — non affiliata né approvata da enti d'esame o autorità pubbliche.",
+  trademarksDisclaimer:
+    "I marchi appartengono ai rispettivi titolari. I nomi degli esami servono solo a identificare il servizio.",
+};
+
+const PT: CivicFooterCopy = {
+  navPracticeTests: "Simulacros",
+  navDecks: "Baralhos",
+  navQuestions: "Perguntas",
+  navSignIn: "Entrar",
+  navAccount: "Conta",
+  navPrivacy: "Privacidade",
+  navTerms: "Termos",
+  checkoutLine:
+    "Pagamento seguro pelos nossos parceiros. Produtos digitais apenas para estudo pessoal.",
+  customDecksLead: "Falta algo no catálogo?",
+  customDecksLink: "Criamos baralhos Anki sob pedido",
+  partnerLead: "Autores com um baralho forte também podem",
+  partnerLink: "parceria connosco",
+  sisterProducts: "Produtos relacionados",
+  independenceDisclaimer:
+    "UniPrep2Go é preparação independente — sem ligação nem aval de entidades examinadoras ou autoridades públicas.",
+  trademarksDisclaimer:
+    "As marcas pertencem aos respetivos titulares. Os nomes dos exames servem só para identificação.",
+};
+
+const CS: CivicFooterCopy = {
+  navPracticeTests: "Simulace",
+  navDecks: "Balíčky",
+  navQuestions: "Otázky",
+  navSignIn: "Přihlásit",
+  navAccount: "Účet",
+  navPrivacy: "Soukromí",
+  navTerms: "Podmínky",
+  checkoutLine:
+    "Bezpečná platba přes naše partnery. Digitální produkty jen pro osobní studium.",
+  customDecksLead: "Chybí vám něco v katalogu?",
+  customDecksLink: "Vytvoříme Anki balíček na zakázku",
+  partnerLead: "Autoři se silným balíčkem mohou také",
+  partnerLink: "spolupracovat s námi",
+  sisterProducts: "Související produkty",
+  independenceDisclaimer:
+    "UniPrep2Go je nezávislá příprava — bez vazby ani schválení od zkušebních orgánů či úřadů.",
+  trademarksDisclaimer:
+    "Ochranné známky patří jejich vlastníkům. Názvy zkoušek slouží jen k orientaci.",
+};
+
+const PL: CivicFooterCopy = {
+  navPracticeTests: "Symulacje",
+  navDecks: "Talie",
+  navQuestions: "Pytania",
+  navSignIn: "Zaloguj",
+  navAccount: "Konto",
+  navPrivacy: "Prywatność",
+  navTerms: "Regulamin",
+  checkoutLine:
+    "Bezpieczna płatność u naszych partnerów. Produkty cyfrowe wyłącznie do nauki osobistej.",
+  customDecksLead: "Brakuje czegoś w katalogu?",
+  customDecksLink: "Tworzymy talie Anki na zamówienie",
+  partnerLead: "Autorzy z mocną talią mogą też",
+  partnerLink: "współpracować z nami",
+  sisterProducts: "Powiązane produkty",
+  independenceDisclaimer:
+    "UniPrep2Go to niezależne przygotowanie — bez powiązań ani aprobaty organów egzaminacyjnych czy urzędów.",
+  trademarksDisclaimer:
+    "Znaki towarowe należą do właścicieli. Nazwy egzaminów służą wyłącznie identyfikacji.",
+};
+
+const DA: CivicFooterCopy = {
+  navPracticeTests: "Øvelsestests",
+  navDecks: "Decks",
+  navQuestions: "Spørgsmål",
+  navSignIn: "Log ind",
+  navAccount: "Konto",
+  navPrivacy: "Privatliv",
+  navTerms: "Vilkår",
+  checkoutLine:
+    "Sikker betaling via vores partnere. Digitale produkter kun til personlig studiebrug.",
+  customDecksLead: "Mangler du noget i kataloget?",
+  customDecksLink: "Vi bygger Anki-decks efter ønske",
+  partnerLead: "Forfattere med et stærkt deck kan også",
+  partnerLink: "samarbejde med os",
+  sisterProducts: "Søsterprodukter",
+  independenceDisclaimer:
+    "UniPrep2Go er uafhængig forberedelse — ikke tilknyttet eller godkendt af eksamensorganer eller myndigheder.",
+  trademarksDisclaimer:
+    "Varemærker tilhører deres ejere. Eksamensnavne bruges kun til identifikation.",
+};
+
+const FI: CivicFooterCopy = {
+  navPracticeTests: "Harjoitukset",
+  navDecks: "Pakat",
+  navQuestions: "Kysymykset",
+  navSignIn: "Kirjaudu",
+  navAccount: "Tili",
+  navPrivacy: "Yksityisyys",
+  navTerms: "Ehdot",
+  checkoutLine:
+    "Turvallinen maksu kumppaneidemme kautta. Digitaaliset tuotteet vain henkilökohtaiseen opiskeluun.",
+  customDecksLead: "Puuttuuko jotain valikoimasta?",
+  customDecksLink: "Rakennamme Anki-pakkoja pyynnöstä",
+  partnerLead: "Vahvan paketin tekijät voivat myös",
+  partnerLink: "tehdä yhteistyötä kanssamme",
+  sisterProducts: "Liittyvät tuotteet",
+  independenceDisclaimer:
+    "UniPrep2Go on itsenäinen valmennus — ei sidoksissa koeviranomaisiin tai virastoihin eikä niiden hyväksymä.",
+  trademarksDisclaimer:
+    "Tavaramerkit kuuluvat haltijoilleen. Koennimet palvelevat vain tunnistusta.",
+};
+
+const NB: CivicFooterCopy = {
+  navPracticeTests: "Øvingstester",
+  navDecks: "Decks",
+  navQuestions: "Spørsmål",
+  navSignIn: "Logg inn",
+  navAccount: "Konto",
+  navPrivacy: "Personvern",
+  navTerms: "Vilkår",
+  checkoutLine:
+    "Sikker betaling via våre partnere. Digitale produkter kun til personlig studiebruk.",
+  customDecksLead: "Mangler du noe i katalogen?",
+  customDecksLink: "Vi lager Anki-decks på forespørsel",
+  partnerLead: "Forfattere med et sterkt deck kan også",
+  partnerLink: "samarbeide med oss",
+  sisterProducts: "Søsterprodukter",
+  independenceDisclaimer:
+    "UniPrep2Go er uavhengig forberedelse — ikke tilknyttet eller godkjent av eksamensorganer eller myndigheter.",
+  trademarksDisclaimer:
+    "Varemerker tilhører eierne. Eksamensnavn brukes bare til identifikasjon.",
+};
+
+const SV: CivicFooterCopy = {
+  navPracticeTests: "Övningstester",
+  navDecks: "Kortlekar",
+  navQuestions: "Frågor",
+  navSignIn: "Logga in",
+  navAccount: "Konto",
+  navPrivacy: "Integritet",
+  navTerms: "Villkor",
+  checkoutLine:
+    "Säker betalning via våra partners. Digitala produkter endast för personligt studiebruk.",
+  customDecksLead: "Saknas något i katalogen?",
+  customDecksLink: "Vi bygger Anki-kortlekar på begäran",
+  partnerLead: "Författare med en stark kortlek kan också",
+  partnerLink: "samarbeta med oss",
+  sisterProducts: "Syskonprodukter",
+  independenceDisclaimer:
+    "UniPrep2Go är oberoende förberedelse — inte knuten till eller godkänd av provgivare eller myndigheter.",
+  trademarksDisclaimer:
+    "Varumärken tillhör respektive innehavare. Provnamn används bara för identifiering.",
+};
+
+const TABLE: Partial<Record<MockRunnerUiLocale, CivicFooterCopy>> = {
+  fr: FR,
+  es: ES,
+  de: DE,
+  nl: NL,
+  it: IT,
+  pt: PT,
+  cs: CS,
+  pl: PL,
+  da: DA,
+  fi: FI,
+  nb: NB,
+  sv: SV,
+};
+
+export function getCivicFooterCopy(locale: MockRunnerUiLocale): CivicFooterCopy {
+  return localeCopyOrEn(locale, TABLE, EN);
+}
