@@ -27,7 +27,10 @@ export function buildCivicAboutSeoOverrides(
   labels: CivicAboutBlockLabels,
 ): CivicAboutSeoOverrides {
   const examName = civicLocalizedAboutExamName(slug) ?? config.shortTitle;
-  const practiceLabel = explainer?.practiceTestLabel ?? getMockSeoProfile(config).practiceTestLabel;
+  const practiceLabel =
+    explainer?.practiceTestLabelDefinite ??
+    explainer?.practiceTestLabel ??
+    getMockSeoProfile(config).practiceTestLabel;
   const aboutSeo = getCivicLocaleAboutSeo(slug, locale);
 
   if (!aboutSeo) {

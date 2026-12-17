@@ -5,6 +5,7 @@ import { MockSampleQuestionsSection } from "@/components/mock-exams/mock-sample-
 import { OfficialSourceTrustStrip } from "@/components/official-source-trust";
 import { SiteFooter } from "@/components/site-footer";
 import {
+  MockExamBreadcrumb,
   MockOfficialResourcesPanel,
   MockRelatedExamsSection,
 } from "@/components/mock-exams/mock-page-enrichment";
@@ -72,6 +73,7 @@ import {
 } from "@/lib/mock-exams/civic-mock-landing-surface";
 import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
 import { buildMockSeoPageCopy } from "@/lib/mock-exams/seo";
+import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 
 const { mockUsePathname } = vi.hoisted(() => ({
   mockUsePathname: vi.fn(() => "/mock-exams/ccse-espana-readiness-check"),
@@ -228,6 +230,30 @@ const ENGLISH_LEAKS = [
   'aria-label="UniPrep2Go home"',
   'aria-label="Start practice"',
   'aria-label="Practice again"',
+  'aria-label="Legal, contact, and machine-readable links"',
+  'aria-label="Sister PixID products"',
+  'aria-label="Official certification resources"',
+  'aria-label="Breadcrumb"',
+  "en gratis øvingsprøven",
+  "en øvingsprøven",
+  "övning medborgarskapsprov",
+  "et erstat ",
+  "provprov",
+  "eine kostenlose Übungstest",
+  "diese Übungstest",
+  "C'è una test",
+  "questa test",
+  "la test naturalizzazione",
+  "u Česká republika",
+  "dla polskie obywatelstwo",
+  "tematy civic",
+  "Temat civic (",
+  "test civic",
+  "nie ten test civic",
+  "para a civica da nacionalidade",
+  "Oofficiell",
+  "Live ·",
+  "36 tellende",
 ] as const;
 
 async function renderFullCivicLandingHtml(slug: string): Promise<string> {
@@ -319,6 +345,11 @@ async function renderFullCivicLandingHtml(slug: string): Promise<string> {
   const bodyHtml = renderToStaticMarkup(
     <div>
       <a href="#main-content">{navCopy.skipToContent}</a>
+      <MockExamBreadcrumb
+        chromeLocale={locale}
+        config={clientConfig}
+        enrichment={enrichment}
+      />
       <p>{civicLandingEyebrow(slug, config.examBody)}</p>
       <h1>{headline}</h1>
       <p>{heroLead}</p>
@@ -371,6 +402,7 @@ async function renderFullCivicLandingHtml(slug: string): Promise<string> {
         seoOverrides={aboutSeoOverrides}
       />
       <MockOfficialResourcesPanel
+        chromeLocale={locale}
         config={clientConfig}
         enrichment={enrichment}
         resources={official}
@@ -437,6 +469,38 @@ describe("civic landing full-page chrome (15+ non-English slugs)", () => {
       for (const needle of ENGLISH_LEAKS) {
         expect(html, `leak "${needle}" on ${slug}`).not.toContain(needle);
       }
+    },
+  );
+
+  it("leben hero lead uses 60 minutes and 55% mock targets", async () => {
+    const html = await renderFullCivicLandingHtml("leben-in-deutschland-readiness-check");
+    const lead = getCivicMockHeroLead("leben-in-deutschland-readiness-check");
+    expect(lead).toContain("60 Minuten");
+    expect(lead).toContain("55 %");
+    expect(lead).not.toContain("45 Minuten");
+    expect(html).toContain("60 Minuten");
+    expect(html).toContain("55 %");
+  });
+
+  it("norway hero lead omits wrong tellende wording", async () => {
+    const lead = getCivicMockHeroLead("norway-statsborgerproven-readiness-check");
+    expect(lead).toBeDefined();
+    expect(lead).not.toContain("36 tellende");
+    expect(lead).toMatch(/32 tellende/);
+  });
+
+  it.each(NON_ENGLISH_CIVIC_SLUGS)(
+    "%s exposes localized chrome aria-labels (not English defaults)",
+    async (slug) => {
+      const locale = civicMockPageUiLocale(slug)!;
+      const aria = getCivicChromeAria(locale);
+      const html = await renderFullCivicLandingHtml(slug);
+      expect(html).toContain(`aria-label="${aria.navProduct}"`);
+      expect(html).toContain(`aria-label="${aria.navLegalLinks}"`);
+      expect(html).toContain(`aria-label="${aria.navSisterProducts}"`);
+      expect(html).toContain(`aria-label="${aria.officialResourcesAside}"`);
+      expect(html).not.toContain('aria-label="Legal, contact, and machine-readable links"');
+      expect(html).not.toContain('aria-label="Official certification resources"');
     },
   );
 });

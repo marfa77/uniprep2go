@@ -6,6 +6,7 @@ import { legalLinks, siteConfig } from "@/lib/site";
 import { siteCheckoutProvidersFooterLine } from "@/lib/payments-client-checkout";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { getCivicFooterCopy } from "@/lib/mock-exams/civic-mock-footer-copy";
+import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 
 export function SiteFooter({
   chromeLocale,
@@ -15,10 +16,15 @@ export function SiteFooter({
 }) {
   const civicFooter =
     chromeLocale && chromeLocale !== "en" ? getCivicFooterCopy(chromeLocale) : null;
+  const civicAria =
+    chromeLocale && chromeLocale !== "en" ? getCivicChromeAria(chromeLocale) : null;
 
   return (
     <footer className="mx-auto w-full max-w-6xl px-6 pb-10 pt-4 sm:px-10 lg:px-12">
-      <nav aria-label="Product" className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line py-5 text-sm text-muted">
+      <nav
+        aria-label={civicAria?.navProduct ?? "Product"}
+        className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line py-5 text-sm text-muted"
+      >
         {civicFooter ? (
           <>
             <Link className="hover:text-ink" href="/mock-exams">
@@ -137,7 +143,12 @@ export function SiteFooter({
             )}
           </div>
 
-          <nav aria-label="Legal, contact, and machine-readable links" className="flex flex-col gap-4 text-sm">
+          <nav
+            aria-label={
+              civicAria?.navLegalLinks ?? "Legal, contact, and machine-readable links"
+            }
+            className="flex flex-col gap-4 text-sm"
+          >
             <div className="flex flex-col gap-2">
               {(
                 civicFooter
@@ -198,7 +209,7 @@ export function SiteFooter({
         </div>
 
         <nav
-          aria-label="Sister PixID products"
+          aria-label={civicAria?.navSisterProducts ?? "Sister PixID products"}
           className="mt-8 border-t border-[#18140f]/08 pt-4 text-[11px] leading-5 text-[#8a7f6e]"
         >
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9a8f7c]">

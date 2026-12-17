@@ -8,6 +8,7 @@ import {
 import { civicDisplayExamBody } from "./civic-mock-display-labels";
 import { getCivicLocaleAboutSeo } from "./civic-locale-about-seo";
 import { civicMockPageUiLocale } from "./civic-mock-ui-slugs";
+import { civicTrustLineCertifier } from "./civic-mock-chrome-aria";
 
 /** Localized trust-line template when slug map has no custom trustLine. */
 export const LOCALIZED_TRUST_LINE: Readonly<
@@ -36,7 +37,7 @@ export const LOCALIZED_TRUST_LINE: Readonly<
   nb: (c) =>
     `Bekreft gebyrer, format og påmelding hos ${c}; temavekter følger offisielt program når det finnes.`,
   sv: (c) =>
-    `Bekräfta avgifter, format och anmälan hos ${c}; ämnestvikter följer officiellt program när det finns.`,
+    `Bekräfta avgifter, format och anmälan hos ${c}; ämnesvikter följer officiellt program när det finns.`,
 };
 
 /** English source labels → localized link text (key = exact English label from official-resources map). */
@@ -241,7 +242,8 @@ export function resolveCivicOfficialResources(
     config.slug,
     aboutSeo?.verifyCertifier ?? base.certifier,
   );
-  const trustCertifier = aboutSeo?.verifyCertifier ?? certifier;
+  const trustCertifierRaw = aboutSeo?.verifyCertifier ?? certifier;
+  const trustCertifier = civicTrustLineCertifier(pageLocale, trustCertifierRaw);
   const trustLine = base.trustLine.includes("Topic weights and timing follow published")
     ? LOCALIZED_TRUST_LINE[pageLocale](trustCertifier)
     : base.trustLine.includes("Verify fees and scheduling")

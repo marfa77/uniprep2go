@@ -19,6 +19,8 @@ import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-e
 import { civicRelatedLinkLabelForViewer } from "@/lib/mock-exams/civic-related-link-labels";
 import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
+import { civicRelatedExamLinkLabel } from "@/lib/mock-exams/civic-mock-landing-surface";
+import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { civicDisplayExamBody } from "@/lib/mock-exams/civic-mock-display-labels";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
@@ -64,6 +66,10 @@ export function MockExamBreadcrumb({
     chromeLocale && chromeLocale !== "en"
       ? getCivicSiteNavCopy(chromeLocale).breadcrumbAriaLabel
       : "Breadcrumb";
+  const currentTitle =
+    chromeLocale && chromeLocale !== "en"
+      ? (civicRelatedExamLinkLabel(config.slug) ?? config.shortTitle)
+      : config.shortTitle;
   return (
     <nav aria-label={breadcrumbAria} className="text-sm text-[#5f5749]">
       <Link className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline" href="/mock-exams">
@@ -85,7 +91,7 @@ export function MockExamBreadcrumb({
           </span>
         </>
       ) : null}
-      <span className="text-[#18140f]">{config.shortTitle}</span>
+      <span className="text-[#18140f]">{currentTitle}</span>
     </nav>
   );
 }
@@ -161,16 +167,22 @@ export function MockOfficialResourcesPanel({
   config,
   resources,
   enrichment,
+  chromeLocale,
 }: {
   config: MockExamConfig;
   resources?: MockOfficialResources;
   enrichment?: CivicPageEnrichmentCopy;
+  chromeLocale?: MockRunnerUiLocale | null;
 }) {
   const resolved = resources ?? getMockOfficialResources(config);
+  const resourcesAria =
+    chromeLocale && chromeLocale !== "en"
+      ? getCivicChromeAria(chromeLocale).officialResourcesAside
+      : "Official certification resources";
 
   return (
     <aside
-      aria-label="Official certification resources"
+      aria-label={resourcesAria}
       className="mt-6 border-l-2 border-[#1f3a5f] bg-[#fffaf0]/90 py-4 pl-5 pr-4"
       id="official-resources"
     >

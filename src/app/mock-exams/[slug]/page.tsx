@@ -816,6 +816,7 @@ export default async function MockExamPage({
         >
           <div className="space-y-10 [&_aside]:!mt-0 [&_section]:!mt-0">
             <MockOfficialResourcesPanel
+              chromeLocale={civicPageLocale}
               config={clientConfig}
               enrichment={civicEnrichment ?? undefined}
               resources={official}

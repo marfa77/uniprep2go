@@ -287,7 +287,7 @@ export function buildCivicMockOfficialTrustStrip(
                           : locale === "nb"
                             ? `Uoffisiell øving: simulering med ${config.questionCount} spørsmål / ${config.durationMinutes} min${passPart}; offisiell prøve: ${officialSeg}. `
                             : locale === "sv"
-                              ? `Oofficiell övning: simulering med ${config.questionCount} frågor / ${config.durationMinutes} min${passPart}; officiellt prov: ${officialSeg}. `
+                              ? `Inofficiell övning: simulering med ${config.questionCount} frågor / ${config.durationMinutes} min${passPart}; officiellt prov: ${officialSeg}. `
                               : `Unofficial practice: ${config.questionCount}-question, ${config.durationMinutes}-minute practice run${passPart}; official exam is ${officialSeg}. `;
     return `${mockLead}${tail}`;
   }
@@ -316,7 +316,7 @@ export function buildCivicMockOfficialTrustStrip(
                         : locale === "nb"
                           ? `Uoffisiell øving: simulering med ${config.questionCount} spørsmål / ${config.durationMinutes} min${passPart}. `
                           : locale === "sv"
-                            ? `Oofficiell övning: simulering med ${config.questionCount} frågor / ${config.durationMinutes} min${passPart}. `
+                            ? `Inofficiell övning: simulering med ${config.questionCount} frågor / ${config.durationMinutes} min${passPart}. `
                             : `Unofficial practice: ${config.questionCount}-question, ${config.durationMinutes}-minute practice run${passPart}. `;
 
   return `${fallbackLead}${tail}`;

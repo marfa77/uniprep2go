@@ -137,7 +137,7 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   it: {
     ...EN,
-    breadcrumbAriaLabel: "Breadcrumb",
+    breadcrumbAriaLabel: "Percorso di navigazione",
     openMenuAriaLabel: "Apri menu",
     closeMenuAriaLabel: "Chiudi menu",
     homeAriaLabel: `Home ${siteConfig.name}`,

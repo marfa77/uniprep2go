@@ -467,7 +467,7 @@ function localizedMockCovers(
     pt: `Simulacro cronometrado de ${q} perguntas (${m} min${hasShortFreeDiagnostic(config) ? `; gratuito ${freeCount} perguntas / ${freeMin} min` : ""}) em ${topicCount} áreas, com pontuação por tema e revisão. Formato oficial: ${officialForm}. ${suffix}`,
     cs: `Časovaný test ${q} otázek (${m} min${hasShortFreeDiagnostic(config) ? `; zdarma ${freeCount} otázek / ${freeMin} min` : ""}) ve ${topicCount} oblastech se skóre podle témat a kontrolou odpovědí. Oficiální formát: ${officialForm}. ${suffix}`,
     pl: `Symulacja na czas ${q} pytań (${m} min${hasShortFreeDiagnostic(config) ? `; bezpłatnie ${freeCount} pytań / ${freeMin} min` : ""}) w ${topicCount} działach, z oceną tematów i przeglądem odpowiedzi. Format urzędowy: ${officialForm}. ${suffix}`,
-    da: `Tidsafgrænset test med ${q} spørgsmål (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} spørgsmål / ${freeMin} min` : ""}) på ${topicCount} emneområder med emnescoring og gennemgang. Officielt format: ${officialForm}. ${suffix}`,
+    da: `Tidsafgrænset test med ${q} spørgsmål (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} spørgsmål / ${freeMin} min` : ""}) på ${topicCount} emneområder med point pr. emne og gennemgang. Officielt format: ${officialForm}. ${suffix}`,
     fi: `${q} kysymyksen aikarajattu harjoitus (${m} min${hasShortFreeDiagnostic(config) ? `; ilmainen ${freeCount} kysymystä / ${freeMin} min` : ""}) ${topicCount} aiheessa, teemakohtaiset pisteet ja vastauspalaute. Virallinen muoto: ${officialForm}. ${suffix}`,
     nb: `Tidsbegrenset test med ${q} spørsmål (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} spørsmål / ${freeMin} min` : ""}) på ${topicCount} temaer, med poeng per tema og gjennomgang. Offisielt format: ${officialForm}. ${suffix}`,
     sv: `Tidsatt övning med ${q} frågor (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} frågor / ${freeMin} min` : ""}) över ${topicCount} ämnesområden, med ämnespoäng och genomgång. Officiellt format: ${officialForm}. ${suffix}`,
@@ -517,25 +517,25 @@ function localizedPassRule(
     es: (o, p) =>
       `${o ? `Examen oficial: ${o}. ` : ""}Simulacro UniPrep2Go: objetivo ${p} % (no es nota oficial).`,
     de: (o, p) =>
-      `${o ? `Offizielle Prüfung: ${o}. ` : ""}UniPrep2Go-Mock: ${p} %-Ziel (keine offizielle Bestehensgrenze).`,
+      `${o ? `Offizielle Prüfung: ${o}. ` : ""}UniPrep2Go-Übung: ${p} %-Ziel (keine offizielle Bestehensgrenze).`,
     nl: (o, p) =>
-      `${o ? `Officieel examen: ${o}. ` : ""}UniPrep2Go-mock: ${p} % streefdoel (geen officiële norm).`,
+      `${o ? `Officieel examen: ${o}. ` : ""}UniPrep2Go-oefentest: ${p} % streefdoel (geen officiële norm).`,
     it: (o, p) =>
-      `${o ? `Esame ufficiale: ${o}. ` : ""}Mock UniPrep2Go: obiettivo ${p} % (non voto ufficiale).`,
+      `${o ? `Esame ufficiale: ${o}. ` : ""}Simulazione UniPrep2Go: obiettivo ${p} % (non voto ufficiale).`,
     pt: (o, p) =>
       `${o ? `Exame oficial: ${o}. ` : ""}Simulacro UniPrep2Go: meta ${p} % (não é nota oficial).`,
     cs: (o, p) =>
-      `${o ? `Oficiální zkouška: ${o}. ` : ""}UniPrep2Go mock: cíl ${p} % (není úřední hranice).`,
+      `${o ? `Oficiální zkouška: ${o}. ` : ""}Simulace UniPrep2Go: cíl ${p} % (není úřední hranice).`,
     pl: (o, p) =>
-      `${o ? `Egzamin urzędowy: ${o}. ` : ""}Mock UniPrep2Go: cel ${p} % (nie próg urzędowy).`,
+      `${o ? `Egzamin urzędowy: ${o}. ` : ""}Symulacja UniPrep2Go: cel ${p} % (nie próg urzędowy).`,
     da: (o, p) =>
-      `${o ? `Officiel prøve: ${o}. ` : ""}UniPrep2Go-mock: mål ${p} % (ikke officiel beståelsesgrænse).`,
+      `${o ? `Officiel prøve: ${o}. ` : ""}UniPrep2Go-test: mål ${p} % (ikke officiel beståelsesgrænse).`,
     fi: (o, p) =>
       `${o ? `Virallinen koe: ${o}. ` : ""}UniPrep2Go-harjoitus: tavoite ${p} % (ei virallinen rajapiste).`,
     nb: (o, p) =>
-      `${o ? `Offisiell prøve: ${o}. ` : ""}UniPrep2Go-mock: mål ${p} % (ikke offisiell grense).`,
+      `${o ? `Offisiell prøve: ${o}. ` : ""}UniPrep2Go-test: mål ${p} % (ikke offisiell grense).`,
     sv: (o, p) =>
-      `${o ? `Officiellt prov: ${o}. ` : ""}UniPrep2Go-mock: mål ${p} % (inte officiell gräns).`,
+      `${o ? `Officiellt prov: ${o}. ` : ""}UniPrep2Go-övning: mål ${p} % (inte officiell gräns).`,
   };
   const build = templates[locale] ?? templates.en;
   return build(officialPass, pct);

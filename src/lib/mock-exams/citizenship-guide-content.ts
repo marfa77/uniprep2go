@@ -248,7 +248,7 @@ const FINLAND_GUIDE_FI: CitizenshipGuideContent = {
   slug: "finland-kansalaisuuskoe-readiness-check",
   examLabel: "Kansalaisuuskoe",
   comparisonNote:
-    "Migri julkaisee sitovat säännöt ja oppimateriaalit ennen ensimmäistä koetta. Alla olevat luvut yhdistävät vahvistetut lakipäiviä ja alustavaa keskustelua — tarkista migri.fi.",
+    "Migri julkaisee sitovat säännöt ja oppimateriaalit ennen ensimmäistä koetta. Alla olevat luvut yhdistävät vahvistettuja lakipäiviä ja alustavaa keskustelua — tarkista migri.fi.",
   rows: [
     {
       label: "Voimaan",

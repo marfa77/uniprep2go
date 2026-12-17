@@ -229,7 +229,7 @@ const DE: CivicPageEnrichmentCopy = {
   labelPreview: "Vorschau",
   questionsShortFree: (free, full) => `${free} kostenlos · ${full} vollständig`,
   timeShortFree: (freeMin, fullMin) => `${freeMin} Min. kostenlos · ${fullMin} Min. vollständig`,
-  statusLivePrefix: "Live · ",
+  statusLivePrefix: "Aktiv · ",
   freeAccessClause: (freeCount) =>
     `erste ${freeCount} Fragen kostenlos (feste Reihenfolge), unbegrenzte Wiederholungen`,
   certifierEyebrow: "Wer den Test vergibt",
@@ -280,7 +280,7 @@ const NL: CivicPageEnrichmentCopy = {
   labelPreview: "Voorbeeld",
   questionsShortFree: (free, full) => `${free} gratis · ${full} volledig`,
   timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min volledig`,
-  statusLivePrefix: "Live · ",
+  statusLivePrefix: "Actief · ",
   freeAccessClause: (freeCount) =>
     `eerste ${freeCount} vragen gratis (vaste volgorde), onbeperkt herhalen`,
   certifierEyebrow: "Wie het examen afneemt",
@@ -541,9 +541,9 @@ const DA: CivicPageEnrichmentCopy = {
   labelPlannedQuestions: "Planlagte spørgsmål",
   labelComingSoon: "Kommer snart",
   labelPreview: "Forhåndsvisning",
-  questionsShortFree: (free, full) => `${free} gratis · ${full} fuld`,
+  questionsShortFree: (free, full) => `${free} gratis · ${full} fuld prøve`,
   timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min fuld`,
-  statusLivePrefix: "Live · ",
+  statusLivePrefix: "Aktiv · ",
   freeAccessClause: (freeCount) =>
     `første ${freeCount} spørgsmål gratis (fast rækkefølge), ubegrænsede forsøg`,
   certifierEyebrow: "Hvem står for prøven",
@@ -650,7 +650,7 @@ const NB: CivicPageEnrichmentCopy = {
   labelPreview: "Forhåndsvisning",
   questionsShortFree: (free, full) => `${free} gratis · ${full} i full prøve`,
   timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min full prøve`,
-  statusLivePrefix: "Live · ",
+  statusLivePrefix: "Aktiv · ",
   freeAccessClause: (freeCount) =>
     `første ${freeCount} spørsmål gratis (fast rekkefølge), ubegrensede forsøk`,
   certifierEyebrow: "Hvem arrangerer prøven",
@@ -701,7 +701,7 @@ const SV: CivicPageEnrichmentCopy = {
   labelPreview: "Förhandsvisning",
   questionsShortFree: (free, full) => `${free} gratis · ${full} fullständigt`,
   timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min fullständigt`,
-  statusLivePrefix: "Live · ",
+  statusLivePrefix: "Aktiv · ",
   freeAccessClause: (freeCount) =>
     `första ${freeCount} frågorna gratis (fast ordning), obegränsade försök`,
   certifierEyebrow: "Vem arrangerar provet",
