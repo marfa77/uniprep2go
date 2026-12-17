@@ -10,6 +10,7 @@
       },
       "domain_weights": [
         {
+          "domain": "Občanský základ (základy občanství)",
           "weight": "16 z 30 témat ve skutečné zkoušce"
         },
         {
@@ -31,15 +32,15 @@
       "candidate_qa": [
         {
           "q": "Kolik otázek má oficiální zkouška z reálií?",
-          "a": "30 otázek s výběrem odpovědi za 30 minut, úspěch 60 % (18/30)."
+          "a": "30 otázek s výběrem odpovědi za 30 minut, úspěch 60 % (18/30), jedna otázka z každého z 30 oficiálních témat."
         },
         {
           "q": "Potřebuji reálie k trvalému pobytu?",
-          "a": "Obvykle ne. Trvalý pobyt typicky vyžaduje jazyk (často A2)."
+          "a": "Obvykle ne. Trvalý pobyt typicky vyžaduje jazyk (často A2). Občanství obvykle vyžaduje B1 jazyk a reálie — ověřte výjimky na oficiálních stránkách MV ČR."
         },
         {
           "q": "Je kontrola UniPrep2Go oficiální zkouškou?",
-          "a": "Ne. Nezávislá diagnostika 60 otázek / 45 minut."
+          "a": "Ne. Nezávislá diagnostika 60 otázek / 45 minut / 70 %. Pro shodu s formátem použijte oficiální interaktivní modelový test a databanku NPI."
         }
       ]
     }
@@ -159,24 +160,38 @@
         }
       ],
       "high_yield_facts": [
-        "Vivre ensemble peut être satisfait par l'examen de 40 questions ou le cours de 24 heures.",
-        "Le règlement de 2017 fixe 1 heure et quatre langues ; pas de note officielle publiée (28/40 souvent cité).",
-        "Sproochentest (luxembourgeois) est une exigence distincte de la nationalité.",
-        "Inscription cours/examen généralement via SFA — dates et centres sur les pages officielles.",
-        "Simulation UniPrep2Go : 40 questions (version gratuite 25), 60 minutes, répartition 10/20/10 — pratique indépendante."
+        "Vous pouvez satisfaire Vivre ensemble en réussissant l'examen de 40 questions ou en complétant le cours reconnu de 24 heures — le même type de certificat.",
+        "Le règlement grand-ducal du 7 avril 2017 fixe 1 heure et quatre langues ; aucune note de passage officielle (28/40 souvent cité).",
+        "Le Sproochentest (luxembourgeois) est une exigence distincte de la nationalité.",
+        "Les thèmes officiels couvrent droits fondamentaux, institutions étatiques/communales, histoire du Grand-Duché et intégration européenne.",
+        "L'inscription au cours ou à l'examen passe en général par le SFA — confirmez dates et centres sur les pages officielles.",
+        "Un certificat de cours CAI ou le module Luxembourg de 6 h du pacte citoyen dispense seulement du module histoire du cours (18 h au lieu de 24 h), pas de l'examen où les 40 questions comptent.",
+        "La simulation UniPrep2Go reprend le format officiel — 40 questions (25 gratuites), 60 minutes, répartition 10/20/10, score par module — pratique indépendante."
       ],
       "candidate_qa": [
         {
-          "q": "Combien de questions compte l'examen Vivre ensemble ?",
-          "a": "40 QCM en 1 heure : 10 droits, 20 institutions, 10 histoire/UE. Note de passage non publiée — confirmer avec le SFA."
+          "q": "Combien de questions compte l'examen officiel Vivre ensemble ?",
+          "a": "40 QCM en 1 heure : 10 sur les droits fondamentaux, 20 sur les institutions de l'État et des communes, 10 sur l'histoire et l'intégration européenne. Le règlement ne publie pas de note de passage — les sites de préparation citent souvent 28/40 (70 %) ; confirmer auprès du SFA."
         },
         {
           "q": "Puis-je suivre un cours au lieu de l'examen ?",
-          "a": "Oui — le cours Vivre ensemble de 24 heures délivre le même certificat si vous le réussissez."
+          "a": "Oui. La réussite du cours Vivre ensemble de 24 heures délivre le même certificat — vérifiez places et langue d'enseignement sur les pages officielles du SFA."
         },
         {
-          "q": "Le contrôle UniPrep2Go est-il l'examen officiel ?",
-          "a": "Non — aide d'étude indépendante alignée sur les trois modules officiels."
+          "q": "Le certificat CAI m'exempte-t-il des questions d'histoire à l'examen Vivre ensemble ?",
+          "a": "Non. Le certificat de cours civique CAI ou le module Luxembourg de 6 h du pacte citoyen ne dispense que du module histoire du cours (18 h au lieu de 24 h). À l'examen, vous devez réussir les 40 questions, histoire incluse."
+        },
+        {
+          "q": "Le Sproochentest est-il la même chose que Vivre ensemble ?",
+          "a": "Non. Le Sproochentest est l'exigence de langue luxembourgeoise ; Vivre ensemble est le certificat de connaissances « vivre ensemble » (examen ou cours)."
+        },
+        {
+          "q": "Le contrôle UniPrep2Go est-il l'examen officiel au Luxembourg ?",
+          "a": "Non. La simulation française de 40 questions (version 25 gratuites) et la paire Anki (239 cartes FR + 239 EN) sont des aides d'étude indépendantes alignées sur les trois modules officiels — pas des examens Guichet.lu / SFA."
+        },
+        {
+          "q": "Que contient la paire Anki UniPrep2Go Vivre ensemble ?",
+          "a": "Deux fichiers .apkg, 239 cartes en français et 239 en anglais, avec sous-paquets par module officiel (droits 42, institutions 104, histoire et UE 49) plus contexte examen/nationalité et vie quotidienne. Chaque carte a une explication ; 22 cartes signalent les pièges courants."
         }
       ]
     }
@@ -210,23 +225,30 @@
         }
       ],
       "high_yield_facts": [
-        "Laki voimaan 1.1.2027; kansalaisuuskoe hakemuksille 1.3.2027 alkaen.",
-        "Koskee 18–64-vuotiaita; alle 18-v. ja 65+ vapautettuja.",
-        "Testi suomeksi tai ruotsiksi — ei englanniksi.",
-        "UniPrep2Go: 60 kysymystä / 45 min / 70 % — itsenäinen harjoitus, ei Migri-materiaalia."
+        "Kansalaisuuslaki (SäädK 552/2026) astuu voimaan 1.1.2027; kansalaisuuskoe koskee hakemuksia, jotka jätetään 1.3.2027 alkaen.",
+        "Siirtymä: hakemukset 28.2.2027 mennessä käsitellään vanhojen sääntöjen mukaan — tarkista hakemuspäivä migri.fi-sivuilta.",
+        "Koskee 18–64-vuotiaita hakijoita; alle 18-v. ja 65+ ovat testin ulkopuolella.",
+        "Migri järjestää kokeen; Helsingin yliopisto kirjoittaa oppimateriaalin ja kysymykset — julkaisu noin 2026–2027 vaihteessa, ensimmäiset suoritukset noin maaliskuussa 2027.",
+        "Koe suomeksi tai ruotsiksi — ei englanniksi. Digitaalinen monivalinta seitsemässä suunnitellussa paikassa (pääkaupunkiseutu, Tampere, Turku, Oulu, Vaasa, Kuopio, Rovaniemi).",
+        "Vapautukset: suomen- tai ruotsinkielinen ylioppilastutkinto, Suomessa suoritettu korkeakoulututkinto suomeksi/ruotsiksi tai erittäin painavat syyt.",
+        "UniPrep2Go: 60 kysymystä / 45 min / 70 % — ilmainen 25 kysymyksen aloitus — 120 kysymyksen pankista (30 per teema) sekä 120 kortin Anki-paketti samasta pankista."
       ],
       "candidate_qa": [
         {
           "q": "Milloin kansalaisuuskoe alkaa?",
-          "a": "Hakemuksille 1.3.2027 alkaen, ellei vapautusta ole."
+          "a": "Hakemuksille 1.3.2027 alkaen, ellei vapautusta ole. Laki voimaan 1.1.2027."
         },
         {
           "q": "Onko virallista ilmaista kysymäpankkia?",
-          "a": "Ei vielä täyttä julkista pankkia — seuraa migri.fi ja HY-oppimateriaaleja."
+          "a": "Ei vielä täyttä julkista ajoitettua pankkia — seuraa migri.fi ja HY-oppimateriaaleja."
+        },
+        {
+          "q": "Mikä on läpäisyraja?",
+          "a": "Muutettu laki: läpäisy useimpien oikein; hallituksen esityksissä noin 70 % — vahvista migri.fi."
         },
         {
           "q": "Myykö UniPrep2Go Anki-paketin?",
-          "a": "Kyllä — 120 kortin suomenkielinen paketti samasta pankista kuin mock."
+          "a": "Kyllä — 120 kortin suomenkielinen paketti samasta pankista kuin /mock-exams/finland-kansalaisuuskoe-readiness-check. Itsenäinen harjoitus — ei Migri-materiaalia."
         }
       ]
     }
@@ -318,20 +340,42 @@
   "naturalisation-francaise": {
     "fr": {
       "exam_facts": {
+        "exam_name": "Examen civique (France)",
+        "administered_by": "Centres agréés (CCI Paris Île-de-France, France Éducation international) sous cadre ministériel",
         "question_count": "40 questions à choix multiples",
         "time_limit": "45 minutes maximum",
         "passing_score": "32 bonnes réponses sur 40 (80 %)",
-        "scoring_scale": "32/40 (80 %)"
+        "scoring_scale": "32/40 (80 %)",
+        "delivery": "40 questions à choix multiples en français sur support numérique, 45 minutes maximum, 32 bonnes réponses sur 40 requises (80 %)"
       },
       "domain_weights": [
         {
+          "domain": "Naturalisation par décret (4 domaines — F39426)",
           "weight": "1) Grands repères histoire · 2) Principes, symboles et institutions · 3) Exercice de la citoyenneté · 4) France en Europe et dans le monde"
         },
         {
+          "domain": "Première carte pluriannuelle / de résident (5 thèmes — F39530)",
           "weight": "Principes et valeurs · Droits et devoirs · Histoire, géo et culture · Système institutionnel · Vivre dans la société française"
         },
         {
+          "domain": "Format d'épreuve (les deux parcours)",
           "weight": "40 QCM · 45 min max · 32 bonnes réponses (80 %)"
+        }
+      ],
+      "high_yield_facts": [
+        "L'examen civique n'est pas un examen de langue : DELF, DALF, TCF, TEF et preuves B1/B2 restent distinctes.",
+        "Naturalisation par décret : programme en 4 domaines sur service-public.gouv.fr/F39426. Première carte pluriannuelle ou de résident : mêmes 40/32/45 avec 5 thèmes sur F39530.",
+        "Le français requis pour la naturalisation par décret est en principe B2 — vérifiez les exceptions sur Service Public.",
+        "UniPrep2Go propose des questions d'entraînement originales, pas les sujets officiels des centres agréés."
+      ],
+      "candidate_qa": [
+        {
+          "q": "Le DELF remplace-t-il l'examen civique ?",
+          "a": "Non. Le DELF/DALF/TCF attestent le niveau de langue. L'examen civique vérifie les connaissances sur l'histoire, les institutions et la vie en société."
+        },
+        {
+          "q": "Où vérifier le format officiel ?",
+          "a": "Service Public F39426 (naturalisation) et F39530 (titre de séjour) : 40 QCM, 45 min, 32 bonnes réponses. Formation officielle : formation-civique.interieur.gouv.fr."
         }
       ]
     }
@@ -433,9 +477,10 @@
         }
       ],
       "high_yield_facts": [
-        "Pas de QCM fédéral unique — cantons/communes fixent entretiens ou tests locaux.",
-        "Staatskunde fédérale distincte des preuves de langue fide.",
-        "UniPrep2Go : diagnostic fédéral en français (60/45/70) — pas l'examen communal."
+        "La Staatskunde fédérale est distincte des preuves de langue fide / séjour.",
+        "Le canton et la commune peuvent ajouter des questions ou entretiens locaux — vérifiez auprès de votre commune.",
+        "UniPrep2Go propose des contrôles fédéraux DE/FR/IT et un bundle Anki trilingue.",
+        "Les decks de langue ne remplacent pas la Staatskunde suisse."
       ],
       "candidate_qa": [
         {
@@ -471,9 +516,10 @@
         }
       ],
       "high_yield_facts": [
-        "Kein bundesweiter MCQ — Kanton/Gemeinde legen Format fest.",
-        "Föderale Staatskunde getrennt von fide-Sprachnachweis.",
-        "UniPrep2Go: 60/45/70 Bundesdiagnose auf Deutsch — nicht das Gemeindeformat."
+        "Föderale Staatskunde ist getrennt vom fide-/Aufenthalts-Sprachnachweis.",
+        "Kanton und Gemeinde können lokale Fragen oder Gespräche hinzufügen — bei Ihrer Gemeinde nachfragen.",
+        "UniPrep2Go bietet deutsche, französische und italienische Bundes-Checks sowie ein dreisprachiges Anki-Bündel.",
+        "Sprachdecks (Französisch/Deutsch) helfen beim Wortschatz, ersetzen aber keine Staatskunde."
       ],
       "candidate_qa": [
         {
@@ -642,9 +688,10 @@
         }
       ],
       "high_yield_facts": [
-        "Nessun MCQ federale unico — cantone/comune definiscono il controllo locale.",
-        "Staatskunde federale separata dalle prove linguistiche fide.",
-        "UniPrep2Go: diagnostica federale in italiano (60/45/70) — non l'esame comunale."
+        "La Staatskunde federale è separata dalle prove linguistiche fide / residenza.",
+        "Cantone e comune possono aggiungere domande o colloqui locali — verificare presso il comune.",
+        "UniPrep2Go offre controlli federali DE/FR/IT e un bundle Anki in tre lingue.",
+        "I mazzi lingua non sostituiscono la Staatskunde svizzera."
       ],
       "candidate_qa": [
         {

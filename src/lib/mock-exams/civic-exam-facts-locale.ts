@@ -233,7 +233,7 @@ const DA: CivicExamFactsChrome = {
   highYieldHeading: "Vigtige fakta (ofte i prøven)",
   whatChangedHeading: "Ændringer i den aktuelle prøvecyklus",
   verifyFooterPrefix: "Bekræft gebyrer, tidsplan og administration på",
-  verifyFooterSuffix: "Uafhængigt studiehjælp — ikke officielt prøvemateriale.",
+  verifyFooterSuffix: "Uafhængig studiehjælp — ikke officielt prøvemateriale.",
   sessionQuestionsValue: (count) => `${count} i denne timedetest`,
   sessionTimeValue: (minutes) => `${minutes} minutter i denne test`,
   sessionPassValue: (percent) => `${percent} % i denne UniPrep2Go-test`,

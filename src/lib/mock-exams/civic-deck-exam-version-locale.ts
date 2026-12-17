@@ -139,7 +139,7 @@ const BY_LOCALE: Record<MockRunnerUiLocale, CivicDeckExamVersionChrome> = {
     passRule: "Beståelseskrav",
     doesNotReplace: "Erstatter ikke",
     currentOutline: "Gældende officielt program",
-    independentStudy: "Uafhængigt studiehjælp — ikke officielt prøvemateriale.",
+    independentStudy: "Uafhængig studiehjælp — ikke officielt prøvemateriale.",
   },
   fi: {
     kicker: "Koetta koskevat tiedot ja lähteet",

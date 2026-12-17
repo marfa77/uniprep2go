@@ -137,7 +137,7 @@ export const CIVIC_SOURCE_LABEL_BY_SLUG_URL: Readonly<
       "https://www.integratie-inburgering.be/nl/inburgering/maatschappelijke-orientatie":
         "AgII — maatschappelijke oriëntatie",
       "https://www.integratie-inburgering.be/nl/documenten":
-        "AgII — reglement cursus en test MO (PDF-index)",
+        "AgII — reglement cursus en test MO (PDF-overzicht)",
       "https://www.vlaamsparlement.be/nl/parlementair-werk/commissies/commissievergaderingen/1714645/verslag/1717724":
         "Vlaams Parlement — standaardtest MO (14 mrt 2023)",
       "https://www.integratie-inburgering.be/nl/wat-kunnen-we-voor-jou-doen/ondersteuning-voor-je-organisatie-of-lokaal-bestuur/juridische-dienstverlening/inburgering/documenten-in-het-kader-van-inburgering":
