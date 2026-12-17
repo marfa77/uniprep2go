@@ -37,6 +37,8 @@ export function MockCitizenshipGuideCtaBar({
   const chrome = guideChrome ?? {
     ctaEyebrowTop: "Free practice",
     ctaEyebrowBottom: "Ready to score your weak topics?",
+    sectionAriaStartPractice: "Start practice",
+    sectionAriaPracticeAgain: "Practice again",
     startFreeMock: (examLabel: string) => `Start free ${examLabel} mock`,
     deckLiveFallback: "Get Anki deck",
     deckPlannedFallback: "Anki deck",

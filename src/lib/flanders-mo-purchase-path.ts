@@ -82,9 +82,16 @@ export const FLANDERS_MO_WHATS_INSIDE_NL = {
   telegram: "Optioneel studeren via Telegram in @uniprep2go_bot",
 } as const;
 
+export type FlandersMoWhatsInsideCopy = {
+  browserFlashcards: (cardCount: number) => string;
+  mockFlips: string;
+  anki: (cardCount: number) => string;
+  telegram: string;
+};
+
 export function flandersMoWhatsInsideCopy(
   locale?: MockRunnerUiLocale | null,
-): typeof FLANDERS_MO_WHATS_INSIDE {
+): FlandersMoWhatsInsideCopy {
   return locale === "nl" ? FLANDERS_MO_WHATS_INSIDE_NL : FLANDERS_MO_WHATS_INSIDE;
 }
 
