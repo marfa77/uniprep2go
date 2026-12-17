@@ -230,7 +230,9 @@ export function MockQuestionReviewSection({
           ref={highlightRef}
           className="mt-6 rounded-2xl border-2 border-[#18140f] bg-[#18140f] p-5 text-[#fffaf0] transition-shadow sm:p-6"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#f5d0c0]">
+          <p
+            className={`font-mono text-xs tracking-[0.2em] text-[#f5d0c0] ${locale === "en" ? "uppercase" : ""}`}
+          >
             {gateCopy.lockedCount(lockedCount)}
           </p>
           <p className="mt-3 text-base font-semibold leading-7">{gateCopy.paidIncludesFullExplanations}</p>

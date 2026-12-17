@@ -132,7 +132,7 @@ export const SV: MockResultCopy = {
   handoffGapsBody:
     "Ditt resultat visar luckor som den här rapporten inte stänger ensam. Daglig riktad repetition av samma ämnen — gör sedan om den här simulatorn om 3–7 dagar.",
   handoffMomentumBody:
-    "Utan repetition bleknar ett bra resultat på några dagar. Håll daglig spaced recall på missade ämnen fram till provdagen.",
+    "Utan repetition bleknar ett bra resultat på några dagar. Håll daglig intervallrepetering på missade ämnen fram till provdagen.",
   handoffFixWeakDeck: "Öva svaga ämnen innan du gör om",
   handoffOpenDeck: "Öppna kopplad förberedelsekortlek",
   handoffViewWeakTopics: "Visa svaga ämnen i kortleken",

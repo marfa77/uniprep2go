@@ -132,6 +132,17 @@ import {
 } from "@/lib/fr-examen-civique-purchase-path";
 import { resolveDeckCardCount } from "@/lib/deck-card-count";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
+import {
+  buildCivicHeroPassLine,
+  civicHeaderCtaLabel,
+  civicHeroLine,
+  civicLandingArticleLang,
+  civicLandingDisplayHeadline,
+  civicLandingEyebrow,
+  civicUnofficialNote,
+  usesGenericCivicLandingSurface,
+} from "@/lib/mock-exams/civic-mock-landing-surface";
+import { civicMockRunnerUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 
 export const revalidate = 3600;
 
@@ -248,6 +259,18 @@ export default async function MockExamPage({
         deckCardCount: flandersDeckCardCount ?? 0,
       })
     : null;
+  const genericCivicLocale = usesGenericCivicLandingSurface(config.slug)
+    ? civicMockRunnerUiLocale(config.slug)
+    : null;
+  const civicDeckCardCount =
+    genericCivicLocale && config.linkedDeckSlug
+      ? resolveDeckCardCount(config.linkedDeckSlug) ?? config.ankiDeckCardCount ?? null
+      : null;
+  const civicHeroPassLine =
+    genericCivicLocale && civicDeckCardCount != null
+      ? buildCivicHeroPassLine(config.slug, config, civicDeckCardCount)
+      : null;
+  const civicUnofficial = civicUnofficialNote(config.slug);
   const accessState = deepScrubBuyerPayload(getMockAccessState(slug));
   const clientConfig = deepScrubBuyerPayload(config);
   const bankLoad = await loadLiveQuestionBank(slug);
@@ -255,6 +278,8 @@ export default async function MockExamPage({
   const runnable = bankLoad.ok && hasServeableMockBank(slug, questions);
   const jsonLd = buildMockExamPageJsonLd(config);
   const seoCopy = buildMockSeoPageCopy(config);
+  const displayHeadline = civicLandingDisplayHeadline(config.slug, seoCopy.headline);
+  const displayEyebrow = civicLandingEyebrow(config.slug, mockEyebrow(config));
   const nicheLead = getNicheGooglePageLead(config.slug);
   const sampleQuestions =
     // Samples are the main proof of quality for ad visitors, so show them on
@@ -363,9 +388,12 @@ export default async function MockExamPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteHeader
+        chromeLocale={genericCivicLocale ?? (isFrExamenCiviqueMockSlug(config.slug) ? "fr" : null)}
         cta={{
           href: "#start-mock",
-          label: isFrExamenCiviqueMockSlug(config.slug) ? FR_EXAMEN_CIVIQUE_HEADER_CTA : "Free practice test",
+          label: isFrExamenCiviqueMockSlug(config.slug)
+            ? FR_EXAMEN_CIVIQUE_HEADER_CTA
+            : civicHeaderCtaLabel(config.slug, "Free practice test"),
         }}
       />
       <FunnelTracker
@@ -386,7 +414,7 @@ export default async function MockExamPage({
             ? "fr"
             : isFlandersMoMockSlug(config.slug)
               ? "nl"
-              : undefined
+              : civicLandingArticleLang(config.slug)
         }
         tabIndex={-1}
         className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"
@@ -403,15 +431,20 @@ export default async function MockExamPage({
         />
 
         <p className="mt-5 text-sm tracking-normal text-[#1f3a5f] sm:text-base">
-          {mockEyebrow(config)}
+          {displayEyebrow}
         </p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-          {seoCopy.headline}
+          {displayHeadline}
         </h1>
         {isFrExamenCiviqueMockSlug(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
             <p className="text-base font-medium leading-7 text-[#18140f]">{FR_EXAMEN_CIVIQUE_HERO_LINE}</p>
             <p className="text-sm leading-6 text-[#4f493e]">{FR_EXAMEN_CIVIQUE_AUDIENCE_LINE}</p>
+          </div>
+        ) : null}
+        {genericCivicLocale && civicHeroLine(config.slug) ? (
+          <div className="mt-4 max-w-3xl space-y-2">
+            <p className="text-base font-medium leading-7 text-[#18140f]">{civicHeroLine(config.slug)}</p>
           </div>
         ) : null}
         {isFlandersMoMockSlug(config.slug) ? (
@@ -452,6 +485,29 @@ export default async function MockExamPage({
                 support@uniprep2go.study
               </a>
             </p>
+          </div>
+        ) : null}
+        {genericCivicLocale && civicHeroPassLine && config.linkedDeckSlug ? (
+          <div className="mt-4 max-w-3xl space-y-2">
+            <p className="text-sm leading-6 text-[#4f493e]">{civicHeroPassLine}</p>
+            <ExamPassWhatsInside
+              cardCount={civicDeckCardCount ?? undefined}
+              deckSlug={config.linkedDeckSlug}
+              includesAnkiDeck={resolveExamSkuFromMockSlug(config.slug)?.hasDeck ?? false}
+              locale={genericCivicLocale}
+              questionCount={config.questionCount}
+            />
+            {civicUnofficial ? (
+              <p className="text-sm leading-6 text-[#5f5749]">
+                {civicUnofficial}{" "}
+                <a
+                  className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
+                  href="mailto:support@uniprep2go.study"
+                >
+                  support@uniprep2go.study
+                </a>
+              </p>
+            ) : null}
           </div>
         ) : null}
         {isFlandersMoMockSlug(config.slug) ? (

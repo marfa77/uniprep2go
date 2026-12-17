@@ -132,7 +132,7 @@ export const PL: MockResultCopy = {
   handoffGapsBody:
     "Twój wynik pokazuje luki, których ten raport sam nie zamknie. Codzienna, ukierunkowana powtórka tych samych tematów — potem powtórz ten symulator za 3–7 dni.",
   handoffMomentumBody:
-    "Bez powtórki dobry wynik znika w kilka dni. Prowadź codzienne spaced recall przy pominiętych tematach aż do dnia egzaminu.",
+    "Bez powtórki dobry wynik znika w kilka dni. Prowadź codzienne powtórki rozłożone w czasie przy pominiętych tematach aż do dnia egzaminu.",
   handoffFixWeakDeck: "Ćwicz słabe tematy przed powtórką",
   handoffOpenDeck: "Otwórz powiązaną talię do nauki",
   handoffViewWeakTopics: "Zobacz słabe tematy w talii",

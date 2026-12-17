@@ -132,7 +132,7 @@ export const DA: MockResultCopy = {
   handoffGapsBody:
     "Din score viser huller, som denne rapport ikke lukker alene. Daglig målrettet repetition af de samme emner — gentag derefter denne simulator om 3–7 dage.",
   handoffMomentumBody:
-    "Uden repetition falmer en god score på få dage. Hold daglig spaced recall på missede emner frem til eksamensdagen.",
+    "Uden repetition falmer en god score på få dage. Hold daglig spredt genkaldelse på missede emner frem til eksamensdagen.",
   handoffFixWeakDeck: "Øv svage emner før gentagelse",
   handoffOpenDeck: "Åbn tilknyttet forberedelsesdeck",
   handoffViewWeakTopics: "Se svage emner i deck",

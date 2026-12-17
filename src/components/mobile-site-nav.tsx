@@ -21,9 +21,11 @@ const navLinks = [
 export function MobileSiteNav({
   authHref = "/login",
   authLabel = "Sign in",
+  menuLabel = "Menu",
 }: {
   authHref?: string;
   authLabel?: string;
+  menuLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -92,7 +94,7 @@ export function MobileSiteNav({
         onClick={() => setOpen((value) => !value)}
         type="button"
       >
-        Menu
+        {menuLabel}
       </button>
       {open ? (
         <>

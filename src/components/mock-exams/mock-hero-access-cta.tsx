@@ -29,6 +29,8 @@ import {
   isFrExamenCiviqueMockSlug,
 } from "@/lib/fr-examen-civique-purchase-path";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
+import { civicMockRunnerUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
+import { getCivicHeroAccessCopy } from "@/lib/mock-exams/civic-mock-landing-surface";
 
 /** The question bank is the second hero action. A live deck is a line under it. */
 export function heroAccessActions(input: {
@@ -104,26 +106,39 @@ export function MockHeroAccessCta({
   const accessUi: ExamPassAccessUi = { examPassActive: access.examPassUnlocked };
   const activeLabel = examPassAccessLabel(accessUi);
   const french = isFrExamenCiviqueMockSlug(config.slug);
+  const civicLocale = civicMockRunnerUiLocale(config.slug);
+  const civicHero =
+    civicLocale && !french ? getCivicHeroAccessCopy(civicLocale, config) : null;
   const valueLine = activeLabel
     ? french
       ? `${activeLabel} — lancez un simulateur complet ou le mode cartes`
-      : `${activeLabel} — start a full mock or flip the bank`
+      : civicHero
+        ? civicHero.valueLineActive(activeLabel)
+        : `${activeLabel} — start a full mock or flip the bank`
     : unlimited
       ? french
         ? "Accès illimité actif"
-        : "Unlimited access active"
+        : civicHero
+          ? civicHero.valueLineUnlimited
+          : "Unlimited access active"
       : french
         ? FR_EXAMEN_CIVIQUE_HERO_ACCESS_LINE(freeCount)
-        : `Free ${freeCount}-question diagnostic · full topic report`;
+        : civicHero
+          ? civicHero.valueLineFree(freeCount)
+          : `Free ${freeCount}-question diagnostic · full topic report`;
 
   const primaryLabel = unlimited
     ? french
       ? `Démarrer le simulateur (${config.questionCount} questions)`
-      : `Start full ${config.questionCount}-question mock`
+      : civicHero
+        ? civicHero.startFullMock(config.questionCount)
+        : `Start full ${config.questionCount}-question mock`
     : hasShortFreeDiagnostic(config)
       ? french
         ? FR_EXAMEN_CIVIQUE_START_DIAGNOSTIC
-        : `Start free ${freeCount}-question diagnostic`
+        : civicHero
+          ? civicHero.startFreeDiagnostic(freeCount)
+          : `Start free ${freeCount}-question diagnostic`
       : french
         ? `Test gratuit (${config.questionCount} questions)`
         : `Start free ${config.questionCount}-question mock`;
@@ -147,6 +162,7 @@ export function MockHeroAccessCta({
               <ExamPassWhatsInside
                 deckSlug={linkedDeck?.slug ?? ""}
                 includesAnkiDeck={examPassHasDeck}
+                locale={civicLocale && civicLocale !== "en" ? civicLocale : undefined}
                 questionCount={config.questionCount}
               />
             )}
