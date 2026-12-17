@@ -19,7 +19,7 @@ const PROD_FAQ_COUNT: Readonly<Partial<Record<string, number>>> = {
   "naturalisation-suisse-readiness-check": 18,
   "leben-in-deutschland-readiness-check": 18,
   "swiss-citizenship-readiness-check": 18,
-  "belgium-flanders-mo-readiness-check": 18,
+  "belgium-flanders-mo-readiness-check": 19,
   "naturalizzazione-svizzera-readiness-check": 18,
   "portugal-nacionalidade-readiness-check": 18,
   "czech-citizenship-readiness-check": 18,
@@ -69,12 +69,7 @@ describe("civic localized FAQs", () => {
       const englishFaqs = buildMockExamFaqs(config!);
       const prodCount = prodFaqCountForSlug(slug, englishFaqs.length);
 
-      if (slug === "belgium-flanders-mo-readiness-check") {
-        // Prod JSON-LD baseline is 18; NL localized FAQ set currently emits 19 (pre-r10).
-        expect(uiFaqs.length).toBe(19);
-      } else {
-        expect(uiFaqs.length).toBe(prodCount);
-      }
+      expect(uiFaqs.length).toBe(prodCount);
       if (!isFrExamenCiviqueMockSlug(slug)) {
         expect(uiFaqs.length).toBeGreaterThanOrEqual(10);
       }

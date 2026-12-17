@@ -32,6 +32,7 @@ import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 import { civicMockRunnerUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import { getCivicHeroAccessCopy } from "@/lib/mock-exams/civic-mock-landing-surface";
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
+import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
 
 /** The question bank is the second hero action. A live deck is a line under it. */
@@ -113,6 +114,10 @@ export function MockHeroAccessCta({
     civicLocale && !french ? getCivicHeroAccessCopy(civicLocale, config) : null;
   const civicChrome =
     civicLocale && civicLocale !== "en" ? getCivicChromeCopy(civicLocale) : null;
+  const heroSectionAria =
+    !civicLocale || civicLocale === "en"
+      ? "Mock access and question bank"
+      : getCivicChromeAria(civicLocale).mockAccessSection;
   const civicCheckoutLabel =
     french
       ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
@@ -158,7 +163,7 @@ export function MockHeroAccessCta({
         : `Start free ${config.questionCount}-question mock`;
 
   return (
-    <section aria-label="Mock access and question bank" className="mt-5" id="mock-hero-cta">
+    <section aria-label={heroSectionAria} className="mt-5" id="mock-hero-cta">
       <p className="text-base text-[#4f493e]">{valueLine}</p>
       <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a className={btnPrimary} href="#start-mock">
