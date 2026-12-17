@@ -149,10 +149,14 @@ export function MockExamHowToPrepareSection({
   const official = civicLocale
     ? resolveCivicOfficialResources(config, civicLocale)
     : getMockOfficialResources(config);
-  const howToPrepare = civicLocale
+  const howToPrepareRaw = civicLocale
     ? seoOverrides?.howToPrepare
     : seoOverrides?.howToPrepare ?? copy.howToPrepare;
-  if (civicLocale && !howToPrepare?.trim()) {
+  const howToPrepare = howToPrepareRaw?.trim() ?? "";
+  if (civicLocale && !howToPrepare) {
+    return null;
+  }
+  if (!howToPrepare) {
     return null;
   }
   const verifyCertifier = civicDisplayExamBody(
