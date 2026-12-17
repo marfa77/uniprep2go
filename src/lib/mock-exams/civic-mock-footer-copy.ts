@@ -160,7 +160,7 @@ const DE: CivicFooterCopy = {
 
 const NL: CivicFooterCopy = {
   navPracticeTests: "Oefentests",
-  navDecks: "Kortspellen",
+  navDecks: "Pakketten",
   navQuestions: "Vragen",
   navSignIn: "Inloggen",
   navAccount: "Account",
@@ -376,7 +376,7 @@ const FI: CivicFooterCopy = {
   legalContact: "Yhteystiedot",
   legalPress: "Lehdistö ja viittaukset",
   cookieSettingsLabel: "Älä seuraa / Evästeasetukset",
-  siteByLabel: "Sivusto:",
+  siteByLabel: "Sivuston tekijä",
   sisterPrep2Go: "Prep2Go — kielikurssit",
   sisterGaivota: "Gaivota — sarjakuvat",
   sisterRoleRadar: "Role Radar — työtiivistelmät seniorille",

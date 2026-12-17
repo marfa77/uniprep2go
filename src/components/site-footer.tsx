@@ -80,7 +80,10 @@ export function SiteFooter({
             </Link>
           </>
         )}
-        <CookieSettingsFooterLink label={civicFooter?.cookieSettingsLabel} />
+        <CookieSettingsFooterLink
+          chromeLocale={chromeLocale}
+          label={civicFooter?.cookieSettingsLabel}
+        />
       </nav>
       <div className="border-t border-line pt-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">

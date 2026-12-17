@@ -34,6 +34,8 @@ const EXAM_BODY_BY_SLUG: Readonly<Record<string, string>> = {
     "Norge — statsborgerprøven (offisiell format på UDI; denne siden er lengre tematrening)",
   "sweden-medborgarskapsprov-readiness-check":
     "Sverige — medborgarskapsprov (nytt samhällskunskapstest; bekräfta format hos UHR)",
+  "belgium-flanders-mo-readiness-check":
+    "Vlaanderen — maatschappelijke oriëntatie (AgII; standaardtest MO 41 vragen na cursus — geen federale nationaliteits-MCQ)",
 };
 
 /** Topic id → display label for landing/report UI (SEO config labels may stay English). */

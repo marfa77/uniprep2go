@@ -133,7 +133,7 @@ const DE: CivicAboutBlockLabels = {
   headingWhoFor: "Für wen diese Prüfung ist",
   headingHowToPrepare: "So bereiten Sie sich vor",
   howToPrepareVerifyLead: (certifier) =>
-    `Gebühren, Zulassung und Termine bei ${certifier} prüfen, bevor Sie die echte Prüfung buchen.`,
+    `Prüfen Sie Gebühren, Zulassung und Termine bei ${certifier}, bevor Sie die echte Prüfung buchen.`,
   labelBuiltFor: "Zielgruppe:",
   labelTopicsOnTest: "Themen dieser Übungssimulation:",
   labelPlannedTopicsOnTest: "Geplante Themen dieser Übung:",
@@ -181,7 +181,7 @@ const NL: CivicAboutBlockLabels = {
   leadOfficialFacts:
     "Structuur en domeingewichten controleren bij de certificerende instantie vóór de examendag.",
   howToPrepareLive: (certifier, practiceLabel) =>
-    `Begin met deze gratis getimede diagnosticering voor zwakke domeinen bij ${practiceLabel}, bekijk daarna het programma van ${certifier} op de officiële site en oefen gemiste onderwerpen met het gekoppelde Anki-deck.`,
+    `Begin met deze gratis getimede oefendiagnose voor zwakke domeinen bij ${practiceLabel}, bekijk daarna het programma van ${certifier} op de officiële site en oefen gemiste onderwerpen met het gekoppelde Anki-deck.`,
   deckDownloadNote:
     "Als een Anki-deck is inbegrepen, levert dezelfde Exam Pass de .apkg-download.",
 };
@@ -190,7 +190,7 @@ const IT: CivicAboutBlockLabels = {
   whatIsHeading: (examName) => `Che cos'è l'esame ${examName}?`,
   labelAdministeredBy: "Gestito da:",
   labelOfficialSite: "sito ufficiale ↗",
-  labelOfficialFormat: "Formato ufficiale:",
+  labelOfficialFormat: "Formato ufficiale dell'esame:",
   labelOfficialResources: "Risorse ufficiali:",
   headingWhoFor: "A chi è rivolto l'esame",
   headingHowToPrepare: "Come prepararsi",

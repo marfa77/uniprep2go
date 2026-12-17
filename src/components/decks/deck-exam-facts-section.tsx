@@ -1,5 +1,6 @@
 import type { Deck } from "@/lib/decks";
 import { getExamFactsProfileForDeck, type ExamFactsProfile } from "@/lib/exam-facts";
+import type { CivicExamFactsChrome } from "@/lib/mock-exams/civic-exam-facts-locale";
 
 type DeckExamFactsSectionProps = {
   deck?: Deck;
@@ -12,6 +13,8 @@ type DeckExamFactsSectionProps = {
    */
   sessionQuestions?: Array<{ domain: string; questions: number }>;
   hideDomainWeights?: boolean;
+  /** Localized dl/table labels on non-English civic mock landings. */
+  fieldChrome?: CivicExamFactsChrome;
 };
 
 export function DeckExamFactsSection({
@@ -20,6 +23,7 @@ export function DeckExamFactsSection({
   compact = false,
   sessionQuestions,
   hideDomainWeights = false,
+  fieldChrome,
 }: DeckExamFactsSectionProps) {
   const profile =
     profileProp ?? (deck ? getExamFactsProfileForDeck(deck.slug) : null);
@@ -43,12 +47,12 @@ export function DeckExamFactsSection({
 
       <dl className={`grid gap-px overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#18140f]/10 sm:grid-cols-2 ${compact ? "mt-4" : "mt-6"}`}>
         {[
-          ["Questions", facts.question_count],
-          ["Time", facts.time_limit],
-          ["Passing score", facts.passing_score],
-          ["Scoring", facts.scoring_scale],
-          ["Delivery", facts.delivery],
-          ["Administered by", facts.administered_by],
+          [fieldChrome?.questions ?? "Questions", facts.question_count],
+          [fieldChrome?.time ?? "Time", facts.time_limit],
+          [fieldChrome?.passingScore ?? "Passing score", facts.passing_score],
+          [fieldChrome?.scoring ?? "Scoring", facts.scoring_scale],
+          [fieldChrome?.delivery ?? "Delivery", facts.delivery],
+          [fieldChrome?.administeredBy ?? "Administered by", facts.administered_by],
         ]
           .filter(([, value]) => Boolean(value))
           .map(([label, value]) => (
@@ -66,16 +70,24 @@ export function DeckExamFactsSection({
       deck?.slug !== "cfa-level-1-anki-deck" ? (
         <div className="mt-8">
           <h3 className="text-lg font-semibold tracking-tight">
-            {sessionQuestions ? "Topics, official weights, and this check" : "Knowledge domains and weights"}
+            {sessionQuestions
+              ? fieldChrome
+                ? `${fieldChrome.domainColumn}, ${fieldChrome.weightColumn.toLowerCase()} — ${fieldChrome.sessionColumn.toLowerCase()}`
+                : "Topics, official weights, and this check"
+              : fieldChrome?.domainHeading ?? "Knowledge domains and weights"}
           </h3>
           <div className="mt-4 overflow-x-auto rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70">
             <table className="w-full min-w-[480px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-[#18140f]/15 font-mono text-xs uppercase tracking-[0.18em] text-[#7a6e5a]">
-                  <th className="px-5 py-4 font-medium">Domain</th>
-                  <th className="px-5 py-4 font-medium">Official weight</th>
+                  <th className="px-5 py-4 font-medium">{fieldChrome?.domainColumn ?? "Domain"}</th>
+                  <th className="px-5 py-4 font-medium">
+                    {fieldChrome?.weightColumn ?? "Official weight"}
+                  </th>
                   {sessionQuestions ? (
-                    <th className="px-5 py-4 font-medium">Questions on this check</th>
+                    <th className="px-5 py-4 font-medium">
+                      {fieldChrome?.sessionColumn ?? "Questions on this check"}
+                    </th>
                   ) : null}
                 </tr>
               </thead>

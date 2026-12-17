@@ -81,6 +81,8 @@ import {
 import { buildMockExamPageJsonLd } from "@/lib/mock-exams/llm";
 import { buildMockCompanionCheckouts } from "@/lib/mock-exams/mock-companion-decks";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
+import { resolveCivicOfficialResources } from "@/lib/mock-exams/civic-official-resources-locale";
+import { getCivicExamFactsChrome } from "@/lib/mock-exams/civic-exam-facts-locale";
 import { pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-questions";
 import { getPinnedSampleQuestionIds } from "@/lib/mock-exams/sample-pins";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
@@ -101,7 +103,10 @@ import { getLinkedDeckCoverUrl } from "@/lib/mock-exams/linked-deck-cover";
 import { getMockClusterImage } from "@/lib/mock-exams/cluster-images";
 import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
 import { getCitizenshipGuideContent } from "@/lib/mock-exams/citizenship-guide-content";
-import { getPracticeOptionsCompared } from "@/lib/mock-exams/practice-options-compared";
+import {
+  getPracticeOptionsCompared,
+  getPracticeOptionsComparedChrome,
+} from "@/lib/mock-exams/practice-options-compared";
 import { PracticeOptionsComparedSection } from "@/components/mock-exams/practice-options-compared";
 import { MockExamEditorialSection } from "@/components/mock-exams/mock-exam-editorial-section";
 import { getMockEditorialBundle } from "@/lib/mock-exams/editorial";
@@ -336,7 +341,9 @@ export default async function MockExamPage({
   const linkedDeckCatalog = getCatalogDeckBySlug(config.linkedDeckSlug);
   const examFactsProfile = getExamFactsProfileForDeck(config.linkedDeckSlug);
   const mockExamVersion = buildMockExamVersionModel(config, examFactsProfile);
-  const official = getMockOfficialResources(config);
+  const official = civicPageLocale
+    ? resolveCivicOfficialResources(config, civicPageLocale)
+    : getMockOfficialResources(config);
   const pricedLinkedDeck = await getPricedDeckBySlug(config.linkedDeckSlug);
   const linkedDeck = toPublicLinkedDeckRef(linkedDeckCatalog);
   const linkedDeckForFacts = deepScrubBuyerPayload(
@@ -409,7 +416,8 @@ export default async function MockExamPage({
       ? `${seoCopy.whatIsExam.slice(0, 280).replace(/\s+\S*$/, "")}…`
       : seoCopy.whatIsExam);
   const citizenshipGuide = getCitizenshipGuideContent(config.slug);
-  const practiceOptionsCompared = getPracticeOptionsCompared(config.slug);
+  const practiceOptionsCompared = getPracticeOptionsCompared(config.slug, civicPageLocale);
+  const practiceOptionsChrome = getPracticeOptionsComparedChrome(civicPageLocale);
   const editorialBundle = getMockEditorialBundle(config.slug);
   const missCohort = await getPublicMissCohort(config.slug);
   const showHeroAccessCta =
@@ -837,7 +845,10 @@ export default async function MockExamPage({
               <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
             ) : null}
             {practiceOptionsCompared ? (
-              <PracticeOptionsComparedSection table={practiceOptionsCompared} />
+              <PracticeOptionsComparedSection
+                chrome={practiceOptionsChrome}
+                table={practiceOptionsCompared}
+              />
             ) : null}
             <MockExamAboutVisibleSection
               aboutLabels={civicAboutLabels ?? undefined}
@@ -861,6 +872,9 @@ export default async function MockExamPage({
                 </p>
                 <div className="mt-5">
                   <DeckExamFactsSection
+                    fieldChrome={
+                      civicPageLocale ? getCivicExamFactsChrome(civicPageLocale) : undefined
+                    }
                     profile={examFactsProfile}
                     compact
                     hideDomainWeights={Boolean(editorialBundle?.replaceExamFactsDomainWeights)}

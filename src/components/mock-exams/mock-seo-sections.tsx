@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCatalogDeckBySlug, getDeckBySlug } from "@/lib/decks";
 import { mockReadinessTargetLabel } from "@/lib/mock-exams/mock-labels";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
+import { resolveCivicOfficialResources } from "@/lib/mock-exams/civic-official-resources-locale";
 import { buildMockExamFaqs, buildMockSeoPageCopy } from "@/lib/mock-exams/seo";
 import { civicDisplayTopicLabel } from "@/lib/mock-exams/civic-mock-display-labels";
 import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
@@ -34,7 +35,10 @@ export function MockExamWhatIsSection({
   seoOverrides?: CivicAboutSeoOverrides;
 }) {
   const copy = buildMockSeoPageCopy(config);
-  const official = getMockOfficialResources(config);
+  const civicLocale = civicMockPageUiLocale(config.slug);
+  const official = civicLocale
+    ? resolveCivicOfficialResources(config, civicLocale)
+    : getMockOfficialResources(config);
   const whatIsHeading = seoOverrides?.whatIsHeading ?? copy.whatIsHeading;
   const whatIsExam = seoOverrides?.whatIsExam ?? copy.whatIsExam;
   const officialFormat = seoOverrides?.officialFormat ?? copy.officialFormat;
@@ -132,7 +136,10 @@ export function MockExamHowToPrepareSection({
   seoOverrides?: CivicAboutSeoOverrides;
 }) {
   const copy = buildMockSeoPageCopy(config);
-  const official = getMockOfficialResources(config);
+  const civicLocale = civicMockPageUiLocale(config.slug);
+  const official = civicLocale
+    ? resolveCivicOfficialResources(config, civicLocale)
+    : getMockOfficialResources(config);
   const howToPrepare = seoOverrides?.howToPrepare ?? copy.howToPrepare;
   const verifyCertifier =
     seoOverrides?.verifyCertifier ?? official.certifier;
