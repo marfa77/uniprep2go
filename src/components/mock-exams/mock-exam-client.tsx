@@ -89,10 +89,15 @@ import { getOrCreateVisitorId } from "@/lib/visitor-id";
 import { getMockLandingCopy } from "@/lib/mock-exams/mock-landing-copy";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
 import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
 import { getCivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
 import { getCivicMockFlowCopy } from "@/lib/mock-exams/civic-mock-flow-copy";
+import {
+  civicExamPassActiveDisplayLabel,
+  resolveCivicClientErrorMessage,
+} from "@/lib/mock-exams/civic-mock-client-error-locale";
 import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import {
   civicDisplayExamBody,
@@ -235,7 +240,7 @@ async function fetchSessionQuestionsOnce(
   slug: string,
   attemptSeed: string,
   free: boolean,
-  loadFallback = "Could not load this mock session. Try starting again.",
+  uiLocale?: MockRunnerUiLocale,
 ): Promise<
   | { ok: true; questions: PublicMockQuestion[] }
   | { ok: false; message: string; retryable: boolean }
@@ -256,7 +261,11 @@ async function fetchSessionQuestionsOnce(
     const retryable = res.status === 403 || data.code === "forbidden";
     return {
       ok: false,
-      message: data.message || loadFallback,
+      message: resolveCivicClientErrorMessage(uiLocale, {
+        kind: "session_load",
+        code: data.code,
+        message: data.message,
+      }),
       retryable,
     };
   }
@@ -267,15 +276,15 @@ async function fetchSessionQuestions(
   slug: string,
   attemptSeed: string,
   free: boolean,
-  loadFallback?: string,
+  uiLocale?: MockRunnerUiLocale,
 ): Promise<{ ok: true; questions: PublicMockQuestion[] } | { ok: false; message: string }> {
-  const first = await fetchSessionQuestionsOnce(slug, attemptSeed, free, loadFallback);
+  const first = await fetchSessionQuestionsOnce(slug, attemptSeed, free, uiLocale);
   if (first.ok) return first;
   if (!first.retryable) {
     return { ok: false, message: first.message };
   }
   await new Promise((resolve) => window.setTimeout(resolve, 120));
-  const second = await fetchSessionQuestionsOnce(slug, attemptSeed, free, loadFallback);
+  const second = await fetchSessionQuestionsOnce(slug, attemptSeed, free, uiLocale);
   if (second.ok) return second;
   return { ok: false, message: second.message };
 }
@@ -523,12 +532,7 @@ export function MockExamClient({
       setRunnerPhase("question");
       setScreen("exam");
 
-      const loaded = await fetchSessionQuestions(
-        config.slug,
-        seed,
-        free,
-        flowCopy?.sessionLoadFailed,
-      );
+      const loaded = await fetchSessionQuestions(config.slug, seed, free, uiLocale);
       setSessionLoading(false);
       if (!loaded.ok) {
         setSessionLoadError(loaded.message);
@@ -556,7 +560,7 @@ export function MockExamClient({
         fireFreeTestStartGtag(config.slug);
       }
     },
-    [config.linkedDeckSlug, config.slug],
+    [config.linkedDeckSlug, config.slug, uiLocale],
   );
 
   const freeIsShort = hasShortFreeDiagnostic(config);
@@ -734,7 +738,13 @@ export function MockExamClient({
         openPaywall(placement, mode);
         return;
       }
-      setStartError(data.message || flowCopy?.couldNotStartMock || "Could not start the mock. Try again.");
+      setStartError(
+        resolveCivicClientErrorMessage(uiLocale, {
+          kind: "start",
+          code: data.code,
+          message: data.message,
+        }),
+      );
     } catch {
       setStartError(
         flowCopy?.networkStartError || "Network error — could not start the mock. Try again.",
@@ -815,13 +825,18 @@ export function MockExamClient({
       ok?: boolean;
       report?: MockReport;
       message?: string;
+      code?: string;
       postmockOffer?: ActivePostmockOffer | null;
       buyerEmail?: string | null;
     };
     if (!res.ok || !data.ok || !data.report) {
       setGrading(false);
       setSessionLoadError(
-        data.message || flowCopy?.couldNotScoreAttempt || "Could not score this attempt. Try again.",
+        resolveCivicClientErrorMessage(uiLocale, {
+          kind: "score",
+          code: data.code,
+          message: data.message,
+        }),
       );
       setScreen("landing");
       return;
@@ -1140,9 +1155,7 @@ export function MockExamClient({
     !paywallEnabled
       ? null
       : examPassUnlocked
-        ? (examPassAccessLabel(examPassAccessUi) ??
-          flowCopy?.examPassActiveFallback ??
-          "Exam Pass · active")
+        ? civicExamPassActiveDisplayLabel(uiLocale, true, examPassAccessUi)
         : unlimitedMockPass
           ? (flowCopy?.unlimitedAccessActive ?? "Unlimited access active.")
           : startDecision === "paid"
@@ -1324,9 +1337,7 @@ export function MockExamClient({
                 ) : null}
                 {examPassUnlocked ? (
                   <span className={`${deckButtonClass(false)} pointer-events-none opacity-90`} role="status">
-                    {examPassAccessLabel(examPassAccessUi) ??
-                      flowCopy?.examPassActiveFallback ??
-                      "Exam Pass · active"}
+                    {civicExamPassActiveDisplayLabel(uiLocale, true, examPassAccessUi)}
                   </span>
                 ) : paywallEnabled && mockPassCheckoutUrl && startDecision === "paywall" ? (
                   <ExamPassCheckoutCta

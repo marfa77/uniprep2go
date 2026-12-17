@@ -12,6 +12,12 @@ import { CIVIC_MOCK_RUNNER_UI_LOCALE_BY_SLUG } from "@/lib/mock-exams/civic-mock
 import { getMockLandingCopy } from "@/lib/mock-exams/landing-copy";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { getMockRunnerCopy } from "@/lib/mock-exams/mock-runner-copy";
+import {
+  civicExamPassActiveDisplayLabel,
+  resolveCivicClientErrorMessage,
+} from "@/lib/mock-exams/civic-mock-client-error-locale";
+import { CIVIC_API_ERROR_EN, getCivicApiErrorCopy } from "@/lib/mock-exams/civic-mock-api-error-copy";
+import { getCivicMockFlowCopy } from "@/lib/mock-exams/civic-mock-flow-copy";
 
 const FORBIDDEN_UI = [
   "Your result and next step",
@@ -32,6 +38,9 @@ const FORBIDDEN_UI = [
   "On track",
   "Unlock all explanations",
   "Timed practice test start",
+  "Exam Pass · active",
+  "Start the mock from the landing page first.",
+  "Could not check your attempts right now.",
 ] as const;
 
 function minimalReport(config: MockExamConfig): MockReport {
@@ -116,6 +125,84 @@ describe("civic mock flow render guard", () => {
       expect(result.scoringAttempt).not.toBe("Scoring your attempt…");
       expect(getMockLandingCopy(locale).startPanelAria).not.toBe("Timed practice test start");
       expect(getMockRunnerCopy(locale).learnYourAnswerPrefix).not.toBe("Your answer · ");
+    },
+  );
+
+  it.each(Object.entries(CIVIC_MOCK_RUNNER_UI_LOCALE_BY_SLUG))(
+    "%s exam pass active label is localized",
+    (_slug, locale) => {
+      const label = civicExamPassActiveDisplayLabel(locale, true, { examPassActive: true });
+      expect(label).not.toBe("Exam Pass · active");
+      expect(label).toBe(getCivicMockFlowCopy(locale).examPassActiveFallback);
+    },
+  );
+
+  it.each(Object.entries(CIVIC_MOCK_RUNNER_UI_LOCALE_BY_SLUG))(
+    "%s maps English API errors to localized flow copy",
+    (_slug, locale) => {
+      const localized = resolveCivicClientErrorMessage(locale, {
+        kind: "session_load",
+        code: "forbidden",
+        message: CIVIC_API_ERROR_EN.startFromLandingFirst,
+      });
+      expect(localized).toBe(getCivicApiErrorCopy(locale).startFromLandingFirst);
+      expect(localized).not.toBe(CIVIC_API_ERROR_EN.startFromLandingFirst);
+
+      const startErr = resolveCivicClientErrorMessage(locale, {
+        kind: "start",
+        code: "store",
+        message: CIVIC_API_ERROR_EN.couldNotCheckAttempts,
+      });
+      expect(startErr).toBe(getCivicApiErrorCopy(locale).couldNotCheckAttempts);
+    },
+  );
+
+  it.each(Object.entries(CIVIC_MOCK_RUNNER_UI_LOCALE_BY_SLUG))(
+    "%s start panel status shows localized exam pass (not English)",
+    async (_slug, locale) => {
+      const landingCopy = getMockLandingCopy(locale);
+      const label = civicExamPassActiveDisplayLabel(locale, true, { examPassActive: true });
+
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+
+      await act(async () => {
+        root.render(
+          createElement(
+            "section",
+            { "aria-label": landingCopy.startPanelAria },
+            createElement("span", { role: "status" }, label),
+          ),
+        );
+      });
+
+      expect(container.textContent ?? "").not.toContain("Exam Pass · active");
+      expect(container.innerHTML).toContain(`aria-label="${landingCopy.startPanelAria}"`);
+      expect(container.querySelector('[role="status"]')?.textContent).toBe(label);
+      root.unmount();
+    },
+  );
+
+  it.each(Object.entries(CIVIC_MOCK_RUNNER_UI_LOCALE_BY_SLUG))(
+    "%s renders localized API error (not English server text)",
+    async (_slug, locale) => {
+      const localized = resolveCivicClientErrorMessage(locale, {
+        kind: "key_redeem",
+        message: CIVIC_API_ERROR_EN.stripeKeyInvalid,
+      });
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+
+      await act(async () => {
+        root.render(createElement("p", { role: "alert" }, localized));
+      });
+
+      const alert = container.querySelector('[role="alert"]');
+      expect(alert?.textContent).toBe(localized);
+      expect(alert?.textContent ?? "").not.toContain("That Stripe activation key");
+      root.unmount();
     },
   );
 

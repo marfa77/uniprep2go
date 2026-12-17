@@ -172,16 +172,25 @@ const CS: CivicMockFlowCopy = {
   activationKeyPlaceholder: "Aktivační klíč",
   activationKeyChecking: "Kontrola…",
   activationKeyUnlock: "Odemknout",
-  keyRedeemFailed: "Tento klíč nepodařilo odemknout přístup.",
+  keyRedeemFailed: "Tímto klíčem se nepodařilo odemknout přístup.",
   keyExhausted:
     "Klíč je platný, ale všechny pokusy jsou vyčerpány. Pořiďte nový Exam Pass a pokračujte.",
   keyNetworkError: "Chyba sítě. Zkuste to znovu.",
 };
 
+function plPassAttemptsLeft(remaining: number): string {
+  if (remaining === 1) return "Pass aktywny: pozostała 1 próba.";
+  const mod10 = remaining % 10;
+  const mod100 = remaining % 100;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    return `Pass aktywny: pozostały ${remaining} próby.`;
+  }
+  return `Pass aktywny: pozostało ${remaining} prób.`;
+}
+
 const PL: CivicMockFlowCopy = {
   unlimitedAccessActive: "Nielimitowany dostęp aktywny.",
-  passAttemptsLeft: (remaining) =>
-    `Pass aktywny: pozostało ${remaining} prób${remaining === 1 ? "a" : ""}.`,
+  passAttemptsLeft: plPassAttemptsLeft,
   freeDiagnosticNeedsExamPass: (offer) =>
     `Bezpłatna diagnostyka została już użyta w tej przeglądarce. Pełne symulatory wymagają ${offer}.`,
   sessionLoadFailed: "Nie udało się wczytać sesji. Spróbuj uruchomić ponownie.",
@@ -201,7 +210,7 @@ const PL: CivicMockFlowCopy = {
 const DA: CivicMockFlowCopy = {
   unlimitedAccessActive: "Ubegrænset adgang aktiv.",
   passAttemptsLeft: (remaining) =>
-    `Pass aktiv: ${remaining} forsøg tilbage.`,
+    `Pass aktivt: ${remaining} forsøg tilbage.`,
   freeDiagnosticNeedsExamPass: (offer) =>
     `Gratis diagnose allerede brugt i denne browser. Fulde simuleringer kræver ${offer}.`,
   sessionLoadFailed: "Kunne ikke indlæse sessionen. Prøv at starte igen.",

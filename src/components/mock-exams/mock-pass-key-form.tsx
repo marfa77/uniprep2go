@@ -6,6 +6,7 @@ import { notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import { trackMockEvent } from "./mock-analytics";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { getCivicMockFlowCopy } from "@/lib/mock-exams/civic-mock-flow-copy";
+import { resolveCivicClientErrorMessage } from "@/lib/mock-exams/civic-mock-client-error-locale";
 
 export function MockPassKeyForm({
   placement,
@@ -53,7 +54,12 @@ export function MockPassKeyForm({
         alreadyRedeemed?: boolean;
       };
       if (!res.ok || !data.ok) {
-        setError(data.message || flow?.keyRedeemFailed || "Could not unlock with this key.");
+        setError(
+          resolveCivicClientErrorMessage(uiLocale, {
+            kind: "key_redeem",
+            message: data.message,
+          }),
+        );
         return;
       }
       const remaining =
