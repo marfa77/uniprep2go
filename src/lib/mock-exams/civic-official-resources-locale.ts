@@ -10,7 +10,9 @@ import { getCivicLocaleAboutSeo } from "./civic-locale-about-seo";
 import { civicMockPageUiLocale } from "./civic-mock-ui-slugs";
 
 /** Localized trust-line template when slug map has no custom trustLine. */
-export const LOCALIZED_TRUST_LINE: Readonly<Record<MockRunnerUiLocale, (certifier: string) => string>> = {
+export const LOCALIZED_TRUST_LINE: Readonly<
+  Record<Exclude<MockRunnerUiLocale, "en">, (certifier: string) => string>
+> = {
   fr: (c) =>
     `Vérifiez frais, format et inscription auprès de ${c} — poids des thèmes selon les programmes officiels quand ils sont publiés.`,
   es: (c) =>
@@ -39,7 +41,7 @@ export const LOCALIZED_TRUST_LINE: Readonly<Record<MockRunnerUiLocale, (certifie
 
 /** English source labels → localized link text (key = exact English label from official-resources map). */
 export const SOURCE_LABEL_OVERRIDES: Readonly<
-  Record<MockRunnerUiLocale, Readonly<Record<string, string>>>
+  Record<Exclude<MockRunnerUiLocale, "en">, Readonly<Record<string, string>>>
 > = {
   fr: {
     "Migri — Citizenship": "Migri — nationalité",
@@ -102,6 +104,7 @@ export const SOURCE_LABEL_OVERRIDES: Readonly<
 };
 
 function localizeSourceLabel(label: string, locale: MockRunnerUiLocale): string {
+  if (locale === "en") return label;
   return SOURCE_LABEL_OVERRIDES[locale]?.[label] ?? label;
 }
 

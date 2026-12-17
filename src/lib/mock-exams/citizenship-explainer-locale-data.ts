@@ -52,7 +52,6 @@ const BY_SLUG: Readonly<Record<string, LocalizedCitizenshipExplainer>> = {
     norwayStatsborgerproven as LocalizedCitizenshipExplainer,
   "sweden-medborgarskapsprov-readiness-check":
     swedenMedborgarskapsprov as LocalizedCitizenshipExplainer,
-  "belgium-flanders-mo-readiness-check": belgiumFlandersMo as LocalizedCitizenshipExplainer,
 };
 
 export function getLocalizedCitizenshipExplainer(

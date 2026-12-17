@@ -72,7 +72,7 @@ const FR: CivicCookieConsentCopy = {
   policyAnd: "et",
 };
 
-const ES: CivicCookieConsentCopy = {
+const ES: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Ajustes de cookies",
   statusAccepted: "Analítica activada",
   statusRejected: "Analítica desactivada",
@@ -87,7 +87,7 @@ const ES: CivicCookieConsentCopy = {
   close: "Cerrar",
 };
 
-const DE: CivicCookieConsentCopy = {
+const DE: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Cookie-Einstellungen",
   statusAccepted: "Analyse aktiv",
   statusRejected: "Analyse aus",
@@ -102,7 +102,7 @@ const DE: CivicCookieConsentCopy = {
   close: "Schließen",
 };
 
-const NL: CivicCookieConsentCopy = {
+const NL: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Cookie-instellingen",
   statusAccepted: "Analyse aan",
   statusRejected: "Analyse uit",
@@ -117,7 +117,7 @@ const NL: CivicCookieConsentCopy = {
   close: "Sluiten",
 };
 
-const IT: CivicCookieConsentCopy = {
+const IT: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Impostazioni cookie",
   statusAccepted: "Analisi attiva",
   statusRejected: "Analisi disattivata",
@@ -132,7 +132,7 @@ const IT: CivicCookieConsentCopy = {
   close: "Chiudi",
 };
 
-const PT: CivicCookieConsentCopy = {
+const PT: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Definições de cookies",
   statusAccepted: "Análise ativa",
   statusRejected: "Análise desativada",
@@ -147,7 +147,7 @@ const PT: CivicCookieConsentCopy = {
   close: "Fechar",
 };
 
-const CS: CivicCookieConsentCopy = {
+const CS: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Nastavení cookies",
   statusAccepted: "Analytika zapnuta",
   statusRejected: "Analytika vypnuta",
@@ -162,7 +162,7 @@ const CS: CivicCookieConsentCopy = {
   close: "Zavřít",
 };
 
-const PL: CivicCookieConsentCopy = {
+const PL: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Ustawienia plików cookie",
   statusAccepted: "Analityka włączona",
   statusRejected: "Analityka wyłączona",
@@ -177,7 +177,7 @@ const PL: CivicCookieConsentCopy = {
   close: "Zamknij",
 };
 
-const DA: CivicCookieConsentCopy = {
+const DA: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Cookieindstillinger",
   statusAccepted: "Analyse til",
   statusRejected: "Analyse fra",
@@ -192,7 +192,7 @@ const DA: CivicCookieConsentCopy = {
   close: "Luk",
 };
 
-const FI: CivicCookieConsentCopy = {
+const FI: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Evästeasetukset",
   statusAccepted: "Analytiikka päällä",
   statusRejected: "Analytiikka pois",
@@ -207,7 +207,7 @@ const FI: CivicCookieConsentCopy = {
   close: "Sulje",
 };
 
-const NB: CivicCookieConsentCopy = {
+const NB: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Informasjonskapsel-innstillinger",
   statusAccepted: "Analyse på",
   statusRejected: "Analyse av",
@@ -222,7 +222,7 @@ const NB: CivicCookieConsentCopy = {
   close: "Lukk",
 };
 
-const SV: CivicCookieConsentCopy = {
+const SV: Partial<CivicCookieConsentCopy> = {
   dialogTitle: "Cookieinställningar",
   statusAccepted: "Analys på",
   statusRejected: "Analys av",
@@ -246,6 +246,7 @@ const BANNER_ONLY: Partial<Record<MockRunnerUiLocale, Pick<
   | "bannerBody"
   | "rejectAnalytics"
   | "acceptAnalytics"
+  | "policyAnd"
 >>> = {
   es: {
     bannerAriaLabel: "Consentimiento de cookies",
@@ -370,7 +371,7 @@ const BANNER_ONLY: Partial<Record<MockRunnerUiLocale, Pick<
   },
 };
 
-const BY_LOCALE: Record<MockRunnerUiLocale, CivicCookieConsentCopy> = {
+const BY_LOCALE: Record<MockRunnerUiLocale, Partial<CivicCookieConsentCopy>> = {
   en: EN,
   fr: FR,
   es: ES,
