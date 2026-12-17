@@ -24,7 +24,7 @@ export const CS: MockResultCopy = {
     `Vaše největší mez${gaps.length === 1 ? "era" : "ery"}: ${gaps.join(", ")}.`,
   headlinePassFree: (score, threshold, totalCount) =>
     `Máte ${score} % — na cíli ${threshold} % nebo nad ním v diagnostice ${totalCount} otázek.`,
-  headlinePassFull: (score) => `Máte ${score} % — PROŠELI jste tímto simulátorem.`,
+  headlinePassFull: (score) => `Máte ${score} % — PROŠLI jste tímto simulátorem.`,
   headlineBorderline: (score, totalCount, isFree) =>
     `Máte ${score} % — na hraně u ${isFree ? `diagnostiky ${totalCount} otázek` : "tohoto simulátoru"}, ještě to není jisté.`,
   headlineFail: (score, threshold) =>
@@ -132,7 +132,7 @@ export const CS: MockResultCopy = {
   handoffGapsBody:
     "Vaše skóre ukazuje mezery, které tento report sám neuzavře. Každodenní cílená opakování stejných témat — pak tento simulátor znovu za 3–7 dní.",
   handoffMomentumBody:
-    "Bez opakování dobré skóre během pár dní vyprchá. Udržujte denní spaced recall u vynechaných témat do dne zkoušky.",
+    "Bez opakování dobré skóre během pár dní vyprchá. Udržujte denní opakování s rozestupy u vynechaných témat do dne zkoušky.",
   handoffFixWeakDeck: "Procvičit slabá témata před opakováním",
   handoffOpenDeck: "Otevřít propojený přípravný deck",
   handoffViewWeakTopics: "Zobrazit slabá témata v decku",

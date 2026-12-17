@@ -22,6 +22,10 @@ import {
 } from "./mock-session-chrome";
 import { getMockRunnerCopy } from "@/lib/mock-exams/mock-runner-copy";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import {
+  mockTopicFallbackLabel,
+  resolveMockTopicDisplayLabel,
+} from "@/lib/mock-exams/civic-mock-display-labels";
 import { mockExamToolbarCtaState } from "@/lib/mock-exams/mock-runner-cta";
 import type { FreeAttemptDraft } from "@/lib/mock-exams/free-attempt";
 
@@ -111,8 +115,14 @@ export function MockRunner({
 
   const durationSeconds = config.durationMinutes * 60;
   const currentQuestion = questions[currentIndex];
-  const topicLabel =
-    config.topics.find((topic) => topic.id === currentQuestion?.topicId)?.label ?? "Topic";
+  const rawTopicLabel = config.topics.find((topic) => topic.id === currentQuestion?.topicId)?.label;
+  const topicLabel = currentQuestion?.topicId
+    ? resolveMockTopicDisplayLabel(
+        examSlug,
+        currentQuestion.topicId,
+        rawTopicLabel ?? mockTopicFallbackLabel(examSlug),
+      )
+    : mockTopicFallbackLabel(examSlug);
   const currentRevealed = currentQuestion
     ? Boolean(revealedByQuestion[currentQuestion.id])
     : false;
@@ -319,8 +329,9 @@ export function MockRunner({
             <ul className="mt-2 divide-y divide-[#18140f]/10 rounded-2xl border border-[#18140f]/10">
               {questions.map((question, index) => {
                 const selected = answers[question.id];
-                const topic =
+                const rawTopic =
                   config.topics.find((item) => item.id === question.topicId)?.label ?? question.topicId;
+                const topic = resolveMockTopicDisplayLabel(examSlug, question.topicId, rawTopic);
 
                 return (
                   <li key={question.id}>

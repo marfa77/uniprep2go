@@ -139,7 +139,7 @@ const SV: CivicWhatsInsideCopy = {
     `Fullständiga tidsatta simuleringar${q ? ` (${q} frågor)` : ""} med obegränsade försök för detta prov`,
   flips: "Frågekort på webbplatsen för denna bank",
   anki: (n) => `Anki .apkg (${n.toLocaleString("sv-SE")} kort)`,
-  refund: "14 dagars återbetalning om oanvänd (ingen full provkörning startad, inget kortlek nedladdad).",
+  refund: "14 dagars återbetalning om oanvänd (ingen full provkörning startad, ingen kortlek nedladdad).",
 };
 
 const TABLE: Partial<Record<MockRunnerUiLocale, CivicWhatsInsideCopy>> = {

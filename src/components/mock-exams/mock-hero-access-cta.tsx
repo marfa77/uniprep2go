@@ -29,6 +29,10 @@ import {
   isFrExamenCiviqueMockSlug,
 } from "@/lib/fr-examen-civique-purchase-path";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
+import { civicMockRunnerUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
+import { getCivicHeroAccessCopy } from "@/lib/mock-exams/civic-mock-landing-surface";
+import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
+import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
 
 /** The question bank is the second hero action. A live deck is a line under it. */
 export function heroAccessActions(input: {
@@ -104,26 +108,51 @@ export function MockHeroAccessCta({
   const accessUi: ExamPassAccessUi = { examPassActive: access.examPassUnlocked };
   const activeLabel = examPassAccessLabel(accessUi);
   const french = isFrExamenCiviqueMockSlug(config.slug);
+  const civicLocale = civicMockRunnerUiLocale(config.slug);
+  const civicHero =
+    civicLocale && !french ? getCivicHeroAccessCopy(civicLocale, config) : null;
+  const civicChrome =
+    civicLocale && civicLocale !== "en" ? getCivicChromeCopy(civicLocale) : null;
+  const civicCheckoutLabel =
+    french
+      ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
+      : civicLocale && civicLocale !== "en"
+        ? examPassCheckoutButtonLabelForMock(config.slug)
+        : undefined;
+  const hideWhatsInside =
+    isFlandersMoMockSlug(config.slug) ||
+    french ||
+    Boolean(civicLocale && civicLocale !== "en");
   const valueLine = activeLabel
     ? french
       ? `${activeLabel} — lancez un simulateur complet ou le mode cartes`
-      : `${activeLabel} — start a full mock or flip the bank`
+      : civicHero
+        ? civicHero.valueLineActive(activeLabel)
+        : `${activeLabel} — start a full mock or flip the bank`
     : unlimited
       ? french
         ? "Accès illimité actif"
-        : "Unlimited access active"
+        : civicHero
+          ? civicHero.valueLineUnlimited
+          : "Unlimited access active"
       : french
         ? FR_EXAMEN_CIVIQUE_HERO_ACCESS_LINE(freeCount)
-        : `Free ${freeCount}-question diagnostic · full topic report`;
+        : civicHero
+          ? civicHero.valueLineFree(freeCount)
+          : `Free ${freeCount}-question diagnostic · full topic report`;
 
   const primaryLabel = unlimited
     ? french
       ? `Démarrer le simulateur (${config.questionCount} questions)`
-      : `Start full ${config.questionCount}-question mock`
+      : civicHero
+        ? civicHero.startFullMock(config.questionCount)
+        : `Start full ${config.questionCount}-question mock`
     : hasShortFreeDiagnostic(config)
       ? french
         ? FR_EXAMEN_CIVIQUE_START_DIAGNOSTIC
-        : `Start free ${freeCount}-question diagnostic`
+        : civicHero
+          ? civicHero.startFreeDiagnostic(freeCount)
+          : `Start free ${freeCount}-question diagnostic`
       : french
         ? `Test gratuit (${config.questionCount} questions)`
         : `Start free ${config.questionCount}-question mock`;
@@ -139,11 +168,11 @@ export function MockHeroAccessCta({
           <div className="flex flex-col gap-2 sm:max-w-md">
             <ExamPassCheckoutCta
               access={accessUi}
-              checkoutLabel={french ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON : undefined}
+              checkoutLabel={civicCheckoutLabel}
               checkoutPath={mockPassCheckoutUrl}
               className={btnSecondary}
             />
-            {isFlandersMoMockSlug(config.slug) || french ? null : (
+            {hideWhatsInside ? null : (
               <ExamPassWhatsInside
                 deckSlug={linkedDeck?.slug ?? ""}
                 includesAnkiDeck={examPassHasDeck}
@@ -158,7 +187,7 @@ export function MockHeroAccessCta({
         ) : actions.showMockPassCheckout && !access.examPassUnlocked ? (
           <ExamPassCheckoutCta
             access={accessUi}
-            checkoutLabel={french ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON : undefined}
+            checkoutLabel={civicCheckoutLabel}
             checkoutPath={mockPassCheckoutUrl}
             className={btnSecondary}
           />
@@ -177,7 +206,7 @@ export function MockHeroAccessCta({
             className="font-medium text-[#1f3a5f] underline decoration-[#1f3a5f]/30 underline-offset-4"
             href={`/mock-exams/${config.slug}/cards`}
           >
-            Flip the question bank
+            {civicChrome?.flipQuestionBank ?? "Flip the question bank"}
           </Link>
         </p>
       ) : null}

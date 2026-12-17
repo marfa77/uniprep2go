@@ -80,7 +80,9 @@ const GATE_COPY: Partial<Record<MockRunnerUiLocale, QuestionReviewGateCopy>> = {
     paidIncludesFullExplanations:
       "Los tests de pago y Exam Pass incluyen explicaciones completas de cada error.",
     lockedCount: (count: number) =>
-      `${count} explicación${count === 1 ? "" : "es"} de error más bloqueada${count === 1 ? "" : "s"}`,
+      count === 1
+        ? `${count} explicación de error más bloqueada`
+        : `${count} explicaciones de error más bloqueadas`,
     unlockCta: "Desbloquear todas las explicaciones",
     unlockLead:
       "Entiende por qué cada respuesta era correcta o no — las mismas notas pedagógicas del Exam Pass.",

@@ -132,7 +132,7 @@ export const DE: MockResultCopy = {
   handoffGapsBody:
     "Ihr Ergebnis zeigt Lücken, die dieser Bericht allein nicht schließt. Tägliches gezieltes Üben zu denselben Themen — dann diesen Simulator in 3–7 Tagen wiederholen.",
   handoffMomentumBody:
-    "Ohne Wiederholung verblasst ein gutes Ergebnis in wenigen Tagen. Tägliches spaced recall zu verpassten Themen hält die Punktzahl am Prüfungstag.",
+    "Ohne Wiederholung verblasst ein gutes Ergebnis in wenigen Tagen. Tägliche Abstands-Wiederholung zu verpassten Themen hält die Punktzahl am Prüfungstag.",
   handoffFixWeakDeck: "Schwache Themen vor dem Wiederholen üben",
   handoffOpenDeck: "Verknüpftes Vorbereitungs-Deck öffnen",
   handoffViewWeakTopics: "Schwache Themen im Deck ansehen",

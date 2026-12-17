@@ -131,7 +131,7 @@ export const NL: MockResultCopy = {
   handoffGapsBody:
     "Uw score toont gaten die dit rapport alleen niet dicht. Dagelijkse gerichte herhaling op dezelfde onderwerpen — herhaal daarna deze simulator over 3–7 dagen.",
   handoffMomentumBody:
-    "Zonder herhaling vervaagt een goede score in dagen. Houd dagelijks spaced recall bij gemiste onderwerpen voor de examendag.",
+    "Zonder herhaling vervaagt een goede score in dagen. Houd dagelijks gespreid herhalen bij gemiste onderwerpen voor de examendag.",
   handoffFixWeakDeck: "Zwakke onderwerpen vóór herhansing oefenen",
   handoffOpenDeck: "Gekoppeld voorbereidingsdeck openen",
   handoffViewWeakTopics: "Zwakke onderwerpen op deck bekijken",

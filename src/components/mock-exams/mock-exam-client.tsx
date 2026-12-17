@@ -89,6 +89,11 @@ import { getOrCreateVisitorId } from "@/lib/visitor-id";
 import { getMockLandingCopy } from "@/lib/mock-exams/mock-landing-copy";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
+import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
+import {
+  civicDisplayExamBody,
+  civicDisplayTopicLabel,
+} from "@/lib/mock-exams/civic-mock-display-labels";
 import {
   isMockStartInteractiveReady,
   resolveMockStartDecision,
@@ -332,6 +337,7 @@ export function MockExamClient({
   const startInFlightRef = useRef(false);
 
   const uiLocale = mockRunnerUiLocale(config.slug);
+  const civicChrome = uiLocale !== "en" ? getCivicChromeCopy(uiLocale) : null;
   const landingCopy = useMemo(() => getMockLandingCopy(uiLocale), [uiLocale]);
 
   const mockFocusScrollKey = useMemo(
@@ -889,7 +895,7 @@ export function MockExamClient({
       <MockFocusShell scrollResetKey={mockFocusScrollKey}>
         {sessionLoading || !sessionQuestions ? (
           <p className="px-6 py-10 text-sm text-[#5f5749]" role="status">
-            {sessionLoadError ?? "Loading your session…"}
+            {sessionLoadError ?? civicChrome?.sessionLoading ?? "Loading your session…"}
           </p>
         ) : (
           <MockRunner
@@ -919,7 +925,7 @@ export function MockExamClient({
       isFreeDiagnostic,
       locale: resultsLocale,
       fullQuestionCount: config.questionCount,
-      examBody: config.examBody,
+      examBody: civicDisplayExamBody(config.slug, config.examBody),
       officialPass,
       deck: {
         available: Boolean(linkedCheckout?.checkoutUrl),
@@ -1318,16 +1324,20 @@ export function MockExamClient({
 
         <details className="group mt-4">
           <summary className="cursor-pointer list-none text-sm font-medium text-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] [&::-webkit-details-marker]:hidden">
-            Topic breakdown ▾
+            {civicChrome?.topicBreakdownSummary ?? "Topic breakdown ▾"}
           </summary>
           <ul className="mt-3 space-y-2 text-sm leading-6 text-[#4f493e]">
             {config.topics.map((topic) => (
               <li key={topic.id}>
-                <span className="font-medium text-[#18140f]">{topic.label}</span>
+                <span className="font-medium text-[#18140f]">
+                  {civicDisplayTopicLabel(config.slug, topic.id, topic.label)}
+                </span>
                 {typeof topic.questionCount === "number"
-                  ? ` — ${topic.questionCount} questions`
+                  ? (civicChrome?.topicQuestionSuffix(topic.questionCount) ??
+                    ` — ${topic.questionCount} questions`)
                   : typeof topic.weightPercent === "number"
-                    ? ` — ${topic.weightPercent}%`
+                    ? (civicChrome?.topicWeightSuffix(topic.weightPercent) ??
+                      ` — ${topic.weightPercent}%`)
                     : ""}
               </li>
             ))}

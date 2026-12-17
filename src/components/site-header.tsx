@@ -5,6 +5,8 @@ import { BUYER_SESSION_COOKIE, verifyBuyerSession } from "@/lib/buyer/session-to
 import { SiteAccessBadges } from "@/components/site-access-badges";
 import { btnFocus, btnLinkNav, btnPrimarySm, cx } from "@/lib/ui-button-classes";
 import { siteConfig } from "@/lib/site";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
+import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
 
 const headerLinks = [
   { href: "/mock-exams", label: "Practice tests" },
@@ -25,7 +27,14 @@ function defaultHeaderCta(): SiteHeaderCta {
   };
 }
 
-export async function SiteHeader({ cta }: { cta?: SiteHeaderCta }) {
+export async function SiteHeader({
+  cta,
+  chromeLocale,
+}: {
+  cta?: SiteHeaderCta;
+  /** Localized mobile nav chrome (civic mock pages). */
+  chromeLocale?: MockRunnerUiLocale | null;
+}) {
   const resolved = cta ?? defaultHeaderCta();
   const jar = await cookies();
   const buyer = verifyBuyerSession(jar.get(BUYER_SESSION_COOKIE)?.value);
@@ -56,7 +65,15 @@ export async function SiteHeader({ cta }: { cta?: SiteHeaderCta }) {
             {resolved.label}
           </Link>
         </div>
-        <MobileSiteNav authHref={authHref} authLabel={authLabel} />
+        <MobileSiteNav
+          authHref={authHref}
+          authLabel={authLabel}
+          menuLabel={
+            chromeLocale && chromeLocale !== "en"
+              ? getCivicChromeCopy(chromeLocale).menu
+              : undefined
+          }
+        />
       </nav>
     </header>
   );

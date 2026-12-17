@@ -7,6 +7,7 @@ import { MockQuestionReviewSection } from "./mock-question-review-section";
 import { MockCompanionDecksPanel, type MockCompanionCheckout } from "./mock-companion-decks-panel";
 import { diagnosticSampleNote, diagnosticTopicLabel } from "@/lib/mock-exams/result-upsell";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
+import { civicDisplayTopicLabel } from "@/lib/mock-exams/civic-mock-display-labels";
 
 function verdictStyles(verdict: MockReport["verdict"]) {
   switch (verdict) {
@@ -97,7 +98,9 @@ export function MockReportPanel({
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#1f3a5f]">
               {copy.repairPriority(index + 1)}
             </p>
-            <p className="mt-2 font-semibold text-[#18140f]">{item.topicLabel}</p>
+            <p className="mt-2 font-semibold text-[#18140f]">
+              {civicDisplayTopicLabel(config.slug, item.topicId, item.topicLabel)}
+            </p>
             <p className="mt-2 text-sm leading-7 text-[#4f493e]">
               {copy.repairScoreLine(item.scorePercent, item.targetPercent, item.action)}
             </p>
@@ -186,7 +189,9 @@ export function MockReportPanel({
               : topicStatusLabel(topic.status, copy);
             return (
               <li className="px-4 py-3" key={topic.topicId}>
-                <p className="font-medium text-ink">{topic.label}</p>
+                <p className="font-medium text-ink">
+                  {civicDisplayTopicLabel(config.slug, topic.topicId, topic.label)}
+                </p>
                 <dl className="mt-2 grid grid-cols-3 gap-2 text-xs">
                   <div>
                     <dt className="uppercase tracking-[0.12em] text-muted">{copy.topicTableQuestions}</dt>
@@ -224,7 +229,9 @@ export function MockReportPanel({
                 : topicStatusLabel(topic.status, copy);
               return (
                 <tr className="border-b border-line last:border-b-0" key={topic.topicId}>
-                  <td className="px-4 py-3 text-ink sm:px-5">{topic.label}</td>
+                  <td className="px-4 py-3 text-ink sm:px-5">
+                    {civicDisplayTopicLabel(config.slug, topic.topicId, topic.label)}
+                  </td>
                   <td className="px-3 py-3 text-muted sm:px-5">
                     {topic.correct} / {topic.total}
                   </td>

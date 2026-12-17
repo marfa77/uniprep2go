@@ -3,6 +3,7 @@ import { getCatalogDeckBySlug, getDeckBySlug } from "@/lib/decks";
 import { mockReadinessTargetLabel } from "@/lib/mock-exams/mock-labels";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { buildMockExamFaqs, buildMockSeoPageCopy } from "@/lib/mock-exams/seo";
+import { civicDisplayTopicLabel } from "@/lib/mock-exams/civic-mock-display-labels";
 import { mockFunnelNoticeForLinkedDeck } from "@/lib/mock-exams/pricing";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { SimpleMarkdownBlock, renderInlineMarkdown } from "@/lib/simple-markdown";
@@ -121,7 +122,9 @@ export function MockExamTopicOutlineSection({ config }: { config: MockExamConfig
           const blurb = blurbs.find((item) => item.id === topic.id)?.blurb;
           return (
             <li key={topic.id} className="border-l-2 border-[#1f3a5f]/25 pl-4">
-              <p className="font-semibold text-[#18140f]">{topic.label}</p>
+              <p className="font-semibold text-[#18140f]">
+                {civicDisplayTopicLabel(config.slug, topic.id, topic.label)}
+              </p>
               {blurb ? <p className="mt-1 text-sm leading-7 text-[#4f493e]">{blurb}</p> : null}
             </li>
           );
