@@ -6,6 +6,7 @@ import { buildMockExamFaqs, buildMockSeoPageCopy } from "@/lib/mock-exams/seo";
 import { civicDisplayTopicLabel } from "@/lib/mock-exams/civic-mock-display-labels";
 import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
 import { buildCivicMockExamFaqs } from "@/lib/mock-exams/civic-mock-faq";
+import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
 import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import { mockFunnelNoticeForLinkedDeck } from "@/lib/mock-exams/pricing";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
@@ -118,6 +119,11 @@ export function MockExamTopicOutlineSection({
   enrichment?: CivicPageEnrichmentCopy;
 }) {
   const copy = buildMockSeoPageCopy(config);
+  const civicLocale = civicMockPageUiLocale(config.slug);
+  const localizedBlurbs =
+    civicLocale != null
+      ? getLocalizedCitizenshipExplainer(config.slug, civicLocale)?.topicBlurbs
+      : undefined;
   const blurbs: Array<{ id: string; label: string; blurb: string }> = copy.topicBlurbs ?? [];
   const topicSummary =
     enrichment != null
@@ -139,8 +145,9 @@ export function MockExamTopicOutlineSection({
         {config.topics.map((topic) => {
           const label = civicDisplayTopicLabel(config.slug, topic.id, topic.label);
           const blurb =
-            enrichment?.topicBlurbTemplate(label) ??
-            blurbs.find((item) => item.id === topic.id)?.blurb;
+            localizedBlurbs?.find((item) => item.id === topic.id)?.blurb ??
+            blurbs.find((item) => item.id === topic.id)?.blurb ??
+            (localizedBlurbs == null ? enrichment?.topicBlurbTemplate(label) : undefined);
           return (
             <li key={topic.id} className="border-l-2 border-[#1f3a5f]/25 pl-4">
               <p className="font-semibold text-[#18140f]">{label}</p>

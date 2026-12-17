@@ -82,8 +82,8 @@ const FR: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Domaines que les candidats révisent pour ${shortTitle} : ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Questions d'entraînement sur : ${topicLabel}.`,
-  sessionSnapshotAria: "Ce qu'est cette session",
-  sessionSnapshotHeading: "Ce qu'est cette session",
+  sessionSnapshotAria: "Ce qu'est cette simulation",
+  sessionSnapshotHeading: "Ce qu'est cette simulation",
   labelQuestions: "Questions",
   labelTime: "Durée",
   labelReadinessTarget: "Objectif de préparation UniPrep2Go",
@@ -158,8 +158,8 @@ const DE: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Kernthemen für ${shortTitle}: ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Übungsfragen zu: ${topicLabel}.`,
-  sessionSnapshotAria: "Was diese Session ist",
-  sessionSnapshotHeading: "Was diese Session ist",
+  sessionSnapshotAria: "Was diese Prüfungssimulation ist",
+  sessionSnapshotHeading: "Was diese Prüfungssimulation ist",
   labelQuestions: "Fragen",
   labelTime: "Zeit",
   labelReadinessTarget: "UniPrep2Go-Vorbereitungsziel",
@@ -196,8 +196,8 @@ const NL: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Kernonderwerpen voor ${shortTitle}: ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Oefenvragen over ${topicLabel}.`,
-  sessionSnapshotAria: "Wat deze sessie is",
-  sessionSnapshotHeading: "Wat deze sessie is",
+  sessionSnapshotAria: "Wat deze simulatie is",
+  sessionSnapshotHeading: "Wat deze simulatie is",
   labelQuestions: "Vragen",
   labelTime: "Tijd",
   labelReadinessTarget: "UniPrep2Go-voorbereidingsdoel",
@@ -234,8 +234,8 @@ const IT: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Ambiti di studio per ${shortTitle}: ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Domande di allenamento su ${topicLabel}.`,
-  sessionSnapshotAria: "Cos'è questa sessione",
-  sessionSnapshotHeading: "Cos'è questa sessione",
+  sessionSnapshotAria: "Cos'è questa simulazione",
+  sessionSnapshotHeading: "Cos'è questa simulazione",
   labelQuestions: "Domande",
   labelTime: "Tempo",
   labelReadinessTarget: "Obiettivo di preparazione UniPrep2Go",
@@ -272,8 +272,8 @@ const PT: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Domínios estudados para ${shortTitle}: ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Perguntas de treino sobre ${topicLabel}.`,
-  sessionSnapshotAria: "O que é esta sessão",
-  sessionSnapshotHeading: "O que é esta sessão",
+  sessionSnapshotAria: "O que é esta simulação",
+  sessionSnapshotHeading: "O que é esta simulação",
   labelQuestions: "Perguntas",
   labelTime: "Tempo",
   labelReadinessTarget: "Meta de preparação UniPrep2Go",
@@ -310,8 +310,8 @@ const CS: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Hlavní oblasti pro ${shortTitle}: ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Cvičné otázky k tématu ${topicLabel}.`,
-  sessionSnapshotAria: "Co tato session znamená",
-  sessionSnapshotHeading: "Co tato session znamená",
+  sessionSnapshotAria: "Co tato simulace znamená",
+  sessionSnapshotHeading: "Co tato simulace znamená",
   labelQuestions: "Otázky",
   labelTime: "Čas",
   labelReadinessTarget: "Cíl připravenosti UniPrep2Go",
@@ -348,8 +348,8 @@ const PL: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Główne obszary dla ${shortTitle}: ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Pytania treningowe: ${topicLabel}.`,
-  sessionSnapshotAria: "Czym jest ta sesja",
-  sessionSnapshotHeading: "Czym jest ta sesja",
+  sessionSnapshotAria: "Czym jest ta symulacja",
+  sessionSnapshotHeading: "Czym jest ta symulacja",
   labelQuestions: "Pytania",
   labelTime: "Czas",
   labelReadinessTarget: "Cel gotowości UniPrep2Go",
@@ -366,7 +366,7 @@ const PL: CivicPageEnrichmentCopy = {
     `pierwsze ${freeCount} pytań gratis (stała kolejność), nieograniczone powtórki`,
   certifierEyebrow: "Kto organizuje egzamin",
   certifierIndependence: (certifier) =>
-    `UniPrep2Go to niezależna przygotowanie — bez powiązań z ${certifier} i bez jej rekomendacji.`,
+    `UniPrep2Go to niezależne przygotowanie — bez powiązań z ${certifier} i bez jej rekomendacji.`,
   moreFaqSummary: "Więcej FAQ",
   moreFaqHint: "Format, punktacja i zastrzeżenia",
   relatedGuidesHeading: "Poradniki",
@@ -375,7 +375,7 @@ const PL: CivicPageEnrichmentCopy = {
   featuredFaqHeading: (shortTitle) => `${shortTitle} — krótkie odpowiedzi`,
   jsonLdFreeOfferName: (freeCount) => `Bezpłatna diagnoza · ${freeCount} pytań`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
-    `Pierwsze ${freeCount} pytań gratis w stałej kolejności · ${freeMin} min · nieograniczone powtórki. Raport tematyczny i przegląd odpowiedzi w cenie.`,
+    `Pierwsze ${freeCount} pytań gratis w stałej kolejności · ${freeMin} min · nieograniczone powtórki. Raport tematyczny i przegląd odpowiedzi w zestawie.`,
 };
 
 const DA: CivicPageEnrichmentCopy = {
@@ -386,8 +386,8 @@ const DA: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Kernemner for ${shortTitle}: ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Øvelsesspørgsmål om ${topicLabel}.`,
-  sessionSnapshotAria: "Hvad denne session er",
-  sessionSnapshotHeading: "Hvad denne session er",
+  sessionSnapshotAria: "Hvad denne simulation er",
+  sessionSnapshotHeading: "Hvad denne simulation er",
   labelQuestions: "Spørgsmål",
   labelTime: "Tid",
   labelReadinessTarget: "UniPrep2Go-klarhedsmål",
@@ -424,8 +424,8 @@ const FI: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Keskeiset aiheet: ${shortTitle} — ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Harjoituskysymyksiä: ${topicLabel}.`,
-  sessionSnapshotAria: "Mitä tämä sessio on",
-  sessionSnapshotHeading: "Mitä tämä sessio on",
+  sessionSnapshotAria: "Mitä tämä simulaatio on",
+  sessionSnapshotHeading: "Mitä tämä simulaatio on",
   labelQuestions: "Kysymykset",
   labelTime: "Aika",
   labelReadinessTarget: "UniPrep2Go-valmiustavoite",
@@ -462,8 +462,8 @@ const NB: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Kjerneområder for ${shortTitle}: ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Øvingsspørsmål om ${topicLabel}.`,
-  sessionSnapshotAria: "Hva denne økten er",
-  sessionSnapshotHeading: "Hva denne økten er",
+  sessionSnapshotAria: "Hva denne simuleringen er",
+  sessionSnapshotHeading: "Hva denne simuleringen er",
   labelQuestions: "Spørsmål",
   labelTime: "Tid",
   labelReadinessTarget: "UniPrep2Go-klarhetsmål",
@@ -500,8 +500,8 @@ const SV: CivicPageEnrichmentCopy = {
   topicOutlineLead: (shortTitle, topicSummary) =>
     `Kärnområden för ${shortTitle}: ${topicSummary}.`,
   topicBlurbTemplate: (topicLabel) => `Övningsfrågor om ${topicLabel}.`,
-  sessionSnapshotAria: "Vad den här sessionen är",
-  sessionSnapshotHeading: "Vad den här sessionen är",
+  sessionSnapshotAria: "Vad den här simuleringen är",
+  sessionSnapshotHeading: "Vad den här simuleringen är",
   labelQuestions: "Frågor",
   labelTime: "Tid",
   labelReadinessTarget: "UniPrep2Go-beredskapsmål",

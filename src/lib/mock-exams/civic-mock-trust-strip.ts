@@ -29,8 +29,10 @@ function formatOfficialSegmentLocalized(specs: OfficialFormatSpecs, locale: Mock
                   ? "otázek"
                   : locale === "pl"
                     ? "pytań"
-                    : locale === "da" || locale === "nb"
+                    : locale === "da"
                       ? "spørgsmål"
+                      : locale === "nb"
+                        ? "spørsmål"
                       : locale === "fi"
                         ? "kysymystä"
                         : locale === "sv"
@@ -143,6 +145,51 @@ export function buildCivicMockOfficialTrustStrip(
           "Offizielles Format: hier noch nicht verifiziert. Themegewichte orientieren sich an veröffentlichten Leitplänen. " +
           tail
         );
+      case "nl":
+        return (
+          "Officieel format: hier nog niet geverifieerd. Themagewichten volgen gepubliceerde leerplannen waar beschikbaar. " +
+          tail
+        );
+      case "it":
+        return (
+          "Formato ufficiale: non ancora verificato qui. I pesi dei temi seguono i programmi pubblicati quando disponibili. " +
+          tail
+        );
+      case "pt":
+        return (
+          "Formato oficial: ainda não verificado aqui. Os pesos temáticos seguem os programas publicados quando existem. " +
+          tail
+        );
+      case "cs":
+        return (
+          "Oficiální formát: zde zatím neověřen. Váhy témat vycházejí z publikovaných osnov, kde jsou k dispozici. " +
+          tail
+        );
+      case "pl":
+        return (
+          "Format oficjalny: niezweryfikowany tutaj. Wagi tematów według opublikowanych programów, gdy są dostępne. " +
+          tail
+        );
+      case "da":
+        return (
+          "Officielt format: endnu ikke verificeret her. Emnevægte følger offentliggjorte læseplaner, når de findes. " +
+          tail
+        );
+      case "fi":
+        return (
+          "Virallinen muoto: ei vielä varmennettu täällä. Aihepainot seuraavat julkaistuja opetussuunnitelmia. " +
+          tail
+        );
+      case "nb":
+        return (
+          "Offisielt format: ikke verifisert her ennå. Temavekter følger publiserte læreplaner der de finnes. " +
+          tail
+        );
+      case "sv":
+        return (
+          "Officiellt format: ännu inte verifierat här. Ämnestvikter följer publicerade kursplaner när de finns. " +
+          tail
+        );
       default:
         return buildMockOfficialSourceTrustBody({
           config,
@@ -165,7 +212,21 @@ export function buildCivicMockOfficialTrustStrip(
               ? "Komt overeen met het gepubliceerde officiële format. "
               : locale === "it"
                 ? "Allineato al formato ufficiale pubblicato. "
-                : "Matches published official format. ";
+                : locale === "pt"
+                  ? "Alinhado com o formato oficial publicado. "
+                  : locale === "cs"
+                    ? "Odpovídá publikovanému oficiálnímu formátu. "
+                    : locale === "pl"
+                      ? "Zgodne z opublikowanym formatem urzędowym. "
+                      : locale === "da"
+                        ? "Matcher det offentliggjorte officielle format. "
+                        : locale === "fi"
+                          ? "Vastaa julkaistua virallista muotoa. "
+                          : locale === "nb"
+                            ? "Matcher publisert offisielt format. "
+                            : locale === "sv"
+                              ? "Matchar publicerat officiellt format. "
+                              : "Matches published official format. ";
     const cert =
       certifier &&
       (locale === "fr"
@@ -174,7 +235,25 @@ export function buildCivicMockOfficialTrustStrip(
           ? `Pesos, tiempo y reglas según ${certifier}. `
           : locale === "de"
             ? `Gewichte, Zeit und Bestehensgrenze nach ${certifier}. `
-            : `Topic weights and pass rules follow ${certifier}. `);
+            : locale === "nl"
+              ? `Gewichten, tijd en slaagregels volgen ${certifier}. `
+              : locale === "it"
+                ? `Pesi, tempo e regole di superamento seguono ${certifier}. `
+                : locale === "pt"
+                  ? `Pesos, tempo e regras de aprovação seguem ${certifier}. `
+                  : locale === "cs"
+                    ? `Váhy, čas a pravidla úspěchu podle ${certifier}. `
+                    : locale === "pl"
+                      ? `Wagi, czas i próg zdania według ${certifier}. `
+                      : locale === "da"
+                        ? `Vægte, tid og beståelsesregler følger ${certifier}. `
+                        : locale === "fi"
+                          ? `Painot, aika ja läpäisyrajat ${certifier} mukaan. `
+                          : locale === "nb"
+                            ? `Vekter, tid og beståelsesregler følger ${certifier}. `
+                            : locale === "sv"
+                              ? `Vikter, tid och godkännanderegler följer ${certifier}. `
+                              : `Topic weights and pass rules follow ${certifier}. `);
     return `${lead}${cert ?? ""}${tail}`;
   }
 
@@ -191,7 +270,21 @@ export function buildCivicMockOfficialTrustStrip(
               ? `Onofficiële oefening: onze simulator ${config.questionCount} vragen / ${config.durationMinutes} minuten${passPart}; officieel examen: ${officialSeg}. `
               : locale === "it"
                 ? `Pratica non ufficiale: simulazione ${config.questionCount} domande / ${config.durationMinutes} minuti${passPart}; esame ufficiale: ${officialSeg}. `
-                : `Unofficial practice: ${config.questionCount}-question, ${config.durationMinutes}-minute mock${passPart}; official exam is ${officialSeg}. `;
+                : locale === "pt"
+                  ? `Prática não oficial: simulação de ${config.questionCount} perguntas / ${config.durationMinutes} minutos${passPart}; exame oficial: ${officialSeg}. `
+                  : locale === "cs"
+                    ? `Neoficiální příprava: simulace ${config.questionCount} otázek / ${config.durationMinutes} min${passPart}; oficiální zkouška: ${officialSeg}. `
+                    : locale === "pl"
+                      ? `Nieoficjalna przygotowanie: symulacja ${config.questionCount} pytań / ${config.durationMinutes} min${passPart}; egzamin urzędowy: ${officialSeg}. `
+                      : locale === "da"
+                        ? `Uofficiel træning: simulation med ${config.questionCount} spørgsmål / ${config.durationMinutes} min${passPart}; officiel prøve: ${officialSeg}. `
+                        : locale === "fi"
+                          ? `Epävirallinen harjoittelu: ${config.questionCount} kysymyksen simulaatio / ${config.durationMinutes} min${passPart}; virallinen koe: ${officialSeg}. `
+                          : locale === "nb"
+                            ? `Uoffisiell øving: simulering med ${config.questionCount} spørsmål / ${config.durationMinutes} min${passPart}; offisiell prøve: ${officialSeg}. `
+                            : locale === "sv"
+                              ? `Oofficiell övning: simulering med ${config.questionCount} frågor / ${config.durationMinutes} min${passPart}; officiellt prov: ${officialSeg}. `
+                              : `Unofficial practice: ${config.questionCount}-question, ${config.durationMinutes}-minute practice run${passPart}; official exam is ${officialSeg}. `;
     return `${mockLead}${tail}`;
   }
 
