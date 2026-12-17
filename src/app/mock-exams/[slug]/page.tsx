@@ -633,7 +633,9 @@ export default async function MockExamPage({
             paywallEnabled={isMockPaywallEnabled()}
             linkedCheckout={linkedCheckout}
             linkedDeckShortName={linkedDeck?.shortName}
-            officialPass={officialPassLineFromFacts(examFactsProfile?.exam_facts)}
+            officialPass={officialPassLineFromFacts(
+              (civicLocalizedExamFactsProfile ?? examFactsProfile)?.exam_facts,
+            )}
             linkedDeckCardCount={linkedDeckCardCount}
             linkedDeckPriceLabel={linkedDeckPriceLabel}
             linkedDeckOffer={linkedDeckOffer}
