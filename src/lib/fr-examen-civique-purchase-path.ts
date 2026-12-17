@@ -32,7 +32,7 @@ export const FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE =
 export const FR_EXAMEN_CIVIQUE_TRUST_STRIP =
   "Questions originales UniPrep2Go, alignées sur le livret du citoyen. Format officiel : 40 QCM, 45 minutes maximum, 32 bonnes réponses (80 %).";
 
-export const FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON = `Exam Pass — ${EXAM_PASS_PRICE_USD} $ à vie`;
+export const FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON = `Obtenir l'Exam Pass — ${EXAM_PASS_PRICE_USD} $ à vie`;
 
 export const FR_EXAMEN_CIVIQUE_EXAM_CYCLE =
   "Examen civique 2026 — format officiel 40 QCM / 45 min / 32 bonnes réponses";

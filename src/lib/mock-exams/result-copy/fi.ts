@@ -132,7 +132,7 @@ export const FI: MockResultCopy = {
   handoffGapsBody:
     "Tuloksesi näyttää aukkoja, joita tämä raportti ei yksin sulje. Päivittäinen kohdennettu kertaus samoista aiheista — toista sitten tämä simulaattori 3–7 päivän kuluttua.",
   handoffMomentumBody:
-    "Ilman kertausta hyvä tulos haalistuu muutamassa päivässä. Ylläpidä päivittäistä väliaikaista kertausta menneistä aiheista koepäivään asti.",
+    "Ilman kertausta hyvä tulos haalistuu muutamassa päivässä. Ylläpidä päivittäistä ajoitettua kertausta menneistä aiheista koepäivään asti.",
   handoffFixWeakDeck: "Harjoittele heikot aiheet ennen uusintaa",
   handoffOpenDeck: "Avaa linkitetty valmistautumispakka",
   handoffViewWeakTopics: "Näytä heikot aiheet pakassa",

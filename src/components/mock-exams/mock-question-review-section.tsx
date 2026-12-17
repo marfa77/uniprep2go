@@ -22,6 +22,7 @@ import { FormulaBlock } from "./formula-block";
 import { MathContent } from "./math-content";
 import { QuestionContent } from "./question-content";
 import { POSTMOCK_OFFER_RESULTS_SECTION_ID } from "@/lib/postmock-offer/results-section-id";
+import { resolveMockTopicDisplayLabel } from "@/lib/mock-exams/civic-mock-display-labels";
 
 export { POSTMOCK_OFFER_RESULTS_SECTION_ID } from "@/lib/postmock-offer/results-section-id";
 
@@ -41,12 +42,14 @@ type MockQuestionReviewSectionProps = {
 function QuestionReviewCard({
   item,
   index,
+  mockSlug,
   runnerLocale,
   resultCopy,
   explanationUnlocked,
 }: {
   item: MockQuestionReview;
   index: number;
+  mockSlug: string;
   runnerLocale: MockRunnerUiLocale;
   resultCopy: ReturnType<typeof getMockResultCopy>;
   explanationUnlocked: boolean;
@@ -59,7 +62,7 @@ function QuestionReviewCard({
       open={index < FREE_QUESTION_REVIEW_PREVIEW_COUNT && explanationUnlocked ? true : undefined}
     >
       <summary className="cursor-pointer text-sm font-semibold text-[#18140f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f]">
-        Q{index + 1} · {item.topicLabel} ·{" "}
+        Q{index + 1} · {resolveMockTopicDisplayLabel(mockSlug, item.topicId, item.topicLabel)} ·{" "}
         {item.isCorrect ? resultCopy.reviewCorrectTag : resultCopy.reviewIncorrectTag}
       </summary>
       <p className="mt-3 text-sm leading-7 text-[#4f493e]">
@@ -219,6 +222,7 @@ export function MockQuestionReviewSection({
               explanationUnlocked={isQuestionReviewExplanationUnlocked(item, unlockedIds, fullAccess)}
               index={index}
               item={item}
+              mockSlug={mockSlug}
               resultCopy={resultCopy}
               runnerLocale={locale}
             />

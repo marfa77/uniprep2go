@@ -1,4 +1,5 @@
-import { isCivicMockRunnerUiSlug } from "./civic-mock-ui-slugs";
+import { getCivicChromeCopy } from "./civic-mock-chrome-copy";
+import { civicMockRunnerUiLocale, isCivicMockRunnerUiSlug } from "./civic-mock-ui-slugs";
 
 const EXAM_BODY_BY_SLUG: Readonly<Record<string, string>> = {
   "ccse-espana-readiness-check":
@@ -6,7 +7,7 @@ const EXAM_BODY_BY_SLUG: Readonly<Record<string, string>> = {
   "leben-in-deutschland-readiness-check":
     "BAMF — Einbürgerungstest / Leben in Deutschland (33 Fragen offiziell; diese Seite ist ein längeres Training)",
   "swiss-citizenship-readiness-check":
-    "Schweiz — bundes Staatskunde DE (kein föderaler MCQ; Kanton/Gemeinde variiert)",
+    "Schweiz — Staatskunde DE (kein föderaler MCQ; Kanton/Gemeinde variiert)",
   "luxembourg-vivre-ensemble-readiness-check":
     "Luxembourg — Vivre ensemble (40 Q officiel ou cours ; Sproochentest séparé)",
   "belgium-wallonie-citoyennete-readiness-check":
@@ -22,7 +23,7 @@ const EXAM_BODY_BY_SLUG: Readonly<Record<string, string>> = {
   "polish-citizenship-readiness-check":
     "Polska — proponowana wiedza obywatelska (brak oficjalnego testu); język przez PaF B1",
   "denmark-indfoedsretsproeven-readiness-check":
-    "Danmark — Indfødsretsprøven (45 spørgsmål officielt + værdigate; denne side er længere øvelse)",
+    "Danmark — Indfødsretsprøven (45 spørgsmål officielt + værdidelen; denne side er længere øvelse)",
   "finland-kansalaisuuskoe-readiness-check":
     "Suomi — kansalaisuuskoe (Migri; hakemukset 1.3.2027 alkaen; formaatti migri.fi:stä)",
   "norway-statsborgerproven-readiness-check":
@@ -81,6 +82,12 @@ const TOPIC_LABELS_BY_SLUG: Readonly<Record<string, Readonly<Record<string, stri
     "rights-society": "Rettigheter og samfunn",
     "services-extras": "Tjenester og mer",
   },
+  "belgium-flanders-mo-readiness-check": {
+    "institutions-orientation": "Instellingen en oriëntatie",
+    "history-geo-eu": "Geschiedenis, geografie en EU",
+    "rights-nationality": "Rechten en nationaliteit",
+    "society-daily": "Samenleving en dagelijks leven",
+  },
   "sweden-medborgarskapsprov-readiness-check": {
     "state-democracy": "Stat och demokrati",
     "history-geo-eu": "Historia, geografi och EU",
@@ -101,4 +108,18 @@ export function civicDisplayTopicLabel(
 ): string {
   if (!isCivicMockRunnerUiSlug(mockSlug)) return fallback;
   return TOPIC_LABELS_BY_SLUG[mockSlug]?.[topicId] ?? fallback;
+}
+
+export function mockTopicFallbackLabel(mockSlug: string): string {
+  const locale = civicMockRunnerUiLocale(mockSlug);
+  if (!locale || locale === "en") return "Topic";
+  return getCivicChromeCopy(locale).topicFallback;
+}
+
+export function resolveMockTopicDisplayLabel(
+  mockSlug: string,
+  topicId: string,
+  fallbackLabel: string,
+): string {
+  return civicDisplayTopicLabel(mockSlug, topicId, fallbackLabel);
 }

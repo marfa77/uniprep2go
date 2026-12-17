@@ -51,8 +51,8 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
   },
   "swiss-citizenship-readiness-check": {
     headline: "Einbürgerung Schweiz — kostenlose Übungsprüfung",
-    eyebrow: "Schweiz — Staatskunde DE · Übungstest",
-    heroLine: "Trainingslauf zu bundesdeutschen Staatskunde-Themen — ohne einheitliche Bundes-MCQ-Prüfung.",
+    eyebrow: "Schweiz — Staatskunde · Übungstest",
+    heroLine: "Trainingslauf zu Schweizer Staatskunde-Themen — ohne einheitliche eidgenössische MCQ-Prüfung.",
     headerCta: "Kostenlose Übung",
     unofficialNote: "Unabhängiges Training — nicht SEM oder kantonales Prüfungsmaterial.",
     heroPassLine: (config, cards) =>
@@ -118,14 +118,14 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
     eyebrow: "Polska — wiedza obywatelska · test treningowy",
     heroLine: "Diagnoza tematów obywatelskich — nie jest to obowiązkowy egzamin państwowy (jeszcze brak).",
     headerCta: "Bezpłatny test",
-    unofficialNote: "Niezależna przygotowanie — nie materiał MSWiA ani NAWA.",
+    unofficialNote: "Niezależne przygotowanie — nie materiał MSWiA ani NAWA.",
     heroPassLine: (config, cards) =>
       `Bezpłatnie: 25 pytań · raport wg tematów. Exam Pass ${EXAM_PASS_PRICE_USD} $ na zawsze: symulator ${config.questionCount} pytań / ${config.durationMinutes} min, talia Anki ${cards} fiszek. Nieoficjalne.`,
   },
   "denmark-indfoedsretsproeven-readiness-check": {
     headline: "Indfødsretsprøven — gratis øvelsesprøve",
     eyebrow: "Danmark — Indfødsretsprøven · øvelsesprøve",
-    heroLine: "Tidsafgrænset tematræning — ikke den officielle værdigate.",
+    heroLine: "Tidsafgrænset tematræning — ikke den officielle værdidelen.",
     headerCta: "Gratis prøve",
     unofficialNote: "Uafhængig forberedelse — ikke officielt dansk materiale.",
     heroPassLine: (config, cards) =>
@@ -143,7 +143,7 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
   "norway-statsborgerproven-readiness-check": {
     headline: "Statsborgerprøven — gratis øvelsesprøve",
     eyebrow: "Norge — statsborgerprøven · øvelsesprøve",
-    heroLine: "Tidsbegrenset tematrening — bekreft offisiell format på UDI.",
+    heroLine: "Tidsbegrenset tematrening — bekreft det offisielle formatet på UDI.",
     headerCta: "Gratis prøve",
     unofficialNote: "Uavhengig forberedelse — ikke offisielt UDI-materiale.",
     heroPassLine: (config, cards) =>
@@ -238,7 +238,7 @@ export function getCivicHeroAccessCopy(
       startFullMock: landing.startFullMock,
     },
     nl: {
-      valueLineFree: (n) => `Gratis diagnostic · ${n} vragen · themarapport`,
+      valueLineFree: (n) => `Gratis diagnostische toets · ${n} vragen · themarapport`,
       valueLineUnlimited: "Onbeperkte toegang actief",
       valueLineActive: (label) => `${label} — start volledige simulator of kaarten`,
       startFreeDiagnostic: landing.startFreeDiagnostic,
@@ -273,7 +273,7 @@ export function getCivicHeroAccessCopy(
       startFullMock: landing.startFullMock,
     },
     da: {
-      valueLineFree: (n) => `Gratis diagnostic · ${n} spørgsmål · emnerapport`,
+      valueLineFree: (n) => `Gratis diagnostisk test · ${n} spørgsmål · emnerapport`,
       valueLineUnlimited: "Ubegrænset adgang aktiv",
       valueLineActive: (label) => `${label} — start fuld prøve eller kort`,
       startFreeDiagnostic: landing.startFreeDiagnostic,
@@ -287,7 +287,7 @@ export function getCivicHeroAccessCopy(
       startFullMock: landing.startFullMock,
     },
     nb: {
-      valueLineFree: (n) => `Gratis diagnostic · ${n} spørsmål · emnerapport`,
+      valueLineFree: (n) => `Gratis diagnostisk test · ${n} spørsmål · emnerapport`,
       valueLineUnlimited: "Ubegrenset tilgang aktiv",
       valueLineActive: (label) => `${label} — start full prøve eller kort`,
       startFreeDiagnostic: landing.startFreeDiagnostic,

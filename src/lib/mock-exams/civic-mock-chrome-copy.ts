@@ -7,6 +7,8 @@ export type CivicChromeCopy = {
   topicBreakdownSummary: string;
   topicQuestionSuffix: (count: number) => string;
   topicWeightSuffix: (percent: number) => string;
+  flipQuestionBank: string;
+  topicFallback: string;
 };
 
 const EN: CivicChromeCopy = {
@@ -15,6 +17,8 @@ const EN: CivicChromeCopy = {
   topicBreakdownSummary: "Topic breakdown ▾",
   topicQuestionSuffix: (count) => ` — ${count} questions`,
   topicWeightSuffix: (percent) => ` — ${percent}%`,
+  flipQuestionBank: "Flip the question bank",
+  topicFallback: "Topic",
 };
 
 const FR: CivicChromeCopy = {
@@ -23,6 +27,8 @@ const FR: CivicChromeCopy = {
   topicBreakdownSummary: "Répartition par thème ▾",
   topicQuestionSuffix: (count) => ` — ${count} questions`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Parcourir la banque de questions",
+  topicFallback: "Thème",
 };
 
 const ES: CivicChromeCopy = {
@@ -31,6 +37,8 @@ const ES: CivicChromeCopy = {
   topicBreakdownSummary: "Desglose por tema ▾",
   topicQuestionSuffix: (count) => ` — ${count} preguntas`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Ver el banco de preguntas",
+  topicFallback: "Tema",
 };
 
 const DE: CivicChromeCopy = {
@@ -39,6 +47,8 @@ const DE: CivicChromeCopy = {
   topicBreakdownSummary: "Themenübersicht ▾",
   topicQuestionSuffix: (count) => ` — ${count} Fragen`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Fragenbank durchblättern",
+  topicFallback: "Thema",
 };
 
 const NL: CivicChromeCopy = {
@@ -47,6 +57,8 @@ const NL: CivicChromeCopy = {
   topicBreakdownSummary: "Verdeling per thema ▾",
   topicQuestionSuffix: (count) => ` — ${count} vragen`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Door de vragenbank bladeren",
+  topicFallback: "Thema",
 };
 
 const IT: CivicChromeCopy = {
@@ -55,6 +67,8 @@ const IT: CivicChromeCopy = {
   topicBreakdownSummary: "Ripartizione per tema ▾",
   topicQuestionSuffix: (count) => ` — ${count} domande`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Sfoglia il banco domande",
+  topicFallback: "Tema",
 };
 
 const PT: CivicChromeCopy = {
@@ -63,6 +77,8 @@ const PT: CivicChromeCopy = {
   topicBreakdownSummary: "Repartição por tema ▾",
   topicQuestionSuffix: (count) => ` — ${count} perguntas`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Ver o banco de perguntas",
+  topicFallback: "Tema",
 };
 
 const CS: CivicChromeCopy = {
@@ -71,6 +87,8 @@ const CS: CivicChromeCopy = {
   topicBreakdownSummary: "Rozdělení podle témat ▾",
   topicQuestionSuffix: (count) => ` — ${count} otázek`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Projít banku otázek",
+  topicFallback: "Téma",
 };
 
 const PL: CivicChromeCopy = {
@@ -79,6 +97,8 @@ const PL: CivicChromeCopy = {
   topicBreakdownSummary: "Podział na tematy ▾",
   topicQuestionSuffix: (count) => ` — ${count} pytań`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Przejrzyj bank pytań",
+  topicFallback: "Temat",
 };
 
 const DA: CivicChromeCopy = {
@@ -87,6 +107,8 @@ const DA: CivicChromeCopy = {
   topicBreakdownSummary: "Emneoversigt ▾",
   topicQuestionSuffix: (count) => ` — ${count} spørgsmål`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Gennemse spørgsmålsbanken",
+  topicFallback: "Emne",
 };
 
 const FI: CivicChromeCopy = {
@@ -95,6 +117,8 @@ const FI: CivicChromeCopy = {
   topicBreakdownSummary: "Aihejakauma ▾",
   topicQuestionSuffix: (count) => ` — ${count} kysymystä`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Selaa kysymuspankkia",
+  topicFallback: "Aihe",
 };
 
 const NB: CivicChromeCopy = {
@@ -103,6 +127,8 @@ const NB: CivicChromeCopy = {
   topicBreakdownSummary: "Temaoversikt ▾",
   topicQuestionSuffix: (count) => ` — ${count} spørsmål`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Bla i spørsmålsbanken",
+  topicFallback: "Tema",
 };
 
 const SV: CivicChromeCopy = {
@@ -111,6 +137,8 @@ const SV: CivicChromeCopy = {
   topicBreakdownSummary: "Ämnesfördelning ▾",
   topicQuestionSuffix: (count) => ` — ${count} frågor`,
   topicWeightSuffix: (percent) => ` — ${percent} %`,
+  flipQuestionBank: "Bläddra i frågebanken",
+  topicFallback: "Ämne",
 };
 
 const TABLE: Partial<Record<MockRunnerUiLocale, CivicChromeCopy>> = {

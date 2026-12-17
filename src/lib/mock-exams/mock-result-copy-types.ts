@@ -110,18 +110,18 @@ export type MockResultCopy = {
 };
 
 const EXAM_PASS_CHECKOUT_BY_LOCALE: Partial<Record<MockRunnerUiLocale, string>> = {
-  fr: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ à vie`,
-  es: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ de por vida`,
-  de: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ lebenslang`,
-  nl: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ levenslang`,
-  it: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ a vita`,
-  pt: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ vitalício`,
-  cs: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ navždy`,
-  pl: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ na zawsze`,
-  da: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ livstid`,
-  fi: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ elinikäinen`,
-  nb: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ livstid`,
-  sv: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ livstid`,
+  fr: `Obtenir l'Exam Pass — ${EXAM_PASS_PRICE_USD} $ à vie`,
+  es: `Obtener Exam Pass — ${EXAM_PASS_PRICE_USD} $ de por vida`,
+  de: `Exam Pass holen — ${EXAM_PASS_PRICE_USD} $ lebenslang`,
+  nl: `Exam Pass halen — ${EXAM_PASS_PRICE_USD} $ levenslang`,
+  it: `Ottieni Exam Pass — ${EXAM_PASS_PRICE_USD} $ a vita`,
+  pt: `Obter Exam Pass — ${EXAM_PASS_PRICE_USD} $ vitalício`,
+  cs: `Získat Exam Pass — ${EXAM_PASS_PRICE_USD} $ navždy`,
+  pl: `Kup Exam Pass — ${EXAM_PASS_PRICE_USD} $ na zawsze`,
+  da: `Få Exam Pass — ${EXAM_PASS_PRICE_USD} $ livstid`,
+  fi: `Hanki Exam Pass — ${EXAM_PASS_PRICE_USD} $ elinikäinen`,
+  nb: `Skaff Exam Pass — ${EXAM_PASS_PRICE_USD} $ livstid`,
+  sv: `Skaffa Exam Pass — ${EXAM_PASS_PRICE_USD} $ livstid`,
 };
 
 /** Checkout CTA when paywall blocks full mock — civic runner locales keep Exam Pass name and price. */
