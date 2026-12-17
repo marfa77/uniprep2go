@@ -82,7 +82,10 @@ import { buildMockExamPageJsonLd } from "@/lib/mock-exams/llm";
 import { buildMockCompanionCheckouts } from "@/lib/mock-exams/mock-companion-decks";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { resolveCivicOfficialResources } from "@/lib/mock-exams/civic-official-resources-locale";
-import { getCivicExamFactsChrome } from "@/lib/mock-exams/civic-exam-facts-locale";
+import {
+  getCivicExamFactsChrome,
+  localizeCivicExamFactsProfile,
+} from "@/lib/mock-exams/civic-exam-facts-locale";
 import { pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-questions";
 import { getPinnedSampleQuestionIds } from "@/lib/mock-exams/sample-pins";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
@@ -340,6 +343,15 @@ export default async function MockExamPage({
   const showSampleQuestions = sampleQuestions.length > 0;
   const linkedDeckCatalog = getCatalogDeckBySlug(config.linkedDeckSlug);
   const examFactsProfile = getExamFactsProfileForDeck(config.linkedDeckSlug);
+  const civicLocalizedExamFactsProfile =
+    examFactsProfile && civicPageLocale
+      ? localizeCivicExamFactsProfile(
+          config.slug,
+          civicPageLocale,
+          examFactsProfile,
+          config,
+        )
+      : examFactsProfile;
   const mockExamVersion = buildMockExamVersionModel(config, examFactsProfile);
   const official = civicPageLocale
     ? resolveCivicOfficialResources(config, civicPageLocale)
@@ -875,7 +887,7 @@ export default async function MockExamPage({
                     fieldChrome={
                       civicPageLocale ? getCivicExamFactsChrome(civicPageLocale) : undefined
                     }
-                    profile={examFactsProfile}
+                    profile={civicLocalizedExamFactsProfile ?? examFactsProfile}
                     compact
                     hideDomainWeights={Boolean(editorialBundle?.replaceExamFactsDomainWeights)}
                     sessionQuestions={

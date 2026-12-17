@@ -123,8 +123,12 @@ export function buildCivicMockOfficialTrustStrip(
   const officialFormat = options.officialFormat;
   const facts: ExamFactsFields | null =
     config.linkedDeckSlug ? getExamFactsProfileForDeck(config.linkedDeckSlug)?.exam_facts ?? null : null;
-  const specs = officialSpecsFromExamFacts(facts);
   const certifier = options.certifier?.trim();
+  const specsRaw = officialSpecsFromExamFacts(facts);
+  const specs =
+    specsRaw && certifier
+      ? { ...specsRaw, sourceHint: certifier }
+      : specsRaw;
   const tail = studyAidsTail(locale);
   const passPart = ` · ${config.passRule.passPercent} %`;
 

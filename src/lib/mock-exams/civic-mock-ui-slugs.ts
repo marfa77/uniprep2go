@@ -45,3 +45,11 @@ export function civicMockPageUiLocale(mockSlug: string): MockRunnerUiLocale | nu
 export function isNonEnglishCivicMockPage(mockSlug: string): boolean {
   return civicMockPageUiLocale(mockSlug) !== null;
 }
+
+/** Civic landing locale from `/mock-exams/{slug}` pathname (no query). */
+export function civicMockPageUiLocaleForPathname(pathname: string): MockRunnerUiLocale | null {
+  const path = pathname.split("?")[0]?.replace(/\/$/, "") ?? "/";
+  const match = path.match(/^\/mock-exams\/([^/]+)$/);
+  if (!match?.[1]) return null;
+  return civicMockPageUiLocale(match[1]);
+}

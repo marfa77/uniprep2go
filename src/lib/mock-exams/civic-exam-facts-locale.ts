@@ -1,3 +1,8 @@
+import type { ExamFactsProfile } from "@/lib/exam-facts";
+import type { MockExamConfig } from "./types";
+import { civicDisplayExamBody, civicDisplayTopicLabel } from "./civic-mock-display-labels";
+import { civicLocalizedAboutExamName } from "./civic-localized-about-exam-name";
+import { getCivicLocaleAboutSeo } from "./civic-locale-about-seo";
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 
 export type CivicExamFactsChrome = {
@@ -11,6 +16,14 @@ export type CivicExamFactsChrome = {
   domainColumn: string;
   weightColumn: string;
   sessionColumn: string;
+  highYieldHeading: string;
+  whatChangedHeading: string;
+  verifyFooterPrefix: string;
+  verifyFooterSuffix: string;
+  sessionQuestionsValue: (count: number) => string;
+  sessionTimeValue: (minutes: number) => string;
+  sessionPassValue: (percent: number) => string;
+  sessionScoringValue: (percent: number) => string;
 };
 
 const EN: CivicExamFactsChrome = {
@@ -24,6 +37,14 @@ const EN: CivicExamFactsChrome = {
   domainColumn: "Domain",
   weightColumn: "Official weight",
   sessionColumn: "Questions on this check",
+  highYieldHeading: "High-yield facts (commonly tested)",
+  whatChangedHeading: "What changed in the current exam cycle",
+  verifyFooterPrefix: "Verify current exam fees, scheduling, and administrative details at",
+  verifyFooterSuffix: "Independent study aid — not official exam material.",
+  sessionQuestionsValue: (count) => `${count} on this timed practice check`,
+  sessionTimeValue: (minutes) => `${minutes} minutes on this check`,
+  sessionPassValue: (percent) => `${percent}% on this UniPrep2Go check`,
+  sessionScoringValue: (percent) => `UniPrep2Go readiness target ${percent}%`,
 };
 
 const FR: CivicExamFactsChrome = {
@@ -37,6 +58,14 @@ const FR: CivicExamFactsChrome = {
   domainColumn: "Domaine",
   weightColumn: "Poids officiel",
   sessionColumn: "Questions sur ce test",
+  highYieldHeading: "Faits à retenir (souvent testés)",
+  whatChangedHeading: "Changements du cycle d'examen en cours",
+  verifyFooterPrefix: "Vérifiez frais, planning et détails administratifs sur",
+  verifyFooterSuffix: "Aide d'étude indépendante — pas de matériel officiel d'examen.",
+  sessionQuestionsValue: (count) => `${count} sur ce test chronométré`,
+  sessionTimeValue: (minutes) => `${minutes} minutes sur ce test`,
+  sessionPassValue: (percent) => `${percent} % sur ce contrôle UniPrep2Go`,
+  sessionScoringValue: (percent) => `Objectif UniPrep2Go ${percent} %`,
 };
 
 const ES: CivicExamFactsChrome = {
@@ -50,6 +79,14 @@ const ES: CivicExamFactsChrome = {
   domainColumn: "Ámbito",
   weightColumn: "Peso oficial",
   sessionColumn: "Preguntas en este simulacro",
+  highYieldHeading: "Datos clave (suelen caer)",
+  whatChangedHeading: "Cambios del ciclo de examen actual",
+  verifyFooterPrefix: "Verifique tasas, fechas y trámites en",
+  verifyFooterSuffix: "Ayuda de estudio independiente — no es material oficial del examen.",
+  sessionQuestionsValue: (count) => `${count} en este simulacro cronometrado`,
+  sessionTimeValue: (minutes) => `${minutes} minutos en este simulacro`,
+  sessionPassValue: (percent) => `${percent} % en este control UniPrep2Go`,
+  sessionScoringValue: (percent) => `Objetivo UniPrep2Go ${percent} %`,
 };
 
 const DE: CivicExamFactsChrome = {
@@ -63,6 +100,14 @@ const DE: CivicExamFactsChrome = {
   domainColumn: "Bereich",
   weightColumn: "Offizielles Gewicht",
   sessionColumn: "Fragen in dieser Übung",
+  highYieldHeading: "Häufig geprüfte Kernfakten",
+  whatChangedHeading: "Änderungen im aktuellen Prüfungszyklus",
+  verifyFooterPrefix: "Gebühren, Termine und Verwaltung prüfen unter",
+  verifyFooterSuffix: "Unabhängige Lernhilfe — kein offizielles Prüfungsmaterial.",
+  sessionQuestionsValue: (count) => `${count} in dieser zeitgesteuerten Übung`,
+  sessionTimeValue: (minutes) => `${minutes} Minuten in dieser Übung`,
+  sessionPassValue: (percent) => `${percent} % in diesem UniPrep2Go-Check`,
+  sessionScoringValue: (percent) => `UniPrep2Go-Ziel ${percent} %`,
 };
 
 const NL: CivicExamFactsChrome = {
@@ -76,6 +121,14 @@ const NL: CivicExamFactsChrome = {
   domainColumn: "Domein",
   weightColumn: "Officieel gewicht",
   sessionColumn: "Vragen op deze test",
+  highYieldHeading: "Kernfeiten (vaak getoetst)",
+  whatChangedHeading: "Wijzigingen in het huidige examencyclus",
+  verifyFooterPrefix: "Controleer kosten, planning en administratie op",
+  verifyFooterSuffix: "Onafhankelijk studiehulpmiddel — geen officieel examenmateriaal.",
+  sessionQuestionsValue: (count) => `${count} in deze getimede oefentest`,
+  sessionTimeValue: (minutes) => `${minutes} minuten in deze test`,
+  sessionPassValue: (percent) => `${percent} % op deze UniPrep2Go-test`,
+  sessionScoringValue: (percent) => `UniPrep2Go-doel ${percent} %`,
 };
 
 const IT: CivicExamFactsChrome = {
@@ -89,6 +142,14 @@ const IT: CivicExamFactsChrome = {
   domainColumn: "Ambito",
   weightColumn: "Peso ufficiale",
   sessionColumn: "Domande in questa simulazione",
+  highYieldHeading: "Fatti chiave (spesso in prova)",
+  whatChangedHeading: "Novità del ciclo d'esame attuale",
+  verifyFooterPrefix: "Verifica costi, date e dettagli amministrativi su",
+  verifyFooterSuffix: "Supporto di studio indipendente — non materiale ufficiale d'esame.",
+  sessionQuestionsValue: (count) => `${count} in questa simulazione a tempo`,
+  sessionTimeValue: (minutes) => `${minutes} minuti in questa simulazione`,
+  sessionPassValue: (percent) => `${percent} % in questo controllo UniPrep2Go`,
+  sessionScoringValue: (percent) => `Obiettivo UniPrep2Go ${percent} %`,
 };
 
 const PT: CivicExamFactsChrome = {
@@ -102,6 +163,14 @@ const PT: CivicExamFactsChrome = {
   domainColumn: "Domínio",
   weightColumn: "Peso oficial",
   sessionColumn: "Perguntas neste simulacro",
+  highYieldHeading: "Factos essenciais (geralmente cobrados)",
+  whatChangedHeading: "Alterações no ciclo de exame atual",
+  verifyFooterPrefix: "Confirme taxas, datas e detalhes administrativos em",
+  verifyFooterSuffix: "Apoio de estudo independente — não é material oficial do exame.",
+  sessionQuestionsValue: (count) => `${count} neste simulacro cronometrado`,
+  sessionTimeValue: (minutes) => `${minutes} minutos neste simulacro`,
+  sessionPassValue: (percent) => `${percent} % neste controlo UniPrep2Go`,
+  sessionScoringValue: (percent) => `Objetivo UniPrep2Go ${percent} %`,
 };
 
 const CS: CivicExamFactsChrome = {
@@ -115,6 +184,14 @@ const CS: CivicExamFactsChrome = {
   domainColumn: "Oblast",
   weightColumn: "Oficiální váha",
   sessionColumn: "Otázek v tomto testu",
+  highYieldHeading: "Klíčová fakta (často padají)",
+  whatChangedHeading: "Změny v aktuálním zkouškovém cyklu",
+  verifyFooterPrefix: "Poplatky, termíny a administrativu ověřte na",
+  verifyFooterSuffix: "Nezávislá studijní pomůcka — neoficiální materiál zkoušky.",
+  sessionQuestionsValue: (count) => `${count} v tomto časovaném testu`,
+  sessionTimeValue: (minutes) => `${minutes} minut v tomto testu`,
+  sessionPassValue: (percent) => `${percent} % v tomto UniPrep2Go testu`,
+  sessionScoringValue: (percent) => `Cíl UniPrep2Go ${percent} %`,
 };
 
 const PL: CivicExamFactsChrome = {
@@ -128,6 +205,14 @@ const PL: CivicExamFactsChrome = {
   domainColumn: "Dziedzina",
   weightColumn: "Waga urzędowa",
   sessionColumn: "Pytań w tym teście",
+  highYieldHeading: "Kluczowe fakty (często na egzaminie)",
+  whatChangedHeading: "Zmiany w bieżącym cyklu egzaminacyjnym",
+  verifyFooterPrefix: "Opłaty, terminy i szczegóły administracyjne sprawdź na",
+  verifyFooterSuffix: "Niezależna pomoc do nauki — nieoficjalny materiał egzaminacyjny.",
+  sessionQuestionsValue: (count) => `${count} w tym testu na czas`,
+  sessionTimeValue: (minutes) => `${minutes} minut w tym teście`,
+  sessionPassValue: (percent) => `${percent} % w tym teście UniPrep2Go`,
+  sessionScoringValue: (percent) => `Cel UniPrep2Go ${percent} %`,
 };
 
 const DA: CivicExamFactsChrome = {
@@ -141,6 +226,14 @@ const DA: CivicExamFactsChrome = {
   domainColumn: "Emne",
   weightColumn: "Officiel vægt",
   sessionColumn: "Spørgsmål i denne test",
+  highYieldHeading: "Vigtige fakta (ofte i prøven)",
+  whatChangedHeading: "Ændringer i den aktuelle prøvecyklus",
+  verifyFooterPrefix: "Bekræft gebyrer, tidsplan og administration på",
+  verifyFooterSuffix: "Uafhængigt studiehjælp — ikke officielt prøvemateriale.",
+  sessionQuestionsValue: (count) => `${count} i denne timedetest`,
+  sessionTimeValue: (minutes) => `${minutes} minutter i denne test`,
+  sessionPassValue: (percent) => `${percent} % i denne UniPrep2Go-test`,
+  sessionScoringValue: (percent) => `UniPrep2Go-mål ${percent} %`,
 };
 
 const FI: CivicExamFactsChrome = {
@@ -154,6 +247,14 @@ const FI: CivicExamFactsChrome = {
   domainColumn: "Aihe",
   weightColumn: "Virallinen paino",
   sessionColumn: "Kysymyksiä tässä testissä",
+  highYieldHeading: "Tärkeät faktat (usein kokeessa)",
+  whatChangedHeading: "Muutokset tämän kierroksen kokeessa",
+  verifyFooterPrefix: "Tarkista maksut, aikataulu ja hallinto osoitteessa",
+  verifyFooterSuffix: "Riippumaton opintotuki — ei virallista koemateriaalia.",
+  sessionQuestionsValue: (count) => `${count} tässä aikarajatussa harjoituksessa`,
+  sessionTimeValue: (minutes) => `${minutes} minuuttia tässä testissä`,
+  sessionPassValue: (percent) => `${percent} % tässä UniPrep2Go-testissä`,
+  sessionScoringValue: (percent) => `UniPrep2Go-tavoite ${percent} %`,
 };
 
 const NB: CivicExamFactsChrome = {
@@ -167,6 +268,14 @@ const NB: CivicExamFactsChrome = {
   domainColumn: "Tema",
   weightColumn: "Offisiell vekt",
   sessionColumn: "Spørsmål i denne testen",
+  highYieldHeading: "Viktige fakta (ofte i prøven)",
+  whatChangedHeading: "Endringer i gjeldende prøvesyklus",
+  verifyFooterPrefix: "Bekreft gebyrer, planlegging og administrasjon på",
+  verifyFooterSuffix: "Uavhengig studiestøtte — ikke offisielt prøvemateriale.",
+  sessionQuestionsValue: (count) => `${count} i denne tidsbegrensede testen`,
+  sessionTimeValue: (minutes) => `${minutes} minutter i denne testen`,
+  sessionPassValue: (percent) => `${percent} % i denne UniPrep2Go-testen`,
+  sessionScoringValue: (percent) => `UniPrep2Go-mål ${percent} %`,
 };
 
 const SV: CivicExamFactsChrome = {
@@ -180,6 +289,14 @@ const SV: CivicExamFactsChrome = {
   domainColumn: "Ämne",
   weightColumn: "Officiell vikt",
   sessionColumn: "Frågor i detta prov",
+  highYieldHeading: "Viktiga fakta (testas ofta)",
+  whatChangedHeading: "Ändringar i nuvarande provcykel",
+  verifyFooterPrefix: "Verifiera avgifter, schema och administration på",
+  verifyFooterSuffix: "Oberoende studiestöd — inte officiellt provmaterial.",
+  sessionQuestionsValue: (count) => `${count} i detta tidsatta prov`,
+  sessionTimeValue: (minutes) => `${minutes} minuter i detta prov`,
+  sessionPassValue: (percent) => `${percent} % i detta UniPrep2Go-prov`,
+  sessionScoringValue: (percent) => `UniPrep2Go-mål ${percent} %`,
 };
 
 const BY_LOCALE: Record<MockRunnerUiLocale, CivicExamFactsChrome> = {
@@ -202,4 +319,122 @@ export function getCivicExamFactsChrome(
   locale: MockRunnerUiLocale,
 ): CivicExamFactsChrome {
   return BY_LOCALE[locale] ?? EN;
+}
+
+const DOMAIN_WEIGHT_BY_LOCALE: Partial<
+  Record<MockRunnerUiLocale, Readonly<Record<string, string>>>
+> = {
+  de: {
+    "Staatskunde theme": "Staatskunde-Thema",
+    "Local requirement": "Lokale Anforderung",
+    "Exam domain": "Prüfungsthema",
+  },
+  fr: {
+    "Staatskunde theme": "Thème Staatskunde",
+    "Local requirement": "Exigence locale",
+    "Exam domain": "Domaine d'examen",
+  },
+  it: {
+    "Staatskunde theme": "Tema Staatskunde",
+    "Local requirement": "Requisito locale",
+    "Exam domain": "Ambito d'esame",
+  },
+  nl: {
+    "Staatskunde theme": "Staatskunde-thema",
+    "Local requirement": "Lokale eis",
+    "Exam domain": "Examenonderdeel",
+  },
+  es: {
+    "Staatskunde theme": "Tema de Staatskunde",
+    "Local requirement": "Requisito local",
+    "Exam domain": "Ámbito del examen",
+  },
+  pt: {
+    "Staatskunde theme": "Tema Staatskunde",
+    "Local requirement": "Requisito local",
+    "Exam domain": "Domínio do exame",
+  },
+  cs: {
+    "Staatskunde theme": "Téma Staatskunde",
+    "Local requirement": "Místní požadavek",
+    "Exam domain": "Oblast zkoušky",
+  },
+  pl: {
+    "Staatskunde theme": "Temat Staatskunde",
+    "Local requirement": "Wymóg lokalny",
+    "Exam domain": "Obszar egzaminu",
+  },
+  da: {
+    "Staatskunde theme": "Staatskunde-tema",
+    "Local requirement": "Lokalt krav",
+    "Exam domain": "Eksamensemne",
+  },
+  fi: {
+    "Staatskunde theme": "Staatskunde-teema",
+    "Local requirement": "Paikallinen vaatimus",
+    "Exam domain": "Tutkintoalue",
+  },
+  nb: {
+    "Staatskunde theme": "Staatskunde-tema",
+    "Local requirement": "Lokalt krav",
+    "Exam domain": "Eksamensområde",
+  },
+  sv: {
+    "Staatskunde theme": "Staatskunde-tema",
+    "Local requirement": "Lokalt krav",
+    "Exam domain": "Provområde",
+  },
+};
+
+function localizeCivicDomainWeight(
+  locale: MockRunnerUiLocale,
+  weight: string,
+): string {
+  if (weight.includes("Migri-published")) {
+    return getCivicExamFactsChrome(locale).weightColumn;
+  }
+  return DOMAIN_WEIGHT_BY_LOCALE[locale]?.[weight] ?? weight;
+}
+
+/** Localized exam-facts block on non-English civic mock landings (compact section). */
+export function localizeCivicExamFactsProfile(
+  mockSlug: string,
+  locale: MockRunnerUiLocale,
+  profile: ExamFactsProfile,
+  config: MockExamConfig,
+): ExamFactsProfile {
+  const about = getCivicLocaleAboutSeo(mockSlug, locale);
+  const chrome = getCivicExamFactsChrome(locale);
+  if (!about) return profile;
+
+  const passPercent = config.passRule.passPercent;
+  const domainWeights = profile.domain_weights.map((row, index) => {
+    const topic = config.topics[index];
+    return {
+      ...row,
+      domain: topic
+        ? civicDisplayTopicLabel(mockSlug, topic.id, topic.label)
+        : row.domain,
+      weight: localizeCivicDomainWeight(locale, row.weight),
+    };
+  });
+
+  return {
+    ...profile,
+    intro: about.whatIs,
+    exam_facts: {
+      ...profile.exam_facts,
+      exam_name: civicLocalizedAboutExamName(mockSlug) ?? profile.exam_facts.exam_name,
+      administered_by: civicDisplayExamBody(mockSlug, about.verifyCertifier),
+      question_count: chrome.sessionQuestionsValue(config.questionCount),
+      time_limit: chrome.sessionTimeValue(config.durationMinutes),
+      passing_score: chrome.sessionPassValue(passPercent),
+      scoring_scale: chrome.sessionScoringValue(passPercent),
+      delivery: about.officialFormat ?? profile.exam_facts.delivery,
+    },
+    domain_weights: domainWeights,
+    whats_changed: [],
+    high_yield_facts: [],
+    candidate_qa: [],
+  };
 }

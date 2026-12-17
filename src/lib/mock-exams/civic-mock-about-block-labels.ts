@@ -150,7 +150,7 @@ const DE: CivicAboutBlockLabels = {
   leadOfficialFacts:
     "Aufbau und Themengewichte vor dem Prüfungstag beim Zertifizierer prüfen.",
   howToPrepareLive: (certifier, practiceLabel) =>
-    `Starten Sie mit diesem kostenlosen Diagnosetest, schwache Bereiche bei ${practiceLabel} erkennen, dann den veröffentlichten Rahmen von ${certifier} auf der offiziellen Seite nutzen und Lücken mit dem verknüpften Anki-Deck schließen.`,
+    `Starten Sie mit diesem kostenlosen Diagnosetest, um schwache Bereiche bei ${practiceLabel} zu erkennen, nutzen Sie dann den veröffentlichten Rahmen von ${certifier} auf der offiziellen Seite und schließen Sie Lücken mit dem verknüpften Anki-Deck.`,
   deckDownloadNote:
     "Wenn ein Anki-Deck enthalten ist, liefert derselbe Exam Pass den .apkg-Download.",
 };
@@ -171,7 +171,7 @@ const NL: CivicAboutBlockLabels = {
   statTimedMcq: (n) => `${n} meerkeuzevragen met tijdslimiet`,
   statPacingMinutes: (m) => `Tempodoel: ${m} minuten`,
   statReadinessTarget: (p) => `UniPrep2Go-doel: ${p} % met themarapport`,
-  statFullAnswerReview: "Volledige antwoordreview na inzenden",
+  statFullAnswerReview: "Volledige antwoordcontrole na inzenden",
   statNotifyWhenLaunch: "Melding wanneer de bank live gaat",
   headingAboutFreePractice: (label) => `Over deze gratis ${label}`,
   headingAboutPlannedPractice: (label) => `Over de geplande gratis ${label}`,
@@ -349,7 +349,7 @@ const FI: CivicAboutBlockLabels = {
   headingWhoFor: "Kenelle koe on tarkoitettu",
   headingHowToPrepare: "Näin valmistaudut",
   howToPrepareVerifyLead: (certifier) =>
-    `Varmista maksut, kelpoisuus ja ajankohdat ${certifier}lta ennen oikean kokeen varausta.`,
+    `${certifier} — varmista sieltä maksut, kelpoisuus ja ajankohdat ennen oikean kokeen varausta.`,
   labelBuiltFor: "Kohderyhmä:",
   labelTopicsOnTest: "Aiheet tässä harjoitustestissä:",
   labelPlannedTopicsOnTest: "Suunnitellut aiheet tässä testissä:",
@@ -366,7 +366,7 @@ const FI: CivicAboutBlockLabels = {
   leadOfficialFacts:
     "Rakenne ja aihepainot kannattaa varmistaa sertifioijalta ennen koepäivää.",
   howToPrepareLive: (certifier, practiceLabel) =>
-    `Aloita ilmaisella aikarajatulla testillä ja näe heikot aiheet: ${practiceLabel}. Tarkista ${certifier}n julkaistu ohjelma viralliselta sivulta ja harjoittele linkatulla Anki-paketilla.`,
+    `Aloita ilmaisella aikarajatulla testillä ja näe heikot aiheet: ${practiceLabel}. Tarkista ${certifier}n julkaistu ohjelma viralliselta sivulta ja harjoittele linkityllä Anki-paketilla.`,
   deckDownloadNote:
     "Jos mukana on Anki-paketti, sama Exam Pass toimittaa .apkg-latauksen.",
 };

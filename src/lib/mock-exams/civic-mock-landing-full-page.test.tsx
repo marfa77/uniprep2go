@@ -4,7 +4,13 @@ import { MockExamClient } from "@/components/mock-exams/mock-exam-client";
 import { MockSampleQuestionsSection } from "@/components/mock-exams/mock-sample-questions";
 import { OfficialSourceTrustStrip } from "@/components/official-source-trust";
 import { SiteFooter } from "@/components/site-footer";
-import { MockRelatedExamsSection } from "@/components/mock-exams/mock-page-enrichment";
+import {
+  MockOfficialResourcesPanel,
+  MockRelatedExamsSection,
+} from "@/components/mock-exams/mock-page-enrichment";
+import { DeckExamFactsSection } from "@/components/decks/deck-exam-facts-section";
+import { PracticeOptionsComparedSection } from "@/components/mock-exams/practice-options-compared";
+import { CookieConsentBanner } from "@/components/cookie-consent-banner";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { getMockAccessState } from "@/lib/mock-exams/access";
 import { getQuestionBank } from "@/lib/mock-exams/question-bank";
@@ -12,7 +18,16 @@ import { pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-que
 import { buildCivicMockOfficialTrustStrip } from "@/lib/mock-exams/civic-mock-trust-strip";
 import { getCivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
 import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
-import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
+import { resolveCivicOfficialResources } from "@/lib/mock-exams/civic-official-resources-locale";
+import { getExamFactsProfileForDeck } from "@/lib/exam-facts";
+import {
+  getCivicExamFactsChrome,
+  localizeCivicExamFactsProfile,
+} from "@/lib/mock-exams/civic-exam-facts-locale";
+import {
+  getPracticeOptionsCompared,
+  getPracticeOptionsComparedChrome,
+} from "@/lib/mock-exams/practice-options-compared";
 import { getMockSeoProfile } from "@/lib/mock-exams/seo";
 import {
   CIVIC_MOCK_RUNNER_UI_LOCALE_BY_SLUG,
@@ -30,6 +45,17 @@ import {
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { resolveMockExamCheckoutLinks } from "@/lib/payments-client-checkout";
+
+const { mockUsePathname } = vi.hoisted(() => ({
+  mockUsePathname: vi.fn(() => "/mock-exams/ccse-espana-readiness-check"),
+}));
+vi.mock("next/navigation", () => ({
+  usePathname: () => mockUsePathname(),
+}));
+
+vi.mock("@/lib/use-analytics-consent-state", () => ({
+  useAnalyticsConsentState: () => ({ bannerOpen: true }),
+}));
 
 vi.mock("@/lib/mock-exams/client-access", () => ({
   fetchClientProductAccess: async () => ({
@@ -104,15 +130,35 @@ const ENGLISH_LEAKS = [
   "des decks Anki",
   "-prøven-prøven",
   "prøven-prøven",
+  "Topic weights and timing",
+  "Verify fees and scheduling",
+  "Passing score",
+  "Knowledge domains and weights",
+  "High-yield facts",
+  "Independent study aid",
+  "Official weight",
+  "practice options compared",
+  "Reject analytics",
+  "Ministry of the Interior",
+  "Federal Office",
+  "State Secretariat",
+  "Citizenship resources",
 ] as const;
 
 function renderFullCivicLandingHtml(slug: string): string {
+  mockUsePathname.mockReturnValue(`/mock-exams/${slug}`);
   const config = getMockExamConfig(slug);
   if (!config) throw new Error(`missing ${slug}`);
   const locale = civicMockPageUiLocale(slug)!;
   const enrichment = getCivicPageEnrichmentCopy(locale);
   const explainer = getLocalizedCitizenshipExplainer(slug, locale);
-  const official = getMockOfficialResources(config);
+  const official = resolveCivicOfficialResources(config, locale);
+  const examFactsProfile = getExamFactsProfileForDeck(config.linkedDeckSlug);
+  const civicExamFactsProfile =
+    examFactsProfile &&
+    localizeCivicExamFactsProfile(slug, locale, examFactsProfile, config);
+  const practiceOptionsCompared = getPracticeOptionsCompared(slug, locale);
+  const practiceOptionsChrome = getPracticeOptionsComparedChrome(locale);
   const explainerDisclaimer = explainer?.disclaimer;
   const localizedDisclaimer =
     explainerDisclaimer ?? getMockResultCopy(locale).resultsFooterDisclaimer;
@@ -195,8 +241,27 @@ function renderFullCivicLandingHtml(slug: string): string {
         config={clientConfig}
         seoOverrides={aboutSeoOverrides}
       />
+      <MockOfficialResourcesPanel
+        config={clientConfig}
+        enrichment={enrichment}
+        resources={official}
+      />
+      {civicExamFactsProfile ? (
+        <DeckExamFactsSection
+          compact
+          fieldChrome={getCivicExamFactsChrome(locale)}
+          profile={civicExamFactsProfile}
+        />
+      ) : null}
+      {practiceOptionsCompared ? (
+        <PracticeOptionsComparedSection
+          chrome={practiceOptionsChrome}
+          table={practiceOptionsCompared}
+        />
+      ) : null}
       <MockRelatedExamsSection config={clientConfig} enrichment={enrichment} />
       <SiteFooter chromeLocale={locale} />
+      <CookieConsentBanner />
     </div>,
   );
 }

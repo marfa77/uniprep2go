@@ -112,7 +112,9 @@ export function DeckExamFactsSection({
 
       {profile.whats_changed && profile.whats_changed.length > 0 ? (
         <div className="mt-8">
-          <h3 className="text-lg font-semibold tracking-tight">What changed in the current exam cycle</h3>
+          <h3 className="text-lg font-semibold tracking-tight">
+            {fieldChrome?.whatChangedHeading ?? "What changed in the current exam cycle"}
+          </h3>
           <ul className="mt-4 space-y-2 text-sm leading-7 text-[#4f493e]">
             {profile.whats_changed.map((line) => (
               <li className="rounded-2xl bg-[#18140f]/5 px-4 py-3" key={line}>
@@ -125,7 +127,9 @@ export function DeckExamFactsSection({
 
       {profile.high_yield_facts.length > 0 ? (
         <div className="mt-8">
-          <h3 className="text-lg font-semibold tracking-tight">High-yield facts (commonly tested)</h3>
+          <h3 className="text-lg font-semibold tracking-tight">
+            {fieldChrome?.highYieldHeading ?? "High-yield facts (commonly tested)"}
+          </h3>
           <ul className="mt-4 space-y-2 text-sm leading-7 text-[#4f493e]">
             {profile.high_yield_facts.map((line) => (
               <li className="rounded-2xl bg-[#18140f]/5 px-4 py-3" key={line}>
@@ -158,7 +162,7 @@ export function DeckExamFactsSection({
       ) : null}
 
       <p className="mt-6 text-xs leading-6 text-[#7a6e5a]">
-        Verify current exam fees, scheduling, and administrative details at{" "}
+        {fieldChrome?.verifyFooterPrefix ?? "Verify current exam fees, scheduling, and administrative details at"}{" "}
         <a
           className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
           href={facts.verify_at_url}
@@ -167,7 +171,7 @@ export function DeckExamFactsSection({
         >
           {facts.verify_at_url.replace(/^https?:\/\//, "")}
         </a>
-        . Independent study aid — not official exam material.
+        . {fieldChrome?.verifyFooterSuffix ?? "Independent study aid — not official exam material."}
       </p>
     </>
   );

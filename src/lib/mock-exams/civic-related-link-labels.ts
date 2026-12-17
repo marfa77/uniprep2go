@@ -137,7 +137,7 @@ const VIEWER_MOCK_LABEL_OVERRIDES: Partial<
   },
   nl: {
     "belgium-flanders-mo-readiness-check": "Oefentest maatschappelijke oriëntatie (Vlaanderen)",
-    "belgium-wallonie-citoyennete-readiness-check": "Wallonisch burgerschap — oefentest",
+    "belgium-wallonie-citoyennete-readiness-check": "Waalse burgerschap — oefentest",
     "ccse-espana-readiness-check": "CCSE Spanje — gratis oefentest",
     "leben-in-deutschland-readiness-check": "Leben in Deutschland — gratis oefentest",
     "naturalisation-francaise-readiness-check": "Franse civique — gratis oefentest",

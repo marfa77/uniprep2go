@@ -4,7 +4,10 @@ import { mockReadinessTargetLabel } from "@/lib/mock-exams/mock-labels";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { resolveCivicOfficialResources } from "@/lib/mock-exams/civic-official-resources-locale";
 import { buildMockExamFaqs, buildMockSeoPageCopy } from "@/lib/mock-exams/seo";
-import { civicDisplayTopicLabel } from "@/lib/mock-exams/civic-mock-display-labels";
+import {
+  civicDisplayExamBody,
+  civicDisplayTopicLabel,
+} from "@/lib/mock-exams/civic-mock-display-labels";
 import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
 import { buildCivicMockExamFaqs } from "@/lib/mock-exams/civic-mock-faq";
 import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
@@ -141,8 +144,10 @@ export function MockExamHowToPrepareSection({
     ? resolveCivicOfficialResources(config, civicLocale)
     : getMockOfficialResources(config);
   const howToPrepare = seoOverrides?.howToPrepare ?? copy.howToPrepare;
-  const verifyCertifier =
-    seoOverrides?.verifyCertifier ?? official.certifier;
+  const verifyCertifier = civicDisplayExamBody(
+    config.slug,
+    seoOverrides?.verifyCertifier ?? official.certifier,
+  );
   return (
     <section className="mt-10" id="how-to-prepare">
       <h2 className="text-2xl font-semibold tracking-tight">
@@ -234,7 +239,7 @@ export function MockExamAboutSection({
 
   const introText =
     aboutLabels && (seoOverrides?.mockAboutIntro ?? seoOverrides?.whatIsExam)
-      ? (seoOverrides?.mockAboutIntro ?? "")
+      ? (seoOverrides?.mockAboutIntro ?? copy.intro)
       : copy.intro;
 
   return (

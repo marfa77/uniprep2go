@@ -5,6 +5,8 @@ import {
   type MockOfficialResources,
   type OfficialResourceLink,
 } from "./official-resources";
+import { civicDisplayExamBody } from "./civic-mock-display-labels";
+import { getCivicLocaleAboutSeo } from "./civic-locale-about-seo";
 import { civicMockPageUiLocale } from "./civic-mock-ui-slugs";
 
 /** Localized trust-line template when slug map has no custom trustLine. */
@@ -28,7 +30,7 @@ export const LOCALIZED_TRUST_LINE: Readonly<Record<MockRunnerUiLocale, (certifie
   da: (c) =>
     `Bekræft gebyrer, format og tilmelding hos ${c}; emnevægte følger det officielle program, når det findes.`,
   fi: (c) =>
-    `Varmista maksut, muoto ja ilmoittautuminen ${c}lta; aihepainot noudattavat virallista ohjelmaa, kun se on julkaistu.`,
+    `Varmista maksut, muoto ja ilmoittautuminen palveluntarjoajalta ${c}; aihepainot noudattavat virallista ohjelmaa, kun se on julkaistu.`,
   nb: (c) =>
     `Bekreft gebyrer, format og påmelding hos ${c}; temavekter følger offisielt program når det finnes.`,
   sv: (c) =>
@@ -103,13 +105,112 @@ function localizeSourceLabel(label: string, locale: MockRunnerUiLocale): string 
   return SOURCE_LABEL_OVERRIDES[locale]?.[label] ?? label;
 }
 
+/** Per-slug outbound link labels (locale → url → text). */
+export const CIVIC_SOURCE_LABEL_BY_SLUG_URL: Readonly<
+  Record<string, Partial<Record<MockRunnerUiLocale, Readonly<Record<string, string>>>>>
+> = {
+  "ccse-espana-readiness-check": {
+    es: {
+      "https://examenes.cervantes.es/es/ccse/que-es":
+        "Panorama del examen CCSE (Instituto Cervantes)",
+    },
+  },
+  "czech-citizenship-readiness-check": {
+    cs: {
+      "https://cestina-pro-cizince.cz/obcanstvi/": "Portál zkoušky občanství",
+      "https://cestina-pro-cizince.cz/obcanstvi/interaktivni-modelovy-test/":
+        "Interaktivní modelový test reálií",
+      "https://cestina-pro-cizince.cz/obcanstvi/databanka-uloh/": "Databanka úloh NPI",
+    },
+  },
+  "belgium-wallonie-citoyennete-readiness-check": {
+    fr: {
+      "https://www.wallonie.be/fr/demarches/beneficier-dun-parcours-dintegration-en-tant-que-primo-arrivant":
+        "Parcours d'intégration — Wallonie",
+    },
+  },
+  "belgium-flanders-mo-readiness-check": {
+    nl: {
+      "https://www.integratie-inburgering.be/nl/inburgering/maatschappelijke-orientatie":
+        "AgII — maatschappelijke oriëntatie",
+      "https://www.integratie-inburgering.be/nl/documenten":
+        "AgII — reglement cursus en test MO (PDF-index)",
+      "https://www.vrt.be/vrtnws/nl/2025/05/07/quiz-inburgering-maatschappelijke-orientatie/":
+        "VRT NWS — voorbeeldquiz MO (stijl Online Leren)",
+    },
+  },
+  "leben-in-deutschland-readiness-check": {
+    de: {
+      "https://www.bamf.de/DE/Themen/Integration/Zugewanderte/Einbuergerung/einbuergerung-node.html":
+        "BAMF — Einbürgerung / Leben in Deutschland",
+    },
+  },
+  "naturalisation-suisse-readiness-check": {
+    fr: {
+      "https://www.sem.admin.ch/": "SEM — migration et naturalisation (CH)",
+    },
+  },
+  "naturalizzazione-svizzera-readiness-check": {
+    it: {
+      "https://www.sem.admin.ch/": "SEM — migrazione e naturalizzazione (CH)",
+    },
+  },
+  "swiss-citizenship-readiness-check": {
+    de: {
+      "https://www.sem.admin.ch/": "SEM — Migration und Einbürgerung (CH)",
+    },
+  },
+  "luxembourg-vivre-ensemble-readiness-check": {
+    fr: {
+      "https://guichet.public.lu/en.html":
+        "lifelong-learning.lu — Acquérir la nationalité luxembourgeoise",
+    },
+  },
+  "finland-kansalaisuuskoe-readiness-check": {
+    fi: {
+      "https://migri.fi/en/citizenship": "Migri — kansalaisuus",
+      "https://migri.fi/kansalaisuuskoe": "Migri — kansalaisuuskoe",
+      "https://helsinki.fi/en/news/education/helsinki-university-prepares-learning-materials-finlands-citizenship-test":
+        "Helsingin yliopisto — kansalaisuuskokeen oppimateriaalit",
+    },
+  },
+  "denmark-indfoedsretsproeven-readiness-check": {
+    da: {
+      "https://www.nyidanmark.dk/en-GB": "Ny i Danmark — Indfødsretsprøven",
+    },
+  },
+  "norway-statsborgerproven-readiness-check": {
+    nb: {
+      "https://hkdir.no/": "HK-dir — Statsborgerprøven",
+    },
+  },
+  "polish-citizenship-readiness-check": {
+    pl: {
+      "https://www.gov.pl/web/mswia": "Polska — MSWiA (naturalizacja)",
+    },
+  },
+  "portugal-nacionalidade-readiness-check": {
+    pt: {
+      "https://justica.gov.pt/Servicos/Pedir-a-nacionalidade-portuguesa":
+        "Justiça — pedir nacionalidade portuguesa",
+    },
+  },
+  "sweden-medborgarskapsprov-readiness-check": {
+    sv: {
+      "https://www.migrationsverket.se/English.html": "Migrationsverket — medborgarskap",
+    },
+  },
+};
+
 function localizeSources(
   sources: OfficialResourceLink[],
   locale: MockRunnerUiLocale,
+  slug: string,
 ): OfficialResourceLink[] {
+  const slugMap = CIVIC_SOURCE_LABEL_BY_SLUG_URL[slug]?.[locale];
   return sources.map((s) => ({
     url: s.url,
-    label: localizeSourceLabel(s.label, locale),
+    label: slugMap?.[s.url] ?? localizeSourceLabel(s.label, locale),
   }));
 }
 
@@ -121,13 +222,22 @@ export function resolveCivicOfficialResources(
   const pageLocale = locale ?? civicMockPageUiLocale(config.slug);
   if (!pageLocale || pageLocale === "en") return base;
 
+  const aboutSeo = getCivicLocaleAboutSeo(config.slug, pageLocale);
+  const certifier = civicDisplayExamBody(
+    config.slug,
+    aboutSeo?.verifyCertifier ?? base.certifier,
+  );
+  const trustCertifier = aboutSeo?.verifyCertifier ?? certifier;
   const trustLine = base.trustLine.includes("Topic weights and timing follow published")
-    ? LOCALIZED_TRUST_LINE[pageLocale](base.certifier)
-    : base.trustLine;
+    ? LOCALIZED_TRUST_LINE[pageLocale](trustCertifier)
+    : base.trustLine.includes("Verify fees and scheduling")
+      ? LOCALIZED_TRUST_LINE[pageLocale](trustCertifier)
+      : base.trustLine;
 
   return {
     ...base,
+    certifier,
     trustLine,
-    sources: localizeSources(base.sources, pageLocale),
+    sources: localizeSources(base.sources, pageLocale, config.slug),
   };
 }

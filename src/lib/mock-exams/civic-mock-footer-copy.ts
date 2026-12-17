@@ -219,7 +219,7 @@ const IT: CivicFooterCopy = {
   siteByLabel: "Sito di",
   sisterPrep2Go: "Prep2Go — corsi di lingua",
   sisterGaivota: "Gaivota — fumetti",
-  sisterRoleRadar: "Role Radar — digest di lavoro senior",
+  sisterRoleRadar: "Role Radar — sintesi di offerte senior",
 };
 
 const PT: CivicFooterCopy = {
