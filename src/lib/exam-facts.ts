@@ -3225,6 +3225,288 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     trademark_note:
       "Maahanmuuttovirasto and Finnish government marks belong to Finland. UniPrep2Go is not affiliated with or endorsed by Migri.",
   },
+  "ccse-espana": {
+    examKey: "ccse-espana",
+    pageHeading: "CCSE (España) — Facts & Prep",
+    intro:
+      "CCSE is Instituto Cervantes’ constitutional and sociocultural knowledge test for Spanish nationality. This page summarizes published format facts plus independent UniPrep2Go study products — not Cervantes exam material.",
+    exam_facts: {
+      exam_name: "CCSE (Conocimientos constitucionales y socioculturales de España)",
+      administered_by: "Instituto Cervantes and authorised exam centres; nationality decisions via Spanish authorities",
+      question_count: "25 multiple-choice / true-false in 5 tasks",
+      scored_count: "25",
+      time_limit: "45 minutes",
+      passing_score: "15 of 25 (wrong and blank answers not subtracted)",
+      delivery: "Written test at Instituto Cervantes exam centres worldwide",
+      verify_at_url: "https://examenes.cervantes.es/es/ccse/que-es",
+    },
+    official_sources: [
+      { label: "Instituto Cervantes — CCSE exam", url: "https://examenes.cervantes.es/es/ccse/que-es" },
+    ],
+    domain_weights: [
+      { domain: "Government, legislation & civic participation", weight: "About 60% of official paper" },
+      { domain: "Culture, history & society", weight: "About 40% of official paper" },
+    ],
+    high_yield_facts: [
+      "CCSE is civics knowledge — DELE A2 (or equivalent) is a separate language requirement for most residence-route applicants.",
+      "Published CCSE format: 25 questions in 5 tasks, 45 minutes, pass at 15/25; wrong and blank answers are not subtracted.",
+      "Tasks mix 3-option items and true/false — study the current Cervantes CCSE manual on examenes.cervantes.es.",
+      "UniPrep2Go’s check is a longer 60-question / 45-minute diagnostic — not the official 25-question Cervantes paper.",
+    ],
+    candidate_qa: [
+      {
+        q: "Is CCSE the same as DELE A2?",
+        a: "No. DELE proves Spanish language. CCSE proves constitutional and sociocultural knowledge. Most applicants need both unless exempt.",
+      },
+      {
+        q: "What is the official CCSE pass mark?",
+        a: "15 of 25 correct in 45 minutes. Confirm the current manual and fee on examenes.cervantes.es.",
+      },
+    ],
+    trademark_note:
+      "Instituto Cervantes marks belong to Instituto Cervantes. UniPrep2Go is not affiliated with or endorsed by Instituto Cervantes.",
+  },
+  "polish-citizenship": {
+    examKey: "polish-citizenship",
+    pageHeading: "Polish Citizenship Civics — Facts & Prep",
+    intro:
+      "Poland does not currently require a single official citizenship knowledge MCQ for naturalisation; PaF B1 language is the live exam hurdle for many applicants. Legislative drafts have discussed a future wiedza o Polsce test — treat unofficial Q-counts as proposed only. This page summarizes public pathway facts plus UniPrep2Go independent prep.",
+    exam_facts: {
+      exam_name: "Polish naturalisation (language + proposed civics knowledge)",
+      administered_by: "Voivodeship offices / MSWiA for naturalisation; PaF language via NAWA / certyfikatpolski.pl centres",
+      delivery:
+        "Today: naturalisation file via MSWiA pathway; B1 PaF language exam when required. Proposed civics MCQ: not enacted — verify current MSWiA rules.",
+      verify_at_url: "https://www.gov.pl/web/mswia",
+    },
+    official_sources: [{ label: "Poland — MSWiA", url: "https://www.gov.pl/web/mswia" }],
+    domain_weights: [
+      { domain: "State, constitution & rights", weight: "Proposed / Prep2Go civics theme" },
+      { domain: "History, geography & EU", weight: "Proposed / Prep2Go civics theme" },
+      { domain: "Society, culture & daily life", weight: "Proposed / Prep2Go civics theme" },
+      { domain: "Education, health & public services", weight: "Proposed / Prep2Go civics theme" },
+    ],
+    high_yield_facts: [
+      "PaF B1 remains the binding language exam for many naturalisation paths today — not this civics diagnostic.",
+      "Draft bills discussed ~30–35 MCQs plus open values items — not law until published in Dz.U.",
+      "UniPrep2Go offers independent Polish-language civics practice for future-proofing — not a government exam.",
+    ],
+    candidate_qa: [
+      {
+        q: "Is there an official Polish citizenship civics exam today?",
+        a: "No stable national MCQ is in force in 2026. Verify PaF B1 and MSWiA naturalisation rules on official pages.",
+      },
+      {
+        q: "What should I prepare first?",
+        a: "For most applicants today, PaF B1 language evidence and residence/file requirements — use this check only for civic literacy alongside PaF prep.",
+      },
+    ],
+    trademark_note: "Polish government marks belong to the Republic of Poland. Not affiliated with or endorsed by MSWiA.",
+  },
+  "portugal-nacionalidade": {
+    examKey: "portugal-nacionalidade",
+    pageHeading: "Portugal Nacionalidade — Civic Knowledge Facts",
+    intro:
+      "Portugal is introducing a civic knowledge requirement for nationality; public exam-day format (question count, time, pass mark, item bank) remains pending on Justiça / IRN pages. CIPLE A2 language stays a separate live hurdle. UniPrep2Go products are independent prep — not IRN material.",
+    exam_facts: {
+      exam_name: "Portuguese nationality civic knowledge test (pending specification)",
+      administered_by: "Justiça / IRN (or body designated when rules are final); language via CAPLE / CIPLE",
+      delivery:
+        "Civic knowledge requirement in rollout — confirm binding format on justica.gov.pt before booking. CIPLE A2 language is separate.",
+      verify_at_url: "https://justica.gov.pt/Servicos/Pedir-a-nacionalidade-portuguesa",
+    },
+    official_sources: [
+      {
+        label: "Justiça — request Portuguese nationality",
+        url: "https://justica.gov.pt/Servicos/Pedir-a-nacionalidade-portuguesa",
+      },
+    ],
+    domain_weights: [
+      { domain: "State, rights & participation", weight: "Mapped civic theme (pending official bank)" },
+      { domain: "Nationality & civic life", weight: "Mapped civic theme (pending official bank)" },
+      { domain: "History, geography & EU", weight: "Mapped civic theme (pending official bank)" },
+      { domain: "Society & public services", weight: "Mapped civic theme (pending official bank)" },
+    ],
+    high_yield_facts: [
+      "Official MCQ count, timer, and cut score are not stable public specification yet — verify Justiça / IRN notices.",
+      "CIPLE A2 (or qualifying Portuguese schooling) remains a separate language bottleneck for many applicants.",
+      "UniPrep2Go mock: speculative 60-question diagnostic — switch to official samples when published.",
+    ],
+    candidate_qa: [
+      {
+        q: "What is the official Portuguese civic test format?",
+        a: "Not fully published at ship time. Confirm on justica.gov.pt — ignore third-party Q-count guesses until IRN publishes a bank.",
+      },
+      {
+        q: "Is this UniPrep2Go test official IRN material?",
+        a: "No. It is independent Portuguese-language civics practice mapped to five legal themes — not an IRN exam paper.",
+      },
+    ],
+    trademark_note: "IRN / Justiça marks belong to Portugal. Not affiliated with or endorsed by Portuguese authorities.",
+  },
+  "belgium-wallonie-citoyennete": {
+    examKey: "belgium-wallonie-citoyennete",
+    pageHeading: "Wallonia Citoyenneté — Facts & Prep",
+    intro:
+      "Wallonia has no single regional citizenship MCQ like CCSE; integration combines French language (often toward A2) with parcours d’intégration / citoyenneté steps. A federal Belgian civics test remains proposed only. UniPrep2Go offers independent French diagnostics — not official Walloon government material.",
+    exam_facts: {
+      exam_name: "Wallonia integration / citoyenneté (no regional citizenship MCQ)",
+      administered_by:
+        "Parcours d’intégration / citoyenneté partners (Fédération Wallonie-Bruxelles); naturalisation via federal / municipal pathways",
+      delivery:
+        "French-language integration coursework and municipal naturalisation steps — not one Walloon QCM passport exam today",
+      verify_at_url:
+        "https://www.wallonie.be/fr/demarches/beneficier-dun-parcours-dintegration-en-tant-que-primo-arrivant",
+    },
+    official_sources: [
+      {
+        label: "Wallonia — parcours d'intégration",
+        url: "https://www.wallonie.be/fr/demarches/beneficier-dun-parcours-dintegration-en-tant-que-primo-arrivant",
+      },
+    ],
+    domain_weights: [
+      { domain: "Institutions & integration", weight: "Parcours / citoyenneté theme" },
+      { domain: "History, geography & EU", weight: "Parcours / citoyenneté theme" },
+      { domain: "Rights & nationality", weight: "Parcours / citoyenneté theme" },
+      { domain: "Society & daily life", weight: "Parcours / citoyenneté theme" },
+    ],
+    high_yield_facts: [
+      "No Walloon citizenship QCM today — prioritize official parcours hours and French A2 placement rules on wallonie.be.",
+      "A proposed federal Belgian civics test is not a stable bookable national MCQ until legislation exists.",
+      "UniPrep2Go: 60-question French diagnostic from a 120-question bank — independent theme practice.",
+    ],
+    candidate_qa: [
+      {
+        q: "Is there an official Walloon citizenship MCQ?",
+        a: "No single regional multiple-choice citizenship exam like CCSE. Integration mixes French and parcours d’intégration / citoyenneté.",
+      },
+      {
+        q: "Is this page official Walloon material?",
+        a: "No. It is an independent readiness diagnostic on citoyenneté-style themes — confirm live steps with your CRI.",
+      },
+    ],
+    trademark_note:
+      "Fédération Wallonie-Bruxelles marks belong to Belgian/Walloon authorities. Not affiliated with or endorsed by the Walloon government.",
+  },
+  "denmark-indfoedsretsproven": {
+    examKey: "denmark-indfoedsretsproven",
+    pageHeading: "Denmark Indfødsretsprøven — Facts & Prep",
+    intro:
+      "Indfødsretsprøven is Denmark’s official citizenship knowledge test for many naturalisation applicants — separate from Danish language requirements. This page summarizes published format themes plus UniPrep2Go independent prep — not New to Denmark exam material.",
+    exam_facts: {
+      exam_name: "Indfødsretsprøven (Danish citizenship knowledge test)",
+      administered_by: "Authorised centres under Danish integration / immigration frameworks (New to Denmark)",
+      question_count: "45 multiple-choice (typical published format)",
+      scored_count: "45",
+      time_limit: "45 minutes",
+      passing_score:
+        "Dual gate: typically ~36/45 overall plus a separate values/democracy subsection — confirm nyidanmark.dk",
+      delivery: "Written multiple-choice at authorised exam centres",
+      verify_at_url: "https://www.nyidanmark.dk/en-GB",
+    },
+    official_sources: [{ label: "Ny i Danmark", url: "https://www.nyidanmark.dk/en-GB" }],
+    domain_weights: [
+      { domain: "Constitution & democracy", weight: "Official test theme" },
+      { domain: "Society, culture & history", weight: "Official test theme" },
+      { domain: "Welfare & daily life", weight: "Official test theme" },
+      { domain: "Geography, EU & extras", weight: "Official test theme" },
+    ],
+    high_yield_facts: [
+      "Official dual pass gate: overall score plus values/democracy items — passing overall alone can still fail on values.",
+      "Fee historically around 946 DKK per attempt — confirm current amount on nyidanmark.dk before booking.",
+      "Danish language evidence is a separate naturalisation requirement from this civics sitting.",
+      "UniPrep2Go: 60-question / 45-minute single-threshold diagnostic — not the official dual-gate 45-question form.",
+    ],
+    candidate_qa: [
+      {
+        q: "What is the official Indfødsretsprøven format?",
+        a: "Typically 45 MCQs in 45 minutes with a dual pass gate (~36/45 overall plus values items). Confirm cut scores and fee on nyidanmark.dk.",
+      },
+      {
+        q: "Is this UniPrep2Go test the official Danish exam?",
+        a: "No. It is an independent longer diagnostic with a single 70% pass mark — not the official dual-gate paper.",
+      },
+    ],
+    trademark_note:
+      "Danish government marks belong to Denmark. UniPrep2Go is not affiliated with or endorsed by New to Denmark.",
+  },
+  "norway-statsborgerproven": {
+    examKey: "norway-statsborgerproven",
+    pageHeading: "Norway Statsborgerprøven — Facts & Prep",
+    intro:
+      "Statsborgerprøven is Norway’s citizenship knowledge test under HK-dir frameworks — separate from Norwegian language requirements and UDI naturalisation decisions. This page summarizes published format facts plus UniPrep2Go independent prep.",
+    exam_facts: {
+      exam_name: "Statsborgerprøven (Norwegian citizenship knowledge test)",
+      administered_by: "HK-dir / Kompetanse Norge (knowledge test); naturalisation via UDI",
+      question_count: "36 questions (typically 32 scored)",
+      scored_count: "32",
+      time_limit: "60 minutes",
+      passing_score: "75% on the scored set (HK-dir) — confirm before booking",
+      delivery: "Computer-based at authorised centres under HK-dir frameworks",
+      verify_at_url: "https://hkdir.no/",
+    },
+    official_sources: [{ label: "HK-dir", url: "https://hkdir.no/" }],
+    domain_weights: [
+      { domain: "State & democracy", weight: "HK-dir published themes" },
+      { domain: "History, geography & EEA", weight: "HK-dir published themes" },
+      { domain: "Rights & society", weight: "HK-dir published themes" },
+      { domain: "Public services & everyday civic life", weight: "HK-dir published themes" },
+    ],
+    high_yield_facts: [
+      "Typically 36 questions in 60 minutes with 32 scored items and a 75% pass on the scored set — verify HK-dir figures.",
+      "Norwegian language requirements are a separate pathway from Statsborgerprøven.",
+      "UniPrep2Go: 60-question / 45-minute diagnostic — longer and differently timed than the official paper.",
+    ],
+    candidate_qa: [
+      {
+        q: "What is the official Statsborgerprøven pass mark?",
+        a: "Usually 75% on the 32 scored questions — confirm current rules on hkdir.no before you register.",
+      },
+      {
+        q: "Who runs the knowledge test?",
+        a: "HK-dir / Kompetanse Norge exam frameworks; UDI decides naturalisation after your file is complete.",
+      },
+    ],
+    trademark_note: "UDI and Norwegian government marks belong to Norway. Not affiliated with or endorsed by UDI.",
+  },
+  "sweden-medborgarskapsprov": {
+    examKey: "sweden-medborgarskapsprov",
+    pageHeading: "Sweden Medborgarskapsprov — Facts & Prep",
+    intro:
+      "Sweden’s Medborgarskapsprov citizenship knowledge test has been proposed / discussed (around August 2026). Until Migrationsverket publishes binding format, fees, and booking rules, treat specifications as provisional. UniPrep2Go offers independent Swedish-language diagnostics — not Migrationsverket material.",
+    exam_facts: {
+      exam_name: "Medborgarskapsprov (proposed Swedish citizenship knowledge test)",
+      administered_by: "Expected: Migrationsverket / designated body when rules are final",
+      delivery:
+        "Proposed digital MCQ — official question count, timer, and pass mark not stably published yet (verify migrationsverket.se)",
+      verify_at_url: "https://www.migrationsverket.se/English.html",
+    },
+    official_sources: [
+      { label: "Migrationsverket — citizenship", url: "https://www.migrationsverket.se/English.html" },
+    ],
+    domain_weights: [
+      { domain: "State & democracy", weight: "Proposed / Prep2Go civics theme" },
+      { domain: "History, geography & EU", weight: "Proposed / Prep2Go civics theme" },
+      { domain: "Rights & society", weight: "Proposed / Prep2Go civics theme" },
+      { domain: "Services & everyday civic life", weight: "Proposed / Prep2Go civics theme" },
+    ],
+    high_yield_facts: [
+      "Official Medborgarskapsprov format is not stably published yet — ignore third-party Q-count guesses until Migrationsverket releases them.",
+      "Language and residence requirements continue under current Swedish naturalisation rules alongside any future knowledge test.",
+      "UniPrep2Go mock uses 60 questions / 45 minutes / 70% only as a diagnostic scaffold — not an official paper.",
+    ],
+    candidate_qa: [
+      {
+        q: "Does Sweden have an official Medborgarskapsprov today?",
+        a: "A citizenship knowledge test has been proposed. Until Migrationsverket publishes binding rules, treat it as proposed — not stable for every applicant.",
+      },
+      {
+        q: "Is this UniPrep2Go page Migrationsverket material?",
+        a: "No. It is an independent speculative readiness check for civic literacy — verify live requirements on migrationsverket.se.",
+      },
+    ],
+    trademark_note:
+      "Migrationsverket marks belong to Sweden. UniPrep2Go is not affiliated with or endorsed by Migrationsverket.",
+  },
   "nha-cpct": {
     examKey: "nha-cpct",
     pageHeading: "NHA CPCT/A Exam — Facts, Domains & Prep",
@@ -4903,6 +5185,13 @@ const deckExamKeyMap: Record<string, string> = {
   "luxembourg-vivre-ensemble-anki-deck": "luxembourg-vivre-ensemble",
   "belgium-flanders-mo-anki-deck": "belgium-flanders-mo",
   "finland-kansalaisuuskoe-anki-deck": "finland-kansalaisuuskoe",
+  "ccse-espana-anki-deck": "ccse-espana",
+  "polish-citizenship-anki-deck": "polish-citizenship",
+  "portugal-nacionalidade-anki-deck": "portugal-nacionalidade",
+  "belgium-wallonie-citoyennete-anki-deck": "belgium-wallonie-citoyennete",
+  "denmark-indfoedsretsproeven-anki-deck": "denmark-indfoedsretsproven",
+  "norway-statsborgerproven-anki-deck": "norway-statsborgerproven",
+  "sweden-medborgarskapsprov-anki-deck": "sweden-medborgarskapsprov",
   "nha-cpct-anki-deck": "nha-cpct",
   "nha-cbcs-anki-deck": "nha-cbcs",
   "nha-cmaa-anki-deck": "nha-cmaa",

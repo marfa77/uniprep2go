@@ -3,6 +3,10 @@ import type { MockExamConfig } from "./types";
 import { civicDisplayExamBody, civicDisplayTopicLabel } from "./civic-mock-display-labels";
 import { civicLocalizedAboutExamName } from "./civic-localized-about-exam-name";
 import { getCivicLocaleAboutSeo } from "./civic-locale-about-seo";
+import {
+  civicExamFactsOverrideExamKey,
+  getCivicExamFactsOverrides,
+} from "./civic-locale-exam-facts-overrides";
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 
 export type CivicExamFactsChrome = {
@@ -404,37 +408,47 @@ export function localizeCivicExamFactsProfile(
   config: MockExamConfig,
 ): ExamFactsProfile {
   const about = getCivicLocaleAboutSeo(mockSlug, locale);
-  const chrome = getCivicExamFactsChrome(locale);
   if (!about) return profile;
 
-  const passPercent = config.passRule.passPercent;
+  const overrideKey = civicExamFactsOverrideExamKey(mockSlug, profile.examKey);
+  const overrides =
+    getCivicExamFactsOverrides(overrideKey, locale) ??
+    getCivicExamFactsOverrides(profile.examKey, locale);
+
   const domainWeights = profile.domain_weights.map((row, index) => {
+    const overrideRow = overrides?.domain_weights?.[index];
     const topic = config.topics[index];
     return {
       ...row,
-      domain: topic
-        ? civicDisplayTopicLabel(mockSlug, topic.id, topic.label)
-        : row.domain,
-      weight: localizeCivicDomainWeight(locale, row.weight),
+      domain:
+        overrideRow?.domain ??
+        (topic
+          ? civicDisplayTopicLabel(mockSlug, topic.id, topic.label)
+          : row.domain),
+      weight: overrideRow?.weight ?? localizeCivicDomainWeight(locale, row.weight),
     };
   });
+
+  const administeredByText =
+    overrides?.exam_facts?.administered_by ??
+    about.administeredBy ??
+    profile.exam_facts.administered_by;
 
   return {
     ...profile,
     intro: about.whatIs,
     exam_facts: {
       ...profile.exam_facts,
-      exam_name: civicLocalizedAboutExamName(mockSlug) ?? profile.exam_facts.exam_name,
-      administered_by: civicDisplayExamBody(mockSlug, about.verifyCertifier),
-      question_count: chrome.sessionQuestionsValue(config.questionCount),
-      time_limit: chrome.sessionTimeValue(config.durationMinutes),
-      passing_score: chrome.sessionPassValue(passPercent),
-      scoring_scale: chrome.sessionScoringValue(passPercent),
-      delivery: about.officialFormat ?? profile.exam_facts.delivery,
+      ...overrides?.exam_facts,
+      exam_name:
+        civicLocalizedAboutExamName(mockSlug) ??
+        overrides?.exam_facts?.exam_name ??
+        profile.exam_facts.exam_name,
+      administered_by: civicDisplayExamBody(mockSlug, administeredByText),
     },
     domain_weights: domainWeights,
-    whats_changed: [],
-    high_yield_facts: [],
-    candidate_qa: [],
+    whats_changed: overrides?.whats_changed ?? profile.whats_changed ?? [],
+    high_yield_facts: overrides?.high_yield_facts ?? profile.high_yield_facts,
+    candidate_qa: overrides?.candidate_qa ?? profile.candidate_qa,
   };
 }

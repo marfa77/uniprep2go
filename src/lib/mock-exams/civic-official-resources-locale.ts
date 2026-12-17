@@ -138,35 +138,46 @@ export const CIVIC_SOURCE_LABEL_BY_SLUG_URL: Readonly<
         "AgII — maatschappelijke oriëntatie",
       "https://www.integratie-inburgering.be/nl/documenten":
         "AgII — reglement cursus en test MO (PDF-index)",
+      "https://www.vlaamsparlement.be/nl/parlementair-werk/commissies/commissievergaderingen/1714645/verslag/1717724":
+        "Vlaams Parlement — standaardtest MO (14 mrt 2023)",
+      "https://www.integratie-inburgering.be/nl/wat-kunnen-we-voor-jou-doen/ondersteuning-voor-je-organisatie-of-lokaal-bestuur/juridische-dienstverlening/inburgering/documenten-in-het-kader-van-inburgering":
+        "AgII — reglement MO (PDF-overzicht)",
       "https://www.vrt.be/vrtnws/nl/2025/05/07/quiz-inburgering-maatschappelijke-orientatie/":
         "VRT NWS — voorbeeldquiz MO (stijl Online Leren)",
     },
   },
   "leben-in-deutschland-readiness-check": {
     de: {
+      "https://www.bamf.de": "BAMF — Einbürgerung / Leben in Deutschland",
       "https://www.bamf.de/DE/Themen/Integration/Zugewanderte/Einbuergerung/einbuergerung-node.html":
         "BAMF — Einbürgerung / Leben in Deutschland",
     },
   },
   "naturalisation-suisse-readiness-check": {
     fr: {
+      "https://www.sem.admin.ch": "SEM — migration et naturalisation (CH)",
       "https://www.sem.admin.ch/": "SEM — migration et naturalisation (CH)",
     },
   },
   "naturalizzazione-svizzera-readiness-check": {
     it: {
+      "https://www.sem.admin.ch": "SEM — migrazione e naturalizzazione (CH)",
       "https://www.sem.admin.ch/": "SEM — migrazione e naturalizzazione (CH)",
     },
   },
   "swiss-citizenship-readiness-check": {
     de: {
+      "https://www.sem.admin.ch": "SEM — Migration und Einbürgerung (CH)",
       "https://www.sem.admin.ch/": "SEM — Migration und Einbürgerung (CH)",
     },
   },
   "luxembourg-vivre-ensemble-readiness-check": {
     fr: {
-      "https://guichet.public.lu/en.html":
-        "lifelong-learning.lu — Acquérir la nationalité luxembourgeoise",
+      "https://guichet.public.lu/en.html": "Guichet.lu — Vivre ensemble au Grand-Duché",
+      "https://men.public.lu/fr/systeme-educatif/formation-adultes/integration-nationalite/cours-examen.html":
+        "MEN — Cours et examens pour l'acquisition de la nationalité",
+      "https://www.lifelong-learning.lu/formations-continues-reglementees/acquisition-de-la-nationalite-luxembourgeoise/en":
+        "lifelong-learning.lu — Acquisition de la nationalité luxembourgeoise",
     },
   },
   "finland-kansalaisuuskoe-readiness-check": {
