@@ -3,7 +3,7 @@ import { EXAM_PASS_REFUND_SHORT } from "@/lib/storefront-catalog";
 import { isDeckLoadedInStudyBot } from "@/lib/study/study-bot-manifest";
 import { cx } from "@/lib/ui-button-classes";
 import {
-  FLANDERS_MO_WHATS_INSIDE,
+  flandersMoWhatsInsideCopy,
   isFlandersMoDeckSlug,
 } from "@/lib/flanders-mo-purchase-path";
 import { isFrExamenCiviqueDeckSlug } from "@/lib/fr-examen-civique-purchase-path";
@@ -38,6 +38,8 @@ export function ExamPassWhatsInside({
     locale && locale !== "en" ? locale : isFrExamenCiviqueDeckSlug(deckSlug) ? "fr" : null;
   const civicCopy = civicLocale ? getCivicExamPassWhatsInsideCopy(civicLocale) : null;
   const flanders = isFlandersMoDeckSlug(deckSlug);
+  const flandersInside =
+    flanders ? flandersMoWhatsInsideCopy(locale ?? civicLocale) : null;
   const cards = cardCount ?? 300;
   return (
     <div className={cx("space-y-2", className)}>
@@ -55,25 +57,25 @@ export function ExamPassWhatsInside({
             ? civicCopy.mocks(questionCount ?? 40)
             : `Full timed mocks${questionCount ? ` (${questionCount} questions)` : ""} with unlimited retakes for this exam`}
         </li>
-        {flanders && includesAnkiDeck ? (
-          <li>{FLANDERS_MO_WHATS_INSIDE.browserFlashcards(cards)}</li>
+        {flanders && includesAnkiDeck && flandersInside ? (
+          <li>{flandersInside.browserFlashcards(cards)}</li>
         ) : null}
         <li>
-          {flanders
-            ? FLANDERS_MO_WHATS_INSIDE.mockFlips
+          {flandersInside
+            ? flandersInside.mockFlips
             : civicCopy?.flips ?? "On-site question flips for this exam's bank"}
         </li>
         {includesAnkiDeck ? (
           <li>
-            {flanders
-              ? FLANDERS_MO_WHATS_INSIDE.anki(cards)
+            {flandersInside
+              ? flandersInside.anki(cards)
               : civicCopy
                 ? civicCopy.anki(cardCount ?? 200)
                 : `Anki .apkg deck${cardCount ? ` (${cardCount.toLocaleString("en-US")} cards)` : ""}`}
           </li>
         ) : null}
         {telegram && !civicCopy && !flanders ? <li>Telegram study in @uniprep2go_bot</li> : null}
-        {telegram && flanders ? <li>{FLANDERS_MO_WHATS_INSIDE.telegram}</li> : null}
+        {telegram && flandersInside ? <li>{flandersInside.telegram}</li> : null}
         <li>{civicCopy?.refund ?? EXAM_PASS_REFUND_SHORT}</li>
       </ul>
     </div>

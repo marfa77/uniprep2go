@@ -144,15 +144,15 @@ export function buildCivicMockSearchFaqs(
               : locale === "it"
                 ? `Quanti tentativi gratuiti su questa ${label}?`
                 : locale === "pt"
-                  ? `Quantas tentativas gratuitas nesta ${label}?`
+                  ? `Quantas tentativas gratuitas neste ${label}?`
                   : locale === "cs"
-                    ? `Kolik bezplatných pokusů u této ${label}?`
+                    ? `Kolik bezplatných pokusů u této zkoušky z reálií?`
                     : locale === "pl"
                       ? `Ile bezpłatnych prób w tej ${label}?`
                       : locale === "da"
                         ? `Hvor mange gratis forsøg på denne ${label}?`
                         : locale === "fi"
-                          ? `Montako ilmaista yritystä tässä ${label}?`
+                          ? `Montako ilmaista yritystä tässä kansalaisuuskoe-harjoitustestissä?`
                           : locale === "nb"
                             ? `Hvor mange gratis forsøk på denne ${label}?`
                             : locale === "sv"
@@ -200,7 +200,7 @@ export function buildCivicMockSearchFaqs(
                 : locale === "it"
                   ? `C'è una ${label} gratuita?`
                   : locale === "pt"
-                    ? `Há uma ${label} gratuita?`
+                    ? `Há um ${label} gratuito?`
                     : locale === "cs"
                       ? `Je k dispozici bezplatná ${label}?`
                       : locale === "pl"
@@ -208,11 +208,11 @@ export function buildCivicMockSearchFaqs(
                         : locale === "da"
                           ? `Findes der en gratis ${label}?`
                           : locale === "fi"
-                            ? `Onko ilmainen ${label}?`
+                            ? `Onko ilmainen kansalaisuuskoe-harjoitustesti saatavilla?`
                             : locale === "nb"
                               ? `Finnes det en gratis ${label}?`
                               : locale === "sv"
-                                ? `Finns det en gratis ${label}?`
+                                ? `Finns det en gratis øvingsprøve i statsborgerprøven?`
                                 : `Is there a free ${label}?`,
       answer: waitlist
         ? `Coming soon`
@@ -239,7 +239,7 @@ export function buildCivicMockSearchFaqs(
               : locale === "it"
                 ? `Quante domande ha questa ${label} gratuita?`
                 : locale === "pt"
-                  ? `Quantas perguntas tem esta ${label} gratuita?`
+                  ? `Quantas perguntas tem este ${label} gratuito?`
                   : locale === "cs"
                     ? `Kolik otázek má tato bezplatná ${label}?`
                     : locale === "pl"
@@ -247,7 +247,7 @@ export function buildCivicMockSearchFaqs(
                       : locale === "da"
                         ? `Hvor mange spørgsmål har denne gratis ${label}?`
                         : locale === "fi"
-                          ? `Montako kysymystä tässä ilmaisessa ${label}?`
+                          ? `Montako kysymystä tässä ilmaisessa kansalaisuuskoe-harjoitustestissä?`
                           : locale === "nb"
                             ? `Hvor mange spørsmål har denne gratis ${label}?`
                             : locale === "sv"
@@ -272,7 +272,7 @@ export function buildCivicMockSearchFaqs(
                 : locale === "it"
                   ? `Perché la ${label} gratuita ha ${resolveFreeQuestionCount(config)} domande?`
                   : locale === "pt"
-                    ? `Porque é que a ${label} gratuita tem ${resolveFreeQuestionCount(config)} perguntas?`
+                    ? `Porque é que o ${label} gratuito tem ${resolveFreeQuestionCount(config)} perguntas?`
                     : locale === "cs"
                       ? `Proč má bezplatná ${label} ${resolveFreeQuestionCount(config)} otázek?`
                       : locale === "pl"
@@ -334,15 +334,15 @@ export function buildCivicMockSearchFaqs(
               : locale === "it"
                 ? `Che punteggio serve su questa ${label}?`
                 : locale === "pt"
-                  ? `Que pontuação precisa nesta ${label}?`
+                  ? `Que pontuação precisa neste ${label}?`
                   : locale === "cs"
-                    ? `Jaké skóre potřebujete v této ${label}?`
+                    ? `Jaké skóre potřebujete v této zkoušce z reálií?`
                     : locale === "pl"
                       ? `Jaki wynik jest potrzebny w tej ${label}?`
                       : locale === "da"
                         ? `Hvilken score skal du bruge på denne ${label}?`
                         : locale === "fi"
-                          ? `Minkä tuloksen tarvitset tässä ${label}?`
+                          ? `Minkä tuloksen tarvitset tässä kansalaisuuskoe-harjoitustestissä?`
                           : locale === "nb"
                             ? `Hvilken score trenger du på denne ${label}?`
                             : locale === "sv"
@@ -467,10 +467,10 @@ export function buildCivicMockFaqTail(
     nl: `Waar kan ik online een ${label} doen?`,
     it: `Dove posso fare una ${label} online?`,
     pt: `Onde posso fazer uma ${label} online?`,
-    cs: `Kde mohu absolvovat ${label} online?`,
+    cs: `Kde mohu absolvovat zkoušku z reálií online?`,
     pl: `Gdzie mogę zrobić ${label} online?`,
     da: `Hvor kan jeg tage en ${label} online?`,
-    fi: `Missä voin tehdä ${label} verkossa?`,
+    fi: `Missä voin tehdä kansalaisuuskoe-harjoitustestin verkossa?`,
     nb: `Hvor kan jeg ta en ${label} på nett?`,
     sv: `Var kan jag göra en ${label} online?`,
   };

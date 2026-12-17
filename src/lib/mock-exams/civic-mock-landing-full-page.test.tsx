@@ -59,7 +59,13 @@ import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { resolveMockExamCheckoutLinks } from "@/lib/payments-client-checkout";
 import { RelatedExamGuidesSection } from "@/components/blog/related-exam-guides";
+import { SiteHeader } from "@/components/site-header";
+import { MobileSiteNav } from "@/components/mobile-site-nav";
+import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import { getCivicMockHeroLead } from "@/lib/mock-exams/civic-mock-hero-leads";
+import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
+import { NICHE_DISCLAIMER } from "@/lib/mock-exams/niche-readiness";
+import { FLANDERS_MO_DECK_SLUG } from "@/lib/flanders-mo-purchase-path";
 import {
   civicLandingDisplayHeadline,
   civicLandingEyebrow,
@@ -72,10 +78,22 @@ const { mockUsePathname } = vi.hoisted(() => ({
 }));
 vi.mock("next/navigation", () => ({
   usePathname: () => mockUsePathname(),
+  useRouter: () => ({
+    push: () => undefined,
+    prefetch: () => undefined,
+    replace: () => undefined,
+  }),
 }));
 
 vi.mock("@/lib/use-analytics-consent-state", () => ({
   useAnalyticsConsentState: () => ({ bannerOpen: true }),
+}));
+
+vi.mock("next/headers", () => ({
+  cookies: () =>
+    Promise.resolve({
+      get: () => undefined,
+    }),
 }));
 
 vi.mock("@/lib/mock-exams/client-access", () => ({
@@ -193,9 +211,27 @@ const ENGLISH_LEAKS = [
   "linkatulla",
   "OCZEKUJ",
   "3600 minuten",
+  "verify current bulletin",
+  "Study all 300",
+  "On-site question flips",
+  "download included",
+  "Optional Telegram",
+  "60 questions / 60 minutes",
+  "tema scoring",
+  "Notation",
+  "testem wiedzy",
+  "harjoitustesti-harjoitustesti",
+  "kuin mock",
+  "uma teste",
+  "øving statsborgerprøven",
+  'aria-label="Breadcrumb"',
+  'aria-label="Open menu"',
+  'aria-label="UniPrep2Go home"',
+  'aria-label="Start practice"',
+  'aria-label="Practice again"',
 ] as const;
 
-function renderFullCivicLandingHtml(slug: string): string {
+async function renderFullCivicLandingHtml(slug: string): Promise<string> {
   mockUsePathname.mockReturnValue(`/mock-exams/${slug}`);
   const config = getMockExamConfig(slug);
   if (!config) throw new Error(`missing ${slug}`);
@@ -214,7 +250,10 @@ function renderFullCivicLandingHtml(slug: string): string {
     explainerDisclaimer ?? getMockResultCopy(locale).resultsFooterDisclaimer;
   const clientConfig = deepScrubBuyerPayload({
     ...config,
-    disclaimer: localizedDisclaimer,
+    disclaimer:
+      slug === "naturalisation-francaise-readiness-check"
+        ? NICHE_DISCLAIMER
+        : localizedDisclaimer,
   });
   const bank = getQuestionBank(slug);
   const samples = pickMockSampleQuestions(bank, 3, slug);
@@ -258,18 +297,29 @@ function renderFullCivicLandingHtml(slug: string): string {
   const navCopy = getCivicSiteNavCopy(locale);
   const seoCopy = buildMockSeoPageCopy(config);
   const heroLead =
-    aboutSeoOverrides.mockAboutIntro?.trim() ||
     getCivicMockHeroLead(slug) ||
+    aboutSeoOverrides.mockAboutIntro?.trim() ||
     seoCopy.whatIsExam;
   const headline = civicLandingDisplayHeadline(slug, seoCopy.headline);
-
-  return renderToStaticMarkup(
+  const chromeCopy = getCivicChromeCopy(locale);
+  const headerHtml = renderToStaticMarkup(
+    await SiteHeader({
+      chromeLocale: locale,
+      cta: { href: `/mock-exams/${slug}`, label: navCopy.practiceTests },
+    }),
+  );
+  const mobileNavHtml = renderToStaticMarkup(
+    <MobileSiteNav
+      authHref="/login"
+      authLabel={navCopy.signIn}
+      chromeLocale={locale}
+      defaultOpen
+      menuLabel={chromeCopy.menu}
+    />,
+  );
+  const bodyHtml = renderToStaticMarkup(
     <div>
       <a href="#main-content">{navCopy.skipToContent}</a>
-      <nav aria-label="Site">
-        <span>{navCopy.practiceTests}</span>
-        <span>{navCopy.searchExamsPlaceholder}</span>
-      </nav>
       <p>{civicLandingEyebrow(slug, config.examBody)}</p>
       <h1>{headline}</h1>
       <p>{heroLead}</p>
@@ -339,6 +389,15 @@ function renderFullCivicLandingHtml(slug: string): string {
           table={practiceOptionsCompared}
         />
       ) : null}
+      {slug === "belgium-flanders-mo-readiness-check" ? (
+        <ExamPassWhatsInside
+          cardCount={300}
+          deckSlug={FLANDERS_MO_DECK_SLUG}
+          includesAnkiDeck
+          locale="nl"
+          telegram
+        />
+      ) : null}
       {citizenshipGuide ? (
         <>
           <MockCitizenshipGuideFormatTable
@@ -357,15 +416,30 @@ function renderFullCivicLandingHtml(slug: string): string {
       <CookieConsentBanner />
     </div>,
   );
+
+  return `${headerHtml}${mobileNavHtml}${bodyHtml}`;
 }
 
-describe("civic landing full-page chrome (15+ non-English slugs)", () => {
-  it.each(NON_ENGLISH_CIVIC_SLUGS)("%s has no reviewed English leak strings", (slug) => {
-    const html = renderFullCivicLandingHtml(slug);
-    for (const needle of ENGLISH_LEAKS) {
-      expect(html, `leak "${needle}" on ${slug}`).not.toContain(needle);
-    }
+describe("naturalisation-francaise runner footer disclaimer", () => {
+  it("uses localized footer even when config carries English niche disclaimer", async () => {
+    const slug = "naturalisation-francaise-readiness-check";
+    const html = await renderFullCivicLandingHtml(slug);
+    const fr = getMockResultCopy("fr").resultsFooterDisclaimer;
+    expect(html).toContain(fr);
+    expect(html).not.toContain("This is an independent readiness diagnostic");
   });
+});
+
+describe("civic landing full-page chrome (15+ non-English slugs)", () => {
+  it.each(NON_ENGLISH_CIVIC_SLUGS)(
+    "%s has no reviewed English leak strings",
+    async (slug) => {
+      const html = await renderFullCivicLandingHtml(slug);
+      for (const needle of ENGLISH_LEAKS) {
+        expect(html, `leak "${needle}" on ${slug}`).not.toContain(needle);
+      }
+    },
+  );
 });
 
 describe("English mock landings unchanged related/footer labels", () => {

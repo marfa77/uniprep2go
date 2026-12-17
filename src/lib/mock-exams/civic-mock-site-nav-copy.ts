@@ -1,8 +1,13 @@
+import { siteConfig } from "@/lib/site";
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { localeCopyOrEn } from "./locale-copy-fallback";
 
 export type CivicSiteNavCopy = {
   skipToContent: string;
+  breadcrumbAriaLabel: string;
+  openMenuAriaLabel: string;
+  closeMenuAriaLabel: string;
+  homeAriaLabel: string;
   practiceTests: string;
   decks: string;
   blog: string;
@@ -21,6 +26,10 @@ export type CivicSiteNavCopy = {
 
 const EN: CivicSiteNavCopy = {
   skipToContent: "Skip to content",
+  breadcrumbAriaLabel: "Breadcrumb",
+  openMenuAriaLabel: "Open menu",
+  closeMenuAriaLabel: "Close menu",
+  homeAriaLabel: `${siteConfig.name} home`,
   practiceTests: "Practice tests",
   decks: "Decks",
   blog: "Blog",
@@ -40,6 +49,10 @@ const EN: CivicSiteNavCopy = {
 const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   fr: {
     ...EN,
+    breadcrumbAriaLabel: "Fil d'Ariane",
+    openMenuAriaLabel: "Ouvrir le menu",
+    closeMenuAriaLabel: "Fermer le menu",
+    homeAriaLabel: `Accueil ${siteConfig.name}`,
     skipToContent: "Aller au contenu",
     practiceTests: "Tests d'entraînement",
     decks: "Paquets Anki",
@@ -58,6 +71,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   es: {
     ...EN,
+    breadcrumbAriaLabel: "Miga de pan",
+    openMenuAriaLabel: "Abrir menú",
+    closeMenuAriaLabel: "Cerrar menú",
+    homeAriaLabel: `Inicio ${siteConfig.name}`,
     skipToContent: "Ir al contenido",
     practiceTests: "Simulacros",
     decks: "Mazos Anki",
@@ -76,6 +93,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   de: {
     ...EN,
+    breadcrumbAriaLabel: "Brotkrumen-Navigation",
+    openMenuAriaLabel: "Menü öffnen",
+    closeMenuAriaLabel: "Menü schließen",
+    homeAriaLabel: `${siteConfig.name} Startseite`,
     skipToContent: "Zum Inhalt springen",
     practiceTests: "Übungstests",
     decks: "Anki-Decks",
@@ -94,6 +115,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   nl: {
     ...EN,
+    breadcrumbAriaLabel: "Broodkruimelpad",
+    openMenuAriaLabel: "Menu openen",
+    closeMenuAriaLabel: "Menu sluiten",
+    homeAriaLabel: `${siteConfig.name} startpagina`,
     skipToContent: "Naar inhoud",
     practiceTests: "Oefentests",
     decks: "Anki-decks",
@@ -112,6 +137,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   it: {
     ...EN,
+    breadcrumbAriaLabel: "Breadcrumb",
+    openMenuAriaLabel: "Apri menu",
+    closeMenuAriaLabel: "Chiudi menu",
+    homeAriaLabel: `Home ${siteConfig.name}`,
     skipToContent: "Vai al contenuto",
     practiceTests: "Simulazioni",
     decks: "Mazzi Anki",
@@ -130,6 +159,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   pt: {
     ...EN,
+    breadcrumbAriaLabel: "Navegação estrutural",
+    openMenuAriaLabel: "Abrir menu",
+    closeMenuAriaLabel: "Fechar menu",
+    homeAriaLabel: `Início ${siteConfig.name}`,
     skipToContent: "Ir para o conteúdo",
     practiceTests: "Simulacros",
     decks: "Baralhos Anki",
@@ -148,6 +181,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   cs: {
     ...EN,
+    breadcrumbAriaLabel: "Drobečková navigace",
+    openMenuAriaLabel: "Otevřít menu",
+    closeMenuAriaLabel: "Zavřít menu",
+    homeAriaLabel: `Domů ${siteConfig.name}`,
     skipToContent: "Přeskočit na obsah",
     practiceTests: "Tréninkové testy",
     decks: "Anki balíčky",
@@ -166,6 +203,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   pl: {
     ...EN,
+    breadcrumbAriaLabel: "Okruszki nawigacji",
+    openMenuAriaLabel: "Otwórz menu",
+    closeMenuAriaLabel: "Zamknij menu",
+    homeAriaLabel: `Strona główna ${siteConfig.name}`,
     skipToContent: "Przejdź do treści",
     practiceTests: "Testy treningowe",
     decks: "Talie Anki",
@@ -184,6 +225,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   da: {
     ...EN,
+    breadcrumbAriaLabel: "Brødkrummesti",
+    openMenuAriaLabel: "Åbn menu",
+    closeMenuAriaLabel: "Luk menu",
+    homeAriaLabel: `${siteConfig.name} forside`,
     skipToContent: "Spring til indhold",
     practiceTests: "Øvelsesprøver",
     decks: "Anki-kort",
@@ -202,6 +247,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   fi: {
     ...EN,
+    breadcrumbAriaLabel: "Murupolku",
+    openMenuAriaLabel: "Avaa valikko",
+    closeMenuAriaLabel: "Sulje valikko",
+    homeAriaLabel: `${siteConfig.name} — etusivu`,
     skipToContent: "Siirry sisältöön",
     practiceTests: "Harjoitustestit",
     decks: "Anki-paketit",
@@ -220,6 +269,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   nb: {
     ...EN,
+    breadcrumbAriaLabel: "Navigasjonssti",
+    openMenuAriaLabel: "Åpne meny",
+    closeMenuAriaLabel: "Lukk meny",
+    homeAriaLabel: `${siteConfig.name} — forsiden`,
     skipToContent: "Hopp til innhold",
     practiceTests: "Øvingsprøver",
     decks: "Anki-kortstokker",
@@ -238,6 +291,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicSiteNavCopy>> = {
   },
   sv: {
     ...EN,
+    breadcrumbAriaLabel: "Navigeringsväg",
+    openMenuAriaLabel: "Öppna menyn",
+    closeMenuAriaLabel: "Stäng menyn",
+    homeAriaLabel: `${siteConfig.name} — startsida`,
     skipToContent: "Hoppa till innehåll",
     practiceTests: "Övningsprov",
     decks: "Anki-kortlekar",

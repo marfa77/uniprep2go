@@ -438,7 +438,9 @@ const CS: CivicPageEnrichmentCopy = {
     `prvních ${freeCount} otázek zdarma (pevné pořadí), neomezené opakování`,
   certifierEyebrow: "Kdo zkoušku pořádá",
   certifierIndependence: (certifier) =>
-    `UniPrep2Go je nezávislá příprava — není spojena s ${certifier} ani jím schválena.`,
+    certifier.trimStart().toLowerCase().startsWith("česká republika")
+      ? "UniPrep2Go je nezávislá příprava — není spojena s Českou republikou ani jím schválena."
+      : `UniPrep2Go je nezávislá příprava — není spojena s ${certifier} ani jím schválena.`,
   moreFaqSummary: "Další FAQ",
   moreFaqHint: "Formát, bodování a upozornění",
   relatedGuidesHeading: "Průvodci přípravou",
@@ -446,7 +448,10 @@ const CS: CivicPageEnrichmentCopy = {
   relatedGuidesBrowseAll: "Všechny průvodce →",
   sampleSectionLead: (practiceLabel) =>
     `Tyto ukázky odpovídají tématům časované simulace « ${practiceLabel} ». Správné odpovědi a vysvětlení se odemknou v relaci.`,
-  aboutExamSummary: (examName) => `O zkoušce ${examName}`,
+  aboutExamSummary: (examName) =>
+    examName.trimStart().toLowerCase().startsWith("zkouška ")
+      ? `O zkoušce ${examName.replace(/^zkouška\s+/i, "z ")}`
+      : `O zkoušce ${examName}`,
   aboutExamHint: "Co to je, pro koho je, příprava, oficiální údaje a zdroje",
   relatedExamsHeading: "Související zkoušky na této cestě",
   relatedExamsBrowseHub: "Všechny tréninkové testy občanství a naturalizace →",
@@ -591,7 +596,9 @@ const FI: CivicPageEnrichmentCopy = {
     `ensimmäiset ${freeCount} kysymystä ilmaiseksi (kiinteä järjestys), rajattomat uusinnat`,
   certifierEyebrow: "Kuka järjestää kokeen",
   certifierIndependence: (certifier) =>
-    `UniPrep2Go on itsenäinen valmennus — ei sidoksissa ${certifier}iin eikä sen hyväksymä.`,
+    /migri|maahanmuuttovirasto/i.test(certifier)
+      ? "UniPrep2Go on itsenäinen valmennus — ei sidoksissa Maahanmuuttovirastoon (Migri) eikä sen hyväksymä."
+      : `UniPrep2Go on itsenäinen valmennus — ei sidoksissa ${certifier}iin eikä sen hyväksymä.`,
   moreFaqSummary: "Lisää UKK",
   moreFaqHint: "Muoto, pisteytys ja vastuuvapauslausekkeet",
   relatedGuidesHeading: "Valmisteluoppaat",
@@ -599,7 +606,10 @@ const FI: CivicPageEnrichmentCopy = {
   relatedGuidesBrowseAll: "Kaikki oppaat →",
   sampleSectionLead: (practiceLabel) =>
     `Nämä esimerkit heijastavat aikataulutetun simulaation « ${practiceLabel} » aiheita. Oikeat vastaukset ja selitykset avautuvat harjoituksessa.`,
-  aboutExamSummary: (examName) => `Tietoa kokeesta ${examName}`,
+  aboutExamSummary: (examName) =>
+    examName.trim().toLowerCase() === "kansalaisuuskoe"
+      ? "Tietoa kansalaisuuskokeesta"
+      : `Tietoa kokeesta ${examName}`,
   aboutExamHint: "Mitä se on, kenelle se on, valmistautuminen, viralliset tiedot ja lähteet",
   relatedExamsHeading: "Liittyvät kokeet tällä polulla",
   relatedExamsBrowseHub: "Kaikki kansalaisuuden ja naturalisaation harjoitukset →",

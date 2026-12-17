@@ -57,7 +57,11 @@ export function MockCitizenshipGuideCtaBar({
 
   return (
     <section
-      aria-label={variant === "top" ? "Start practice" : "Practice again"}
+      aria-label={
+        variant === "top"
+          ? chrome.sectionAriaStartPractice
+          : chrome.sectionAriaPracticeAgain
+      }
       className={`rounded-2xl border border-[#1f3a5f]/15 bg-[#fffaf0] px-4 py-4 sm:px-5 sm:py-5 ${
         variant === "top" ? "mt-5" : "mt-10"
       }`}

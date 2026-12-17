@@ -258,7 +258,7 @@ const FINLAND_GUIDE_FI: CitizenshipGuideContent = {
     {
       label: "Kysymykset",
       official: "Noin 20–40 monivalintaa (alustava — vahvista Migri)",
-      diagnostic: "60 yritystä / 120 kysymyksen pankki",
+      diagnostic: "60 kysymystä / yritys, 120 kysymyksen pankki",
     },
     { label: "Aika", official: "Ei vielä vakaasti julkaistu", diagnostic: "45 minuuttia" },
     {
@@ -270,7 +270,7 @@ const FINLAND_GUIDE_FI: CitizenshipGuideContent = {
     {
       label: "Toistuva opinto",
       official: "Oppimispaketti migri.fi (kun julkaistaan)",
-      diagnostic: "120 kortin suomenkielinen Anki-paketti (9 $) — sama pankki kuin mock",
+      diagnostic: "120 kortin suomenkielinen Anki-paketti (9 $) — sama kysymyspankki kuin tässä harjoituksessa",
     },
     {
       label: "Lähde",
@@ -305,7 +305,7 @@ const FINLAND_GUIDE_FI: CitizenshipGuideContent = {
     {
       title: "Virallisen pankin odottelu ilman kansalaisuuslukutaitoa",
       detail:
-        "Julkista aikataulutettua pankkia ei vielä ole. Käytä Migri-uutisia ja tätä ilmaista mockia heikkojen teemojen löytämiseen — vaihda virallisiin näytteisiin heti kun ne julkaistaan.",
+        "Julkista aikataulutettua pankkia ei vielä ole. Käytä Migri-uutisia ja tätä ilmaista harjoitusta heikkojen teemojen löytämiseen — vaihda virallisiin näytteisiin heti kun ne julkaistaan.",
     },
   ],
   blogAngleSlug: "finland-kansalaisuuskoe-2027-new-test",

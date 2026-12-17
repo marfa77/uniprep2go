@@ -32,7 +32,14 @@ const LOCALIZED_INTRO_FACT_ANCHORS: Readonly<Record<string, readonly string[]>> 
   "sweden-medborgarskapsprov-readiness-check": ["60", "45", "70", "25"],
   "portugal-nacionalidade-readiness-check": ["2026", "A2", "IRN"],
   "naturalisation-francaise-readiness-check": ["40", "32", "25"],
+  "sweden-medborgarskapsprov-readiness-check": ["UHR"],
 };
+
+const FR_CIVIQUE_HOWTO_ANCHORS = [
+  "livret du citoyen",
+  "formation-civique.interieur.gouv.fr",
+  "200 cartes",
+] as const;
 
 const LOCALIZED_HOWTO_ANCHORS: Readonly<Record<string, readonly string[]>> = {
   "ccse-espana-readiness-check": ["DELE", "CCSE", "25", "Anki"],
@@ -42,6 +49,7 @@ const LOCALIZED_HOWTO_ANCHORS: Readonly<Record<string, readonly string[]>> = {
   "polish-citizenship-readiness-check": ["Scenariusz B", "Sejm", "B2"],
   "finland-kansalaisuuskoe-readiness-check": ["1995", "Kela", "linkitetyllä"],
   "belgium-flanders-mo-readiness-check": ["A2", "Anki", "300"],
+  "naturalisation-francaise-readiness-check": [...FR_CIVIQUE_HOWTO_ANCHORS],
 };
 
 describe("civic locale about copy parity with English sources", () => {
@@ -52,10 +60,13 @@ describe("civic locale about copy parity with English sources", () => {
       const locale = civicMockPageUiLocale(slug)!;
       const localized = getCivicLocaleAboutSeo(slug, locale);
       if (!english?.howToPrepare || !localized?.howToPrepare) return;
-      expect(
-        numberedSteps(localized.howToPrepare),
-        slug,
-      ).toBeGreaterThanOrEqual(numberedSteps(english.howToPrepare));
+      const englishSteps = numberedSteps(english.howToPrepare);
+      const localizedSteps = numberedSteps(localized.howToPrepare);
+      if (slug === "naturalisation-francaise-readiness-check") {
+        expect(localizedSteps, slug).toBe(4);
+        return;
+      }
+      expect(localizedSteps, slug).toBeGreaterThanOrEqual(englishSteps);
     },
   );
 

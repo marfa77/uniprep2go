@@ -249,7 +249,10 @@ const PT: CivicAboutBlockLabels = {
 };
 
 const CS: CivicAboutBlockLabels = {
-  whatIsHeading: (examName) => `Co je zkouška ${examName}?`,
+  whatIsHeading: (examName) =>
+    examName.trimStart().toLowerCase().startsWith("zkouška ")
+      ? `Co je ${examName}?`
+      : `Co je zkouška ${examName}?`,
   labelAdministeredBy: "Pořádá:",
   labelOfficialSite: "oficiální web ↗",
   labelOfficialFormat: "Oficiální formát:",
@@ -297,7 +300,7 @@ const PL: CivicAboutBlockLabels = {
   statReadinessTarget: (p) => `Cel UniPrep2Go: ${p} % z raportem tematów`,
   statFullAnswerReview: "Pełny przegląd odpowiedzi po wysłaniu",
   statNotifyWhenLaunch: "Powiadom, gdy bank będzie gotowy",
-  headingAboutFreePractice: (label) => `O tym bezpłatnym testem wiedzy obywatelskiej: ${label}`,
+  headingAboutFreePractice: (label) => `O tym bezpłatnym teście wiedzy obywatelskiej: ${label}`,
   headingAboutPlannedPractice: (label) => `O planowanym bezpłatnym ${label}`,
   deckWaitlistLink: (name) => `Lista oczekujących talii Anki « ${name} »`,
   deckIncludedLink: (name) => `Exam Pass obejmuje talię Anki « ${name} » — strona produktu`,
@@ -358,7 +361,7 @@ const FI: CivicAboutBlockLabels = {
   statReadinessTarget: (p) => `UniPrep2Go-tavoite: ${p} % aiheraportin kanssa`,
   statFullAnswerReview: "Täysi vastausten läpikäynti lähetyksen jälkeen",
   statNotifyWhenLaunch: "Ilmoita kun kysymyspankki on valmis",
-  headingAboutFreePractice: (label) => `Tietoa tästä ilmaisesta ${label}-harjoitustestistä`,
+  headingAboutFreePractice: (label) => `Tietoa tästä ilmaisesta ${label}`,
   headingAboutPlannedPractice: (label) => `Tietoa suunnitellusta ilmaisesta ${label}`,
   deckWaitlistLink: (name) => `Anki-paketin « ${name} » jonotuslista`,
   deckIncludedLink: (name) => `Exam Pass sisältää Anki-paketin « ${name} » — tuotesivu`,

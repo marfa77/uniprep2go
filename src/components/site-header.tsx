@@ -58,7 +58,7 @@ export async function SiteHeader({
         <Link
           className={cx("font-serif text-2xl font-normal tracking-tight text-ink", btnFocus)}
           href="/"
-          aria-label={`${siteConfig.name} home`}
+          aria-label={nav?.homeAriaLabel ?? `${siteConfig.name} home`}
         >
           {siteConfig.name}
         </Link>

@@ -427,8 +427,8 @@ export default async function MockExamPage({
     };
   });
   const heroLead =
+    (civicPageLocale && getCivicMockHeroLead(config.slug)) ||
     (civicPageLocale && civicAboutSeoOverrides?.mockAboutIntro?.trim()) ||
-    getCivicMockHeroLead(config.slug) ||
     nicheLead ||
     (seoCopy.whatIsExam.length > 280
       ? `${seoCopy.whatIsExam.slice(0, 280).replace(/\s+\S*$/, "")}…`
@@ -495,6 +495,7 @@ export default async function MockExamPage({
         className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"
       >
         <MockExamBreadcrumb
+          chromeLocale={civicPageLocale}
           config={clientConfig}
           enrichment={civicEnrichment ?? undefined}
           verticalLabelOverride={

@@ -149,9 +149,9 @@ const BY_LOCALE: Record<MockRunnerUiLocale, CivicDeckExamVersionChrome> = {
     independentStudy: "Niezależna pomoc do nauki — nieoficjalny materiał egzaminacyjny.",
   },
   da: {
-    kicker: "Eksamenversion og kilder",
+    kicker: "Eksamensversion og kilder",
     heading: (examName) => `${examName} — hvad dette produkt er (og ikke er)`,
-    examVersion: "Eksamenversion",
+    examVersion: "Eksamensversion",
     officialSource: "Officiel kilde",
     lastReviewed: "Sidst gennemgået",
     whatThisCovers: "Hvad det dækker",
@@ -403,7 +403,41 @@ export function getCivicDeckExamVersionChrome(
   return BY_LOCALE[locale] ?? EN_CHROME;
 }
 
+const VERIFY_BULLETIN_FALLBACK: Record<MockRunnerUiLocale, string> = {
+  en: "verify current bulletin",
+  fr: "voir le bulletin officiel en vigueur",
+  es: "ver el boletín oficial vigente",
+  de: "siehe aktuelles offizielles Merkblatt",
+  nl: "zie het actuele officiële reglement",
+  it: "vedere il bollettino ufficiale aggiornato",
+  pt: "ver o boletim oficial atual",
+  cs: "ověřte aktuální oficiální podklady",
+  pl: "zob. aktualny oficjalny komunikat",
+  da: "bekræft aktuelt officielt reglement",
+  fi: "vahvista voimassa oleva virallinen ohje",
+  nb: "bekreft gjeldende offisielt reglement",
+  sv: "se aktuellt officiellt meddelande",
+};
+
+function resolveOfficialFormForCovers(
+  slug: string,
+  locale: MockRunnerUiLocale,
+  profile: ExamFactsProfile | null,
+): string {
+  const fromProfile = profile?.exam_facts.question_count?.trim();
+  if (fromProfile) return fromProfile;
+  const about = getCivicLocaleAboutSeo(slug, locale);
+  if (about?.officialFormat?.trim()) {
+    const firstSentence = about.officialFormat.split(/(?<=\.)\s+/)[0]?.trim();
+    return firstSentence && firstSentence.length < 200
+      ? firstSentence
+      : about.officialFormat.trim();
+  }
+  return VERIFY_BULLETIN_FALLBACK[locale] ?? VERIFY_BULLETIN_FALLBACK.en;
+}
+
 function localizedMockCovers(
+  slug: string,
   locale: MockRunnerUiLocale,
   config: MockExamConfig,
   profile: ExamFactsProfile | null,
@@ -414,7 +448,7 @@ function localizedMockCovers(
   const freeEn = hasShortFreeDiagnostic(config)
     ? `; free ${freeCount}-question / ${freeMin}-min version`
     : "";
-  const officialForm = profile?.exam_facts.question_count?.trim() ?? "verify current bulletin";
+  const officialForm = resolveOfficialFormForCovers(slug, locale, profile);
   const topicCount = config.topics.length;
   const q = config.questionCount;
   const m = config.durationMinutes;
@@ -428,11 +462,11 @@ function localizedMockCovers(
     nl: `Getimede oefentest van ${q} vragen (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} vragen / ${freeMin} min` : ""}) over ${topicCount} domeinen, met topicscores en antwoordcontrole. Officieel format: ${officialForm}. ${suffix}`,
     it: `Simulazione cronometrata di ${q} domande (${m} min${hasShortFreeDiagnostic(config) ? `; gratuito ${freeCount} domande / ${freeMin} min` : ""}) su ${topicCount} ambiti, con punteggi per tema e revisione. Formato ufficiale: ${officialForm}. ${suffix}`,
     pt: `Simulacro cronometrado de ${q} perguntas (${m} min${hasShortFreeDiagnostic(config) ? `; gratuito ${freeCount} perguntas / ${freeMin} min` : ""}) em ${topicCount} áreas, com pontuação por tema e revisão. Formato oficial: ${officialForm}. ${suffix}`,
-    cs: `Časovaný test ${q} otázek (${m} min${hasShortFreeDiagnostic(config) ? `; zdarma ${freeCount} otázek / ${freeMin} min` : ""}) v ${topicCount} oblastech se skóre podle témat a kontrolou odpovědí. Oficiální formát: ${officialForm}. ${suffix}`,
+    cs: `Časovaný test ${q} otázek (${m} min${hasShortFreeDiagnostic(config) ? `; zdarma ${freeCount} otázek / ${freeMin} min` : ""}) ve ${topicCount} oblastech se skóre podle témat a kontrolou odpovědí. Oficiální formát: ${officialForm}. ${suffix}`,
     pl: `Symulacja na czas ${q} pytań (${m} min${hasShortFreeDiagnostic(config) ? `; bezpłatnie ${freeCount} pytań / ${freeMin} min` : ""}) w ${topicCount} działach, z oceną tematów i przeglądem odpowiedzi. Format urzędowy: ${officialForm}. ${suffix}`,
     da: `Tidsafgrænset test med ${q} spørgsmål (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} spørgsmål / ${freeMin} min` : ""}) på ${topicCount} emneområder med emnescoring og gennemgang. Officielt format: ${officialForm}. ${suffix}`,
     fi: `${q} kysymyksen aikarajattu harjoitus (${m} min${hasShortFreeDiagnostic(config) ? `; ilmainen ${freeCount} kysymystä / ${freeMin} min` : ""}) ${topicCount} aiheessa, teemakohtaiset pisteet ja vastauspalaute. Virallinen muoto: ${officialForm}. ${suffix}`,
-    nb: `Tidsbegrenset test med ${q} spørsmål (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} spørsmål / ${freeMin} min` : ""}) på ${topicCount} temaer, med tema scoring og gjennomgang. Offisielt format: ${officialForm}. ${suffix}`,
+    nb: `Tidsbegrenset test med ${q} spørsmål (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} spørsmål / ${freeMin} min` : ""}) på ${topicCount} temaer, med poeng per tema og gjennomgang. Offisielt format: ${officialForm}. ${suffix}`,
     sv: `Tidsatt övning med ${q} frågor (${m} min${hasShortFreeDiagnostic(config) ? `; gratis ${freeCount} frågor / ${freeMin} min` : ""}) över ${topicCount} ämnesområden, med ämnespoäng och genomgång. Officiellt format: ${officialForm}. ${suffix}`,
   };
   return byLocale[locale] ?? byLocale.en;
@@ -554,7 +588,7 @@ export function localizeCivicMockExamVersionModel(
     sourceLabel,
     version,
     lastReviewed: formatLastReviewedLocale(config.lastUpdated, locale),
-    covers: localizedMockCovers(locale, config, profile, chrome),
+    covers: localizedMockCovers(slug, locale, config, profile, chrome),
     passRule: localizedPassRule(locale, model, config, profile),
     doesNotReplace: localizedDoesNotReplace(slug, locale, profile),
   };

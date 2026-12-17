@@ -5,6 +5,8 @@ import { examPassCheckoutLabelForLocale } from "./mock-result-copy-types";
 export type CivicGuideChromeCopy = {
   ctaEyebrowTop: string;
   ctaEyebrowBottom: string;
+  sectionAriaStartPractice: string;
+  sectionAriaPracticeAgain: string;
   startFreeMock: (examLabel: string) => string;
   deckLiveFallback: string;
   deckPlannedFallback: string;
@@ -20,6 +22,8 @@ export type CivicGuideChromeCopy = {
 const EN: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Free practice",
   ctaEyebrowBottom: "Ready to score your weak topics?",
+  sectionAriaStartPractice: "Start practice",
+  sectionAriaPracticeAgain: "Practice again",
   startFreeMock: (examLabel) => `Start free ${examLabel} mock`,
   deckLiveFallback: "Get Anki deck",
   deckPlannedFallback: "Anki deck",
@@ -35,6 +39,8 @@ const EN: CivicGuideChromeCopy = {
 const FR: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Entraînement gratuit",
   ctaEyebrowBottom: "Repérez vos thèmes faibles ?",
+  sectionAriaStartPractice: "Commencer l'entraînement",
+  sectionAriaPracticeAgain: "S'entraîner à nouveau",
   startFreeMock: (examLabel) => `Commencer l'entraînement gratuit ${examLabel}`,
   deckLiveFallback: "Obtenir le deck Anki",
   deckPlannedFallback: "Deck Anki",
@@ -50,6 +56,8 @@ const FR: CivicGuideChromeCopy = {
 const ES: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Práctica gratuita",
   ctaEyebrowBottom: "¿Listo para medir tus temas débiles?",
+  sectionAriaStartPractice: "Empezar a practicar",
+  sectionAriaPracticeAgain: "Practicar de nuevo",
   startFreeMock: (examLabel) => `Empezar simulacro gratuito ${examLabel}`,
   deckLiveFallback: "Obtener mazo Anki",
   deckPlannedFallback: "Mazo Anki",
@@ -65,6 +73,8 @@ const ES: CivicGuideChromeCopy = {
 const DE: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Kostenlose Übung",
   ctaEyebrowBottom: "Schwache Themen gezielt üben?",
+  sectionAriaStartPractice: "Übung starten",
+  sectionAriaPracticeAgain: "Erneut üben",
   startFreeMock: (examLabel) => `Kostenlose ${examLabel}-Simulation starten`,
   deckLiveFallback: "Anki-Deck holen",
   deckPlannedFallback: "Anki-Deck",
@@ -80,6 +90,8 @@ const DE: CivicGuideChromeCopy = {
 const NL: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Gratis oefenen",
   ctaEyebrowBottom: "Zwakke thema's inschatten?",
+  sectionAriaStartPractice: "Oefening starten",
+  sectionAriaPracticeAgain: "Opnieuw oefenen",
   startFreeMock: (examLabel) => `Start gratis ${examLabel}-simulatie`,
   deckLiveFallback: "Anki-deck halen",
   deckPlannedFallback: "Anki-deck",
@@ -95,6 +107,8 @@ const NL: CivicGuideChromeCopy = {
 const IT: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Pratica gratuita",
   ctaEyebrowBottom: "Vuoi misurare i temi deboli?",
+  sectionAriaStartPractice: "Inizia a esercitarti",
+  sectionAriaPracticeAgain: "Esercitati di nuovo",
   startFreeMock: (examLabel) => `Avvia simulazione gratuita ${examLabel}`,
   deckLiveFallback: "Ottieni mazzo Anki",
   deckPlannedFallback: "Mazzo Anki",
@@ -110,6 +124,8 @@ const IT: CivicGuideChromeCopy = {
 const PT: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Prática gratuita",
   ctaEyebrowBottom: "Pronto para ver os temas fracos?",
+  sectionAriaStartPractice: "Começar a praticar",
+  sectionAriaPracticeAgain: "Praticar novamente",
   startFreeMock: (examLabel) => `Começar simulacro gratuito ${examLabel}`,
   deckLiveFallback: "Obter baralho Anki",
   deckPlannedFallback: "Baralho Anki",
@@ -125,6 +141,8 @@ const PT: CivicGuideChromeCopy = {
 const CS: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Bezplatný trénink",
   ctaEyebrowBottom: "Chcete změřit slabá témata?",
+  sectionAriaStartPractice: "Začít procvičovat",
+  sectionAriaPracticeAgain: "Procvičit znovu",
   startFreeMock: (examLabel) => `Spustit bezplatnou simulaci ${examLabel}`,
   deckLiveFallback: "Získat balíček Anki",
   deckPlannedFallback: "Balíček Anki",
@@ -140,6 +158,8 @@ const CS: CivicGuideChromeCopy = {
 const PL: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Bezpłatna praktyka",
   ctaEyebrowBottom: "Chcesz zmierzyć słabe tematy?",
+  sectionAriaStartPractice: "Rozpocznij ćwiczenie",
+  sectionAriaPracticeAgain: "Ćwicz ponownie",
   startFreeMock: (examLabel) => `Rozpocznij darmową symulację ${examLabel}`,
   deckLiveFallback: "Pobierz talię Anki",
   deckPlannedFallback: "Talia Anki",
@@ -155,6 +175,8 @@ const PL: CivicGuideChromeCopy = {
 const DA: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Gratis træning",
   ctaEyebrowBottom: "Klar til at måle svage emner?",
+  sectionAriaStartPractice: "Start øvelse",
+  sectionAriaPracticeAgain: "Øv igen",
   startFreeMock: (examLabel) => `Start gratis ${examLabel}-prøvetest`,
   deckLiveFallback: "Hent Anki-kort",
   deckPlannedFallback: "Anki-kort",
@@ -170,6 +192,8 @@ const DA: CivicGuideChromeCopy = {
 const FI: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Ilmainen harjoittelu",
   ctaEyebrowBottom: "Mittaatko heikot aiheet?",
+  sectionAriaStartPractice: "Aloita harjoittelu",
+  sectionAriaPracticeAgain: "Harjoittele uudelleen",
   startFreeMock: (examLabel) => `Aloita ilmainen ${examLabel}-simulaatio`,
   deckLiveFallback: "Hanki Anki-pakka",
   deckPlannedFallback: "Anki-pakka",
@@ -185,6 +209,8 @@ const FI: CivicGuideChromeCopy = {
 const NB: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Gratis trening",
   ctaEyebrowBottom: "Klar for å måle svake temaer?",
+  sectionAriaStartPractice: "Start øving",
+  sectionAriaPracticeAgain: "Øv igjen",
   startFreeMock: (examLabel) => `Start gratis ${examLabel}-prøvetest`,
   deckLiveFallback: "Skaff Anki-kort",
   deckPlannedFallback: "Anki-kort",
@@ -200,6 +226,8 @@ const NB: CivicGuideChromeCopy = {
 const SV: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Gratis träning",
   ctaEyebrowBottom: "Redo att mäta svaga ämnen?",
+  sectionAriaStartPractice: "Börja öva",
+  sectionAriaPracticeAgain: "Öva igen",
   startFreeMock: (examLabel) => `Starta gratis ${examLabel}-simulering`,
   deckLiveFallback: "Skaffa Anki-kortlek",
   deckPlannedFallback: "Anki-kortlek",

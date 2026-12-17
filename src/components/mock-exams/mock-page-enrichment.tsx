@@ -18,6 +18,8 @@ import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
 import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-enrichment-copy";
 import { civicRelatedLinkLabelForViewer } from "@/lib/mock-exams/civic-related-link-labels";
 import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
+import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
+import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { civicDisplayExamBody } from "@/lib/mock-exams/civic-mock-display-labels";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 
@@ -47,16 +49,23 @@ export function MockExamBreadcrumb({
   config,
   verticalLabelOverride,
   enrichment,
+  chromeLocale,
 }: {
   config: MockExamConfig;
   verticalLabelOverride?: string;
   enrichment?: CivicPageEnrichmentCopy;
+  /** Localized breadcrumb aria (civic mock pages). */
+  chromeLocale?: MockRunnerUiLocale | null;
 }) {
   const vertical = getVerticalDefinition(config.verticalId);
   const verticalLabel =
     verticalLabelOverride ?? enrichment?.breadcrumbVertical ?? vertical?.label;
+  const breadcrumbAria =
+    chromeLocale && chromeLocale !== "en"
+      ? getCivicSiteNavCopy(chromeLocale).breadcrumbAriaLabel
+      : "Breadcrumb";
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-[#5f5749]">
+    <nav aria-label={breadcrumbAria} className="text-sm text-[#5f5749]">
       <Link className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline" href="/mock-exams">
         {enrichment?.breadcrumbHub ?? "Free mocks"}
       </Link>

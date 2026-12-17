@@ -25,11 +25,14 @@ export function MobileSiteNav({
   authLabel = "Sign in",
   menuLabel = "Menu",
   chromeLocale,
+  defaultOpen = false,
 }: {
   authHref?: string;
   authLabel?: string;
   menuLabel?: string;
   chromeLocale?: MockRunnerUiLocale | null;
+  /** Test / Storybook: render the panel open on first paint. */
+  defaultOpen?: boolean;
 }) {
   const nav =
     chromeLocale && chromeLocale !== "en" ? getCivicSiteNavCopy(chromeLocale) : null;
@@ -46,7 +49,7 @@ export function MobileSiteNav({
         { href: "/contact", label: nav.contact },
       ]
     : navLinksEn;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const menuId = useId();
   const panelRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -105,7 +108,11 @@ export function MobileSiteNav({
         ref={buttonRef}
         aria-controls={menuId}
         aria-expanded={open}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={
+          open
+            ? (nav?.closeMenuAriaLabel ?? "Close menu")
+            : (nav?.openMenuAriaLabel ?? "Open menu")
+        }
         className={cx(
           "inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border border-[#18140f]/15 px-3 text-sm font-semibold text-[#18140f] transition hover:border-[#18140f]/30",
           btnFocus,
@@ -118,7 +125,7 @@ export function MobileSiteNav({
       {open ? (
         <>
           <button
-            aria-label="Close menu"
+            aria-label={nav?.closeMenuAriaLabel ?? "Close menu"}
             className="fixed inset-0 z-40 bg-[#18140f]/25"
             onClick={() => setOpen(false)}
             type="button"

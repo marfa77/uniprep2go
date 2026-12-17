@@ -1367,7 +1367,9 @@ export function MockExamClient({
 
       <p className="text-xs leading-6 text-[#7a6e5a]">
         {uiLocale !== "en"
-          ? config.disclaimer || getMockResultCopy(uiLocale).resultsFooterDisclaimer
+          ? civicMockPageUiLocale(config.slug) === uiLocale
+            ? getMockResultCopy(uiLocale).resultsFooterDisclaimer
+            : config.disclaimer || getMockResultCopy(uiLocale).resultsFooterDisclaimer
           : config.disclaimer}
       </p>
 
