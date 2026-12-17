@@ -87,7 +87,7 @@ function studyAidsTail(locale: MockRunnerUiLocale): string {
     case "pt":
       return "Perguntas originais de treino UniPrep2Go — não são itens oficiais vazados.";
     case "cs":
-      return "Originální cvičné otázky UniPrep2Go — ne jde o uniklé oficiální položky.";
+      return "Originální cvičné otázky UniPrep2Go — nejde o uniklé oficiální položky.";
     case "pl":
       return "Oryginalne pytania treningowe UniPrep2Go — nie są to wyciekłe oficjalne itemy.";
     case "da":
@@ -275,7 +275,7 @@ export function buildCivicMockOfficialTrustStrip(
                   : locale === "cs"
                     ? `Neoficiální příprava: simulace ${config.questionCount} otázek / ${config.durationMinutes} min${passPart}; oficiální zkouška: ${officialSeg}. `
                     : locale === "pl"
-                      ? `Nieoficjalna przygotowanie: symulacja ${config.questionCount} pytań / ${config.durationMinutes} min${passPart}; egzamin urzędowy: ${officialSeg}. `
+                      ? `Nieoficjalne przygotowanie: symulacja ${config.questionCount} pytań / ${config.durationMinutes} min${passPart}; egzamin urzędowy: ${officialSeg}. `
                       : locale === "da"
                         ? `Uofficiel træning: simulation med ${config.questionCount} spørgsmål / ${config.durationMinutes} min${passPart}; officiel prøve: ${officialSeg}. `
                         : locale === "fi"

@@ -185,7 +185,7 @@ const DE: CivicPageEnrichmentCopy = {
   featuredFaqHeading: (shortTitle) => `${shortTitle} — Kurzantworten`,
   jsonLdFreeOfferName: (freeCount) => `Kostenlose Diagnose · ${freeCount} Fragen`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
-    `Erste ${freeCount} Fragen kostenlos in fester Bankreihenfolge · ${freeMin} Min. · unbegrenzte Wiederholungen. Themenbericht und Antwortreview inklusive.`,
+    `Erste ${freeCount} Fragen kostenlos in fester Bankreihenfolge · ${freeMin} Min. · unbegrenzte Wiederholungen. Themenbericht und Antwortauswertung inklusive.`,
 };
 
 const NL: CivicPageEnrichmentCopy = {

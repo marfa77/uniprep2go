@@ -49,7 +49,7 @@ const TABLE: Partial<Record<MockRunnerUiLocale, AccessTailCopy>> = {
   },
   de: {
     tail: () =>
-      `Jede UniPrep2Go-Prüfungssimulation enthält die ersten ${FREE_DIAGNOSTIC_QUESTIONS} Fragen kostenlos in fester Reihenfolge (Prüfungs- oder Lernmodus, ohne Anmeldung) mit unbegrenzten Gratis-Wiederholungen; volle Simulationen, Readiness-Score und vollständige Erklärungen laufen über Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
+      `Jede UniPrep2Go-Prüfungssimulation enthält die ersten ${FREE_DIAGNOSTIC_QUESTIONS} Fragen kostenlos in fester Reihenfolge (Prüfungs- oder Lernmodus, ohne Anmeldung) mit unbegrenzten Gratis-Wiederholungen; volle Simulationen, Bereitschaftsbewertung und vollständige Erklärungen laufen über Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
       `Eine. Die ersten ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} Fragen sind gratis (feste Reihenfolge, unbegrenzte Gratis-Wiederholungen); volle Simulation und Erklärungen über Exam Pass ${EXAM_PASS_PRICE_USD} $ lebenslang.`,
   },

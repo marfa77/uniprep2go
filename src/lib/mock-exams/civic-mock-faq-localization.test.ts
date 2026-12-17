@@ -23,6 +23,15 @@ const FORBIDDEN_FAQ_PATTERNS = [
   /\bSession\b/,
   /This is an independent/i,
   /Questions sourced/i,
+  /\bMCQ\b/i,
+  /\bPaywall\b/i,
+  /Readiness-Score/i,
+  /Antwortreview/i,
+  /\bgate\b/i,
+  /\bcitizenship\b/i,
+  /Civics-Test/i,
+  /UniPrep2Go-Check/i,
+  /paywall/i,
 ] as const;
 
 function faqPageFromJsonLd(config: ReturnType<typeof getMockExamConfig>) {
@@ -51,8 +60,13 @@ describe("civic localized FAQs", () => {
       const jsonLdFaq = faqPageFromJsonLd(config);
       expect(jsonLdFaq?.mainEntity?.length).toBe(uiFaqs.length);
 
-      const blob = uiFaqs
-        .map((f) => `${f.question} ${f.answer}`)
+      const explainer = getLocalizedCitizenshipExplainer(slug, locale);
+      const blob = [
+        ...uiFaqs.map((f) => `${f.question} ${f.answer}`),
+        explainer?.audience ?? "",
+        explainer?.questionSourceNote ?? "",
+        explainer?.disclaimer ?? "",
+      ]
         .join("\n")
         .replace(/\bhttps?:\/\/\S+/gi, "")
         .replace(/uniprep2go\.study\/\S+/gi, "");
@@ -60,12 +74,27 @@ describe("civic localized FAQs", () => {
       for (const pattern of FORBIDDEN_FAQ_PATTERNS) {
         expect(blob, `forbidden ${pattern} on ${slug}`).not.toMatch(pattern);
       }
+      if (locale !== "nl") {
+        expect(blob, `Dutch simulatie on non-NL ${slug}`).not.toMatch(/\bsimulatie\b/i);
+      }
 
       if (!isFrExamenCiviqueMockSlug(slug)) {
-        const explainer = getLocalizedCitizenshipExplainer(slug, locale);
         expect(explainer?.disclaimer.length).toBeGreaterThan(20);
         expect(explainer?.questionSourceNote.length).toBeGreaterThan(20);
         expect(explainer!.examFaqs.length).toBeGreaterThanOrEqual(5);
+      }
+
+      const howMany = uiFaqs.find((f) =>
+        /how many questions|combien de questions|cuántas preguntas|wie viele fragen|hoeveel vragen|quante domande|quantas perguntas|kolik otázek|ile pytań|hvor mange spørgsmål|montako kysymystä|hur många frågor/i.test(
+          f.question,
+        ),
+      );
+      if (slug === "leben-in-deutschland-readiness-check") {
+        expect(howMany?.answer).toMatch(/17 richtig/);
+        expect(howMany?.answer).toMatch(/15 für einige/);
+      }
+      if (slug === "belgium-flanders-mo-readiness-check") {
+        expect(howMany?.answer).toMatch(/300/);
       }
     },
   );

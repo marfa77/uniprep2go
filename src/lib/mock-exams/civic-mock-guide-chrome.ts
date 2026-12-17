@@ -115,7 +115,7 @@ const PL: CivicGuideChromeCopy = {
 const DA: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Gratis træning",
   ctaEyebrowBottom: "Klar til at måle svage emner?",
-  startFreeMock: (examLabel) => `Start gratis ${examLabel}-simulatie`,
+  startFreeMock: (examLabel) => `Start gratis ${examLabel}-prøvetest`,
   deckLiveFallback: "Hent Anki-kort",
   deckPlannedFallback: "Anki-kort",
   blogLead: "Mere baggrund:",
@@ -137,7 +137,7 @@ const FI: CivicGuideChromeCopy = {
 const NB: CivicGuideChromeCopy = {
   ctaEyebrowTop: "Gratis trening",
   ctaEyebrowBottom: "Klar for å måle svake temaer?",
-  startFreeMock: (examLabel) => `Start gratis ${examLabel}-simulatie`,
+  startFreeMock: (examLabel) => `Start gratis ${examLabel}-prøvetest`,
   deckLiveFallback: "Skaff Anki-kort",
   deckPlannedFallback: "Anki-kort",
   blogLead: "Mer bakgrunn:",
