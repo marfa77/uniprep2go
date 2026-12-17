@@ -25,6 +25,9 @@ export type CivicFooterCopy = {
   legalPress: string;
   cookieSettingsLabel: string;
   siteByLabel: string;
+  sisterPrep2Go: string;
+  sisterGaivota: string;
+  sisterRoleRadar: string;
 };
 
 const EN: CivicFooterCopy = {
@@ -54,6 +57,9 @@ const EN: CivicFooterCopy = {
   legalPress: "Press & citations",
   cookieSettingsLabel: "Do not track / Cookie settings",
   siteByLabel: "Site by",
+  sisterPrep2Go: "Prep2Go — language courses",
+  sisterGaivota: "Gaivota — comics",
+  sisterRoleRadar: "Role Radar — senior job digests",
 };
 
 const FR: CivicFooterCopy = {
@@ -67,7 +73,7 @@ const FR: CivicFooterCopy = {
   checkoutLine:
     "Paiement sécurisé via nos prestataires. Produits numériques réservés à un usage personnel d'étude.",
   customDecksLead: "Il vous manque un produit au catalogue ?",
-  customDecksLink: "Nous créons des decks Anki sur demande",
+  customDecksLink: "Nous créons des paquets Anki sur demande",
   partnerLead: "Vous avez un deck solide ? Vous pouvez aussi",
   partnerLink: "collaborer avec nous",
   sisterProducts: "Produits associés",
@@ -83,6 +89,9 @@ const FR: CivicFooterCopy = {
   legalPress: "Presse et citations",
   cookieSettingsLabel: "Ne pas suivre / Paramètres cookies",
   siteByLabel: "Site par",
+  sisterPrep2Go: "Prep2Go — cours de langues",
+  sisterGaivota: "Gaivota — bandes dessinées",
+  sisterRoleRadar: "Role Radar — synthèses d'offres senior",
 };
 
 const ES: CivicFooterCopy = {
@@ -112,6 +121,9 @@ const ES: CivicFooterCopy = {
   legalPress: "Prensa y citas",
   cookieSettingsLabel: "No rastrear / Ajustes de cookies",
   siteByLabel: "Sitio de",
+  sisterPrep2Go: "Prep2Go — cursos de idiomas",
+  sisterGaivota: "Gaivota — cómics",
+  sisterRoleRadar: "Role Radar — resúmenes de empleo senior",
 };
 
 const DE: CivicFooterCopy = {
@@ -141,6 +153,9 @@ const DE: CivicFooterCopy = {
   legalPress: "Presse und Zitate",
   cookieSettingsLabel: "Nicht verfolgen / Cookie-Einstellungen",
   siteByLabel: "Website von",
+  sisterPrep2Go: "Prep2Go — Sprachkurse",
+  sisterGaivota: "Gaivota — Comics",
+  sisterRoleRadar: "Role Radar — Job-Digests für Senioren",
 };
 
 const NL: CivicFooterCopy = {
@@ -170,6 +185,9 @@ const NL: CivicFooterCopy = {
   legalPress: "Pers en vermeldingen",
   cookieSettingsLabel: "Niet volgen / Cookie-instellingen",
   siteByLabel: "Site door",
+  sisterPrep2Go: "Prep2Go — taalcursussen",
+  sisterGaivota: "Gaivota — strips",
+  sisterRoleRadar: "Role Radar — vacatureoverzichten voor senioren",
 };
 
 const IT: CivicFooterCopy = {
@@ -199,6 +217,9 @@ const IT: CivicFooterCopy = {
   legalPress: "Stampa e citazioni",
   cookieSettingsLabel: "Non tracciare / Impostazioni cookie",
   siteByLabel: "Sito di",
+  sisterPrep2Go: "Prep2Go — corsi di lingua",
+  sisterGaivota: "Gaivota — fumetti",
+  sisterRoleRadar: "Role Radar — digest di lavoro senior",
 };
 
 const PT: CivicFooterCopy = {
@@ -228,6 +249,9 @@ const PT: CivicFooterCopy = {
   legalPress: "Imprensa e citações",
   cookieSettingsLabel: "Não rastrear / Definições de cookies",
   siteByLabel: "Site de",
+  sisterPrep2Go: "Prep2Go — cursos de idiomas",
+  sisterGaivota: "Gaivota — banda desenhada",
+  sisterRoleRadar: "Role Radar — resumos de emprego sénior",
 };
 
 const CS: CivicFooterCopy = {
@@ -257,6 +281,9 @@ const CS: CivicFooterCopy = {
   legalPress: "Tisk a citace",
   cookieSettingsLabel: "Nesledovat / Nastavení cookies",
   siteByLabel: "Web od",
+  sisterPrep2Go: "Prep2Go — jazykové kurzy",
+  sisterGaivota: "Gaivota — komiksy",
+  sisterRoleRadar: "Role Radar — přehledy práce pro seniory",
 };
 
 const PL: CivicFooterCopy = {
@@ -286,6 +313,9 @@ const PL: CivicFooterCopy = {
   legalPress: "Prasa i cytowania",
   cookieSettingsLabel: "Nie śledź / Ustawienia cookie",
   siteByLabel: "Strona autorstwa",
+  sisterPrep2Go: "Prep2Go — kursy językowe",
+  sisterGaivota: "Gaivota — komiksy",
+  sisterRoleRadar: "Role Radar — skróty ofert dla seniorów",
 };
 
 const DA: CivicFooterCopy = {
@@ -315,6 +345,9 @@ const DA: CivicFooterCopy = {
   legalPress: "Presse og citater",
   cookieSettingsLabel: "Spor ikke / Cookieindstillinger",
   siteByLabel: "Site af",
+  sisterPrep2Go: "Prep2Go — sprogkurser",
+  sisterGaivota: "Gaivota — tegneserier",
+  sisterRoleRadar: "Role Radar — joboversigter for seniorer",
 };
 
 const FI: CivicFooterCopy = {
@@ -344,6 +377,9 @@ const FI: CivicFooterCopy = {
   legalPress: "Lehdistö ja viittaukset",
   cookieSettingsLabel: "Älä seuraa / Evästeasetukset",
   siteByLabel: "Sivusto:",
+  sisterPrep2Go: "Prep2Go — kielikurssit",
+  sisterGaivota: "Gaivota — sarjakuvat",
+  sisterRoleRadar: "Role Radar — työtiivistelmät seniorille",
 };
 
 const NB: CivicFooterCopy = {
@@ -373,6 +409,9 @@ const NB: CivicFooterCopy = {
   legalPress: "Presse og sitater",
   cookieSettingsLabel: "Ikke spor / Informasjonskapsler",
   siteByLabel: "Nettsted av",
+  sisterPrep2Go: "Prep2Go — språkkurs",
+  sisterGaivota: "Gaivota — tegneserier",
+  sisterRoleRadar: "Role Radar — jobboppsummeringer for seniorer",
 };
 
 const SV: CivicFooterCopy = {
@@ -402,6 +441,9 @@ const SV: CivicFooterCopy = {
   legalPress: "Press och citat",
   cookieSettingsLabel: "Spåra inte / Cookieinställningar",
   siteByLabel: "Webbplats av",
+  sisterPrep2Go: "Prep2Go — språkkurser",
+  sisterGaivota: "Gaivota — serier",
+  sisterRoleRadar: "Role Radar — jobbsammanfattningar för seniorer",
 };
 
 const TABLE: Partial<Record<MockRunnerUiLocale, CivicFooterCopy>> = {

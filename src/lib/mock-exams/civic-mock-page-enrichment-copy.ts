@@ -137,14 +137,17 @@ const FR: CivicPageEnrichmentCopy = {
   relatedGuidesBrowseAll: "Tous les guides →",
   sampleSectionLead: (practiceLabel) =>
     `Ces exemples reprennent les thèmes du simulateur chronométré « ${practiceLabel} ». Les bonnes réponses et les explications se débloquent dans la session.`,
-  aboutExamSummary: (examName) => `À propos de l'examen ${examName}`,
+  aboutExamSummary: (examName) =>
+    examName === "examen civique"
+      ? "À propos de l'examen civique"
+      : `À propos de l'examen ${examName}`,
   aboutExamHint: "Cadre, public visé, préparation, faits officiels et sources",
   relatedExamsHeading: "Examens liés dans ce parcours",
   relatedExamsBrowseHub: "Tous les tests citoyenneté et naturalisation →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `Sur UniPrep2Go, ${practiceLabel} gratuite : ${freeCount} questions chronométrées (≈${freeMinutes} min), rapport par thème et aperçu des réponses — sans compte. ${examPassTail}`,
   examPassAnswerBlockTail: (q, min) =>
-    `Le simulateur complet compte ${q} questions en ${min} minutes avec l'${EXAM_PASS_PRODUCT_NAME} à ${EXAM_PASS_PRICE_USD} $ (à vie pour cet examen ; répétitions illimitées, cartes sur le site et deck Anki si inclus).`,
+    `Le simulateur complet compte ${q} questions en ${min} minutes avec l'${EXAM_PASS_PRODUCT_NAME} à ${EXAM_PASS_PRICE_USD} $ (à vie pour cet examen ; répétitions illimitées, cartes sur le site et paquet Anki si inclus).`,
   sampleSectionHeading: (label) => `Exemples de questions — ${label}`,
   sampleCardLabel: (i) => `Exemple ${i}`,
   verifyOfficialSiteLabel: "Vérifier sur le site officiel ↗",
@@ -545,7 +548,7 @@ const DA: CivicPageEnrichmentCopy = {
   relatedGuidesBrowseAll: "Alle guides →",
   sampleSectionLead: (practiceLabel) =>
     `Disse prøver spejler temaerne i den tidsstyrerede simulering « ${practiceLabel} ». Korrekte svar og forklaringer låses op i sessionen.`,
-  aboutExamSummary: (examName) => `Om ${examName}-prøven`,
+  aboutExamSummary: (examName) => `Om ${examName}`,
   aboutExamHint: "Hvad det er, hvem det er til, forberedelse, officielle fakta og kilder",
   relatedExamsHeading: "Relaterede prøver på denne rute",
   relatedExamsBrowseHub: "Alle øvelsestests til statsborgerskab og naturalisation →",
@@ -632,8 +635,8 @@ const NB: CivicPageEnrichmentCopy = {
   labelPlannedQuestions: "Planlagte spørsmål",
   labelComingSoon: "Kommer snart",
   labelPreview: "Forhåndsvisning",
-  questionsShortFree: (free, full) => `${free} gratis · ${full} full`,
-  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min full`,
+  questionsShortFree: (free, full) => `${free} gratis · ${full} i full prøve`,
+  timeShortFree: (freeMin, fullMin) => `${freeMin} min gratis · ${fullMin} min full prøve`,
   statusLivePrefix: "Live · ",
   freeAccessClause: (freeCount) =>
     `første ${freeCount} spørsmål gratis (fast rekkefølge), ubegrensede forsøk`,
@@ -647,7 +650,7 @@ const NB: CivicPageEnrichmentCopy = {
   relatedGuidesBrowseAll: "Alle guider →",
   sampleSectionLead: (practiceLabel) =>
     `Disse eksemplene speiler temaene i den tidsstyrte simuleringen « ${practiceLabel} ». Riktige svar og forklaringer låses opp i økten.`,
-  aboutExamSummary: (examName) => `Om ${examName}-prøven`,
+  aboutExamSummary: (examName) => `Om ${examName}`,
   aboutExamHint: "Hva det er, hvem det er for, forberedelse, offisielle fakta og kilder",
   relatedExamsHeading: "Relaterte prøver på denne ruten",
   relatedExamsBrowseHub: "Alle øvingstester for statsborgerskap og naturalisasjon →",

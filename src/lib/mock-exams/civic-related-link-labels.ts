@@ -1,4 +1,6 @@
 import { FR_EXAMEN_CIVIQUE_SEO } from "@/lib/fr-examen-civique-mock-surface";
+import { getAllMockExams } from "./configs";
+import { civicLocalizedAboutExamName } from "./civic-localized-about-exam-name";
 import { CIVIC_MOCK_RUNNER_UI_LOCALE_BY_SLUG, civicMockRunnerUiLocale } from "./civic-mock-ui-slugs";
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { civicRelatedExamLinkLabel } from "./civic-mock-landing-surface";
@@ -334,14 +336,55 @@ function deckSlugFromHref(href: string): string | null {
   return m?.[1] ?? null;
 }
 
-function localizeDeckAnchor(viewerLocale: MockRunnerUiLocale, anchor: string): string {
-  const match = /^(.+?)\s+Anki deck(\s+\(.+\))?$/i.exec(anchor.trim());
-  if (!match) return anchor;
-  const name = match[1].trim();
-  const paren = match[2] ?? "";
+let deckSlugToMockSlugCache: Map<string, string> | null = null;
+
+function mockSlugForDeckSlug(deckSlug: string): string | null {
+  if (!deckSlugToMockSlugCache) {
+    deckSlugToMockSlugCache = new Map();
+    for (const config of getAllMockExams()) {
+      if (config.linkedDeckSlug) {
+        deckSlugToMockSlugCache.set(config.linkedDeckSlug, config.slug);
+      }
+    }
+  }
+  return deckSlugToMockSlugCache.get(deckSlug) ?? null;
+}
+
+/** Localized exam/deck title for related links and about-block deck CTAs. */
+export function civicLocalizedDeckTitle(
+  viewerLocale: MockRunnerUiLocale,
+  deckSlug: string,
+  fallbackEnglishName: string,
+): string {
+  const mockSlug = mockSlugForDeckSlug(deckSlug);
+  if (!mockSlug) {
+    const parsed = /^(.+?)\s+Anki deck/i.exec(fallbackEnglishName.trim());
+    return parsed ? parsed[1].trim() : fallbackEnglishName;
+  }
+  const nativeAbout = civicLocalizedAboutExamName(mockSlug);
+  const nativeLocale = civicMockRunnerUiLocale(mockSlug);
+  if (nativeAbout && viewerLocale === nativeLocale) {
+    return nativeAbout;
+  }
+  const mockLabel = labelForMock(viewerLocale, mockSlug, fallbackEnglishName);
+  const dash = mockLabel.indexOf(" — ");
+  if (dash > 0) return mockLabel.slice(0, dash).trim();
+  if (nativeAbout) return nativeAbout;
+  const parsed = /^(.+?)\s+Anki deck/i.exec(fallbackEnglishName.trim());
+  return parsed ? parsed[1].trim() : fallbackEnglishName;
+}
+
+function localizeDeckAnchor(
+  viewerLocale: MockRunnerUiLocale,
+  deckSlug: string,
+  anchor: string,
+): string {
+  const parenMatch = /\s+(\([^)]+\))\s*$/i.exec(anchor.trim());
+  const paren = parenMatch?.[1] ?? "";
+  const name = civicLocalizedDeckTitle(viewerLocale, deckSlug, anchor.replace(/\s+\([^)]+\)\s*$/, ""));
   const suffix: Record<MockRunnerUiLocale, string> = {
     en: "Anki deck",
-    fr: "deck Anki",
+    fr: "paquet Anki",
     es: "mazo Anki",
     de: "Anki-Deck",
     nl: "Anki-deck",
@@ -354,7 +397,7 @@ function localizeDeckAnchor(viewerLocale: MockRunnerUiLocale, anchor: string): s
     nb: "Anki-kort",
     sv: "Anki-kortlek",
   };
-  return `${name} — ${suffix[viewerLocale]}${paren}`;
+  return `${name} — ${suffix[viewerLocale]}${paren ? ` ${paren}` : ""}`;
 }
 
 function labelForMock(viewerLocale: MockRunnerUiLocale, mockSlug: string, fallback: string): string {
@@ -383,6 +426,7 @@ export function civicRelatedLinkLabelForViewer(
   if (viewerLocale === "en") return fallbackAnchor;
   const mockSlug = mockSlugFromHref(href);
   if (mockSlug) return labelForMock(viewerLocale, mockSlug, fallbackAnchor);
-  if (deckSlugFromHref(href)) return localizeDeckAnchor(viewerLocale, fallbackAnchor);
+  const deckSlug = deckSlugFromHref(href);
+  if (deckSlug) return localizeDeckAnchor(viewerLocale, deckSlug, fallbackAnchor);
   return fallbackAnchor;
 }

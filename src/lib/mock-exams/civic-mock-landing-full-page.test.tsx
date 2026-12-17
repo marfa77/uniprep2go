@@ -19,6 +19,14 @@ import {
   civicMockPageUiLocale,
 } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import { civicLocalizedAboutExamName } from "@/lib/mock-exams/civic-localized-about-exam-name";
+import { getCivicAboutBlockLabels } from "@/lib/mock-exams/civic-mock-about-block-labels";
+import { buildCivicAboutSeoOverrides } from "@/lib/mock-exams/civic-mock-about-copy-overrides";
+import {
+  MockExamAboutVisibleSection,
+  MockExamHowToPrepareSection,
+  MockExamWhatIsSection,
+  MockExamWhoForSection,
+} from "@/components/mock-exams/mock-seo-sections";
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
 import { getMockResultCopy } from "@/lib/mock-exams/mock-result-copy";
 import { resolveMockExamCheckoutLinks } from "@/lib/payments-client-checkout";
@@ -52,7 +60,10 @@ const ENGLISH_LEAKS = [
   "Verify on the official site",
   "The full mock is",
   "U.S. Citizenship Readiness practice test",
-  " Anki deck",
+  "downloadable Anki deck",
+  "When this exam includes an Anki deck",
+  "Each live UniPrep2Go exam SKU",
+  "practice test gratuit",
   "Practice tests",
   "About & methodology",
   "Privacy Policy",
@@ -69,6 +80,30 @@ const ENGLISH_LEAKS = [
   "Swiss ordinary naturalisation",
   "certificate via exam or course",
   "Finnish citizenship knowledge test",
+  " · 60 full",
+  "60 full",
+  "Citizenship —",
+  "Belgium Wallonie Citoyenneté",
+  "Czech Citizenship",
+  "Poland Citizenship",
+  "Administered by:",
+  "Official format:",
+  "Official resources:",
+  "Who this exam is for",
+  "How to prepare",
+  "Built for:",
+  "Topics on this practice test:",
+  "timed multiple-choice questions",
+  "minute pacing target",
+  "with topic breakdown",
+  "Review the official",
+  "Prep2Go languages",
+  "Gaivota comics",
+  "senior job digests",
+  "deck Anki",
+  "des decks Anki",
+  "-prøven-prøven",
+  "prøven-prøven",
 ] as const;
 
 function renderFullCivicLandingHtml(slug: string): string {
@@ -96,6 +131,14 @@ function renderFullCivicLandingHtml(slug: string): string {
   const practiceLabel = explainer?.practiceTestLabel ?? config.shortTitle;
   const aboutName =
     civicLocalizedAboutExamName(slug) ?? config.shortTitle;
+  const aboutLabels = getCivicAboutBlockLabels(locale)!;
+  const aboutSeoOverrides = buildCivicAboutSeoOverrides(
+    slug,
+    locale,
+    config,
+    explainer,
+    aboutLabels,
+  );
   const answerBlock = enrichment.landingAnswerBlock(
     practiceLabel,
     25,
@@ -131,6 +174,27 @@ function renderFullCivicLandingHtml(slug: string): string {
         sampleCardLabel={enrichment.sampleCardLabel}
       />
       <p>{enrichment.aboutExamSummary(aboutName)}</p>
+      <MockExamWhatIsSection
+        aboutLabels={aboutLabels}
+        config={clientConfig}
+        seoOverrides={aboutSeoOverrides}
+      />
+      <MockExamWhoForSection
+        aboutLabels={aboutLabels}
+        config={clientConfig}
+        seoOverrides={aboutSeoOverrides}
+      />
+      <MockExamHowToPrepareSection
+        aboutLabels={aboutLabels}
+        config={clientConfig}
+        seoOverrides={aboutSeoOverrides}
+      />
+      <MockExamAboutVisibleSection
+        aboutLabels={aboutLabels}
+        chromeLocale={locale}
+        config={clientConfig}
+        seoOverrides={aboutSeoOverrides}
+      />
       <MockRelatedExamsSection config={clientConfig} enrichment={enrichment} />
       <SiteFooter chromeLocale={locale} />
     </div>,

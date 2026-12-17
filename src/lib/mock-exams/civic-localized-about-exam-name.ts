@@ -20,7 +20,7 @@ const ABOUT_EXAM_NAME_BY_SLUG: Readonly<Record<string, string>> = {
   "norway-statsborgerproven-readiness-check": "statsborgerprøven",
   "sweden-medborgarskapsprov-readiness-check": "medborgarskapsprov",
   "belgium-flanders-mo-readiness-check": "maatschappelijke oriëntatie in het inburgeringstraject (Vlaanderen)",
-  "naturalisation-francaise-readiness-check": "civique de naturalisation",
+  "naturalisation-francaise-readiness-check": "examen civique",
 };
 
 export function civicLocalizedAboutExamName(mockSlug: string): string | null {

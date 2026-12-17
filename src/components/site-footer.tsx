@@ -208,7 +208,7 @@ export function SiteFooter({
               rel="noopener"
               target="_blank"
             >
-              Prep2Go languages
+              {civicFooter?.sisterPrep2Go ?? "Prep2Go languages"}
             </a>
             <span aria-hidden>·</span>
             <a
@@ -217,7 +217,7 @@ export function SiteFooter({
               rel="noopener"
               target="_blank"
             >
-              Gaivota comics
+              {civicFooter?.sisterGaivota ?? "Gaivota comics"}
             </a>
             <span aria-hidden>·</span>
             <a
@@ -235,7 +235,7 @@ export function SiteFooter({
               rel="noopener"
               target="_blank"
             >
-              Role Radar — senior job digests
+              {civicFooter?.sisterRoleRadar ?? "Role Radar — senior job digests"}
             </a>
           </div>
         </nav>

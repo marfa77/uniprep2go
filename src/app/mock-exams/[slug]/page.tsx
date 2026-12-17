@@ -50,6 +50,8 @@ import {
 } from "@/lib/mock-exams/free-diagnostic";
 import { scrubExamPassBuyerSurface } from "@/lib/public-buy-surfaces";
 import { civicLocalizedAboutExamName } from "@/lib/mock-exams/civic-localized-about-exam-name";
+import { getCivicAboutBlockLabels } from "@/lib/mock-exams/civic-mock-about-block-labels";
+import { buildCivicAboutSeoOverrides } from "@/lib/mock-exams/civic-mock-about-copy-overrides";
 import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
 import { SiteHeader } from "@/components/site-header";
 import { getCatalogDeckBySlug } from "@/lib/decks";
@@ -276,6 +278,17 @@ export default async function MockExamPage({
   const civicExplainer =
     civicPageLocale && !isFrExamenCiviqueMockSlug(config.slug)
       ? getLocalizedCitizenshipExplainer(config.slug, civicPageLocale)
+      : null;
+  const civicAboutLabels = civicPageLocale ? getCivicAboutBlockLabels(civicPageLocale) : null;
+  const civicAboutSeoOverrides =
+    civicAboutLabels && civicPageLocale
+      ? buildCivicAboutSeoOverrides(
+          config.slug,
+          civicPageLocale,
+          config,
+          civicExplainer,
+          civicAboutLabels,
+        )
       : null;
   const civicGuideChrome = civicPageLocale ? getCivicGuideChrome(civicPageLocale) : null;
   const civicExamPassCheckoutCta = civicPageLocale
@@ -803,10 +816,22 @@ export default async function MockExamPage({
               enrichment={civicEnrichment ?? undefined}
               resources={official}
             />
-            <MockExamWhatIsSection config={clientConfig} />
-            <MockExamWhoForSection config={clientConfig} />
+            <MockExamWhatIsSection
+              aboutLabels={civicAboutLabels ?? undefined}
+              config={clientConfig}
+              seoOverrides={civicAboutSeoOverrides ?? undefined}
+            />
+            <MockExamWhoForSection
+              aboutLabels={civicAboutLabels ?? undefined}
+              config={clientConfig}
+              seoOverrides={civicAboutSeoOverrides ?? undefined}
+            />
             {editorialBundle?.howToPrepare ? null : (
-              <MockExamHowToPrepareSection config={clientConfig} />
+              <MockExamHowToPrepareSection
+                aboutLabels={civicAboutLabels ?? undefined}
+                config={clientConfig}
+                seoOverrides={civicAboutSeoOverrides ?? undefined}
+              />
             )}
             {editorialBundle ? (
               <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
@@ -814,15 +839,25 @@ export default async function MockExamPage({
             {practiceOptionsCompared ? (
               <PracticeOptionsComparedSection table={practiceOptionsCompared} />
             ) : null}
-            <MockExamAboutVisibleSection config={clientConfig} />
+            <MockExamAboutVisibleSection
+              aboutLabels={civicAboutLabels ?? undefined}
+              chromeLocale={civicPageLocale ?? undefined}
+              config={clientConfig}
+              seoOverrides={civicAboutSeoOverrides ?? undefined}
+            />
             {examFactsProfile ? (
               <section className="mt-10" id="mock-exam-facts">
                 <h2 className="text-2xl font-semibold tracking-tight">
-                  Official {examFactsProfile.exam_facts.exam_name} facts
+                  {civicAboutLabels
+                    ? civicAboutLabels.headingOfficialFacts(
+                        civicLocalizedAboutExamName(config.slug) ??
+                          examFactsProfile.exam_facts.exam_name,
+                      )
+                    : `Official ${examFactsProfile.exam_facts.exam_name} facts`}
                 </h2>
                 <p className="mt-2 text-sm leading-7 text-[#5f5749]">
-                  Structure and domain weights candidates verify against the certifying body before exam
-                  day.
+                  {civicAboutLabels?.leadOfficialFacts ??
+                    "Structure and domain weights candidates verify against the certifying body before exam day."}
                 </p>
                 <div className="mt-5">
                   <DeckExamFactsSection
