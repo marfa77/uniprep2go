@@ -39,6 +39,7 @@ type MockPassPaywallProps = {
   onRedeemed: (remaining: number) => void;
   onClose?: () => void;
   questionCount?: number;
+  bankSize?: number;
   freeQuestionCount?: number;
   bankCarouselHref?: string | null;
   bankTopicLine?: string | null;
@@ -66,6 +67,7 @@ export function MockPassPaywall({
   onRedeemed,
   onClose,
   questionCount,
+  bankSize,
   freeQuestionCount = FREE_DIAGNOSTIC_QUESTIONS,
   bankCarouselHref = null,
   bankTopicLine = null,
@@ -178,6 +180,7 @@ export function MockPassPaywall({
         )}
 
         <ExamPassWhatsInside
+          bankSize={bankSize}
           cardCount={deckCardCount}
           deckSlug={deckSlug}
           includesAnkiDeck={includesAnkiDeck}
