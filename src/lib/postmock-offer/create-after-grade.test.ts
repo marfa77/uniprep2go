@@ -30,10 +30,22 @@ const baseReport = (verdict: MockReport["verdict"], scorePercent: number): MockR
 
 describe("createPostmockOfferAfterGrade", () => {
   afterEach(() => {
+    vi.unstubAllEnvs();
     resetPostmockOfferMemoryForTests();
   });
 
+  it("keeps the regular Exam Pass price even with a configured legacy coupon", async () => {
+    vi.stubEnv("POSTMOCK_ISSUE_DISCOUNTS", undefined);
+    expect(await createPostmockOfferAfterGrade({
+      examSlug: "cfa-level-1-readiness-check",
+      attemptSeed: "plain",
+      visitorId: "vis_1",
+      report: baseReport("NO PASS", 60),
+    })).toBeNull();
+  });
+
   it("stores pass/fail owner copy on the offer record", async () => {
+    vi.stubEnv("POSTMOCK_ISSUE_DISCOUNTS", "1");
     const pass = await createPostmockOfferAfterGrade({
       examSlug: "cfa-level-1-readiness-check",
       attemptSeed: "seed_pass",
@@ -55,6 +67,7 @@ describe("createPostmockOfferAfterGrade", () => {
   });
 
   it("returns null when visitor id is missing", async () => {
+    vi.stubEnv("POSTMOCK_ISSUE_DISCOUNTS", "1");
     const out = await createPostmockOfferAfterGrade({
       examSlug: "cfa-level-1-readiness-check",
       attemptSeed: "seed",

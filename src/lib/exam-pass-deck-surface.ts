@@ -5,6 +5,7 @@ import type { CatalogAvailableDeck } from "@/lib/decks";
 import { formatDeckContentLabel } from "@/lib/decks";
 import type { PricedDeck } from "@/lib/checkout-pricing";
 import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
+import { examPassPdfSlug } from "@/lib/exam-pass-materials";
 import type { ExamSku } from "@/lib/exam-sku";
 import {
   EXAM_PASS_OFFER,
@@ -125,7 +126,11 @@ export function applyExamPassDeckBuyerCopy(deck: PricedDeck): PricedDeck {
   if (!deckHasExamPassSurface(deck.slug)) return deck;
 
   const checkout = examPassDeckCheckoutUrl(deck.slug);
-  const directAnswer = scrubStandaloneDeckProductFraming(deck.directAnswer, deck.slug);
+  const answer = scrubStandaloneDeckProductFraming(deck.directAnswer, deck.slug);
+  const includedPdf = examPassPdfSlug(deck.slug);
+  const directAnswer = includedPdf
+    ? `${answer} The Exam Pass includes both the Anki deck and the companion PDF in one ZIP download.`
+    : /\bExam Pass\b/i.test(answer) ? answer : `${answer} This file is included in the Exam Pass.`;
   const delivery = scrubStandaloneDeckProductFraming(deck.facts.delivery ?? "", deck.slug);
 
   return {

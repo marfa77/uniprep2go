@@ -7,6 +7,7 @@ import {
   type StripeCheckoutKind,
 } from "./config";
 import type { ExamSku } from "@/lib/exam-sku";
+import { examPassPdfSlug } from "@/lib/exam-pass-materials";
 import { formatDeckCardCountLabel } from "@/lib/deck-card-count";
 import {
   resolveExamSkuFromDeckSlug,
@@ -47,7 +48,9 @@ export function stripeExamPassLineItemDescription(deckSlug?: string, examSlug?: 
     "unlimited full-length timed mocks and readiness checks,",
     "on-site question-bank flip mode,",
   ];
-  if (sku?.hasDeck) {
+  if (sku?.deckSlug && examPassPdfSlug(sku.deckSlug)) {
+    parts.push("and a ZIP download with the Anki deck (.apkg) and companion PDF.");
+  } else if (sku?.hasDeck) {
     parts.push("downloadable Anki deck (.apkg) when included for this SKU.");
   } else {
     parts.push("mock and flip access (no separate deck file on this SKU).");
@@ -161,7 +164,7 @@ export function buildStripeCheckoutSessionParams(input: {
     ...(postmockCouponId
       ? // Stripe rejects allow_promotion_codes together with discounts (even false).
         { discounts: [{ coupon: postmockCouponId }] }
-      : { allow_promotion_codes: true }),
+      : { allow_promotion_codes: input.kind !== "exam_pass" }),
     customer_email: input.customerEmail,
     metadata,
     payment_intent_data: {

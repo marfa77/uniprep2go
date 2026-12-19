@@ -1,5 +1,6 @@
 import { isGscHiddenWeakMockSlug, isGscHiddenWeakVerticalHub } from "../gsc-hidden-skus";
 import { getMockClusterImage } from "./cluster-images";
+import { EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import { getAllMockExams } from "./configs";
 import {
   getFamilyLabel,
@@ -125,13 +126,13 @@ export const nicheGooglePageLeads: Partial<Record<(typeof nicheGooglePrioritySlu
   "california-real-estate-readiness-check":
     "This free California real estate salesperson readiness check focuses on DRE license law, contracts, property ownership, agency, and exam math for the endless CA cohort. Use it as a timed diagnostic before PSI — then repair weak topics with the linked Anki deck between study blocks.",
   "cfa-level-1-readiness-check":
-    "This CFA Level 1 practice test starts free: 25 questions, no signup, drawn from the 300-item bank on 2027 topic weights, with topic scores and full answer review. Exam Pass runs the 60-question / 90-minute timed session for pacing practice and unlimited retakes. The official Level I exam is 180 questions in two 135-minute sessions, three choices, and CFA Institute sets the minimum passing score after each sitting rather than publishing a fixed percentage. Close weak topics with the linked Anki deck (Exam Pass $25 (lifetime), 348 cards) and the formula PDF. Not CFA Institute material.",
+    `This CFA Level 1 practice test starts free: repeat the same 25 questions without signing up, with topic scores and a short answer preview. The $${EXAM_PASS_PRICE_USD} Exam Pass includes unlimited 60-question / 90-minute sessions, full explanations, 348 Anki cards and the formula PDF. The official Level I exam is 180 questions in two 135-minute sessions, three choices, and CFA Institute sets the minimum passing score after each sitting rather than publishing a fixed percentage. Not CFA Institute material.`,
   "cfa-level-2-readiness-check":
-    "This CFA Level 2 practice exam starts free: 25 vignette questions, no signup, then 60 vignette questions in 120 minutes across all 10 topics, with topic scores. The official Level II exam is 88 item-set questions in 22 vignettes across two 132-minute sessions (4 hours 24 minutes). CFA Institute sets the minimum passing score after each sitting and does not publish a fixed percentage. This page is the shorter diagnostic. Repair weak item sets with the linked Anki deck ($29, 495 cards). Not CFA Institute material.",
+    `This CFA Level 2 practice exam starts free: 25 vignette questions, no signup. The $${EXAM_PASS_PRICE_USD} Exam Pass includes unlimited 60-question sessions in 120 minutes across all 10 topics, full explanations, 495 Anki cards and the formula PDF. The official Level II exam is 88 item-set questions in 22 vignettes across two 132-minute sessions (4 hours 24 minutes). CFA Institute sets the minimum passing score after each sitting and does not publish a fixed percentage. This page is the shorter diagnostic. Not CFA Institute material.`,
   "frm-part-1-readiness-check":
     "This free FRM Part 1 readiness check targets foundations of risk, quant, markets and products, and valuation models so GARP candidates can see which Part 1 pillars still need daily Anki before booking the exam window.",
   "ptcb-pharmacy-technician-mock":
-    "This free PTCB pharmacy technician practice mock covers medications, federal requirements, patient safety, and order entry judgment. Need the January 2026 PTCE content outline in print? Use the linked blueprint study guide. Use the topic report to decide whether to buy the PTCB Anki deck or the 2026 study guide next — not a recycled generic quiz bank.",
+    `This PTCB pharmacy technician practice mock covers medications, federal requirements, patient safety, and order entry judgment. Start with 25 free questions. The $${EXAM_PASS_PRICE_USD} PTCB Exam Pass includes full mocks, the Anki deck and the printable 2026 PTCE blueprint study guide.`,
   "pharmacy-technician-excpt-readiness-check":
     "This free NHA ExCPT readiness check is built for pharmacy technician candidates on the ExCPT path who need timed practice before the official exam. Review weak domains, then drill the matching Anki rows instead of re-reading unpaid blog dumps.",
   "mrics-quantity-surveying-readiness-check":

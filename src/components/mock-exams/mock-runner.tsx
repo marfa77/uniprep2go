@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PublicMockQuestion } from "@/lib/mock-exams/public-question";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import {
@@ -44,6 +44,7 @@ type MockRunnerProps = {
   freeSession: boolean;
   questions: PublicMockQuestion[];
   mode?: MockSessionMode;
+  practiceTitle?: string;
   initialDraft?: FreeAttemptDraft;
   onDraftChange?: (draft: FreeAttemptDraft) => void;
   onComplete: (input: {
@@ -77,6 +78,22 @@ function learnOptionPrefix(
   return "";
 }
 
+const practiceShell =
+  "mx-auto flex min-h-[calc(100dvh-var(--cookie-banner-offset,0px))] w-full max-w-2xl flex-col border-t-4 border-navy bg-[#F8F5ED] font-sans text-ink antialiased";
+const practiceLink =
+  "py-1 text-sm font-semibold text-muted underline decoration-line underline-offset-4 hover:text-navy focus-visible:outline-navy";
+
+function practiceOptionClass(tone: ReturnType<typeof learnOptionFeedback>, selected: boolean) {
+  const color = tone !== "neutral"
+    ? learnOptionClass(tone, selected)
+    : selected
+      ? "border-navy bg-[#EDF1F6]"
+      : "border-line bg-white enabled:hover:border-navy";
+  return `flex min-h-[48px] w-full items-start gap-3 rounded-[4px] p-3 text-left text-[16px] leading-[1.35] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+    selected ? "border-2 font-semibold" : "border"
+  } ${color}`;
+}
+
 export function MockRunner({
   config,
   examSlug,
@@ -84,6 +101,7 @@ export function MockRunner({
   freeSession,
   questions,
   mode = "exam",
+  practiceTitle,
   initialDraft,
   onDraftChange,
   onComplete,
@@ -91,7 +109,9 @@ export function MockRunner({
   onRunnerPhaseChange,
 }: MockRunnerProps) {
   const isLearn = mode === "learn";
-  const runnerCopy = getMockRunnerCopy(mockRunnerUiLocale(examSlug));
+  const locale = mockRunnerUiLocale(examSlug);
+  const practice = Boolean(practiceTitle) && locale === "en";
+  const runnerCopy = getMockRunnerCopy(locale);
   const [currentIndex, setCurrentIndex] = useState(() => {
     const raw = initialDraft?.currentIndex;
     if (typeof raw !== "number" || !Number.isFinite(raw)) return 0;
@@ -101,6 +121,7 @@ export function MockRunner({
   const [revealedByQuestion, setRevealedByQuestion] = useState<Record<string, boolean>>({});
   const [revealByQuestion, setRevealByQuestion] = useState<Record<string, QuestionReveal>>({});
   const [revealBusy, setRevealBusy] = useState(false);
+  const [failedReveal, setFailedReveal] = useState<string | null>(null);
   const [reviewMode, setReviewMode] = useState(false);
   const [startedAt] = useState(
     () => initialDraft?.startedAt ?? new Date().toISOString(),
@@ -203,17 +224,11 @@ export function MockRunner({
     const questionId = currentQuestion.id;
     const hadAnswer = Boolean(answers[questionId]);
 
-    startTransition(() => {
-      setAnswers((previous) => ({
-        ...previous,
-        [questionId]: optionId,
-      }));
-      if (!hadAnswer) {
-        setAnsweredCount((count) => count + 1);
-      }
-    });
+    setAnswers((previous) => ({ ...previous, [questionId]: optionId }));
+    if (!hadAnswer) setAnsweredCount((count) => count + 1);
 
     if (isLearn) {
+      setFailedReveal(null);
       setRevealBusy(true);
       try {
         const res = await fetch(`/api/mock-exams/${examSlug}/session/reveal`, {
@@ -227,18 +242,14 @@ export function MockRunner({
           }),
         });
         const data = (await res.json().catch(() => ({}))) as QuestionReveal & { ok?: boolean };
-        if (res.ok && data.ok !== false && data.correctOptionId) {
-          setRevealByQuestion((previous) => ({
-            ...previous,
-            [currentQuestion.id]: {
-              correctOptionId: data.correctOptionId,
-              explanation: data.explanation,
-              distractorExplanation: data.distractorExplanation,
-              formula: data.formula,
-              isCorrect: data.isCorrect,
-            },
-          }));
+        if (!res.ok || data.ok === false || !data.correctOptionId) {
+          setFailedReveal(questionId);
+          return;
         }
+        setRevealByQuestion(previous => ({ ...previous, [questionId]: data }));
+      } catch {
+        setFailedReveal(questionId);
+        return;
       } finally {
         setRevealBusy(false);
       }
@@ -288,14 +299,16 @@ export function MockRunner({
     setReviewMode(true);
   }
 
-  function goNextOrFinish() {
-    if (currentIndex >= questions.length - 1) {
-      submitExam();
-      return;
-    }
+  function goPrevious() {
+    setCurrentIndex((value) => Math.max(0, value - 1));
+  }
+
+  function goNext() {
     setCurrentIndex((value) => Math.min(questions.length - 1, value + 1));
   }
 
+  const isLast = currentIndex >= questions.length - 1;
+  const learnPrimary = isLast ? () => submitExam() : goNext;
   const { promoteSeeResults: seeResultsPrimary } = mockExamToolbarCtaState({
     currentIndex,
     questionCount: questions.length,
@@ -304,13 +317,15 @@ export function MockRunner({
 
   if (reviewMode && !isLearn) {
     return (
-      <div ref={sessionAnchorRef} className="flex min-h-full flex-col">
+      <div ref={sessionAnchorRef} className={practice ? practiceShell : "flex min-h-full flex-col"}>
         <div className="flex-1 px-3 py-4 sm:px-6 sm:py-8">
           <div className="rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-4 sm:rounded-3xl sm:p-8">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
               {runnerCopy.reviewEyebrow}
             </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight">{runnerCopy.reviewTitle}</h2>
+            <h2 className={`mt-2 text-2xl font-semibold tracking-tight ${practice ? "font-sans! font-semibold!" : ""}`}>
+              {runnerCopy.reviewTitle}
+            </h2>
             <p className="mt-3 text-sm leading-7 text-[#4f493e]">
               {runnerCopy.reviewLead(runnerCopy.seeMyResults)}
             </p>
@@ -388,24 +403,17 @@ export function MockRunner({
     isLearn && currentRevealed && reveal?.correctOptionId
       ? currentQuestion.options.find((option) => option.id === reveal.correctOptionId)
       : null;
+  const remaining = Math.max(0, durationSeconds - elapsedSeconds);
+  const reviewPrimary = !isLearn && seeResultsPrimary;
 
-  return (
-    <div ref={sessionAnchorRef} className="flex min-h-full flex-col scroll-mt-0">
-      <MockSessionChrome
-        answeredCount={answeredCount}
-        copy={runnerCopy}
-        durationSeconds={durationSeconds}
-        elapsedSeconds={elapsedSeconds}
-        mode={mode}
-        questionCount={questions.length}
-        questionIndex={currentIndex}
-        shortTitle={config.shortTitle}
-        topicLabel={topicLabel}
-      />
-
-      <div className="flex-1 px-3 py-2 sm:px-6 sm:py-6">
-      <div className="rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-3 sm:rounded-3xl sm:p-8">
-        <div className="text-[1.0625rem] font-semibold leading-[1.4] text-[#18140f] sm:text-xl sm:leading-8">
+  const question = (
+      <div className={practice ? "[overflow-wrap:anywhere]" : "rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-3 sm:rounded-3xl sm:p-8"}>
+        {practice ? (
+          <p className="mb-2 text-[12px] font-semibold tracking-wide text-muted">
+            {topicLabel === "Ethical and Professional Standards" ? "Ethics" : topicLabel} · {isLearn ? runnerCopy.learnBadge : runnerCopy.examBadge} mode
+          </p>
+        ) : null}
+        <div className={practice ? "text-[17px] font-semibold leading-[1.35]" : "text-[1.0625rem] font-semibold leading-[1.4] text-[#18140f] sm:text-xl sm:leading-8"}>
           <QuestionContent text={currentQuestion.prompt} />
         </div>
         {formulaBelongsOnFront(currentQuestion) ? (
@@ -415,7 +423,7 @@ export function MockRunner({
         ) : null}
         <div
           aria-label={runnerCopy.answerChoicesLabel}
-          className="mt-3 space-y-2 sm:mt-6 sm:space-y-3"
+          className={practice ? "mt-4 flex flex-col gap-2" : "mt-3 space-y-2 sm:mt-6 sm:space-y-3"}
           role="radiogroup"
         >
           {currentQuestion.options.map((option) => {
@@ -435,7 +443,7 @@ export function MockRunner({
               <button
                 key={option.id}
                 aria-checked={selected}
-                className={`flex min-h-[48px] w-full touch-manipulation items-center rounded-xl border px-3 py-3 text-left text-[0.9375rem] leading-[1.35] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] active:scale-[0.99] active:bg-[#f7f3ea] sm:min-h-12 sm:rounded-2xl sm:px-4 sm:py-4 sm:text-sm sm:leading-7 ${
+                className={practice ? practiceOptionClass(tone, selected) : `flex min-h-[48px] w-full touch-manipulation items-center rounded-xl border px-3 py-3 text-left text-[0.9375rem] leading-[1.35] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] active:scale-[0.99] active:bg-[#f7f3ea] sm:min-h-12 sm:rounded-2xl sm:px-4 sm:py-4 sm:text-sm sm:leading-7 ${
                   isLearn
                     ? learnOptionClass(tone, selected)
                     : selected
@@ -448,7 +456,11 @@ export function MockRunner({
                 style={{ touchAction: "manipulation" }}
                 type="button"
               >
-                <span className="pointer-events-none mr-2 inline-flex h-6 w-6 shrink-0 sm:mr-3 sm:h-7 sm:w-7 items-center justify-center border border-current/30 text-xs font-semibold uppercase">
+                <span className={practice
+                  ? `pointer-events-none mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-[4px] border text-[13px] font-semibold uppercase ${
+                      selected ? "border-navy bg-navy text-white" : "border-line bg-[#F8F5ED] text-ink"
+                    }`
+                  : "pointer-events-none mr-2 inline-flex h-6 w-6 shrink-0 sm:mr-3 sm:h-7 sm:w-7 items-center justify-center border border-current/30 text-xs font-semibold uppercase"}>
                   {option.id}
                 </span>
                 <span className="pointer-events-none min-w-0 flex-1">
@@ -460,6 +472,9 @@ export function MockRunner({
           })}
         </div>
 
+        {failedReveal === currentQuestion.id && practice ? (
+          <p role="alert" className="mt-3 text-sm text-[#7a2e2e]">Could not check your answer. Select it again to retry.</p>
+        ) : null}
         {isLearn && currentRevealed ? (
           <div
             aria-live="polite"
@@ -483,12 +498,14 @@ export function MockRunner({
             {reveal?.formula && !formulaBelongsOnFront(currentQuestion) ? (
               <FormulaBlock text={reveal.formula} />
             ) : null}
-            <div>
-              <p className="font-medium text-[#18140f]">{runnerCopy.whyCorrect}</p>
-              <p className="mt-1.5 text-[#4f493e]">
-                <MathContent text={reveal?.explanation ?? ""} />
-              </p>
-            </div>
+            {reveal?.explanation && (
+              <div>
+                <p className="font-medium text-[#18140f]">{runnerCopy.whyCorrect}</p>
+                <p className="mt-1.5 text-[#4f493e]">
+                  <MathContent text={reveal.explanation} />
+                </p>
+              </div>
+            )}
             {distractorExplanation ? (
               <div>
                 <p className="font-medium text-[#18140f]">{runnerCopy.whyWrong}</p>
@@ -500,26 +517,108 @@ export function MockRunner({
           </div>
         ) : null}
       </div>
+  );
+
+  if (practice) {
+    return (
+      <div ref={sessionAnchorRef} className={practiceShell}>
+        <header className="sticky top-0 z-10 bg-[#F8F5ED] pt-[env(safe-area-inset-top)]">
+          <div className="flex h-11 items-center justify-between gap-3 px-4">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <button
+                aria-label="Close exam"
+                className="-ml-1.5 flex size-8 shrink-0 items-center justify-center transition-colors hover:text-navy focus-visible:outline-navy"
+                onClick={onExit}
+                type="button"
+              >
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.7">
+                  <path d="M5 5l10 10M15 5L5 15" />
+                </svg>
+              </button>
+              <span className="truncate text-[15px] font-semibold tracking-tight">{practiceTitle}</span>
+            </div>
+            <div className="flex shrink-0 items-center gap-3 text-[13px] tabular-nums">
+              <span className="font-semibold text-muted">{currentIndex + 1} / {questions.length}</span>
+              {isLearn ? (
+                <span className="font-medium">{answeredCount} answered</span>
+              ) : (
+                <span
+                  className={`font-mono font-medium ${remaining <= durationSeconds * 0.1 ? "text-[#7a2e2e]" : ""}`}
+                  title={runnerCopy.timeRemainingTitle}
+                >
+                  {formatMockClock(remaining)}
+                </span>
+              )}
+            </div>
+          </div>
+          <div
+            aria-label={runnerCopy.questionPosition(currentIndex + 1, questions.length)}
+            aria-valuemax={questions.length}
+            aria-valuemin={0}
+            aria-valuenow={currentIndex + 1}
+            className="h-[2px] bg-line"
+            role="progressbar"
+          >
+            <div className="h-full bg-navy" style={{ width: `${((currentIndex + 1) / questions.length) * 100}%` }} />
+          </div>
+        </header>
+        <div className="flex-1 px-4 pt-3.5 pb-4">
+          {question}
+          {currentIndex > 0 || !isLearn ? (
+            <div className="mt-3.5 flex justify-center gap-5">
+              {currentIndex > 0 ? (
+                <button className={practiceLink} onClick={goPrevious} type="button">{runnerCopy.previous}</button>
+              ) : null}
+              {!isLearn && !reviewPrimary ? (
+                <button className={practiceLink} onClick={openReview} type="button">Review &amp; finish</button>
+              ) : null}
+              {reviewPrimary && !isLast ? (
+                <button className={practiceLink} onClick={goNext} type="button">Next question →</button>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+        <div className="sticky bottom-0 z-10 border-t border-line bg-[#F8F5ED] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <button
+            className="flex h-11 w-full items-center justify-center rounded-[6px] bg-navy text-[16px] font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:opacity-90 disabled:opacity-40"
+            disabled={isLearn && !currentRevealed}
+            onClick={isLearn ? learnPrimary : reviewPrimary ? openReview : goNext}
+            type="button"
+          >
+            {reviewPrimary ? "Review & finish" : isLearn && isLast ? runnerCopy.seeReport : "Next question →"}
+          </button>
+        </div>
       </div>
+    );
+  }
+
+  return (
+    <div ref={sessionAnchorRef} className="flex min-h-full flex-col scroll-mt-0">
+      <MockSessionChrome
+        answeredCount={answeredCount}
+        copy={runnerCopy}
+        durationSeconds={durationSeconds}
+        elapsedSeconds={elapsedSeconds}
+        mode={mode}
+        questionCount={questions.length}
+        questionIndex={currentIndex}
+        shortTitle={config.shortTitle}
+        topicLabel={topicLabel}
+      />
+      <div className="flex-1 px-3 py-2 sm:px-6 sm:py-6">{question}</div>
 
       <MockStickyToolbar
         copy={runnerCopy}
-        examNextDisabled={currentIndex >= questions.length - 1}
+        examNextDisabled={isLast}
         examSeeResultsPrimary={seeResultsPrimary}
         learnPrimaryDisabled={isLearn ? !currentRevealed : false}
-        learnPrimaryLabel={
-          isLearn
-            ? currentIndex >= questions.length - 1
-              ? runnerCopy.seeReport
-              : runnerCopy.next
-            : runnerCopy.next
-        }
+        learnPrimaryLabel={isLearn && isLast ? runnerCopy.seeReport : runnerCopy.next}
         mode={mode}
-        onExamNext={() => setCurrentIndex((value) => Math.min(questions.length - 1, value + 1))}
+        onExamNext={goNext}
         onExamSeeResults={isLearn ? undefined : openReview}
         onExit={onExit}
-        onLearnPrimary={goNextOrFinish}
-        onPrevious={() => setCurrentIndex((value) => Math.max(0, value - 1))}
+        onLearnPrimary={learnPrimary}
+        onPrevious={goPrevious}
         previousDisabled={currentIndex === 0}
       />
     </div>

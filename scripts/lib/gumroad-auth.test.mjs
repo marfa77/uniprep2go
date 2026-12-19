@@ -1,29 +1,37 @@
-import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { writeFileSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { ensureGumroadAccessToken, resolveGumroadAccessToken } from "./gumroad-auth.mjs";
 
-const hasGumroadAuth = (() => {
-  try {
-    return resolveGumroadAccessToken().token.length > 10;
-  } catch {
-    return false;
-  }
-})();
+// Never read a developer's CLI credentials or write into the real checkout.
+vi.mock("node:fs", () => ({
+  existsSync: () => false,
+  readFileSync: vi.fn(),
+  writeFileSync: vi.fn(),
+}));
+vi.mock("node:child_process", () => ({ execSync: vi.fn(() => "test-only-cli-value\n") }));
 
-describe.skipIf(!hasGumroadAuth)("gumroad auth resolution", () => {
-  it("resolves a non-empty token from env, .env.local, or gumroad CLI", () => {
-    const { token, source } = resolveGumroadAccessToken();
-    expect(token.length).toBeGreaterThan(10);
-    expect(["env", "env.local", "env.file", "cli-config", "cli-command"]).toContain(source);
+describe("gumroad auth resolution", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.clearAllMocks();
+  });
+
+  it("prefers an existing environment value without calling the CLI or persisting it", () => {
+    vi.stubEnv("GUMROAD_ACCESS_TOKEN", "test-only-env-value");
+    expect(resolveGumroadAccessToken()).toEqual({ token: "test-only-env-value", source: "env" });
+    ensureGumroadAccessToken({ persist: true });
+    expect(execSync).not.toHaveBeenCalled();
+    expect(writeFileSync).not.toHaveBeenCalled();
   });
 
   it("persists CLI tokens into .env.local when missing", () => {
-    const { token } = ensureGumroadAccessToken({ persist: true });
-    expect(token.length).toBeGreaterThan(10);
-
-    const envLocal = join(process.cwd(), ".env.local");
-    expect(existsSync(envLocal)).toBe(true);
-    expect(readFileSync(envLocal, "utf8")).toMatch(/^GUMROAD_ACCESS_TOKEN=.+/m);
+    vi.stubEnv("GUMROAD_ACCESS_TOKEN", undefined);
+    expect(ensureGumroadAccessToken({ persist: true }).source).toBe("cli-command");
+    expect(writeFileSync).toHaveBeenCalledWith(
+      expect.stringMatching(/\.env\.local$/),
+      "GUMROAD_ACCESS_TOKEN=test-only-cli-value\n",
+      { encoding: "utf8", mode: 0o600 },
+    );
   });
 });

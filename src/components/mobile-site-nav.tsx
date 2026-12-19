@@ -25,11 +25,13 @@ export function MobileSiteNav({
   authLabel = "Sign in",
   menuLabel = "Menu",
   chromeLocale,
+  compact = false,
   defaultOpen = false,
 }: {
   authHref?: string;
   authLabel?: string;
   menuLabel?: string;
+  compact?: boolean;
   chromeLocale?: MockRunnerUiLocale | null;
   /** Test / Storybook: render the panel open on first paint. */
   defaultOpen?: boolean;
@@ -103,7 +105,7 @@ export function MobileSiteNav({
   }, [open]);
 
   return (
-    <div className="relative sm:hidden">
+    <div className={compact ? "relative" : "relative sm:hidden"}>
       <button
         ref={buttonRef}
         aria-controls={menuId}
@@ -114,7 +116,9 @@ export function MobileSiteNav({
             : (nav?.openMenuAriaLabel ?? "Open menu")
         }
         className={cx(
-          "inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border border-[#18140f]/15 px-3 text-sm font-semibold text-[#18140f] transition hover:border-[#18140f]/30",
+          compact
+            ? "-my-2 flex min-h-11 min-w-11 items-center justify-end text-sm font-medium text-muted hover:text-navy"
+            : "inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border border-[#18140f]/15 px-3 text-sm font-semibold text-[#18140f] transition hover:border-[#18140f]/30",
           btnFocus,
         )}
         onClick={() => setOpen((value) => !value)}

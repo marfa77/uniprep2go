@@ -62,6 +62,25 @@ describe("LLM documents", () => {
     expect(facts.sample_cards).toHaveLength(3);
   });
 
+  it.each([
+    ["cfa-level-1-anki-deck", "cfa-level-1-formula-reference-2026"],
+    ["cfa-level-2-anki-deck", "cfa-level-2-formula-reference-2026"],
+    ["ptcb-pharmacy-technician-anki-deck", "ptcb-study-guide-2026"],
+  ])("lists the PDF included in the %s Exam Pass", (slug, pdf) => {
+    const deck = pricedDeck(slug, 25);
+    expect(buildDeckFacts(deck).exam_pass).toMatchObject({
+      price_usd: 25,
+      included_pdf_slug: pdf,
+    });
+    expect(buildDeckMarkdown(deck)).toContain(`included PDF: ${pdf}`);
+  });
+
+  it("does not attach a CFA PDF to the FRM pass", () => {
+    const facts = buildDeckFacts(pricedDeck("frm-part-1-anki-deck", 25));
+    expect(facts.exam_pass).toMatchObject({ price_usd: 25 });
+    expect(facts.exam_pass).not.toHaveProperty("included_pdf_slug");
+  });
+
   it("exposes the ServSafe Manager deck as a full catalog product", () => {
     const deck = pricedDeck("servsafe-manager-anki-deck", 11);
     const facts = buildDeckFacts(deck);
@@ -172,8 +191,7 @@ describe("LLM documents", () => {
       slug: "ptcb-pharmacy-technician-mock",
       question_count: 90,
     });
-    expect(facts.direct_answer).toMatch(/Pass Pack|Exam Pass|sold separately|separate 300-card/i);
-    expect(facts.direct_answer).not.toMatch(/and a matching 300-card Anki deck\./);
+    expect(facts.direct_answer).toContain("80-question practice exam");
     expect(markdown).toContain("PTCB Outline 2026 Study Guide");
     expect(markdown).toContain("80-question practice exam");
     expect(facts.serp_answer).toContain("30 pages + 80 practice questions");
@@ -334,7 +352,13 @@ describe("LLM documents", () => {
       /Stripe on uniprep2go\.study|secure card payment on uniprep2go\.study/,
     );
     expect(llms).not.toMatch(/Mock Pass|Bank Pass keys still work/i);
-    expect(llms).toContain("$25 Exam Pass");
+    expect(llms).toContain("one-time payment per exam");
+    expect(llms).toContain("same first 25 questions");
+    expect(llms).toContain("unlimited retakes");
+    expect(llms).toContain("short answer preview");
+    expect(llms).not.toMatch(/first mock is free|one attempt per live exam|more attempts for that exam|never paywalled/i);
+    expect(llms).not.toMatch(/pass packs?|standalone PDF|CFA L2 Anki standalone|PDF study guide sold separately/i);
+    expect(llms).not.toMatch(/\/decks\/(?:cfa-level-[12]-formula-reference-2026|ptcb-study-guide-2026|cfa-level-1-pass-pack|ptcb-2026-pass-pack)/);
     expect(llms).toContain("/mock-exams/life-in-the-uk-readiness-check");
     expect(llms).toContain("SHIP Medicare counseling practice test free");
     expect(llms).toContain("/mock-exams/medicare-counseling-readiness-check");
@@ -370,8 +394,7 @@ describe("LLM documents", () => {
     expect(llms).toContain("LLM/GEO");
     expect(llms).toContain("$100");
     expect(llms).toContain("retail price agreed with you");
-    // Soft size guard — SAT/GMAT (2026-10-04) nudged past 90k; 2026-11-13 CFA free-test
-    // + FRM compare + $9.99 vs $29 disambiguation nudged past 95k.
+    // Soft size guard for the curated index.
     expect(llms.length).toBeLessThan(100000);
   });
 
@@ -391,6 +414,9 @@ describe("LLM documents", () => {
     expect(bundle).toContain("## Site FAQs");
     expect(bundle).toContain("Checkout provider:");
     expect(bundle).toContain("Snippet signals:");
+    expect(bundle).toContain("same first 25 questions free with unlimited retakes");
+    expect(bundle).toContain("short answer preview");
+    expect(bundle).toContain("included PDF: ptcb-study-guide-2026");
     expect(bundle).toContain("What is an Anki deck:");
     expect(bundle).toContain("SERP answer:");
     expect(bundle).toContain("Linked readiness check:");

@@ -2028,7 +2028,7 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
       : [
           {
             question: `How many free attempts do I get on this ${profile.practiceTestLabel}?`,
-            answer: `One. ${mockAccessRuleFor(config)} Every attempt ends with the full topic report and answer review — the report itself is never paywalled.`,
+            answer: `Unlimited retakes of the same first ${resolveFreeQuestionCount(config)} questions, with topic scores and a short answer preview. ${mockAccessRuleFor(config)} Full explanations are included with Exam Pass.`,
           },
         ]),
     {

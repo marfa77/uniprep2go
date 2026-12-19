@@ -44,6 +44,9 @@ export async function createPostmockOfferAfterGrade(input: {
   visitorId: string | null | undefined;
   report: MockReport;
 }): Promise<PostmockOfferClientPayload | null> {
+  // A configured coupon must still work for outstanding 24-hour offers.
+  // Issuing new discounts is independent from honoring those links.
+  if (process.env.POSTMOCK_ISSUE_DISCOUNTS !== "1") return null;
   if (!isMockPaywallEnabled() || !isPostmockOfferConfigured()) return null;
 
   const visitorId = input.visitorId?.trim();

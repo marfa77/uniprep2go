@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { AccountLogoutButton } from "@/components/buyer/account-logout-button";
 import { getBuyerSession } from "@/lib/buyer/get-buyer-session";
 import { stripePurchaseLabel } from "@/lib/buyer/purchase-label";
+import { examPassPdfSlug } from "@/lib/exam-pass-materials";
 import { listStripePurchasesByEmail } from "@/lib/buyer/purchases-by-email";
 import { backfillStripePurchasesForEmail } from "@/lib/buyer/stripe-email-backfill";
 import { issueTelegramStudyStartLink } from "@/lib/study/issue-telegram-study-link";
@@ -93,7 +94,7 @@ export default async function AccountPage() {
                         className={btnSecondary}
                         href={`/api/account/deck-download?session_id=${encodeURIComponent(record.sessionId)}`}
                       >
-                        Download Anki deck
+                        {examPassPdfSlug(record.deckSlug) ? "Download Anki + PDF (ZIP)" : "Download Anki deck"}
                       </a>
                     ) : null}
                     {telegramUrl ? (

@@ -101,10 +101,6 @@ function isGumroadFailureCached(slug: string) {
   return true;
 }
 
-function rememberGumroadFailure(slug: string) {
-  getGumroadFailureCache().set(slug, Date.now());
-}
-
 /** Fallback when Gumroad HTML scrape fails but the product is in our building catalog. */
 export function getBuildingGumroadFallbackPriceRecord(slug: string): SyncedPriceRecord | null {
   if (!isBuildingAnkiDeckSlug(slug)) {
@@ -382,8 +378,9 @@ function fillDeckCopyPrices<T extends CatalogAvailableDeck>(
   priceLabel: string,
   directAnswerLabel = priceLabel,
 ): T {
+  const catalogPrices = isCatalogKeyEnabled() && !resolveExamSkuFromDeckSlug(deck.slug);
   const fill = (text: string, label: string) =>
-    isCatalogKeyEnabled() ? withCatalogProductPrices(text, deck.slug) : fillProductPriceMentions(text, label);
+    catalogPrices ? withCatalogProductPrices(text, deck.slug) : fillProductPriceMentions(text, label);
   const faqs = deck.faqs?.map((faq) => ({
     ...faq,
     question: fill(faq.question, priceLabel),
@@ -546,17 +543,6 @@ function applyPublicBuyCopy(deck: PricedDeck): PricedDeck {
   return deepScrubBuyerPayload(scrubbed);
 }
 
-function applyExamPassStripePrice(deck: PricedDeck): PricedDeck {
-  if (deck.status !== "available") return deck;
-  if (deck.checkoutProvider === "App Store" || deck.checkoutProvider === "Lemon Squeezy") return deck;
-  if (!resolveExamSkuFromDeckSlug(deck.slug)) return deck;
-  return {
-    ...deck,
-    price: { amount: PUBLIC_EXAM_PASS_PRICE_USD, currency: "USD" },
-    pricePending: false,
-  };
-}
-
 function withStripeCheckoutIfEnabled(deck: PricedDeck): PricedDeck {
   if (deck.status !== "available") {
     return applyPublicBuyCopy(deck);
@@ -572,10 +558,22 @@ function withStripeCheckoutIfEnabled(deck: PricedDeck): PricedDeck {
           checkoutUrl: resolveDeckCheckoutUrl(deck.slug, deck.checkoutUrl, `/decks/${deck.slug}`),
           checkoutProvider: "Stripe" as CheckoutProvider,
         };
-  return applyExamPassDeckBuyerCopy(applyExamPassStripePrice(applyPublicBuyCopy(withUrl)));
+  return applyExamPassDeckBuyerCopy(applyPublicBuyCopy(withUrl));
 }
 
 export function resolveDeckPriceForRender(deck: CatalogAvailableDeck): PricedDeck {
+  // Set the actual offer before expanding {PRICE} in descriptions and FAQs.
+  // Overwriting only price.amount later leaves the legacy file price in the copy.
+  const stripeFile = deck.status === "available" &&
+    deck.checkoutProvider !== "App Store" && deck.checkoutProvider !== "Lemon Squeezy";
+  if (stripeFile && (resolveExamSkuFromDeckSlug(deck.slug) || isStripePayments())) {
+    const label = formatCheckoutPrice(PUBLIC_EXAM_PASS_PRICE_USD);
+    return withStripeCheckoutIfEnabled({
+      ...fillDeckCopyPrices(deck, label, `${label} USD`),
+      price: { amount: PUBLIC_EXAM_PASS_PRICE_USD, currency: "USD" },
+      pricePending: false,
+    });
+  }
   if (isCatalogKeyEnabled()) {
     const offered = offerCatalogKey(deck);
     if (offered) {
@@ -599,7 +597,11 @@ export function resolveDeckPriceForRender(deck: CatalogAvailableDeck): PricedDec
 
   const catalogFallback = getCatalogListPriceRecord(deck);
   if (catalogFallback) {
-    return withStripeCheckoutIfEnabled(applyPriceRecordToDeck(deck, catalogFallback));
+    // Offline exports also emit Stripe URLs for standalone storefront files.
+    const record = stripeFile && storefrontAvailableDecks.some((item) => item.slug === deck.slug)
+      ? { ...catalogFallback, amount: PUBLIC_EXAM_PASS_PRICE_USD }
+      : catalogFallback;
+    return withStripeCheckoutIfEnabled(applyPriceRecordToDeck(deck, record));
   }
 
   if (isGumroadFailureCached(deck.slug)) {

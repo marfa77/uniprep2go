@@ -84,7 +84,7 @@ export function MockResultUpsell({
   const resultCopy = getMockResultCopy(uiLocale);
   const postmockOfferLive = isActivePostmockOffer(activePostmockOffer);
 
-  function MockCta({ className }: { className: string }) {
+  function renderMockCta(className: string) {
     if (postmockOfferLive && activePostmockOffer) {
       return (
         <PostmockResultsExamPassCheckoutButton
@@ -108,7 +108,6 @@ export function MockResultUpsell({
           destinationUrl: mockPassCheckoutUrl,
         });
         trackClarityMockCheckoutClickFromSource(source);
-        onMockCta();
       };
       if (isInternalStripeCheckoutHref(mockPassCheckoutUrl)) {
         return (
@@ -159,7 +158,7 @@ export function MockResultUpsell({
       </p>
 
       <div className="mt-6 space-y-4">
-        <MockCta className={primaryBtn} />
+        {renderMockCta(primaryBtn)}
         <ExamPassWhatsInside
           bankSize={questionBankSize}
           cardCount={deckCardCount}

@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { isStripePayments } from "@/lib/payments-provider";
 import { applyStripeApiRobotsHeaders, stripeApiJson } from "@/lib/stripe/api-robots";
 import { resolveRequestOrigin } from "@/lib/stripe/checkout-origin";
-import { isStripeConfigured, type StripeCheckoutKind } from "@/lib/stripe/config";
+import { isStripeConfigured } from "@/lib/stripe/config";
+import { storefrontDeckSlug } from "@/lib/exam-pass-materials";
 import { pickAttributionPayload } from "@/lib/attribution-fields";
 import { createStripeCheckoutSession } from "@/lib/stripe/create-checkout";
 import { parseCheckoutKind } from "@/lib/stripe/fulfillment";
@@ -63,16 +64,25 @@ export async function POST(request: Request) {
     utmContent?: unknown;
     gclid?: unknown;
   };
-  const kind = parseCheckoutKind(body.kind);
+  let kind = parseCheckoutKind(body.kind);
   if (!kind) return badRequest("Missing or invalid checkout kind.");
 
-  const deckSlug = typeof body.deckSlug === "string" ? body.deckSlug.trim() : undefined;
-  const examSlug = typeof body.examSlug === "string" ? body.examSlug.trim() : undefined;
+  let deckSlug = typeof body.deckSlug === "string" ? body.deckSlug.trim() : undefined;
+  let examSlug = typeof body.examSlug === "string" ? body.examSlug.trim() : undefined;
   const returnPath = typeof body.returnPath === "string" ? body.returnPath.trim() : undefined;
   const customerEmail = typeof body.email === "string" ? body.email.trim() : undefined;
 
   if ((kind === "deck" || kind === "catalog_key") && !deckSlug) {
     return badRequest("deckSlug is required for deck checkout.");
+  }
+  // Older links can still request a single file. Charge for the full pass
+  // whenever that file now belongs to a live exam, not a second product.
+  if (deckSlug && (kind === "deck" || kind === "exam_pass")) {
+    const canonical = storefrontDeckSlug(deckSlug);
+    if (canonical !== deckSlug || (kind === "deck" && resolveExamSkuFromDeckSlug(canonical))) {
+      kind = "exam_pass";
+      deckSlug = canonical;
+    }
   }
   if (kind === "exam_pass" && !examSlug && !deckSlug) {
     return badRequest(
@@ -81,15 +91,20 @@ export async function POST(request: Request) {
     );
   }
   if (kind === "exam_pass") {
-    const sku =
-      (examSlug ? resolveExamSkuFromExamSlug(examSlug) : null) ??
-      (deckSlug ? resolveExamSkuFromDeckSlug(deckSlug) : null);
+    const sku = examSlug
+      ? resolveExamSkuFromExamSlug(examSlug)
+      : resolveExamSkuFromDeckSlug(deckSlug!);
     if (!sku) {
       return badRequest(
         "This exam is not available for Exam Pass checkout.",
         "exam_pass_unknown_sku",
       );
     }
+    if (deckSlug && sku.deckSlug && deckSlug !== sku.deckSlug) {
+      return badRequest("The deck does not match this exam.", "exam_pass_mismatched_deck");
+    }
+    examSlug = sku.examSlug;
+    deckSlug = sku.deckSlug ?? undefined;
   }
 
   try {
@@ -99,7 +114,7 @@ export async function POST(request: Request) {
       typeof body.visitorId === "string" && body.visitorId.trim() ? body.visitorId.trim() : undefined;
 
     const session = await createStripeCheckoutSession({
-      kind: kind as StripeCheckoutKind,
+      kind,
       deckSlug,
       examSlug,
       returnPath,
