@@ -2,6 +2,7 @@ import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { localeCopyOrEn } from "./locale-copy-fallback";
 import { EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
+import { hasCuratedPreview } from "./free-preview";
 import type { MockExamConfig } from "./types";
 
 const FREE_PRACTICE_QUESTION =
@@ -130,6 +131,15 @@ export function civicMockAccessRuleOneAttempt(
   config: MockExamConfig,
   locale: MockRunnerUiLocale,
 ): string {
+  if (hasCuratedPreview(config.slug)) {
+    const count = config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS;
+    if (locale === "fr") {
+      return `Une. Les ${count} questions gratuites couvrent tous les thèmes (reprises gratuites illimitées) ; le simulateur complet et les explications détaillées passent par l'Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie.`;
+    }
+    if (locale === "nl") {
+      return `Eén. De ${count} gratis vragen dekken alle thema's (onbeperkte gratis herkansingen); volledige simulatie en uitleg via Exam Pass ${EXAM_PASS_PRICE_USD} $ levenslang.`;
+    }
+  }
   const copy = localeCopyOrEn(locale, TABLE, EN);
   return copy.ruleOneAttempt(config);
 }

@@ -24,6 +24,7 @@ import { civicRelatedExamLinkLabel } from "@/lib/mock-exams/civic-mock-landing-s
 import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { civicDisplayExamBody } from "@/lib/mock-exams/civic-mock-display-labels";
+import { curatedCivicFreeAccessClause, hasCuratedPreview } from "@/lib/mock-exams/free-preview";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 
 function ExternalLink({
@@ -146,7 +147,16 @@ export function MockExamSnapshot({
         ? enrichment?.labelComingSoon ?? "Coming soon"
         : config.status === "live"
           ? `${enrichment?.statusLivePrefix ?? "Live · "}${
-              enrichment?.freeAccessClause(freeCount) ?? freeAccessClause(config)
+              hasCuratedPreview(config.slug)
+                ? curatedCivicFreeAccessClause(
+                    config.slug.startsWith("naturalisation-francaise")
+                      ? "fr"
+                      : config.slug.startsWith("belgium-flanders")
+                        ? "nl"
+                        : "en",
+                    freeCount,
+                  )
+                : enrichment?.freeAccessClause(freeCount) ?? freeAccessClause(config)
             }`
           : enrichment?.labelPreview ?? "Preview",
     },

@@ -23,3 +23,23 @@ export function hasCuratedPreview(slug: string): slug is CuratedPreviewSlug {
 export function freePreviewAttemptSeed(examSlug: string, curated = hasCuratedPreview(examSlug)): string {
   return `uniprep-free-first25:${curated ? "v2:" : ""}${examSlug}`;
 }
+
+export function curatedCivicFreeAccessClause(locale: string, freeCount: number): string {
+  if (locale === "fr") {
+    return `${freeCount} questions gratuites sur tous les thèmes, répétitions illimitées`;
+  }
+  if (locale === "nl") {
+    return `${freeCount} oefenvragen over alle thema's gratis, onbeperkt herhalen`;
+  }
+  return `same ${freeCount} practice questions free, unlimited retakes`;
+}
+
+export function curatedCivicJsonLdFreeOffer(locale: string, freeCount: number, freeMin: number): string {
+  if (locale === "fr") {
+    return `${freeCount} questions gratuites sur tous les thèmes · ${freeMin} min · répétitions illimitées. Rapport par thème et revue des réponses inclus.`;
+  }
+  if (locale === "nl") {
+    return `${freeCount} oefenvragen over alle thema's gratis · ${freeMin} min · onbeperkt herhalen. Themarapport en antwoordreview inbegrepen.`;
+  }
+  return `Same ${freeCount} practice questions free / ${freeMin}-minute sample (unlimited retakes). Full topic report and answer review included.`;
+}

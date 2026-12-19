@@ -3,7 +3,13 @@ import { auditCivicMcqBank } from "../civic-mcq-guards";
 import { getMockExamConfig } from "./configs";
 import { getCuratedPreview } from "./curated-previews.server";
 import { freeDiagnosticConfig } from "./free-diagnostic";
-import { curatedPreviewSlugs, freePreviewAttemptSeed, type CuratedPreviewSlug } from "./free-preview";
+import {
+  curatedCivicFreeAccessClause,
+  curatedPreviewSlugs,
+  freePreviewAttemptSeed,
+  type CuratedPreviewSlug,
+} from "./free-preview";
+import { civicMockAccessRuleOneAttempt } from "./civic-mock-access-faq-locale";
 import { buildMockExamFacts } from "./llm";
 import { buildSessionQuestionSet, revealMockAnswer, toPublicSessionQuestions } from "./mock-session-server";
 import { scoreMockAttempt, shuffleSessionOptionsOnly } from "./scoring";
@@ -138,5 +144,18 @@ describe.each(curatedPreviewSlugs)("%s free practice", (slug) => {
     const full = buildSessionQuestionSet(bank, config, seed, false);
     expect(full).toHaveLength(config.questionCount);
     expect(full.every(q => q.id.startsWith("original-"))).toBe(true);
+  });
+});
+
+describe("curated civic free-sample copy", () => {
+  it("does not describe France or Flanders as the first bank questions", () => {
+    expect(curatedCivicFreeAccessClause("fr", 25)).not.toMatch(/premières|ordre fixe|banque/);
+    expect(curatedCivicFreeAccessClause("nl", 25)).not.toMatch(/eerste|vaste volgorde/);
+    const france = getMockExamConfig("naturalisation-francaise-readiness-check")!;
+    const flanders = getMockExamConfig("belgium-flanders-mo-readiness-check")!;
+    expect(civicMockAccessRuleOneAttempt(france, "fr")).toContain("tous les thèmes");
+    expect(civicMockAccessRuleOneAttempt(france, "fr")).not.toContain("ordre fixe");
+    expect(civicMockAccessRuleOneAttempt(flanders, "nl")).toContain("alle thema's");
+    expect(civicMockAccessRuleOneAttempt(flanders, "nl")).not.toContain("vaste volgorde");
   });
 });

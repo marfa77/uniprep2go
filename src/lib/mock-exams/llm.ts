@@ -9,7 +9,7 @@ import {
 } from "./seo";
 import type { MockAccessMode, MockExamConfig } from "./types";
 import { freeSessionFacts, freeVersionLine } from "./free-diagnostic";
-import { hasCuratedPreview } from "./free-preview";
+import { curatedCivicJsonLdFreeOffer, hasCuratedPreview } from "./free-preview";
 import { getMockOfficialResources } from "./official-resources";
 import { isMockExamRunnable } from "./question-bank";
 import { getVerticalDefinition } from "./taxonomy";
@@ -331,8 +331,10 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
               civicEnrichment?.jsonLdFreeOfferName(freeQuestionCount) ??
               `Free ${freeQuestionCount}-question diagnostic`,
             description:
-              civicEnrichment?.jsonLdFreeOfferDescription(freeQuestionCount, freeDurationMinutes) ??
-              `${freeVersionLine(config).replace(/^free/, "Free")}. Full topic report and answer review included, Exam or Learn mode.`,
+              hasCuratedPreview(config.slug) && civicLocale
+                ? curatedCivicJsonLdFreeOffer(civicLocale, freeQuestionCount, freeDurationMinutes)
+                : civicEnrichment?.jsonLdFreeOfferDescription(freeQuestionCount, freeDurationMinutes) ??
+                  `${freeVersionLine(config).replace(/^free/, "Free")}. Full topic report and answer review included, Exam or Learn mode.`,
             price: 0,
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
