@@ -1,5 +1,6 @@
 import type { HubPath } from "./hub-intros";
 import { mockVerticalHubPath } from "./hub-intros";
+import { isMockVerticalHubRoutable, mockVerticalHubHref } from "./mock-vertical-hub";
 import { mockExamHubBreadcrumbLabel } from "./mock-exams/llm";
 import { getVerticalDefinition } from "./mock-exams/taxonomy";
 import type { MockVerticalId } from "./mock-exams/types";
@@ -47,11 +48,13 @@ export function buildMockExamsIndexBreadcrumbJsonLd(): BreadcrumbListJsonLd {
 
 export function buildMockVerticalHubBreadcrumbJsonLd(verticalId: MockVerticalId): BreadcrumbListJsonLd {
   const vertical = getVerticalDefinition(verticalId);
-  const hubPath = mockVerticalHubPath(verticalId);
+  const hubPath = mockVerticalHubHref(verticalId);
   return breadcrumbForPage(hubPath, [
     buildHomeBreadcrumbItem(),
     listItem(2, mockExamHubBreadcrumbLabel(), "/mock-exams"),
-    listItem(3, vertical?.label ?? verticalId, hubPath),
+    ...(isMockVerticalHubRoutable(verticalId)
+      ? [listItem(3, vertical?.label ?? verticalId, hubPath)]
+      : []),
   ]);
 }
 
@@ -109,6 +112,9 @@ export function buildHubBreadcrumbJsonLd(hubPath: HubPath): BreadcrumbListJsonLd
   const verticalPrefix = "/mock-exams/v/";
   if (hubPath.startsWith(verticalPrefix)) {
     const verticalId = hubPath.slice(verticalPrefix.length) as MockVerticalId;
+    if (!isMockVerticalHubRoutable(verticalId)) {
+      return buildMockExamsIndexBreadcrumbJsonLd();
+    }
     return buildMockVerticalHubBreadcrumbJsonLd(verticalId);
   }
   throw new Error(`Unknown hub path for breadcrumb: ${hubPath}`);

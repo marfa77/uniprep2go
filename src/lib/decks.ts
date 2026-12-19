@@ -5354,7 +5354,8 @@ export function getRelatedDecks(deck: Pick<Deck, "slug" | "category">, limit = 4
     (candidate) =>
       !used.has(candidate.slug) &&
       candidate.category === deck.category &&
-      isStorefrontListedDeck(candidate.slug),
+      isStorefrontListedDeck(candidate.slug) &&
+      !isGscHiddenWeakDeckSlug(candidate.slug),
   );
   return categoryFill.slice(0, limit);
 }

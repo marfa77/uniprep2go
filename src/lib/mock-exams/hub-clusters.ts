@@ -1,4 +1,5 @@
 import { isGscHiddenWeakMockSlug, isGscHiddenWeakVerticalHub } from "../gsc-hidden-skus";
+import { mockVerticalHubHref } from "../mock-vertical-hub";
 import { getMockClusterImage } from "./cluster-images";
 import { EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import { getAllMockExams } from "./configs";
@@ -181,7 +182,7 @@ export function getVerticalSummaries(): MockVerticalSummary[] {
         ...vertical,
         count,
         imageSrc: getMockClusterImage(vertical.imageType),
-        href: `/mock-exams/v/${vertical.id}`,
+        href: mockVerticalHubHref(vertical.id),
       };
     })
     .filter((vertical) => vertical.count > 0);

@@ -28,6 +28,7 @@ import {
 } from "@/lib/payments-client-checkout";
 import { publicDeckCheckoutBySlug } from "@/lib/public-buy-surfaces";
 import { absoluteUrl, siteConfig } from "../site";
+import { isMockVerticalHubRoutable, mockVerticalHubHref } from "../mock-vertical-hub";
 import { civicMockPageUiLocale } from "./civic-mock-ui-slugs";
 import { getCivicPageEnrichmentCopy } from "./civic-mock-page-enrichment-copy";
 import { buildCivicMockExamFaqs, civicJsonLdExamPassOfferDescription } from "./civic-mock-faq";
@@ -137,7 +138,7 @@ export function buildMockExamFacts(config: MockExamConfig) {
     disclaimer: config.disclaimer,
     runnable: isMockExamRunnable(config.slug),
     landing_page: absoluteUrl(`/mock-exams/${config.slug}`),
-    vertical_page: absoluteUrl(`/mock-exams/v/${config.verticalId}`),
+    vertical_page: absoluteUrl(mockVerticalHubHref(config.verticalId)),
     facts_json: absoluteUrl(`/api/facts/${config.slug}`),
     mock_exam_facts_json: absoluteUrl(`/api/mock-exams/${config.slug}`),
     markdown: absoluteUrl(`/mock-exams/${config.slug}/markdown`),
@@ -198,7 +199,7 @@ ${officialLinks}
 
 - Slug: ${config.slug}
 - Practice test label: ${pageCopy.practiceTestLabel}
-- Vertical: ${config.verticalId} (${absoluteUrl(`/mock-exams/v/${config.verticalId}`)})
+- Vertical: ${config.verticalId} (${absoluteUrl(mockVerticalHubHref(config.verticalId))})
 - Family: ${config.familyId}
 - Linked deck: ${config.linkedDeckSlug}
 - Linked deck status: ${facts.linked_deck_status}
@@ -359,7 +360,8 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
   const seoDescription = buildMockSeoDescription(config);
   const official = getMockOfficialResources(config);
   const vertical = getVerticalDefinition(config.verticalId);
-  const verticalUrl = absoluteUrl(`/mock-exams/v/${config.verticalId}`);
+  const verticalHubPath = mockVerticalHubHref(config.verticalId);
+  const verticalUrl = absoluteUrl(verticalHubPath);
   const clusterImage = absoluteUrl(
     `/images/mock-clusters/${vertical?.imageType ?? config.verticalId}.webp`,
   );
@@ -430,15 +432,19 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
             name: mockExamHubBreadcrumbLabel(),
             item: absoluteUrl("/mock-exams"),
           },
+          ...(isMockVerticalHubRoutable(config.verticalId)
+            ? [
+                {
+                  "@type": "ListItem" as const,
+                  position: 3,
+                  name: vertical?.label ?? config.verticalId,
+                  item: verticalUrl,
+                },
+              ]
+            : []),
           {
             "@type": "ListItem",
-            position: 3,
-            name: vertical?.label ?? config.verticalId,
-            item: verticalUrl,
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
+            position: isMockVerticalHubRoutable(config.verticalId) ? 4 : 3,
             name: config.title,
             item: pageUrl,
           },

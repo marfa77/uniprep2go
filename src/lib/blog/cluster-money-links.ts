@@ -1,5 +1,7 @@
 /** Above-fold related money URLs for high-impression blog posts (link block only, no body edits). */
 
+import { resolveInternalHrefForIndexableSurface } from "../internal-redirects";
+
 export type ClusterMoneyLink = { href: string; label: string };
 
 const clusterMoneyLinksByPost: Record<string, ClusterMoneyLink[]> = {
@@ -15,7 +17,7 @@ const clusterMoneyLinksByPost: Record<string, ClusterMoneyLink[]> = {
     { href: "/mock-exams/cdl-general-knowledge-readiness-check", label: "CDL general knowledge practice test" },
     { href: "/decks/cdl-hazmat-anki-deck", label: "CDL HazMat Anki deck" },
     { href: "/decks/cdl-general-knowledge-anki-deck", label: "CDL general knowledge Anki deck" },
-    { href: "/mock-exams/v/transport", label: "CDL & transport practice tests hub" },
+    { href: "/mock-exams", label: "CDL & transport practice tests (mock index)" },
     { href: "/blog/cdl-general-knowledge-test-50-questions-what-to-expect", label: "CDL general knowledge — 50-question format" },
   ],
   "well-ap-vs-fitwel-certification-2026": [
@@ -26,5 +28,11 @@ const clusterMoneyLinksByPost: Record<string, ClusterMoneyLink[]> = {
 };
 
 export function getBlogClusterMoneyLinks(slug: string): ClusterMoneyLink[] {
-  return clusterMoneyLinksByPost[slug] ?? [];
+  const raw = clusterMoneyLinksByPost[slug] ?? [];
+  return raw
+    .map((link) => {
+      const href = resolveInternalHrefForIndexableSurface(link.href);
+      return href ? { ...link, href } : undefined;
+    })
+    .filter((link): link is ClusterMoneyLink => Boolean(link));
 }

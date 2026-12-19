@@ -1,5 +1,6 @@
 import { MOCK_VERTICALS } from "./mock-exams/taxonomy";
 import type { MockVerticalId } from "./mock-exams/types";
+import { sanitizeInternalMarkdownLinks } from "./internal-link-policy";
 import { scrubLegacyBuyCopy } from "./public-buy-surfaces";
 
 /** Canonical hub paths that receive the "About these exams" block (spec §2). */
@@ -1013,6 +1014,7 @@ function sanitizeHubMarkdown(intro: string): string {
   out = out.replace(/\n+Outline note \d+[^\n`]*\n?/g, "\n");
   out = out.replace(/\n+Bookmark each certifier[^\n`]*\n?/gi, "\n");
   out = out.replace(/\n+Catalog browsing should end[^\n`]*\n?/gi, "\n");
+  out = sanitizeInternalMarkdownLinks(out);
   return out.trim();
 }
 
