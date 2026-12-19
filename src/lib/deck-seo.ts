@@ -1021,7 +1021,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "ServSafe Manager Exam Prep — Printable Study Guide + 70 Questions",
     studyLabel: "ServSafe Manager exam prep",
     description:
-      "ServSafe Manager printable PDF study guide: 40 pages, 70 practice questions with rationales, 2-page cram sheet, and 7-day study plan. Pairs with the 300-card Anki deck and 90-question mock (free 25-question version).",
+      "ServSafe Manager printable PDF: 40 pages, 70 practice Qs, cram sheet, 7-day plan. Pairs with the 300-card Anki deck and 90-question mock (25 free).",
     keywords: [
       "servsafe manager study guide pdf",
       "servsafe manager practice questions",

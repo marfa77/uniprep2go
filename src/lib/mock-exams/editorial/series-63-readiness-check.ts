@@ -20,6 +20,8 @@ const advisers = topicQuestions(config, "s63-ia") + topicQuestions(config, "s63-
 
 export const series63Editorial: MockEditorialBundle = {
   slug: SLUG,
+  metaDescriptionOverride:
+    "Free Series 63 practice test: 25-question start, 60Q timed NASAA mock with topic scoring. Official exam is 65 questions / 75 minutes — independent prep, not NASAA material.",
   howToPrepare: `Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start to find which Uniform Securities Act area is weakest, then study ethics and communications first, since they are the largest blocks in this check. Use the [Series 63 Anki deck](/decks/series-63-anki-deck) for definitions and exclusions. The Series 63 is short, so finish with full timed runs rather than more reading.`,
   sections: [
     {

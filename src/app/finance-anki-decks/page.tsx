@@ -11,7 +11,7 @@ import {
 import { formatDeckContentLabel } from "@/lib/decks";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { withAiMetadata } from "@/lib/llm-meta";
-import { finalize, leafPageTitle, shouldIndexMockExam } from "@/lib/seo";
+import { fitMetaDescription, finalize, leafPageTitle, shouldIndexMockExam } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { HubAboutIntro } from "@/components/hubs/hub-about-section";
 import { mergeHubFaqs } from "@/components/hubs/hub-about-section";
@@ -53,12 +53,14 @@ const securitiesMoneyDeckSlugs = [
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = leafPageTitle("Finance Anki Decks 2027 | CFA, FRM, SIE, Series 7");
+  const description = fitMetaDescription(
+    "Finance Anki decks for SIE, Series 7, CFA, FRM, CFP, and GMAT — each paired with a free timed mock (25 questions to start) and topic scoring before you buy flashcards.",
+  );
 
   return withAiMetadata(
     finalize({
       title,
-      description:
-        "Finance and securities Anki decks for FINRA SIE → 7 → 63, Series 65/6/66, CFA, FRM, CFP, MLO, and EA — each paired with a free timed practice test.",
+      description,
       alternates: { canonical: "/finance-anki-decks" },
       openGraph: {
         title: "Finance Anki Decks | FINRA, Series 65, CFA | UniPrep2Go",
@@ -111,6 +113,15 @@ export default async function FinanceAnkiDecksPage() {
     },
   ];
   const hubFaqs = mergeHubFaqs(legacyFaqs, hubIntro.faqs);
+
+  const sampleDeckSlugs = [
+    "cfa-level-1-anki-deck",
+    "series-7-anki-deck",
+    "frm-part-1-anki-deck",
+  ] as const;
+  const samplePreviews = (
+    await Promise.all(sampleDeckSlugs.map((slug) => getPricedDeckBySlug(slug)))
+  ).filter((deck): deck is NonNullable<typeof deck> => deck !== undefined);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -180,6 +191,34 @@ export default async function FinanceAnkiDecksPage() {
             reference PDFs (where listed) are printable recall layers beside Anki, not full courses.
           </p>
         </section>
+
+        {samplePreviews.length > 0 ? (
+          <section className="mt-10" id="sample-flashcards">
+            <h2 className="text-2xl font-semibold tracking-tight">Sample finance flashcards</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-[#5f5749]">
+              Real cards from the shipped decks — same text buyers get in the .apkg file.
+            </p>
+            <div className="mt-6 space-y-6">
+              {samplePreviews.flatMap((deck) =>
+                (deck.sampleCards ?? []).slice(0, 1).map((card) => (
+                  <article
+                    className="rounded-3xl border border-[#18140f]/10 bg-[#fffaf0]/70 p-5"
+                    key={`${deck.slug}-${card.question.slice(0, 24)}`}
+                  >
+                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
+                      {deck.shortName}
+                    </p>
+                    <p className="mt-3 text-base font-medium text-[#18140f]">{card.question}</p>
+                    <p className="mt-2 text-sm leading-7 text-[#4f493e]">
+                      <span className="font-medium text-[#18140f]">Answer: </span>
+                      {card.answer}
+                    </p>
+                  </article>
+                )),
+              )}
+            </div>
+          </section>
+        ) : null}
 
         <section className="mt-10">
           <h2 className="text-2xl font-semibold">Free finance mocks</h2>

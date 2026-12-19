@@ -1,3 +1,4 @@
+import { isGscHiddenWeakMockSlug, isGscHiddenWeakVerticalHub } from "../gsc-hidden-skus";
 import { getMockClusterImage } from "./cluster-images";
 import { getAllMockExams } from "./configs";
 import {
@@ -166,21 +167,23 @@ export type MockVerticalSummary = MockVerticalDefinition & {
 
 export function getMocksByVertical(verticalId: MockVerticalId): MockExamConfig[] {
   return getAllMockExams()
-    .filter((mock) => mock.verticalId === verticalId)
+    .filter((mock) => mock.verticalId === verticalId && !isGscHiddenWeakMockSlug(mock.slug))
     .sort((a, b) => a.shortTitle.localeCompare(b.shortTitle));
 }
 
 export function getVerticalSummaries(): MockVerticalSummary[] {
-  const mocks = getAllMockExams();
-  return MOCK_VERTICALS.map((vertical) => {
-    const count = mocks.filter((mock) => mock.verticalId === vertical.id).length;
-    return {
-      ...vertical,
-      count,
-      imageSrc: getMockClusterImage(vertical.imageType),
-      href: `/mock-exams/v/${vertical.id}`,
-    };
-  }).filter((vertical) => vertical.count > 0);
+  const mocks = getAllMockExams().filter((mock) => !isGscHiddenWeakMockSlug(mock.slug));
+  return MOCK_VERTICALS.filter((vertical) => !isGscHiddenWeakVerticalHub(vertical.id))
+    .map((vertical) => {
+      const count = mocks.filter((mock) => mock.verticalId === vertical.id).length;
+      return {
+        ...vertical,
+        count,
+        imageSrc: getMockClusterImage(vertical.imageType),
+        href: `/mock-exams/v/${vertical.id}`,
+      };
+    })
+    .filter((vertical) => vertical.count > 0);
 }
 
 export function getVerticalOrThrow(verticalId: string): MockVerticalDefinition {

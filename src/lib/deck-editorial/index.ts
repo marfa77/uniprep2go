@@ -82,6 +82,7 @@ const bundles: Record<string, DeckEditorialBundle> = {
   "ptcb-pharmacy-technician-anki-deck": ptcbDeckEditorial,
   "gre-anki-deck": greDeckEditorial,
   "servsafe-manager-anki-deck": servsafeDeckEditorial,
+  "servsafe-manager-complete-study-guide": servsafeDeckEditorial,
   "hvac-epa-608-anki-deck": epa608DeckEditorial,
   "leed-green-associate-anki-deck": leedGaDeckEditorial,
   "sie-exam-anki-deck": sieDeckEditorial,

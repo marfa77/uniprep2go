@@ -21,7 +21,7 @@ describe("google sitemap allowlist", () => {
     const unique = new Set(urls);
 
     expect(unique.size).toBe(urls.length);
-    expect(urls.length).toBeGreaterThanOrEqual(280);
+    expect(urls.length).toBeGreaterThanOrEqual(240);
     expect(urls.length).toBeLessThanOrEqual(360);
 
     const deckSlugs = getGoogleSitemapDeckSlugs();
@@ -40,7 +40,7 @@ describe("google sitemap allowlist", () => {
     for (const path of getGoogleSitemapVerticalPaths()) {
       expect(urls).toContain(absoluteUrl(path));
     }
-    expect(getGoogleSitemapVerticalPaths().length).toBeGreaterThanOrEqual(20);
+    expect(getGoogleSitemapVerticalPaths().length).toBeGreaterThanOrEqual(14);
 
     for (const slug of GOOGLE_SITEMAP_INTENT_SLUGS) {
       expect(urls).toContain(absoluteUrl(`/${slug}`));
@@ -116,9 +116,8 @@ describe("google sitemap allowlist", () => {
     expect((home?.lastModified as Date).toISOString().slice(0, 10)).not.toBe(today);
 
     const series63 = byUrl.get(absoluteUrl("/decks/series-63-anki-deck"));
-    const polish = byUrl.get(absoluteUrl("/decks/polish-citizenship-anki-deck"));
     expect(series63?.priority).toBe(0.99);
-    expect(polish?.priority).toBe(0.72);
+    expect(byUrl.has(absoluteUrl("/decks/polish-citizenship-anki-deck"))).toBe(false);
     expect(byUrl.has(absoluteUrl("/decks/polish-a2-certyfikat-anki-deck"))).toBe(false);
 
     const lifeHealth = byUrl.get(
