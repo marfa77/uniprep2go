@@ -1,4 +1,5 @@
 import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
+import { hasCuratedPreview } from "./free-preview";
 import { EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD, EXAM_PASS_PRODUCT_NAME } from "./exam-pass-buyer";
 
 const MOCK_ACCESS_TAIL =
@@ -30,7 +31,7 @@ function examFromQuestion(match: RegExpMatchArray): string | undefined {
 }
 
 /** "Is there a free X practice test?" answers must carry the one-free-mock rule. */
-export function withMockAccessDisclosure<T extends { question: string; answer: string }>(faqs: T[]): T[] {
+export function withMockAccessDisclosure<T extends { question: string; answer: string }>(faqs: T[], slug?: string): T[] {
   return faqs.map((faq) => {
     const match = faq.question.trim().match(FREE_PRACTICE_QUESTION);
     if (!match || ALREADY_DISCLOSED.test(faq.answer)) {
@@ -38,6 +39,9 @@ export function withMockAccessDisclosure<T extends { question: string; answer: s
     }
     const answer = faq.answer.trimEnd();
     const joiner = /[.!?)]$/.test(answer) ? " " : ". ";
-    return { ...faq, answer: `${answer}${joiner}${mockAccessSuffixFor(examFromQuestion(match))}` };
+    const suffix = slug && hasCuratedPreview(slug)
+      ? `Free retakes repeat the same ${FREE_DIAGNOSTIC_QUESTIONS} questions across all topics. Exam Pass includes full timed sessions and complete answer explanations.`
+      : mockAccessSuffixFor(examFromQuestion(match));
+    return { ...faq, answer: `${answer}${joiner}${suffix}` };
   });
 }

@@ -4,6 +4,7 @@
  */
 
 import { siteConfig } from "../site";
+import { hasCuratedPreview } from "./free-preview";
 import type { MockExamConfig } from "./types";
 
 export const EXAM_PASS_PRICE_USD = 25;
@@ -50,10 +51,13 @@ export function examPassWhatYouGetFaqAnswer(
 }
 
 export function examPassFreePracticeYesWithDiagnostic(
-  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "passRule">,
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "passRule"> & { slug?: string },
   freeCount: number,
   freeMinutes: number,
 ): string {
+  if (config.slug && hasCuratedPreview(config.slug)) {
+    return `Yes — try a fixed set of ${freeCount} questions across all topics in ${freeMinutes} minutes, with unlimited free retakes, topic scores and a short answer preview. No signup required. ${examPassFullMockRunsLine(config)}`;
+  }
   return (
     `Yes — the first ${freeCount} questions are free on every mock, in fixed bank order: a ${freeMinutes}-minute timed sample with unlimited retakes, topic scores, and a short answer preview. ` +
     `No signup, Exam or Learn mode. ${EXAM_PASS_PRODUCT_NAME} adds the full ${config.questionCount}-question mock, readiness score, and complete error explanations. ${examPassFullMockRunsLine(config)}`

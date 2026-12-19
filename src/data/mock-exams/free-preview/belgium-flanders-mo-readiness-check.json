@@ -1,0 +1,527 @@
+[
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-001",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "society-daily",
+    "prompt": "Het is zondagavond. Je hebt hevige oorpijn en de praktijk waar je gewoonlijk naartoe gaat, is gesloten. Je bent niet in levensgevaar, maar je oor moet vandaag nog onderzocht worden. Waar kan je daarvoor terecht?",
+    "options": [
+      { "id": "a", "text": "Bij de apotheek van wacht" },
+      { "id": "b", "text": "Bij de huisartsenwachtpost" },
+      { "id": "c", "text": "Bij de dienst thuisverpleging" },
+      { "id": "d", "text": "Bij de tandarts van wacht" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "De huisarts van wacht helpt buiten de gewone uren als je medische hulp nodig hebt die niet kan wachten. Bel eerst om te horen waar en wanneer je terechtkan. Bij levensgevaar bel je 112.",
+    "distractorExplanations": {
+      "a": "De apotheker kan je raad geven over pijnstillers, maar doet geen onderzoek als huisarts.",
+      "c": "Een thuisverpleegkundige kan bijvoorbeeld een wonde verzorgen. Voor een diagnose heb je een arts nodig.",
+      "d": "De tandarts van wacht behandelt dringende problemen met je tanden of je mond."
+    },
+    "difficulty": "easy",
+    "sourceNote": "FOD Volksgezondheid — 1733 voor de huisarts van wacht en het onderscheid met 112."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-002",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "rights-nationality",
+    "prompt": "Je familie heeft je voorgesteld aan iemand met wie je zou kunnen trouwen. Jullie zijn allebei volwassen. Je twijfelt nog. Wie beslist of het huwelijk doorgaat?",
+    "options": [
+      { "id": "a", "text": "Jullie hebben ook de toestemming van je ouders nodig." },
+      { "id": "b", "text": "De twee families beslissen na een gesprek met jullie." },
+      { "id": "c", "text": "Wie het huwelijksaanzoek deed, neemt de beslissing." },
+      { "id": "d", "text": "Jullie moeten allebei uit vrije wil ja zeggen." }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Een familie mag twee mensen aan elkaar voorstellen. Voor een huwelijk moeten beide partners uit vrije wil instemmen. Ook na een verloving mag je nog nee zeggen.",
+    "distractorExplanations": {
+      "a": "Je ouders mogen advies geven. Omdat jullie allebei volwassen zijn, hoeven ze geen toestemming te geven.",
+      "b": "Ook als de families het eens zijn, heeft elk van de twee partners het recht om te weigeren.",
+      "c": "Een aanzoek is een vraag. Wie de vraag stelt, beslist niet over het antwoord van de ander."
+    },
+    "difficulty": "easy",
+    "sourceNote": "FOD Justitie — voorwaarden om te huwen; oud Burgerlijk Wetboek, artikelen 146 en 146ter over toestemming en dwang."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-003",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "institutions-orientation",
+    "prompt": "Je bent van Mechelen naar Leuven verhuisd. Waar geef je je adreswijziging aan?",
+    "options": [
+      { "id": "a", "text": "Bij de stad Mechelen" },
+      { "id": "b", "text": "Bij de politie in Leuven" },
+      { "id": "c", "text": "Bij de stad Leuven" },
+      { "id": "d", "text": "Bij de provincie Vlaams-Brabant" }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Je meldt je nieuwe hoofdverblijfplaats bij de gemeente waar je bent gaan wonen. Daarna komt de wijkagent doorgaans nagaan of je er echt woont.",
+    "distractorExplanations": {
+      "a": "De gemeente die je verlaat, krijgt bericht van de nieuwe gemeente. Je start de aangifte dus niet in Mechelen.",
+      "b": "De wijkagent controleert je verblijfplaats nadat je de verhuis hebt aangegeven bij de gemeente.",
+      "d": "Leuven ligt in Vlaams-Brabant, maar de gemeenten houden de bevolkingsregisters bij."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Belgium.be — Huisvesting, Verhuizen, Adreswijziging: aangifte bij de nieuwe gemeente en controle van de verblijfplaats."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-004",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "history-geo-eu",
+    "prompt": "Je moet voor een afspraak naar Luik. In de Franstalige versie van de treinplanner zoek je het station Luik-Guillemins. Welke stadsnaam zie je daar vóór ‘Guillemins’?",
+    "options": [
+      { "id": "a", "text": "Louvain" },
+      { "id": "b", "text": "Lierre" },
+      { "id": "c", "text": "Lille" },
+      { "id": "d", "text": "Liège" }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Luik en Liège zijn de Nederlandse en de Franse naam van dezelfde stad. Ook als je ticket ‘Liège-Guillemins’ vermeldt, reis je dus naar Luik.",
+    "distractorExplanations": {
+      "a": "Louvain is de Franse naam van Leuven, in Vlaams-Brabant.",
+      "b": "Lierre is de Franse naam van Lier, in de provincie Antwerpen.",
+      "c": "De Franse stad Lille heet in het Nederlands Rijsel. Die stad ligt over de grens met Frankrijk."
+    },
+    "difficulty": "easy",
+    "sourceNote": "NMBS — stationsinformatie Luik-Guillemins in het Nederlands en Liège-Guillemins in het Frans."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-005",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "society-daily",
+    "prompt": "Op 15 mei krijg je een voorschot op je loon. Op 31 mei stort je werkgever de rest. Met welk bedrag op je loonbrief van mei moet die tweede storting overeenkomen?",
+    "options": [
+      { "id": "a", "text": "Het nog te betalen bedrag" },
+      { "id": "b", "text": "Het afgesproken brutoloon" },
+      { "id": "c", "text": "Het belastbare loon van de maand" },
+      { "id": "d", "text": "Het nettoloon vóór aftrek van het voorschot" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Kijk onderaan de loonbrief naar het saldo. Je werkgever trekt het voorschot dat je al kreeg af van het nettobedrag. Het verschil komt nog op je rekening.",
+    "distractorExplanations": {
+      "b": "Van het brutoloon gaan onder meer nog sociale bijdragen en belastingen af.",
+      "c": "Het belastbare loon dient om de bedrijfsvoorheffing te berekenen. Die belasting moet er nog af.",
+      "d": "In dat nettoloon zit ook het deel dat je werkgever eerder deze maand al heeft gestort."
+    },
+    "difficulty": "easy",
+    "sourceNote": "FOD Werkgelegenheid, Arbeid en Sociaal Overleg — Loonafrekening: nettoloon, voorschotten en het in geld te betalen bedrag."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-006",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "rights-nationality",
+    "prompt": "Vier mensen willen hetzelfde appartement huren in Gent. Welke reden mag de verhuurder niet gebruiken om een kandidaat te weigeren?",
+    "options": [
+      { "id": "a", "text": "De kandidaat heeft te weinig middelen om de huur te betalen." },
+      { "id": "b", "text": "De ouders van de kandidaat komen uit Marokko." },
+      { "id": "c", "text": "Het gezin is te groot voor het toegelaten aantal bewoners." },
+      { "id": "d", "text": "De kandidaat wil pas drie maanden na de startdatum huren." }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Een verhuurder mag nagaan of je de huur kan betalen. Je afkomst zegt daar niets over. Een kandidaat afwijzen wegens de afkomst van de ouders is discriminatie.",
+    "distractorExplanations": {
+      "a": "De verhuurder mag per kandidaat nagaan of die de huur kan betalen. Ook spaargeld kan daarbij meetellen, niet enkel het maandloon.",
+      "c": "De woning moet groot genoeg zijn voor het aantal bewoners. Dat gaat over de bezettingsnorm, niet over hun afkomst.",
+      "d": "Als de woning vroeger beschikbaar is, mag de verhuurder rekening houden met de gewenste startdatum van het contract."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Wonen in Vlaanderen — discriminatie op de huurmarkt, selectie van kandidaat-huurders en bezettingsnorm voor woningen."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-007",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "institutions-orientation",
+    "prompt": "Je woont in Hasselt en je tijdelijke contract loopt af. Je wil je officieel inschrijven als werkzoekende en bekijken welke beroepsopleiding bij je past. Waar doe je dat?",
+    "options": [
+      { "id": "a", "text": "Bij de RVA" },
+      { "id": "b", "text": "Bij de HVW" },
+      { "id": "c", "text": "Bij de VDAB" },
+      { "id": "d", "text": "Bij het OCMW" }
+    ],
+    "correctOptionId": "c",
+    "explanation": "In Vlaanderen schrijf je je bij VDAB in als werkzoekende. VDAB helpt je ook met vacatures en opleidingen. Een werkloosheidsuitkering aanvragen is een aparte stap.",
+    "distractorExplanations": {
+      "a": "De Rijksdienst voor Arbeidsvoorziening beslist onder meer over je recht op een werkloosheidsuitkering.",
+      "b": "De Hulpkas voor Werkloosheidsuitkeringen kan je aanvraag voor een uitkering behandelen en de uitkering betalen.",
+      "d": "Het OCMW kan je helpen bij financiële en sociale problemen. Voor de officiële inschrijving als werkzoekende ga je naar VDAB."
+    },
+    "difficulty": "easy",
+    "sourceNote": "VDAB — Inschrijven als werkzoekende; RVA — werkloosheidsuitkeringen aanvragen via een uitbetalingsinstelling."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-008",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "history-geo-eu",
+    "prompt": "In Ieper staan er veel namen op de Menenpoort. Elke avond klinkt er de Last Post. Aan welke periode herinneren de namen op dit monument?",
+    "options": [
+      { "id": "a", "text": "Aan de Belgische onafhankelijkheidsstrijd" },
+      { "id": "b", "text": "Aan de Eerste Wereldoorlog" },
+      { "id": "c", "text": "Aan de Tweede Wereldoorlog" },
+      { "id": "d", "text": "Aan de strijd tegen Napoleon" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Tijdens de Eerste Wereldoorlog liep het front vlak bij Ieper. Op de Menenpoort staan namen van militairen die in de streek sneuvelden en van wie geen graf bekend is.",
+    "distractorExplanations": {
+      "a": "De strijd voor de Belgische onafhankelijkheid begon in 1830. De Menenpoort herdenkt de vermisten van het latere front rond Ieper.",
+      "c": "De Last Post klonk al onder de Menenpoort vóór de Tweede Wereldoorlog uitbrak.",
+      "d": "Napoleon verloor de slag bij Waterloo in 1815. De militairen van wie de namen op de Menenpoort staan, sneuvelden ruim een eeuw later."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Commonwealth War Graves Commission — Ypres (Menin Gate) Memorial; Stad Ieper — Last Post onder de Menenpoort."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-009",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "society-daily",
+    "prompt": "Je wordt ziek en kan vandaag niet werken. Je kan pas vanmiddag bij de dokter terecht. In het arbeidsreglement staat dat je bij ziekte je ploegbaas moet bellen. Wat doe je eerst?",
+    "options": [
+      { "id": "a", "text": "Je belt je ploegbaas zodra je een doktersattest hebt." },
+      { "id": "b", "text": "Je vraagt een collega om je shift over te nemen." },
+      { "id": "c", "text": "Je belt je ploegbaas meteen om je ziek te melden." },
+      { "id": "d", "text": "Je geeft je afwezigheid eerst door aan je ziekenfonds." }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Verwittig je werkgever meteen als je door ziekte niet kan werken. Een doktersattest bezorgen is een aparte stap. Kijk in het arbeidsreglement wat daarvoor geldt.",
+    "distractorExplanations": {
+      "a": "Als je tot na de raadpleging wacht, weet je ploegbaas pas uren later dat je niet komt.",
+      "b": "Ook als een collega je kan vervangen, moet je zelf je ploegbaas verwittigen dat je ziek bent.",
+      "d": "Een aangifte bij het ziekenfonds kan nodig zijn voor een uitkering, maar vervangt de melding aan je werkgever niet."
+    },
+    "difficulty": "easy",
+    "sourceNote": "FOD Werkgelegenheid, Arbeid en Sociaal Overleg — schorsing van de arbeidsovereenkomst bij ziekte of ongeval, verwittiging en geneeskundig getuigschrift."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-010",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "rights-nationality",
+    "prompt": "Je hebt je inburgeringsattest gekregen en wil later Belg worden via een nationaliteitsverklaring. Waarvoor kan je het attest bij die procedure gebruiken?",
+    "options": [
+      { "id": "a", "text": "Als bewijs van je recht op een onbeperkt verblijf" },
+      { "id": "b", "text": "Als bewijs van de duur van je wettelijk verblijf" },
+      { "id": "c", "text": "Als bewijs van het aantal dagen dat je gewerkt hebt" },
+      { "id": "d", "text": "Als bewijs van je maatschappelijke integratie" }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Met een attest van een erkend inburgeringstraject kan je maatschappelijke integratie aantonen. Het attest maakt je nog geen Belg. De gemeente bekijkt welke andere stukken je nodig hebt.",
+    "distractorExplanations": {
+      "a": "Je verblijfsrecht blijkt uit je verblijfsdocumenten. Een inburgeringstraject verandert je verblijfsstatuut niet.",
+      "b": "De datum op je attest zegt wanneer je het traject hebt afgerond, niet hoelang je wettelijk in België woont.",
+      "c": "Voor gewerkte dagen gebruik je gegevens over je tewerkstelling, bijvoorbeeld individuele rekeningen van je werkgever."
+    },
+    "difficulty": "medium",
+    "sourceNote": "FOD Justitie — Belg worden door verklaring; Wetboek van de Belgische nationaliteit, artikel 12bis, § 1, 2°, bewijs van maatschappelijke integratie."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-011",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "institutions-orientation",
+    "prompt": "Je dochter heeft moeite met lezen en gaat vaak met buikpijn naar school. De leerkracht raadt je een gratis dienst aan die met de school samenwerkt. In het team zitten onder meer een arts en een psycholoog. Welke dienst is dat?",
+    "options": [
+      { "id": "a", "text": "Het centrum voor leerlingenbegeleiding" },
+      { "id": "b", "text": "De pedagogische begeleidingsdienst" },
+      { "id": "c", "text": "Het leersteuncentrum" },
+      { "id": "d", "text": "De dienst voor buitenschoolse kinderopvang" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Het centrum voor leerlingenbegeleiding (CLB) helpt leerlingen en ouders bij vragen over leren, gezondheid en hoe een kind zich voelt. Je kan ook zelf contact opnemen met het CLB van de school.",
+    "distractorExplanations": {
+      "b": "De pedagogische begeleidingsdienst ondersteunt vooral leerkrachten en scholen bij de kwaliteit van hun onderwijs.",
+      "c": "Een leersteuncentrum helpt leerlingen die extra ondersteuning in de klas nodig hebben en hun leerkrachten. Voor de combinatie van leesproblemen en gezondheidsklachten kan je bij het CLB terecht.",
+      "d": "De buitenschoolse opvang zorgt voor kinderen buiten de lesuren, bijvoorbeeld als hun ouders nog werken."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Vlaamse overheid, Onderwijs en Vorming — Centra voor leerlingenbegeleiding (CLB): team, begeleiding en contact voor ouders."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-012",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "history-geo-eu",
+    "prompt": "Je rijdt met de bus van Antwerpen naar Breda in Nederland. Meestal stopt de bus niet aan de grens voor een paspoortcontrole. Welke Europese afspraak verklaart dat?",
+    "options": [
+      { "id": "a", "text": "Het vrije verkeer van werknemers" },
+      { "id": "b", "text": "De Europese douane-unie" },
+      { "id": "c", "text": "De Schengenakkoorden" },
+      { "id": "d", "text": "Het Europese model voor paspoorten" }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Binnen de Schengenzone zijn er normaal geen vaste personencontroles aan de binnengrenzen. Tijdelijke controles blijven mogelijk. Neem de reisdocumenten mee die je voor je reis nodig hebt.",
+    "distractorExplanations": {
+      "a": "Het vrije verkeer van werknemers geeft EU-burgers het recht om in een ander EU-land te werken. Dat recht sluit een paspoortcontrole niet uit.",
+      "b": "De douane-unie regelt de handel in goederen. Een paspoortcontrole is een controle van personen.",
+      "d": "Het Europese model bepaalt hoe paspoorten eruitzien, niet of je ze aan de grens moet tonen."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Europese Unie, Your Europe — reisdocumenten en grenscontroles binnen het Schengengebied; Europese Commissie — EU-douane-unie."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-013",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "society-daily",
+    "prompt": "Je krijgt de sleutels van je huurflat. Er zit al een barst in de wastafel. Jij en de verhuurder gaan samen door de kamers. In welk document laat je de barst opnemen om later discussie over de schade te vermijden?",
+    "options": [
+      { "id": "a", "text": "In het bewijs van de huurwaarborg" },
+      { "id": "b", "text": "In het energieprestatiecertificaat" },
+      { "id": "c", "text": "In het conformiteitsattest" },
+      { "id": "d", "text": "In de plaatsbeschrijving bij intrede" }
+    ],
+    "correctOptionId": "d",
+    "explanation": "In de plaatsbeschrijving leggen huurder en verhuurder samen vast hoe de woning eruitziet bij de start van de huur. Beschrijf de barst precies en voeg er een foto aan toe. Zo kan je bij vertrek vergelijken.",
+    "distractorExplanations": {
+      "a": "Het bewijs van de huurwaarborg toont dat de waarborg geregeld is. Het vermeldt niet welke schade er al was.",
+      "b": "Het energieprestatiecertificaat geeft aan hoe energiezuinig de woning is. Een barst in de wastafel hoort daar niet in.",
+      "c": "Een conformiteitsattest toont dat de woning bij de controle aan de minimale kwaliteitseisen voldeed. Het is geen lijst van de schade bij de start van de huur."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Wonen in Vlaanderen — plaatsbeschrijving bij het begin en het einde van een woninghuurovereenkomst."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-014",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "rights-nationality",
+    "prompt": "Je geeft je identiteitskaart en je oproepingsbrief af in het stembureau. De voorzitter vinkt je naam aan op een lijst. Welke informatie valt onder het stemgeheim?",
+    "options": [
+      { "id": "a", "text": "Of je blanco hebt gestemd" },
+      { "id": "b", "text": "Of je op de kiezerslijst staat" },
+      { "id": "c", "text": "Of je je persoonlijk hebt aangemeld" },
+      { "id": "d", "text": "Of je in het juiste stembureau bent" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Het stembureau registreert dat je komt stemmen. Je stem wordt niet aan je naam gekoppeld. De voorzitter kan dus niet nagaan of je blanco hebt gestemd of voor iemand hebt gekozen.",
+    "distractorExplanations": {
+      "b": "De leden van het stembureau moeten je kunnen terugvinden op de kiezerslijst.",
+      "c": "De voorzitter ziet je identiteitskaart en kan dus nagaan of je zelf komt of iemand met een volmacht stuurt.",
+      "d": "Op je oproepingsbrief staat bij welk stembureau je moet zijn. Dat mag de voorzitter nakijken."
+    },
+    "difficulty": "medium",
+    "sourceNote": "FOD Binnenlandse Zaken, Directie Verkiezingen — stemgeheim en verloop van de stemming in het stembureau."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-015",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "institutions-orientation",
+    "prompt": "Je hebt een raadpleging bij de huisarts volledig betaald. De arts heeft het getuigschrift elektronisch doorgestuurd. Wie stort je nu een deel van de kosten terug via de verplichte ziekteverzekering?",
+    "options": [
+      { "id": "a", "text": "De huisartsenpraktijk" },
+      { "id": "b", "text": "Je ziekenfonds" },
+      { "id": "c", "text": "Je hospitalisatieverzekeraar" },
+      { "id": "d", "text": "Je zorgkas" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Bij een elektronisch getuigschrift ontvangt je ziekenfonds de gegevens rechtstreeks van de arts. Het stort het bedrag terug waarop je recht hebt. Het deel van het officiële tarief dat je zelf betaalt, heet remgeld.",
+    "distractorExplanations": {
+      "a": "De praktijk ontvangt je betaling en stuurt het getuigschrift door. Ze voert de terugbetaling van de ziekteverzekering niet uit.",
+      "c": "Een hospitalisatieverzekering dekt volgens je polis kosten rond een ziekenhuisopname. Hier gaat het om een gewone raadpleging.",
+      "d": "Een zorgkas regelt onder meer zorgbudgetten voor mensen die veel zorg nodig hebben, niet de terugbetaling van een gewoon doktersbezoek."
+    },
+    "difficulty": "medium",
+    "sourceNote": "RIZIV — elektronisch getuigschrift voor verstrekte hulp (eAttest) en terugbetaling door het ziekenfonds."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-016",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "history-geo-eu",
+    "prompt": "Je verhuist van Vilvoorde naar Schaarbeek. In het gemeentehuis van Schaarbeek kan je in het Nederlands én in het Frans terecht. Hoe komt dat?",
+    "options": [
+      { "id": "a", "text": "Schaarbeek is een Vlaamse gemeente met taalfaciliteiten." },
+      { "id": "b", "text": "Schaarbeek ligt in het Franse taalgebied van Wallonië." },
+      { "id": "c", "text": "Schaarbeek ligt in het tweetalige gebied Brussel-Hoofdstad." },
+      { "id": "d", "text": "Schaarbeek kiest zelf de talen aan het loket." }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Schaarbeek is een van de negentien Brusselse gemeenten. Nederlands en Frans zijn er beide officiële bestuurstalen. Dat geldt ook als je aan het loket vaker de ene taal hoort dan de andere.",
+    "distractorExplanations": {
+      "a": "In een Vlaamse faciliteitengemeente is Nederlands de bestuurstaal en gelden er bijzondere taalrechten. Schaarbeek is een Brusselse gemeente.",
+      "b": "Dat veel inwoners Frans spreken, maakt Schaarbeek nog geen deel van Wallonië. Het ligt in het Brussels Hoofdstedelijk Gewest.",
+      "d": "Een gemeente kiest haar bestuurstaal niet zelf. De taalwetgeving bepaalt in welke talen ze je aan het loket moet helpen."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Belgische Grondwet, artikel 4 — taalgebieden; Brussels Hoofdstedelijk Gewest — de 19 gemeenten en de twee officiële talen."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-017",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "society-daily",
+    "prompt": "Op de bus van De Lijn betaal je met de bankkaart uit je portefeuille. Twintig minuten later stap je over op een tram van De Lijn. Hoe registreer je de overstap zonder een tweede rit te betalen?",
+    "options": [
+      { "id": "a", "text": "Je houdt je MOBIB-kaart tegen het toestel." },
+      { "id": "b", "text": "Je houdt dezelfde bankkaart tegen het toestel." },
+      { "id": "c", "text": "Je gebruikt een tweede kaart van dezelfde rekening." },
+      { "id": "d", "text": "Je gebruikt de digitale versie van je kaart op je gsm." }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Hou ook op de tram je bankkaart tegen het toestel. Als je binnen het uur overstapt en hetzelfde betaalmiddel gebruikt, herkent De Lijn de overstap en betaal je niet opnieuw.",
+    "distractorExplanations": {
+      "a": "Op een MOBIB-kaart kan een abonnement staan. De betaling met je bankkaart staat daar niet op.",
+      "c": "Twee kaarten kunnen bij dezelfde rekening horen, maar het toestel herkent ze als verschillende betaalmiddelen.",
+      "d": "Je gsm geeft een ander betaalnummer door dan de fysieke kaart. Wisselen tussen kaart en gsm kan je een tweede rit kosten."
+    },
+    "difficulty": "medium",
+    "sourceNote": "De Lijn — contactloos betalen op bus en tram: overstappen binnen 60 minuten met dezelfde kaart of hetzelfde toestel."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-018",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "rights-nationality",
+    "prompt": "Een collega stelt voor dat je lid wordt van een vakbond. Je ploegbaas ziet dat liever niet. Wie beslist of je lid wordt?",
+    "options": [
+      { "id": "a", "text": "Jij als werknemer" },
+      { "id": "b", "text": "Je ploegbaas" },
+      { "id": "c", "text": "De meerderheid van je ploeg" },
+      { "id": "d", "text": "De personeelsdienst" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Vrijheid van vereniging betekent dat je zelf mag beslissen om lid te worden van een vakbond of om dat niet te doen. Je hebt daarvoor geen toestemming van je leidinggevende nodig.",
+    "distractorExplanations": {
+      "b": "Je ploegbaas kan het werk verdelen. Die bevoegdheid geeft hem geen zeggenschap over je lidmaatschap.",
+      "c": "Collega’s kunnen samen voor hun belangen opkomen, maar een stemming in de ploeg bindt jou niet aan een vakbond.",
+      "d": "De personeelsdienst regelt je inschrijving als werknemer. Aansluiten bij een vakbond staat daar los van."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Belgische Grondwet, artikel 27; wet van 24 mei 1921 tot waarborging der vrijheid van vereniging, artikel 1."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-019",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "institutions-orientation",
+    "prompt": "Je krijgt een voorstel van vereenvoudigde aangifte voor de personenbelasting. Het loon dat erop staat, klopt niet met je fiscale fiche. Bij welke dienst kan je het voorstel via MyMinfin verbeteren?",
+    "options": [
+      { "id": "a", "text": "Bij de Vlaamse Belastingdienst" },
+      { "id": "b", "text": "Bij de belastingdienst van je gemeente" },
+      { "id": "c", "text": "Bij de Rijksdienst voor Sociale Zekerheid" },
+      { "id": "d", "text": "Bij de Federale Overheidsdienst Financiën" }
+    ],
+    "correctOptionId": "d",
+    "explanation": "De Federale Overheidsdienst (FOD) Financiën verwerkt je aangifte voor de personenbelasting. Via MyMinfin kan je het loon in het voorstel verbeteren. Doe dat vóór de vermelde uiterste datum.",
+    "distractorExplanations": {
+      "a": "De Vlaamse Belastingdienst int onder meer de verkeersbelasting en de onroerende voorheffing in Vlaanderen.",
+      "b": "Op je afrekening kan een aanvullende gemeentebelasting staan, maar de gemeente verwerkt je aangifte voor de personenbelasting niet.",
+      "c": "De RSZ ontvangt gegevens over lonen voor de sociale bijdragen. Je belastingaangifte verbeter je niet bij de RSZ."
+    },
+    "difficulty": "medium",
+    "sourceNote": "FOD Financiën — Voorstel van vereenvoudigde aangifte: gegevens controleren en wijzigen via MyMinfin (Tax-on-web)."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-020",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "history-geo-eu",
+    "prompt": "In een oude mijnwijk in Genk vertelt een buur dat zijn grootvader in 1947 uit Italië kwam. Hij had al vóór zijn vertrek een contract om in de mijn te werken. Hoe werden toen veel Italiaanse arbeiders aangeworven?",
+    "options": [
+      { "id": "a", "text": "Via het vrije verkeer van werknemers in de Europese Unie" },
+      { "id": "b", "text": "Via de Europese Gemeenschap voor Kolen en Staal" },
+      { "id": "c", "text": "Via een akkoord tussen de regeringen van beide landen" },
+      { "id": "d", "text": "Via gezinshereniging met familieleden die al in Genk woonden" }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Na de oorlog zochten de Belgische mijnen veel arbeiders. In 1946 sloten België en Italië een akkoord over de komst van Italiaanse mijnwerkers en de levering van steenkool aan Italië. Ook in Limburg vestigden zich zo veel Italiaanse gezinnen.",
+    "distractorExplanations": {
+      "a": "Het vrije verkeer van werknemers in de Europese gemeenschappelijke markt kwam later op gang dan de eerste naoorlogse aanwervingen.",
+      "b": "De Europese Gemeenschap voor Kolen en Staal ontstond pas in de jaren vijftig. Toen werkten er al veel Italiaanse mijnwerkers in België.",
+      "d": "Via gezinshereniging konden familieleden zich bij een mijnwerker voegen. Dat verklaart niet hoe hij in Italië zijn arbeidscontract kreeg."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Rijksarchief in België — Belgisch-Italiaans protocol van 23 juni 1946 over de aanwerving van Italiaanse arbeiders voor de Belgische steenkoolmijnen."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-021",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "society-daily",
+    "prompt": "Je ruimt de badkamer op. Welk plastic voorwerp mag je bij het PMD in de blauwe zak gooien?",
+    "options": [
+      { "id": "a", "text": "Een kapotte tandenborstel" },
+      { "id": "b", "text": "Een lege shampoofles" },
+      { "id": "c", "text": "Een versleten zeepbakje" },
+      { "id": "d", "text": "Een gebarsten spoelbeker" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "De P van PMD staat voor plastic verpakkingen. De fles was de verpakking van de shampoo. Maak ze goed leeg. Een los gebruiksvoorwerp van plastic hoort niet bij het PMD.",
+    "distractorExplanations": {
+      "a": "De tandenborstel is zelf het product. Het plastic hoesje waarin je hem kocht, is wel een verpakking.",
+      "c": "Een zeepbakje dat je telkens opnieuw gebruikt, is een voorwerp voor in de badkamer, niet de verpakking van een stuk zeep.",
+      "d": "De beker waarmee je je mond spoelt, is een gebruiksvoorwerp, ook als hij van hetzelfde plastic is als de shampoofles."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Openbare Vlaamse Afvalstoffenmaatschappij (OVAM) — sorteren van PMD; Fost Plus — sorteerregels voor plastic verpakkingen in de blauwe zak."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-022",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "rights-nationality",
+    "prompt": "Je woont al twee jaar met je partner op hetzelfde adres. Jullie zijn niet getrouwd en willen wettelijk samenwonen. Welke stap verandert jullie statuut?",
+    "options": [
+      { "id": "a", "text": "Samen een huurcontract op beide namen ondertekenen" },
+      { "id": "b", "text": "Bij de notaris afspraken over de kosten vastleggen" },
+      { "id": "c", "text": "Bij de gemeente een gezamenlijke verklaring afleggen" },
+      { "id": "d", "text": "Bij de gemeente een attest van gezinssamenstelling vragen" }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Voor wettelijke samenwoning leg je samen een schriftelijke verklaring af bij de ambtenaar van de burgerlijke stand van je woonplaats. Ook als je al jaren samenwoont, gebeurt dat niet automatisch.",
+    "distractorExplanations": {
+      "a": "Met jullie handtekeningen worden jullie allebei huurder. Dat regelt de huur van de woning, niet jullie samenlevingsvorm.",
+      "b": "Een notaris kan afspraken over geld en bezittingen vastleggen. Zo’n overeenkomst vervangt de verklaring bij de gemeente niet.",
+      "d": "Een attest van gezinssamenstelling toont wie tot je gezin behoort. Het aanvragen van een attest verandert je statuut niet."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Belgium.be — Familie, Wettelijk samenwonen: verklaring bij de burgerlijke stand en samenlevingscontract."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-023",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "institutions-orientation",
+    "prompt": "Je kinderen gaan naar een Nederlandstalige basisschool in Brussel. De school volgt dezelfde minimumdoelen als een basisschool in Gent. Welke overheid legt die onderwijsdoelen voor beide scholen vast?",
+    "options": [
+      { "id": "a", "text": "De Vlaamse Gemeenschap" },
+      { "id": "b", "text": "Het Vlaamse Gewest" },
+      { "id": "c", "text": "Het Brussels Hoofdstedelijk Gewest" },
+      { "id": "d", "text": "De federale overheid" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "In België regelen de gemeenschappen het onderwijs. De Vlaamse Gemeenschap is bevoegd voor het Nederlandstalig onderwijs in Brussel en in Vlaanderen. De gewestgrens is dus niet de grens voor deze onderwijsregels.",
+    "distractorExplanations": {
+      "b": "Het Vlaamse Gewest regelt onder meer wonen en ruimtelijke ordening in Vlaanderen. Brussel ligt bovendien buiten dat gewest.",
+      "c": "Het Brusselse Gewest is bevoegd voor bijvoorbeeld het vervoer in Brussel, maar legt geen onderwijsdoelen voor Gent vast.",
+      "d": "De federale overheid bepaalt onder meer wanneer de leerplicht begint en eindigt. De concrete onderwijsdoelen horen bij de gemeenschappen."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Belgische Grondwet, artikel 127 — onderwijsbevoegdheden van de gemeenschappen; Vlaamse overheid, Onderwijsdoelen — minimumdoelen basisonderwijs."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-024",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "history-geo-eu",
+    "prompt": "Een vriend uit Eupen stuurt je een brief van zijn gemeente. De brief is in het Duits en het adres ligt in de provincie Luik. Hoe kan dat?",
+    "options": [
+      { "id": "a", "text": "Eupen ligt in het Franse taalgebied met faciliteiten voor Duitstaligen." },
+      { "id": "b", "text": "Eupen ligt in het Duitse taalgebied en maakt deel uit van het Waalse Gewest." },
+      { "id": "c", "text": "Eupen ligt in een apart Duitstalig gewest naast het Waalse Gewest." },
+      { "id": "d", "text": "Eupen ligt in een tweetalig Frans-Duits taalgebied in de provincie Luik." }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Een taalgebied en een gewest zijn twee verschillende indelingen van België. Eupen ligt in het Duitse taalgebied. Dat gebied behoort tot de provincie Luik en tot het Waalse Gewest.",
+    "distractorExplanations": {
+      "a": "In Eupen is Duits de bestuurstaal. De taalfaciliteiten zijn er voor Franstaligen, niet voor Duitstaligen.",
+      "c": "België heeft een Duitstalige Gemeenschap, maar geen apart Duitstalig gewest. Eupen ligt in het Waalse Gewest.",
+      "d": "Het tweetalige taalgebied in België is Brussel-Hoofdstad. Taalfaciliteiten maken van Eupen geen tweetalig taalgebied."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Belgische Grondwet, artikelen 2 tot 5 — gemeenschappen, gewesten, taalgebieden en provincies; Duitstalige Gemeenschap van België — geografische ligging van de negen gemeenten."
+  },
+  {
+    "id": "belgium-flanders-mo-readiness-check-preview-025",
+    "examSlug": "belgium-flanders-mo-readiness-check",
+    "topicId": "society-daily",
+    "prompt": "Vandaag geef je de sleutels van je huurwoning aan de nieuwe huurder. Er zijn nog klassieke meters voor gas en elektriciteit. Je wil kunnen bewijzen tot welke meterstanden het verbruik voor jouw rekening is. Wat doe je?",
+    "options": [
+      { "id": "a", "text": "Jullie vullen samen het energieovernamedocument in en tekenen het." },
+      { "id": "b", "text": "Jullie bezorgen de leverancier een kopie van het nieuwe huurcontract." },
+      { "id": "c", "text": "Jullie gebruiken de meterstanden op je laatste jaarlijkse afrekening." },
+      { "id": "d", "text": "Jullie laten de leverancier het verbruik verdelen volgens de huurperiodes." }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Lees de meters samen af op de dag van de sleuteloverdracht. Zet de standen en de datum op het energieovernamedocument. Onderteken het allebei, bewaar elk een exemplaar en meld de verhuis aan je energieleverancier.",
+    "distractorExplanations": {
+      "b": "De begindatum in het huurcontract zegt niets over de stand van de gasmeter en de elektriciteitsmeter bij de sleuteloverdracht.",
+      "c": "De standen op de jaarafrekening horen bij een vroegere opname. Het verbruik tussen die opname en vandaag ontbreekt dan.",
+      "d": "Een verdeling per dag is een schatting. In een koude maand kan je veel meer gas verbruiken dan in een warme maand."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Vlaamse Nutsregulator — verhuizen en het energieovernamedocument voor elektriciteit en aardgas met een klassieke meter."
+  }
+]

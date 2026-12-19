@@ -1,0 +1,827 @@
+[
+  {
+    "id": "frm-part-1-readiness-check-preview-001",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "financial-markets",
+    "difficulty": "medium",
+    "prompt": "A dealer must roll an overnight repo today. The dealer borrowed the maximum against $100 million of bonds at a 2% haircut. The bonds are now worth $95 million and the lender requires a 10% haircut. With no extra collateral and ignoring interest, how much additional cash must the dealer find to roll the position?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$4.9 million"
+      },
+      {
+        "id": "b",
+        "text": "$12.5 million"
+      },
+      {
+        "id": "c",
+        "text": "$8 million"
+      },
+      {
+        "id": "d",
+        "text": "$9.5 million"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The old principal is $100 million × 0.98 = $98 million. The same bonds now support $95 million × 0.90 = $85.5 million. The dealer must bridge the $12.5 million difference today.",
+    "sourceNote": "Repurchase agreements and collateral haircuts",
+    "distractorExplanations": {
+      "a": "The $5 million price decline costs $4.9 million of borrowing capacity at the old 2% haircut. The haircut also rose.",
+      "c": "Applying the 8 percentage point haircut increase to $100 million holds collateral value fixed despite the price decline.",
+      "d": "Ten percent of $95 million is the new collateral cushion, not the gap between the old debt and the new advance."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-002",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "valuation-models",
+    "difficulty": "hard",
+    "prompt": "A desk uses 100 equally likely one-day loss scenarios. The three largest losses are $12 million, $8 million and $5 million. For expected shortfall, the desk averages exactly the worst 2.5% of probability mass, splitting a scenario if needed. What is its 97.5% expected shortfall, stated as a positive loss?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$10 million"
+      },
+      {
+        "id": "b",
+        "text": "$5 million"
+      },
+      {
+        "id": "c",
+        "text": "$8.33 million"
+      },
+      {
+        "id": "d",
+        "text": "$9 million"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Each scenario has 1% probability. The tail contains the two largest losses and half the third scenario. In millions of dollars, the conditional mean is (12 + 8 + 0.5 × 5) / 2.5 = 9.",
+    "sourceNote": "Historical simulation and tail risk",
+    "distractorExplanations": {
+      "a": "Averaging $12 million and $8 million covers just 2% of the distribution and omits the fractional observation.",
+      "b": "The third loss is the boundary value. Reporting it ignores the severity of the two larger losses.",
+      "c": "Averaging all three losses gives $25 million / 3, using 3% of probability mass instead of 2.5%."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-003",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "foundations",
+    "difficulty": "medium",
+    "prompt": "An oil distributor sells fuel at fixed prices for five years and hedges its purchase costs with long near-month futures that it rolls. Customers pay on delivery and post no collateral. After a sharp fall in oil prices, why might the distributor need an emergency credit line even if the hedge offsets the change in contract value?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The price decline makes fixed-price sales less valuable to the distributor."
+      },
+      {
+        "id": "b",
+        "text": "The clearinghouse collects the entire purchase price on each futures roll."
+      },
+      {
+        "id": "c",
+        "text": "Futures losses settle before the savings on fuel purchases arrive."
+      },
+      {
+        "id": "d",
+        "text": "Customers can demand cash collateral for gains on their fixed-price purchases."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "The long futures generate daily cash outflows as prices fall. The distributor benefits from cheaper fuel when it buys for delivery, but cannot use those future savings to meet today's margin calls.",
+    "sourceNote": "Metallgesellschaft case study: stack-and-roll hedging",
+    "distractorExplanations": {
+      "a": "A seller benefits when the cost of sourcing fuel falls while the contracted selling price stays fixed.",
+      "b": "Opening the replacement futures requires margin, not prepayment of the full notional value of the fuel.",
+      "d": "The buyers are locked into above-market prices and have no gain to collect. The contracts also lack collateral payments."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-004",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "quant-analysis",
+    "difficulty": "medium",
+    "prompt": "A bank expects 2% of borrowers to default within a year. Its alert system flags 98% of those who will default and 8% of those who will not. For a randomly selected borrower flagged today, what is the probability of default within a year?",
+    "options": [
+      {
+        "id": "a",
+        "text": "98%"
+      },
+      {
+        "id": "b",
+        "text": "1.96%"
+      },
+      {
+        "id": "c",
+        "text": "92.45%"
+      },
+      {
+        "id": "d",
+        "text": "20%"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "In a pool of 10,000, expect 196 flagged defaults (200 × 0.98) and 784 flagged nondefaults (9,800 × 0.08). Among the 980 flagged borrowers, 196 / 980 = 20% are expected to default.",
+    "sourceNote": "Conditional probability and credit screening",
+    "distractorExplanations": {
+      "a": "This is the probability of a flag given default. The bank needs the reverse conditional probability.",
+      "b": "Multiplying 2% by 98% gives the joint probability of a flag and a default across the entire pool.",
+      "c": "Dividing 0.98 by 0.98 + 0.08 implicitly gives defaulters and nondefaulters equal prior probabilities."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-005",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "financial-markets",
+    "difficulty": "hard",
+    "prompt": "A borrower pays fixed at 5% and receives floating on a $20 million forward rate agreement covering 90 days. The reference rate fixes at 6% today. The contract settles today, at the start of the loan, using simple ACT/360 rates and discounting at the fixing. What is the borrower's cash flow to the nearest dollar, with receipts positive?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−$49,261"
+      },
+      {
+        "id": "b",
+        "text": "+$49,261"
+      },
+      {
+        "id": "c",
+        "text": "+$49,383"
+      },
+      {
+        "id": "d",
+        "text": "+$50,000"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The floating receipt exceeds the fixed payment by $20 million × 0.01 × 90/360 = $50,000 at loan maturity. Settling now gives the borrower $50,000 / (1 + 0.06 × 90/360) = $49,261 rounded.",
+    "sourceNote": "Forward rate agreements and settlement conventions",
+    "distractorExplanations": {
+      "a": "This is the fixed receiver's cash flow. The borrower receives the higher floating rate and gains when the fixing exceeds 5%.",
+      "c": "Dividing $50,000 by 1.0125 discounts at the 5% contract rate rather than the 6% reference fixing.",
+      "d": "This is the interest difference at the end of the loan. Payment at the start requires discounting for 90 days."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-006",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "valuation-models",
+    "difficulty": "medium",
+    "prompt": "An insurer holds a bond with modified duration of 5 years and convexity of 80 years squared, defined as the second yield derivative of price divided by price. If its annual yield rises immediately by 50 basis points, what is the estimated percentage price change through second order?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−2.4%"
+      },
+      {
+        "id": "b",
+        "text": "−2.6%"
+      },
+      {
+        "id": "c",
+        "text": "−2.5%"
+      },
+      {
+        "id": "d",
+        "text": "−2.3%"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Use the decimal yield change of 0.005. The duration term is −5 × 0.005 = −0.025 and the convexity correction is 0.5 × 80 × 0.005² = 0.001. Positive convexity softens the loss to 2.4%.",
+    "sourceNote": "Fixed-income price sensitivity",
+    "distractorExplanations": {
+      "b": "Subtracting the 0.1 percentage point convexity correction reverses its sign. The squared yield change is positive.",
+      "c": "The duration term alone gives a 2.5% decline. This linear estimate omits the upward curvature adjustment.",
+      "d": "Adding 80 × 0.005² gives twice the correct adjustment because the second-order expansion includes a factor of one-half."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-007",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "quant-analysis",
+    "difficulty": "medium",
+    "prompt": "A market maker forecasts the daily closing bid-ask spread in basis points using an AR(1) model. Each close equals 0.4 plus 0.8 times the previous close plus an innovation with conditional mean zero. Today's spread is 7 basis points. What spread should the desk forecast two trading days ahead?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2 basis points"
+      },
+      {
+        "id": "b",
+        "text": "5.2 basis points"
+      },
+      {
+        "id": "c",
+        "text": "4.48 basis points"
+      },
+      {
+        "id": "d",
+        "text": "6 basis points"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Tomorrow's forecast is 0.4 + 0.8 × 7 = 6 basis points. Use that forecast as the next lag: 0.4 + 0.8 × 6 = 5.2 basis points. The spread moves toward its long-run mean gradually.",
+    "sourceNote": "Stationary time series and multistep forecasts",
+    "distractorExplanations": {
+      "a": "The unconditional mean is 0.4 / (1 − 0.8) = 2. The current spread still affects a two-day forecast.",
+      "c": "The calculation 0.8² × 7 drops the intercept from both forecast steps.",
+      "d": "The value 0.4 + 0.8 × 7 is tomorrow's forecast. A second iteration is needed for the requested horizon."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-008",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "financial-markets",
+    "difficulty": "medium",
+    "prompt": "A fund holds the mezzanine tranche of a $100 million loan pool. Equity absorbs losses from 0% to 5% of original pool principal, mezzanine from 5% to 15%, and senior above 15%. With no other credit support or principal repayments, cumulative losses net of recoveries reach $8 million. What share of original mezzanine principal is written off?",
+    "options": [
+      {
+        "id": "a",
+        "text": "80%"
+      },
+      {
+        "id": "b",
+        "text": "3%"
+      },
+      {
+        "id": "c",
+        "text": "30%"
+      },
+      {
+        "id": "d",
+        "text": "100%"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Equity absorbs the first $5 million, leaving $3 million for mezzanine. The mezzanine tranche began with (15% − 5%) × $100 million = $10 million. Its write-down is $3 million / $10 million = 30%.",
+    "sourceNote": "Securitization and tranche loss allocation",
+    "distractorExplanations": {
+      "a": "Charging all $8 million to the $10 million mezzanine tranche skips the $5 million first-loss equity layer.",
+      "b": "The $3 million mezzanine loss equals 3% of the original pool, but the fund measures loss against the tranche principal.",
+      "d": "Losses of $5 million exhaust equity and begin to affect mezzanine. A full mezzanine write-off would require $15 million of pool losses."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-009",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "foundations",
+    "difficulty": "easy",
+    "prompt": "A pension trustee wants to separate a manager's performance from compensation for market risk. Last year the portfolio returned 14%, the market returned 11% and the risk-free return was 4%. With a portfolio beta of 1.2, what was Jensen's alpha for the year?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0.8%"
+      },
+      {
+        "id": "b",
+        "text": "1.6%"
+      },
+      {
+        "id": "c",
+        "text": "3.0%"
+      },
+      {
+        "id": "d",
+        "text": "10.0%"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The CAPM benchmark is 4% + 1.2 × (11% − 4%) = 12.4%. The portfolio beat that risk-adjusted benchmark by 14% − 12.4% = 1.6 percentage points.",
+    "sourceNote": "CAPM and portfolio performance evaluation",
+    "distractorExplanations": {
+      "a": "Subtracting 1.2 × 11% from 14% scales the full market return by beta, including the risk-free component.",
+      "c": "The difference of 14% and 11% measures raw outperformance and implicitly assigns the manager a beta of 1.",
+      "d": "Subtracting 4% from 14% gives the portfolio's excess return before allowing for its systematic risk."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-010",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "valuation-models",
+    "difficulty": "hard",
+    "prompt": "A desk forecasts daily variance with GARCH(1,1). For decimal returns the intercept is 0.000002, the weight on the latest squared shock is 0.08 and the weight on the prior variance is 0.90. Today's forecast volatility was 1% and today's return shock was −3%. What is tomorrow's forecast daily volatility, rounded to 0.01 percentage point?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1.28%"
+      },
+      {
+        "id": "b",
+        "text": "0.86%"
+      },
+      {
+        "id": "c",
+        "text": "0.96%"
+      },
+      {
+        "id": "d",
+        "text": "2.86%"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Update the variance first: 0.000002 + 0.08 × (−0.03)² + 0.90 × 0.01² = 0.000164. Taking the square root gives 0.012806, or about 1.28% for one day.",
+    "sourceNote": "Conditional volatility estimation",
+    "distractorExplanations": {
+      "b": "Leaving out the prior variance gives a variance of 0.000074 and a volatility near 0.86%. This drops the persistence term.",
+      "c": "Ignoring the new shock leaves 0.000002 + 0.90 × 0.01² = 0.000092. The negative shock contributes positive squared error.",
+      "d": "Swapping the shock and variance weights gives 0.000820 in variance. This places 90% weight on the latest squared shock."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-011",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "quant-analysis",
+    "difficulty": "medium",
+    "prompt": "A validator regresses realized daily losses on yesterday's one-day loss forecasts with an intercept. Under the classical normal linear model, she wants a single 5% test of whether the intercept is zero and the slope is one jointly. Which procedure tests that null?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use an F-test with both restrictions imposed."
+      },
+      {
+        "id": "b",
+        "text": "Reject if either coefficient fails its separate 5% t-test."
+      },
+      {
+        "id": "c",
+        "text": "Use the regression's overall F-test against a constant model."
+      },
+      {
+        "id": "d",
+        "text": "Test whether the mean realized loss equals the mean forecast."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The null fixes two coefficients at specified values. A joint F-test compares the residual sums of squares of the restricted and unrestricted models while accounting for dependence between coefficient estimates.",
+    "sourceNote": "Linear regression and hypothesis testing",
+    "distractorExplanations": {
+      "b": "Two separate rejection opportunities generally change the overall false rejection probability from the intended 5%.",
+      "c": "The usual overall test here sets the slope to zero and leaves the intercept free. Neither restriction matches the proposed null.",
+      "d": "Average errors can cancel even when the slope differs from one. A mean test does not impose both calibration conditions."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-012",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "financial-markets",
+    "difficulty": "medium",
+    "prompt": "A US exporter sells futures on €2 million to hedge a €2 million receipt due in three months. On receipt, it converts the euros and closes the futures before expiry. Over the hedge, spot rose $0.030 per euro and futures rose $0.025 per euro. Ignoring interest and costs, what is the combined dollar gain or loss relative to the initial spot value?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−$10,000"
+      },
+      {
+        "id": "b",
+        "text": "+$10,000"
+      },
+      {
+        "id": "c",
+        "text": "+$60,000"
+      },
+      {
+        "id": "d",
+        "text": "+$110,000"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The euros gained €2 million × $0.030 per euro = $60,000. The short futures lost €2 million × $0.025 per euro = $50,000. The net gain reflects a $0.005 per euro increase in spot minus futures.",
+    "sourceNote": "Currency futures and hedge effectiveness",
+    "distractorExplanations": {
+      "a": "This reverses the exposure signs. An exporter receiving euros gains on spot appreciation and loses on the short futures.",
+      "c": "The spot receipt rose by $60,000, but closing the short futures also realizes a $50,000 cumulative loss.",
+      "d": "Adding $60,000 and $50,000 treats the futures as a long position. The exporter sold the contracts."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-013",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "foundations",
+    "difficulty": "easy",
+    "prompt": "A GARP member is scoring bids for her employer's new risk system. One bidder employs her brother as head of sales. The committee uses a standardized scorecard. Under the GARP Code of Conduct, what should she do before scoring?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tell her brother to stay out of the sales presentation."
+      },
+      {
+        "id": "b",
+        "text": "Ask a colleague to review her completed scorecard."
+      },
+      {
+        "id": "c",
+        "text": "Disclose the family tie to her employer."
+      },
+      {
+        "id": "d",
+        "text": "Document her impartiality in her private assessment notes."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "The relationship could reasonably call her objectivity into question. Early disclosure lets the employer address the conflict, including possible reassignment, before her scores affect the selection.",
+    "sourceNote": "GARP Code of Conduct: professional integrity",
+    "distractorExplanations": {
+      "a": "Changing the presenter does not remove the sales head's interest in the outcome or inform the employer.",
+      "b": "A second review may detect scoring errors, but it leaves the relationship undisclosed during the evaluation.",
+      "d": "A private record of her own judgment does not give the employer a chance to manage the potential conflict."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-014",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "valuation-models",
+    "difficulty": "medium",
+    "prompt": "A dealer's equity option book has net delta of +3,000 shares and net gamma of −500 shares per dollar. The stock price jumps $4 immediately. Holding volatility, time and rates fixed, what is the approximate change in the book's value using delta and gamma, with gains positive?",
+    "options": [
+      {
+        "id": "a",
+        "text": "+$8,000"
+      },
+      {
+        "id": "b",
+        "text": "+$4,000"
+      },
+      {
+        "id": "c",
+        "text": "+$12,000"
+      },
+      {
+        "id": "d",
+        "text": "+$16,000"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The linear gain is 3,000 × $4 = $12,000. The curvature term is 0.5 × (−500) × 4² = −$4,000. Negative gamma reduces the gain as the stock rises, leaving about $8,000.",
+    "sourceNote": "Option portfolio sensitivities",
+    "distractorExplanations": {
+      "b": "Using the full gamma times the squared price move subtracts $8,000 instead of the half-weighted $4,000 correction.",
+      "c": "The initial delta gives $12,000 before allowing for the decline in delta as the stock rises.",
+      "d": "Adding $4,000 to the linear gain treats gamma as positive. A short-gamma book has negative curvature."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-015",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "financial-markets",
+    "difficulty": "easy",
+    "prompt": "A trader checks quotes for European options on a non-dividend-paying stock worth $80. A six-month call with an $85 strike costs $5. A default-free bond paying $85 at expiry costs $81 today. With frictionless borrowing and lending at the same rate, what put price per share is consistent with no arbitrage for the same strike and expiry?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$10"
+      },
+      {
+        "id": "b",
+        "text": "$0"
+      },
+      {
+        "id": "c",
+        "text": "$4"
+      },
+      {
+        "id": "d",
+        "text": "$6"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "A call plus the bond and a put plus the stock each pay the greater of the terminal stock price and $85. Matching today's costs gives put value = $5 + $81 − $80 = $6.",
+    "sourceNote": "European option price relationships",
+    "distractorExplanations": {
+      "a": "Using the $85 strike instead of its $81 present value ignores the interest earned before exercise.",
+      "b": "The stock plus call is not the replicating portfolio. Subtracting the $85 strike from $80 + $5 also mixes payment dates.",
+      "c": "Adding stock minus bond value to the call gives $5 + $80 − $81. The stock and bond signs are reversed for a put."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-016",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "quant-analysis",
+    "difficulty": "medium",
+    "prompt": "A risk analyst models a fund's one-year simple return as 60% of the stock index return plus 40% of the bond index return. Annual volatilities are 20% and 8%, respectively, and the return correlation is 0.20. What is the fund's annual volatility to the nearest 0.1 percentage point?",
+    "options": [
+      {
+        "id": "a",
+        "text": "13.0%"
+      },
+      {
+        "id": "b",
+        "text": "12.4%"
+      },
+      {
+        "id": "c",
+        "text": "12.7%"
+      },
+      {
+        "id": "d",
+        "text": "15.2%"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The weighted volatilities are 0.12 and 0.032. Return variance is 0.12² + 0.032² + 2 × 0.20 × 0.12 × 0.032 = 0.01696. Its square root is approximately 13.0%.",
+    "sourceNote": "Covariance and linear combinations of random variables",
+    "distractorExplanations": {
+      "b": "Zero correlation would give a variance of 0.015424 and volatility near 12.4%. Positive covariance raises this estimate.",
+      "c": "Counting the covariance term once gives 0.016192 in variance. The cross product enters twice when a sum is squared.",
+      "d": "Adding 12% and 3.2% assumes perfect positive correlation, eliminating the diversification benefit."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-017",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "foundations",
+    "difficulty": "easy",
+    "prompt": "A derivatives desk disputes a limit breach because its own pricing model shows a smaller exposure. Under the three-lines model, who should provide the routine second-line challenge to the desk's estimate and escalate any unresolved breach?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The board risk committee overseeing appetite"
+      },
+      {
+        "id": "b",
+        "text": "The head trader supervising the portfolio"
+      },
+      {
+        "id": "c",
+        "text": "The internal audit team assigned to trading"
+      },
+      {
+        "id": "d",
+        "text": "The independent market risk team"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The desk owns its exposure. A risk team outside the trading line monitors limits and challenges how exposures are measured. Internal audit separately assesses whether those controls work.",
+    "sourceNote": "Risk governance and the three lines model",
+    "distractorExplanations": {
+      "a": "The board oversees appetite and significant escalations. Routine exposure validation is a management control, not a board operation.",
+      "b": "The trading supervisor owns the position and is part of the first line, even when reviewing another trader's work.",
+      "c": "Audit provides third-line assurance. Running the daily limit control would put auditors in the position of reviewing their own work."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-018",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "valuation-models",
+    "difficulty": "easy",
+    "prompt": "A lender's one-year loan loss distribution has a mean of $25 million and a 99.9th percentile of $120 million. Provisions fully cover the mean. If the bank targets enough total resources to absorb the 99.9th percentile loss, how much economic capital is needed in addition to provisions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$25 million"
+      },
+      {
+        "id": "b",
+        "text": "$95 million"
+      },
+      {
+        "id": "c",
+        "text": "$120 million"
+      },
+      {
+        "id": "d",
+        "text": "$145 million"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The percentile is a total loss, including the expected component. Capital covers the unexpected portion at the chosen confidence level: $120 million − $25 million = $95 million.",
+    "sourceNote": "Credit loss distributions and economic capital",
+    "distractorExplanations": {
+      "a": "The mean loss is already provisioned. Holding that amount again would bring total coverage to just $50 million.",
+      "c": "This is the total target for provisions plus capital. Using it as additional capital counts the provisioned amount twice.",
+      "d": "Adding the mean to the percentile treats expected loss as an extra obligation rather than a component of the modeled loss."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-019",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "financial-markets",
+    "difficulty": "medium",
+    "prompt": "A company pays 3.5% fixed and receives floating on a $20 million interest rate swap. Just after a payment and reset, a swap with identical remaining dates and floating terms trades at 4.5% par. The discounted fixed-leg accrual factors sum to 2.8 years. Ignoring credit and funding adjustments, what is the existing swap worth to the company?",
+    "options": [
+      {
+        "id": "a",
+        "text": "+$2,520,000"
+      },
+      {
+        "id": "b",
+        "text": "−$560,000"
+      },
+      {
+        "id": "c",
+        "text": "+$200,000"
+      },
+      {
+        "id": "d",
+        "text": "+$560,000"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Offset the existing floating receipts by paying floating on a new par swap. The remaining annual fixed receipt is 4.5% − 3.5% = 1% of notional. Its present value is $20 million × 0.01 × 2.8 = $560,000.",
+    "sourceNote": "Interest rate swaps and par rates",
+    "distractorExplanations": {
+      "a": "Multiplying 4.5% by $20 million and 2.8 values the replacement fixed receipts without deducting the existing fixed payments.",
+      "b": "The fixed payer benefits from paying below the current par rate. This negative value belongs to the fixed receiver.",
+      "c": "One percent of $20 million is the annual cash flow difference. It must be valued over the full remaining payment schedule."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-020",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "quant-analysis",
+    "difficulty": "hard",
+    "prompt": "An analyst regresses one-year loan losses on borrower characteristics using independent observations. The conditional mean is correctly specified, but residual variance grows with loan size. In a large sample, how should she test a slope while retaining the original OLS coefficient estimates?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Refit by weighted least squares using inverse error variances."
+      },
+      {
+        "id": "b",
+        "text": "Use conventional standard errors after centering loan size."
+      },
+      {
+        "id": "c",
+        "text": "Use heteroskedasticity-robust standard errors."
+      },
+      {
+        "id": "d",
+        "text": "Use conventional standard errors because observations are independent."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "With zero conditional mean errors, unequal variances do not by themselves bias the OLS slopes. A robust covariance estimate adjusts inference for unequal error variances without refitting the mean equation.",
+    "sourceNote": "Regression diagnostics and inference",
+    "distractorExplanations": {
+      "a": "Correct weighting can improve efficiency, but generally changes the slope estimates that the analyst must retain.",
+      "b": "Centering shifts the intercept but leaves fitted values and residuals unchanged. It cannot stabilize the residual variance.",
+      "d": "Independence rules out cross-observation dependence, not unequal variances. The conventional covariance formula still assumes constant variance."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-021",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "foundations",
+    "difficulty": "medium",
+    "prompt": "A lending unit forecasts annual revenue net of funding costs of $50 million, operating costs of $20 million and expected credit losses of $10 million. Economic capital is fixed at $125 million. Ignoring taxes, how much can annual expected losses increase before pretax RAROC falls below the 12% hurdle, holding other inputs fixed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$15 million"
+      },
+      {
+        "id": "b",
+        "text": "$10 million"
+      },
+      {
+        "id": "c",
+        "text": "$5 million"
+      },
+      {
+        "id": "d",
+        "text": "$20 million"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "At the hurdle the unit needs $125 million × 12% = $15 million of risk-adjusted income. It currently expects $50 million − $20 million − $10 million = $20 million, leaving a $5 million cushion.",
+    "sourceNote": "Risk-adjusted performance and capital allocation",
+    "distractorExplanations": {
+      "a": "Revenue less operating costs and required income leaves $15 million for total expected losses, including the existing $10 million.",
+      "b": "This is the current loss forecast. An increase of that size would leave $10 million of income, or 8% of capital.",
+      "d": "This is current risk-adjusted income. Losing all of it would drive RAROC to zero rather than to the 12% hurdle."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-022",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "valuation-models",
+    "difficulty": "medium",
+    "prompt": "A bank records five exceptions in 500 trading days for its 99% one-day VaR. All five occur on consecutive days. Which check most directly investigates the concern that a breach makes another breach more likely the next day?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Test independence of successive exception indicators."
+      },
+      {
+        "id": "b",
+        "text": "Test unconditional coverage using the total exception count."
+      },
+      {
+        "id": "c",
+        "text": "Compare the average exception loss with expected shortfall."
+      },
+      {
+        "id": "d",
+        "text": "Compare average forecast VaR on the first and last 250 days."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Five exceptions match the expected count of 500 × 1%. Their timing still matters. Comparing next-day breach frequencies after breach and nonbreach days tests for clustering that a count alone misses.",
+    "sourceNote": "Value at risk model backtesting",
+    "distractorExplanations": {
+      "b": "A count test gives the same result for scattered and consecutive breaches. It discards the ordering needed here.",
+      "c": "This examines the severity of tail losses, not whether the occurrence of one breach predicts another.",
+      "d": "Changes in the level of VaR need not track dependence between consecutive exceptions. A cluster can occur within either half."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-023",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "financial-markets",
+    "difficulty": "easy",
+    "prompt": "A bank buys cash-settled credit default swap protection on $10 million of a firm's debt with a 200 basis point annual running premium. The firm defaults during the coverage period and the auction sets a final price of 35% of par. Ignoring accrued premium, how much does the protection seller owe the bank at settlement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$3.5 million"
+      },
+      {
+        "id": "b",
+        "text": "$200,000"
+      },
+      {
+        "id": "c",
+        "text": "$6.5 million"
+      },
+      {
+        "id": "d",
+        "text": "$10.0 million"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Cash settlement compensates for the shortfall from par, not the recovered value. The seller owes $10 million × (1 − 0.35) = $6.5 million. The running premium is a separate cash flow.",
+    "sourceNote": "Credit derivatives and auction settlement",
+    "distractorExplanations": {
+      "a": "The auction values the debt at 35% of par. This is the recovered amount rather than the 65% shortfall.",
+      "b": "The annual premium is 0.02 × $10 million = $200,000. It is paid by the buyer, not the seller's default payment.",
+      "d": "Full notional would be exchanged for eligible debt under physical settlement. Cash settlement deducts the auction value."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-024",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "valuation-models",
+    "difficulty": "hard",
+    "prompt": "A market maker prices a one-year European put with a $54 strike. A non-dividend-paying stock trades at $50 and will finish at either $60 or $40 in a one-step tree. The one-year risk-free return is 5%, with frictionless borrowing, lending and short selling. What is the no-arbitrage put value per share today?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$5.25"
+      },
+      {
+        "id": "b",
+        "text": "$5"
+      },
+      {
+        "id": "c",
+        "text": "$6.67"
+      },
+      {
+        "id": "d",
+        "text": "$8.33"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The risk-neutral expected stock price is $50 × 1.05 = $52.50. The down probability is (60 − 52.50) / (60 − 40) = 0.375. The put pays $14 down and zero up, so its value is 0.375 × $14 / 1.05 = $5.",
+    "sourceNote": "One-period binomial option valuation",
+    "distractorExplanations": {
+      "a": "The risk-neutral expected payoff is 0.375 × $14 = $5.25 at expiry. It still needs to be discounted one year.",
+      "c": "Giving each outcome equal weight yields $7 / 1.05. These weights imply zero expected stock growth instead of the risk-free return.",
+      "d": "The up probability is 0.625. Applying it to the $14 down-state payoff gives $8.75 / 1.05 and reverses the states."
+    }
+  },
+  {
+    "id": "frm-part-1-readiness-check-preview-025",
+    "examSlug": "frm-part-1-readiness-check",
+    "topicId": "financial-markets",
+    "difficulty": "hard",
+    "prompt": "A Treasury futures short must deliver today at a futures settlement price of $100 per $100 face value. Each choice gives an eligible bond's clean price per $100 face and conversion factor. Accrued interest is the same in purchase and delivery for each bond. Ignoring fees, which bond is cheapest to deliver?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$104.80 at 1.044"
+      },
+      {
+        "id": "b",
+        "text": "$96.10 at 0.955"
+      },
+      {
+        "id": "c",
+        "text": "$94.50 at 0.944"
+      },
+      {
+        "id": "d",
+        "text": "$105.20 at 1.050"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Minimize clean purchase price minus futures price times conversion factor. Accrued interest cancels. The $94.50 bond costs $94.50 − $100 × 0.944 = $0.10 net per $100 face, the smallest gap.",
+    "sourceNote": "Treasury futures delivery mechanics",
+    "distractorExplanations": {
+      "a": "The conversion factor raises the clean invoice amount to $104.40, still $0.40 below the purchase price.",
+      "b": "The clean invoice amount is $95.50, leaving a delivery cost of $0.60 per $100 face despite the below-par price.",
+      "d": "This bond earns the largest clean invoice amount, $105.00, but costs $0.20 more to purchase per $100 face."
+    }
+  }
+]

@@ -1,8 +1,9 @@
 import { EXAM_PASS_GENERIC_LABEL } from "./exam-pass-buyer";
+import { hasCuratedPreview } from "./free-preview";
 import type { MockExamConfig } from "./types";
 
 /**
- * The first questions in bank order are free with unlimited retakes; Exam Pass unlocks the full session.
+ * A fixed sample is free with unlimited retakes; Exam Pass unlocks the full session.
  *
  * Timer rule (all mocks): FREE_DIAGNOSTIC_QUESTIONS = 25 when the full session is longer.
  * `freeDiagnosticMinutes` scales linearly from the full mock pace:
@@ -45,8 +46,11 @@ export function freeSessionFacts(
 }
 
 /** Catalog/markdown line: free diagnostic, then full mock on Exam Pass. */
-export function freeVersionLine(config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">) {
+export function freeVersionLine(config: FreeCountConfig & { durationMinutes: number; slug?: string }) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
+  if (config.slug && hasCuratedPreview(config.slug)) {
+    return `fixed ${freeQuestionCount}-question practice sample / ${freeDurationMinutes} minutes (unlimited free retakes, no signup); full ${config.questionCount}-question mock and answer review on ${EXAM_PASS_GENERIC_LABEL}`;
+  }
   return hasShortFreeDiagnostic(config)
     ? `first ${freeQuestionCount} questions free in fixed bank order / ${freeDurationMinutes}-minute diagnostic (unlimited retakes, no signup); full ${config.questionCount}-question mock, readiness score, and error explanations on ${EXAM_PASS_GENERIC_LABEL}`
     : `first ${freeQuestionCount} questions free in fixed bank order / ${freeDurationMinutes}-minute mock (unlimited retakes, no signup)`;
@@ -86,9 +90,12 @@ export function mockLengthShort(config: Pick<MockExamConfig, "questionCount" | "
 
 /** Short clause for meta/FAQ copy: what the free first attempt is on this mock. */
 export function freeAccessClause(
-  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">,
+  config: FreeCountConfig & { durationMinutes: number; slug?: string },
 ) {
   const freeCount = resolveFreeQuestionCount(config);
+  if (config.slug && hasCuratedPreview(config.slug)) {
+    return `same ${freeCount} practice questions free, unlimited retakes`;
+  }
   return hasShortFreeDiagnostic(config)
     ? `first ${freeCount} questions free in bank order, unlimited retakes`
     : "first questions free in bank order, unlimited retakes";

@@ -22,7 +22,7 @@ Products without a mock and catalog totals: bottom of this file.
 | Status | Mock | Anki | Session / bank | Last work | Issues |
 |---|---|---|---|---|---|
 | rewrite | `us-citizenship-readiness-check` | live | 30 / 128 | 2026-12-06 | FAIL (60 items + bank-level): correct, correct >40% longer than every distractor |
-| small-bank | `unarmed-security-officer-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
+| small-bank | `unarmed-security-officer-readiness-check` | planned | 60 / 60 | 2026-12-19 | bank 60 for 60Q session |
 | unreviewed | `sie-quick-diagnostic` | live | 25 / 250 | 2026-11-14 | bank quality not audited: missing git export or audit result |
 | ok | `abo-optician-readiness-check` | live | 60 / 220 | 2026-11-23 | — |
 | ok | `ace-cpt-readiness-check` | live | 60 / 300 | 2026-10-14 | — |
@@ -34,7 +34,7 @@ Products without a mock and catalog totals: bottom of this file.
 | ok | `bms-bas-readiness-check` | live | 60 / 120 | 2026-10-31 | — |
 | ok | `california-real-estate-readiness-check` | live | 60 / 120 | 2026-11-03 | — |
 | ok | `ccht-dialysis-readiness-check` | live | 60 / 220 | 2026-11-16 | — |
-| ok | `cdcp-readiness-check` | live | 40 / 250 | 2026-11-07 | — |
+| ok | `cdcp-readiness-check` | live | 40 / 250 | 2026-12-19 | — |
 | ok | `cem-readiness-check` | live | 50 / 250 | 2026-10-15 | — |
 | ok | `cfa-level-1-readiness-check` | live | 60 / 300 | 2026-12-19 | — |
 | ok | `cfa-level-2-readiness-check` | live | 60 / 250 | 2026-12-19 | — |
@@ -47,18 +47,18 @@ Products without a mock and catalog totals: bottom of this file.
 | ok | `frm-part-1-readiness-check` | live | 50 / 250 | 2026-12-19 | — |
 | ok | `gmat-focus-readiness-check` | live | 45 / 200 | 2026-10-15 | — |
 | ok | `gre-readiness-check` | live | 30 / 350 | 2026-10-18 | — |
-| ok | `leed-ap-bd-c-readiness-check` | live | 60 / 120 | 2026-10-15 | — |
+| ok | `leed-ap-bd-c-readiness-check` | live | 60 / 120 | 2026-12-19 | — |
 | ok | `leed-ap-om-readiness-check` | live | 60 / 120 | 2026-10-13 | — |
 | ok | `leed-green-associate-readiness-check` | live | 60 / 220 | 2026-11-26 | — |
 | ok | `life-and-health-insurance-readiness-check` | live | 60 / 250 | 2026-11-14 | — |
 | ok | `medical-scribe-readiness-check` | live | 60 / 120 | 2026-10-15 | — |
 | ok | `mortgage-loan-originator-readiness-check` | live | 120 / 240 | 2026-10-15 | — |
-| ok | `mrics-quantity-surveying-readiness-check` | live | 50 / 250 | 2026-10-15 | — |
+| ok | `mrics-quantity-surveying-readiness-check` | live | 50 / 250 | 2026-12-19 | — |
 | ok | `mrics-readiness-check` | live | 50 / 250 | 2026-10-18 | — |
 | ok | `nebosh-readiness-check` | live | 50 / 250 | 2026-10-14 | — |
 | ok | `nha-cpct-readiness-check` | live | 120 / 240 | 2026-10-22 | — |
 | ok | `ny-real-estate-readiness-check` | live | 60 / 120 | 2026-11-07 | — |
-| ok | `parapro-readiness-check` | live | 60 / 220 | 2026-11-25 | — |
+| ok | `parapro-readiness-check` | live | 60 / 220 | 2026-12-19 | — |
 | ok | `pmp-readiness-check` | live | 51 / 346 | 2026-11-14 | — |
 | ok | `property-casualty-insurance-readiness-check` | live | 60 / 250 | 2026-11-14 | — |
 | ok | `ptcb-pharmacy-technician-mock` | live | 90 / 270 | 2026-12-19 | — |
@@ -76,7 +76,7 @@ Products without a mock and catalog totals: bottom of this file.
 | ok | `sie-full-mock` | live | 75 / 250 | 2026-11-14 | — |
 | ok | `six-sigma-green-belt-readiness-check` | live | 60 / 120 | 2026-11-07 | — |
 | ok | `tx-real-estate-readiness-check` | live | 60 / 120 | 2026-10-14 | — |
-| ok | `veterinary-assistant-readiness-check` | live | 60 / 220 | 2026-11-26 | — |
+| ok | `veterinary-assistant-readiness-check` | live | 60 / 220 | 2026-12-19 | — |
 | ok | `well-ap-readiness-check` | live | 50 / 250 | 2026-10-13 | — |
 | ok | `aama-cma-readiness-check` | planned | 60 / 120 | 2026-10-15 | — |
 | ok | `aapc-ccs-readiness-check` | planned | 60 / 120 | 2026-10-14 | — |
@@ -121,7 +121,7 @@ Products without a mock and catalog totals: bottom of this file.
 | ok | `shrm-scp-readiness-check` | planned | 60 / 120 | 2026-10-14 | — |
 | ok | `wastewater-operator-1-readiness-check` | planned | 60 / 120 | 2026-10-29 | — |
 | civic | `australian-citizenship-readiness-check` | live | 60 / 199 | 2026-12-06 | FAIL (165 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
-| civic | `belgium-flanders-mo-readiness-check` | live | 60 / 300 | 2026-12-06 | — |
+| civic | `belgium-flanders-mo-readiness-check` | live | 60 / 300 | 2026-12-19 | — |
 | civic | `belgium-wallonie-citoyennete-readiness-check` | live | 60 / 120 | 2026-11-22 | — |
 | civic | `canadian-citizenship-readiness-check` | live | 60 / 200 | 2026-12-06 | FAIL (132 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
 | civic | `ccse-espana-readiness-check` | live | 60 / 60 | 2026-12-06 | FAIL (54 items + bank-level): thin/template explanations, correct, correct >40% longer than every distractor; bank 60 for 60Q session |
@@ -131,7 +131,7 @@ Products without a mock and catalog totals: bottom of this file.
 | civic | `leben-in-deutschland-readiness-check` | live | 60 / 296 | 2026-12-06 | FAIL (159 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
 | civic | `life-in-the-uk-readiness-check` | live | 60 / 201 | 2026-12-06 | FAIL (160 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
 | civic | `luxembourg-vivre-ensemble-readiness-check` | live | 40 / 168 | 2026-10-24 | — |
-| civic | `naturalisation-francaise-readiness-check` | live | 40 / 200 | 2026-12-06 | FAIL (134 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
+| civic | `naturalisation-francaise-readiness-check` | live | 40 / 200 | 2026-12-19 | FAIL (134 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
 | civic | `naturalisation-suisse-readiness-check` | live | 60 / 120 | 2026-11-07 | — |
 | civic | `naturalizzazione-svizzera-readiness-check` | live | 60 / 120 | 2026-11-07 | — |
 | civic | `norway-statsborgerproven-readiness-check` | live | 60 / 60 | 2026-11-03 | FAIL (38 items + bank-level): template/thin distractor notes, thin/template explanations, correct, correct >40% longer than every distractor; bank 60 for 60Q session |

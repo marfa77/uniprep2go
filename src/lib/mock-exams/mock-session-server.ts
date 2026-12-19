@@ -7,7 +7,8 @@ import {
   hasServeableMockBank,
   requiredSessionQuestionCount,
 } from "./serveable-mock-questions";
-import { freePreviewAttemptSeed } from "./free-preview";
+import { freePreviewAttemptSeed, hasCuratedPreview } from "./free-preview";
+import { getCuratedPreview } from "./curated-previews.server";
 import {
   buildMockReport,
   selectSessionQuestions,
@@ -40,19 +41,23 @@ export function buildSessionQuestionSet(
   attemptSeed: string,
   free: boolean,
 ): MockQuestion[] {
-  const bank = filterServeableMockQuestions(questions);
   const target = requiredSessionQuestionCount(config, free);
 
   if (free) {
-    const preview = bank.slice(0, target);
+    const { slug } = config;
+    // Resume older drafts against their original bank and option order.
+    const curated = hasCuratedPreview(slug) && attemptSeed === freePreviewAttemptSeed(slug);
+    const source = curated ? getCuratedPreview(slug) : questions;
+    const preview = filterServeableMockQuestions(source).slice(0, target);
     if (preview.length < target) {
       console.warn(
         `[mock-session] ${config.slug} free: serving ${preview.length}/${target} questions (serveability-filtered bank)`,
       );
     }
-    return shuffleSessionOptionsOnly(preview, freePreviewAttemptSeed(config.slug));
+    return shuffleSessionOptionsOnly(preview, freePreviewAttemptSeed(slug, curated));
   }
 
+  const bank = filterServeableMockQuestions(questions);
   const cfg = sessionConfig(config, false);
   const cappedConfig: MockExamConfig =
     bank.length < cfg.questionCount

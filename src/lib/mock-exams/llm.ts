@@ -9,6 +9,7 @@ import {
 } from "./seo";
 import type { MockAccessMode, MockExamConfig } from "./types";
 import { freeSessionFacts, freeVersionLine } from "./free-diagnostic";
+import { hasCuratedPreview } from "./free-preview";
 import { getMockOfficialResources } from "./official-resources";
 import { isMockExamRunnable } from "./question-bank";
 import { getVerticalDefinition } from "./taxonomy";
@@ -93,7 +94,7 @@ export function buildMockExamFacts(config: MockExamConfig) {
     price: mockFreeAccessPriceLabel,
     pricing_note: pricingNote,
     free_attempts_per_visitor: "unlimited",
-    free_questions_order: "first_in_bank_fixed_order",
+    free_questions_order: hasCuratedPreview(config.slug) ? "fixed_preview" : "first_in_bank_fixed_order",
     free_question_count: freeSessionFacts(config).freeQuestionCount,
     free_duration_minutes: freeSessionFacts(config).freeDurationMinutes,
     mock_pass: {

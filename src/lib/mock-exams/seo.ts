@@ -2010,7 +2010,7 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
   const waitlist = config.status === "coming_soon";
 
   return [
-    ...withMockAccessDisclosure(examFaqs),
+    ...withMockAccessDisclosure(examFaqs, config.slug),
     {
       question: `Is there a free ${profile.practiceTestLabel}?`,
       answer: waitlist

@@ -1,0 +1,827 @@
+[
+  {
+    "id": "parapro-readiness-check-preview-001",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "application",
+    "difficulty": "medium",
+    "prompt": "A second grader gets 36 for 52 − 28. She explains, “Eight minus two is six, and five minus two is three.” The teacher wants you to use base-ten blocks to help her regroup. What should you ask her to do first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Build 52 and add ten ones beside the five tens."
+      },
+      {
+        "id": "b",
+        "text": "Build 28 and trade one ten for ten ones."
+      },
+      {
+        "id": "c",
+        "text": "Build both numbers and match the ones in pairs."
+      },
+      {
+        "id": "d",
+        "text": "Build 52 and trade one ten for ten ones."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "She reversed the subtraction in the ones place. Trading a ten keeps the value at 52 but gives her 4 tens and 12 ones. She can now take away 2 tens and 8 ones, leaving 24.",
+    "sourceNote": "Classroom math: subtraction with regrouping",
+    "distractorExplanations": {
+      "a": "Adding ten ones without giving up a ten changes the starting amount from 52 to 62.",
+      "b": "This breaks apart the amount to be taken away. She needs enough loose ones in the starting amount of 52.",
+      "c": "Pairing the two ones with two of the eight leaves six on the wrong side. It does not show how to take eight ones from 52."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-002",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "reading",
+    "difficulty": "medium",
+    "prompt": "Marcus stared at the clock, tapping his pencil against the desk. When his name was called for the spelling bee, he wiped his palms on his jeans and stood slowly. Which inference is best supported?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Marcus is upset about being called first."
+      },
+      {
+        "id": "b",
+        "text": "Marcus is bored with watching the contest."
+      },
+      {
+        "id": "c",
+        "text": "Marcus spent too little time practicing."
+      },
+      {
+        "id": "d",
+        "text": "Marcus feels nervous about his turn."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The tapping while he waits and the wiping of his palms just as he must stand up both suggest nervousness. The timing connects those gestures to his turn in the spelling bee.",
+    "sourceNote": "Reading: character inference",
+    "distractorExplanations": {
+      "a": "The passage does not establish the order of the contestants or suggest that he objects to it.",
+      "b": "Watching the clock could suggest boredom, but it does not explain why he wipes his palms as his turn begins.",
+      "c": "The passage shows how Marcus acts now, but gives no account of how he prepared."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-003",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "writing",
+    "difficulty": "easy",
+    "prompt": "A student writes, “The box of pencils sit by the door.” Which edit corrects subject-verb agreement without changing the number of boxes or pencils?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Change “box” to “boxes.”"
+      },
+      {
+        "id": "b",
+        "text": "Change “sit” to “sits.”"
+      },
+      {
+        "id": "c",
+        "text": "Change “pencils” to “pencil.”"
+      },
+      {
+        "id": "d",
+        "text": "Change “sit” to “are sitting.”"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The subject is the singular noun “box.” The phrase “of pencils” describes its contents. Set that phrase aside to hear the agreement: “The box sits by the door.”",
+    "sourceNote": "Writing: subject-verb agreement",
+    "distractorExplanations": {
+      "a": "The plural subject would agree with “sit,” but it would turn one box into several.",
+      "c": "The noun after “of” does not control the verb. This also changes how many pencils the box holds.",
+      "d": "The helping verb “are” still calls for a plural subject. One box would take “is sitting.”"
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-004",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "math",
+    "difficulty": "easy",
+    "prompt": "The museum admits groups of up to 12 people, counting adults and students together. What is the minimum number of groups needed for 70 students and 5 adults?",
+    "options": [
+      {
+        "id": "a",
+        "text": "8 groups"
+      },
+      {
+        "id": "b",
+        "text": "5 groups"
+      },
+      {
+        "id": "c",
+        "text": "6 groups"
+      },
+      {
+        "id": "d",
+        "text": "7 groups"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "There are 70 + 5 = 75 people. Six groups can hold 6 × 12 = 72 people, leaving 3 people who need a seventh group.",
+    "sourceNote": "Math: interpreting a remainder",
+    "distractorExplanations": {
+      "a": "Seven groups provide 84 spots. An eighth group is unnecessary because the adults can join the students.",
+      "b": "Five groups hold 5 × 12 = 60 people, fewer than the 70 students even before the adults are counted.",
+      "c": "Six groups would fit the students alone, but 72 spots leave 3 of the 75 people out."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-005",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "reading",
+    "difficulty": "easy",
+    "prompt": "Each spring, students at Lincoln Elementary plant a vegetable garden. Each class measures plant growth and records rainfall for science. In the fall, the cafeteria serves lettuce and carrots from the garden. Which statement best expresses the main idea?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The garden provides science lessons and food."
+      },
+      {
+        "id": "b",
+        "text": "Each class tracks rainfall and plant growth."
+      },
+      {
+        "id": "c",
+        "text": "The cafeteria serves vegetables grown at school."
+      },
+      {
+        "id": "d",
+        "text": "Spring is the best time to plant a school garden."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Measuring plants and recording rain are ways to learn science. Serving the harvest at lunch gives the garden a second purpose. The main idea brings both uses together.",
+    "sourceNote": "Reading: main idea and details",
+    "distractorExplanations": {
+      "b": "These measurements describe the science work but leave out what happens to the harvest.",
+      "c": "This covers the last sentence but leaves out what students learn as the plants grow.",
+      "d": "The passage tells when the students planted. It does not compare spring with other planting seasons."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-006",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "application",
+    "difficulty": "medium",
+    "prompt": "A second grader reads fluently, “Jake gave his dog a bath. Then he wagged his tail and shook water all over the kitchen.” The child says Jake shook off the water. Which prompt helps the child work out who “he” means?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Who did the washing in the first sentence?"
+      },
+      {
+        "id": "b",
+        "text": "Who in the story has a tail to wag?"
+      },
+      {
+        "id": "c",
+        "text": "Whose name comes first in the story?"
+      },
+      {
+        "id": "d",
+        "text": "What sound do you hear at the start of “shook”?"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The same character wags a tail and shakes off water. Asking about the tail directs the child to a clue that identifies the dog while leaving the child to make the connection.",
+    "sourceNote": "Classroom reading: pronoun reference",
+    "distractorExplanations": {
+      "a": "Jake did the washing. This question draws attention to the earlier action and may reinforce the child's first interpretation.",
+      "c": "The first name is Jake, but the character doing the action can change from one sentence to the next.",
+      "d": "This checks a word's opening sound. The child read the word accurately but did not connect the action to its subject."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-007",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "writing",
+    "difficulty": "medium",
+    "prompt": "A student writes, “When Ana handed Priya the map, she pointed to the lake.” The student means that Priya pointed during the handoff. Which revision makes both actions clear?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As Ana handed the map to Priya, she pointed to the lake."
+      },
+      {
+        "id": "b",
+        "text": "Priya pointed to the lake as Ana handed her the map."
+      },
+      {
+        "id": "c",
+        "text": "Ana pointed to the lake while handing Priya the map."
+      },
+      {
+        "id": "d",
+        "text": "Priya pointed to the lake before Ana handed her the map."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Putting Priya directly before “pointed” names the person making the gesture. The word “as” keeps that gesture at the same time as Ana's handoff.",
+    "sourceNote": "Writing: clear reference and timing",
+    "distractorExplanations": {
+      "a": "Moving “the map” leaves “she” with two possible referents, Ana and Priya.",
+      "c": "Ana is now the subject of both actions, so the wrong person points to the lake.",
+      "d": "The people are identified correctly, but “before” moves the gesture to an earlier time."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-008",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "math",
+    "difficulty": "medium",
+    "prompt": "An art class starts with 24 feet of ribbon. Students use 1/3 of it for banners and then 1/4 of what remains for bookmarks. How many feet are left?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12 feet"
+      },
+      {
+        "id": "b",
+        "text": "4 feet"
+      },
+      {
+        "id": "c",
+        "text": "10 feet"
+      },
+      {
+        "id": "d",
+        "text": "16 feet"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The banners use 24 ÷ 3 = 8 feet, leaving 16. The bookmarks use 16 ÷ 4 = 4 feet. Subtracting that second amount leaves 16 − 4 = 12 feet.",
+    "sourceNote": "Math: fractions of a quantity",
+    "distractorExplanations": {
+      "b": "Four feet is the amount used for bookmarks. It still has to be subtracted from the 16 feet left after the banners.",
+      "c": "This subtracts 8 feet and then 6 feet. The second fraction applies to the remaining 16 feet, not the original 24.",
+      "d": "This is the amount left after making the banners, before using any ribbon for bookmarks."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-009",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "reading",
+    "difficulty": "easy",
+    "prompt": "The spring the hikers had counted on was dry. With two miles still to go, they rationed their water, taking a few sips at each stop. What does “rationed” most nearly mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Measured the amount left in bottles"
+      },
+      {
+        "id": "b",
+        "text": "Divided equally among hikers"
+      },
+      {
+        "id": "c",
+        "text": "Saved until the end of the hike"
+      },
+      {
+        "id": "d",
+        "text": "Used in limited amounts"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The dry spring leaves the hikers with no refill. Taking just a few sips at a time shows how they control the amount they use so the supply will last.",
+    "sourceNote": "Reading: vocabulary in context",
+    "distractorExplanations": {
+      "a": "Measuring would tell them how much they have. The example describes how much they let themselves drink.",
+      "b": "The passage limits the size of each drink but does not compare how much different hikers received.",
+      "c": "The hikers drink at each stop, so they are using some of their supply along the way."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-010",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "application",
+    "difficulty": "medium",
+    "prompt": "A fourth grader's draft says, “The fair was fun. The best part was the ring toss.” The teacher wants students to develop one moment with specific details. Which question best supports that goal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "What happened when you threw your last ring?"
+      },
+      {
+        "id": "b",
+        "text": "What other games could you list after the ring toss?"
+      },
+      {
+        "id": "c",
+        "text": "What is a more exciting word you could use for “fun”?"
+      },
+      {
+        "id": "d",
+        "text": "What title would tell readers where the fair took place?"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Focusing on one throw invites the writer to describe an action, a result, and a reaction. Those details can show the reader why the game was memorable.",
+    "sourceNote": "Classroom writing: developing a scene",
+    "distractorExplanations": {
+      "b": "A list would cover more of the fair but move away from the one moment the student chose.",
+      "c": "A stronger adjective still labels the feeling without showing the reader what happened at the game.",
+      "d": "A title can establish the setting, but it does not add action or detail to the ring toss scene."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-011",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "writing",
+    "difficulty": "medium",
+    "prompt": "A draft reads, “The trail was muddy, we took the paved path.” Which revision uses standard punctuation and makes the muddy trail the reason for the route change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The trail was muddy, so we took the paved path."
+      },
+      {
+        "id": "b",
+        "text": "The trail was muddy, therefore we took the paved path."
+      },
+      {
+        "id": "c",
+        "text": "Because the trail was muddy. We took the paved path."
+      },
+      {
+        "id": "d",
+        "text": "Although the trail was muddy, we took the paved path."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Each half can stand as a sentence. A comma followed by the coordinating conjunction “so” joins the two clauses and signals that the second action follows from the first condition.",
+    "sourceNote": "Writing: joining independent clauses",
+    "distractorExplanations": {
+      "b": "“Therefore” signals a result but cannot join two complete clauses with a comma alone. Use a period or a semicolon before it.",
+      "c": "Starting with “because” makes the first part dependent on the second. A comma in place of the period would connect them.",
+      "d": "“Although” introduces a contrast. It suggests the choice was made despite the mud, not because of it."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-012",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "math",
+    "difficulty": "medium",
+    "prompt": "A student averaged 14 pages of reading per day over four days. How many pages must the student read on day five to bring the five-day average to 16 pages per day?",
+    "options": [
+      {
+        "id": "a",
+        "text": "18 pages"
+      },
+      {
+        "id": "b",
+        "text": "16 pages"
+      },
+      {
+        "id": "c",
+        "text": "24 pages"
+      },
+      {
+        "id": "d",
+        "text": "26 pages"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "The first four days account for 4 × 14 = 56 pages. A five-day mean of 16 requires 5 × 16 = 80 pages in all. The fifth day must supply 80 − 56 = 24 pages.",
+    "sourceNote": "Math: arithmetic mean",
+    "distractorExplanations": {
+      "a": "Adding 2 to the target covers the shortfall for one earlier day. The four earlier days together are 8 pages short of the target pace.",
+      "b": "Reading 16 pages would bring the total to 72, or 14.4 pages per day. It would not make up the earlier shortfall.",
+      "d": "This makes up a 2-page shortfall for five past days. There are four past days; day five is the day being planned."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-013",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "reading",
+    "difficulty": "medium",
+    "prompt": "A farm newsletter claims that bats can help protect a corn crop. Which observation gives the strongest evidence for that claim?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bats caught mosquitoes near the farm's irrigation pond."
+      },
+      {
+        "id": "b",
+        "text": "Bats flew low over the cornfield just after sunset."
+      },
+      {
+        "id": "c",
+        "text": "Bats roosted in the barn beside the cornfield."
+      },
+      {
+        "id": "d",
+        "text": "Bats ate moths whose caterpillars feed on corn."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The observation links a bat's food directly to a pest of the crop. Eating the moths can reduce the number that lay eggs and produce caterpillars that damage corn.",
+    "sourceNote": "Reading: evidence for a claim",
+    "distractorExplanations": {
+      "a": "This identifies prey, but the observation gives no link between those mosquitoes and damage to the corn.",
+      "b": "Flying over a field puts bats near the crop but does not show what they do that could protect it.",
+      "c": "A nearby roost establishes where the bats rest, not whether they affect any threat to the corn."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-014",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "application",
+    "difficulty": "medium",
+    "prompt": "A third grader says 1/8 is greater than 1/6 because 8 is greater than 6. The teacher asks you to use paper strips to show how the size of a share changes. Which demonstration best addresses the error?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Divide a longer strip into eighths and a shorter one into sixths. Compare one piece from each."
+      },
+      {
+        "id": "b",
+        "text": "Divide equal strips into sixths and eighths. Compare one piece from each."
+      },
+      {
+        "id": "c",
+        "text": "Divide equal strips into eighths. Compare six pieces from one with eight from the other."
+      },
+      {
+        "id": "d",
+        "text": "Divide equal strips into sixths and eighths. Compare the two complete sets laid end to end."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The strips must represent equal wholes. Splitting the same length into more equal parts makes each part shorter, so one eighth is smaller than one sixth.",
+    "sourceNote": "Classroom math: unit fractions",
+    "distractorExplanations": {
+      "a": "Changing the length of the whole changes the size of a piece too. The student cannot isolate the effect of the number of parts.",
+      "c": "This compares six eighths with eight eighths. It holds piece size fixed instead of showing how the size changes.",
+      "d": "Both complete sets reconstruct the same length. Comparing those totals hides the difference between individual shares."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-015",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "writing",
+    "difficulty": "medium",
+    "prompt": "A draft reads: (1) Our class collected empty cartons. (2) We cut a window in each carton. (3) We filled the cartons with seed. (4) We hung the feeders outside. Where should the writer add “We covered the freshly cut edges with tape before adding any seed”?",
+    "options": [
+      {
+        "id": "a",
+        "text": "After sentence 4"
+      },
+      {
+        "id": "b",
+        "text": "After sentence 1"
+      },
+      {
+        "id": "c",
+        "text": "After sentence 3"
+      },
+      {
+        "id": "d",
+        "text": "After sentence 2"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The edges exist once the windows have been cut, and the tape must go on before the seed goes in. Those clues place the new sentence between cutting and filling.",
+    "sourceNote": "Writing: paragraph organization",
+    "distractorExplanations": {
+      "a": "The feeders are already filled and hanging outside. This would put a preparation step after the finished feeders are in place.",
+      "b": "The cartons have been collected, but the windows have not yet been cut, so there are no freshly cut window edges to cover.",
+      "c": "The cartons already contain seed at this point, contrary to the phrase “before adding any seed.”"
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-016",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "math",
+    "difficulty": "hard",
+    "prompt": "A rectangular bulletin board is 8 feet wide and 5 feet tall. A paper border covers a strip 6 inches wide along all four inside edges. How much area is still uncovered?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12 square feet"
+      },
+      {
+        "id": "b",
+        "text": "28 square feet"
+      },
+      {
+        "id": "c",
+        "text": "27 square feet"
+      },
+      {
+        "id": "d",
+        "text": "33.75 square feet"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Six inches is half a foot. The two side strips together take 1 foot from the width, and the top and bottom take 1 foot from the height. The open rectangle measures 7 by 4 feet, so its area is 28 square feet.",
+    "sourceNote": "Math: measurement and area",
+    "distractorExplanations": {
+      "a": "The board has 40 square feet in all. The difference of 40 − 28 = 12 square feet is the area covered by the border.",
+      "c": "Multiplying the 26-foot perimeter by half a foot counts the corner squares twice. Subtracting those 13 square feet removes too much.",
+      "d": "Multiplying 7.5 by 4.5 subtracts half a foot just once per dimension. Each dimension loses half a foot at both ends."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-017",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "reading",
+    "difficulty": "medium",
+    "prompt": "Lena showed her teacher a finished leaf display just before hanging it in the hall. The day before, she gathered the leaves in the park and, later that same day, labeled each leaf at home. Which event happened second?",
+    "options": [
+      {
+        "id": "a",
+        "text": "She labeled the leaves."
+      },
+      {
+        "id": "b",
+        "text": "She gathered leaves in the park."
+      },
+      {
+        "id": "c",
+        "text": "She showed the display to her teacher."
+      },
+      {
+        "id": "d",
+        "text": "She hung the display in the hall."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Gathering and labeling both happened the day before the display was shown. Labeling came later that day, so it is the second event. Showing the teacher and hanging the display happened the next day, in that order.",
+    "sourceNote": "Reading: sequence of events",
+    "distractorExplanations": {
+      "b": "The park trip is the first event. It happened before the labeling on the previous day.",
+      "c": "Showing the display opens the story, but it happened after both gathering and labeling, so it is third.",
+      "d": "The phrase “just before” puts the hanging after the teacher saw the display, so hanging is last."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-018",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "application",
+    "difficulty": "easy",
+    "prompt": "In a kindergarten listening group, the teacher wants children to blend individual sounds into a spoken word without looking at print. Which prompt should you use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Say the sound you hear at the very end of “map.”"
+      },
+      {
+        "id": "b",
+        "text": "Say the sounds you hear in “map” one at a time."
+      },
+      {
+        "id": "c",
+        "text": "Change the /m/ in “map” to /t/ and say the new word."
+      },
+      {
+        "id": "d",
+        "text": "Say these sounds as one word: /m/ ... /ă/ ... /p/."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Blending starts with separate sounds and ends with a whole word. Saying the sounds in order and sliding them together produces “map.”",
+    "sourceNote": "Classroom reading: phonemic awareness",
+    "distractorExplanations": {
+      "a": "Picking out the final /p/ practices isolating one sound. The child is not asked to combine sounds into a word.",
+      "b": "This starts with a whole word and asks the child to separate its sounds. That is segmenting, the reverse of blending.",
+      "c": "Changing the first sound produces “tap.” The task is sound substitution rather than combining a sequence of sounds."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-019",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "writing",
+    "difficulty": "easy",
+    "prompt": "Two coaches share one office. A student writes, “We left the forms in the coaches office.” Which phrase correctly shows that the office belongs to both coaches?",
+    "options": [
+      {
+        "id": "a",
+        "text": "the coaches’ office"
+      },
+      {
+        "id": "b",
+        "text": "the coach’s office"
+      },
+      {
+        "id": "c",
+        "text": "the coaches’ offices"
+      },
+      {
+        "id": "d",
+        "text": "the coaches’s office"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The plural of “coach” is “coaches.” To show possession for a regular plural ending in s, place the apostrophe after that s. The shared office stays singular.",
+    "sourceNote": "Writing: plural possessives",
+    "distractorExplanations": {
+      "b": "The apostrophe before the s makes “coach” a singular owner, but two coaches share this office.",
+      "c": "The owners are correctly plural, but “offices” changes the one shared room into multiple rooms.",
+      "d": "The regular plural “coaches” already ends in s. Adding another s after the apostrophe is unnecessary."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-020",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "math",
+    "difficulty": "medium",
+    "prompt": "A paint mix uses 2 cups of blue for every 3 cups of white. How much blue paint is needed to make 15 cups of the same mix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5 cups"
+      },
+      {
+        "id": "b",
+        "text": "6 cups"
+      },
+      {
+        "id": "c",
+        "text": "9 cups"
+      },
+      {
+        "id": "d",
+        "text": "10 cups"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "One batch contains 2 + 3 = 5 cups. To make 15 cups, multiply both amounts by 15 ÷ 5 = 3. That gives 6 cups of blue and 9 cups of white.",
+    "sourceNote": "Math: ratios and proportions",
+    "distractorExplanations": {
+      "a": "Five cups is the total volume of one batch, not the blue portion of three batches.",
+      "c": "Three batches use 3 × 3 = 9 cups of white. The blue amount is the smaller share.",
+      "d": "Using 2/3 of 15 treats 15 as the amount of white paint. Blue is 2/5 of the combined volume."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-021",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "reading",
+    "difficulty": "medium",
+    "prompt": "A school counted students arriving by bike on the first Wednesday of each month: September, 40; October, 32; November, 21; December, 12. Which statement can the school support with these records?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Most students switched from bikes to buses by December."
+      },
+      {
+        "id": "b",
+        "text": "The same number of students stopped biking each month."
+      },
+      {
+        "id": "c",
+        "text": "Colder weather kept students from biking in December."
+      },
+      {
+        "id": "d",
+        "text": "Each count was lower than the one before it."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The three changes are drops of 8, 11, and 9 students. The four observations establish a downward trend on the count days, without identifying the riders or explaining the changes.",
+    "sourceNote": "Reading: interpreting reported data",
+    "distractorExplanations": {
+      "a": "The school did not report bus use, total enrollment, or whether particular riders changed how they traveled.",
+      "b": "The differences between counts vary. The records also do not track which individual students stopped riding.",
+      "c": "The counts give no information about the weather or why students chose a particular way to travel."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-022",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "application",
+    "difficulty": "hard",
+    "prompt": "A fifth grader argues that recess should be longer. Her draft says, “The bell rang as soon as we picked teams.” The teacher asks you to help her explain how this example supports her claim. Which conference question does that best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "How could you show readers how you felt when the bell rang?"
+      },
+      {
+        "id": "b",
+        "text": "How would extra time change what happened in your game?"
+      },
+      {
+        "id": "c",
+        "text": "Can you think of another time the bell interrupted a game?"
+      },
+      {
+        "id": "d",
+        "text": "Where could you repeat your request for a longer recess in the last paragraph?"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The example shows a problem but leaves the reader to connect it to the proposed change. Asking what more time would allow helps the student explain that students could actually play after choosing teams.",
+    "sourceNote": "Classroom writing: connecting evidence to a claim",
+    "distractorExplanations": {
+      "a": "Showing disappointment would make the scene more vivid but would leave the reader to work out what a longer recess would change.",
+      "c": "Another example could show that the problem happens often, but the writer still needs to explain how extra time would help.",
+      "d": "Restating the claim can strengthen a conclusion, but it does not connect the short game to the requested change."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-023",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "writing",
+    "difficulty": "medium",
+    "prompt": "A student writes, “Our jobs include sorting books, labeling shelves, and to check the returns.” Which replacement for “to check the returns” keeps the meaning and makes the list parallel?",
+    "options": [
+      {
+        "id": "a",
+        "text": "we check the returns"
+      },
+      {
+        "id": "b",
+        "text": "checking the returns"
+      },
+      {
+        "id": "c",
+        "text": "a check of the returns"
+      },
+      {
+        "id": "d",
+        "text": "the returns are checked"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The first two tasks begin with the -ing forms “sorting” and “labeling.” Using “checking” gives all three tasks the same grammatical form after “include.”",
+    "sourceNote": "Writing: parallel structure",
+    "distractorExplanations": {
+      "a": "This adds a subject and a finite verb, turning the last item into a clause while the first two are phrases.",
+      "c": "The noun phrase names the task but breaks the repeated pattern of an -ing form followed by an object.",
+      "d": "This switches to a passive clause with “returns” as its subject instead of naming the task in the same form as the others."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-024",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "math",
+    "difficulty": "hard",
+    "prompt": "A print shop charges a $6 setup fee per order plus $0.15 per flyer. The school has $30 for one order. Which equation gives the number of flyers, n, it can buy if it spends exactly $30?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6 + 0.15n = 30"
+      },
+      {
+        "id": "b",
+        "text": "(6 + 0.15)n = 30"
+      },
+      {
+        "id": "c",
+        "text": "6n + 0.15 = 30"
+      },
+      {
+        "id": "d",
+        "text": "0.15n − 6 = 30"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The shop charges $6 once, then $0.15 for each of n flyers. Subtracting $6 leaves $24 for printing, which buys 24 ÷ 0.15 = 160 flyers. The total is $6 + $24 = $30.",
+    "sourceNote": "Math: modeling a fixed fee and unit cost",
+    "distractorExplanations": {
+      "b": "Multiplying the whole sum by n applies the setup fee to each flyer instead of charging it once per order.",
+      "c": "This makes $6 the cost per flyer and $0.15 the one-time fee, reversing the roles of the two prices.",
+      "d": "Subtracting the setup fee treats it as a discount. It increases the bill, so it must be added to the printing charge."
+    }
+  },
+  {
+    "id": "parapro-readiness-check-preview-025",
+    "examSlug": "parapro-readiness-check",
+    "topicId": "reading",
+    "difficulty": "hard",
+    "prompt": "Monday's notice: “All science fair projects must be in the gym by 3 p.m. Friday. Bring a printed summary with your project.” Thursday's update: “Projects that need a power outlet now go to Room 6. The deadline and summary rule have not changed.” Luis built a fan that plugs into a wall outlet. What should he do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Take the fan to Room 6 and the printed summary to the gym by 3 p.m. Friday."
+      },
+      {
+        "id": "b",
+        "text": "Take the fan and printed summary to the gym by 3 p.m. Friday."
+      },
+      {
+        "id": "c",
+        "text": "Take the fan to Room 6 by 3 p.m. Friday and email the summary."
+      },
+      {
+        "id": "d",
+        "text": "Take the fan and printed summary to Room 6 by 3 p.m. Friday."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The fan needs an outlet, so the later notice changes its destination to Room 6. The update keeps both earlier requirements: a printed summary with the project and delivery by 3 p.m. Friday.",
+    "sourceNote": "Reading: combining directions across texts",
+    "distractorExplanations": {
+      "a": "The first notice keeps the summary with its project. The update does not set up a separate place to turn in summaries.",
+      "b": "This follows the first notice but overlooks the new room assignment for projects that need an outlet.",
+      "c": "The update changes the room but keeps the requirement to bring a printed copy with the project."
+    }
+  }
+]
