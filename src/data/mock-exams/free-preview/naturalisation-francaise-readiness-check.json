@@ -1,0 +1,527 @@
+[
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-001",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "principes-valeurs",
+    "prompt": "Léa demande un acte de naissance à la mairie. Paul, agent municipal, la reçoit au guichet. Qui doit respecter l’obligation de neutralité religieuse dans cette situation ?",
+    "options": [
+      { "id": "a", "text": "Léa, en tant qu’usagère de la mairie." },
+      { "id": "b", "text": "Paul, dans l’exercice de ses fonctions." },
+      { "id": "c", "text": "Léa et Paul, car ils sont dans un bâtiment public." },
+      { "id": "d", "text": "Ni Léa ni Paul, car il s’agit d’un échange individuel." }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Paul représente le service public et ne doit pas manifester ses convictions religieuses au travail. Léa, elle, reste libre d’exprimer les siennes dans le respect du bon fonctionnement du service.",
+    "distractorExplanations": {
+      "a": "Demander un document administratif ne donne pas à Léa les obligations d’un agent public.",
+      "c": "C’est le rôle de chacun qui compte, pas le fait de franchir la porte de la mairie.",
+      "d": "L’agent reste en service même quand il reçoit une seule personne au guichet."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Code général de la fonction publique, article L121-2 ; Charte de la laïcité dans les services publics, rubriques « Les agents du service public » et « Les usagers du service public »."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-002",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "systeme-institutionnel",
+    "prompt": "Après les élections municipales, qui élit le maire d’une commune ?",
+    "options": [
+      { "id": "a", "text": "Les électeurs de la commune" },
+      { "id": "b", "text": "Le conseil départemental" },
+      { "id": "c", "text": "Le conseil communautaire" },
+      { "id": "d", "text": "Le conseil municipal" }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Les habitants inscrits sur les listes électorales élisent les conseillers municipaux. Ces conseillers se réunissent ensuite pour élire le maire parmi eux, au scrutin secret.",
+    "distractorExplanations": {
+      "a": "Même si la tête de liste est connue, les électeurs ne votent pas directement pour le poste de maire.",
+      "b": "Les conseillers départementaux élisent leur propre président à l’échelle du département.",
+      "c": "Le conseil communautaire réunit plusieurs communes et élit le président de l’intercommunalité."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Code général des collectivités territoriales, articles L2122-4 et L2122-7, élection du maire."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-003",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "droits-devoirs",
+    "prompt": "Dans un bureau de vote, deux époux souhaitent entrer ensemble dans l’isoloir. Chacun peut voter sans aide. Quelle règle doivent-ils suivre ?",
+    "options": [
+      { "id": "a", "text": "Passer chacun à son tour dans l’isoloir." },
+      { "id": "b", "text": "Entrer ensemble dans l’isoloir d’un commun accord." },
+      { "id": "c", "text": "Préparer chacun son enveloppe à l’écart, hors de l’isoloir." },
+      { "id": "d", "text": "Entrer à deux avec l’accord du président du bureau." }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Le passage individuel dans l’isoloir protège le secret du vote. Chacun peut ainsi choisir son bulletin à l’abri des regards et des pressions, y compris au sein du couple.",
+    "distractorExplanations": {
+      "b": "L’accord des deux électeurs ne remplace pas le passage individuel dans l’isoloir.",
+      "c": "Se mettre à l’écart dans la salle ne suffit pas : le passage par l’isoloir est obligatoire.",
+      "d": "Le président fait respecter la règle. Il ne peut pas accorder une exception par simple convenance."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Code électoral, articles L59, L62 et L64, secret du vote, passage dans l’isoloir et assistance à certains électeurs."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-004",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "histoire-culture",
+    "prompt": "À quel scrutin les Françaises exercent-elles pour la première fois le droit de vote obtenu en 1944 ?",
+    "options": [
+      { "id": "a", "text": "Aux élections cantonales" },
+      { "id": "b", "text": "À l’élection de l’Assemblée constituante" },
+      { "id": "c", "text": "Aux élections municipales" },
+      { "id": "d", "text": "À l’élection présidentielle" }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Le 29 avril 1945, les Françaises votent pour la première fois, au premier tour des municipales. L’ordonnance du 21 avril 1944 leur avait aussi donné le droit de se présenter aux élections.",
+    "distractorExplanations": {
+      "a": "Les cantonales ont lieu en septembre 1945, plusieurs mois après les municipales.",
+      "b": "Les Françaises participent à l’élection de l’Assemblée constituante en octobre 1945, après les scrutins locaux.",
+      "d": "En 1945, les citoyens n’élisent pas le président de la République au suffrage universel direct."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Assemblée nationale, histoire du droit de vote et d’éligibilité des femmes ; ordonnance du 21 avril 1944, article 17."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-005",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "vivre-societe",
+    "prompt": "Dans le parcours de soins coordonnés, quel est le rôle du médecin traitant ?",
+    "options": [
+      { "id": "a", "text": "Évaluer les risques liés au poste de travail." },
+      { "id": "b", "text": "Suivre le patient et l’orienter si besoin." },
+      { "id": "c", "text": "Contrôler les arrêts de travail pour l’Assurance Maladie." },
+      { "id": "d", "text": "Organiser les secours lors d’un appel au 15." }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Le médecin traitant connaît l’histoire médicale de son patient. Il assure son suivi dans la durée et peut l’adresser à un spécialiste, puis faire le point avec lui sur le traitement.",
+    "distractorExplanations": {
+      "a": "C’est l’employeur qui doit évaluer les risques professionnels, avec l’appui du service de prévention et de santé au travail.",
+      "c": "Le médecin traitant peut prescrire un arrêt de travail. C’est le médecin-conseil de l’Assurance Maladie qui peut en vérifier la justification médicale.",
+      "d": "Au 15, c’est le médecin régulateur du Samu qui détermine la réponse adaptée à l’urgence."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Assurance Maladie, ameli.fr, « Le médecin traitant et le parcours de soins coordonnés »."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-006",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "principes-valeurs",
+    "prompt": "Dans les mairies, on voit souvent un buste de femme au bonnet phrygien. Comment s’appelle cette figure de la République française ?",
+    "options": [
+      { "id": "a", "text": "Jeanne d’Arc" },
+      { "id": "b", "text": "Olympe de Gouges" },
+      { "id": "c", "text": "Marianne" },
+      { "id": "d", "text": "La Semeuse" }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Marianne donne un visage à la République. Son bonnet phrygien symbolise la liberté. Les artistes peuvent lui donner des traits différents, ce qui explique la variété des bustes dans les mairies.",
+    "distractorExplanations": {
+      "a": "Jeanne d’Arc est une figure historique de la guerre de Cent Ans, généralement représentée en armure.",
+      "b": "Olympe de Gouges a écrit la Déclaration des droits de la femme et de la citoyenne pendant la Révolution.",
+      "d": "La Semeuse porte aussi un bonnet phrygien. Sur certaines pièces et certains timbres, on la voit semer à la volée."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Présidence de la République, « Marianne », symboles de la République française."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-007",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "droits-devoirs",
+    "prompt": "Un particulier refuse de louer son appartement à Karim en raison de son origine. Quelle autorité indépendante Karim peut-il saisir gratuitement pour qu’elle enquête sur ce refus ?",
+    "options": [
+      { "id": "a", "text": "Le médiateur de la consommation" },
+      { "id": "b", "text": "Le Défenseur des droits" },
+      { "id": "c", "text": "Le conciliateur de justice" },
+      { "id": "d", "text": "Le délégué à la protection des données" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Refuser une location en raison de l’origine d’une personne est une discrimination interdite. Le Défenseur des droits peut examiner les messages transmis par Karim et demander des explications au propriétaire.",
+    "distractorExplanations": {
+      "a": "Le médiateur de la consommation intervient dans les litiges entre consommateurs et professionnels. Ici, le propriétaire est un particulier.",
+      "c": "Le conciliateur aide les parties à trouver un accord amiable. Il n’a pas les pouvoirs d’enquête du Défenseur des droits.",
+      "d": "Ce délégué veille à l’utilisation des données personnelles dans un organisme. Le refus de location relève ici d’une discrimination."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Loi du 6 juillet 1989, article 1er, accès au logement ; loi organique du 29 mars 2011 relative au Défenseur des droits, articles 4 à 6 et 18."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-008",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "systeme-institutionnel",
+    "prompt": "Selon la Constitution de la Ve République, qui « détermine et conduit la politique de la Nation » ?",
+    "options": [
+      { "id": "a", "text": "Le Gouvernement" },
+      { "id": "b", "text": "Le président de la République" },
+      { "id": "c", "text": "Le Parlement" },
+      { "id": "d", "text": "Le Conseil constitutionnel" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "L’article 20 confie cette mission au Gouvernement, composé du Premier ministre et des autres ministres. Le Premier ministre dirige l’action de cette équipe.",
+    "distractorExplanations": {
+      "b": "Le président nomme le Premier ministre et préside le Conseil des ministres. La formule citée vise le Gouvernement.",
+      "c": "Le Parlement vote la loi, contrôle l’action du Gouvernement et évalue les politiques publiques.",
+      "d": "Le Conseil constitutionnel vérifie notamment que les lois respectent la Constitution. Il ne choisit pas le programme politique."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Constitution du 4 octobre 1958, articles 8, 9, 20, 21 et 24."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-009",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "histoire-culture",
+    "prompt": "En quelle année la France a-t-elle aboli définitivement l’esclavage dans ses colonies ?",
+    "options": [
+      { "id": "a", "text": "En 1794" },
+      { "id": "b", "text": "En 1848" },
+      { "id": "c", "text": "En 1881" },
+      { "id": "d", "text": "En 1946" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Le gouvernement provisoire de la Deuxième République adopte le décret du 27 avril 1848. Cette abolition est définitive, contrairement à celle qui avait été décidée pendant la Révolution.",
+    "distractorExplanations": {
+      "a": "La Convention vote une première abolition en 1794. Bonaparte rétablit l’esclavage en 1802 dans des colonies où il avait été aboli.",
+      "c": "La loi de 1881 sur l’indigénat en Algérie concerne les sanctions imposées à la population colonisée, et non l’abolition de l’esclavage.",
+      "d": "La loi du 11 avril 1946 abolit le travail forcé dans les territoires d’outre-mer. L’esclavage avait déjà été aboli près d’un siècle plus tôt."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Décret du 27 avril 1848 relatif à l’abolition de l’esclavage dans les colonies et possessions françaises ; loi du 28 juin 1881 sur l’indigénat en Algérie ; loi du 11 avril 1946 tendant à la suppression du travail forcé dans les territoires d’outre-mer."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-010",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "principes-valeurs",
+    "prompt": "Après une inondation, des habitants hébergent des voisins qu’ils connaissent à peine. Quelle valeur républicaine cette entraide illustre-t-elle le mieux ?",
+    "options": [
+      { "id": "a", "text": "La liberté" },
+      { "id": "b", "text": "L’égalité" },
+      { "id": "c", "text": "La laïcité" },
+      { "id": "d", "text": "La fraternité" }
+    ],
+    "correctOptionId": "d",
+    "explanation": "La fraternité se traduit par la solidarité entre les personnes. Aider quelqu’un en difficulté, même sans lien de famille ou d’amitié, en est un exemple concret.",
+    "distractorExplanations": {
+      "a": "La liberté permet de choisir de s’engager. C’est la solidarité envers les voisins qui est au cœur de la scène.",
+      "b": "L’égalité concerne notamment les mêmes droits pour tous. Ici, les habitants répondent à la détresse de leurs voisins.",
+      "c": "La laïcité protège la liberté de conscience et garantit la neutralité de l’État à l’égard des religions."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Constitution du 4 octobre 1958, article 2, devise de la République ; Conseil constitutionnel, décision du 6 juillet 2018, principe de fraternité et aide à autrui."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-011",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "droits-devoirs",
+    "prompt": "Quel principe interdit de présenter publiquement une personne comme coupable d’une infraction avant toute condamnation ?",
+    "options": [
+      { "id": "a", "text": "La présomption d’innocence" },
+      { "id": "b", "text": "Le secret de l’instruction" },
+      { "id": "c", "text": "Le droit à un avocat" },
+      { "id": "d", "text": "Le principe du contradictoire" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Une accusation ne vaut pas condamnation. On peut rapporter qu’une personne est poursuivie, mais pas affirmer qu’elle est coupable avant que la justice ne l’ait établi.",
+    "distractorExplanations": {
+      "b": "Le secret de l’instruction encadre la divulgation des informations recueillies pendant la procédure.",
+      "c": "Le droit à un avocat permet à la personne de se faire assister pour sa défense. Il ne régit pas la façon dont on parle d’elle en public.",
+      "d": "Le contradictoire permet à chaque partie de connaître et de discuter les arguments et les preuves de l’autre."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Déclaration des droits de l’homme et du citoyen de 1789, article 9 ; Code civil, article 9-1 ; Code de procédure pénale, article préliminaire."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-012",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "histoire-culture",
+    "prompt": "Quel fleuve traverse Lyon puis se divise en deux bras qui délimitent la Camargue, près de la Méditerranée ?",
+    "options": [
+      { "id": "a", "text": "La Garonne" },
+      { "id": "b", "text": "La Loire" },
+      { "id": "c", "text": "Le Rhône" },
+      { "id": "d", "text": "La Seine" }
+    ],
+    "correctOptionId": "c",
+    "explanation": "À Lyon, la Saône rejoint le Rhône. Plus au sud, près d’Arles, le fleuve se partage entre le Grand Rhône et le Petit Rhône. La Camargue se situe dans ce delta.",
+    "distractorExplanations": {
+      "a": "La Garonne traverse Toulouse et Bordeaux, puis rejoint la Dordogne pour former l’estuaire de la Gironde.",
+      "b": "La Loire passe par Orléans, Tours et Nantes avant de rejoindre l’océan Atlantique.",
+      "d": "La Seine traverse Paris et Rouen, puis se jette dans la Manche près du Havre."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Institut national de l’information géographique et forestière (IGN), Géoportail, carte hydrographique de la France ; Parc naturel régional de Camargue, présentation du delta du Rhône."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-013",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "principes-valeurs",
+    "prompt": "Pourquoi l’hymne national français, composé à Strasbourg, porte-t-il le nom de « La Marseillaise » ?",
+    "options": [
+      { "id": "a", "text": "Son auteur était originaire de Marseille." },
+      { "id": "b", "text": "Des volontaires marseillais l’ont popularisé à Paris." },
+      { "id": "c", "text": "Il a été écrit pour défendre le port de Marseille." },
+      { "id": "d", "text": "Il a été joué en public pour la première fois à Marseille." }
+    ],
+    "correctOptionId": "b",
+    "explanation": "En 1792, Rouget de Lisle compose le « Chant de guerre pour l’armée du Rhin ». Les volontaires venus de Marseille le chantent en entrant dans Paris. Les Parisiens l’associent alors aux Marseillais.",
+    "distractorExplanations": {
+      "a": "Rouget de Lisle est né à Lons-le-Saunier, dans le Jura. Le nom de l’hymne vient de ceux qui le chantaient.",
+      "c": "Le titre d’origine évoque l’armée du Rhin, engagée à la frontière de l’Est, loin du port méditerranéen.",
+      "d": "Le chant est déjà interprété en public à Strasbourg au printemps 1792, avant d’être repris à Marseille."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Présidence de la République, « La Marseillaise de Rouget de Lisle », histoire de l’hymne national."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-014",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "droits-devoirs",
+    "prompt": "Depuis la berge, Inès voit un nageur emporté par un courant violent. Elle a son téléphone mais ne sait pas nager. Que doit-elle faire en premier ?",
+    "options": [
+      { "id": "a", "text": "Partir chercher un maître-nageur à la piscine voisine." },
+      { "id": "b", "text": "Appeler le médecin de garde pour demander conseil." },
+      { "id": "c", "text": "Descendre dans l’eau jusqu’à la taille pour tendre la main." },
+      { "id": "d", "text": "Appeler le 112 et préciser où se trouve le nageur." }
+    ],
+    "correctOptionId": "d",
+    "explanation": "La loi impose de porter assistance quand on peut le faire sans risque pour soi ni pour les autres. En appelant le 112 depuis la berge, Inès peut guider les secours sans se mettre en danger.",
+    "distractorExplanations": {
+      "a": "Quitter la berge retarderait l’alerte et ferait perdre de vue la personne en difficulté.",
+      "b": "Le nageur risque de se noyer. Chercher un avis médical avant d’alerter les secours retarderait le sauvetage.",
+      "c": "Même en eau peu profonde, un courant violent peut emporter Inès et faire une deuxième victime."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Code pénal, article 223-6, assistance à personne en péril ; Service-Public.fr, numéros d’urgence, 112."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-015",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "systeme-institutionnel",
+    "prompt": "Quelle institution peut obliger le Gouvernement à démissionner en adoptant une motion de censure ?",
+    "options": [
+      { "id": "a", "text": "Le Sénat" },
+      { "id": "b", "text": "Le Conseil constitutionnel" },
+      { "id": "c", "text": "L’Assemblée nationale" },
+      { "id": "d", "text": "Le Parlement réuni en Congrès" }
+    ],
+    "correctOptionId": "c",
+    "explanation": "La motion de censure permet aux députés de mettre en cause la responsabilité du Gouvernement. Si elle est adoptée, le Premier ministre doit remettre la démission du Gouvernement au président de la République.",
+    "distractorExplanations": {
+      "a": "Les sénateurs contrôlent aussi l’action du Gouvernement, mais leur vote ne peut pas le renverser.",
+      "b": "Le Conseil constitutionnel peut censurer des dispositions d’une loi, ce qui est différent d’une motion de censure.",
+      "d": "Le Congrès réunit députés et sénateurs, notamment pour certaines révisions de la Constitution. La motion est votée par les députés."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Constitution du 4 octobre 1958, articles 49 et 50, responsabilité du Gouvernement devant l’Assemblée nationale."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-016",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "vivre-societe",
+    "prompt": "En France, à quel âge l’instruction devient-elle obligatoire ?",
+    "options": [
+      { "id": "a", "text": "3 ans" },
+      { "id": "b", "text": "4 ans" },
+      { "id": "c", "text": "5 ans" },
+      { "id": "d", "text": "6 ans" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "L’instruction est obligatoire dès la rentrée de l’année civile où l’enfant atteint 3 ans. Un enfant qui fête ses 3 ans en décembre est donc concerné dès septembre, avant son anniversaire.",
+    "distractorExplanations": {
+      "b": "L’année des 4 ans correspond généralement à la moyenne section. L’obligation commence dès la petite section.",
+      "c": "L’année des 5 ans correspond généralement à la grande section, dernière année de maternelle.",
+      "d": "L’entrée au cours préparatoire se fait généralement l’année des 6 ans. L’instruction est déjà obligatoire en maternelle."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Code de l’éducation, articles L131-1 et L131-5, âge de l’instruction obligatoire et rentrée scolaire."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-017",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "principes-valeurs",
+    "prompt": "Au collège, Lina veut s’inscrire à un atelier de robotique. Le responsable pense que cette activité convient mieux aux garçons. Quelle règle d’inscription respecte l’égalité ?",
+    "options": [
+      { "id": "a", "text": "Donner la priorité aux garçons cette année, puis aux filles l’an prochain." },
+      { "id": "b", "text": "Demander aux filles une recommandation du professeur de technologie." },
+      { "id": "c", "text": "Appliquer les mêmes critères d’inscription aux filles et aux garçons." },
+      { "id": "d", "text": "Réserver la robotique aux garçons et un autre atelier aux filles." }
+    ],
+    "correctOptionId": "c",
+    "explanation": "L’école doit favoriser l’égalité des chances entre filles et garçons. Un préjugé sur les aptitudes d’une élève ne justifie pas de lui fermer l’accès à une activité.",
+    "distractorExplanations": {
+      "a": "Donner la priorité aux garçons réduit les chances de Lina cette année en raison de son sexe. Inverser la priorité l’an prochain n’y change rien.",
+      "b": "Exiger une recommandation des filles ajoute une condition que les garçons n’ont pas à remplir.",
+      "d": "Même si chaque élève a une place dans un atelier, Lina ne peut pas choisir la robotique parce qu’elle est une fille."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Code de l’éducation, article L121-1, mixité et égalité entre les femmes et les hommes dans les établissements scolaires."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-018",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "droits-devoirs",
+    "prompt": "À partir de quel âge un jeune Français de naissance doit-il effectuer son recensement citoyen ?",
+    "options": [
+      { "id": "a", "text": "15 ans" },
+      { "id": "b", "text": "16 ans" },
+      { "id": "c", "text": "17 ans" },
+      { "id": "d", "text": "18 ans" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Un jeune né français doit se faire recenser entre le jour de ses 16 ans et la fin du troisième mois qui suit son anniversaire. S’il a 16 ans le 12 mars, il a donc jusqu’au 30 juin pour le faire.",
+    "distractorExplanations": {
+      "a": "À 15 ans, on peut commencer la conduite accompagnée, mais le recensement citoyen n’est pas encore ouvert.",
+      "c": "À 17 ans, beaucoup de jeunes participent à la Journée défense et citoyenneté. Le recensement vient avant cette étape.",
+      "d": "La majorité donne notamment le droit de vote. Attendre cet âge pour le recensement ferait dépasser le délai prévu."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Code du service national, article L113-1 ; Service-Public.fr, « Recensement citoyen »."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-019",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "histoire-culture",
+    "prompt": "Quel est le message central de l’appel lancé par le général de Gaulle depuis Londres le 18 juin 1940 ?",
+    "options": [
+      { "id": "a", "text": "Poursuivre le combat contre l’Allemagne nazie." },
+      { "id": "b", "text": "Cesser les combats pour négocier un armistice." },
+      { "id": "c", "text": "Annoncer le débarquement des Alliés en Normandie." },
+      { "id": "d", "text": "Proclamer la libération de Paris par les résistants." }
+    ],
+    "correctOptionId": "a",
+    "explanation": "À la radio britannique, de Gaulle affirme que la défaite militaire en France ne met pas fin à la guerre. Il appelle notamment les militaires français présents en Grande-Bretagne à le rejoindre.",
+    "distractorExplanations": {
+      "b": "C’est le maréchal Pétain qui annonce le 17 juin 1940 qu’il faut cesser le combat.",
+      "c": "Le débarquement allié en Normandie a lieu le 6 juin 1944, près de quatre ans après l’appel.",
+      "d": "Paris est libéré en août 1944. De Gaulle prononce alors un discours à l’Hôtel de Ville de Paris."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Ministère des Armées, Chemins de mémoire, appel du 18 juin 1940 et naissance de la France libre."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-020",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "principes-valeurs",
+    "prompt": "La Constitution précise que la langue de la République est le français. Quelle place reconnaît-elle aux langues régionales ?",
+    "options": [
+      { "id": "a", "text": "Elles ont un statut officiel dans leur région." },
+      { "id": "b", "text": "Elles servent de langues de travail aux conseils régionaux." },
+      { "id": "c", "text": "Leur apprentissage est obligatoire dans leur région." },
+      { "id": "d", "text": "Elles appartiennent au patrimoine de la France." }
+    ],
+    "correctOptionId": "d",
+    "explanation": "La Constitution distingue le statut du français, langue de la République, et la valeur culturelle des langues régionales. Le breton ou l’occitan, par exemple, font partie du patrimoine national.",
+    "distractorExplanations": {
+      "a": "La reconnaissance d’un patrimoine ne crée pas une deuxième langue officielle à l’échelle régionale.",
+      "b": "La Constitution ne désigne pas les langues régionales comme langues de travail des assemblées locales.",
+      "c": "Une langue régionale peut être enseignée. Sa reconnaissance ne rend pas son apprentissage obligatoire pour tous les élèves."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Constitution du 4 octobre 1958, articles 2 et 75-1, langue de la République et langues régionales."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-021",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "droits-devoirs",
+    "prompt": "Marc a accepté que son portrait figure dans l’album privé de son club. Que doit faire le club pour respecter le droit à l’image avant de réutiliser ce portrait sur une affiche publicitaire ?",
+    "options": [
+      { "id": "a", "text": "Mentionner le nom du photographe sur l’affiche." },
+      { "id": "b", "text": "Prévenir Marc de la date de diffusion de l’affiche." },
+      { "id": "c", "text": "Obtenir l’accord de Marc pour cette publicité." },
+      { "id": "d", "text": "Retirer le nom de Marc de la légende du portrait." }
+    ],
+    "correctOptionId": "c",
+    "explanation": "L’autorisation d’utiliser une image porte sur un usage précis. Accepter une photo pour un album privé n’autorise pas sa diffusion dans une publicité. Le club doit demander un nouvel accord à Marc.",
+    "distractorExplanations": {
+      "a": "Citer le photographe relève du droit d’auteur. Cela ne remplace pas l’accord de la personne photographiée.",
+      "b": "Annoncer la date de diffusion à Marc ne signifie pas qu’il a donné son accord pour cet usage de son image.",
+      "d": "Marc reste reconnaissable sur son portrait, même si son nom n’apparaît pas sur l’affiche."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Code civil, article 9 ; Service-Public.fr, « Droit à l’image et respect de la vie privée », autorisation de diffusion et réutilisation."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-022",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "systeme-institutionnel",
+    "prompt": "Dans quelle institution siègent les représentants élus en France lors des élections européennes ?",
+    "options": [
+      { "id": "a", "text": "Au Parlement européen" },
+      { "id": "b", "text": "Au Conseil européen" },
+      { "id": "c", "text": "À la Commission européenne" },
+      { "id": "d", "text": "Au Conseil de l’Union européenne" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Les citoyens élisent les députés européens pour cinq ans. Au Parlement européen, ces députés examinent et votent les textes législatifs de l’Union avec le Conseil de l’Union européenne.",
+    "distractorExplanations": {
+      "b": "Le Conseil européen réunit notamment les chefs d’État ou de gouvernement pour fixer les grandes orientations de l’Union.",
+      "c": "Les commissaires européens sont nommés selon une procédure qui comprend un vote d’approbation du Parlement.",
+      "d": "Au Conseil de l’Union européenne, ce sont les ministres des États membres qui siègent selon le sujet traité."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Traité sur l’Union européenne, articles 14 à 17, Parlement européen, Conseil européen, Conseil et Commission."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-023",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "principes-valeurs",
+    "prompt": "Le journal local publie une lettre de Sofia qui critique le projet de fermeture d’une bibliothèque. Quelle liberté Sofia exerce-t-elle en donnant publiquement son avis ?",
+    "options": [
+      { "id": "a", "text": "La liberté de réunion" },
+      { "id": "b", "text": "La liberté d’expression" },
+      { "id": "c", "text": "La liberté d’association" },
+      { "id": "d", "text": "La liberté de conscience" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "La liberté d’expression permet de communiquer ses idées, à l’oral ou par écrit, y compris pour critiquer une décision publique. Elle s’exerce dans les limites fixées par la loi, notamment en matière de diffamation.",
+    "distractorExplanations": {
+      "a": "La liberté de réunion permet de se rassembler, par exemple pour débattre du projet dans une salle.",
+      "c": "La liberté d’association permettrait à Sofia de créer un collectif organisé avec d’autres lecteurs ou d’y adhérer.",
+      "d": "La liberté de conscience protège le choix des convictions. La publication d’un avis relève de leur expression."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Déclaration des droits de l’homme et du citoyen de 1789, articles 10 et 11, opinions et libre communication des pensées."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-024",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "histoire-culture",
+    "prompt": "Quel peintre a représenté à de nombreuses reprises les nénuphars du bassin de son jardin à Giverny ?",
+    "options": [
+      { "id": "a", "text": "Édouard Manet" },
+      { "id": "b", "text": "Auguste Renoir" },
+      { "id": "c", "text": "Paul Cézanne" },
+      { "id": "d", "text": "Claude Monet" }
+    ],
+    "correctOptionId": "d",
+    "explanation": "À Giverny, en Normandie, Claude Monet peint les reflets de l’eau et les changements de lumière. On peut voir de grands panneaux de sa série des Nymphéas au musée de l’Orangerie, à Paris.",
+    "distractorExplanations": {
+      "a": "Édouard Manet, dont le nom ressemble à celui de Monet, a notamment peint Le Déjeuner sur l’herbe.",
+      "b": "Auguste Renoir a peint des scènes de la vie parisienne, dont le Bal du moulin de la Galette.",
+      "c": "Paul Cézanne a lui aussi repris un même paysage au fil des années : la montagne Sainte-Victoire, en Provence."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Musée de l’Orangerie, collection « Les Nymphéas de Claude Monet », le jardin d’eau de Giverny."
+  },
+  {
+    "id": "naturalisation-francaise-readiness-check-preview-025",
+    "examSlug": "naturalisation-francaise-readiness-check",
+    "topicId": "droits-devoirs",
+    "prompt": "Selon la Déclaration des droits de l’homme et du citoyen, comment faut-il répartir la contribution aux dépenses publiques entre les citoyens ?",
+    "options": [
+      { "id": "a", "text": "En demandant la même somme à chaque citoyen." },
+      { "id": "b", "text": "En fonction des services publics que chacun utilise." },
+      { "id": "c", "text": "En fonction du coût des équipements de chaque commune." },
+      { "id": "d", "text": "En tenant compte des moyens financiers de chacun." }
+    ],
+    "correctOptionId": "d",
+    "explanation": "L’article 13 prévoit de répartir la contribution commune selon les « facultés » des citoyens, c’est-à-dire leurs capacités financières. L’égalité devant l’impôt ne signifie donc pas que chacun paie le même montant.",
+    "distractorExplanations": {
+      "a": "Une somme identique pèserait davantage sur un revenu modeste et ne tiendrait pas compte des capacités de chacun.",
+      "b": "Le paiement selon l’usage peut correspondre au tarif d’un service, comme la cantine. L’impôt finance aussi des services que l’on n’utilise pas soi-même.",
+      "c": "Les équipements locaux créent des dépenses pour la commune. Leur coût ne mesure pas la capacité de chaque citoyen à contribuer."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Déclaration des droits de l’homme et du citoyen de 1789, article 13, contribution commune et facultés des citoyens."
+  }
+]

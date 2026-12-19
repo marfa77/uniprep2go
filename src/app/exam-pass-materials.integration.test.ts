@@ -74,9 +74,10 @@ describe("Exam Pass materials", () => {
     });
     expect(params.line_items?.[0].price_data).toMatchObject({
       currency: "usd", unit_amount: 2500,
+      tax_behavior: "inclusive",
       product_data: { description: expect.stringContaining("companion PDF") },
     });
-    expect(params.allow_promotion_codes).toBe(false);
+    expect(params.allow_promotion_codes).toBe(true);
     const deckBytes = new Uint8Array([1, 2, 3]);
     const pdfBytes = new Uint8Array([4, 5]);
     vi.mocked(readCatalogSkuBytes).mockImplementation(async (key, ext) =>

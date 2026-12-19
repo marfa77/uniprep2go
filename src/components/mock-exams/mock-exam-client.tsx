@@ -348,7 +348,9 @@ export function MockExamClient({
   const [postmockOffer, setPostmockOffer] = useState<ActivePostmockOffer | null>(null);
   const [postmockBuyerEmail, setPostmockBuyerEmail] = useState<string | null>(null);
   const [interactiveReady, setInteractiveReady] = useState(false);
+  const [pendingHeroStart, setPendingHeroStart] = useState(false);
   const startInFlightRef = useRef(false);
+  const pendingHeroStartRef = useRef(false);
 
   const uiLocale = mockRunnerUiLocale(config.slug);
   const flowCopy = uiLocale !== "en" ? getCivicMockFlowCopy(uiLocale) : null;
@@ -749,23 +751,51 @@ export function MockExamClient({
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = (event.target as Element | null)?.closest?.('a[href="#start-mock"]');
-      if (
-        !link ||
-        screen !== "landing" ||
-        startBusy ||
-        !hasQuestionBank ||
-        !startInteractiveReady ||
-        !interactiveReady ||
-        startInFlightRef.current
-      ) {
+      if (!link || screen !== "landing" || !hasQuestionBank) {
         return;
       }
       event.preventDefault();
+      if (startBusy || startInFlightRef.current) {
+        return;
+      }
+      if (!startInteractiveReady || !interactiveReady) {
+        pendingHeroStartRef.current = true;
+        setPendingHeroStart(true);
+        return;
+      }
       void startMock(selectedMode, "landing");
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   });
+
+  useEffect(() => {
+    if (!pendingHeroStartRef.current) return;
+    if (screen !== "landing") {
+      pendingHeroStartRef.current = false;
+      setPendingHeroStart(false);
+      return;
+    }
+    if (
+      !hasQuestionBank ||
+      !startInteractiveReady ||
+      !interactiveReady ||
+      startBusy ||
+      startInFlightRef.current
+    ) {
+      return;
+    }
+    pendingHeroStartRef.current = false;
+    setPendingHeroStart(false);
+    void startMock(selectedMode, "landing");
+  }, [
+    hasQuestionBank,
+    interactiveReady,
+    screen,
+    selectedMode,
+    startBusy,
+    startInteractiveReady,
+  ]);
 
   function handleRedeemed(remaining: number) {
     const granted = Math.max(remaining, pass.granted);
@@ -1165,9 +1195,8 @@ export function MockExamClient({
       : startDecision === "free"
         ? ""
         : "";
-  const startCtaLabel = !startInteractiveReady
-    ? landingCopy.startingLabel
-    : startBusy
+  const startCtaLabel =
+    pendingHeroStart || !startInteractiveReady || startBusy
       ? landingCopy.startingLabel
       : `${startBase}${startSuffix}`;
   const accessNote =
@@ -1353,7 +1382,7 @@ export function MockExamClient({
 
               <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <button
-                  aria-busy={startBusy || !interactiveReady}
+                  aria-busy={startBusy || pendingHeroStart || !interactiveReady}
                   className={startButtonClass(true)}
                   disabled={startLocked}
                   onClick={() => void startMock(selectedMode, "landing")}

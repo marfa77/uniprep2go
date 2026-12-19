@@ -66,11 +66,11 @@ export function CookieConsentBanner() {
   return (
     <div
       ref={bannerRef}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#18140f]/15 bg-[#fffaf0]/95 px-4 py-2 backdrop-blur-sm sm:p-5 [html[data-mock-session]_&]:px-4 [html[data-mock-session]_&]:py-2"
+      className="fixed inset-x-0 bottom-0 z-50 max-w-[100vw] overflow-x-hidden border-t border-[#18140f]/15 bg-[#fffaf0]/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:p-5 [html[data-mock-session]_&]:px-3 [html[data-mock-session]_&]:py-2"
       role="dialog"
       aria-label={ariaLabel}
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4 [html[data-mock-session]_&]:flex-row [html[data-mock-session]_&]:items-center [html[data-mock-session]_&]:gap-3">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 max-sm:gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4 [html[data-mock-session]_&]:flex-col [html[data-mock-session]_&]:gap-2 sm:[html[data-mock-session]_&]:flex-row sm:[html[data-mock-session]_&]:items-center">
         <div className="max-w-3xl space-y-0 text-sm leading-6 sm:space-y-2 text-[#4f493e]">
           <p className="hidden font-semibold text-[#18140f] sm:block [html[data-mock-session]_&]:hidden">{title}</p>
           <p className="text-xs leading-5 sm:hidden [html[data-mock-session]_&]:block">
@@ -92,16 +92,16 @@ export function CookieConsentBanner() {
           </p>
         </div>
 
-        <div className="flex flex-row gap-2 [html[data-mock-session]_&]:shrink-0 [html[data-mock-session]_&]:flex-row">
+        <div className="flex w-full min-w-0 flex-col gap-2 max-sm:flex-col sm:w-auto sm:flex-row sm:shrink-0 [html[data-mock-session]_&]:flex-col sm:[html[data-mock-session]_&]:flex-row">
           <button
-            className={btnSecondarySm}
+            className={`${btnSecondarySm} w-full min-w-0 whitespace-normal text-center max-sm:px-3 max-sm:py-2 sm:w-auto sm:whitespace-nowrap`}
             type="button"
             onClick={() => writeCookieConsent("rejected")}
           >
             {rejectLabel}
           </button>
           <button
-            className={btnPrimarySm}
+            className={`${btnPrimarySm} w-full min-w-0 whitespace-normal text-center max-sm:px-3 max-sm:py-2 sm:w-auto sm:whitespace-nowrap`}
             type="button"
             onClick={() => writeCookieConsent("accepted")}
           >

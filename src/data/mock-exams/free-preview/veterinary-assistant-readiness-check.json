@@ -1,0 +1,827 @@
+[
+  {
+    "id": "veterinary-assistant-readiness-check-preview-001",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "restraint",
+    "difficulty": "medium",
+    "prompt": "A shepherd wags the tip of its tail as you approach the run. At the latch, it freezes, shifts its weight back and shows the whites of its eyes. The owner says it loves visitors. What should you do before a routine walk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stay by the latch and wait for the dog to look away before beginning the walk."
+      },
+      {
+        "id": "b",
+        "text": "Open the run once the tail starts moving again and let the dog choose when to exit."
+      },
+      {
+        "id": "c",
+        "text": "Ask the owner to call the dog forward while you open the run for the familiar voice."
+      },
+      {
+        "id": "d",
+        "text": "Leave the run latched, step back and review the signals with the technician."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "A small wag can accompany tension. The sudden freeze, backward shift and visible eye whites together suggest the dog needs more space before anyone attempts a handoff.",
+    "sourceNote": "Canine body language at kennel doors",
+    "distractorExplanations": {
+      "a": "Looking away can be another sign of discomfort, especially if the body stays stiff.",
+      "b": "Tail motion alone does not show that the dog's posture has relaxed enough for a safe exit.",
+      "c": "A familiar voice may draw the dog forward without resolving its discomfort near the latch."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-002",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "nursing",
+    "difficulty": "easy",
+    "prompt": "At the last check, a dog's exposed toes below a leg bandage were warm and close together. Now they look swollen and spread apart and feel cool. The dog is resting quietly. What takes priority?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Record the new appearance for the next scheduled bandage review."
+      },
+      {
+        "id": "b",
+        "text": "Tell the supervising technician about the change immediately."
+      },
+      {
+        "id": "c",
+        "text": "Watch for a change in gait when the dog takes its next walk."
+      },
+      {
+        "id": "d",
+        "text": "Compare today's photos with the admission images before calling."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "A change in toe size, spacing and warmth below a bandage needs prompt clinical assessment. Quiet behavior does not rule out a problem with the limb.",
+    "sourceNote": "Ward observations for bandaged patients",
+    "distractorExplanations": {
+      "a": "The scheduled review may be too late for a new change in warmth and swelling.",
+      "c": "Waiting for a walk makes limping the trigger even though the toes have already changed.",
+      "d": "Photos can supplement the report, but gathering them first delays a time-sensitive alert."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-003",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "hospital",
+    "difficulty": "medium",
+    "prompt": "Two dogs named Pepper from the same household are booked today. The owner hands you one set of outside records labeled just 'Pepper' with the family's phone number. How should you file it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a copy to each chart with a note that the family has two Peppers."
+      },
+      {
+        "id": "b",
+        "text": "Attach it to the chart with the matching owner and earlier appointment."
+      },
+      {
+        "id": "c",
+        "text": "File it under the dog whose last visit was closest to the report date."
+      },
+      {
+        "id": "d",
+        "text": "Hold it for clarification and confirm a patient-specific identifier."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The name and phone number identify the household here, not the individual dog. Match a distinguishing detail such as a verified microchip number before attaching records.",
+    "sourceNote": "Patient identification and outside records",
+    "distractorExplanations": {
+      "a": "Copying an unverified report can put another dog's history into clinical use.",
+      "b": "Appointment order does not establish which Pepper the outside clinic saw.",
+      "c": "A nearby visit date is a clue, not confirmation that the report belongs to that dog."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-004",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "safety",
+    "difficulty": "medium",
+    "prompt": "A client calls from outside with a leashed dog that lunges when it sees other dogs. A second dog is waiting beside the only entrance. An exam room is free. How should reception coordinate entry?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask both owners to shorten their leashes as they pass in the doorway."
+      },
+      {
+        "id": "b",
+        "text": "Have the waiting dog face away while the arriving dog walks past."
+      },
+      {
+        "id": "c",
+        "text": "Clear the route, then call the client directly into the room."
+      },
+      {
+        "id": "d",
+        "text": "Invite the client to enter when the arriving dog stops barking outside."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "The shared doorway is the point of conflict. Separating arrivals in time and space keeps both dogs out of close contact, including on the way to the room.",
+    "sourceNote": "Client and patient traffic in reception",
+    "distractorExplanations": {
+      "a": "Shorter leashes offer little separation in a narrow doorway and may add tension.",
+      "b": "Changing one dog's viewing direction still puts the dogs within reach at the entrance.",
+      "d": "Quiet behavior outside does not predict the response when the other dog comes into view."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-005",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "restraint",
+    "difficulty": "easy",
+    "prompt": "For a routine exam, the veterinarian asks for sternal recumbency. A calm beagle settles on a nonslip mat. Which position matches the request?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Back down, with the underside of the abdomen facing up"
+      },
+      {
+        "id": "b",
+        "text": "Right side down, with the left flank facing up"
+      },
+      {
+        "id": "c",
+        "text": "Hindquarters down, with both front legs supporting the chest"
+      },
+      {
+        "id": "d",
+        "text": "Chest down, with the body resting on the breastbone"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Sternal refers to the sternum, or breastbone. A dog resting chest down is in sternal recumbency, regardless of which way its head turns.",
+    "sourceNote": "Patient positioning terminology",
+    "distractorExplanations": {
+      "a": "Resting on the back describes dorsal recumbency, named for the surface facing down.",
+      "b": "The side touching the mat gives this position its name: right lateral recumbency.",
+      "c": "This is a sitting posture because the front legs hold the chest off the mat."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-006",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "hospital",
+    "difficulty": "easy",
+    "prompt": "At discharge, a client nods through the veterinarian's written activity restrictions but seems unsure. Which question best checks understanding without making the client feel tested?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Would it help if I highlighted the section on walks for everyone at home?"
+      },
+      {
+        "id": "b",
+        "text": "Do the walking instructions on this page make sense now that we have reviewed them?"
+      },
+      {
+        "id": "c",
+        "text": "So I know I explained it clearly, how will you manage walks tonight?"
+      },
+      {
+        "id": "d",
+        "text": "Can you show me where the veterinarian wrote the walking restrictions?"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Asking the client to describe a real part of the home routine reveals how they will apply the instructions. Taking responsibility for clarity makes it easier to raise concerns.",
+    "sourceNote": "Discharge communication and teach-back",
+    "distractorExplanations": {
+      "a": "Highlighting helps people find the text but does not check how they interpret it.",
+      "b": "A polite yes can conceal a misunderstanding about what a walk should look like.",
+      "d": "Locating the paragraph demonstrates navigation, not how the client will apply the limits."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-007",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "safety",
+    "difficulty": "easy",
+    "prompt": "A client is ready to leave with a cat. In the closed exam room, you notice that the carrier door looks shut but comes loose with light pressure. A secure loaner is available. What is the safest plan?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep the room closed and arrange a transfer to the loaner."
+      },
+      {
+        "id": "b",
+        "text": "Have a staff member support the door during the walk to the car."
+      },
+      {
+        "id": "c",
+        "text": "Wait for the lobby to empty and use the shortest route outside."
+      },
+      {
+        "id": "d",
+        "text": "Drape a familiar towel over the door to keep the cat settled in transit."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "A door that opens under light pressure can fail when the carrier shifts. Resolve the containment problem in the enclosed room before entering a hallway or parking lot.",
+    "sourceNote": "Carrier checks before discharge",
+    "distractorExplanations": {
+      "b": "Hand support can slip during a handoff and leaves the carrier unreliable for the drive.",
+      "c": "An empty lobby reduces distractions but does not secure the door if the cat pushes it.",
+      "d": "A visual barrier may calm a cat, but it cannot take the place of a working latch."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-008",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "nursing",
+    "difficulty": "hard",
+    "prompt": "You offered a dog 150 g of food. At pickup, 45 g remains in the bowl and you recover another 15 g that spilled onto a clean mat. No other food is missing. What intake should you chart?",
+    "options": [
+      {
+        "id": "a",
+        "text": "90 g eaten (60% of the meal)"
+      },
+      {
+        "id": "b",
+        "text": "105 g eaten (70% of the meal)"
+      },
+      {
+        "id": "c",
+        "text": "60 g eaten (40% of the meal)"
+      },
+      {
+        "id": "d",
+        "text": "120 g eaten (80% of the meal)"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Subtract both uneaten portions: 150 minus 45 minus 15 leaves 90 g eaten. Dividing 90 by the 150 g offered gives 60%.",
+    "sourceNote": "Food intake records",
+    "distractorExplanations": {
+      "b": "Subtracting the bowl remainder alone counts the 15 g on the mat as eaten.",
+      "c": "The 45 g in the bowl plus 15 g on the mat is the uneaten portion, not intake.",
+      "d": "Adding the spill to the 105 g missing from the bowl counts it twice instead of removing it."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-009",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "restraint",
+    "difficulty": "medium",
+    "prompt": "A trained assistant is helping the technician move a calm rabbit a short distance from its open carrier. Which support plan best accounts for the way a rabbit can kick?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Support the front feet and chest while a towel covers the rump."
+      },
+      {
+        "id": "b",
+        "text": "Support the chest and shoulders with the back feet free to move."
+      },
+      {
+        "id": "c",
+        "text": "Support the belly at its midpoint with the rabbit facing outward."
+      },
+      {
+        "id": "d",
+        "text": "Support the chest and hindquarters close to the body."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "A rabbit can kick powerfully even during a short transfer. Supporting both ends close to the handler helps limit twisting and keeps the hindquarters from dropping.",
+    "sourceNote": "Rabbit handling and body support",
+    "distractorExplanations": {
+      "a": "Covering the rump may reduce visual stimulation but does not bear the weight of the hindquarters.",
+      "b": "Supporting the front end leaves the powerful hindquarters free to swing during a kick.",
+      "c": "A single central support lets the hind end dip and offers little control of twisting."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-010",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "hospital",
+    "difficulty": "medium",
+    "prompt": "A regular client's adult daughter calls for a visit summary. She knows the dog's birth date and paid the invoice, but the chart lists no authorized contacts. Clinic policy requires documented permission. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Share the visit notes after removing the client's billing details."
+      },
+      {
+        "id": "b",
+        "text": "Send the summary to the address on the daughter's payment receipt."
+      },
+      {
+        "id": "c",
+        "text": "Read the summary aloud once she confirms the dog's home address."
+      },
+      {
+        "id": "d",
+        "text": "Verify permission with the client on file before sharing."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Paying for a visit and having permission to receive records are separate matters. Use the clinic's established contact method and document the client's authorization.",
+    "sourceNote": "Client confidentiality and release of records",
+    "distractorExplanations": {
+      "a": "Removing financial information still leaves the visit information subject to the release policy.",
+      "b": "A receipt identifies the payer, not an approved recipient of patient records.",
+      "c": "Knowledge of household details does not establish permission for a verbal disclosure."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-011",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "safety",
+    "difficulty": "medium",
+    "prompt": "An empty kennel door springs open after it clicks shut. You catch it before the next admission, and nobody is hurt. What should happen before the kennel is assigned again?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mark it out of service and report the latch for repair and clearance."
+      },
+      {
+        "id": "b",
+        "text": "Flag it for quieter patients and add a latch reminder to the kennel card."
+      },
+      {
+        "id": "c",
+        "text": "Put it back on the availability board if the next closing attempt holds."
+      },
+      {
+        "id": "d",
+        "text": "Send a repair request and leave the kennel available for brief stays."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "A near miss reveals a hazard even when no animal escapes. The whole team needs to know the kennel is unavailable until a designated person confirms it is safe to use.",
+    "sourceNote": "Equipment defects and near misses",
+    "distractorExplanations": {
+      "b": "A quiet patient still needs secure housing; the faulty latch can open on its own.",
+      "c": "One successful closure cannot establish that an intermittent fault has been corrected.",
+      "d": "A repair request alerts maintenance but does not stop another team member from using the kennel."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-012",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "nursing",
+    "difficulty": "medium",
+    "prompt": "A large dog cannot change position without help. The care plan calls for padded bedding and team-assisted turns. At handoff the bed is dry, but the next turn is due. What should you arrange?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Record the planned turn time now and ask the next shift to fit it into rounds."
+      },
+      {
+        "id": "b",
+        "text": "Add another layer of padding and reset the turn time from handoff."
+      },
+      {
+        "id": "c",
+        "text": "Move the turn to the next bedding change so the dog can rest between visits."
+      },
+      {
+        "id": "d",
+        "text": "Get the assigned helper for the turn and record it once done."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Dry padding protects comfort but does not fully relieve sustained pressure over the same bony areas. Follow the patient's plan and chart actual care so the next shift can time its work.",
+    "sourceNote": "Comfort care for patients with limited mobility",
+    "distractorExplanations": {
+      "a": "Charting an uncompleted turn can lead the next shift to believe the dog has already been moved.",
+      "b": "Extra padding does not shift weight off the same contact points or complete the scheduled turn.",
+      "c": "Bedding changes depend on the state of the bed, while turns follow the individual care plan."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-013",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "restraint",
+    "difficulty": "medium",
+    "prompt": "In a closed exam room, a cat retreats from the carrier door but settles on its familiar blanket. The top lifts off, and the veterinarian can start the exam where the cat rests. What setup should you suggest?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Coax the cat through the front door by gradually tilting the carrier."
+      },
+      {
+        "id": "b",
+        "text": "Move the cat to a towel on the table before the veterinarian starts."
+      },
+      {
+        "id": "c",
+        "text": "Remove the top quietly and leave the cat in the base."
+      },
+      {
+        "id": "d",
+        "text": "Slide the blanket toward the opening until the cat is within reach."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "A removable top allows access without pulling the cat through a narrow entrance. Keeping the familiar surface gives the cat some cover and avoids an unnecessary transfer.",
+    "sourceNote": "Feline-friendly examination environments",
+    "distractorExplanations": {
+      "a": "Tilting shifts the cat toward an opening it is avoiding and takes away its stable footing.",
+      "b": "A towel offers traction, but transferring the cat removes it from a place where it is settled.",
+      "d": "Moving the resting surface can unsettle the cat when the removable top already provides access."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-014",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "safety",
+    "difficulty": "easy",
+    "prompt": "A calm, mobile Great Dane needs a weight check. The elevated scale would require a team lift. A calibrated walk-on scale is free nearby, and the dog walks comfortably on a leash. Which plan best reduces injury risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have the owner help the dog step up onto the high platform."
+      },
+      {
+        "id": "b",
+        "text": "Arrange a two-person lift to the elevated scale."
+      },
+      {
+        "id": "c",
+        "text": "Guide the dog onto the walk-on scale."
+      },
+      {
+        "id": "d",
+        "text": "Wheel the dog to the high scale on a transport cart for transfer."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "A floor-level scale removes the need to lift and limits the distance the dog could fall. A cooperative dog can still shift its weight unexpectedly when carried.",
+    "sourceNote": "Ergonomics in veterinary practice",
+    "distractorExplanations": {
+      "a": "The raised edge still creates a slip risk, and owner assistance does not remove the height difference.",
+      "b": "Sharing a lift reduces the load per person but keeps an avoidable lifting and fall risk.",
+      "d": "A cart adds two transfers for a dog that can walk directly onto the floor scale."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-015",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "hospital",
+    "difficulty": "hard",
+    "prompt": "You entered a dog's weight in pounds but selected kilograms. The record is signed, and the technician is using it now. Clinic policy allows you to add a dated correction. What is the best response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tell the technician the right unit and leave the signed entry for the next visit."
+      },
+      {
+        "id": "b",
+        "text": "Add the corrected entry and rely on the chart update to notify the technician."
+      },
+      {
+        "id": "c",
+        "text": "Alert the technician now and add a traceable correction."
+      },
+      {
+        "id": "d",
+        "text": "Put the verified weight on the kennel card and mention the error at rounds."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "The person using the record needs a direct warning before relying on the wrong unit. A dated correction should identify the verified weight and unit while preserving the original entry.",
+    "sourceNote": "Medical record corrections and team communication",
+    "distractorExplanations": {
+      "a": "A verbal warning helps one reader but leaves misleading information for the rest of the team.",
+      "b": "A new entry may not appear on a screen that is already open, so the current user can miss it.",
+      "d": "A kennel card does not correct the signed record, and rounds come too late for the current reader."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-016",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "nursing",
+    "difficulty": "medium",
+    "prompt": "A dog going home in a protective cone can still reach the hind leg the veterinarian wants protected. The neck fit matches the clinic's guide. What should you do before discharge?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have the owner watch for licking at home and call if it becomes frequent."
+      },
+      {
+        "id": "b",
+        "text": "Accept the fit because the cone edge extends past the tip of the nose."
+      },
+      {
+        "id": "c",
+        "text": "Ask the team to reassess reach and fit with the dog wearing it."
+      },
+      {
+        "id": "d",
+        "text": "Recommend the same size in a softer material to improve comfort at home."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Neck fit is one part of the check. The cone must also prevent access to the protected area while allowing ordinary activities such as drinking. This dog has already shown a gap in protection.",
+    "sourceNote": "Protective collars and discharge checks",
+    "distractorExplanations": {
+      "a": "The dog has already demonstrated access, so waiting for frequent licking leaves a known problem unresolved.",
+      "b": "Length relative to the nose is a screening guide, not proof that this dog cannot reach the leg.",
+      "d": "A softer edge may bend under pressure and does not establish that the protected leg is out of reach."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-017",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "restraint",
+    "difficulty": "medium",
+    "prompt": "A dog is comfortable wearing its own basket muzzle. Before a supervised exam, the technician asks which feature allows the dog to cool itself normally while wearing it. What matters most?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A padded strap behind the ears"
+      },
+      {
+        "id": "b",
+        "text": "A wide opening for taking treats"
+      },
+      {
+        "id": "c",
+        "text": "Extra clearance beyond the nose tip"
+      },
+      {
+        "id": "d",
+        "text": "Enough depth for a full pant"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Dogs lose heat by panting. A basket can have plenty of openings yet still be too shallow for the jaw to open adequately. The team must also check security and monitor comfort.",
+    "sourceNote": "Canine handling equipment and comfort",
+    "distractorExplanations": {
+      "a": "Strap padding can improve comfort at a contact point without changing the available jaw movement.",
+      "b": "Treat access tells you food can pass through the basket, not how far the jaw can open.",
+      "c": "Length helps prevent rubbing at the nose but does not establish space below the jaw."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-018",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "safety",
+    "difficulty": "medium",
+    "prompt": "A client asks whether a pet's illness could affect a family member who is pregnant. The veterinarian has not discussed the concern yet. Which response fits the assistant's role?",
+    "options": [
+      {
+        "id": "a",
+        "text": "I'll ask our veterinarian to decide whether the family member needs a medical appointment."
+      },
+      {
+        "id": "b",
+        "text": "I'll ask our veterinarian about the pet. Please ask her clinician about her own risk."
+      },
+      {
+        "id": "c",
+        "text": "I'll send our general pet safety handout so she can determine her risk from the examples."
+      },
+      {
+        "id": "d",
+        "text": "I'll ask her to bring this up at her next prenatal visit once the pet has a follow-up."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The veterinarian can address the animal-related concern. Assessing an individual person's health risk belongs to that person's healthcare professional, and the assistant can help route both questions.",
+    "sourceNote": "Client questions about zoonotic risk",
+    "distractorExplanations": {
+      "a": "The veterinarian can discuss the pet but is not the family member's personal healthcare provider.",
+      "c": "A general handout cannot account for a person's health history or resolve the specific concern about this pet.",
+      "d": "Linking the timing of personal medical advice to the pet's next visit can delay an appropriate conversation."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-019",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "hospital",
+    "difficulty": "hard",
+    "prompt": "An owner approved a written estimate up to $380. The revised total for a nonurgent visit is $415. Clinic policy requires new approval above the limit. The owner left a card on file. What is the next step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Apply the card on file to the revised total and issue an itemized receipt."
+      },
+      {
+        "id": "b",
+        "text": "Charge the original amount now and ask about the remaining balance at pickup."
+      },
+      {
+        "id": "c",
+        "text": "Send the revised estimate and proceed once the message shows as delivered."
+      },
+      {
+        "id": "d",
+        "text": "Flag the overage and obtain documented approval before the added work."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The revised total exceeds authorization by $35. A payment method tells the clinic how to collect approved charges, not whether the client agrees to additional services.",
+    "sourceNote": "Estimates and financial authorization",
+    "distractorExplanations": {
+      "a": "An itemized receipt explains a charge after the fact; it cannot substitute for prior authorization.",
+      "b": "Splitting the payment leaves the added work outside the amount the client approved.",
+      "c": "A delivery receipt shows that a message arrived, not that the owner accepted the change."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-020",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "nursing",
+    "difficulty": "medium",
+    "prompt": "A hospitalized cat crouches at the back of its enclosure when dogs pass. The technician approves a hiding spot but needs to see the cat resting during quiet checks. Which arrangement meets both needs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An open raised bed beside the front door for an unobstructed view of the ward"
+      },
+      {
+        "id": "b",
+        "text": "A deep covered bed with its single opening facing the busy dog walkway"
+      },
+      {
+        "id": "c",
+        "text": "A fully covered enclosure with the front cover lifted for each scheduled check"
+      },
+      {
+        "id": "d",
+        "text": "A stable hide facing away from traffic with a view from the check area"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "A choice of cover can reduce the cat's exposure to passing dogs. A separate sight line lets staff observe posture and comfort without repeatedly disturbing the resting cat.",
+    "sourceNote": "Feline ward comfort and observation",
+    "distractorExplanations": {
+      "a": "Elevation can help some cats, but this setup offers no retreat from the passing dogs.",
+      "b": "The bed offers cover on three sides but points the cat directly at the source of the disturbance.",
+      "c": "Lifting the cover for every check interrupts rest and can change the behavior staff want to observe."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-021",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "restraint",
+    "difficulty": "medium",
+    "prompt": "A leashed dog starts to turn back toward its owner as you take over for a walk down the hall. Both of you are holding the leash. Which handoff best avoids a gap in control?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask the owner to release when the dog turns toward you and starts walking."
+      },
+      {
+        "id": "b",
+        "text": "Secure your grip and say 'I've got the leash' before the owner lets go."
+      },
+      {
+        "id": "c",
+        "text": "Use the owner's first step toward the exit as the signal to finish the transfer."
+      },
+      {
+        "id": "d",
+        "text": "Have the owner let go when the leash goes slack and the dog appears settled."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "A clear handoff gives one person responsibility at a known moment. Confirming control before release matters when a dog may reverse direction to follow the owner.",
+    "sourceNote": "Leash transfers between handlers",
+    "distractorExplanations": {
+      "a": "The dog's direction is not confirmation that the receiving handler has a secure grip.",
+      "c": "Owner movement may draw the dog back just as the handlers are changing control.",
+      "d": "Slack can disappear in a moment and tells the owner nothing about the receiving handler's grip."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-022",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "hospital",
+    "difficulty": "medium",
+    "prompt": "A client calls to cancel a scheduled recheck because the dog seems better. She asks whether it is medically safe to skip it. You handle scheduling, and there is no cancellation guidance in the chart. What should you say?",
+    "options": [
+      {
+        "id": "a",
+        "text": "I can check when other dogs usually come back and move your visit to that interval."
+      },
+      {
+        "id": "b",
+        "text": "Since things are improving, I can change it to a reminder to call if the problem returns."
+      },
+      {
+        "id": "c",
+        "text": "The chart calls it a routine recheck, so I can mark it as optional and cancel it for you."
+      },
+      {
+        "id": "d",
+        "text": "I can help with scheduling. Let me ask the veterinarian about skipping the visit."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Changing an appointment is an administrative task. Deciding that a recheck is no longer needed requires clinical judgment, even when the client reports improvement.",
+    "sourceNote": "Scheduling and clinical scope of practice",
+    "distractorExplanations": {
+      "a": "Other patients' schedules do not establish an appropriate follow-up interval for this dog.",
+      "b": "Replacing the visit with a reminder effectively changes the follow-up plan based on a phone report.",
+      "c": "Routine describes scheduling priority, not whether the veterinarian considers follow-up necessary."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-023",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "safety",
+    "difficulty": "medium",
+    "prompt": "A wet patch spans the hallway between the exam rooms and reception. You are on foot without a patient, and a coworker is about to bring a dog through. What is the first priority?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Call reception to identify the source of the water before redirecting patients."
+      },
+      {
+        "id": "b",
+        "text": "Go to the supply room for a caution sign and return to mark the spot."
+      },
+      {
+        "id": "c",
+        "text": "Warn the handler to walk slowly and keep the dog close along the wall."
+      },
+      {
+        "id": "d",
+        "text": "Stop traffic at the wet area and call for help securing the route."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "A person or animal can slip before supplies or a warning sign arrive. Prevent access first, then coordinate an alternate route and have the hazard addressed under clinic policy.",
+    "sourceNote": "Slip prevention in patient traffic areas",
+    "distractorExplanations": {
+      "a": "Finding the source may prevent a recurrence but does not protect the approaching handler and dog.",
+      "b": "Leaving the hallway unguarded gives the approaching team time to step onto the wet patch.",
+      "c": "The wet patch spans the hallway, so following the wall still puts paws and shoes on a slick surface."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-024",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "nursing",
+    "difficulty": "easy",
+    "prompt": "A cat that was resting quietly is now breathing with its mouth open and its sides moving noticeably with each breath. The veterinarian is in the next room. What should you do first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move the cat to a quieter enclosure and see whether the breathing settles."
+      },
+      {
+        "id": "b",
+        "text": "Finish counting breaths for a full minute to give the veterinarian a rate."
+      },
+      {
+        "id": "c",
+        "text": "Call the veterinarian immediately while keeping disturbance low."
+      },
+      {
+        "id": "d",
+        "text": "Check the admission history for earlier episodes before interrupting the exam."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "New open-mouth breathing with visible effort in a resting cat requires urgent attention. The assistant can report exactly what changed without delaying for a full set of observations.",
+    "sourceNote": "Recognizing urgent changes in hospitalized cats",
+    "distractorExplanations": {
+      "a": "Moving the cat adds handling stress and postpones clinical assessment of a new breathing change.",
+      "b": "A rate can be useful later, but visible effort is enough to call for help now.",
+      "d": "A previous episode would not make the current breathing effort safe to defer."
+    }
+  },
+  {
+    "id": "veterinary-assistant-readiness-check-preview-025",
+    "examSlug": "veterinary-assistant-readiness-check",
+    "topicId": "restraint",
+    "difficulty": "hard",
+    "prompt": "For an ear check, the team agreed to pause whenever a terrier lifts its chin from a towel. The dog lifts its chin and leans away but still takes a treat. How should you interpret these mixed signals?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Continue while the dog takes treats and watch for a change in appetite."
+      },
+      {
+        "id": "b",
+        "text": "Honor the pause and let the dog choose whether to rest its chin again."
+      },
+      {
+        "id": "c",
+        "text": "Move the towel up to meet the dog's chin so the exam can continue."
+      },
+      {
+        "id": "d",
+        "text": "Wait for the dog to step backward before asking the examiner to pause."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The team chose a specific behavior to signal participation. Taking food can coexist with discomfort, and pausing as agreed makes the interaction more predictable for the dog.",
+    "sourceNote": "Cooperative care during routine exams",
+    "distractorExplanations": {
+      "a": "Food interest can persist even when the dog has withdrawn from the agreed position.",
+      "c": "Moving the target restores contact without the dog choosing to resume the behavior.",
+      "d": "Requiring a larger movement changes the agreed signal and can prompt stronger avoidance."
+    }
+  }
+]

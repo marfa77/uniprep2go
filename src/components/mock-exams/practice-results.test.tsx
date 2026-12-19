@@ -36,9 +36,7 @@ function makeReport(answers: string[], topics: string[] = []) {
     examSlug: config.slug,
     attemptSeed: "test",
     answers: Object.fromEntries(
-      answers
-        .map((answer, index) => [String(index), answer] as const)
-        .filter(([, answer]) => answer),
+      answers.map((answer, index) => [String(index), answer]).filter(([, answer]) => answer),
     ),
     elapsedSeconds: 60,
     startedAt: "2026-12-19T12:00:00Z",

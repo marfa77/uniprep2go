@@ -4,9 +4,15 @@
  */
 
 import { siteConfig } from "../site";
+import {
+  EXAM_PASS_LIST_MAJOR,
+  formatExamPassListPriceDisplay,
+  formatExamPassPostmockPriceDisplay,
+} from "../exam-pass-checkout-pricing";
+import { hasCuratedPreview } from "./free-preview";
 import type { MockExamConfig } from "./types";
 
-export const EXAM_PASS_PRICE_USD = 25;
+export const EXAM_PASS_PRICE_USD = EXAM_PASS_LIST_MAJOR;
 
 export const EXAM_PASS_GENERIC_LABEL = "Exam Pass";
 
@@ -50,10 +56,13 @@ export function examPassWhatYouGetFaqAnswer(
 }
 
 export function examPassFreePracticeYesWithDiagnostic(
-  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "passRule">,
+  config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "passRule"> & { slug?: string },
   freeCount: number,
   freeMinutes: number,
 ): string {
+  if (config.slug && hasCuratedPreview(config.slug)) {
+    return `Yes — try a fixed set of ${freeCount} questions across all topics in ${freeMinutes} minutes, with unlimited free retakes, topic scores and a short answer preview. No signup required. ${examPassFullMockRunsLine(config)}`;
+  }
   return (
     `Yes — the first ${freeCount} questions are free on every mock, in fixed bank order: a ${freeMinutes}-minute timed sample with unlimited retakes, topic scores, and a short answer preview. ` +
     `No signup, Exam or Learn mode. ${EXAM_PASS_PRODUCT_NAME} adds the full ${config.questionCount}-question mock, readiness score, and complete error explanations. ${examPassFullMockRunsLine(config)}`
@@ -76,4 +85,12 @@ export function examPassAnswerBlockTail(
     `The full mock is ${config.questionCount} questions / ${config.durationMinutes} minutes on the ` +
     `$${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} (lifetime for this exam; unlimited retakes, on-site flips, and the Anki deck when included).`
   );
+}
+
+export function examPassListPriceForMock(mockSlug: string): string {
+  return formatExamPassListPriceDisplay({ examSlug: mockSlug });
+}
+
+export function examPassPostmockPriceForMock(mockSlug: string): string {
+  return formatExamPassPostmockPriceDisplay({ examSlug: mockSlug });
 }

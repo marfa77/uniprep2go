@@ -31,7 +31,7 @@ describe("isActivePostmockOffer", () => {
 describe("postmockResultsExamPassButtonText", () => {
   it("swaps list price for discounted price on the standard label", () => {
     expect(postmockResultsExamPassButtonText("cfa-level-1-readiness-check")).toBe(
-      "Unlock Exam Pass — $18.75 (25% off)",
+      "Unlock Exam Pass — $19 (25% off)",
     );
   });
 });

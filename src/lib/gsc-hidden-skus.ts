@@ -21,9 +21,17 @@ export const GSC_HIDDEN_STATE_RE_DECK_SLUGS = [
   "mi-real-estate-anki-deck",
 ] as const;
 
+/** Live FR/BE companion decks — indexed; linked from money mocks. */
+const GSC_INDEXABLE_PREP2GO_CIVIC_DECK_SLUGS = new Set([
+  "naturalisation-francaise-anki-deck",
+  "belgium-flanders-mo-anki-deck",
+]);
+
 /** Citizenship / civics decks that duplicate Prep2Go.study — hide deck URLs on UniPrep. */
 export const GSC_HIDDEN_PREP2GO_CIVIC_DECK_SLUGS = [
-  ...Object.keys(civicCatalog.products),
+  ...Object.keys(civicCatalog.products).filter(
+    (slug) => !GSC_INDEXABLE_PREP2GO_CIVIC_DECK_SLUGS.has(slug),
+  ),
   "dele-a2-ccse-spanish-citizenship-bundle",
 ] as const;
 

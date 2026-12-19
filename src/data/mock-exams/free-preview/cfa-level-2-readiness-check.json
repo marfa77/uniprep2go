@@ -1,0 +1,702 @@
+[
+  {
+    "id": "cfa-level-2-readiness-check-preview-001",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "ethics",
+    "difficulty": "medium",
+    "prompt": "Mara Lindqvist, CFA, covers Hollis Retail. She combines the public 10-Q, purchased satellite counts of store parking lots, supplier comments on general order trends, and her own survey of 400 shoppers. She concludes holiday sales will miss consensus by about 8% and issues a sell rating before Hollis reports. How is that sell rating best evaluated under the Code and Standards?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Premature, because she must wait until Hollis publicly confirms the holiday sales shortfall"
+      },
+      {
+        "id": "b",
+        "text": "A Standard II(A) violation, because a price-moving sell conclusion is itself material nonpublic information"
+      },
+      {
+        "id": "c",
+        "text": "Permissible under the mosaic theory"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Standard II(A) bars acting on information that is both material and nonpublic. Mosaic analysis lets an analyst combine public information with nonmaterial nonpublic information and still publish a material conclusion. The 10-Q is public, satellite counts are commercially available, the shopper survey is her own work, and the supplier comments stay at general trends. The rating is permissible; she should keep records of those inputs under Standard V(C).",
+    "sourceNote": "CFA Institute Standard II(A): Material Nonpublic Information",
+    "distractorExplanations": {
+      "a": "Analysts need not wait for issuer confirmation once they have a reasonable, mosaic-based view; delay would withhold analysis clients pay for.",
+      "b": "A material conclusion is not MNPI when it is built from public information and nonmaterial nonpublic inputs under the mosaic theory."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-002",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "equity",
+    "difficulty": "hard",
+    "prompt": "An analyst values Meridian Tools with a single-stage residual-income model. Current book value is $25.00 per share, expected ROE is 14%, the required return is 10%, and earnings retention is 60%. Clean-surplus accounting holds and growth is constant. What is the residual-income value per share?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$62.50"
+      },
+      {
+        "id": "b",
+        "text": "$87.50"
+      },
+      {
+        "id": "c",
+        "text": "$218.75"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Sustainable growth is retention times ROE: 0.60 x 14% = 8.4%. Residual income capitalizes as (ROE - r) / (r - g) x B0 = (0.14 - 0.10) / (0.10 - 0.084) x 25 = 2.5 x 25 = $62.50. Adding current book value gives V0 = 25.00 + 62.50 = $87.50. The same $87.50 results from the justified trailing P/B of (ROE - g) / (r - g) = 3.50 applied to B0, or from a Gordon growth model on the 40% dividend payout, because clean surplus holds.",
+    "sourceNote": "Equity Valuation: Residual income models",
+    "distractorExplanations": {
+      "a": "This is the present value of expected residual income. The residual-income model adds that premium to current book value of $25.00.",
+      "c": "Capitalizing current earnings, 3.50 / (0.10 - 0.084) = $218.75, treats EPS as a 100% payout Gordon perpetuity and ignores the book-value anchor."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-003",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "fra",
+    "difficulty": "hard",
+    "prompt": "Northline owns 30% of Calder and applies the equity method. Calder reports net income of $80 million. Northline paid $90 million when 30% of Calder's book value was $72 million. The entire $18 million excess is equipment with a 6-year remaining life and no salvage. What equity-method income should Northline report this year?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$24 million"
+      },
+      {
+        "id": "b",
+        "text": "$21 million"
+      },
+      {
+        "id": "c",
+        "text": "$18.6 million"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The investor's share of associate net income is 0.30 x $80 million = $24 million. Excess purchase price allocated to equipment is amortized straight-line: $18 million / 6 = $3 million. Equity-method income is $24 million - $3 million = $21 million. The amortization is an investor-level adjustment; it is not recorded on Calder's books.",
+    "sourceNote": "Financial Statement Analysis: Equity method investments",
+    "distractorExplanations": {
+      "a": "This is 30% of Calder's net income and omits the $3 million amortization of the equipment fair-value excess.",
+      "c": "Taking 30% of Calder's net income after subtracting the full $18 million excess, 0.30 x (80 - 18) = $18.6 million, expenses a 6-year asset immediately and then haircuts that charge by the ownership stake."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-004",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "fixed-income",
+    "difficulty": "hard",
+    "prompt": "A 2-year, 6% annual-pay option-free bond has $100 par. The one-year rate is 4.00% today. One year later the one-year rate is 5.50% in the up node and 3.50% in the down node. Risk-neutral probabilities are 50/50. Coupons are paid at each year-end. What is the arbitrage-free value of the bond today?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$97.54"
+      },
+      {
+        "id": "b",
+        "text": "$103.31"
+      },
+      {
+        "id": "c",
+        "text": "$101.86"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "At the year-1 up node the bond value is 6 + 106 / 1.055 = 106.4739. At the down node it is 6 + 106 / 1.035 = 108.4155. Discounting the 50/50 average at 4% gives (0.5 x 106.4739 + 0.5 x 108.4155) / 1.04 = 107.4447 / 1.04 = $103.31. The coupons at t=1 belong in the node values; omitting them understates the bond.",
+    "sourceNote": "Fixed Income: Binomial valuation of option-free bonds",
+    "distractorExplanations": {
+      "a": "Discounting 106 / 1.055 and 106 / 1.035 without adding the year-1 coupon of 6 drops $6 of cash flow from each node before the final discount.",
+      "c": "Pricing at a flat 5% yield, 6 / 1.05 + 106 / 1.05^2 = $101.86, ignores the given rate tree and the 50/50 backward induction."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-005",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "derivatives",
+    "difficulty": "hard",
+    "prompt": "A one-period European call has strike 40. The stock is 40, the up-move factor is 1.25, and the down-move factor is 0.80. The risk-free rate is 5% per period with discrete compounding. What is the no-arbitrage call value?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$5.56"
+      },
+      {
+        "id": "b",
+        "text": "$5.29"
+      },
+      {
+        "id": "c",
+        "text": "$10.00"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Up and down stock prices are 50 and 32, so call payoffs are 10 and 0. The risk-neutral probability of the up-move is (1.05 - 0.80) / (1.25 - 0.80) = 0.555556. The call value is (0.555556 x 10 + 0.444444 x 0) / 1.05 = 5.55556 / 1.05 = $5.29. The same value comes from a hedge ratio of 10 / 18 shares financed at the 5% risk-free rate.",
+    "sourceNote": "Derivatives: One-period binomial option pricing",
+    "distractorExplanations": {
+      "a": "This is the undiscounted risk-neutral expected payoff, 0.555556 x 10. The binomial value discounts that expectation one period at 5%.",
+      "c": "This is the call payoff in the up node, 50 - 40. The option value is the discounted risk-neutral expectation of the 10 and 0 payoffs, not the up-node payoff itself."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-006",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "quant",
+    "difficulty": "medium",
+    "prompt": "A monthly excess-return regression is estimated as 0.20 + 1.12 Rm + 0.35 SMB - 0.22 HML, with returns in percent. Next month the analyst expects Rm = 1.5, SMB = 0.8, and HML = -0.4. What excess return does the fitted model predict, in percent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2.072%"
+      },
+      {
+        "id": "b",
+        "text": "2.05%"
+      },
+      {
+        "id": "c",
+        "text": "2.25%"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Substitute the expected factor values: 0.20 + 1.12 x 1.5 + 0.35 x 0.8 + (-0.22) x (-0.4) = 0.20 + 1.68 + 0.28 + 0.088 = 2.248, which rounds to 2.25%. The HML contribution is positive because both the coefficient and the expected HML value are negative. The intercept stays in the forecast.",
+    "sourceNote": "Quantitative Methods: Multiple regression forecasts",
+    "distractorExplanations": {
+      "a": "Reversing the HML sign gives 0.20 + 1.68 + 0.28 - 0.088 = 2.072%. Both the HML coefficient and the expected HML value are negative, so the product is positive.",
+      "b": "Dropping the 0.20 intercept leaves 1.68 + 0.28 + 0.088 = 2.048, which rounds to 2.05%. The fitted intercept is part of the predicted excess return."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-007",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "economics",
+    "difficulty": "medium",
+    "prompt": "The spot rate is 1.0800 USD per EUR. One-year interest rates are 5.00% in USD and 3.00% in EUR. Covered interest-rate parity holds and there is no bid-ask spread. What is the no-arbitrage 1-year forward rate in USD per EUR?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1.1010"
+      },
+      {
+        "id": "b",
+        "text": "1.0594"
+      },
+      {
+        "id": "c",
+        "text": "1.1016"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "When the quote is domestic per foreign, here USD per EUR, covered parity sets F = S x (1 + i_USD) / (1 + i_EUR) = 1.0800 x 1.05 / 1.03 = 1.1340 / 1.03 = 1.10097, which rounds to 1.1010. The dollar interest rate is higher, so the euro trades at a forward premium in USD per EUR.",
+    "sourceNote": "Economics: Covered interest-rate parity",
+    "distractorExplanations": {
+      "b": "Inverting the interest-rate ratio, 1.0800 x 1.03 / 1.05 = 1.0594, treats the euro as the high-yield currency and mis-sets the forward discount.",
+      "c": "Adding the 2.00 percentage-point rate gap to the spot, 1.0800 x 1.02 = 1.1016, is a linear approximation. Covered parity uses the ratio of 1 plus each rate."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-008",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "corp-finance",
+    "difficulty": "hard",
+    "prompt": "A project has unlevered beta 0.90. Target D/E is 0.50, the tax rate is 25%, the risk-free rate is 4%, the equity risk premium is 5%, and pretax debt cost is 6%. Hamada's formula applies. What WACC should the analyst use for the project?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10.19%"
+      },
+      {
+        "id": "b",
+        "text": "8.79%"
+      },
+      {
+        "id": "c",
+        "text": "8.29%"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Lever the asset beta: beta_L = 0.90 x [1 + (1 - 0.25) x 0.50] = 0.90 x 1.375 = 1.2375. Cost of equity is 4% + 1.2375 x 5% = 10.1875%. D/E of 0.50 means D/V = 1/3 and E/V = 2/3. WACC = (2/3) x 10.1875% + (1/3) x 6% x (1 - 0.25) = 6.7917% + 1.50% = 8.29%. Weights follow D/V and E/V, and the debt cost is after tax.",
+    "sourceNote": "Corporate Issuers: Hamada beta and WACC",
+    "distractorExplanations": {
+      "a": "This is the levered cost of equity, 4% + 1.2375 x 5% = 10.1875%, rounded to 10.19%. WACC still weights that equity cost with after-tax debt.",
+      "b": "Using pretax debt cost, (2/3) x 10.1875% + (1/3) x 6% = 8.79%, omits the interest tax shield in WACC."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-009",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "alternatives",
+    "difficulty": "medium",
+    "prompt": "A property has gross potential rent of $10.0 million and vacancy of 5%. Operating expenses are $3.2 million. A capital-expenditure reserve of $0.4 million is budgeted below NOI. The market cap rate on NOI is 7.00%. Using direct capitalization, what is the property value?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$90 million"
+      },
+      {
+        "id": "b",
+        "text": "$84.3 million"
+      },
+      {
+        "id": "c",
+        "text": "$97.1 million"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Effective gross income is 10.0 x (1 - 0.05) = $9.5 million. NOI is 9.5 - 3.2 = $6.3 million. Direct capitalization on NOI gives 6.3 / 0.07 = $90 million. The $0.4 million capex reserve is a below-NOI item in this appraisal and is not deducted before dividing by the NOI cap rate.",
+    "sourceNote": "Alternative Investments: Direct capitalization of NOI",
+    "distractorExplanations": {
+      "b": "Subtracting the $0.4 million capex reserve gives 5.9 / 0.07 = $84.3 million. The stated cap rate is applied to NOI, not to cash flow after the reserve.",
+      "c": "Ignoring vacancy uses (10.0 - 3.2) / 0.07 = $97.1 million. Gross potential rent must be reduced by the 5% vacancy before operating expenses."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-010",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "portfolio",
+    "difficulty": "medium",
+    "prompt": "An active equity desk has information coefficient 0.05, breadth of 100 independent bets per year, and a transfer coefficient of 0.60 because of long-only and turnover constraints. Active risk is 4.00%. Under the fundamental law, what expected active return should the CIO use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12.00%"
+      },
+      {
+        "id": "b",
+        "text": "1.20%"
+      },
+      {
+        "id": "c",
+        "text": "2.00%"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The fundamental law gives IR = IC x sqrt(BR) x TC = 0.05 x 10 x 0.60 = 0.30. Expected active return is IR times active risk: 0.30 x 4.00% = 1.20%. Breadth enters as a square root, and the transfer coefficient scales the unconstrained information ratio down to the constrained implementation.",
+    "sourceNote": "Portfolio Management: Fundamental law of active management",
+    "distractorExplanations": {
+      "a": "Using breadth without the square root gives IR = 0.05 x 100 x 0.60 = 3.00 and active return 3.00 x 4.00% = 12.00%. The fundamental law uses sqrt(BR), not BR itself.",
+      "c": "Setting the transfer coefficient to 1.00 gives IR = 0.50 and active return 0.50 x 4.00% = 2.00%. Long-only and turnover limits leave TC at 0.60."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-011",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "ethics",
+    "difficulty": "hard",
+    "prompt": "Hana Kobayashi, CFA, manages a $40 million Ostrander family-office account at Kestrel Wealth. The patriarch offers a personal $25,000 bonus plus two season tickets for every year the account beats the MSCI ACWI by more than 2 percentage points. Kestrel's policy is silent on client incentives. What must Kobayashi do before accepting?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Treat the bonus as a client gift and notify the employer after each payment is received"
+      },
+      {
+        "id": "b",
+        "text": "Obtain Kestrel's written consent after disclosing the bonus terms"
+      },
+      {
+        "id": "c",
+        "text": "Decline the bonus, because Standard I(B) bars clients from paying a manager for beating a benchmark"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Standard IV(B) Additional Compensation Arrangements requires written consent from all parties before a member accepts pay that competes with, or might reasonably conflict with, the employer's interest. A bonus tied to future outperformance could lead Kobayashi to favor Ostrander over other Kestrel clients. She must describe the nature, amount, and duration of the arrangement and obtain Kestrel's written consent first. After-the-fact notice is the guidance for gifts that reward past service, not for a future incentive.",
+    "sourceNote": "CFA Institute Standard IV(B): Additional Compensation",
+    "distractorExplanations": {
+      "a": "Notice after payment is the gift guidance for past service. An incentive tied to future results needs prior written consent under IV(B).",
+      "c": "I(B) does not ban client-paid performance incentives. IV(B) permits them once the employer gives written consent."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-012",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "quant",
+    "difficulty": "hard",
+    "prompt": "An AR(1) model for a quarterly series is x_t = 1.2 + 0.70 x_(t-1). The latest observation is 5.50. The slope is inside the unit circle, so the series is covariance-stationary. What is the two-quarter-ahead forecast?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5.05"
+      },
+      {
+        "id": "b",
+        "text": "4.74"
+      },
+      {
+        "id": "c",
+        "text": "4.00"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The one-step forecast is 1.2 + 0.70 x 5.50 = 5.05. The two-step forecast chains that value: 1.2 + 0.70 x 5.05 = 4.735, which rounds to 4.74. The mean-reverting level is 1.2 / (1 - 0.70) = 4.00, so the two-step forecast should lie between 5.05 and 4.00, which 4.74 does.",
+    "sourceNote": "Quantitative Methods: AR(1) chain-rule forecasts",
+    "distractorExplanations": {
+      "a": "This is the one-quarter-ahead forecast, 1.2 + 0.70 x 5.50. The two-step forecast applies the AR(1) recursion to 5.05, not to the latest observation.",
+      "c": "This is the unconditional mean, 1.2 / (1 - 0.70). Mean reversion is gradual; two steps from 5.50 do not jump all the way to 4.00."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-013",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "economics",
+    "difficulty": "medium",
+    "prompt": "The nominal spot rate is 1.1000 USD per EUR and is unchanged over the year. US CPI rises 3.00% and eurozone CPI rises 1.00%. Using the CFA real-rate identity for a domestic-per-foreign quote, what is the ending real USD/EUR rate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1.1218"
+      },
+      {
+        "id": "b",
+        "text": "1.0786"
+      },
+      {
+        "id": "c",
+        "text": "1.1000"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "For a domestic-per-foreign quote, the real rate equals the nominal rate times foreign CPI over domestic CPI. With base CPIs normalized to 1, the ending real rate is 1.1000 x 1.01 / 1.03 = 1.07864, which rounds to 1.0786. Lower eurozone inflation reduces the real dollars paid per euro even though the nominal quote is unchanged.",
+    "sourceNote": "Economics: Real exchange rates",
+    "distractorExplanations": {
+      "a": "Inverting the CPI ratio, 1.1000 x 1.03 / 1.01 = 1.1218, puts US inflation in the numerator. The real USD/EUR rate uses eurozone CPI over US CPI.",
+      "c": "Leaving the real rate at the nominal 1.1000 ignores the inflation differential. Unchanged nominal quotes still produce a real-rate change when CPIs diverge."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-014",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "fra",
+    "difficulty": "medium",
+    "prompt": "A pension plan starts the year with plan assets of $350 million and a PBO of $400 million. Service cost is $30 million, interest cost is $20 million, actual asset return is $28 million, employer contributions are $20 million, benefits paid are $25 million, and an actuarial loss increases the PBO by $10 million. What is the ending funded status?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Underfunded by $50 million"
+      },
+      {
+        "id": "b",
+        "text": "Underfunded by $62 million"
+      },
+      {
+        "id": "c",
+        "text": "Underfunded by $90 million"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Ending PBO = 400 + 30 + 20 - 25 + 10 = $435 million. Ending assets = 350 + 28 + 20 - 25 = $373 million. Funded status = assets - PBO = 373 - 435 = -$62 million, so the plan is underfunded by $62 million. Benefits paid reduce both assets and the PBO. The actual return, not an assumed expected return, rolls plan assets forward.",
+    "sourceNote": "Financial Statement Analysis: Pension funded status",
+    "distractorExplanations": {
+      "a": "This is the beginning funded status, 350 - 400 = -50. Service cost, interest, return, contributions, benefits, and the actuarial loss all change the year-end gap.",
+      "c": "Omitting the $28 million actual return leaves assets at 350 + 20 - 25 = $345 million and a $90 million gap versus the $435 million PBO. Ending assets include that actual return."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-015",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "corp-finance",
+    "difficulty": "hard",
+    "prompt": "Acquirer has 10 million shares, price $40, net income $50 million, EPS $5.00. Target has 4 million shares and net income $12 million. The stock deal issues 0.60 acquirer shares per target share. After-tax synergies are $6.2 million. No other adjustments. What is pro forma EPS?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$4.092"
+      },
+      {
+        "id": "b",
+        "text": "$5.00"
+      },
+      {
+        "id": "c",
+        "text": "$5.50"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "New shares issued = 4 million x 0.60 = 2.4 million, so combined shares = 12.4 million. Combined net income = 50 + 12 + 6.2 = $68.2 million. Pro forma EPS = 68.2 / 12.4 = $5.50. Without synergies, EPS would be 62 / 12.4 = $5.00, equal to the acquirer's standalone EPS. The 0.60 exchange ratio, not the target's 4 million shares, determines dilution.",
+    "sourceNote": "Corporate Issuers: Stock-deal accretion and dilution",
+    "distractorExplanations": {
+      "a": "Inverting the exchange ratio issues 4 / 0.60 = 6.667 million shares, and 68.2 / 16.667 = $4.092. The deal issues 0.60 acquirer shares per target share, or 2.4 million shares.",
+      "b": "Combined income without synergies is $62 million, and 62 / 12.4 = $5.00. The $6.2 million after-tax synergies raise pro forma EPS to $5.50."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-016",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "equity",
+    "difficulty": "hard",
+    "prompt": "FCFF just reported is $50 million and is expected to grow at 4% starting next year. WACC is 9%. Market value of debt is $240 million, cash is $40 million, and 20 million shares are outstanding. Cash is non-operating. What is the FCFF equity value per share?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$840.00"
+      },
+      {
+        "id": "b",
+        "text": "$40.00"
+      },
+      {
+        "id": "c",
+        "text": "$42.00"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Next year's FCFF is 50 x 1.04 = $52 million. Firm value = 52 / (0.09 - 0.04) = $1,040 million. Equity value = firm value - debt + cash = 1,040 - 240 + 40 = $840 million. Per share: 840 / 20 = $42.00. The Gordon growth model uses FCFF1, not the just-reported FCFF0, and cash is added back after subtracting debt.",
+    "sourceNote": "Equity Valuation: FCFF firm and equity value",
+    "distractorExplanations": {
+      "a": "This is total equity value, 1,040 - 240 + 40 = $840 million. Per-share value still divides by the 20 million shares outstanding.",
+      "b": "Subtracting debt and forgetting to add cash gives (1,040 - 240) / 20 = $40.00. Non-operating cash belongs to equity holders."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-017",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "fixed-income",
+    "difficulty": "easy",
+    "prompt": "A callable bond has a Z-spread of 180 bp over the benchmark curve. The embedded call is valued at 45 bp on the same curve and volatility assumption. Credit and liquidity are otherwise comparable to the benchmark. What OAS should the analyst report?",
+    "options": [
+      {
+        "id": "a",
+        "text": "225 bp"
+      },
+      {
+        "id": "b",
+        "text": "180 bp"
+      },
+      {
+        "id": "c",
+        "text": "135 bp"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "OAS equals the Z-spread minus the option cost when the bond is callable: 180 - 45 = 135 bp. The Z-spread still includes compensation for the embedded call. OAS removes that option cost so the remaining spread can be compared with option-free credit spreads. Adding the 45 bp would double-count the call.",
+    "sourceNote": "Fixed Income: Z-spread and option-adjusted spread",
+    "distractorExplanations": {
+      "a": "Adding the option cost, 180 + 45 = 225 bp, treats the call as extra compensation to the investor. A call benefits the issuer, so OAS is below the Z-spread.",
+      "b": "The 180 bp Z-spread still includes the 45 bp call cost. OAS strips that option cost out of the Z-spread."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-018",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "derivatives",
+    "difficulty": "hard",
+    "prompt": "A receive-fixed annual swap has two years remaining, notional $10 million, and a fixed rate of 4.50%. It is valued just after a payment date, so there is no accrued interest. Discount factors from the current swap curve are 0.970000 for one year and 0.906190476 for two years. What is the swap's value to the receive-fixed party?",
+    "options": [
+      {
+        "id": "a",
+        "text": "-$93,810"
+      },
+      {
+        "id": "b",
+        "text": "+$93,810"
+      },
+      {
+        "id": "c",
+        "text": "-$187,619"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The sum of discount factors is 0.970000 + 0.906190476 = 1.876190476. The market swap fixed rate is (1 - 0.906190476) / 1.876190476 = 0.093809524 / 1.876190476 = 5.00%. The receive-fixed 4.50% swap is worth (0.0450 - 0.0500) x 1.876190476 x 10,000,000 = -$93,809.52, which rounds to -$93,810. The same value comes from pricing the fixed leg: 450,000 x 1.876190476 + 10,000,000 x 0.906190476 - 10,000,000 = -$93,809.52. Receiving below-market fixed is a liability to that party.",
+    "sourceNote": "Derivatives: Valuing a plain-vanilla interest-rate swap",
+    "distractorExplanations": {
+      "b": "The $93,810 magnitude is right, but receiving 4.50% when the market fixed rate is 5.00% is a loss to the receive-fixed party, so the value is negative.",
+      "c": "Using a 100 bp gap instead of 50 bp gives 0.0100 x 1.876190476 x 10,000,000 = $187,619. The contractual fixed rate is 4.50% versus the 5.00% market rate, a 50 bp gap."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-019",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "alternatives",
+    "difficulty": "hard",
+    "prompt": "A hedge fund starts the year at a $100 million NAV that equals its high-water mark. Gross return is 12%. The management fee is 2% of beginning AUM. The incentive fee is 20% of profit after the management fee, with no hurdle. What investor net return should be reported?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10.00%"
+      },
+      {
+        "id": "b",
+        "text": "9.60%"
+      },
+      {
+        "id": "c",
+        "text": "8.00%"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Gross profit is $12 million, so AUM before fees is $112 million. The management fee is 2% x 100 = $2 million. Profit after that fee is $10 million, and the incentive fee is 20% x 10 = $2 million. Ending AUM after both fees is 112 - 2 - 2 = $108 million, an 8.00% investor net return. The incentive fee is computed after the management fee, not on the 12% gross profit.",
+    "sourceNote": "Alternative Investments: Hedge fund fees and net return",
+    "distractorExplanations": {
+      "a": "Subtracting the 2% management fee from 12% leaves 10.00% and ignores the 20% incentive fee on the $10 million profit after the management fee.",
+      "b": "Taking 20% of the 12% gross return leaves 9.60% and ignores the 2% management fee that is deducted before the incentive fee."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-020",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "portfolio",
+    "difficulty": "medium",
+    "prompt": "A $50 million portfolio has a daily return mean of zero and daily volatility of 1.20%. Returns are normal. Using z = 1.65, what is the 5% one-day parametric VaR?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$600,000"
+      },
+      {
+        "id": "b",
+        "text": "$990,000"
+      },
+      {
+        "id": "c",
+        "text": "$1,398,000"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Parametric VaR with a zero mean is z x sigma x portfolio value = 1.65 x 0.012 x 50,000,000 = $990,000. The 5% one-day figure is a loss threshold, not a worst-case loss. Volatility is already daily, so no square-root-of-time scaling is applied.",
+    "sourceNote": "Portfolio Management: Parametric value at risk",
+    "distractorExplanations": {
+      "a": "One daily standard deviation is 0.012 x 50,000,000 = $600,000. The 5% VaR still scales that sigma by the 1.65 normal quantile.",
+      "c": "Using z = 2.33 produces 2.33 x 0.012 x 50,000,000 = $1,398,000, which is a 1% VaR under the same normal assumption, not the 5% VaR."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-021",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "ethics",
+    "difficulty": "hard",
+    "prompt": "Helena Ruiz, CFA, tells a consultant that her firm is GIPS certified because a verifier examined one equity composite. The firm has never claimed firm-wide compliance. How should Ruiz's statement be judged?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inaccurate: a firm claims compliance, and verification is voluntary"
+      },
+      {
+        "id": "b",
+        "text": "Accurate, because a verifier's review of one equity composite certifies the whole firm"
+      },
+      {
+        "id": "c",
+        "text": "Accurate if that verified composite is larger than the firm's other strategies combined"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Under the GIPS standards, a firm claims compliance; it is not certified. Verification is voluntary, and a claim does not require a verifier, but the firm must meet every GIPS requirement on a firm-wide basis before it claims compliance. Verification, when performed, tests the firm as a whole. A review of one equity composite neither certifies the firm nor establishes firm-wide compliance, so Ruiz's statement is inaccurate.",
+    "sourceNote": "GIPS standards: Firm-wide compliance claims",
+    "distractorExplanations": {
+      "b": "GIPS verification is not certification, and a one-composite review does not establish firm-wide compliance.",
+      "c": "Neither a compliance claim nor verification depends on one composite being larger than the rest of the firm."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-022",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "quant",
+    "difficulty": "medium",
+    "prompt": "An analyst regresses monthly returns on two highly correlated style factors. Each factor has a VIF of 8.4. The market-factor t-statistic is 1.4 and the size-factor t-statistic is 1.6, while the regression F-test has a p-value of 0.002. What should she conclude?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The F-test is invalid, because multicollinearity always makes the overall regression insignificant"
+      },
+      {
+        "id": "b",
+        "text": "Neither factor belongs in the model, because both t-statistics are below the usual 5% cutoff"
+      },
+      {
+        "id": "c",
+        "text": "The factors jointly explain returns, but individual t-tests are unreliable"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "A VIF above 5 is a standard warning of multicollinearity. High VIFs inflate coefficient standard errors, so individual t-tests can fail even when the factors together have explanatory power. The F-test p-value of 0.002 rejects the joint null that both slopes are zero. She can rely on the joint result and should not drop a factor solely because its t-statistic is below 2.",
+    "sourceNote": "Quantitative Methods: Multicollinearity in multiple regression",
+    "distractorExplanations": {
+      "a": "Multicollinearity harms individual coefficient tests. The overall F-test can remain significant, as the 0.002 p-value shows here.",
+      "b": "Insignificant t-tests are expected when VIF is 8.4. The significant F-test shows the factors jointly explain returns."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-023",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "economics",
+    "difficulty": "medium",
+    "prompt": "An economy's real GDP grows 3.40%. Labor input grows 1.00% and capital input grows 2.50%. Labor's share of income is 0.70 and capital's share is 0.30. Using the Cobb-Douglas growth-accounting residual, what is total factor productivity growth?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1.35%"
+      },
+      {
+        "id": "b",
+        "text": "1.95%"
+      },
+      {
+        "id": "c",
+        "text": "-0.10%"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Growth accounting sets TFP growth = GDP growth - labor share x labor growth - capital share x capital growth = 3.40% - 0.70 x 1.00% - 0.30 x 2.50% = 3.40% - 0.70% - 0.75% = 1.95%. The residual is the part of output growth not explained by weighted growth in labor and capital.",
+    "sourceNote": "Economics: Cobb-Douglas growth accounting",
+    "distractorExplanations": {
+      "a": "Swapping the factor shares gives 3.40% - 0.30 x 1.00% - 0.70 x 2.50% = 1.35%. Labor's share is 0.70, so labor growth is weighted by 0.70.",
+      "c": "Subtracting unweighted input growth, 3.40% - 1.00% - 2.50% = -0.10%, ignores the 0.70 and 0.30 income shares in the Cobb-Douglas residual."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-024",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "fra",
+    "difficulty": "medium",
+    "prompt": "A LIFO firm reports a LIFO reserve of $40 million. The tax rate is 25%. An analyst restates the firm to FIFO for comparison with FIFO peers. Ignoring other adjustments, by how much would shareholders' equity be higher under FIFO?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$30 million"
+      },
+      {
+        "id": "b",
+        "text": "$40 million"
+      },
+      {
+        "id": "c",
+        "text": "$10 million"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "FIFO inventory exceeds LIFO inventory by the $40 million LIFO reserve. The extra inventory is taxable, so deferred tax liability rises by 40 x 0.25 = $10 million. The after-tax equity increase is 40 x (1 - 0.25) = $30 million. The $10 million tax effect is a liability, not an equity increase.",
+    "sourceNote": "Financial Statement Analysis: LIFO reserve and FIFO restatement",
+    "distractorExplanations": {
+      "b": "Adding the full LIFO reserve to equity ignores the 25% tax on the inventory increase. Equity rises by the after-tax amount, $30 million.",
+      "c": "The $10 million figure is the deferred tax liability on the reserve. Shareholders' equity increases by the remaining $30 million after tax."
+    }
+  },
+  {
+    "id": "cfa-level-2-readiness-check-preview-025",
+    "examSlug": "cfa-level-2-readiness-check",
+    "topicId": "corp-finance",
+    "difficulty": "medium",
+    "prompt": "A firm has net income of $20 million, 10 million shares, EPS of $2.00, book value of $200 million, and a share price of $30. It spends $30 million of cash that currently earns nothing to repurchase shares at $30. Net income is unchanged. What is EPS immediately after the repurchase?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$18.89"
+      },
+      {
+        "id": "b",
+        "text": "$2.00"
+      },
+      {
+        "id": "c",
+        "text": "$2.22"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Shares repurchased = 30 million / 30 = 1 million, leaving 9 million shares. Because the cash earned nothing, net income stays $20 million. EPS = 20 / 9 = $2.222..., which rounds to $2.22. Book value falls to $170 million, so BVPS becomes 170 / 9 = $18.89. The EPS increase comes from the lower share count, not from higher earnings.",
+    "sourceNote": "Corporate Issuers: Share repurchase effects on EPS",
+    "distractorExplanations": {
+      "a": "This is post-repurchase book value per share, 170 / 9 = $18.89. EPS uses net income of $20 million over the remaining 9 million shares.",
+      "b": "EPS stays $2.00 if the share count is left at 10 million. The repurchase retires 1 million shares, so the same $20 million is spread over 9 million shares."
+    }
+  }
+]

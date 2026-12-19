@@ -21,7 +21,7 @@ import {
   newCheckoutAttemptNonce,
   stripeCheckoutIdempotencyKey,
 } from "./idempotency";
-import { postmockStripeCouponId } from "@/lib/postmock-offer/config";
+import { stripeExamPassUnitAmountCents } from "@/lib/exam-pass-checkout-pricing";
 
 function resolveExamSkuForCheckout(deckSlug?: string, examSlug?: string): ExamSku | null {
   return (
@@ -135,17 +135,28 @@ export function buildStripeCheckoutSessionParams(input: {
   if (input.examSlug) metadata.exam_slug = input.examSlug;
   if (input.postmockOfferToken) metadata.postmock_offer_token = input.postmockOfferToken;
 
-  const postmockCouponId =
-    input.kind === "exam_pass" && input.postmockOfferToken ? postmockStripeCouponId() : null;
+  const postmockInlinePrice =
+    input.kind === "exam_pass" && Boolean(input.postmockOfferToken);
 
   const priceId = stripePriceIdForKind(input.kind);
+  const inlineAmount =
+    input.kind === "exam_pass"
+      ? stripeExamPassUnitAmountCents({
+          kind: "exam_pass",
+          examSlug: input.examSlug,
+          deckSlug: input.deckSlug,
+          postmockOffer: postmockInlinePrice,
+        })
+      : { currency: "usd" as const, unitAmount: stripeUnitAmountCents(input.kind) };
+
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = priceId
     ? [{ price: priceId, quantity: 1 }]
     : [
         {
           price_data: {
-            currency: "usd",
-            unit_amount: stripeUnitAmountCents(input.kind),
+            currency: inlineAmount.currency,
+            unit_amount: inlineAmount.unitAmount,
+            tax_behavior: "inclusive",
             product_data: stripeInlinePriceProductData({
               kind: input.kind,
               deckSlug: input.deckSlug,
@@ -161,10 +172,7 @@ export function buildStripeCheckoutSessionParams(input: {
     line_items: lineItems,
     success_url: `${origin}/checkout/complete?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}${cancelPath}`,
-    ...(postmockCouponId
-      ? // Stripe rejects allow_promotion_codes together with discounts (even false).
-        { discounts: [{ coupon: postmockCouponId }] }
-      : { allow_promotion_codes: input.kind !== "exam_pass" }),
+    allow_promotion_codes: input.kind !== "exam_pass" || !postmockInlinePrice,
     customer_email: input.customerEmail,
     metadata,
     payment_intent_data: {

@@ -1,0 +1,827 @@
+[
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-001",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "process-location",
+    "difficulty": "medium",
+    "prompt": "A campus office has a dedicated parking lot and stormwater pond on the same parcel. The owner wants to exclude the lot from the LEED boundary to improve site results. Which boundary should the team draw?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Include the office, lot, pond and supporting grounds."
+      },
+      {
+        "id": "b",
+        "text": "Include the office and pond up to the edge of the parking lot."
+      },
+      {
+        "id": "c",
+        "text": "Follow the property line around the entire university campus."
+      },
+      {
+        "id": "d",
+        "text": "Use the office footprint plus the landscaped pedestrian approaches."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The boundary must reasonably represent the project and the land supporting its normal operations. Both facilities serve this office. Omitting the pavement to improve a calculation would misrepresent the site.",
+    "sourceNote": "LEED minimum program requirements: project boundaries",
+    "distractorExplanations": {
+      "b": "This counts the runoff control while excluding the dedicated pavement it serves.",
+      "c": "Legal ownership does not make unrelated campus buildings part of this project.",
+      "d": "The building and its walkways leave out both dedicated support facilities."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-002",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "energy-atmosphere",
+    "difficulty": "hard",
+    "prompt": "Two cooling plants deliver the same output. Plant 1 has a 200 kg refrigerant charge, 3% annual leakage and a GWP of 700. Plant 2 has 100 kg, 2% leakage and a GWP of 2,000. Which has lower annual direct leakage emissions, and by how much?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Plant 1 by 60,000 kg CO2e"
+      },
+      {
+        "id": "b",
+        "text": "Plant 1 by 200 kg CO2e"
+      },
+      {
+        "id": "c",
+        "text": "Plant 2 by 200 kg CO2e"
+      },
+      {
+        "id": "d",
+        "text": "Plant 2 by 4 kg CO2e"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Multiply the mass lost each year by the refrigerant's global warming potential. Plant 1 loses 6 kg, or 4,200 kg CO2e. Plant 2 loses 2 kg, or 4,000 kg CO2e. Electricity use and end-of-life losses are outside this comparison.",
+    "sourceNote": "BD+C refrigerant management: direct emissions",
+    "distractorExplanations": {
+      "a": "Comparing the full charges gives 140,000 versus 200,000 kg CO2e. Those are not the annual losses.",
+      "b": "The difference is 200 kg CO2e, but the larger charge and leak rate put Plant 1 above Plant 2.",
+      "d": "The difference in leaked refrigerant mass is 4 kg. The two gases have different warming effects per kilogram."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-003",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "sites-water",
+    "difficulty": "medium",
+    "prompt": "A 1,600 m² roof drains to a 40 m³ cistern that already holds 14 m³. A 25 mm storm sends 90% of the roof rainfall to the tank. With no drawdown during the storm, how much water overflows?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 m³"
+      },
+      {
+        "id": "b",
+        "text": "10 m³"
+      },
+      {
+        "id": "c",
+        "text": "14 m³"
+      },
+      {
+        "id": "d",
+        "text": "26 m³"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The roof receives 1,600 × 0.025 = 40 m³ of rain. Of that, 36 m³ reaches the tank. Available storage is 40 minus 14, or 26 m³, leaving 10 m³ to overflow.",
+    "sourceNote": "BD+C rainwater management: event water balance",
+    "distractorExplanations": {
+      "a": "The runoff fits in an empty tank, but 14 m³ of storage is already occupied.",
+      "c": "This sends the full 40 m³ of rainfall to the tank, ignoring the 10% that does not reach it.",
+      "d": "This is the space available before the storm, not the excess after that space fills."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-004",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "materials-resources",
+    "difficulty": "medium",
+    "prompt": "A roofer proposes switching insulation because its environmental product declaration (EPD) shows lower manufacturing emissions per kilogram. The products differ in density and thermal conductivity. What comparison would test the claim for this roof?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compare emissions per cubic foot at each product's stated density."
+      },
+      {
+        "id": "b",
+        "text": "Compare emissions per square foot at equal thermal resistance."
+      },
+      {
+        "id": "c",
+        "text": "Compare emissions per square foot at the same installed thickness."
+      },
+      {
+        "id": "d",
+        "text": "Compare emissions per board at each supplier's standard dimensions."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The roof needs a specified thermal resistance. Compute the thickness and mass each product needs per unit of roof area, then apply comparable EPD factors for the same life-cycle stages. A lower impact per kilogram can be offset by needing more material.",
+    "sourceNote": "BD+C product assessment: functional equivalence",
+    "distractorExplanations": {
+      "a": "Equal volumes can deliver different thermal resistance when conductivity differs.",
+      "c": "Matching thickness ignores the extra depth a less insulating product may need.",
+      "d": "Standard boards may cover different areas and provide different levels of insulation."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-005",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "indoor-environmental-quality",
+    "difficulty": "easy",
+    "prompt": "An interior flooring adhesive submittal documents compliant VOC content in grams per liter. The specification also calls for a CDPH Standard Method emissions evaluation. What evidence is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A chamber test report for the selected floor covering"
+      },
+      {
+        "id": "b",
+        "text": "A safety data sheet listing the adhesive's solvent ingredients"
+      },
+      {
+        "id": "c",
+        "text": "A manufacturer's certificate of VOC content for the batch"
+      },
+      {
+        "id": "d",
+        "text": "A chamber test report for the specified adhesive"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "VOC content measures compounds in the wet product. The CDPH method evaluates chemicals released into indoor air under controlled chamber conditions. The report must cover the adhesive being installed.",
+    "sourceNote": "CDPH Standard Method: interior product evaluation",
+    "distractorExplanations": {
+      "a": "Testing the finish does not establish emissions from a separately applied adhesive.",
+      "b": "A hazard disclosure does not quantify emissions from the applied product over time.",
+      "c": "Another content certificate repeats the wet-product measurement already supplied."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-006",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "process-location",
+    "difficulty": "medium",
+    "prompt": "A coastal clinic's proposed electrical room is above today's mapped flood level. The building will operate for decades. Which study would best inform its location during a LEED v5 climate resilience assessment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compare the current flood map with the minimum elevation in the local code."
+      },
+      {
+        "id": "b",
+        "text": "Compare projected flood elevations with critical equipment levels."
+      },
+      {
+        "id": "c",
+        "text": "Compare past storm insurance claims with the clinic's replacement budget."
+      },
+      {
+        "id": "d",
+        "text": "Compare projected annual rainfall with the roof drainage design capacity."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Assess how site hazards may change over the building's life and what would fail if they occur. Comparing future flood levels with vulnerable equipment identifies a potential loss of power while the team can still change the layout.",
+    "sourceNote": "LEED v5 BD+C: Climate Resilience Assessment",
+    "distractorExplanations": {
+      "a": "This checks present regulatory conditions but misses how future exposure could affect power.",
+      "c": "Claims help estimate financial losses but do not locate vulnerable equipment relative to future water levels.",
+      "d": "Annual rainfall is not a measure of coastal flood elevation at the electrical room."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-007",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "sites-water",
+    "difficulty": "medium",
+    "prompt": "A campus restroom study uses 150 toilet flushes and 60 minutes of faucet flow per day. The existing fixtures use 1.6 gallons per flush and 1.0 gallon per minute. Replacements use 1.28 and 0.5, respectively. At unchanged use, what is the combined daily water reduction?",
+    "options": [
+      {
+        "id": "a",
+        "text": "35%"
+      },
+      {
+        "id": "b",
+        "text": "20%"
+      },
+      {
+        "id": "c",
+        "text": "26%"
+      },
+      {
+        "id": "d",
+        "text": "74%"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Existing use is 150 × 1.6 + 60 × 1.0 = 300 gallons. Replacement use is 150 × 1.28 + 60 × 0.5 = 222 gallons. Dividing the 78 gallons saved by 300 gives 26%. This comparison uses the stated existing fixtures.",
+    "sourceNote": "BD+C indoor water use: fixture demand",
+    "distractorExplanations": {
+      "a": "A simple average of 20% and 50% gives equal weight to fixtures that use very different water volumes.",
+      "b": "This is the toilet reduction from 1.6 to 1.28 gallons per flush. The faucets also save 30 gallons.",
+      "d": "The replacements consume 222 of the original 300 gallons. That is the share remaining, not the share saved."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-008",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "energy-atmosphere",
+    "difficulty": "hard",
+    "prompt": "An office needs 90,000 kWh of useful heat per year. Compare a 90% efficient gas boiler with a heat pump rated at a seasonal COP of 3. Use 0.20 kg CO2e per kWh of gas input and 0.40 per kWh of electricity. How does the heat pump change annual energy-related emissions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A decrease of 8 metric tons CO2e"
+      },
+      {
+        "id": "b",
+        "text": "A decrease of 6 metric tons CO2e"
+      },
+      {
+        "id": "c",
+        "text": "An increase of 16 metric tons CO2e"
+      },
+      {
+        "id": "d",
+        "text": "A decrease of 14 metric tons CO2e"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The boiler needs 90,000 ÷ 0.90 = 100,000 kWh of fuel, emitting 20 metric tons CO2e. The heat pump needs 90,000 ÷ 3 = 30,000 kWh of electricity, emitting 12 metric tons. The change is a reduction of 8 metric tons.",
+    "sourceNote": "BD+C operational carbon: heating system comparison",
+    "distractorExplanations": {
+      "b": "Treating the boiler as 100% efficient gives 18 metric tons instead of 20 before the change.",
+      "c": "Using 90,000 kWh as electric input gives 36 metric tons and ignores the heat pump's COP.",
+      "d": "Applying the gas factor to both inputs understates the heat pump's electricity emissions by 6 metric tons."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-009",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "indoor-environmental-quality",
+    "difficulty": "medium",
+    "prompt": "Drywall sanding starts tomorrow in one wing. A permanent air handler must keep conditioning the finished wing, and both wings share a return plenum. Which control most directly prevents dust transfer through the return path?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Isolate the work zone from the shared plenum."
+      },
+      {
+        "id": "b",
+        "text": "Upgrade the final filters downstream of the return fan."
+      },
+      {
+        "id": "c",
+        "text": "Increase supply airflow to pressurize the sanding area."
+      },
+      {
+        "id": "d",
+        "text": "Extend the outdoor air purge after the sanding shift."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "A shared plenum can carry sanding dust past room partitions into the return system. Seal the work zone's return openings and plenum connections, and coordinate temporary ventilation and pressure control for the isolated area.",
+    "sourceNote": "SMACNA IAQ Guidelines for Occupied Buildings Under Construction: pathway control",
+    "distractorExplanations": {
+      "b": "Downstream filtration leaves the return plenum and upstream equipment exposed to dust.",
+      "c": "Positive pressure can drive contaminated air out through gaps and into cleaner spaces.",
+      "d": "A later purge does not stop dust entering the return system while sanding is underway."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-010",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "materials-resources",
+    "difficulty": "medium",
+    "prompt": "A waste audit records 40 tons of source-separated metal recycled, 40 tons of mixed debris with verified 50% recovery, 20 tons sent directly to landfill and 20 tons of clean excavated soil reused on site. Excluding soil, what share of the construction waste was diverted by weight?",
+    "options": [
+      {
+        "id": "a",
+        "text": "40%"
+      },
+      {
+        "id": "b",
+        "text": "60%"
+      },
+      {
+        "id": "c",
+        "text": "66.7%"
+      },
+      {
+        "id": "d",
+        "text": "80%"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The eligible stream weighs 40 + 40 + 20 = 100 tons. The metal contributes 40 diverted tons and the mixed stream contributes 40 × 0.50 = 20. Thus 60 of 100 tons were diverted. Soil enters neither total.",
+    "sourceNote": "BD+C construction and demolition waste accounting",
+    "distractorExplanations": {
+      "a": "Counting the metal alone omits the 20 verified tons recovered from mixed debris.",
+      "c": "Including reused soil produces 80 diverted tons out of 120, outside the stated scope.",
+      "d": "Delivery to a sorting facility does not mean the full 40 tons of mixed debris were recovered."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-011",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "process-location",
+    "difficulty": "easy",
+    "prompt": "A transit stop is 300 m from an office entrance across a fenced rail corridor. A locked service gate would shorten the trip, but the public must use a footbridge. Which distance belongs in a walking-access study for office occupants?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The pedestrian route via the public footbridge"
+      },
+      {
+        "id": "b",
+        "text": "The straight-line distance from the entrance to the stop"
+      },
+      {
+        "id": "c",
+        "text": "The shortest path through the rail operator's service gate"
+      },
+      {
+        "id": "d",
+        "text": "The sidewalk distance from the nearest property corner"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Walking access depends on a continuous route people can actually use. The rail fence forces a detour, so trace the path from the building entrance across the public bridge to the stop.",
+    "sourceNote": "BD+C location and transportation: walking distance",
+    "distractorExplanations": {
+      "b": "The straight line crosses the fence and understates the distance pedestrians travel.",
+      "c": "A locked service entrance is not a route available to office occupants.",
+      "d": "Starting at the property corner drops the walk between the building entrance and the site edge."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-012",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "energy-atmosphere",
+    "difficulty": "medium",
+    "prompt": "During an economizer test, the controls show a 100% outdoor air damper command. Outdoor air is 52°F, return air is 76°F and a calibrated sensor reads 74°F just after mixing, before the coils. What should the commissioning provider check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Verify the chilled water valve stroke at the cooling coil."
+      },
+      {
+        "id": "b",
+        "text": "Verify damper travel and the actual outdoor airflow."
+      },
+      {
+        "id": "c",
+        "text": "Verify the supply fan heat gain downstream of the coils."
+      },
+      {
+        "id": "d",
+        "text": "Verify the reheat setpoints at the terminal units."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "With full outdoor air, mixed air should be close to 52°F. A reading near 76°F suggests substantial return air is still entering. A command signal is not proof of blade position or airflow, so inspect the dampers and measure flow.",
+    "sourceNote": "BD+C commissioning: functional performance testing",
+    "distractorExplanations": {
+      "a": "The sensor is upstream of the coil, so valve position cannot explain this mixed-air reading.",
+      "c": "Heat added after the measurement point cannot raise the measured mixing temperature.",
+      "d": "Terminal reheat affects zone supply temperatures downstream, not the air entering the coils."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-013",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "sites-water",
+    "difficulty": "medium",
+    "prompt": "A hotel meets its parking lot lighting target, but neighbors report light shining into their windows. The team is evaluating light trespass using an illuminance calculation. Which result directly addresses the complaint?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Average horizontal illuminance at the parking surface"
+      },
+      {
+        "id": "b",
+        "text": "Vertical illuminance along the lighting boundary"
+      },
+      {
+        "id": "c",
+        "text": "Percentage of luminaire output above the horizontal"
+      },
+      {
+        "id": "d",
+        "text": "Maximum lighting power density in the parking area"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Light trespass concerns light traveling beyond the project toward neighboring properties. A vertical calculation plane at the applicable lighting boundary captures light crossing it, which a horizontal pavement grid can miss.",
+    "sourceNote": "BD+C light pollution reduction: calculation method",
+    "distractorExplanations": {
+      "a": "The pavement grid measures visibility for drivers and pedestrians, not spill toward the neighbors.",
+      "c": "Uplight is linked to sky glow. Light can reach a neighboring window even below the horizontal.",
+      "d": "Input watts per unit of area do not show where the fixtures direct their light."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-014",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "process-location",
+    "difficulty": "medium",
+    "prompt": "A LEED v5 Carbon Assessment worksheet covers building energy, material production and refrigerant leakage. The owner is comparing a downtown site with a suburban site for the same workforce. Which missing input best captures the location effect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Occupant trip distances and travel modes"
+      },
+      {
+        "id": "b",
+        "text": "Delivery distances for concrete and structural steel"
+      },
+      {
+        "id": "c",
+        "text": "Annual electricity use for garage lighting and exhaust"
+      },
+      {
+        "id": "d",
+        "text": "Regional emission factors for purchased electricity"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Transportation to and from the building is a distinct source of project emissions. Estimating trips by distance and mode reveals differences in commuting emissions that a building energy model cannot show.",
+    "sourceNote": "LEED v5 BD+C: Carbon Assessment",
+    "distractorExplanations": {
+      "b": "These trips inform the embodied impacts of construction materials, not recurring occupant travel.",
+      "c": "Garage equipment draws building energy, a category already represented in the worksheet.",
+      "d": "A grid factor refines operational emissions but does not capture the workforce's travel patterns."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-015",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "materials-resources",
+    "difficulty": "easy",
+    "prompt": "A warehouse conversion retains the concrete frame, removes brick for reinstallation as interior walls and crushes the remaining brick for road base. How should the team classify these actions in its material inventory?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Frame retention, brick recycling and aggregate reuse"
+      },
+      {
+        "id": "b",
+        "text": "Frame retention, brick reuse and brick recycling"
+      },
+      {
+        "id": "c",
+        "text": "Frame recycling, brick reuse and brick recycling"
+      },
+      {
+        "id": "d",
+        "text": "Frame retention, brick reuse and off-site disposal"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The frame stays in service in place. Intact bricks serve again as building components, while crushing converts the remainder into feedstock for another product. Track each quantity once, without treating retained structure as hauled waste.",
+    "sourceNote": "BD+C materials management: existing building components",
+    "distractorExplanations": {
+      "a": "Intact bricks retain their form, while crushing the other bricks is material reprocessing. The last two classifications are reversed.",
+      "c": "A frame left in place has not been processed into raw material for a new product.",
+      "d": "Brick processed into usable road base has a documented material use rather than a disposal destination."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-016",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "indoor-environmental-quality",
+    "difficulty": "hard",
+    "prompt": "A reading room simulation shows high spatial daylight autonomy (sDA) but high annual sunlight exposure (ASE) near west windows. Which design revision should the team test first to reduce direct sun while preserving useful daylight?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lower the electric lighting setpoint near the windows."
+      },
+      {
+        "id": "b",
+        "text": "Raise the visible transmittance of the west glazing."
+      },
+      {
+        "id": "c",
+        "text": "Add angled exterior fins tuned to afternoon sun."
+      },
+      {
+        "id": "d",
+        "text": "Extend a shallow horizontal overhang sized for high noon."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "sDA describes the availability of daylight over occupied hours, while ASE flags excessive direct sunlight. West-facing glazing admits low afternoon sun. Sun-angle studies can guide fin geometry, and a new simulation can check both metrics.",
+    "sourceNote": "IES LM-83: annual daylight metrics",
+    "distractorExplanations": {
+      "a": "Dimming electric lights reduces lighting energy but leaves the direct solar beam unchanged.",
+      "b": "Higher transmittance admits more light through the same unshaded path and can increase direct exposure.",
+      "d": "A high-sun cutoff can leave low western sun unobstructed during the problem hours."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-017",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "energy-atmosphere",
+    "difficulty": "medium",
+    "prompt": "A building has rooftop solar and no batteries. In one month it imports 72 MWh, exports 8 MWh and generates 24 MWh on site. What total building electricity consumption should the operator reconcile against the end-use meters?",
+    "options": [
+      {
+        "id": "a",
+        "text": "64 MWh"
+      },
+      {
+        "id": "b",
+        "text": "88 MWh"
+      },
+      {
+        "id": "c",
+        "text": "72 MWh"
+      },
+      {
+        "id": "d",
+        "text": "96 MWh"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Of the 24 MWh generated, 8 MWh leaves the site, so the building uses 16 MWh of solar electricity. Add that to 72 MWh imported to get 88 MWh consumed. Net utility purchases describe a different quantity.",
+    "sourceNote": "BD+C energy metering: electricity balance",
+    "distractorExplanations": {
+      "a": "Imports minus exports gives the net exchange with the utility, omitting the contribution of on-site generation.",
+      "c": "The import register misses the 16 MWh generated and consumed behind the meter.",
+      "d": "Adding gross generation to imports counts the 8 MWh exported as if it served building loads."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-018",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "process-location",
+    "difficulty": "easy",
+    "prompt": "At a school design workshop, the owner sets a goal of keeping a designated refuge room usable for 48 hours during a power outage. Where should the team establish this performance requirement before engineers select a backup system?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The commissioning provider's functional test script"
+      },
+      {
+        "id": "b",
+        "text": "The electrical engineer's basis of design"
+      },
+      {
+        "id": "c",
+        "text": "The owner's project requirements (OPR)"
+      },
+      {
+        "id": "d",
+        "text": "The facility operator's emergency response plan"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "The OPR establishes the outcome the owner expects. The designers then explain how their solution meets that target in the basis of design, and the commissioning team develops verification procedures against the requirement.",
+    "sourceNote": "BD+C integrative design and commissioning documentation",
+    "distractorExplanations": {
+      "a": "A test script describes how to check performance against a target that must already exist.",
+      "b": "The basis of design explains the proposed technical response to the owner's target.",
+      "d": "Operating procedures guide staff during an outage but do not establish the design team's performance brief."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-019",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "sites-water",
+    "difficulty": "hard",
+    "prompt": "A cooling tower evaporates 12,000 gallons per day. Water treatment can raise cycles of concentration from 3 to 5. Assuming steady operation, constant evaporation and negligible drift or leaks, how much daily makeup water would this save?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1,600 gallons"
+      },
+      {
+        "id": "b",
+        "text": "3,000 gallons"
+      },
+      {
+        "id": "c",
+        "text": "6,000 gallons"
+      },
+      {
+        "id": "d",
+        "text": "15,000 gallons"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Blowdown equals evaporation divided by cycles minus one: 12,000 ÷ (3 − 1) = 6,000 gallons, then 12,000 ÷ (5 − 1) = 3,000. Makeup replaces evaporation plus blowdown, so it falls from 18,000 to 15,000 gallons daily.",
+    "sourceNote": "BD+C cooling towers: water and dissolved solids balance",
+    "distractorExplanations": {
+      "a": "Dividing evaporation by 3 and 5 instead of by 2 and 4 confuses the makeup-to-blowdown ratio with the evaporation-to-blowdown ratio.",
+      "c": "This is the original blowdown volume. The tower still discharges 3,000 gallons per day at five cycles.",
+      "d": "This is the new makeup demand, including evaporation, not the decrease from the original demand."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-020",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "process-location",
+    "difficulty": "medium",
+    "prompt": "A former rail yard has a Phase I environmental site assessment identifying a possible fuel release near an old tank. Before claiming a documented cleanup, what should the team obtain next to establish whether contamination is present?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A zoning determination allowing commercial redevelopment"
+      },
+      {
+        "id": "b",
+        "text": "Historic aerial photographs showing the tank location"
+      },
+      {
+        "id": "c",
+        "text": "Targeted Phase II sampling and laboratory results"
+      },
+      {
+        "id": "d",
+        "text": "A contractor's estimate for excavation and soil disposal"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "A Phase I review identifies potential concerns from records, interviews and observations. A targeted subsurface investigation can confirm whether contaminants are present and inform any remediation plan. Suspicion alone does not establish that cleanup occurred.",
+    "sourceNote": "ASTM E1527 and E1903: environmental site assessments",
+    "distractorExplanations": {
+      "a": "Land-use approval does not measure contaminants or establish environmental conditions.",
+      "b": "Photos can guide sampling but cannot establish whether fuel reached soil or groundwater.",
+      "d": "An estimate prices an assumed scope of work without confirming the presence or extent of a release."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-021",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "energy-atmosphere",
+    "difficulty": "medium",
+    "prompt": "A library pre-cools before a utility demand response event. Metered peak demand during the event drops from 240 to 180 kW against the agreed baseline, but daily electricity use rises slightly. Which conclusion is supported?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Daily peak demand fell by 25%."
+      },
+      {
+        "id": "b",
+        "text": "Event energy consumption fell by 60 kWh."
+      },
+      {
+        "id": "c",
+        "text": "Event peak demand fell by 25%."
+      },
+      {
+        "id": "d",
+        "text": "Daily electricity costs rose in proportion to kWh."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Demand is power measured over an interval. The event peak fell by 60 kW, or 60 ÷ 240 = 25%. Pre-cooling can shift loads to earlier hours even when total daily energy use increases.",
+    "sourceNote": "BD+C grid interaction: demand response",
+    "distractorExplanations": {
+      "a": "Pre-cooling may have set a higher peak earlier in the day, outside the event window.",
+      "b": "A difference between two peak power readings does not establish how long the reduction lasted.",
+      "d": "Time-varying prices and demand charges can change cost independently of total daily consumption."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-022",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "materials-resources",
+    "difficulty": "hard",
+    "prompt": "Two structurally equivalent foundation designs use comparable concrete EPDs. The original needs 300 m³ at 260 kg CO2e/m³; the revision needs 320 m³ at 225 kg CO2e/m³. What is the reduction in concrete product-stage emissions relative to the original?",
+    "options": [
+      {
+        "id": "a",
+        "text": "8.3%"
+      },
+      {
+        "id": "b",
+        "text": "6.7%"
+      },
+      {
+        "id": "c",
+        "text": "7.7%"
+      },
+      {
+        "id": "d",
+        "text": "13.5%"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "The original concrete contributes 300 × 260 = 78,000 kg CO2e. The revision contributes 320 × 225 = 72,000 kg CO2e. The 6,000 kg saving divided by 78,000 is about 7.7%. This covers the concrete product stage, not the entire foundation life cycle.",
+    "sourceNote": "BD+C embodied carbon: quantity takeoffs and EPD modules A1–A3",
+    "distractorExplanations": {
+      "a": "Dividing the 6,000 kg saving by the revised 72,000 kg reverses the reference point.",
+      "b": "This is the percentage increase in concrete volume, without accounting for the lower emissions per cubic meter.",
+      "d": "This compares the EPD factors alone and misses the extra 20 m³ required by the revision."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-023",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "process-location",
+    "difficulty": "medium",
+    "prompt": "Two office massing options have equal floor area. An early model shows that one reduces west solar gain but increases electric lighting in a deeper floor plate. What should the design team do before fixing the building form?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Model daylight controls and cooling loads together."
+      },
+      {
+        "id": "b",
+        "text": "Rank the options by peak solar gain through the west glazing."
+      },
+      {
+        "id": "c",
+        "text": "Compare installed lighting watts per square foot for each plan."
+      },
+      {
+        "id": "d",
+        "text": "Size the cooling plant from the lower solar gain estimate."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The deeper plan may need more electric lighting, which adds internal heat and changes cooling demand. Testing daylight-responsive lighting and envelope alternatives together reveals the net effect while floor depth and orientation can still change.",
+    "sourceNote": "BD+C integrative process: early energy analysis",
+    "distractorExplanations": {
+      "b": "A facade peak leaves out heat from additional lighting and changes in annual energy use.",
+      "c": "Installed power does not show how long fixtures run or how much daylight dimming each plan permits.",
+      "d": "Solar gain is one component of the load. Sizing now would ignore the change in internal gains."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-024",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "sites-water",
+    "difficulty": "easy",
+    "prompt": "A site plan preserves mature oaks, but the contractor's staging plan places pallet storage inside the arborist's root protection zones. Which revision best protects the trees during construction?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Schedule deep watering after each delivery inside the zones."
+      },
+      {
+        "id": "b",
+        "text": "Wrap the trunks and keep the pallets clear of the bark."
+      },
+      {
+        "id": "c",
+        "text": "Place sediment barriers along the downslope side of storage."
+      },
+      {
+        "id": "d",
+        "text": "Relocate storage and fence the root protection zones."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Heavy loads and repeated equipment traffic compact soil, reducing the air and water available to roots. Keeping staging and traffic outside the arborist's delineated zones prevents damage that may not be visible until after construction.",
+    "sourceNote": "BD+C site protection: construction disturbance",
+    "distractorExplanations": {
+      "a": "Watering does not restore pore space lost to heavy loads and repeated delivery traffic.",
+      "b": "Trunk wraps guard against impact but do not prevent compaction over buried roots.",
+      "c": "Sediment barriers intercept runoff; they do not remove the load on root-zone soil."
+    }
+  },
+  {
+    "id": "leed-ap-bd-c-readiness-check-preview-025",
+    "examSlug": "leed-ap-bd-c-readiness-check",
+    "topicId": "indoor-environmental-quality",
+    "difficulty": "hard",
+    "prompt": "For a 1,000 ft² meeting room with 40 design occupants, the engineer specifies 5 cfm per person, 0.06 cfm per ft² and a zone air distribution effectiveness of 0.8. Under the ASHRAE 62.1 Ventilation Rate Procedure, what is the zone outdoor airflow before system-level adjustments?",
+    "options": [
+      {
+        "id": "a",
+        "text": "250 cfm"
+      },
+      {
+        "id": "b",
+        "text": "208 cfm"
+      },
+      {
+        "id": "c",
+        "text": "325 cfm"
+      },
+      {
+        "id": "d",
+        "text": "260 cfm"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Breathing-zone outdoor airflow combines people and area components: 5 × 40 + 0.06 × 1,000 = 260 cfm. Divide by the zone air distribution effectiveness: 260 ÷ 0.8 = 325 cfm. This is a zone result, not the intake for a multizone air handler.",
+    "sourceNote": "ASHRAE 62.1: Ventilation Rate Procedure",
+    "distractorExplanations": {
+      "a": "Dividing the people component by 0.8 omits the additional 60 cfm associated with floor area.",
+      "b": "Multiplying by 0.8 reduces airflow when less effective air distribution calls for an increase.",
+      "d": "This is the breathing-zone requirement before applying the zone air distribution effectiveness."
+    }
+  }
+]

@@ -9,6 +9,7 @@ import {
 } from "./seo";
 import type { MockAccessMode, MockExamConfig } from "./types";
 import { freeSessionFacts, freeVersionLine } from "./free-diagnostic";
+import { curatedCivicJsonLdFreeOffer, hasCuratedPreview } from "./free-preview";
 import { getMockOfficialResources } from "./official-resources";
 import { isMockExamRunnable } from "./question-bank";
 import { getVerticalDefinition } from "./taxonomy";
@@ -93,7 +94,7 @@ export function buildMockExamFacts(config: MockExamConfig) {
     price: mockFreeAccessPriceLabel,
     pricing_note: pricingNote,
     free_attempts_per_visitor: "unlimited",
-    free_questions_order: "first_in_bank_fixed_order",
+    free_questions_order: hasCuratedPreview(config.slug) ? "fixed_preview" : "first_in_bank_fixed_order",
     free_question_count: freeSessionFacts(config).freeQuestionCount,
     free_duration_minutes: freeSessionFacts(config).freeDurationMinutes,
     mock_pass: {
@@ -330,8 +331,10 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
               civicEnrichment?.jsonLdFreeOfferName(freeQuestionCount) ??
               `Free ${freeQuestionCount}-question diagnostic`,
             description:
-              civicEnrichment?.jsonLdFreeOfferDescription(freeQuestionCount, freeDurationMinutes) ??
-              `${freeVersionLine(config).replace(/^free/, "Free")}. Full topic report and answer review included, Exam or Learn mode.`,
+              hasCuratedPreview(config.slug) && civicLocale
+                ? curatedCivicJsonLdFreeOffer(civicLocale, freeQuestionCount, freeDurationMinutes)
+                : civicEnrichment?.jsonLdFreeOfferDescription(freeQuestionCount, freeDurationMinutes) ??
+                  `${freeVersionLine(config).replace(/^free/, "Free")}. Full topic report and answer review included, Exam or Learn mode.`,
             price: 0,
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
@@ -342,7 +345,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
                 {
                   "@type": "Offer",
                   name: civicLocale
-                    ? examPassCheckoutLabelForLocale(civicLocale)
+                    ? examPassCheckoutLabelForLocale(civicLocale, config.slug)
                     : `${EXAM_PASS_PRODUCT_NAME} — this exam`,
                   description: civicLocale
                     ? civicJsonLdExamPassOfferDescription(config, civicLocale)

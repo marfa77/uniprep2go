@@ -97,6 +97,63 @@ function sampleWithoutReplacement<T>(items: T[], count: number, random: () => nu
   return selected;
 }
 
+/**
+ * Free diagnostic: balance across official topics when the bank is stored topic-grouped.
+ * Deterministic — first N serveable items per topic in config order, then bank-order top-up.
+ */
+export function selectBalancedFreePreviewQuestions(
+  questions: MockQuestion[],
+  config: MockExamConfig,
+  target: number,
+): MockQuestion[] {
+  if (target <= 0) return [];
+  const topicIds = config.topics.map((topic) => topic.id);
+  if (topicIds.length <= 1) {
+    return questions.slice(0, target);
+  }
+
+  const byTopic = new Map<string, MockQuestion[]>();
+  for (const question of questions) {
+    const bucket = byTopic.get(question.topicId) ?? [];
+    bucket.push(question);
+    byTopic.set(question.topicId, bucket);
+  }
+
+  const orderedTopicIds = topicIds.filter((id) => (byTopic.get(id)?.length ?? 0) > 0);
+  if (orderedTopicIds.length <= 1) {
+    return questions.slice(0, target);
+  }
+
+  const base = Math.floor(target / orderedTopicIds.length);
+  let remainder = target - base * orderedTopicIds.length;
+  const selected: MockQuestion[] = [];
+  const selectedIds = new Set<string>();
+
+  for (const topicId of orderedTopicIds) {
+    const pool = byTopic.get(topicId) ?? [];
+    let take = base + (remainder > 0 ? 1 : 0);
+    if (remainder > 0) remainder -= 1;
+    for (const question of pool) {
+      if (take <= 0) break;
+      if (selectedIds.has(question.id)) continue;
+      selected.push(question);
+      selectedIds.add(question.id);
+      take -= 1;
+    }
+  }
+
+  if (selected.length < target) {
+    for (const question of questions) {
+      if (selected.length >= target) break;
+      if (selectedIds.has(question.id)) continue;
+      selected.push(question);
+      selectedIds.add(question.id);
+    }
+  }
+
+  return selected.slice(0, target);
+}
+
 /** Pick the session question set from a larger bank using topic quotas from config. */
 export function selectSessionQuestions(
   questions: MockQuestion[],

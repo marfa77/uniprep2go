@@ -36,7 +36,7 @@ describe("buildStripeCheckoutSessionParams", () => {
     else process.env.STRIPE_PRICE_DECK = priorDeckPrice;
   });
 
-  it("uses inline price_data at $25 when STRIPE_PRICE_EXAM_PASS is unset", () => {
+  it("uses inline EUR price_data TTC for Belgium Flanders Exam Pass", () => {
     delete process.env.STRIPE_PRICE_EXAM_PASS;
     const params = buildStripeCheckoutSessionParams({
       kind: "exam_pass",
@@ -48,8 +48,9 @@ describe("buildStripeCheckoutSessionParams", () => {
     const item = params.line_items?.[0];
     expect(item).toBeDefined();
     expect(item!.price).toBeUndefined();
-    expect(item!.price_data?.currency).toBe("usd");
+    expect(item!.price_data?.currency).toBe("eur");
     expect(item!.price_data?.unit_amount).toBe(2500);
+    expect(item!.price_data?.tax_behavior).toBe("inclusive");
     expect(item!.price_data?.unit_amount).toBe(EXAM_PASS_PRICE_USD * 100);
     expect(item!.price_data?.product_data?.tax_code).toBe(STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE);
     expect(item!.price_data?.product_data?.name).toBe(
@@ -62,6 +63,19 @@ describe("buildStripeCheckoutSessionParams", () => {
     expect(item!.price_data?.product_data?.description).toMatch(/Anki deck/i);
   });
 
+  it("uses USD tax-inclusive price_data for US Exam Pass", () => {
+    const params = buildStripeCheckoutSessionParams({
+      kind: "exam_pass",
+      examSlug: "cfa-level-1-readiness-check",
+      returnPath: "/mock-exams/cfa-level-1-readiness-check",
+      checkoutOrigin: "https://uniprep2go.study",
+    });
+    const item = params.line_items?.[0];
+    expect(item!.price_data?.currency).toBe("usd");
+    expect(item!.price_data?.unit_amount).toBe(2500);
+    expect(item!.price_data?.tax_behavior).toBe("inclusive");
+  });
+
   it("adds managed-payments tax_code to deck inline price_data", () => {
     delete process.env.STRIPE_PRICE_DECK;
     const params = buildStripeCheckoutSessionParams({
@@ -72,6 +86,7 @@ describe("buildStripeCheckoutSessionParams", () => {
     });
     const item = params.line_items?.[0];
     expect(item!.price_data?.product_data?.tax_code).toBe(STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE);
+    expect(item!.price_data?.tax_behavior).toBe("inclusive");
   });
 
   it("ignores the legacy $23 STRIPE_PRICE_DECK and names the deck at $25", () => {
@@ -112,8 +127,7 @@ describe("normalizeCheckoutReturnPath", () => {
     expect(normalizeCheckoutReturnPath("mock-exams/foo")).toBe("/mock-exams/foo");
   });
 
-  it("applies postmock coupon metadata when offer token is set", () => {
-    process.env.STRIPE_POSTMOCK_COUPON_ID = "coupon_postmock_test";
+  it("charges tax-inclusive $19 inline when postmock offer token is set", () => {
     const params = buildStripeCheckoutSessionParams({
       kind: "exam_pass",
       examSlug: "cfa-level-1-readiness-check",
@@ -122,10 +136,25 @@ describe("normalizeCheckoutReturnPath", () => {
       checkoutOrigin: "https://uniprep2go.study",
       postmockOfferToken: "offer_token_abc",
     });
-    expect(params.discounts).toEqual([{ coupon: "coupon_postmock_test" }]);
-    expect(params).not.toHaveProperty("allow_promotion_codes");
+    const item = params.line_items?.[0];
+    expect(item!.price_data?.unit_amount).toBe(1900);
+    expect(item!.price_data?.tax_behavior).toBe("inclusive");
+    expect(params.discounts).toBeUndefined();
+    expect(params.allow_promotion_codes).toBe(false);
     expect(params.metadata?.postmock_offer_token).toBe("offer_token_abc");
-    delete process.env.STRIPE_POSTMOCK_COUPON_ID;
+  });
+
+  it("charges 19 € TTC inline for eurozone postmock offers", () => {
+    const params = buildStripeCheckoutSessionParams({
+      kind: "exam_pass",
+      examSlug: "naturalisation-francaise-readiness-check",
+      returnPath: "/mock-exams/naturalisation-francaise-readiness-check",
+      checkoutOrigin: "https://uniprep2go.study",
+      postmockOfferToken: "offer_token_fr",
+    });
+    const item = params.line_items?.[0];
+    expect(item!.price_data?.currency).toBe("eur");
+    expect(item!.price_data?.unit_amount).toBe(1900);
   });
 
   it("merges attribution metadata into checkout sessions", async () => {

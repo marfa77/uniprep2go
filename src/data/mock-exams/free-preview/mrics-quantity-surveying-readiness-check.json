@@ -1,0 +1,827 @@
+[
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-001",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "commercial-cost-planning",
+    "difficulty": "medium",
+    "prompt": "A school’s superstructure is forecast at £18.5m against a £17m allowance. The engineer proposes removing transfer beams by running columns through the sports hall. The brief requires a clear span. What advice should you give before the grid is fixed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Recommend the revised grid if savings on the beams exceed the cost of extra columns."
+      },
+      {
+        "id": "b",
+        "text": "Cost alternative grids that preserve the clear span, including foundation changes."
+      },
+      {
+        "id": "c",
+        "text": "Set a £1.5m saving target for the steelwork package and retain the current grid for tender."
+      },
+      {
+        "id": "d",
+        "text": "Offset the forecast excess against the design risk allowance and close the grid review."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The £1.5m gap warrants a review, but a column in the hall defeats its intended use. Test compliant grids with the engineer and compare the net saving after any changes to foundations and adjoining spaces.",
+    "sourceNote": "RICS NRM 1: elemental cost planning and option appraisal",
+    "distractorExplanations": {
+      "a": "That comparison misses both the loss of the clear span and any change in foundation costs.",
+      "c": "The variance is for the whole superstructure. There is no evidence that steelwork procurement can close it.",
+      "d": "Using risk cover would leave the underlying design cost unchanged and foreclose a live opportunity to reduce it."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-002",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "quantification-measurement",
+    "difficulty": "medium",
+    "prompt": "A bill measures excavation in situ. Digging and loading cost £6 per m³ in situ. A haulier charges £25 per loose m³ for removal and disposal. All spoil goes off site and bulks by 20%. What direct rate should you use per m³ in situ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "£37.20"
+      },
+      {
+        "id": "b",
+        "text": "£36"
+      },
+      {
+        "id": "c",
+        "text": "£31"
+      },
+      {
+        "id": "d",
+        "text": "£26.83"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Each cubic metre in the ground produces 1.2 m³ to cart away. Removal costs 1.2 × £25 = £30. Add £6 for digging and loading, which are already priced on the bill basis.",
+    "sourceNote": "Excavation rate build-up: in situ and loose volumes",
+    "distractorExplanations": {
+      "a": "Applying 20% to the combined £31 increases the digging and loading cost as well as the haulage cost.",
+      "c": "Adding the two quoted rates directly assumes one cubic metre in the ground occupies one cubic metre in the lorry.",
+      "d": "Dividing £25 by 1.2 and adding the £6 digging cost reverses the conversion. Bulking increases the volume charged by the haulier."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-003",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "mandatory-ethics-optional",
+    "difficulty": "hard",
+    "prompt": "Your firm is pricing a contractor’s bid. A rival asks another office of the firm to price its bid for the same work. Both bidders would consent, but the same specialist must set both bid strategies and cannot keep the advice independent. What should the firm do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Decline the second appointment and protect the first bidder’s information."
+      },
+      {
+        "id": "b",
+        "text": "Accept both appointments once the bidders sign a joint acknowledgement of the conflict."
+      },
+      {
+        "id": "c",
+        "text": "Accept the second instruction with separate file permissions for each regional office."
+      },
+      {
+        "id": "d",
+        "text": "Appoint a different partner to sign off each bid after the specialist has set the strategy."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Informed consent alone does not resolve a party conflict. The firm must also be satisfied that it can advise each client competently and diligently. The shared strategic role prevents that here.",
+    "sourceNote": "RICS Conflicts of interest: party conflicts and informed consent",
+    "distractorExplanations": {
+      "b": "Acknowledgement does not establish that the specialist can give each bidder independent advice.",
+      "c": "File controls cannot separate the strategic judgements of the person advising both bidders.",
+      "d": "Separate signatures at the end do not address the conflict when the competing strategies are formed."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-004",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "project-finance-construction",
+    "difficulty": "medium",
+    "prompt": "The contract sum includes a £125,000 provisional sum for drainage. Last month’s forecast final cost already substituted £132,000 for it. The work is now agreed at £148,000 on the same basis. What movement should this month’s report show against last month?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An increase of £7,000"
+      },
+      {
+        "id": "b",
+        "text": "An increase of £23,000"
+      },
+      {
+        "id": "c",
+        "text": "An increase of £16,000"
+      },
+      {
+        "id": "d",
+        "text": "An increase of £148,000"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Measure the movement against the previous forecast: £148,000 less £132,000 is £16,000. The cumulative adjustment to the original contract sum is £23,000, of which £7,000 was forecast last month.",
+    "sourceNote": "Post-contract cost reporting: reconciliation of provisional sums",
+    "distractorExplanations": {
+      "a": "The £7,000 was the change from £125,000 to £132,000, already reflected in the report.",
+      "b": "This is the cumulative increase over the original allowance and would repeat last month’s £7,000 movement.",
+      "d": "Adding the whole agreed value leaves the existing forecast for the same drainage work in place."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-005",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "contracts-procurement",
+    "difficulty": "hard",
+    "prompt": "Under an unamended NEC4 ECC, the Project Manager instructs an extra loading bay, changing the Scope. This is a compensation event and no quotation has been submitted. What should the Project Manager do when issuing the instruction?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give an early warning and decide on notification at the next risk reduction meeting."
+      },
+      {
+        "id": "b",
+        "text": "Notify the compensation event separately and instruct a quotation."
+      },
+      {
+        "id": "c",
+        "text": "Invite the Contractor to notify the event within eight weeks of receiving the instruction."
+      },
+      {
+        "id": "d",
+        "text": "Request a cost breakdown and notify the event once the additional price is agreed."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "For a compensation event arising from this instruction, the Project Manager gives the notification at the time of the instruction. A required notification is a separate communication. Here the Contractor also needs an instruction to submit a quotation.",
+    "sourceNote": "NEC4 ECC: clauses 13.7 and 61.1",
+    "distractorExplanations": {
+      "a": "An early warning can help manage effects but does not serve as the compensation event notification.",
+      "c": "This is an instruction the Project Manager must notify, not a reason to wait for the Contractor’s notification.",
+      "d": "Notification starts the contractual assessment process; agreement on price is not a prerequisite."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-006",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "commercial-cost-planning",
+    "difficulty": "easy",
+    "prompt": "A London office brief calls for 2,500 m² of net internal area. The architect expects a net-to-gross ratio of 80%. Your adjusted building cost benchmark is £2,240 per m² of gross internal area. What building cost should you report on that basis?",
+    "options": [
+      {
+        "id": "a",
+        "text": "£4.48m"
+      },
+      {
+        "id": "b",
+        "text": "£7m"
+      },
+      {
+        "id": "c",
+        "text": "£5.6m"
+      },
+      {
+        "id": "d",
+        "text": "£6.72m"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The net area is 80% of gross internal area, so the gross area is 2,500 ÷ 0.80 = 3,125 m². Multiplying 3,125 m² by £2,240 per m² gives £7m.",
+    "sourceNote": "RICS NRM 1: floor area method of estimating",
+    "distractorExplanations": {
+      "a": "Multiplying the net area by 0.80 gives 2,000 m², making the gross area smaller than the net area.",
+      "c": "Applying a gross area rate to 2,500 m² omits the space needed outside the net office area.",
+      "d": "Adding 20% to the net area gives 3,000 m². The 20% allowance is a share of gross area, not net area."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-007",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "quantification-measurement",
+    "difficulty": "medium",
+    "prompt": "A tender bill follows NRM 2. For a specialist balustrade, the drawings identify the construction, fixing details and access restrictions. The route is undecided and no indication of length or extent can be given. How should the proposed provisional sum be described?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As defined, because the tenderer can price the stated access restrictions."
+      },
+      {
+        "id": "b",
+        "text": "As defined, because the construction and method of fixing are known."
+      },
+      {
+        "id": "c",
+        "text": "As undefined, because the extent cannot be indicated."
+      },
+      {
+        "id": "d",
+        "text": "As undefined, because a specialist will be responsible for the installation."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "A defined provisional sum needs enough information about the work, including a quantity or quantities indicating its scope and extent. Fixing details and access constraints do not tell the tenderer how much work to programme.",
+    "sourceNote": "RICS NRM 2: provisional sums in bills of quantities",
+    "distractorExplanations": {
+      "a": "Identifying restrictions satisfies a different information requirement from indicating quantity.",
+      "b": "Those details explain what is to be installed but leave its extent unresolved.",
+      "d": "Specialist installation is compatible with a defined sum if sufficient scope information is available."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-008",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "contracts-procurement",
+    "difficulty": "medium",
+    "prompt": "A hotel owner wants to let early strip-out works while later packages are still being designed. It has an experienced team, accepts interface risk and wants to contract directly with each trade. Which route fits those requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Construction management"
+      },
+      {
+        "id": "b",
+        "text": "Management contracting"
+      },
+      {
+        "id": "c",
+        "text": "Two-stage design and build"
+      },
+      {
+        "id": "d",
+        "text": "Traditional single-stage lump sum"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Under construction management the client appoints the trade contractors directly and engages a construction manager to manage the packages. This permits overlapping design and construction but leaves the client exposed to package interfaces.",
+    "sourceNote": "Procurement strategy: management routes and trade contracts",
+    "distractorExplanations": {
+      "b": "The management contractor, rather than the hotel owner, normally enters into the works contracts.",
+      "c": "Early contractor involvement is possible, but the main contractor would normally appoint the package subcontractors.",
+      "d": "A single main works contract based on a developed design does not give the owner the requested direct trade contracts."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-009",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "project-finance-construction",
+    "difficulty": "medium",
+    "prompt": "A tenderer substitutes driven piles for bored piles alongside an occupied vibration-sensitive laboratory. Both designs meet the load requirement. What should you establish before recommending the saving?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether predicted vibration meets the lab limits and what mitigation would cost."
+      },
+      {
+        "id": "b",
+        "text": "Whether the saving still holds after deducting the avoided cost of disposing of bored spoil."
+      },
+      {
+        "id": "c",
+        "text": "Whether the driven piles pass the same static load test specified for the bored pile design."
+      },
+      {
+        "id": "d",
+        "text": "Whether the piling rig can achieve the proposed output within the site’s normal working hours."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Pile capacity addresses the completed foundation, not disruption during installation. Obtain specialist advice against the laboratory’s operating limits and include any monitoring, mitigation and restricted working in the option costs.",
+    "sourceNote": "Construction technology: piling methods and neighbouring operations",
+    "distractorExplanations": {
+      "b": "Spoil disposal affects the price comparison but does not establish whether the laboratory can keep operating.",
+      "c": "A static load test checks foundation performance, not vibration transmitted to equipment during driving.",
+      "d": "Achievable output matters, but the laboratory may need tighter restrictions than normal site working hours."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-010",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "mandatory-ethics-optional",
+    "difficulty": "easy",
+    "prompt": "While you are scoring tenders, a bidder offers you a pair of match tickets. Your firm requires staff to decline and log hospitality from current bidders. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Decline the tickets and log the offer if the bidder repeats it."
+      },
+      {
+        "id": "b",
+        "text": "Decline the tickets and record the offer."
+      },
+      {
+        "id": "c",
+        "text": "Accept the tickets for the team and declare their face value."
+      },
+      {
+        "id": "d",
+        "text": "Ask the bidder to hold the tickets until the award is announced."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "A gift from a bidder could call the impartiality of the evaluation into question. Refusing it removes the immediate inducement, and recording the offer gives the firm an audit trail even though nothing was accepted.",
+    "sourceNote": "RICS Rules of Conduct: Rule 1, integrity",
+    "distractorExplanations": {
+      "a": "The reporting requirement applies to the first offer, irrespective of any further approach.",
+      "c": "A shared benefit is still hospitality from a current bidder. Disclosure does not satisfy the refusal requirement.",
+      "d": "Deferral leaves a prospective benefit in place during scoring and does not amount to a refusal."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-011",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "quantification-measurement",
+    "difficulty": "medium",
+    "prompt": "A 20 m × 12 m concrete slab is 150 mm thick. Within that footprint, a 600 mm wide strip along one 20 m edge is thickened to a total depth of 450 mm. What net concrete volume should the take-off show?",
+    "options": [
+      {
+        "id": "a",
+        "text": "36.0 m³"
+      },
+      {
+        "id": "b",
+        "text": "39.6 m³"
+      },
+      {
+        "id": "c",
+        "text": "37.8 m³"
+      },
+      {
+        "id": "d",
+        "text": "41.4 m³"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The uniform slab accounts for 20 × 12 × 0.15 = 36 m³. The extra depth is 0.45 − 0.15 = 0.30 m, adding 20 × 0.60 × 0.30 = 3.6 m³. The net volume is 39.6 m³.",
+    "sourceNote": "Concrete take-off: changes in slab depth",
+    "distractorExplanations": {
+      "a": "This measures the entire footprint at 150 mm and omits the additional depth along the edge.",
+      "c": "This adds a further 150 mm over the strip, giving a total depth of 300 mm rather than 450 mm.",
+      "d": "Adding a full 450 mm strip to the uniform slab counts the top 150 mm of the strip twice."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-012",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "contracts-procurement",
+    "difficulty": "hard",
+    "prompt": "Under an unamended JCT Standard Building Contract With Quantities 2016, exceptionally adverse weather delays completion by two weeks. The contractor has complied with the notice provisions. With no other cause of delay, how should you advise on time and direct loss and expense?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Assess both an extension of time and loss and expense for the extended preliminaries."
+      },
+      {
+        "id": "b",
+        "text": "Assess an extension of time, but not loss and expense for the weather."
+      },
+      {
+        "id": "c",
+        "text": "Assess direct loss and expense but retain the existing contractual completion date."
+      },
+      {
+        "id": "d",
+        "text": "Retain the completion date and treat the cost and time effects as contractor risks."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Exceptionally adverse weather is a Relevant Event for an extension of time, but is not itself a Relevant Matter for direct loss and expense. The contract administrator assesses the fair and reasonable extension on the delay evidence.",
+    "sourceNote": "JCT SBC/Q 2016: Relevant Events and Relevant Matters",
+    "distractorExplanations": {
+      "a": "Extended site costs may be real, but entitlement under the loss and expense provisions requires a Relevant Matter.",
+      "c": "This reverses the contractual treatment: the weather can justify additional time, not reimbursement on these facts.",
+      "d": "Ordinary seasonal weather differs from the exceptionally adverse conditions specified in this case."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-013",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "commercial-cost-planning",
+    "difficulty": "hard",
+    "prompt": "A university can pay £180,000 more now for a façade that avoids a £250,000 renewal in year 15. The year-15 discount factor is 0.62. All other costs and residual values are equal over the study period. Which option has the lower present cost, and by how much?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The enhanced façade by £70,000"
+      },
+      {
+        "id": "b",
+        "text": "The standard façade by £25,000"
+      },
+      {
+        "id": "c",
+        "text": "The enhanced façade by £43,400"
+      },
+      {
+        "id": "d",
+        "text": "The enhanced façade by £138,400"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The standard façade’s future renewal has a present cost of £250,000 × 0.62 = £155,000. The alternative costs £180,000 extra today, so it costs £25,000 more in present terms.",
+    "sourceNote": "BS ISO 15686-5: life-cycle costing",
+    "distractorExplanations": {
+      "a": "Subtracting the premium from the undiscounted renewal treats a cost due in 15 years as payable today.",
+      "c": "Discounting the £70,000 difference places both cash flows in year 15, including the premium due now.",
+      "d": "Discounting the initial premium to £111,600 while leaving the renewal at £250,000 reverses the timing."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-014",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "mandatory-ethics-optional",
+    "difficulty": "medium",
+    "prompt": "A developer asks you to send the priced bill from a former client’s confidential tender to support a funding application. The developer offers to sign a non-disclosure agreement. You have no authority to release the bill. How should you respond?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Withhold the bill and offer evidence you have permission to use."
+      },
+      {
+        "id": "b",
+        "text": "Release the bill once the developer signs the non-disclosure agreement."
+      },
+      {
+        "id": "c",
+        "text": "Remove the client’s name and issue the priced bill with the site details intact."
+      },
+      {
+        "id": "d",
+        "text": "Send the bill directly to the funder’s monitoring surveyor for professional use."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The duty of confidentiality continues after the appointment ends. A new recipient’s undertaking does not provide the former client’s authority to disclose. Published benchmarks or properly authorised data can support the application.",
+    "sourceNote": "RICS Rules of Conduct: confidentiality of client information",
+    "distractorExplanations": {
+      "b": "The developer can promise not to pass the data on, but cannot grant permission on the former client’s behalf.",
+      "c": "Removing a name does not remove confidential rates or prevent identification through the site and scope.",
+      "d": "The recipient’s professional duties do not give you authority to disclose the former client’s information."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-015",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "project-finance-construction",
+    "difficulty": "medium",
+    "prompt": "An interim valuation shows £840,000 of qualifying work to date. The contract deducts 3% retention from that cumulative value. Previous certificates total £679,000 after retention. With no other adjustments, what is the amount of this certificate excluding VAT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "£114,800"
+      },
+      {
+        "id": "b",
+        "text": "£135,800"
+      },
+      {
+        "id": "c",
+        "text": "£156,170"
+      },
+      {
+        "id": "d",
+        "text": "£161,000"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Cumulative retention is £840,000 × 3% = £25,200, leaving £814,800. Deduct the £679,000 already certified after retention to arrive at £135,800 for this period.",
+    "sourceNote": "Interim valuations: cumulative retention and previous certificates",
+    "distractorExplanations": {
+      "a": "Deducting £700,000 gross for earlier work from the current net value effectively withholds the earlier retention twice.",
+      "c": "Applying 3% to the difference between current gross work and previous net certificates mixes two different bases.",
+      "d": "This subtracts previous certificates from the gross valuation before making the required cumulative retention deduction."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-016",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "contracts-procurement",
+    "difficulty": "medium",
+    "prompt": "The lowest cladding tender is 20% below the others. Its covering letter says ‘access by others’, but the pricing schedule includes a sum for access. The private client permits written clarification but no revised bids. What should you do first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask the tenderer to replace the access sum with a firm price for the entire package."
+      },
+      {
+        "id": "b",
+        "text": "Add the average access allowance from the other bids to the lowest tender for ranking."
+      },
+      {
+        "id": "c",
+        "text": "Treat the priced schedule as overriding the letter and compare the submitted totals."
+      },
+      {
+        "id": "d",
+        "text": "Ask the tenderer to clarify the scope of its existing access allowance."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The letter and schedule conflict. Establish what the price covers through the agreed clarification process, keeping a written record. Then assess compliance and compare bids on a consistent basis without inviting a new price.",
+    "sourceNote": "Tender analysis: qualifications and permitted clarifications",
+    "distractorExplanations": {
+      "a": "Replacing the sum would invite a revised financial offer rather than clarify what the existing bid includes.",
+      "b": "An allowance already appears in the schedule. Adding a proxy before clarifying scope could count access twice.",
+      "c": "No order of precedence has been established to resolve the qualification in favour of the schedule."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-017",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "quantification-measurement",
+    "difficulty": "easy",
+    "prompt": "A partition schedule prices complete partitions by the area of one vertical face, with boarding to both sides included in the rate. Deduct every opening. A run is 15 m long and 3 m high, with two 1 m × 2.1 m door openings. What quantity goes in the schedule?",
+    "options": [
+      {
+        "id": "a",
+        "text": "40.8 m²"
+      },
+      {
+        "id": "b",
+        "text": "42.9 m²"
+      },
+      {
+        "id": "c",
+        "text": "45.0 m²"
+      },
+      {
+        "id": "d",
+        "text": "81.6 m²"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The measured face is 15 × 3 = 45 m². Deduct 2 × 1 × 2.1 = 4.2 m² for the doors. The rate covers both sides, so the net partition area of 40.8 m² is entered once.",
+    "sourceNote": "Partition measurement: item coverage and opening deductions",
+    "distractorExplanations": {
+      "b": "This deducts one 2.1 m² opening from the gross face and misses the second doorway.",
+      "c": "The gross face area ignores the schedule’s express requirement to deduct every opening.",
+      "d": "Doubling the net area measures two faces of boarding, not the complete partition item described."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-018",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "project-finance-construction",
+    "difficulty": "medium",
+    "prompt": "A client’s cash flow forecast places a £320,000 lift payment in September, when installation finishes. The agreed payment schedule puts £80,000 on order in May and the balance in October after testing. Both dates remain achievable. How should you amend the cash flow?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Show £80,000 in May and £320,000 in October."
+      },
+      {
+        "id": "b",
+        "text": "Show £80,000 in May and £240,000 in September."
+      },
+      {
+        "id": "c",
+        "text": "Show £80,000 in May and £240,000 in October."
+      },
+      {
+        "id": "d",
+        "text": "Show £320,000 in October on completion of testing."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "A cash flow forecast records when funds are expected to leave the client’s account. The May advance forms part of the £320,000 price, leaving £240,000 due in October. Installation progress is a separate measure.",
+    "sourceNote": "Project financial control: payment profiles and cash flow",
+    "distractorExplanations": {
+      "a": "This treats the advance as extra expenditure and overstates the total lift cost by £80,000.",
+      "b": "September is the installation milestone, but testing and the balance payment fall in October.",
+      "d": "The total is correct but the profile omits the funding needed to place the order in May."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-019",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "commercial-cost-planning",
+    "difficulty": "medium",
+    "prompt": "Two funders require separate cost plans for shops and flats that reconcile to the whole scheme. The finishes differ substantially. A shared energy centre serves both, and the funders have agreed to split its cost by design load. How should you allocate costs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Measure each use separately and report the energy centre outside both funding plans."
+      },
+      {
+        "id": "b",
+        "text": "Split the combined works cost by floor area and apportion the energy centre by design load."
+      },
+      {
+        "id": "c",
+        "text": "Measure each use separately and charge the energy centre to the block that houses it."
+      },
+      {
+        "id": "d",
+        "text": "Measure each use separately and split the energy centre by design load."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Price the work attributable to each use to its own specification. Allocate the shared plant on the agreed basis, then check that the two plans together include each project cost once.",
+    "sourceNote": "Elemental cost planning: mixed-use developments and shared costs",
+    "distractorExplanations": {
+      "a": "A separate unallocated item prevents the two funding plans from reconciling to the total scheme cost.",
+      "b": "The plant split is correct, but a blended floor area rate obscures differences between the shops and flats.",
+      "c": "The plant’s physical location does not reflect the agreed allocation of costs between its users."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-020",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "mandatory-ethics-optional",
+    "difficulty": "medium",
+    "prompt": "A client asks you to sign an expert report on the cause of cracking in a retaining wall. Your experience is in costing repairs, not diagnosing structural failures. What scope should you propose?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give a provisional opinion on the cause with a caveat about your surveying background."
+      },
+      {
+        "id": "b",
+        "text": "Cost the repairs against a competent structural specialist’s findings."
+      },
+      {
+        "id": "c",
+        "text": "Adopt the repair contractor’s diagnosis as your own after checking the quoted rates."
+      },
+      {
+        "id": "d",
+        "text": "Sign the structural opinion after obtaining the client’s written acceptance of the risk."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Distinguish the technical cause from the financial consequences. Explain the limit of your expertise, arrange for a suitably qualified specialist to establish the cause and remedial scope, and base your cost advice on that evidence.",
+    "sourceNote": "RICS Rules of Conduct: Rule 2, professional competence",
+    "distractorExplanations": {
+      "a": "A caveat alerts the reader to a limitation but does not supply the expertise needed for the diagnosis.",
+      "c": "Checking prices tests the cost of a remedy, not the technical evidence supporting the contractor’s diagnosis.",
+      "d": "The client’s acceptance of risk does not make a structural opinion fall within your competence."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-021",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "project-finance-construction",
+    "difficulty": "hard",
+    "prompt": "A precast stair flight weighs 5.8 tonnes. The lift plan allows 0.4 tonnes for lifting accessories. The crane’s stated capacity at the required radius is 6.0 tonnes including accessories. The estimator has priced that crane. What should you advise before accepting the saving?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Refer the lift for replanning and reprice the feasible method."
+      },
+      {
+        "id": "b",
+        "text": "Retain the crane allowance because the stair itself is below the chart capacity."
+      },
+      {
+        "id": "c",
+        "text": "Retain the crane allowance and price a longer lifting slot for slower operation."
+      },
+      {
+        "id": "d",
+        "text": "Base the allowance on the chart capacity at the shorter pick-up radius."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The proposed lift totals 6.2 tonnes at a radius where the chart allows 6.0 tonnes. Flag this to the competent lift planner. A revised crane position, crane selection or unit design may change the cost comparison.",
+    "sourceNote": "Construction technology: lifting constraints in method pricing",
+    "distractorExplanations": {
+      "b": "The chart limit in this case includes the accessories, which take the planned load above capacity.",
+      "c": "Slowing the lift does not increase the stated capacity at the required operating radius.",
+      "d": "Adequate capacity at pick-up does not establish that the load can be placed at the required radius."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-022",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "quantification-measurement",
+    "difficulty": "hard",
+    "prompt": "A variation adds tiling of the same specification as the bill item, but in short night shifts in an occupied ward. The contract requires a comparable bill rate to be adjusted for changed conditions. How should you build up the valuation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Adjust the bill rate for evidenced changes in labour output and shift costs."
+      },
+      {
+        "id": "b",
+        "text": "Apply the night shift wage premium to the entire bill rate for the additional tiling."
+      },
+      {
+        "id": "c",
+        "text": "Use the bill rate unchanged and value the full night shift labour cost as a separate extra."
+      },
+      {
+        "id": "d",
+        "text": "Replace the bill rate with the specialist’s current quotation for the full varied work."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The tile specification remains comparable. Retain unaffected inputs and substantiate the effect of restricted access, productivity and night premiums. Check that any separate attendance allowance does not duplicate those costs.",
+    "sourceNote": "Valuation of variations: comparable rates and working conditions",
+    "distractorExplanations": {
+      "b": "A wage premium does not increase the tile supply cost and may not reflect the change in labour output.",
+      "c": "The bill rate already contains labour. Adding the full night cost would pay for the original labour component twice.",
+      "d": "A quotation can support the adjustment, but replacing the rate outright discards the agreed basis for comparable work."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-023",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "contracts-procurement",
+    "difficulty": "medium",
+    "prompt": "Under an unamended NEC4 ECC Option A, a stand-alone activity priced at £90,000 is 80% complete at the assessment date. The Activity Schedule has no interim milestones for it. What contribution does it make to the Price for Work Done to Date?",
+    "options": [
+      {
+        "id": "a",
+        "text": "£0"
+      },
+      {
+        "id": "b",
+        "text": "£18,000"
+      },
+      {
+        "id": "c",
+        "text": "£72,000"
+      },
+      {
+        "id": "d",
+        "text": "£90,000"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Option A uses the Prices for completed activities or completed groups of activities. This stand-alone activity is unfinished, so its price does not yet enter the Price for Work Done to Date.",
+    "sourceNote": "NEC4 ECC Option A: activity-based assessment",
+    "distractorExplanations": {
+      "b": "This is the value of the remaining 20% on a pro rata basis, not a completed activity.",
+      "c": "Multiplying the activity price by progress gives a percentage valuation, which is not the stated Option A payment basis.",
+      "d": "The full price would enter the assessment once the activity meets the contractual completion test."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-024",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "commercial-cost-planning",
+    "difficulty": "hard",
+    "prompt": "A contractor’s direct cost is £2,200,000 and its risk allowance is £120,000. Head office overheads are 5% of those two amounts combined. The director requires profit of 4% of the selling price. What tender figure meets that margin before VAT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "£2,406,250"
+      },
+      {
+        "id": "b",
+        "text": "£2,537,500"
+      },
+      {
+        "id": "c",
+        "text": "£2,528,800"
+      },
+      {
+        "id": "d",
+        "text": "£2,533,440"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Cost including risk and overheads is (£2,200,000 + £120,000) × 1.05 = £2,436,000. That represents 96% of the selling price. Divide by 0.96 to obtain £2,537,500, including £101,500 profit.",
+    "sourceNote": "Contractor pricing: overhead recovery, mark-up and margin",
+    "distractorExplanations": {
+      "a": "This applies the margin correctly to direct cost plus overheads but omits the risk allowance and its overhead recovery.",
+      "c": "Adding 5% and 4% to the same £2,320,000 base treats both percentages as mark-ups on cost.",
+      "d": "Adding 4% to £2,436,000 gives a mark-up on cost, which yields less than a 4% margin on sales."
+    }
+  },
+  {
+    "id": "mrics-quantity-surveying-readiness-check-preview-025",
+    "examSlug": "mrics-quantity-surveying-readiness-check",
+    "topicId": "mandatory-ethics-optional",
+    "difficulty": "medium",
+    "prompt": "You discover that your signed cost report counted £180,000 of façade work twice. The client will use it at a funding meeting this afternoon. What is your immediate response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Complete the internal review of how the error arose before contacting the client."
+      },
+      {
+        "id": "b",
+        "text": "Replace the report in the shared folder and explain the change at the monthly review."
+      },
+      {
+        "id": "c",
+        "text": "Warn the client now and issue a traceable correction before reliance."
+      },
+      {
+        "id": "d",
+        "text": "Keep the approved total and transfer the duplicate amount to the façade risk allowance."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Tell the client which figure is overstated, by how much and which report should no longer be used. Check the affected totals, issue a clearly identified revision and confirm that the decision-makers have the correction.",
+    "sourceNote": "RICS Rules of Conduct: Rule 5, taking responsibility for errors",
+    "distractorExplanations": {
+      "a": "Investigating the cause is useful, but waiting risks a funding decision based on a known overstatement.",
+      "b": "The client may already have circulated the signed report. A replacement file does not alert today’s decision-makers.",
+      "d": "A duplicate is a measurement error, not evidence of additional risk. Reclassification would conceal the overstatement."
+    }
+  }
+]

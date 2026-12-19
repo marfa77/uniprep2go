@@ -1,7 +1,9 @@
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { localeCopyOrEn } from "./locale-copy-fallback";
 import { EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
+import { formatExamPassListPriceDisplay } from "@/lib/exam-pass-checkout-pricing";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
+import { hasCuratedPreview } from "./free-preview";
 import type { MockExamConfig } from "./types";
 
 const FREE_PRACTICE_QUESTION =
@@ -39,7 +41,7 @@ const TABLE: Partial<Record<MockRunnerUiLocale, AccessTailCopy>> = {
         ? `Chaque entraînement UniPrep2Go, y compris pour ${exam}, inclut les ${FREE_DIAGNOSTIC_QUESTIONS} premières questions gratuites dans l'ordre fixe (mode Examen ou Apprentissage, sans compte) avec reprises gratuites illimitées sur cet échantillon ; les simulateurs complets, le score de préparation et les explications complètes passent par un Exam Pass à ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`
         : `Chaque entraînement UniPrep2Go inclut les ${FREE_DIAGNOSTIC_QUESTIONS} premières questions gratuites dans l'ordre fixe (mode Examen ou Apprentissage, sans compte) avec reprises gratuites illimitées ; les simulateurs complets, le score et les explications complètes passent par un Exam Pass à ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Une. Les ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} premières questions sont gratuites (ordre fixe, reprises gratuites illimitées) ; le simulateur complet et les explications détaillées passent par l'Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie.`,
+      `Les ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} premières questions sont gratuites (ordre fixe, reprises gratuites illimitées) ; le simulateur complet et les explications détaillées passent par l'Exam Pass ${formatExamPassListPriceDisplay({ examSlug: config.slug })} à vie.`,
   },
   es: {
     tail: (exam) =>
@@ -130,6 +132,15 @@ export function civicMockAccessRuleOneAttempt(
   config: MockExamConfig,
   locale: MockRunnerUiLocale,
 ): string {
+  if (hasCuratedPreview(config.slug)) {
+    const count = config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS;
+    if (locale === "fr") {
+      return `Une. Les ${count} questions gratuites couvrent tous les thèmes (reprises gratuites illimitées) ; le simulateur complet et les explications détaillées passent par l'Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie.`;
+    }
+    if (locale === "nl") {
+      return `Eén. De ${count} gratis vragen dekken alle thema's (onbeperkte gratis herkansingen); volledige simulatie en uitleg via Exam Pass ${EXAM_PASS_PRICE_USD} $ levenslang.`;
+    }
+  }
   const copy = localeCopyOrEn(locale, TABLE, EN);
   return copy.ruleOneAttempt(config);
 }

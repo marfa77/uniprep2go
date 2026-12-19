@@ -1,6 +1,7 @@
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { localeCopyOrEn } from "./locale-copy-fallback";
 import { freeDiagnosticMinutes, resolveFreeQuestionCount } from "./free-diagnostic";
+import { hasCuratedPreview } from "./free-preview";
 import type { MockExamConfig } from "./types";
 import { EXAM_PASS_PRICE_USD, EXAM_PASS_PRODUCT_NAME } from "./exam-pass-buyer";
 
@@ -14,6 +15,9 @@ function englishWhyAnswer(config: MockExamConfig): string {
 function englishFreeCountSnippet(config: MockExamConfig): string {
   const freeCount = resolveFreeQuestionCount(config);
   const freeMin = freeDiagnosticMinutes(config);
+  if (hasCuratedPreview(config.slug)) {
+    return ` The free sample covers all ${config.topics.length} topics in ${freeCount} questions (${freeMin} minutes). You can repeat the same set for free.`;
+  }
   return ` The free first attempt is the first ${freeCount} questions in the bank / ${freeMin}-minute diagnostic (unlimited free retakes); the full session runs on the $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} for this exam.`;
 }
 
@@ -124,6 +128,18 @@ export function freeDiagnosticWhyFaqAnswer(
   config: MockExamConfig,
   locale: MockRunnerUiLocale,
 ): string {
+  if (hasCuratedPreview(config.slug)) {
+    const count = resolveFreeQuestionCount(config);
+    const minutes = freeDiagnosticMinutes(config);
+    const topics = config.topics.length;
+    if (locale === "fr") {
+      return `Les ${count} questions couvrent les ${topics} thèmes en ${minutes} minutes. Vous pouvez refaire gratuitement la même série pour revoir vos erreurs. Ce résultat ne prédit pas votre réussite à l’examen. Avec l’Exam Pass, vous pouvez vous entraîner sur ${config.questionCount} questions en ${config.durationMinutes} minutes.`;
+    }
+    if (locale === "nl") {
+      return `Met ${count} vragen oefen je in ${minutes} minuten de ${topics} thema’s. Je kan dezelfde reeks gratis herhalen om je fouten te bekijken. De score voorspelt niet of je zal slagen. Met de Exam Pass oefen je met ${config.questionCount} vragen in ${config.durationMinutes} minuten.`;
+    }
+    return `These ${count} questions let you try all ${topics} topics in ${minutes} minutes. Free retakes use the same questions so you can revisit mistakes. Your score describes this sample, not your chance of passing. Exam Pass includes the ${config.questionCount}-question timed practice session (${config.durationMinutes} minutes).`;
+  }
   return localeCopyOrEn(locale, FAQ_BY_LOCALE, EN_FAQ).whyFreeDiagnostic(config);
 }
 
