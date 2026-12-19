@@ -116,7 +116,7 @@ describe("MockResultUpsell checkout", () => {
     });
 
     const text = container.textContent ?? "";
-    expect(text).toContain("$18.75");
+    expect(text).toContain("$19");
     expect(text).toContain("$25");
     expect(text).toContain("Unlock Exam Pass");
     expect(text).toContain("25% off");

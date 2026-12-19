@@ -345,7 +345,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
                 {
                   "@type": "Offer",
                   name: civicLocale
-                    ? examPassCheckoutLabelForLocale(civicLocale)
+                    ? examPassCheckoutLabelForLocale(civicLocale, config.slug)
                     : `${EXAM_PASS_PRODUCT_NAME} — this exam`,
                   description: civicLocale
                     ? civicJsonLdExamPassOfferDescription(config, civicLocale)

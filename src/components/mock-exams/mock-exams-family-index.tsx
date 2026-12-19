@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EXAM_FAMILIES } from "@/lib/exam-families";
+import { isInternalHrefLinkableFromIndexableSurface } from "@/lib/internal-link-policy";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { shouldIndexMockExam } from "@/lib/seo";
 
@@ -66,14 +67,16 @@ export function MockExamsFamilyIndex() {
                 </li>
               ))}
             </ul>
-            <p className="border-t border-[#18140f]/10 px-5 py-3 text-sm">
-              <Link
-                className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-                href={family.hubHref}
-              >
-                Browse {family.label} hub →
-              </Link>
-            </p>
+            {isInternalHrefLinkableFromIndexableSurface(family.hubHref) ? (
+              <p className="border-t border-[#18140f]/10 px-5 py-3 text-sm">
+                <Link
+                  className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
+                  href={family.hubHref}
+                >
+                  Browse {family.label} hub →
+                </Link>
+              </p>
+            ) : null}
           </details>
         ))}
       </div>

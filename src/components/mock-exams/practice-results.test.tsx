@@ -35,7 +35,9 @@ function makeReport(answers: string[], topics: string[] = []) {
   const report = scoreMockAttempt(config, questions, {
     examSlug: config.slug,
     attemptSeed: "test",
-    answers: Object.fromEntries(answers.entries().filter(([, answer]) => answer)),
+    answers: Object.fromEntries(
+      answers.map((answer, index) => [String(index), answer]).filter(([, answer]) => answer),
+    ),
     elapsedSeconds: 60,
     startedAt: "2026-12-19T12:00:00Z",
     completedAt: "2026-12-19T12:01:00Z",

@@ -11,6 +11,7 @@ import { freePreviewAttemptSeed, hasCuratedPreview } from "./free-preview";
 import { getCuratedPreview } from "./curated-previews.server";
 import {
   buildMockReport,
+  selectBalancedFreePreviewQuestions,
   selectSessionQuestions,
   shuffleQuestions,
   shuffleSessionOptionsOnly,
@@ -45,16 +46,30 @@ export function buildSessionQuestionSet(
 
   if (free) {
     const { slug } = config;
-    // Resume older drafts against their original bank and option order.
     const curated = hasCuratedPreview(slug) && attemptSeed === freePreviewAttemptSeed(slug);
-    const source = curated ? getCuratedPreview(slug) : questions;
-    const preview = filterServeableMockQuestions(source).slice(0, target);
+    const legacyFreeSeed = `uniprep-free-first25:${slug}`;
+    const legacyResume = hasCuratedPreview(slug) && attemptSeed === legacyFreeSeed;
+
+    if (curated) {
+      const preview = filterServeableMockQuestions(getCuratedPreview(slug)).slice(0, target);
+      if (preview.length < target) {
+        console.warn(
+          `[mock-session] ${config.slug} free: serving ${preview.length}/${target} questions (serveability-filtered bank)`,
+        );
+      }
+      return shuffleSessionOptionsOnly(preview, freePreviewAttemptSeed(slug, true));
+    }
+
+    const bank = filterServeableMockQuestions(questions);
+    const preview = legacyResume
+      ? bank.slice(0, target)
+      : selectBalancedFreePreviewQuestions(bank, config, target);
     if (preview.length < target) {
       console.warn(
         `[mock-session] ${config.slug} free: serving ${preview.length}/${target} questions (serveability-filtered bank)`,
       );
     }
-    return shuffleSessionOptionsOnly(preview, freePreviewAttemptSeed(slug, curated));
+    return shuffleSessionOptionsOnly(preview, freePreviewAttemptSeed(slug, false));
   }
 
   const bank = filterServeableMockQuestions(questions);

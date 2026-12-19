@@ -1,6 +1,7 @@
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { localeCopyOrEn } from "./locale-copy-fallback";
 import { EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
+import { formatExamPassListPriceDisplay } from "@/lib/exam-pass-checkout-pricing";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
 import { hasCuratedPreview } from "./free-preview";
 import type { MockExamConfig } from "./types";
@@ -40,7 +41,7 @@ const TABLE: Partial<Record<MockRunnerUiLocale, AccessTailCopy>> = {
         ? `Chaque entraînement UniPrep2Go, y compris pour ${exam}, inclut les ${FREE_DIAGNOSTIC_QUESTIONS} premières questions gratuites dans l'ordre fixe (mode Examen ou Apprentissage, sans compte) avec reprises gratuites illimitées sur cet échantillon ; les simulateurs complets, le score de préparation et les explications complètes passent par un Exam Pass à ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`
         : `Chaque entraînement UniPrep2Go inclut les ${FREE_DIAGNOSTIC_QUESTIONS} premières questions gratuites dans l'ordre fixe (mode Examen ou Apprentissage, sans compte) avec reprises gratuites illimitées ; les simulateurs complets, le score et les explications complètes passent par un Exam Pass à ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Une. Les ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} premières questions sont gratuites (ordre fixe, reprises gratuites illimitées) ; le simulateur complet et les explications détaillées passent par l'Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie.`,
+      `Les ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} premières questions sont gratuites (ordre fixe, reprises gratuites illimitées) ; le simulateur complet et les explications détaillées passent par l'Exam Pass ${formatExamPassListPriceDisplay({ examSlug: config.slug })} à vie.`,
   },
   es: {
     tail: (exam) =>

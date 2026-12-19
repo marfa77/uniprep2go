@@ -1,5 +1,6 @@
 import type { ActivePostmockOffer } from "./client";
 import type { MockStartDecision } from "@/lib/mock-exams/mock-pass-buyer";
+import { formatExamPassListPriceDisplay } from "@/lib/exam-pass-checkout-pricing";
 import { POSTMOCK_OFFER_LIST_PRICE_USD } from "./constants";
 import { postmockOfferPrimaryButtonLabel } from "@/lib/mock-exams/postmock-offer-labels";
 
@@ -28,6 +29,9 @@ export function postmockResultsExamPassButtonText(mockSlug: string): string {
   return postmockOfferPrimaryButtonLabel(mockSlug);
 }
 
-export function postmockResultsExamPassListPriceLabel(): string {
+export function postmockResultsExamPassListPriceLabel(mockSlug?: string): string {
+  if (mockSlug) {
+    return formatExamPassListPriceDisplay({ examSlug: mockSlug });
+  }
   return `$${POSTMOCK_OFFER_LIST_PRICE_USD}`;
 }

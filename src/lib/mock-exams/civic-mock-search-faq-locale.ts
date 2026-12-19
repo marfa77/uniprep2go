@@ -5,6 +5,7 @@ import {
   withCivicMockAccessDisclosure,
 } from "./civic-mock-access-faq-locale";
 import { EXAM_PASS_PRICE_USD, EXAM_PASS_PRODUCT_NAME } from "./exam-pass-buyer";
+import { formatExamPassListPriceDisplay } from "@/lib/exam-pass-checkout-pricing";
 import {
   freeDiagnosticFirstQuestionsFaqSnippet,
   freeDiagnosticWhyFaqAnswer,
@@ -21,6 +22,10 @@ import type { MockExamConfig } from "./types";
 import { civicQuestionCountSupplement } from "./civic-mock-question-count-supplements";
 
 type Faq = { question: string; answer: string };
+
+function examPassPriceLabel(config: MockExamConfig): string {
+  return formatExamPassListPriceDisplay({ examSlug: config.slug });
+}
 
 /** Native product name on localized civic pages (avoids English `shortTitle` in FAQ copy). */
 function civicLocalizedProductName(config: MockExamConfig, locale: MockRunnerUiLocale): string {
@@ -50,18 +55,18 @@ function localizedFreePracticeYes(config: MockExamConfig, locale: MockRunnerUiLo
   const pageUrl = absoluteUrl(`/mock-exams/${config.slug}`);
 
   const byLocale: Partial<Record<MockRunnerUiLocale, string>> = {
-    fr: `Oui — sur ${pageUrl} : ${freeCount} questions gratuites (environ ${freeMin} min) avec rapport par thème et aperçu des réponses. Sans compte, mode Examen ou Apprentissage. L'Exam Pass ${EXAM_PASS_PRICE_USD} $ ajoute le simulateur complet de ${config.questionCount} questions, le score de préparation et les explications complètes des erreurs.`,
-    es: `Sí — en ${pageUrl}: ${freeCount} preguntas gratis (unos ${freeMin} min) con informe por tema y vista previa de respuestas. Sin registro, modo Examen o Aprendizaje. Exam Pass ${EXAM_PASS_PRICE_USD} $ añade el simulacro completo de ${config.questionCount} preguntas, la puntuación de preparación y las explicaciones completas.`,
-    de: `Ja — unter ${pageUrl}: ${freeCount} Fragen kostenlos (ca. ${freeMin} Min.) mit Themenbericht und Antwortvorschau. Ohne Anmeldung, Prüfungs- oder Lernmodus. Exam Pass ${EXAM_PASS_PRICE_USD} $ schaltet die volle ${config.questionCount}-Fragen-Simulation, die Bereitschaftsbewertung und vollständige Erklärungen frei.`,
-    nl: `Ja — op ${pageUrl}: ${freeCount} gratis vragen (±${freeMin} min) met themarapport en antwoordvoorbeeld. Geen account, Examen- of Leermodus. Exam Pass ${EXAM_PASS_PRICE_USD} $ ontgrendelt de volledige simulatie van ${config.questionCount} vragen, gereedheidsscore en volledige uitleg.`,
-    it: `Sì — su ${pageUrl}: ${freeCount} domande gratis (~${freeMin} min) con rapporto per tema e anteprima risposte. Senza account, modalità Esame o Apprendimento. Exam Pass ${EXAM_PASS_PRICE_USD} $ aggiunge la simulazione completa da ${config.questionCount} domande, punteggio e spiegazioni complete.`,
-    pt: `Sim — em ${pageUrl}: ${freeCount} perguntas grátis (~${freeMin} min) com relatório por tema e pré-visualização de respostas. Sem registo, modo Exame ou Aprendizagem. Exam Pass ${EXAM_PASS_PRICE_USD} $ adiciona a simulação completa de ${config.questionCount} perguntas, pontuação e explicações completas.`,
-    cs: `Ano — na ${pageUrl}: ${freeCount} otázek zdarma (~${freeMin} min) s přehledem témat a náhledem odpovědí. Bez registrace, režim zkoušky nebo učení. Exam Pass ${EXAM_PASS_PRICE_USD} $ přidá plný simulátor ${config.questionCount} otázek, skóre připravenosti a úplná vysvětlení.`,
-    pl: `Tak — na ${pageUrl}: ${freeCount} pytań gratis (~${freeMin} min) z raportem tematów i podglądem odpowiedzi. Bez rejestracji, tryb egzaminu lub nauki. Exam Pass ${EXAM_PASS_PRICE_USD} $ dodaje pełną symulację ${config.questionCount} pytań, wynik gotowości i pełne wyjaśnienia.`,
-    da: `Ja — på ${pageUrl}: ${freeCount} gratis spørgsmål (~${freeMin} min) med emnerapport og svarforhåndsvisning. Uden konto, eksamens- eller læretilstand. Exam Pass ${EXAM_PASS_PRICE_USD} $ tilføjer den fulde ${config.questionCount}-spørgsmåls simulation, klarhedsscore og fulde forklaringer.`,
-    fi: `Kyllä — ${pageUrl}: ${freeCount} ilmaista kysymystä (~${freeMin} min) aiheraportilla ja vastausesikatselulla. Ei tiliä, tentti- tai opiskelutila. Exam Pass ${EXAM_PASS_PRICE_USD} $ lisää täyden ${config.questionCount} kysymyksen simulaation, valmiuspisteet ja täydet selitykset.`,
-    nb: `Ja — på ${pageUrl}: ${freeCount} gratis spørsmål (~${freeMin} min) med emnerapport og svarforhåndsvisning. Uten konto, eksamens- eller læremodus. Exam Pass ${EXAM_PASS_PRICE_USD} $ gir full ${config.questionCount}-spørsmåls simulering, klarhetsscore og full forklaring.`,
-    sv: `Ja — på ${pageUrl}: ${freeCount} gratis frågor (~${freeMin} min) med ämnesrapport och svarsförhandsvisning. Inget konto, tentamen- eller inlärningsläge. Exam Pass ${EXAM_PASS_PRICE_USD} $ lägger till hela ${config.questionCount}-frågors simulering, beredskapspoäng och fullständiga förklaringar.`,
+    fr: `Oui — sur ${pageUrl} : ${freeCount} questions gratuites (environ ${freeMin} min) avec rapport par thème et aperçu des réponses. Sans compte, mode Examen ou Apprentissage. L'Exam Pass ${examPassPriceLabel(config)} ajoute le simulateur complet de ${config.questionCount} questions, le score de préparation et les explications complètes des erreurs.`,
+    es: `Sí — en ${pageUrl}: ${freeCount} preguntas gratis (unos ${freeMin} min) con informe por tema y vista previa de respuestas. Sin registro, modo Examen o Aprendizaje. Exam Pass ${examPassPriceLabel(config)} añade el simulacro completo de ${config.questionCount} preguntas, la puntuación de preparación y las explicaciones completas.`,
+    de: `Ja — unter ${pageUrl}: ${freeCount} Fragen kostenlos (ca. ${freeMin} Min.) mit Themenbericht und Antwortvorschau. Ohne Anmeldung, Prüfungs- oder Lernmodus. Exam Pass ${examPassPriceLabel(config)} schaltet die volle ${config.questionCount}-Fragen-Simulation, die Bereitschaftsbewertung und vollständige Erklärungen frei.`,
+    nl: `Ja — op ${pageUrl}: ${freeCount} gratis vragen (±${freeMin} min) met themarapport en antwoordvoorbeeld. Geen account, Examen- of Leermodus. Exam Pass ${examPassPriceLabel(config)} ontgrendelt de volledige simulatie van ${config.questionCount} vragen, gereedheidsscore en volledige uitleg.`,
+    it: `Sì — su ${pageUrl}: ${freeCount} domande gratis (~${freeMin} min) con rapporto per tema e anteprima risposte. Senza account, modalità Esame o Apprendimento. Exam Pass ${examPassPriceLabel(config)} aggiunge la simulazione completa da ${config.questionCount} domande, punteggio e spiegazioni complete.`,
+    pt: `Sim — em ${pageUrl}: ${freeCount} perguntas grátis (~${freeMin} min) com relatório por tema e pré-visualização de respostas. Sem registo, modo Exame ou Aprendizagem. Exam Pass ${examPassPriceLabel(config)} adiciona a simulação completa de ${config.questionCount} perguntas, pontuação e explicações completas.`,
+    cs: `Ano — na ${pageUrl}: ${freeCount} otázek zdarma (~${freeMin} min) s přehledem témat a náhledem odpovědí. Bez registrace, režim zkoušky nebo učení. Exam Pass ${examPassPriceLabel(config)} přidá plný simulátor ${config.questionCount} otázek, skóre připravenosti a úplná vysvětlení.`,
+    pl: `Tak — na ${pageUrl}: ${freeCount} pytań gratis (~${freeMin} min) z raportem tematów i podglądem odpowiedzi. Bez rejestracji, tryb egzaminu lub nauki. Exam Pass ${examPassPriceLabel(config)} dodaje pełną symulację ${config.questionCount} pytań, wynik gotowości i pełne wyjaśnienia.`,
+    da: `Ja — på ${pageUrl}: ${freeCount} gratis spørgsmål (~${freeMin} min) med emnerapport og svarforhåndsvisning. Uden konto, eksamens- eller læretilstand. Exam Pass ${examPassPriceLabel(config)} tilføjer den fulde ${config.questionCount}-spørgsmåls simulation, klarhedsscore og fulde forklaringer.`,
+    fi: `Kyllä — ${pageUrl}: ${freeCount} ilmaista kysymystä (~${freeMin} min) aiheraportilla ja vastausesikatselulla. Ei tiliä, tentti- tai opiskelutila. Exam Pass ${examPassPriceLabel(config)} lisää täyden ${config.questionCount} kysymyksen simulaation, valmiuspisteet ja täydet selitykset.`,
+    nb: `Ja — på ${pageUrl}: ${freeCount} gratis spørsmål (~${freeMin} min) med emnerapport og svarforhåndsvisning. Uten konto, eksamens- eller læremodus. Exam Pass ${examPassPriceLabel(config)} gir full ${config.questionCount}-spørsmåls simulering, klarhetsscore og full forklaring.`,
+    sv: `Ja — på ${pageUrl}: ${freeCount} gratis frågor (~${freeMin} min) med ämnesrapport och svarsförhandsvisning. Inget konto, tentamen- eller inlärningsläge. Exam Pass ${examPassPriceLabel(config)} lägger till hela ${config.questionCount}-frågors simulering, beredskapspoäng och fullständiga förklaringar.`,
   };
 
   return byLocale[locale] ?? `Yes — ${label} on ${pageUrl}.`;
@@ -70,18 +75,18 @@ function localizedFreePracticeYes(config: MockExamConfig, locale: MockRunnerUiLo
 function examPassWhatYouGetLocalized(config: MockExamConfig, locale: MockRunnerUiLocale): string {
   const product = civicLocalizedProductNameGenitive(config, locale);
   const byLocale: Partial<Record<MockRunnerUiLocale, string>> = {
-    fr: `Exam Pass pour cet examen : paiement unique ${EXAM_PASS_PRICE_USD} $ sur uniprep2go.study (paiement sécurisé, accès à vie pour ${product}). Simulateurs chronométrés illimités de ${config.questionCount} questions, mode cartes sur le site et deck Anki téléchargeable quand il est inclus. Chaque tentative inclut le rapport thématique complet et la revue des réponses — pas d'abonnement.`,
-    es: `Exam Pass para este examen: pago único ${EXAM_PASS_PRICE_USD} $ en uniprep2go.study (pago seguro, acceso de por vida para ${product}). Simulacros cronometrados ilimitados de ${config.questionCount} preguntas, modo tarjetas en el sitio y mazo Anki descargable cuando está incluido. Cada intento incluye informe temático completo y revisión de respuestas — sin suscripción.`,
-    de: `Exam Pass für diese Prüfung: einmalig ${EXAM_PASS_PRICE_USD} $ auf uniprep2go.study (sichere Kartenzahlung, lebenslang für ${product}). Unbegrenzte getaktete Simulationen mit ${config.questionCount} Fragen, Kartenmodus auf der Website und Anki-Deck zum Download, wenn enthalten. Jeder Durchlauf enthält vollständigen Themenbericht und Antwortauswertung — kein Abo.`,
-    nl: `Exam Pass voor dit examen: eenmalig ${EXAM_PASS_PRICE_USD} $ op uniprep2go.study (veilige betaling, levenslang voor ${product}). Onbeperkte getimede simulaties van ${config.questionCount} vragen, kaartenmodus op de site en Anki-deck wanneer inbegrepen. Elke poging bevat volledig themarapport en antwoordoverzicht — geen abonnement.`,
-    it: `Exam Pass per questo esame: pagamento unico ${EXAM_PASS_PRICE_USD} $ su uniprep2go.study (pagamento sicuro, a vita per ${product}). Simulazioni cronometrate illimitate da ${config.questionCount} domande, modalità carte sul sito e mazzo Anki scaricabile se incluso. Ogni tentativo include rapporto tematico completo e revisione risposte — nessun abbonamento.`,
-    pt: `Exam Pass para este exame: pagamento único ${EXAM_PASS_PRICE_USD} $ em uniprep2go.study (pagamento seguro, vitalício para ${product}). Simulações cronometradas ilimitadas de ${config.questionCount} perguntas, modo cartões no site e baralho Anki quando incluído. Cada tentativa inclui relatório temático completo e revisão de respostas — sem subscrição.`,
-    cs: `Exam Pass pro tuto zkoušku: jednorázově ${EXAM_PASS_PRICE_USD} $ na uniprep2go.study (bezpečná platba, navždy pro ${product}). Neomezené časované simulace ${config.questionCount} otázek, režim karet na webu a Anki balíček ke stažení, pokud je součástí. Každý pokus zahrnuje úplný tematický přehled a kontrolu odpovědí — bez předplatného.`,
-    pl: `Exam Pass na ten egzamin: jednorazowo ${EXAM_PASS_PRICE_USD} $ na uniprep2go.study (bezpieczna płatność, na zawsze dla ${product}). Nieograniczone symulacje na czas z ${config.questionCount} pytaniami, tryb fiszek na stronie i talia Anki do pobrania, gdy w zestawie. Każda próba zawiera pełny raport tematyczny i przegląd odpowiedzi — bez subskrypcji.`,
-    da: `Exam Pass til denne prøve: engangsbetaling ${EXAM_PASS_PRICE_USD} $ på uniprep2go.study (sikker betaling, livstid for ${product}). Ubegrænsede tidsafgrænsede simulationer med ${config.questionCount} spørgsmål, korttilstand på sitet og Anki-kort ved download når inkluderet. Hvert forsøg inkluderer fuld emnerapport og gennemgang — intet abonnement.`,
-    fi: `Exam Pass tälle kokeelle: kertamaksu ${EXAM_PASS_PRICE_USD} $ osoitteessa uniprep2go.study (turvallinen maksu, eliniäksi: ${product}). Rajattomat ajastetut ${config.questionCount} kysymyksen simulaatiot, korttitila sivustolla ja Anki-pakka ladattavana kun mukana. Jokainen yritys sisältää täyden aiheraportin ja vastausten läpikäynnin — ei tilausta.`,
-    nb: `Exam Pass for denne prøven: engangskjøp ${EXAM_PASS_PRICE_USD} $ på uniprep2go.study (sikker betaling, livstid for ${product}). Ubegrensede tidsbegrensede simuleringer med ${config.questionCount} spørsmål, kortmodus på nettstedet og Anki-kort når inkludert. Hvert forsøk inkluderer full emnerapport og gjennomgang — ikke abonnement.`,
-    sv: `Exam Pass för detta prov: engångsköp ${EXAM_PASS_PRICE_USD} $ på uniprep2go.study (säker betalning, livstid för ${product}). Obegränsade tidsatta simuleringar med ${config.questionCount} frågor, kortläge på webbplatsen och Anki-kortlek vid nedladdning när den ingår. Varje försök inkluderar full ämnesrapport och svarsgranskning — ingen prenumeration.`,
+    fr: `Exam Pass pour cet examen : paiement unique ${examPassPriceLabel(config)} sur uniprep2go.study (paiement sécurisé, accès à vie pour ${product}). Simulateurs chronométrés illimités de ${config.questionCount} questions, mode cartes sur le site et deck Anki téléchargeable quand il est inclus. Chaque tentative inclut le rapport thématique complet et la revue des réponses — pas d'abonnement.`,
+    es: `Exam Pass para este examen: pago único ${examPassPriceLabel(config)} en uniprep2go.study (pago seguro, acceso de por vida para ${product}). Simulacros cronometrados ilimitados de ${config.questionCount} preguntas, modo tarjetas en el sitio y mazo Anki descargable cuando está incluido. Cada intento incluye informe temático completo y revisión de respuestas — sin suscripción.`,
+    de: `Exam Pass für diese Prüfung: einmalig ${examPassPriceLabel(config)} auf uniprep2go.study (sichere Kartenzahlung, lebenslang für ${product}). Unbegrenzte getaktete Simulationen mit ${config.questionCount} Fragen, Kartenmodus auf der Website und Anki-Deck zum Download, wenn enthalten. Jeder Durchlauf enthält vollständigen Themenbericht und Antwortauswertung — kein Abo.`,
+    nl: `Exam Pass voor dit examen: eenmalig ${examPassPriceLabel(config)} op uniprep2go.study (veilige betaling, levenslang voor ${product}). Onbeperkte getimede simulaties van ${config.questionCount} vragen, kaartenmodus op de site en Anki-deck wanneer inbegrepen. Elke poging bevat volledig themarapport en antwoordoverzicht — geen abonnement.`,
+    it: `Exam Pass per questo esame: pagamento unico ${examPassPriceLabel(config)} su uniprep2go.study (pagamento sicuro, a vita per ${product}). Simulazioni cronometrate illimitate da ${config.questionCount} domande, modalità carte sul sito e mazzo Anki scaricabile se incluso. Ogni tentativo include rapporto tematico completo e revisione risposte — nessun abbonamento.`,
+    pt: `Exam Pass para este exame: pagamento único ${examPassPriceLabel(config)} em uniprep2go.study (pagamento seguro, vitalício para ${product}). Simulações cronometradas ilimitadas de ${config.questionCount} perguntas, modo cartões no site e baralho Anki quando incluído. Cada tentativa inclui relatório temático completo e revisão de respostas — sem subscrição.`,
+    cs: `Exam Pass pro tuto zkoušku: jednorázově ${examPassPriceLabel(config)} na uniprep2go.study (bezpečná platba, navždy pro ${product}). Neomezené časované simulace ${config.questionCount} otázek, režim karet na webu a Anki balíček ke stažení, pokud je součástí. Každý pokus zahrnuje úplný tematický přehled a kontrolu odpovědí — bez předplatného.`,
+    pl: `Exam Pass na ten egzamin: jednorazowo ${examPassPriceLabel(config)} na uniprep2go.study (bezpieczna płatność, na zawsze dla ${product}). Nieograniczone symulacje na czas z ${config.questionCount} pytaniami, tryb fiszek na stronie i talia Anki do pobrania, gdy w zestawie. Każda próba zawiera pełny raport tematyczny i przegląd odpowiedzi — bez subskrypcji.`,
+    da: `Exam Pass til denne prøve: engangsbetaling ${examPassPriceLabel(config)} på uniprep2go.study (sikker betaling, livstid for ${product}). Ubegrænsede tidsafgrænsede simulationer med ${config.questionCount} spørgsmål, korttilstand på sitet og Anki-kort ved download når inkluderet. Hvert forsøg inkluderer fuld emnerapport og gennemgang — intet abonnement.`,
+    fi: `Exam Pass tälle kokeelle: kertamaksu ${examPassPriceLabel(config)} osoitteessa uniprep2go.study (turvallinen maksu, eliniäksi: ${product}). Rajattomat ajastetut ${config.questionCount} kysymyksen simulaatiot, korttitila sivustolla ja Anki-pakka ladattavana kun mukana. Jokainen yritys sisältää täyden aiheraportin ja vastausten läpikäynnin — ei tilausta.`,
+    nb: `Exam Pass for denne prøven: engangskjøp ${examPassPriceLabel(config)} på uniprep2go.study (sikker betaling, livstid for ${product}). Ubegrensede tidsbegrensede simuleringer med ${config.questionCount} spørsmål, kortmodus på nettstedet og Anki-kort når inkludert. Hvert forsøk inkluderer full emnerapport og gjennomgang — ikke abonnement.`,
+    sv: `Exam Pass för detta prov: engångsköp ${examPassPriceLabel(config)} på uniprep2go.study (säker betalning, livstid för ${product}). Obegränsade tidsatta simuleringar med ${config.questionCount} frågor, kortläge på webbplatsen och Anki-kortlek vid nedladdning när den ingår. Varje försök inkluderar full ämnesrapport och svarsgranskning — ingen prenumeration.`,
   };
   return (
     byLocale[locale] ??
@@ -94,18 +99,18 @@ function freeCountSnippetLocalized(config: MockExamConfig, locale: MockRunnerUiL
   const freeCount = resolveFreeQuestionCount(config);
   const freeMin = freeDiagnosticMinutes(config);
   const byLocale: Partial<Record<MockRunnerUiLocale, string>> = {
-    fr: ` Les ${freeCount} premières questions sont gratuites (${freeMin} min, répétitions illimitées) ; le simulateur complet passe par l'Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
-    es: ` Las primeras ${freeCount} preguntas del banco son diagnóstico gratuito (${freeMin} min, repeticiones ilimitadas); la sesión completa requiere Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
-    de: ` Die ersten ${freeCount} Fragen der Bank sind kostenlose Diagnose (${freeMin} Min., unbegrenzte Wiederholungen); die volle Sitzung erfordert Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
-    nl: ` De eerste ${freeCount} vragen zijn gratis (${freeMin} min, onbeperkte herkansingen); de volledige simulatie vereist Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
-    it: ` Le prime ${freeCount} domande sono gratuite (${freeMin} min, ripetizioni illimitate); la simulazione completa richiede Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
-    pt: ` As primeiras ${freeCount} perguntas são grátis (${freeMin} min, repetições ilimitadas); a simulação completa requer Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
-    cs: ` Prvních ${freeCount} otázek z banky je bezplatná diagnostika (${freeMin} min, neomezená opakování); plná relace vyžaduje Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
-    pl: ` Pierwsze ${freeCount} pytań w banku to bezpłatna diagnoza (${freeMin} min, nieograniczone powtórki); pełna symulacja wymaga Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
-    da: ` De første ${freeCount} spørgsmål er gratis (${freeMin} min, ubegrænsede genforsøg); den fulde simulation kræver Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
-    fi: ` Ensimmäiset ${freeCount} kysymystä ovat ilmaisia (${freeMin} min, rajattomat uusinnat); täysi simulaatio vaatii Exam Passin ${EXAM_PASS_PRICE_USD} $.`,
-    nb: ` De første ${freeCount} spørsmålene er gratis (${freeMin} min, ubegrensede forsøk); full simulering krever Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
-    sv: ` De första ${freeCount} frågorna är gratis (${freeMin} min, obegränsade omtag); hela simuleringen kräver Exam Pass ${EXAM_PASS_PRICE_USD} $.`,
+    fr: ` Les ${freeCount} premières questions sont gratuites (${freeMin} min, répétitions illimitées) ; le simulateur complet passe par l'Exam Pass ${examPassPriceLabel(config)}.`,
+    es: ` Las primeras ${freeCount} preguntas del banco son diagnóstico gratuito (${freeMin} min, repeticiones ilimitadas); la sesión completa requiere Exam Pass ${examPassPriceLabel(config)}.`,
+    de: ` Die ersten ${freeCount} Fragen der Bank sind kostenlose Diagnose (${freeMin} Min., unbegrenzte Wiederholungen); die volle Sitzung erfordert Exam Pass ${examPassPriceLabel(config)}.`,
+    nl: ` De eerste ${freeCount} vragen zijn gratis (${freeMin} min, onbeperkte herkansingen); de volledige simulatie vereist Exam Pass ${examPassPriceLabel(config)}.`,
+    it: ` Le prime ${freeCount} domande sono gratuite (${freeMin} min, ripetizioni illimitate); la simulazione completa richiede Exam Pass ${examPassPriceLabel(config)}.`,
+    pt: ` As primeiras ${freeCount} perguntas são grátis (${freeMin} min, repetições ilimitadas); a simulação completa requer Exam Pass ${examPassPriceLabel(config)}.`,
+    cs: ` Prvních ${freeCount} otázek z banky je bezplatná diagnostika (${freeMin} min, neomezená opakování); plná relace vyžaduje Exam Pass ${examPassPriceLabel(config)}.`,
+    pl: ` Pierwsze ${freeCount} pytań w banku to bezpłatna diagnoza (${freeMin} min, nieograniczone powtórki); pełna symulacja wymaga Exam Pass ${examPassPriceLabel(config)}.`,
+    da: ` De første ${freeCount} spørgsmål er gratis (${freeMin} min, ubegrænsede genforsøg); den fulde simulation kræver Exam Pass ${examPassPriceLabel(config)}.`,
+    fi: ` Ensimmäiset ${freeCount} kysymystä ovat ilmaisia (${freeMin} min, rajattomat uusinnat); täysi simulaatio vaatii Exam Passin ${examPassPriceLabel(config)}.`,
+    nb: ` De første ${freeCount} spørsmålene er gratis (${freeMin} min, ubegrensede forsøk); full simulering krever Exam Pass ${examPassPriceLabel(config)}.`,
+    sv: ` De första ${freeCount} frågorna är gratis (${freeMin} min, obegränsade omtag); hela simuleringen kräver Exam Pass ${examPassPriceLabel(config)}.`,
   };
   return byLocale[locale] ?? freeDiagnosticFirstQuestionsFaqSnippet(config);
 }
@@ -327,29 +332,29 @@ export function buildCivicMockSearchFaqs(
       faqs.push({
         question:
           locale === "es"
-            ? `¿Qué obtengo por ${EXAM_PASS_PRICE_USD} $?`
+            ? `¿Qué obtengo por ${examPassPriceLabel(config)}?`
             : locale === "de"
-              ? `Was bekomme ich für ${EXAM_PASS_PRICE_USD} $?`
+              ? `Was bekomme ich für ${examPassPriceLabel(config)}?`
               : locale === "fr"
-                ? `Que comprend l'achat à ${EXAM_PASS_PRICE_USD} $ ?`
+                ? `Que comprend l'achat à ${examPassPriceLabel(config)} ?`
                 : locale === "nl"
-                  ? `Wat krijg ik voor ${EXAM_PASS_PRICE_USD} $?`
+                  ? `Wat krijg ik voor ${examPassPriceLabel(config)}?`
                   : locale === "it"
-                    ? `Cosa ottengo per ${EXAM_PASS_PRICE_USD} $?`
+                    ? `Cosa ottengo per ${examPassPriceLabel(config)}?`
                     : locale === "pt"
-                      ? `O que recebo por ${EXAM_PASS_PRICE_USD} $?`
+                      ? `O que recebo por ${examPassPriceLabel(config)}?`
                       : locale === "cs"
-                        ? `Co získám za ${EXAM_PASS_PRICE_USD} $?`
+                        ? `Co získám za ${examPassPriceLabel(config)}?`
                         : locale === "pl"
-                          ? `Co dostaję za ${EXAM_PASS_PRICE_USD} $?`
+                          ? `Co dostaję za ${examPassPriceLabel(config)}?`
                           : locale === "da"
-                            ? `Hvad får jeg for ${EXAM_PASS_PRICE_USD} $?`
+                            ? `Hvad får jeg for ${examPassPriceLabel(config)}?`
                             : locale === "fi"
-                              ? `Mitä saan ${EXAM_PASS_PRICE_USD} $:lla?`
+                              ? `Mitä saan ${examPassPriceLabel(config)}:lla?`
                               : locale === "nb"
-                                ? `Hva får jeg for ${EXAM_PASS_PRICE_USD} $?`
+                                ? `Hva får jeg for ${examPassPriceLabel(config)}?`
                                 : locale === "sv"
-                                  ? `Vad får jag för ${EXAM_PASS_PRICE_USD} $?`
+                                  ? `Vad får jag för ${examPassPriceLabel(config)}?`
                                   : `What do I get for $${EXAM_PASS_PRICE_USD}?`,
         answer: examPassWhatYouGetLocalized(config, locale),
       });
