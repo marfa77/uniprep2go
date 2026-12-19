@@ -1,0 +1,827 @@
+[
+  {
+    "id": "cdcp-readiness-check-preview-001",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "power-emf-distribution",
+    "difficulty": "hard",
+    "prompt": "Two independent feeds each have an 80 kW usable limit. They carry 36 kW and 32 kW. All racks shift their full load to the surviving feed if either fails. How much new IT load can the planner approve while preserving that protection?",
+    "options": [
+      {
+        "id": "a",
+        "text": "24 kW"
+      },
+      {
+        "id": "b",
+        "text": "12 kW"
+      },
+      {
+        "id": "c",
+        "text": "44 kW"
+      },
+      {
+        "id": "d",
+        "text": "92 kW"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "One feed must carry the entire room after a failure. The existing load is 36 + 32 = 68 kW, leaving 80 - 68 = 12 kW on the surviving feed.",
+    "sourceNote": "Dual-feed capacity planning",
+    "distractorExplanations": {
+      "a": "Doubling the 12 kW margin counts it on both feeds, but just one feed remains available after a failure.",
+      "c": "Subtracting 36 kW from 80 kW overlooks the 32 kW that would transfer to that feed.",
+      "d": "Adding both feed ratings gives the normal two-feed margin, not the margin with one feed lost."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-002",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "cooling-water-thermal",
+    "difficulty": "easy",
+    "prompt": "After several servers are removed, the inlets just above the empty rack spaces run hot. Nearby racks and supply air temperatures are unchanged. What should the team investigate first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A higher chilled water setpoint"
+      },
+      {
+        "id": "b",
+        "text": "Missing blanking panels in the rack"
+      },
+      {
+        "id": "c",
+        "text": "Reduced cooling tower capacity"
+      },
+      {
+        "id": "d",
+        "text": "A drop in supply airflow across the row"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Open rack spaces let hot exhaust flow back toward the front of the rack. The location and timing of the hot spot point to this short path back to the inlets.",
+    "sourceNote": "Rack airflow management",
+    "distractorExplanations": {
+      "a": "A plant temperature change would not readily explain a hot spot confined to the newly vacant spaces.",
+      "c": "A tower capacity limit would affect shared heat rejection, yet the supply air and adjacent racks remain stable.",
+      "d": "A row-wide air shortage would be more likely to affect several racks than just the inlets above the gaps."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-003",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "site-standards-building",
+    "difficulty": "medium",
+    "prompt": "A loaded cabinet is within the data hall's average floor load allowance. It will travel on four small casters across a raised floor. Which rating addresses the risk during transit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rolling load ratings along the route"
+      },
+      {
+        "id": "b",
+        "text": "Uniform load ratings for the destination row"
+      },
+      {
+        "id": "c",
+        "text": "Static point loads at the final bay"
+      },
+      {
+        "id": "d",
+        "text": "Spare capacity of the hall slab"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "A moving caster applies a concentrated load as it crosses panels and joints. The route must support that wheel load, even if the average load per square foot is low.",
+    "sourceNote": "Raised floor loading criteria",
+    "distractorExplanations": {
+      "b": "A distributed load rating averages weight over an area and does not establish wheel capacity in transit.",
+      "c": "The parked cabinet imposes a different load case from wheels moving across intervening panels.",
+      "d": "Overall slab capacity does not establish the local strength of the raised floor above it."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-004",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "fire-security-network",
+    "difficulty": "easy",
+    "prompt": "A high-airflow hall needs early warning of smoke from an incipient electrical fault. The design calls for air from several locations to reach one sensitive detection chamber. Which system fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Projected beam smoke detection"
+      },
+      {
+        "id": "b",
+        "text": "Aspirating smoke detection"
+      },
+      {
+        "id": "c",
+        "text": "Addressable spot smoke detection"
+      },
+      {
+        "id": "d",
+        "text": "Linear heat detection cable"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "An aspirating system draws air through a sampling pipe network to a detector. Sampling locations can be selected to account for how the hall's airflow carries smoke.",
+    "sourceNote": "Fire detection technologies",
+    "distractorExplanations": {
+      "a": "A beam detector senses obscuration along an optical path across the space, without transporting samples.",
+      "c": "Each spot detector senses smoke locally. Addressing identifies the reporting device, not a shared chamber.",
+      "d": "The cable responds to temperature along its length, not to small concentrations of airborne smoke."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-005",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "operations-management",
+    "difficulty": "medium",
+    "prompt": "An outage begins at 10:00. Service resumes at 10:35 with data current through 09:40. The recovery time objective is 45 minutes and the recovery point objective is 15 minutes. Which target did the team meet?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The recovery time target alone"
+      },
+      {
+        "id": "b",
+        "text": "The recovery point target"
+      },
+      {
+        "id": "c",
+        "text": "Both recovery time and recovery point targets"
+      },
+      {
+        "id": "d",
+        "text": "Neither target"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Service was down for 35 minutes, within the 45-minute limit. The recovered data was 20 minutes behind the outage, exceeding the permitted loss window by 5 minutes.",
+    "sourceNote": "Business continuity recovery objectives",
+    "distractorExplanations": {
+      "b": "The 20-minute data gap misses the point target, while the 35-minute outage meets the time target.",
+      "c": "Restoring service on time does not offset the extra 5 minutes of lost updates.",
+      "d": "The recovery clock starts at the outage, not at the timestamp of the last recovered data."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-006",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "cooling-water-thermal",
+    "difficulty": "medium",
+    "prompt": "Water enters an evaporative cooling tower at 34°C and leaves at 28°C. The entering air is 25°C dry-bulb and 20°C wet-bulb. What tower approach should the operator record?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6°C"
+      },
+      {
+        "id": "b",
+        "text": "3°C"
+      },
+      {
+        "id": "c",
+        "text": "8°C"
+      },
+      {
+        "id": "d",
+        "text": "14°C"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Tower approach compares leaving water with the entering air's wet-bulb temperature. Here the approach is 28 - 20 = 8°C. The water temperature drop is a different measure called range.",
+    "sourceNote": "Cooling tower performance terminology",
+    "distractorExplanations": {
+      "a": "The drop from 34°C to 28°C is the tower range, not its approach.",
+      "b": "Subtracting the dry-bulb temperature uses the wrong air reference for an evaporative tower.",
+      "d": "Subtracting wet-bulb temperature from the entering water temperature includes both range and approach."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-007",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "power-emf-distribution",
+    "difficulty": "hard",
+    "prompt": "A UPS is rated at 500 kVA and 450 kW. A proposed steady load is 420 kW at a true power factor of 0.80. Before adding any reserve, which rating would the load exceed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The apparent power rating"
+      },
+      {
+        "id": "b",
+        "text": "The real power rating"
+      },
+      {
+        "id": "c",
+        "text": "Both UPS output ratings"
+      },
+      {
+        "id": "d",
+        "text": "Neither UPS output rating"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Apparent power is real power divided by power factor: 420 / 0.80 = 525 kVA. That exceeds 500 kVA, even though 420 kW is below the 450 kW limit.",
+    "sourceNote": "UPS real and apparent power limits",
+    "distractorExplanations": {
+      "b": "The stated 420 kW already measures real power. Dividing it by power factor gives kVA, not a higher kW load.",
+      "c": "The apparent demand is too high, but the UPS still has 30 kW of real power margin.",
+      "d": "Comparing 420 directly with both limits ignores the extra apparent power drawn at a power factor below one."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-008",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "site-standards-building",
+    "difficulty": "medium",
+    "prompt": "A candidate site places its generators and data hall above the design flood level. Fuel on site covers 24 hours, but floodwater could isolate the site for 48 hours. Which site feature most directly threatens continued generator operation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A shared dock above flood level"
+      },
+      {
+        "id": "b",
+        "text": "A single low-lying fuel delivery route"
+      },
+      {
+        "id": "c",
+        "text": "An elevated on-site fuel tank"
+      },
+      {
+        "id": "d",
+        "text": "A remote supplier with a two-hour lead time"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Elevating equipment protects it from inundation but does not keep fuel deliveries moving. Access could be lost for a full day beyond the stored fuel supply.",
+    "sourceNote": "Site flood exposure and logistics",
+    "distractorExplanations": {
+      "a": "Dock sharing can complicate scheduling, but an elevated dock does not explain why tankers cannot reach the property.",
+      "c": "Tank elevation addresses flood exposure. The duration gap concerns replenishment after stored fuel runs out.",
+      "d": "A two-hour lead time fits within the fuel window if the route remains available. Physical isolation lasts much longer."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-009",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "operations-management",
+    "difficulty": "medium",
+    "prompt": "A maintenance window ends at 03:00. If the change fails, reverting takes 20 minutes and the required post-reversion checks take another 10. With no overlap, what is the latest time to start reverting?",
+    "options": [
+      {
+        "id": "a",
+        "text": "02:30"
+      },
+      {
+        "id": "b",
+        "text": "02:20"
+      },
+      {
+        "id": "c",
+        "text": "02:40"
+      },
+      {
+        "id": "d",
+        "text": "02:50"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The window must include the return to the prior state and confirmation that service is healthy. Working back 30 minutes from 03:00 gives a 02:30 cutoff.",
+    "sourceNote": "Change planning and rollback windows",
+    "distractorExplanations": {
+      "b": "This leaves 40 minutes, a useful extra buffer but earlier than the latest feasible start.",
+      "c": "That allows 20 minutes to revert but leaves the required checks outside the window.",
+      "d": "Ten minutes covers the checks but omits the time needed to restore the prior state."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-010",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "fire-security-network",
+    "difficulty": "medium",
+    "prompt": "A colocation provider buys fiber from two carriers. To assess whether one street excavation could interrupt both services, which records should the planner request?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Carrier availability commitments"
+      },
+      {
+        "id": "b",
+        "text": "As-built maps of both cable routes"
+      },
+      {
+        "id": "c",
+        "text": "Optical loss reports for each link"
+      },
+      {
+        "id": "d",
+        "text": "Patch schedules for both equipment rooms"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Separate carriers can lease space in the same duct or cross the same trench. Comparing the actual physical paths reveals where one excavation could damage both cables.",
+    "sourceNote": "Telecommunications pathway diversity",
+    "distractorExplanations": {
+      "a": "Availability commitments describe service targets, not the underground paths used to deliver them.",
+      "c": "Optical loss reports describe signal quality along a route but do not locate shared civil infrastructure.",
+      "d": "Patch schedules identify terminations inside the facility, not the paths beneath the street."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-011",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "site-standards-building",
+    "difficulty": "medium",
+    "prompt": "A design brief requires concurrent maintainability at the design load. Which finding conflicts with that requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Servicing a spare chiller leaves no extra unit"
+      },
+      {
+        "id": "b",
+        "text": "A common cooling header has no alternate path"
+      },
+      {
+        "id": "c",
+        "text": "Pump replacement requires a transfer"
+      },
+      {
+        "id": "d",
+        "text": "Inspecting one feed puts the full load on another"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Concurrent maintainability requires planned removal of a component or distribution element without interrupting the critical load. A shared header that stops cooling during service defeats that goal.",
+    "sourceNote": "Facility topology and maintainability",
+    "distractorExplanations": {
+      "a": "Losing the spare during planned work can still leave enough capacity to serve the design load.",
+      "c": "A planned transfer is compatible with maintainability if the alternate path sustains service.",
+      "d": "A second feed sized for the full load can support maintenance without interrupting IT."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-012",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "cooling-water-thermal",
+    "difficulty": "easy",
+    "prompt": "After a humid spell, the room air is 24°C with a dew point of 16°C. An exposed pipe surface is 14°C. What does this tell the facilities team?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Moisture can condense on the pipe"
+      },
+      {
+        "id": "b",
+        "text": "The pipe has a 2°C margin against condensation"
+      },
+      {
+        "id": "c",
+        "text": "The pipe stays dry until room air reaches 16°C"
+      },
+      {
+        "id": "d",
+        "text": "The air next to the pipe drops in relative humidity"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Air next to the pipe can cool below its dew point. Water can then collect on the surface even though the room air is well above 16°C.",
+    "sourceNote": "Dew point and surface condensation",
+    "distractorExplanations": {
+      "b": "The margin is in the wrong direction. The surface is 2°C below the dew point, not above it.",
+      "c": "Local cooling at the surface can produce condensation without the entire room cooling to its dew point.",
+      "d": "Cooling air at unchanged moisture content raises relative humidity toward saturation."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-013",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "operations-management",
+    "difficulty": "medium",
+    "prompt": "A dedicated data center meters 900 MWh at the site boundary for one month. IT equipment uses 600 MWh and cooling uses 180 MWh within that total. What is the monthly power usage effectiveness (PUE)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1.80"
+      },
+      {
+        "id": "b",
+        "text": "1.20"
+      },
+      {
+        "id": "c",
+        "text": "1.30"
+      },
+      {
+        "id": "d",
+        "text": "1.50"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "PUE divides total facility energy by IT equipment energy over the same period. The site meter already includes cooling, so the ratio is 900 / 600 = 1.50.",
+    "sourceNote": "ISO/IEC 30134-2: Power usage effectiveness",
+    "distractorExplanations": {
+      "a": "Adding cooling to the site meter counts those 180 MWh a second time.",
+      "b": "Subtracting cooling from the site total removes energy that belongs in the numerator.",
+      "c": "Adding cooling to IT energy misses the other 120 MWh of facility overhead."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-014",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "fire-security-network",
+    "difficulty": "medium",
+    "prompt": "A design review covers a single-interlock preaction sprinkler system with closed sprinkler heads. The fire detection release condition is met, but no head has opened. What state does the design call for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The piping stays dry until a sprinkler opens"
+      },
+      {
+        "id": "b",
+        "text": "Water enters the piping but does not spray"
+      },
+      {
+        "id": "c",
+        "text": "Water sprays from each head in the affected zone"
+      },
+      {
+        "id": "d",
+        "text": "Water sprays from the head nearest the detector"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The release signal admits water into the sprinkler piping. Each closed head still needs its own heat-responsive element to operate before water discharges there.",
+    "sourceNote": "Preaction sprinkler system design",
+    "distractorExplanations": {
+      "a": "Requiring both detection and sprinkler operation before admitting water describes double interlock.",
+      "c": "Simultaneous discharge through open outlets is characteristic of a deluge system, not closed sprinklers.",
+      "d": "The detector does not select a sprinkler to open. Each head responds to heat at its own location."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-015",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "power-emf-distribution",
+    "difficulty": "medium",
+    "prompt": "A proposed equipment room borders a transformer vault. A device vendor specifies a maximum 60 Hz magnetic flux density. Which evidence best supports a siting decision?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A radio-frequency spectrum survey throughout the room"
+      },
+      {
+        "id": "b",
+        "text": "A power quality report at the equipment room supply panel"
+      },
+      {
+        "id": "c",
+        "text": "A field survey at the device location under peak load"
+      },
+      {
+        "id": "d",
+        "text": "A transformer nameplate and its annual energy consumption"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Power-frequency magnetic fields depend on current, conductor geometry and distance. A representative high-load survey at the proposed location can be compared with the vendor's limit.",
+    "sourceNote": "Power-frequency magnetic fields and equipment siting",
+    "distractorExplanations": {
+      "a": "A radio-frequency survey concerns a different frequency range from the specified 60 Hz field.",
+      "b": "Voltage disturbances and harmonics at a panel do not establish magnetic flux density at the device.",
+      "d": "Rated capacity and annual energy do not capture local field strength at the proposed position."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-016",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "fire-security-network",
+    "difficulty": "medium",
+    "prompt": "A retrofit adds solid roofs to cold aisles beneath existing ceiling smoke detectors. What should the fire protection designer reassess before approving the layout?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Alarm panel battery runtime"
+      },
+      {
+        "id": "b",
+        "text": "Spare addresses on the alarm panel"
+      },
+      {
+        "id": "c",
+        "text": "Smoke travel to the detection points"
+      },
+      {
+        "id": "d",
+        "text": "The reporting delay from the panel to dispatch"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Containment changes air movement and can keep smoke from reaching the original sampling locations promptly. Detector coverage must be reviewed against the revised airflow paths.",
+    "sourceNote": "Fire detection in contained aisles",
+    "distractorExplanations": {
+      "a": "Backup duration addresses loss of power, not the physical barrier introduced below the detectors.",
+      "b": "Panel capacity matters if devices are added, but it cannot establish whether the current detectors will receive smoke.",
+      "d": "Reporting time starts after detection. An aisle roof can delay smoke arrival before any signal exists."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-017",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "cooling-water-thermal",
+    "difficulty": "medium",
+    "prompt": "A plant needs three identical chillers to meet the design load and has four installed. One is out for maintenance. How should the shift lead describe the available capacity at design load?",
+    "options": [
+      {
+        "id": "a",
+        "text": "N+1, with a spare still available"
+      },
+      {
+        "id": "b",
+        "text": "N, with no spare chiller"
+      },
+      {
+        "id": "c",
+        "text": "N-1, with a one-chiller shortfall"
+      },
+      {
+        "id": "d",
+        "text": "2N, with two full sets available"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "N is the number of units required for the stated load. Four installed minus one unavailable leaves three, so the plant can carry the design load but cannot lose another chiller and still meet it.",
+    "sourceNote": "Cooling redundancy during maintenance",
+    "distractorExplanations": {
+      "a": "The installed spare is already covering the unavailable unit. It cannot cover a second loss.",
+      "c": "This subtracts the outage from the three required units instead of the four installed.",
+      "d": "Two full sets would require six available chillers at this design load, not three."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-018",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "site-standards-building",
+    "difficulty": "medium",
+    "prompt": "A new hall's power and cooling equipment passed individual factory tests. The owner wants proof that the installed systems sustain the design load together during a utility outage. Which handover record best addresses that concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A generator factory report at its full rated output"
+      },
+      {
+        "id": "b",
+        "text": "A coordinated set of final electrical and mechanical drawings"
+      },
+      {
+        "id": "c",
+        "text": "An integrated systems test report for that scenario"
+      },
+      {
+        "id": "d",
+        "text": "A design review of the sequence of operations"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Factory tests establish individual equipment performance. A site-level integrated test documents whether the installed controls, power sources and cooling systems work together under the specified conditions.",
+    "sourceNote": "Data center commissioning and acceptance",
+    "distractorExplanations": {
+      "a": "Generator output alone does not establish cooling continuity or the behavior of the installed controls.",
+      "b": "Drawings show the installed connections and intended dependencies but do not demonstrate performance under load.",
+      "d": "Reviewing the intended sequence does not confirm that installed systems actually followed it."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-019",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "power-emf-distribution",
+    "difficulty": "medium",
+    "prompt": "A UPS battery was sized for 15 minutes when new. The IT load has since increased and the battery is near its planned replacement date. Which estimate is most useful for continuity planning?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vendor runtime for a new battery at the present IT load"
+      },
+      {
+        "id": "b",
+        "text": "Original acceptance runtime scaled by the change in load"
+      },
+      {
+        "id": "c",
+        "text": "Runtime at today's load using current battery condition"
+      },
+      {
+        "id": "d",
+        "text": "Runtime from the last capacity review at the original load"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Usable battery capacity changes with age and discharge rate. A runtime estimate needs the present load, suitable discharge data and recent evidence of battery condition.",
+    "sourceNote": "UPS battery autonomy planning",
+    "distractorExplanations": {
+      "a": "The load is relevant, but a new battery curve can overstate the energy available from the aging battery.",
+      "b": "Simple inverse scaling overlooks battery aging and the effect of discharge rate on usable capacity.",
+      "d": "Current battery condition is useful, but the original load understates today's demand."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-020",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "operations-management",
+    "difficulty": "easy",
+    "prompt": "A shift ends with one cooling unit unavailable and a repair pending. Which handover entry best supports a timely decision if conditions worsen overnight?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Repair ticket number, parts list and expected arrival"
+      },
+      {
+        "id": "b",
+        "text": "Remaining capacity, escalation trigger and owner"
+      },
+      {
+        "id": "c",
+        "text": "Last service date, warranty status and supplier contact"
+      },
+      {
+        "id": "d",
+        "text": "Alarm history, incident start time and initial diagnosis"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The incoming shift needs to know the operating margin, what change requires escalation and who is responsible. That information turns an open repair into a clear monitoring assignment.",
+    "sourceNote": "Shift handover and degraded operations",
+    "distractorExplanations": {
+      "a": "These details help track the repair but do not tell the shift when the remaining capacity is at risk.",
+      "c": "Equipment history supports service coordination but does not define when to escalate a deteriorating condition.",
+      "d": "The event history explains what happened but leaves the next action and its ownership unclear."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-021",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "fire-security-network",
+    "difficulty": "easy",
+    "prompt": "A contractor needs to inspect a cooling unit in a restricted hall. Site policy requires an authorized sponsor and continuous escort. Which record best demonstrates that both conditions were met?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A work order and a badge receipt"
+      },
+      {
+        "id": "b",
+        "text": "Sponsor approval and a full escort log"
+      },
+      {
+        "id": "c",
+        "text": "Sponsor approval and the visitor's entry and exit times"
+      },
+      {
+        "id": "d",
+        "text": "An escort log and training records"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Sponsor approval records permission for the visit. An escort log covering entry through exit documents who accompanied the contractor throughout the visit.",
+    "sourceNote": "Physical access and contractor supervision",
+    "distractorExplanations": {
+      "a": "A work order defines the task and a badge receipt records issue, but neither documents continuous accompaniment.",
+      "c": "The visit duration is known, but those times do not show who accompanied the visitor inside.",
+      "d": "The log supports supervision, but training does not establish that an authorized sponsor approved the visit."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-022",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "site-standards-building",
+    "difficulty": "medium",
+    "prompt": "A floor plan shows 30 vacant rack positions. Six must remain clear for equipment service and four different positions are reserved for a future phase. The remaining power and cooling can support 24 more racks. How many racks can this phase accommodate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "18 racks"
+      },
+      {
+        "id": "b",
+        "text": "20 racks"
+      },
+      {
+        "id": "c",
+        "text": "24 racks"
+      },
+      {
+        "id": "d",
+        "text": "26 racks"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Usable space is 30 - 6 - 4 = 20 positions. Power and cooling support 24, so physical space limits this phase to 20 racks.",
+    "sourceNote": "Data hall space and expansion planning",
+    "distractorExplanations": {
+      "a": "Subtracting six service positions from the 24-rack utility limit mixes independent space and infrastructure constraints.",
+      "c": "The utility allowance exceeds the usable floor space once both exclusions are applied.",
+      "d": "Removing future reservations alone counts the six service positions as usable rack space."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-023",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "power-emf-distribution",
+    "difficulty": "hard",
+    "prompt": "A fault on one outgoing circuit could interrupt healthy circuits on the same switchboard. Which study checks whether the branch protective device clears the fault before the upstream device operates?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A harmonic distortion study"
+      },
+      {
+        "id": "b",
+        "text": "A prospective short-circuit current study"
+      },
+      {
+        "id": "c",
+        "text": "A steady-state load flow study"
+      },
+      {
+        "id": "d",
+        "text": "A selective coordination study"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Selective coordination compares protective device behavior over the relevant fault current range. The aim is to isolate the affected circuit while maintaining service to healthy circuits.",
+    "sourceNote": "Electrical distribution protection concepts",
+    "distractorExplanations": {
+      "a": "Harmonic analysis evaluates waveform distortion rather than which protective device clears a fault first.",
+      "b": "Fault current estimates are inputs to coordination, but they do not establish the order of device operation.",
+      "c": "Load flow predicts currents and voltages under modeled operating conditions, not protective device response times."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-024",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "cooling-water-thermal",
+    "difficulty": "hard",
+    "prompt": "A waterside economizer must deliver 16°C chilled water without compressor cooling. At design load the tower approach is 4°C and the heat exchanger adds a 2°C approach. Ignoring other heat gains, what is the highest outdoor wet-bulb temperature that works?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12°C"
+      },
+      {
+        "id": "b",
+        "text": "10°C"
+      },
+      {
+        "id": "c",
+        "text": "14°C"
+      },
+      {
+        "id": "d",
+        "text": "16°C"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Tower water leaves 4°C above wet-bulb, and chilled water leaves the exchanger another 2°C warmer. The maximum wet-bulb is 16 - 4 - 2 = 10°C.",
+    "sourceNote": "Tower-based waterside economization",
+    "distractorExplanations": {
+      "a": "This allows for the tower approach but leaves no temperature difference for the heat exchanger.",
+      "c": "This accounts for the exchanger but assumes the tower can deliver water at the outdoor wet-bulb temperature.",
+      "d": "Matching wet-bulb to the supply target leaves no allowance for either approach."
+    }
+  },
+  {
+    "id": "cdcp-readiness-check-preview-025",
+    "examSlug": "cdcp-readiness-check",
+    "topicId": "operations-management",
+    "difficulty": "hard",
+    "prompt": "A service has a 99.95% availability target for a 30-day month. All downtime counts. After two separate outages of 8 and 6 minutes, how much downtime remains before the target is missed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "21.6 minutes"
+      },
+      {
+        "id": "b",
+        "text": "13.6 minutes"
+      },
+      {
+        "id": "c",
+        "text": "15.6 minutes"
+      },
+      {
+        "id": "d",
+        "text": "7.6 minutes"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The month has 30 × 24 × 60 = 43,200 minutes. The allowed downtime is 43,200 × 0.0005 = 21.6 minutes. Subtracting 8 + 6 = 14 minutes leaves 7.6 minutes.",
+    "sourceNote": "Service availability measurement",
+    "distractorExplanations": {
+      "a": "That is the entire monthly allowance before deducting either outage.",
+      "b": "Subtracting the longer outage alone ignores the separate six-minute interruption.",
+      "c": "This deducts the six-minute outage but leaves the earlier eight minutes uncounted."
+    }
+  }
+]

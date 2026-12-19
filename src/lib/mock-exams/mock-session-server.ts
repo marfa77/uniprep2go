@@ -7,7 +7,8 @@ import {
   hasServeableMockBank,
   requiredSessionQuestionCount,
 } from "./serveable-mock-questions";
-import { freePreviewAttemptSeed } from "./free-preview";
+import { freePreviewAttemptSeed, hasCuratedPreview } from "./free-preview";
+import { getCuratedPreview } from "./curated-previews.server";
 import {
   buildMockReport,
   selectBalancedFreePreviewQuestions,
@@ -41,19 +42,37 @@ export function buildSessionQuestionSet(
   attemptSeed: string,
   free: boolean,
 ): MockQuestion[] {
-  const bank = filterServeableMockQuestions(questions);
   const target = requiredSessionQuestionCount(config, free);
 
   if (free) {
-    const preview = selectBalancedFreePreviewQuestions(bank, config, target);
+    const { slug } = config;
+    const curated = hasCuratedPreview(slug) && attemptSeed === freePreviewAttemptSeed(slug);
+    const legacyFreeSeed = `uniprep-free-first25:${slug}`;
+    const legacyResume = hasCuratedPreview(slug) && attemptSeed === legacyFreeSeed;
+
+    if (curated) {
+      const preview = filterServeableMockQuestions(getCuratedPreview(slug)).slice(0, target);
+      if (preview.length < target) {
+        console.warn(
+          `[mock-session] ${config.slug} free: serving ${preview.length}/${target} questions (serveability-filtered bank)`,
+        );
+      }
+      return shuffleSessionOptionsOnly(preview, freePreviewAttemptSeed(slug, true));
+    }
+
+    const bank = filterServeableMockQuestions(questions);
+    const preview = legacyResume
+      ? bank.slice(0, target)
+      : selectBalancedFreePreviewQuestions(bank, config, target);
     if (preview.length < target) {
       console.warn(
         `[mock-session] ${config.slug} free: serving ${preview.length}/${target} questions (serveability-filtered bank)`,
       );
     }
-    return shuffleSessionOptionsOnly(preview, freePreviewAttemptSeed(config.slug));
+    return shuffleSessionOptionsOnly(preview, freePreviewAttemptSeed(slug, false));
   }
 
+  const bank = filterServeableMockQuestions(questions);
   const cfg = sessionConfig(config, false);
   const cappedConfig: MockExamConfig =
     bank.length < cfg.questionCount

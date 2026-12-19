@@ -3,6 +3,7 @@
  * bank size vs floor, length-padding smell and the last dated row in the bank audit ledger.
  *
  *   npm run sku:status
+ *   npm run sku:status -- --ledger-only   # preview-only work; retain existing bank gates
  *
  * Writes docs/mock-bank-qa/sku-status.md + sku-status.json. Re-run after any SKU work
  * (after adding the ledger row), so dates and statuses stay current.
@@ -42,18 +43,27 @@ type Audit = { slug: string; n: number; gates: Gate[] } | { slug: string; error:
 const liveDecks = new Set(availableDecks.map((d) => d.slug));
 const mocks = mockExamConfigs.filter((c) => c.status === "live");
 
-const dir = mkdtempSync(path.join(tmpdir(), "sku-status-"));
-const auditFile = path.join(dir, "audit.json");
-const fd = openSync(auditFile, "w");
-spawnSync(
-  "node",
-  ["scripts/audit-bank-quality.mjs", ...mocks.flatMap((m) => ["--slug", m.slug]), "--json"],
-  { cwd: ROOT, stdio: ["ignore", fd, "inherit"] },
-);
-closeSync(fd);
-const audits = new Map<string, Audit>(
-  (JSON.parse(readFileSync(auditFile, "utf8")) as Audit[]).map((a) => [a.slug, a]),
-);
+const ledgerOnly = process.argv.includes("--ledger-only");
+const previous = new Map<string, Row>();
+const audits = new Map<string, Audit>();
+if (ledgerOnly) {
+  const snapshot = JSON.parse(readFileSync(OUT_JSON, "utf8")) as { rows: Row[] };
+  for (const row of snapshot.rows) previous.set(row.slug, row);
+  if (previous.size !== mocks.length || mocks.some(m => !previous.has(m.slug))) {
+    throw new Error("Live catalog changed; a full sku:status run is required.");
+  }
+} else {
+  const dir = mkdtempSync(path.join(tmpdir(), "sku-status-"));
+  const auditFile = path.join(dir, "audit.json");
+  const fd = openSync(auditFile, "w");
+  spawnSync(
+    "node",
+    ["scripts/audit-bank-quality.mjs", ...mocks.flatMap((m) => ["--slug", m.slug]), "--json"],
+    { cwd: ROOT, stdio: ["ignore", fd, "inherit"] },
+  );
+  closeSync(fd);
+  for (const audit of JSON.parse(readFileSync(auditFile, "utf8")) as Audit[]) audits.set(audit.slug, audit);
+}
 
 const ledgerRows = readFileSync(LEDGER, "utf8")
   .split("\n")
@@ -76,6 +86,10 @@ type Row = {
 };
 
 const rows: Row[] = mocks.map((m) => {
+  if (ledgerOnly) {
+    const row = previous.get(m.slug)!;
+    return { ...row, lastWork: lastLedger(row.slug, row.deck) };
+  }
   const bank = getQuestionBank(m.slug) ?? [];
   const issues: string[] = [];
   const audit = audits.get(m.slug);

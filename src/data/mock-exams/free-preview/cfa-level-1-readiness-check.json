@@ -1,0 +1,702 @@
+[
+  {
+    "id": "cfa-level-1-readiness-check-preview-001",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "ethics",
+    "difficulty": "medium",
+    "prompt": "Nora Kim, CFA, has 1,000 IPO shares to allocate. Eligible clients ordered 2,500 shares, including 500 for her brother's fee-paying account. Kim has no financial interest in it. Under her firm's pro rata policy, how should she treat his order?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Allocate zero shares to avoid a family conflict"
+      },
+      {
+        "id": "b",
+        "text": "Allocate 200 shares at the common fill rate"
+      },
+      {
+        "id": "c",
+        "text": "Fill all 500 shares because he pays a standard fee"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "A fee-paying relative who is a regular client should receive the same treatment as other clients when the manager has no beneficial interest. The firm can fill 1,000 / 2,500 = 40% of each order, so his allocation is 40% × 500 = 200 shares.",
+    "sourceNote": "CFA Institute Standard III(B): Fair Dealing",
+    "distractorExplanations": {
+      "a": "Putting a regular client last because of a family tie would deny him his share of the scarce allocation.",
+      "c": "Paying the standard fee qualifies him for equal treatment, not priority over other eligible clients."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-002",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "quant",
+    "difficulty": "easy",
+    "prompt": "A fund gains 25% in year one and loses 20% in year two, with distributions reinvested. What is its compound annual return over the two years?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2.5%"
+      },
+      {
+        "id": "b",
+        "text": "0.0%"
+      },
+      {
+        "id": "c",
+        "text": "5.0%"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Each $100 grows to $125 and then falls to $100. The annual growth factor is the square root of 1.25 × 0.80, or 1, so the annual return is zero.",
+    "sourceNote": "Quantitative Methods: Multiperiod returns",
+    "distractorExplanations": {
+      "a": "The arithmetic mean of 25% and −20% ignores the larger balance on which the loss occurs.",
+      "c": "Adding the two returns treats both changes as percentages of the starting balance and does not annualize them."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-003",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "fra",
+    "difficulty": "medium",
+    "prompt": "A manufacturer wrongly records an $80,000 cash payment for routine maintenance as an equipment purchase. It reports the payment in investing activities. Ignoring taxes, how does this affect reported operating cash flow and total net cash flow, respectively?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Understated; unchanged"
+      },
+      {
+        "id": "b",
+        "text": "Overstated; unchanged"
+      },
+      {
+        "id": "c",
+        "text": "Overstated; overstated"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Routine maintenance is an operating outflow. Moving it to investing raises reported operating cash flow by $80,000 and lowers investing cash flow by the same amount. Total cash paid does not change.",
+    "sourceNote": "Financial Statement Analysis: Cash flow classification",
+    "distractorExplanations": {
+      "a": "Operating cash flow would be understated if an equipment purchase were misclassified as maintenance, the reverse of this error.",
+      "c": "The payment is still reported in investing activities. It has not been omitted from the cash flow statement."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-004",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "fixed-income",
+    "difficulty": "medium",
+    "prompt": "An option-free bond trades at $102 per $100 of par and has a modified duration of 6 years. If its yield rises by 50 basis points, what is the estimated new price per $100 of par, ignoring convexity?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$98.94"
+      },
+      {
+        "id": "b",
+        "text": "$99.00"
+      },
+      {
+        "id": "c",
+        "text": "$105.06"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "A 50 basis point increase is 0.005 in decimal terms. Modified duration gives a price change of −6 × 0.005 = −3%. Applying that change to the market price gives $102 × 0.97 = $98.94.",
+    "sourceNote": "Fixed Income: Interest rate risk",
+    "distractorExplanations": {
+      "b": "Subtracting $3 applies the 3% decline to $100 of par instead of the $102 market price.",
+      "c": "A 3% price gain would follow a yield decrease. The yield here rises, so the bond price falls."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-005",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "economics",
+    "difficulty": "easy",
+    "prompt": "An importer can exchange one euro for 1.25 US dollars and one US dollar for 144 Japanese yen. With no fees or bid–ask spread, how many yen can it buy with one euro?",
+    "options": [
+      {
+        "id": "a",
+        "text": "115.20"
+      },
+      {
+        "id": "b",
+        "text": "180.00"
+      },
+      {
+        "id": "c",
+        "text": "144.00"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Convert the euro into dollars, then exchange those dollars for yen. Multiplying 1.25 dollars per euro by 144 yen per dollar cancels the dollar units and gives 180 yen per euro.",
+    "sourceNote": "Economics: Foreign exchange cross rates",
+    "distractorExplanations": {
+      "a": "Dividing 144 by 1.25 treats the first quote as euros per dollar. It is dollars per euro.",
+      "c": "This is the yen value of one dollar. The euro buys 1.25 dollars, so it must buy more than 144 yen."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-006",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "equity",
+    "difficulty": "medium",
+    "prompt": "A utility just paid an annual dividend of $4.50 per share. Dividends are expected to grow 5% annually forever. At a 10% required annual return, what is the stock's value today under the Gordon growth model?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$94.50"
+      },
+      {
+        "id": "b",
+        "text": "$47.25"
+      },
+      {
+        "id": "c",
+        "text": "$90.00"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The first dividend the buyer will receive is $4.50 × 1.05 = $4.725 in one year. Divide that unrounded amount by the return less growth: $4.725 / (0.10 − 0.05) = $94.50.",
+    "sourceNote": "Equity: Dividend discount valuation",
+    "distractorExplanations": {
+      "b": "Dividing $4.725 by 10% values a level perpetuity, leaving out growth after the first forecast dividend.",
+      "c": "Using the $4.50 dividend just paid in $4.50 / (0.10 − 0.05) skips next year's growth and gives $90.00."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-007",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "derivatives",
+    "difficulty": "easy",
+    "prompt": "An investor pays $3 per share for a European put with a $55 strike. The stock closes at $43 at expiration. Ignoring fees and financing, what is the buyer's net profit per share?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$9"
+      },
+      {
+        "id": "b",
+        "text": "$12"
+      },
+      {
+        "id": "c",
+        "text": "$15"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The right to sell at $55 when the stock is worth $43 pays $12 per share. The buyer paid $3 for that right, leaving $12 − $3 = $9 of profit per share.",
+    "sourceNote": "Derivatives: Option payoffs and profits",
+    "distractorExplanations": {
+      "b": "The strike less the stock price is the exercise payoff before deducting the premium.",
+      "c": "Adding the premium treats it as money received. The put buyer paid it to the seller."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-008",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "alternatives",
+    "difficulty": "medium",
+    "prompt": "A pension plan compares two portfolios of similar office buildings. One uses quarterly appraisals that adjust gradually to recent sales. The other uses current transaction prices. How will the appraisal process most likely affect the first portfolio's reported returns?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lower serial correlation"
+      },
+      {
+        "id": "b",
+        "text": "Lower measured volatility"
+      },
+      {
+        "id": "c",
+        "text": "Faster recognition of market reversals"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Gradual appraisal updates spread a market price shock across several quarters. This smoothing can make reported returns look less volatile even when the underlying property risk is similar.",
+    "sourceNote": "Alternative Investments: Real estate performance measurement",
+    "distractorExplanations": {
+      "a": "Carrying part of a price change into subsequent quarters tends to increase positive correlation between successive returns.",
+      "c": "Appraisals that partly reflect earlier sales tend to lag turning points in current transaction prices."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-009",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "corp-finance",
+    "difficulty": "medium",
+    "prompt": "A company can sell an idle lot today for $2 million after tax or use it for a new plant. It bought the lot for $1.2 million and spent $50,000 last month on a nonrefundable feasibility study. What initial cost should the project analysis include for the lot and study combined?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$1.25 million"
+      },
+      {
+        "id": "b",
+        "text": "$2 million"
+      },
+      {
+        "id": "c",
+        "text": "$2.05 million"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Using the land gives up $2 million in after-tax proceeds available today. That forgone sale is an opportunity cost. Neither the original purchase nor the completed study changes with today's decision.",
+    "sourceNote": "Corporate Finance: Incremental project cash flows",
+    "distractorExplanations": {
+      "a": "Adding the historical purchase price and study cost counts past outlays instead of the cash the firm could receive today.",
+      "c": "The sale proceeds are forgone, but the study is already paid for and cannot be recovered by rejecting the plant."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-010",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "portfolio",
+    "difficulty": "hard",
+    "prompt": "A portfolio holds 60% in a stock fund and 40% in a bond fund. Their annual return standard deviations are 10% and 15%, respectively, and their returns have zero correlation. What is the portfolio's annual standard deviation, rounded to two decimal places?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12.00%"
+      },
+      {
+        "id": "b",
+        "text": "0.00%"
+      },
+      {
+        "id": "c",
+        "text": "8.49%"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Each weighted standard deviation is 6%: 0.60 × 10% and 0.40 × 15%. With zero covariance, the variance is 0.06² + 0.06² = 0.0072. Its square root is about 8.49%.",
+    "sourceNote": "Portfolio Construction: Two-asset risk",
+    "distractorExplanations": {
+      "a": "Adding the two weighted standard deviations assumes perfect positive correlation, so it misses the diversification benefit.",
+      "b": "Equal weighted risks cancel completely at a correlation of −1, not at zero correlation."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-011",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "ethics",
+    "difficulty": "medium",
+    "prompt": "An analyst combines public shipment data with nonpublic but individually immaterial observations from independent retailers. She forecasts a large earnings shortfall. Under Standard II(A), when is the earliest she may publish a sell recommendation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As soon as her analysis is complete"
+      },
+      {
+        "id": "b",
+        "text": "After the company releases its earnings"
+      },
+      {
+        "id": "c",
+        "text": "After the retailers make their observations public"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Under the mosaic theory, an analyst may reach a material conclusion from public information and nonmaterial nonpublic inputs. She may act on her own analysis and should retain records supporting it.",
+    "sourceNote": "CFA Institute Standard II(A): Material Nonpublic Information",
+    "distractorExplanations": {
+      "b": "A material research conclusion is not itself a tip from the issuer. The standard imposes no earnings-release waiting period here.",
+      "c": "Nonpublic observations that are not material may be used in research without first being broadly disseminated."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-012",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "fra",
+    "difficulty": "medium",
+    "prompt": "An IFRS retailer bought inventory for $96 per unit and wrote it down to $82 last year. The goods remain unsold, and their net realizable value has recovered to $105 per unit. At what amount per unit should the retailer now carry them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$82"
+      },
+      {
+        "id": "b",
+        "text": "$96"
+      },
+      {
+        "id": "c",
+        "text": "$105"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "IAS 2 requires reversing the write-down when net realizable value recovers, up to the original cost. The retailer reverses $14 per unit, bringing the carrying amount back to $96.",
+    "sourceNote": "IAS 2: Inventories",
+    "distractorExplanations": {
+      "a": "Leaving the write-down in place ignores the recovery that triggers a reversal under IFRS.",
+      "c": "Net realizable value now exceeds cost. The reversal cannot create an inventory gain above the original $96 cost."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-013",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "quant",
+    "difficulty": "hard",
+    "prompt": "In a loan pool, 5% of borrowers default within a year. A screening rule flags 80% of borrowers who default and 20% of those who do not. Given that a borrower is flagged, what is the probability of default within a year, to one decimal place?",
+    "options": [
+      {
+        "id": "a",
+        "text": "80.0%"
+      },
+      {
+        "id": "b",
+        "text": "20.0%"
+      },
+      {
+        "id": "c",
+        "text": "17.4%"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Out of 1,000 borrowers, the rule flags 40 of the 50 defaulters and 190 of the 950 others. Of the 230 flagged borrowers, 40 default, so the probability is 40 / 230 = 17.4% rounded.",
+    "sourceNote": "Quantitative Methods: Conditional probability",
+    "distractorExplanations": {
+      "a": "The rule catches 80% of defaulters, but that reverses the condition. Most flags come from the much larger nondefaulting group.",
+      "b": "This is the probability of a flag given no default. The question asks about default among all flagged borrowers."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-014",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "equity",
+    "difficulty": "easy",
+    "prompt": "A stock is quoted at $44.90 bid and $45.10 ask. A trader wants to pay no more than $45.00 and leave the order open for the rest of the day if it cannot fill immediately. Which order matches that instruction?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Day buy limit at $45.00"
+      },
+      {
+        "id": "b",
+        "text": "Day buy limit at $45.10"
+      },
+      {
+        "id": "c",
+        "text": "Immediate-or-cancel buy limit at $45.00"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "A buy limit sets the highest acceptable execution price. With the ask above the limit, the order can rest at $45.00 until a seller accepts that price or a lower one.",
+    "sourceNote": "Equity: Trading instructions",
+    "distractorExplanations": {
+      "b": "Matching the current ask permits a purchase ten cents above the trader's maximum price.",
+      "c": "The price is right, but any unfilled quantity would be canceled immediately instead of remaining open."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-015",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "fixed-income",
+    "difficulty": "easy",
+    "prompt": "A newly issued, option-free bond pays a fixed 4% annual coupon and is priced at 96% of par. It will redeem at par in five years. Assuming all payments are made, how does its yield to maturity compare with its current yield?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lower than its current yield"
+      },
+      {
+        "id": "b",
+        "text": "Equal to its current yield"
+      },
+      {
+        "id": "c",
+        "text": "Higher than its current yield"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Current yield measures annual coupon income divided by price. Yield to maturity also reflects the gain as the bond moves from 96 to 100 at redemption, raising the yield above its current yield.",
+    "sourceNote": "Fixed Income: Bond yield measures",
+    "distractorExplanations": {
+      "a": "A decline toward par would reduce the yield on a premium bond. This bond is bought below par.",
+      "b": "With redemption at par, the two yields coincide for a bond priced at par. This investor also earns a redemption gain."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-016",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "alternatives",
+    "difficulty": "hard",
+    "prompt": "A hedge fund starts with $500 million and earns 16% before fees in one year, with no external flows. After a management fee of 2% of opening assets, the manager takes 20% of remaining gains above a hard hurdle of 5% of opening assets. What is the incentive fee?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$14 million"
+      },
+      {
+        "id": "b",
+        "text": "$11 million"
+      },
+      {
+        "id": "c",
+        "text": "$9 million"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Gross profit is $80 million. Deduct the $10 million management fee and the $25 million hurdle. Only the remaining $45 million earns an incentive fee, so the manager gets 20% × $45 million = $9 million.",
+    "sourceNote": "Alternative Investments: Hedge fund fee structures",
+    "distractorExplanations": {
+      "a": "Taking 20% of the full $70 million after management fees treats the hurdle as a trigger, not a deductible threshold.",
+      "b": "Taking 20% of $80 million less the $25 million hurdle skips the management fee deduction required before calculating the incentive."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-017",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "economics",
+    "difficulty": "medium",
+    "prompt": "A central bank sells government bonds to commercial banks, which pay from their reserve balances. In a system with scarce reserves and no offsetting operations, what is the likely immediate effect on the overnight interbank rate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It rises as reserves fall"
+      },
+      {
+        "id": "b",
+        "text": "It falls as reserves increase"
+      },
+      {
+        "id": "c",
+        "text": "It stays flat as reserves shift between banks"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Settlement transfers reserves from the banks to the central bank. With fewer reserves available to lend and demand unchanged, banks bid up the overnight cost of borrowing them.",
+    "sourceNote": "Economics: Monetary policy implementation",
+    "distractorExplanations": {
+      "b": "A central bank purchase would credit bank reserve accounts. A sale debits those accounts.",
+      "c": "A trade between two commercial banks would redistribute reserves. Here the central bank is the seller, so aggregate bank reserves decline."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-018",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "corp-finance",
+    "difficulty": "easy",
+    "prompt": "A wholesaler holds inventory for 48 days, collects receivables in 35 days and pays suppliers in 30 days, on average. How long is its cash conversion cycle?",
+    "options": [
+      {
+        "id": "a",
+        "text": "113 days"
+      },
+      {
+        "id": "b",
+        "text": "83 days"
+      },
+      {
+        "id": "c",
+        "text": "53 days"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "The operating cycle lasts 48 + 35 = 83 days from inventory purchase to collection. Supplier credit finances the first 30 days, leaving 83 − 30 = 53 days between payment and collection.",
+    "sourceNote": "Corporate Finance: Working capital management",
+    "distractorExplanations": {
+      "a": "Adding the payment period treats supplier credit as an extra delay in collection. It postpones the firm's cash outflow instead.",
+      "b": "This measures the operating cycle without subtracting the period financed by suppliers."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-019",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "ethics",
+    "difficulty": "medium",
+    "prompt": "A client offers Mei Lin, CFA, a $20,000 personal bonus in writing if his account beats its benchmark by two percentage points next year. Under Standard IV(B), what should Lin do before agreeing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Notify her employer but defer consent until she earns the bonus"
+      },
+      {
+        "id": "b",
+        "text": "Obtain her employer's written consent"
+      },
+      {
+        "id": "c",
+        "text": "Get verbal approval and record it in her own files"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "A reward tied to future performance could induce Lin to favor this account. All parties must consent in writing before she accepts. The client has made the offer in writing, so Lin must disclose its terms and secure her employer's written approval.",
+    "sourceNote": "CFA Institute Standard IV(B): Additional Compensation Arrangements",
+    "distractorExplanations": {
+      "a": "The conflict begins when Lin agrees to the incentive, even if the account never earns a bonus. Consent cannot wait until payment.",
+      "c": "A note written by Lin documents a conversation but does not provide written consent from her employer."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-020",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "quant",
+    "difficulty": "medium",
+    "prompt": "An analyst tests whether a fund's mean excess return differs from zero. The two-sided p-value is 0.03. How should she report the result at the 5% and 1% significance levels?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reject at both significance levels"
+      },
+      {
+        "id": "b",
+        "text": "Reject at 5% but not at 1%"
+      },
+      {
+        "id": "c",
+        "text": "Fail to reject at both significance levels"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Reject the zero-mean hypothesis when the p-value is at or below the chosen significance level. The reported 3% is below 5% but above 1%, so the evidence meets the less stringent threshold.",
+    "sourceNote": "Quantitative Methods: Hypothesis testing",
+    "distractorExplanations": {
+      "a": "A 1% test requires a p-value no greater than 0.01. A result of 0.03 is not sufficiently extreme.",
+      "c": "The p-value is already two-sided. Doubling it to 0.06 would incorrectly prevent rejection at 5%."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-021",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "equity",
+    "difficulty": "medium",
+    "prompt": "A company has 50 million shares outstanding at $10 each, of which 40% are freely tradable. Other index members have a combined float-adjusted market value of $800 million. What is the company's weight in a float-adjusted market-cap index?",
+    "options": [
+      {
+        "id": "a",
+        "text": "20%"
+      },
+      {
+        "id": "b",
+        "text": "25%"
+      },
+      {
+        "id": "c",
+        "text": "40%"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Tradable shares are 40% × 50 million = 20 million, worth $200 million. Include the company in the total: $200 million / ($800 million + $200 million) = 20%.",
+    "sourceNote": "Equity: Index weighting methods",
+    "distractorExplanations": {
+      "b": "Dividing $200 million by $800 million compares the stock with the other members instead of the entire index.",
+      "c": "The free-float fraction is the share of this company's stock available to investors, not its share of index value."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-022",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "fra",
+    "difficulty": "hard",
+    "prompt": "A company's net income is $103 million after $12 million of depreciation. Inventory rose $18 million and trade payables fell $6 million. With no other adjustments, what is operating cash flow under the indirect method?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$103 million"
+      },
+      {
+        "id": "b",
+        "text": "$91 million"
+      },
+      {
+        "id": "c",
+        "text": "$127 million"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Add back noncash depreciation. Building inventory uses cash, and paying down supplier balances uses cash too. Operating cash flow is $103 million + $12 million − $18 million − $6 million = $91 million.",
+    "sourceNote": "Financial Statement Analysis: Indirect cash flow reconciliation",
+    "distractorExplanations": {
+      "a": "Adding the $6 million decrease in payables gives $103 million. A liability decrease is a use of cash, not a source.",
+      "c": "Adding the inventory increase gives $127 million. A rise in this operating asset ties up cash and must be subtracted."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-023",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "derivatives",
+    "difficulty": "medium",
+    "prompt": "An airline will buy jet fuel in six months. It wants a ceiling on the purchase cost but still wants to benefit if prices fall. Assume matching fuel, quantity and delivery date, and allow for any option premium. Which position fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Buy fuel puts"
+      },
+      {
+        "id": "b",
+        "text": "Buy fuel futures"
+      },
+      {
+        "id": "c",
+        "text": "Buy fuel calls"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "A call lets the airline buy at the strike if fuel prices rise. If prices fall below the strike, it can let the call expire and buy at market. The premium adds to the cost in either case.",
+    "sourceNote": "Derivatives: Commodity price hedging",
+    "distractorExplanations": {
+      "a": "A put protects the selling price of fuel. It expires without value when fuel rises above the strike, just when the airline needs protection.",
+      "b": "A long futures position gains when fuel rises but loses when it falls, offsetting the savings on cheaper fuel."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-024",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "fixed-income",
+    "difficulty": "medium",
+    "prompt": "A three-year zero-coupon bond costs $800 today and pays $1,000 at maturity. What is its effective annual yield to maturity, rounded to two decimal places?",
+    "options": [
+      {
+        "id": "a",
+        "text": "25.00%"
+      },
+      {
+        "id": "b",
+        "text": "8.33%"
+      },
+      {
+        "id": "c",
+        "text": "7.72%"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "The full growth factor is $1,000 / $800 = 1.25. The annual rate must compound three times to produce it, so take the cube root of 1.25 and subtract 1 to get approximately 7.72%.",
+    "sourceNote": "Fixed Income: Discount bond yields",
+    "distractorExplanations": {
+      "a": "The $200 gain divided by the $800 price measures the entire three-year return, not the annual yield.",
+      "b": "Dividing the 25% total gain by three computes a simple annual rate rather than a compound yield."
+    }
+  },
+  {
+    "id": "cfa-level-1-readiness-check-preview-025",
+    "examSlug": "cfa-level-1-readiness-check",
+    "topicId": "portfolio",
+    "difficulty": "medium",
+    "prompt": "Two stocks have the same positive market beta. One has much higher volatility because its sales depend on a single customer. Under the capital asset pricing model, how should its required return compare with the other stock's?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It should be lower because market correlation is weaker"
+      },
+      {
+        "id": "b",
+        "text": "It should be higher because total risk is greater"
+      },
+      {
+        "id": "c",
+        "text": "It should be the same because beta is equal"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "The model compensates investors for market risk measured by beta. With the same beta and market inputs, both stocks have the same required return. Customer-specific risk can be diversified away.",
+    "sourceNote": "Portfolio Construction: Capital asset pricing model",
+    "distractorExplanations": {
+      "a": "A weaker correlation can be offset by higher stock volatility in the beta calculation. The stated betas already capture both effects.",
+      "b": "Total volatility includes firm-specific variation. The model does not add a premium for that diversifiable component."
+    }
+  }
+]
