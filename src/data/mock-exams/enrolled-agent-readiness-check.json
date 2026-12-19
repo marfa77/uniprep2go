@@ -36,7 +36,7 @@
     "id": "enrolled-agent-readiness-check-individuals-002",
     "examSlug": "enrolled-agent-readiness-check",
     "topicId": "individuals",
-    "prompt": "Qualified dividends and long-term capital gains are often taxed at",
+    "prompt": "Qualified dividends and long-term capital gains are often taxed at:",
     "options": [
       {
         "id": "a",
@@ -56,7 +56,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "LTCG/qualified dividends use preferential rate schedules when requirements are met.",
+    "explanation": "Qualified dividends and long-term capital gains (assets held more than one year) are taxed at preferential rates of 0%, 15% or 20%, depending on taxable income, instead of ordinary income rates.",
     "distractorExplanations": {
       "a": "Qualified dividends and LTCG get preferential rates; ordinary brackets apply to nonqualified dividends and short-term gains.",
       "c": "The 28% maximum is for collectibles gain, not for every long-term gain. Qualified dividends and most long-term capital gains use the 0%, 15%, or 20% rates. Unrecaptured section 1250 gain is capped at 25%, which is a different special rate.",
@@ -69,7 +69,7 @@
     "id": "enrolled-agent-readiness-check-individuals-003",
     "examSlug": "enrolled-agent-readiness-check",
     "topicId": "individuals",
-    "prompt": "The standard deduction",
+    "prompt": "The standard deduction:",
     "options": [
       {
         "id": "a",
@@ -89,7 +89,7 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Taxpayers take the greater of standard deduction or itemized deductions.",
+    "explanation": "The standard deduction is a fixed amount based on filing status. A taxpayer claims it instead of itemizing deductions on Schedule A, choosing whichever gives the larger deduction.",
     "distractorExplanations": {
       "a": "The personal exemption was a separate per-person amount reduced to $0 by TCJA; the standard deduction is a different allowance.",
       "b": "Taxpayers choose the greater of the two; the standard deduction cannot be stacked on top of itemized deductions.",
@@ -122,7 +122,7 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Filing status follows Code rules on marriage/dependents/household as of Dec 31 (with nuances)",
+    "explanation": "Filing status is generally determined by marital status and household situation on the last day of the tax year, December 31, under the Code rules for marriage, dependents and household support.",
     "distractorExplanations": {
       "a": "Marital status is determined on the last day of the tax year (December 31), not on January 1.",
       "b": "The Form W-4 status only sets payroll withholding; it does not determine the filing status on Form 1040.",
@@ -135,7 +135,7 @@
     "id": "enrolled-agent-readiness-check-individuals-005",
     "examSlug": "enrolled-agent-readiness-check",
     "topicId": "individuals",
-    "prompt": "An above-the-line deduction (adjustment to income) example is often",
+    "prompt": "An above-the-line deduction (adjustment to income) example is often:",
     "options": [
       {
         "id": "a",
@@ -155,7 +155,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Certain adjustments reduce AGI before itemizing/standard deduction.",
+    "explanation": "Above-the-line deductions (adjustments to income), such as deductible traditional IRA contributions and student loan interest, are subtracted from gross income to arrive at AGI, whether or not the taxpayer itemizes.",
     "distractorExplanations": {
       "b": "Mortgage interest is an itemized deduction on Schedule A, so it is taken after AGI rather than reducing it.",
       "c": "SALT is an itemized deduction on Schedule A subject to the cap, not an adjustment to income above the line.",
@@ -234,7 +234,7 @@
     "id": "enrolled-agent-readiness-check-individuals-008",
     "examSlug": "enrolled-agent-readiness-check",
     "topicId": "individuals",
-    "prompt": "Basis of purchased stock is generally",
+    "prompt": "Basis of purchased stock is generally:",
     "options": [
       {
         "id": "a",
@@ -254,7 +254,7 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Cost basis starts with purchase price plus acquisition costs, then adjusts.",
+    "explanation": "The basis of purchased stock generally starts with its cost, including commissions and fees, and is later adjusted for events such as stock splits, returns of capital and reinvested dividends.",
     "distractorExplanations": {
       "a": "Mark-to-market applies to §475 traders who elect it; ordinary investors keep a cost basis in purchased stock.",
       "b": "Book value per share is a corporate accounting figure; an investor's basis is what the investor actually paid.",
@@ -267,7 +267,7 @@
     "id": "enrolled-agent-readiness-check-individuals-009",
     "examSlug": "enrolled-agent-readiness-check",
     "topicId": "individuals",
-    "prompt": "A capital loss on stocks for individuals can generally",
+    "prompt": "A capital loss on stocks for individuals can generally:",
     "options": [
       {
         "id": "a",
@@ -333,7 +333,7 @@
     "id": "enrolled-agent-readiness-check-individuals-011",
     "examSlug": "enrolled-agent-readiness-check",
     "topicId": "individuals",
-    "prompt": "An eligible educator can deduct certain unreimbursed classroom expenses",
+    "prompt": "An eligible educator can deduct certain unreimbursed classroom expenses:",
     "options": [
       {
         "id": "a",
@@ -353,7 +353,7 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Educators get a limited above-the-line deduction for qualified expenses.",
+    "explanation": "An eligible educator may deduct unreimbursed classroom expenses up to the annual limit as an above-the-line deduction (an adjustment to income), so it is available even without itemizing.",
     "distractorExplanations": {
       "a": "The educator expense deduction is capped at $300 per eligible educator ($600 if both spouses qualify).",
       "b": "The 2%-floor miscellaneous itemized deduction is suspended; eligible educators use the separate above-the-line deduction.",
@@ -366,7 +366,7 @@
     "id": "enrolled-agent-readiness-check-individuals-012",
     "examSlug": "enrolled-agent-readiness-check",
     "topicId": "individuals",
-    "prompt": "Taxable Social Security benefits depend on",
+    "prompt": "Taxable Social Security benefits depend on:",
     "options": [
       {
         "id": "a",
@@ -386,7 +386,7 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Up to 85% of SS may be taxable based on combined income formulas.",
+    "explanation": "How much of Social Security benefits is taxable depends on provisional (combined) income: AGI plus tax-exempt interest plus half of Social Security benefits. Above the thresholds, up to 85% of benefits can be taxable.",
     "distractorExplanations": {
       "a": "The SSA earnings test can withhold benefits before full retirement age; it does not set the taxable percentage.",
       "b": "Claiming age changes the benefit amount, but the taxable portion depends on combined income versus the base amounts.",
@@ -465,7 +465,7 @@
     "id": "enrolled-agent-readiness-check-individuals-015",
     "examSlug": "enrolled-agent-readiness-check",
     "topicId": "individuals",
-    "prompt": "Estimated tax payments for individuals are generally due",
+    "prompt": "Estimated tax payments for individuals are generally due:",
     "options": [
       {
         "id": "a",
@@ -485,7 +485,7 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Pay-as-you-go via withholding/estimates; quarterly due dates apply.",
+    "explanation": "Individuals generally pay estimated tax in four quarterly installments, due in April, June, September and January of the following year, to meet the pay-as-you-go requirement when withholding is not enough.",
     "distractorExplanations": {
       "a": "Paying everything with the return can trigger the underpayment penalty; estimates are due in four installments.",
       "b": "Those are calendar-quarter ends; individual estimates are due April 15, June 15, September 15, and January 15.",
