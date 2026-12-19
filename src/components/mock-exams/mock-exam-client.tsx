@@ -183,6 +183,8 @@ export type MockExamClientProps = {
   practice?: PracticeIntro;
   /** Server-side signal that a runnable bank exists — not the bank payload. */
   hasQuestionBank: boolean;
+  /** Live unique question count when the bank was loaded on the server. */
+  questionBankSize?: number;
   accessState: MockAccessState;
   linkedCheckout: LinkedDeckCheckout | null;
   companionCheckouts?: MockCompanionCheckout[];
@@ -283,6 +285,7 @@ export function MockExamClient({
   config,
   practice,
   hasQuestionBank,
+  questionBankSize,
   accessState,
   linkedCheckout,
   companionCheckouts = [],
@@ -1033,6 +1036,7 @@ export function MockExamClient({
             deckPageUrl={report.linkedDeckUrl}
             deckSlug={config.linkedDeckSlug}
             fullQuestionCount={config.questionCount}
+            questionBankSize={questionBankSize}
             includesAnkiDeck={Boolean(linkedCheckout?.checkoutUrl)}
             isFreeDiagnostic={isFreeDiagnostic}
             linkedCheckout={resultCheckout}
@@ -1122,6 +1126,7 @@ export function MockExamClient({
               passExhausted={pass.hasPass}
               placement={paywallPlacement}
               questionCount={config.questionCount}
+              bankSize={questionBankSize}
               freeQuestionCount={resolveFreeQuestionCount(config)}
             />
           ) : null}
@@ -1460,6 +1465,7 @@ export function MockExamClient({
           passExhausted={pass.hasPass}
           placement={paywallPlacement}
           questionCount={config.questionCount}
+          bankSize={questionBankSize}
           freeQuestionCount={resolveFreeQuestionCount(config)}
         />
       ) : null}

@@ -9,10 +9,17 @@ import {
 import { isFrExamenCiviqueDeckSlug } from "@/lib/fr-examen-civique-purchase-path";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { getCivicExamPassWhatsInsideCopy } from "@/lib/exam-pass/exam-pass-whats-inside-civic";
+import {
+  examPassFlipsBullet,
+  examPassMocksBullet,
+} from "@/lib/exam-pass/exam-pass-whats-inside-default-copy";
 
 export type ExamPassWhatsInsideProps = {
   deckSlug: string;
+  /** Timed mock session length from exam config. */
   questionCount?: number;
+  /** Live unique question bank size when known (server-loaded). */
+  bankSize?: number;
   /** When false, omit the Anki line (no linked deck SKU). */
   includesAnkiDeck?: boolean;
   cardCount?: number;
@@ -27,6 +34,7 @@ export type ExamPassWhatsInsideProps = {
 export function ExamPassWhatsInside({
   deckSlug,
   questionCount,
+  bankSize,
   includesAnkiDeck = true,
   cardCount,
   className,
@@ -54,8 +62,8 @@ export function ExamPassWhatsInside({
       <ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 text-[#4f493e]">
         <li>
           {civicCopy
-            ? civicCopy.mocks(questionCount ?? 40)
-            : `Full timed mocks${questionCount ? ` (${questionCount} questions)` : ""} with unlimited retakes for this exam`}
+            ? civicCopy.mocks(questionCount ?? 40, bankSize)
+            : examPassMocksBullet(questionCount, bankSize)}
         </li>
         {flanders && includesAnkiDeck && flandersInside ? (
           <li>{flandersInside.browserFlashcards(cards)}</li>
@@ -63,7 +71,9 @@ export function ExamPassWhatsInside({
         <li>
           {flandersInside
             ? flandersInside.mockFlips
-            : civicCopy?.flips ?? "On-site question flips for this exam's bank"}
+            : civicCopy
+              ? civicCopy.flips(bankSize)
+              : examPassFlipsBullet(bankSize)}
         </li>
         {includesAnkiDeck ? (
           <li>

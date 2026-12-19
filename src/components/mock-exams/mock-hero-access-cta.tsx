@@ -61,6 +61,8 @@ type MockHeroAccessCtaProps = {
   paywallEnabled?: boolean;
   /** True when the exam SKU ships an Anki deck (deck bullets are omitted otherwise). */
   examPassHasDeck?: boolean;
+  /** Live unique question bank size when known (server-loaded). */
+  bankSize?: number;
 } & MockExamCheckoutLinks;
 
 /** Above-the-fold hero: one value line, two CTAs, at most one footnote — access-aware on the client. */
@@ -74,6 +76,7 @@ export function MockHeroAccessCta({
   useStripeCheckout,
   paywallEnabled = true,
   examPassHasDeck = false,
+  bankSize,
 }: MockHeroAccessCtaProps) {
   const actions = heroAccessActions({ linkedCheckout, linkedDeck, hasQuestionBank });
   const [access, setAccess] = useState<ClientProductAccess>({
@@ -179,6 +182,7 @@ export function MockHeroAccessCta({
             />
             {hideWhatsInside ? null : (
               <ExamPassWhatsInside
+                bankSize={bankSize}
                 deckSlug={linkedDeck?.slug ?? ""}
                 includesAnkiDeck={examPassHasDeck}
                 questionCount={config.questionCount}
