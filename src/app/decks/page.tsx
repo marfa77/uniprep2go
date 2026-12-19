@@ -130,7 +130,7 @@ export default async function DecksHubPage() {
             <Link
               key={vertical.id}
               className="underline-offset-4 hover:underline"
-              href={`/mock-exams/v/${vertical.id}`}
+              href={vertical.href}
             >
               {vertical.label} mocks
             </Link>

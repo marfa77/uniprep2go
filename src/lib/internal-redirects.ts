@@ -1,3 +1,8 @@
+import {
+  coerceMockVerticalHubHref,
+  isInternalHrefLinkableFromIndexableSurface,
+} from "./internal-link-policy";
+
 /**
  * Permanent internal paths from `next.config.ts` / `vercel.json`.
  * Use when emitting crawlable `<a href>` so auditors do not hit redirect chains.
@@ -25,9 +30,19 @@ export function resolveInternalHref(href: string): string {
   const path = href.split("#")[0]?.split("?")[0] ?? href;
   const normalized = path.startsWith("/") ? path.replace(/\/$/, "") || "/" : path;
   const target = PATH_REDIRECTS[normalized];
-  if (!target) {
-    return href.startsWith("/") ? normalized : href;
-  }
+  const query =
+    href.includes("?") && href.indexOf("?") < (href.includes("#") ? href.indexOf("#") : href.length)
+      ? href.slice(href.indexOf("?"), href.includes("#") ? href.indexOf("#") : undefined)
+      : "";
   const hash = href.includes("#") ? href.slice(href.indexOf("#")) : "";
-  return `${target}${hash}`;
+  if (!target) {
+    return coerceMockVerticalHubHref(href.startsWith("/") ? `${normalized}${query}${hash}` : href);
+  }
+  return coerceMockVerticalHubHref(`${target}${query}${hash}`);
+}
+
+/** Resolve redirects + hidden vertical hub targets for crawlable internal links. */
+export function resolveInternalHrefForIndexableSurface(href: string): string | undefined {
+  const resolved = resolveInternalHref(href);
+  return isInternalHrefLinkableFromIndexableSurface(resolved) ? resolved : undefined;
 }

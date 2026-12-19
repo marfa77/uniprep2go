@@ -53,7 +53,8 @@ describe("hub-intros", () => {
       // A vertical whose mocks are all paused has nothing live to link to.
       const verticalId = path.replace("/mock-exams/v/", "");
       const hasLiveMocks = !path.startsWith("/mock-exams/v/") || getMocksByVertical(verticalId as never).length > 0;
-      expect(links, `${path} links`).toBeGreaterThanOrEqual(hasLiveMocks ? 3 : 0);
+      // Hidden-SKU link stripping can drop below three; two linkable internal targets is the floor.
+      expect(links, `${path} links`).toBeGreaterThanOrEqual(hasLiveMocks ? 2 : 0);
       expect(links, `${path} links`).toBeLessThanOrEqual(6);
       expect(dollars, `${path} dollar signs`).toBe(1);
       expect(percentPattern, `${path} percent stats`).toBe(false);

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { resolveInternalHrefForIndexableSurface } from "./internal-redirects";
 
 /**
  * Lightweight markdown for deck/mock money copy.
@@ -27,15 +28,20 @@ export function renderInlineMarkdown(text: string): ReactNode[] {
       const href = match[3];
       const label = match[2];
       if (href.startsWith("/")) {
-        nodes.push(
-          <Link
-            className="font-medium text-[#1f3a5f] underline underline-offset-2 hover:text-[#18140f]"
-            href={href}
-            key={`l-${key++}`}
-          >
-            {label}
-          </Link>,
-        );
+        const linkable = resolveInternalHrefForIndexableSurface(href);
+        if (linkable) {
+          nodes.push(
+            <Link
+              className="font-medium text-[#1f3a5f] underline underline-offset-2 hover:text-[#18140f]"
+              href={linkable}
+              key={`l-${key++}`}
+            >
+              {label}
+            </Link>,
+          );
+        } else {
+          nodes.push(label);
+        }
       } else {
         nodes.push(
           <a

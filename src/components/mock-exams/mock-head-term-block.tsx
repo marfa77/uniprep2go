@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getCatalogDeckBySlug, getDeckBySlug } from "@/lib/decks";
 import { getMockHeadTermBlock } from "@/lib/mock-exams/head-term-program";
 import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
+import { isMockVerticalHubRoutable, mockVerticalHubHref } from "@/lib/mock-vertical-hub";
+import { isGscHiddenWeakDeckSlug } from "@/lib/gsc-hidden-skus";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 
 export function MockHeadTermBlock({ config }: { config: MockExamConfig }) {
@@ -53,15 +55,15 @@ export function MockHeadTermBlock({ config }: { config: MockExamConfig }) {
       ) : null}
 
       <div className="mt-6 flex flex-wrap gap-4 text-sm font-medium text-[#1f3a5f]">
-        {linkedDeck ? (
+        {linkedDeck && !isGscHiddenWeakDeckSlug(linkedDeck.slug) ? (
           <Link className="underline-offset-4 hover:underline" href={`/decks/${linkedDeck.slug}`}>
             {linkedDeck.shortName} Anki deck →
           </Link>
         ) : null}
-        {vertical ? (
+        {vertical && isMockVerticalHubRoutable(config.verticalId) ? (
           <Link
             className="underline-offset-4 hover:underline"
-            href={`/mock-exams/v/${config.verticalId}`}
+            href={mockVerticalHubHref(config.verticalId)}
           >
             All {vertical.label} practice tests →
           </Link>

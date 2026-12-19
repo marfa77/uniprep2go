@@ -5,7 +5,8 @@ import { getMockExamConfig, getAllMockExams } from "./mock-exams/configs";
 import { isPausedMockSlug } from "./mock-exams/paused-mocks";
 import { getMocksByVertical } from "./mock-exams/hub-clusters";
 import type { MockVerticalId } from "./mock-exams/types";
-import { resolveInternalHref } from "./internal-redirects";
+import { resolveInternalHref, resolveInternalHrefForIndexableSurface } from "./internal-redirects";
+import { mockVerticalHubHref } from "./mock-vertical-hub";
 import { shouldIndexDeck, shouldIndexMockExam } from "./seo";
 
 export type ExamFamilyMember = {
@@ -117,7 +118,7 @@ export function expectedDeckMemberHub(deckSlug: string): string {
   }
   const mock = getLinkedMockForDeck(deckSlug) ?? getDeckPracticeMock(deckSlug);
   if (mock) {
-    return `/mock-exams/v/${mock.verticalId}`;
+    return mockVerticalHubHref(mock.verticalId);
   }
   return "/decks";
 }
@@ -554,7 +555,11 @@ function memberToLink(entry: ExamFamilyMember): RelatedLink | undefined {
   if (!isIndexableMember(entry)) {
     return undefined;
   }
-  const href = entry.mock ? selfHrefForMock(entry.mock) : selfHrefForDeck(entry.deck!);
+  const rawHref = entry.mock ? selfHrefForMock(entry.mock) : selfHrefForDeck(entry.deck!);
+  const href = resolveInternalHrefForIndexableSurface(rawHref);
+  if (!href) {
+    return undefined;
+  }
   return { href, anchor: entry.anchor, relation: entry.relation };
 }
 
@@ -773,7 +778,7 @@ function buildRelatedLinks(
         fillFromCategoryDecks(deck, links, seen, selfHref);
       }
     }
-    return links.slice(0, RELATED_MAX);
+    return finalizeRelatedLinks(links.slice(0, RELATED_MAX));
   }
 
   const currentIndex = findMemberIndex(family, slug, kind);
@@ -852,7 +857,21 @@ function buildRelatedLinks(
     }
   }
 
-  return links.slice(0, RELATED_MAX);
+  return finalizeRelatedLinks(links.slice(0, RELATED_MAX));
+}
+
+function finalizeRelatedLinks(links: RelatedLink[]): RelatedLink[] {
+  const out: RelatedLink[] = [];
+  const seen = new Set<string>();
+  for (const link of links) {
+    const href = resolveInternalHrefForIndexableSurface(link.href);
+    if (!href || seen.has(href)) {
+      continue;
+    }
+    seen.add(href);
+    out.push({ ...link, href });
+  }
+  return out;
 }
 
 export function getRelatedForMock(slug: string): RelatedLink[] {
@@ -871,11 +890,11 @@ function hubLinkLabel(family: ExamFamily, href: string): string {
 }
 
 function mockHubForFamily(family: ExamFamily): string {
-  return family.mockHubHref ?? family.hubHref;
+  return resolveInternalHref(family.mockHubHref ?? family.hubHref);
 }
 
 function deckHubForFamily(family: ExamFamily): string {
-  return family.deckHubHref ?? family.hubHref;
+  return resolveInternalHref(family.deckHubHref ?? family.hubHref);
 }
 
 export function getFamilyHubLinkForMock(slug: string): FamilyHubLink | undefined {
@@ -884,7 +903,12 @@ export function getFamilyHubLinkForMock(slug: string): FamilyHubLink | undefined
   if (!family || !config) {
     return undefined;
   }
-  const href = family.mockHubHref ?? `/mock-exams/v/${config.verticalId}`;
+  const href = resolveInternalHrefForIndexableSurface(
+    family.mockHubHref ?? mockVerticalHubHref(config.verticalId),
+  );
+  if (!href) {
+    return undefined;
+  }
   return { href, anchor: hubLinkLabel(family, href) };
 }
 
@@ -893,6 +917,11 @@ export function getFamilyHubLinkForDeck(slug: string): FamilyHubLink | undefined
   if (!family) {
     return undefined;
   }
-  const href = family.deckHubHref ?? expectedDeckMemberHub(slug);
+  const href = resolveInternalHrefForIndexableSurface(
+    family.deckHubHref ?? expectedDeckMemberHub(slug),
+  );
+  if (!href) {
+    return undefined;
+  }
   return { href, anchor: hubLinkLabel(family, href) };
 }

@@ -13,6 +13,7 @@ import {
   type RelatedLink,
 } from "./exam-families";
 import { getMockExamConfig } from "./mock-exams/configs";
+import { mockVerticalHubHref } from "./mock-vertical-hub";
 
 const FINRA_MOCK_SLUGS = [
   "sie-full-mock",
@@ -90,7 +91,7 @@ describe("EXAM_FAMILIES", () => {
           expect(config, member.mock).toBeDefined();
           const link = getFamilyHubLinkForMock(member.mock);
           expect(link?.href, `${family.id} mock ${member.mock}`).toBe(
-            `/mock-exams/v/${config!.verticalId}`,
+            mockVerticalHubHref(config!.verticalId),
           );
         }
         if (member.deck) {
@@ -146,7 +147,7 @@ describe("EXAM_FAMILIES", () => {
     expect(getFamilyHubLinkForDeck("cfa-level-1-anki-deck")?.href).toBe("/finance-anki-decks");
     expect(getFamilyHubLinkForDeck("pmp-anki-deck")?.href).toBe("/mock-exams/v/building");
     expect(getFamilyHubLinkForMock("pmp-readiness-check")?.href).toBe("/mock-exams/v/building");
-    expect(getFamilyHubLinkForMock("ardms-spi-readiness-check")?.href).toBe("/mock-exams/v/imaging");
+    expect(getFamilyHubLinkForMock("ardms-spi-readiness-check")?.href).toBe("/mock-exams");
   });
 });
 
