@@ -7,6 +7,7 @@ import {
   nicheGooglePrioritySlugs,
 } from "./mock-exams/hub-clusters";
 import { isMockExamRunnable } from "./mock-exams/question-bank";
+import { isGscHiddenWeakMockSlug } from "./gsc-hidden-skus";
 import {
   buildHomeMetadata,
   deckRobots,
@@ -252,6 +253,10 @@ describe("seo utilities (Barakhlo patterns)", () => {
 
   it("indexes live runnable mocks and thick coming_soon waitlist mocks (except thin state-RE)", () => {
     for (const mock of getAllMockExams()) {
+      if (isGscHiddenWeakMockSlug(mock.slug)) {
+        expect(shouldIndexMockExam(mock.slug)).toBe(false);
+        continue;
+      }
       if (mock.familyId === "state-re" && !INDEXABLE_STATE_RE_SLUGS.has(mock.slug)) {
         expect(shouldIndexMockExam(mock.slug)).toBe(false);
         continue;

@@ -10,6 +10,7 @@ import { wave2PlannedDecks } from "./wave2-planned-decks";
 import { wave3PlannedDecks } from "./wave3-planned-decks";
 import { wave4PlannedDecks } from "./wave4-planned-decks";
 import { isRetiredLanguageDeckSlug } from "./retired-language-decks";
+import { isGscHiddenWeakDeckSlug } from "./gsc-hidden-skus";
 import { isStorefrontListedDeck } from "./storefront-catalog";
 
 export type DeckStatus = "available" | "planned";
@@ -5343,13 +5344,17 @@ export function getRelatedDecks(deck: Pick<Deck, "slug" | "category">, limit = 4
   if (peerSlugs.length > 0) {
     return peerSlugs
       .filter((slug) => slug !== deck.slug)
+      .filter((slug) => isStorefrontListedDeck(slug) && !isGscHiddenWeakDeckSlug(slug))
       .map((slug) => getDeckBySlug(slug))
       .filter((candidate): candidate is Deck => Boolean(candidate))
       .slice(0, limit);
   }
   const used = new Set([deck.slug]);
   const categoryFill = catalogAvailableDecks.filter(
-    (candidate) => !used.has(candidate.slug) && candidate.category === deck.category,
+    (candidate) =>
+      !used.has(candidate.slug) &&
+      candidate.category === deck.category &&
+      isStorefrontListedDeck(candidate.slug),
   );
   return categoryFill.slice(0, limit);
 }

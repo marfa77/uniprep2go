@@ -13,6 +13,8 @@ const perTopic = config.topics.map((t) => `${t.label} (${t.questionCount ?? 0})`
 
 export const nclexRnEditorial: MockEditorialBundle = {
   slug: SLUG,
+  metaDescriptionOverride:
+    "Free NCLEX-RN practice test (2026 plan): 25-question start, 60Q timed mock with topic scores. NCSBN CAT runs 85–150 items in 5 hours — independent prep, not NCSBN material.",
   howToPrepare: `Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start to see which Client Needs area is weakest. Study by test-plan category, practise prioritization with case studies, and drill medications and lab values in the [NCLEX-RN Anki deck](/decks/nclex-rn-anki-deck).`,
   sections: [
     {

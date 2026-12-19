@@ -23,7 +23,7 @@ import { buildMockExamHubFaqs, buildMockSeoTitle } from "@/lib/mock-exams/seo";
 import { mockFreeAccessNotice } from "@/lib/mock-exams/pricing";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { getPublicMockCatalogCount } from "@/lib/catalog-stats";
-import { finalize, leafPageTitle, shouldIndexMockExam } from "@/lib/seo";
+import { fitMetaDescription, finalize, leafPageTitle, shouldIndexMockExam } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { getCatalogDeckBySlug, getDeckBySlug } from "@/lib/decks";
 
@@ -67,11 +67,14 @@ function buildFeaturedCards() {
 export async function generateMetadata(): Promise<Metadata> {
   const mockCount = getPublicMockCatalogCount();
 
+  const hubMetaDescription = fitMetaDescription(
+    "Free timed mocks for SIE, CFA, FRM, ServSafe, PTCB, insurance, and real estate: 25-question start, then $25 Exam Pass for unlimited full attempts with topic scoring and explanations.",
+  );
+
   return withAiMetadata(
     finalize({
       title: leafPageTitle("Free Mock Exams 2027 | SIE, CFA, FRM, ServSafe & More"),
-      description:
-        "Timed mock exams for SIE, CFA, FRM, ServSafe, PTCB, insurance, and real estate — free 25-question diagnostic, then $25 Exam Pass per exam for unlimited full-length attempts. Topic scoring, answer review, no signup.",
+      description: hubMetaDescription,
       keywords: [
         "free practice test",
         "free sie practice test",
