@@ -20,7 +20,7 @@ describe("mock exam SEO", () => {
 
   it("keeps exam specifics after the snippet lead instead of repeating the lead", () => {
     for (const slug of [
-      "frm-part-1-readiness-check",
+      "gmat-focus-readiness-check",
       "ptcb-pharmacy-technician-mock",
       "gre-readiness-check",
       "california-real-estate-readiness-check",

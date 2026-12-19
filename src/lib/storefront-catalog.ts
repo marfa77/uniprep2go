@@ -1,3 +1,7 @@
+import {
+  isGscHiddenWeakDeckSlug,
+} from "./gsc-hidden-skus";
+
 /**
  * SKUs that remain purchasable by direct URL / fulfilment but are hidden from
  * catalog cards, home, hubs, sitemap, and internal merchandising (Exam Pass only).
@@ -20,7 +24,7 @@ export function isLegacyStorefrontDeckSlug(slug: string): slug is LegacyStorefro
 
 /** Listed on /decks, home catalog strips, and hub counts. */
 export function isStorefrontListedDeck(slug: string): boolean {
-  return !isLegacyStorefrontDeckSlug(slug);
+  return !isLegacyStorefrontDeckSlug(slug) && !isGscHiddenWeakDeckSlug(slug);
 }
 
 /** Catalog-wide key checkout is off the storefront; direct checkout links still work. */

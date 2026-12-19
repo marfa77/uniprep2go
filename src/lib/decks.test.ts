@@ -512,7 +512,7 @@ describe("deck catalog", () => {
 
     const relatedToBiology = getRelatedDecks(biology!);
     expect(relatedToBiology.some((deck) => deck.slug === "cat4-level-d-anki-deck-printable-pdf")).toBe(
-      true,
+      false,
     );
   });
 
@@ -529,10 +529,7 @@ describe("deck catalog", () => {
     const guide = getCatalogDeckBySlug("ptcb-study-guide-2026");
     expect(guide).toBeDefined();
     const related = getRelatedDecks(guide!);
-    expect(related.map((deck) => deck.slug)).toEqual([
-      "ptcb-pharmacy-technician-anki-deck",
-      "ptcb-2026-pass-pack",
-    ]);
+    expect(related.map((deck) => deck.slug)).toEqual(["ptcb-pharmacy-technician-anki-deck"]);
   });
 
   it("exposes CFA L1 and PTCB pass packs at bundle list prices", () => {

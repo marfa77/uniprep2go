@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { withAiMetadata } from "@/lib/llm-meta";
-import { leafPageTitle } from "@/lib/seo";
+import { fitMetaDescription, leafPageTitle } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import {
   btnPrimary,
@@ -45,6 +45,10 @@ const FORMULA_CARDS = deck.cards.filter((c) => c.formula).length;
 
 const botDecks = studyManifestDecks();
 const deckListLine = botDecks.map((d) => `${d.title} (${d.cardCount} cards)`).join("; ");
+
+const metaDescription = fitMetaDescription(
+  `Study Exam Pass flashcards in Telegram (@uniprep2go_bot): swipe to review, free preview per topic, then unlock the full deck with Exam Pass (${EXAM_PASS_PRICE_USD} USD, lifetime per exam).`,
+);
 
 const directAnswer = `Study UniPrep2Go Exam Pass decks as flashcards inside Telegram (@uniprep2go_bot). Open the bot and tap Open flashcards: swipe right if you knew a card and left to see it again. Preview users get ${PREVIEW_CARDS_PER_TOPIC} cards per topic; Exam Pass buyers (${EXAM_PASS_PRICE_USD} USD, lifetime per exam) unlock every card for exams they own. Decks in the bot today: ${deckListLine}.`;
 
@@ -114,12 +118,12 @@ const faqs = [
 
 export const metadata: Metadata = withAiMetadata(
   {
-    title: leafPageTitle("Exam Pass Flashcards in Telegram | Swipe to Study"),
-    description: directAnswer,
+    title: leafPageTitle("Telegram Exam Pass flashcards | UniPrep2Go"),
+    description: metaDescription,
     alternates: { canonical: "/study-in-telegram" },
     openGraph: {
       title: "Exam Pass flashcards in Telegram",
-      description: directAnswer,
+      description: metaDescription,
       url: "/study-in-telegram",
       type: "article",
     },

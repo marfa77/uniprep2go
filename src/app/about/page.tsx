@@ -4,16 +4,17 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { buildSiteOrganizationJsonLd } from "@/lib/product-jsonld";
+import { fitMetaDescription, templatePageTitle } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { btnSecondary } from "@/lib/ui-button-classes";
 
 const aboutDescription =
-  "UniPrep2Go is an independent exam-prep publisher: original timed mocks mapped to official outlines, then focused Anki decks and PDFs for weak-topic repair. Not affiliated with FINRA, CFA Institute, GARP, PTCB, or state exam bodies.";
+  "Independent exam-prep publisher: timed mocks mapped to official outlines, plus Anki decks and PDFs for weak-topic repair. Not FINRA, CFA Institute, GARP, PTCB, or state exam material.";
 
 export const metadata: Metadata = withAiMetadata(
   {
-    title: "About & methodology",
-    description: aboutDescription,
+    title: templatePageTitle("About UniPrep2Go"),
+    description: fitMetaDescription(aboutDescription),
     alternates: { canonical: "/about" },
   },
   {

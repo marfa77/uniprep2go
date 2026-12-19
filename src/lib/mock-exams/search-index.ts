@@ -1,3 +1,5 @@
+import { isGscHiddenWeakMockSlug } from "../gsc-hidden-skus";
+import { shouldIndexMockExam } from "../seo";
 import { getAllMockExams } from "./configs";
 import { getFamilyLabel, getVerticalDefinition } from "./taxonomy";
 import type { MockExamConfig } from "./types";
@@ -50,7 +52,9 @@ export function toMockSearchIndexItem(mock: MockExamConfig): MockSearchIndexItem
  * this same shape — no Algolia required until facets/typos demand it.
  */
 export function buildMockSearchIndex(): MockSearchIndexItem[] {
-  return getAllMockExams().map(toMockSearchIndexItem);
+  return getAllMockExams()
+    .filter((mock) => shouldIndexMockExam(mock.slug) && !isGscHiddenWeakMockSlug(mock.slug))
+    .map(toMockSearchIndexItem);
 }
 
 export function matchesMockSearchQuery(query: string, item: MockSearchIndexItem) {

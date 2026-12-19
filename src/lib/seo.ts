@@ -8,6 +8,10 @@ import {
 } from "./mock-exams/hub-clusters";
 import { getNicheExamExplainer } from "./mock-exams/niche-exam-explainers";
 import { isMockExamRunnable } from "./mock-exams/question-bank";
+import {
+  isGscHiddenWeakDeckSlug,
+  isGscHiddenWeakMockSlug,
+} from "./gsc-hidden-skus";
 import { isLegacyStorefrontDeckSlug } from "./storefront-catalog";
 import { absoluteUrl, siteConfig } from "./site";
 
@@ -190,6 +194,9 @@ export function templatePageTitle(title: string, max = SEO_TITLE_MAX): string {
  * - coming_soon waitlist pages with a niche explainer (thick SEO guide + notify CTA)
  */
 export function shouldIndexMockExam(slug: string): boolean {
+  if (isGscHiddenWeakMockSlug(slug)) {
+    return false;
+  }
   const config = getMockExamConfig(slug);
   if (!config) {
     return false;
@@ -208,17 +215,24 @@ export function shouldIndexMockExam(slug: string): boolean {
 }
 
 export function mockExamRobots(slug: string): Metadata["robots"] | undefined {
+  if (isGscHiddenWeakMockSlug(slug)) {
+    return privatePageRobots;
+  }
   return shouldIndexMockExam(slug) ? undefined : thinContentRobots;
 }
 
 /** Planned waitlist decks stay crawlable for GEO/notify but are not Google-indexed. */
 export function shouldIndexDeck(deck: Pick<Deck, "status" | "slug">): boolean {
+  if (isGscHiddenWeakDeckSlug(deck.slug)) return false;
   if (deck.status === "planned") return false;
   if (isLegacyStorefrontDeckSlug(deck.slug)) return false;
   return true;
 }
 
 export function deckRobots(deck: Pick<Deck, "status" | "slug">): Metadata["robots"] | undefined {
+  if (isGscHiddenWeakDeckSlug(deck.slug)) {
+    return privatePageRobots;
+  }
   return shouldIndexDeck(deck) ? undefined : thinContentRobots;
 }
 

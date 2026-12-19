@@ -22,6 +22,7 @@ import { getHubIntro, mockVerticalHubPath, type HubPath } from "@/lib/hub-intros
 import { getVerticalSeoCopy } from "@/lib/mock-exams/vertical-seo";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { buildMockVerticalMetaDescription } from "@/lib/mock-exams/hub-meta";
+import { isGscHiddenWeakVerticalHub } from "@/lib/gsc-hidden-skus";
 import { finalize, leafPageTitle, shouldIndexMockExam } from "@/lib/seo";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -42,7 +43,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { verticalId } = await params;
-  if (!isVerticalId(verticalId)) {
+  if (!isVerticalId(verticalId) || isGscHiddenWeakVerticalHub(verticalId)) {
     return {};
   }
   const vertical = getVerticalOrThrow(verticalId);
@@ -89,7 +90,7 @@ export default async function MockVerticalPage({ params, searchParams }: PagePro
   const { verticalId } = await params;
   const { q } = await searchParams;
 
-  if (!isVerticalId(verticalId)) {
+  if (!isVerticalId(verticalId) || isGscHiddenWeakVerticalHub(verticalId)) {
     notFound();
   }
 
