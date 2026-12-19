@@ -73,26 +73,23 @@ describe("buildSessionQuestionSet", () => {
     }
   });
 
-  it("serves the first serveable questions in bank order for free sessions", () => {
-    const junk: MockQuestion = {
-      ...factual("junk", "principes-valeurs"),
-      options: [
-        { id: "a", text: "(Not this fact.) variant 1 for item -001" },
-        { id: "b", text: "Bon" },
-        { id: "c", text: "Mauvais" },
-        { id: "d", text: "Mauvais 2" },
-      ],
-    };
-    const bank = [
-      junk,
-      ...Array.from({ length: 30 }, (_, i) => factual(`ok-${i}`, "principes-valeurs")),
-    ];
+  it("balances free preview questions across topics in deterministic order", () => {
+    const topicIds = frConfig.topics.map((topic) => topic.id);
+    const bank: MockQuestion[] = [];
+    for (const topicId of topicIds) {
+      for (let i = 0; i < 12; i += 1) {
+        bank.push(factual(`${topicId}-${i}`, topicId));
+      }
+    }
     const a = buildSessionQuestionSet(bank, frConfig, "random-seed-a", true);
     const b = buildSessionQuestionSet(bank, frConfig, "random-seed-b", true);
     expect(a.map((q) => q.id)).toEqual(b.map((q) => q.id));
     expect(a).toHaveLength(25);
-    expect(a[0]?.id).toBe("ok-0");
-    expect(a.every((q) => q.id.startsWith("ok-"))).toBe(true);
+    const topicsHit = new Set(a.map((q) => q.topicId));
+    expect(topicsHit.size).toBe(5);
+    for (const topicId of topicIds) {
+      expect(a.filter((q) => q.topicId === topicId)).toHaveLength(5);
+    }
     expect(freePreviewAttemptSeed(frConfig.slug)).toContain(frConfig.slug);
   });
 

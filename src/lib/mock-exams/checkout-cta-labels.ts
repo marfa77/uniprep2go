@@ -5,7 +5,7 @@ import { mockRunnerUiLocale } from "./runner-ui-locale";
 export const examPassCheckoutButtonLabel = EXAM_PASS_CHECKOUT_BUTTON;
 
 export function examPassCheckoutButtonLabelForMock(mockSlug: string): string {
-  return examPassCheckoutLabelForLocale(mockRunnerUiLocale(mockSlug));
+  return examPassCheckoutLabelForLocale(mockRunnerUiLocale(mockSlug), mockSlug);
 }
 
 /** @deprecated Use examPassCheckoutButtonLabel */

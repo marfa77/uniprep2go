@@ -10,6 +10,7 @@ import {
 import { freePreviewAttemptSeed } from "./free-preview";
 import {
   buildMockReport,
+  selectBalancedFreePreviewQuestions,
   selectSessionQuestions,
   shuffleQuestions,
   shuffleSessionOptionsOnly,
@@ -44,7 +45,7 @@ export function buildSessionQuestionSet(
   const target = requiredSessionQuestionCount(config, free);
 
   if (free) {
-    const preview = bank.slice(0, target);
+    const preview = selectBalancedFreePreviewQuestions(bank, config, target);
     if (preview.length < target) {
       console.warn(
         `[mock-session] ${config.slug} free: serving ${preview.length}/${target} questions (serveability-filtered bank)`,

@@ -1,6 +1,7 @@
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import type { DiagnosticTopicLabel } from "./result-upsell";
 import { EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
+import { formatExamPassListPriceDisplay } from "../exam-pass-checkout-pricing";
 import { mockPassCheckoutButtonLabel } from "./checkout-cta-labels";
 import type { MockPacingAnalysis } from "./types";
 
@@ -112,22 +113,32 @@ export type MockResultCopy = {
   reviewYourAnswerLabel: string;
 };
 
-const EXAM_PASS_CHECKOUT_BY_LOCALE: Partial<Record<MockRunnerUiLocale, string>> = {
-  fr: `Obtenir l'Exam Pass — ${EXAM_PASS_PRICE_USD} $ à vie`,
-  es: `Obtener Exam Pass — ${EXAM_PASS_PRICE_USD} $ de por vida`,
-  de: `Exam Pass holen — ${EXAM_PASS_PRICE_USD} $ lebenslang`,
-  nl: `Exam Pass halen — ${EXAM_PASS_PRICE_USD} $ levenslang`,
-  it: `Ottieni Exam Pass — ${EXAM_PASS_PRICE_USD} $ a vita`,
-  pt: `Obter Exam Pass — ${EXAM_PASS_PRICE_USD} $ vitalício`,
-  cs: `Získat Exam Pass — ${EXAM_PASS_PRICE_USD} $ navždy`,
-  pl: `Kup Exam Pass — ${EXAM_PASS_PRICE_USD} $ na zawsze`,
-  da: `Få Exam Pass — ${EXAM_PASS_PRICE_USD} $ livstid`,
-  fi: `Hanki Exam Pass — ${EXAM_PASS_PRICE_USD} $ elinikäinen`,
-  nb: `Skaff Exam Pass — ${EXAM_PASS_PRICE_USD} $ livstid`,
-  sv: `Skaffa Exam Pass — ${EXAM_PASS_PRICE_USD} $ livstid`,
+const EXAM_PASS_CHECKOUT_TEMPLATE_BY_LOCALE: Partial<Record<MockRunnerUiLocale, string>> = {
+  fr: "Obtenir l'Exam Pass — {price} à vie",
+  es: "Obtener Exam Pass — {price} de por vida",
+  de: "Exam Pass holen — {price} lebenslang",
+  nl: "Exam Pass halen — {price} levenslang",
+  it: "Ottieni Exam Pass — {price} a vita",
+  pt: "Obter Exam Pass — {price} vitalício",
+  cs: "Získat Exam Pass — {price} navždy",
+  pl: "Kup Exam Pass — {price} na zawsze",
+  da: "Få Exam Pass — {price} livstid",
+  fi: "Hanki Exam Pass — {price} elinikäinen",
+  nb: "Skaff Exam Pass — {price} livstid",
+  sv: "Skaffa Exam Pass — {price} livstid",
 };
 
 /** Checkout CTA when paywall blocks full mock — civic runner locales keep Exam Pass name and price. */
-export function examPassCheckoutLabelForLocale(locale: MockRunnerUiLocale): string {
-  return EXAM_PASS_CHECKOUT_BY_LOCALE[locale] ?? mockPassCheckoutButtonLabel;
+export function examPassCheckoutLabelForLocale(
+  locale: MockRunnerUiLocale,
+  examSlug?: string,
+): string {
+  const price = examSlug
+    ? formatExamPassListPriceDisplay({ examSlug })
+    : `$${EXAM_PASS_PRICE_USD}`;
+  const template = EXAM_PASS_CHECKOUT_TEMPLATE_BY_LOCALE[locale];
+  if (!template) {
+    return `Get Exam Pass — ${price} · lifetime`;
+  }
+  return template.replace("{price}", price);
 }

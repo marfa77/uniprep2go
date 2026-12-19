@@ -243,7 +243,7 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
         ? copy.mockCtaUnlimited(fullMockVerb, fullQuestionCount)
         : input.passRemaining > 0
           ? copy.mockCtaAttempts(fullMockVerb, fullQuestionCount, input.passRemaining)
-          : examPassCheckoutLabelForLocale(input.locale ?? "en");
+          : examPassCheckoutLabelForLocale(input.locale ?? "en", input.mockSlug);
 
   return {
     tone: pass ? "pass" : isFreeDiagnostic || report.verdict === "BORDERLINE RISK" ? "risk" : "fail",

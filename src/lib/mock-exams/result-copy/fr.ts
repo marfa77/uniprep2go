@@ -34,7 +34,9 @@ export const FR: MockResultCopy = {
   realityPassFull: (official) => `Mais une réussite à l’entraînement n’est pas l’examen. ${official}`,
   realityFail: (official) => `${official} Comblez ces lacunes avant de réserver ou de passer l’examen.`,
   officialPassLine: (examName, passingScore, questionCount) =>
-    `Seuil officiel ${examName} : ${passingScore}${questionCount ? ` sur ${questionCount} questions` : ""}.`,
+    `Seuil officiel ${examName} : ${passingScore}${
+      questionCount && !/\bsur\b/i.test(passingScore) ? ` sur ${questionCount} questions` : ""
+    }.`,
   officialFallback: (examBody) =>
     `Le seuil réel est fixé par ${examBody.replace(/\.+$/, "")}, pas par cette cible d’entraînement.`,
   closePackPass: (fullQuestionCount, packName, packPrice, packSavings) =>

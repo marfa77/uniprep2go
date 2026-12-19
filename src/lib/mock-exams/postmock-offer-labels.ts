@@ -1,6 +1,4 @@
-import {
-  POSTMOCK_OFFER_DISCOUNTED_PRICE_USD,
-} from "@/lib/postmock-offer/constants";
+import { formatExamPassPostmockPriceDisplay } from "@/lib/exam-pass-checkout-pricing";
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { mockRunnerUiLocale } from "./runner-ui-locale";
 
@@ -19,12 +17,15 @@ const PRIMARY_LABEL: Partial<Record<MockRunnerUiLocale, string>> = {
   sv: "Lås upp Exam Pass — {price} (25 % rabatt)",
 };
 
-export function postmockOfferPrimaryButtonLabelForLocale(locale: MockRunnerUiLocale): string {
-  const discounted = `$${POSTMOCK_OFFER_DISCOUNTED_PRICE_USD.toFixed(2)}`;
+export function postmockOfferPrimaryButtonLabelForLocale(
+  locale: MockRunnerUiLocale,
+  examSlug?: string,
+): string {
+  const discounted = formatExamPassPostmockPriceDisplay({ examSlug });
   const template = PRIMARY_LABEL[locale] ?? "Unlock Exam Pass — {price} (25% off)";
   return template.replace("{price}", discounted);
 }
 
 export function postmockOfferPrimaryButtonLabel(mockSlug: string): string {
-  return postmockOfferPrimaryButtonLabelForLocale(mockRunnerUiLocale(mockSlug));
+  return postmockOfferPrimaryButtonLabelForLocale(mockRunnerUiLocale(mockSlug), mockSlug);
 }

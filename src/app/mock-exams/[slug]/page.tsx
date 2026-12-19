@@ -286,7 +286,7 @@ export default async function MockExamPage({
       : null;
   const civicGuideChrome = civicPageLocale ? getCivicGuideChrome(civicPageLocale) : null;
   const civicExamPassCheckoutCta = civicPageLocale
-    ? examPassCheckoutLabelForLocale(civicPageLocale)
+    ? examPassCheckoutLabelForLocale(civicPageLocale, config.slug)
     : null;
   const genericCivicLocale = usesGenericCivicLandingSurface(config.slug)
     ? civicMockRunnerUiLocale(config.slug)
