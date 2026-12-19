@@ -243,9 +243,9 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "NHA ExCPT practice test",
   },
   "cfa-level-1-readiness-check": {
-    title: "CFA Level 1 Practice Test | 25Q Free, 60Q Timed",
+    title: "CFA Level 1 Practice Test 2027 | 25Q Free, 60Q",
     description:
-      "Free CFA Level 1 practice test: 25 questions, no signup, then 60 in 90 minutes with topic scores. Official exam: 180 questions, two 135-minute sessions.",
+      "Free CFA Level 1 practice test: 25 questions, no signup, then 60 in 90 minutes on 2027 topic weights with topic scores. Official: 180Q, two 135-minute sessions.",
     keywords: [
       "cfa level 1 practice test",
       "cfa practice test",
@@ -460,9 +460,9 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "Life & Health insurance practice test",
   },
   "frm-part-1-readiness-check": {
-    title: "FRM Part 1 Practice Test Free 2027 | 25Q + 50Q",
+    title: "FRM Part 1 Practice Test 2027 | 25Q Free, 50Q",
     description:
-      "FRM Part 1 practice test: free 25 questions, no signup; full mock 50 questions in 120 minutes across GARP’s four topics. Official Part 1 is 100 MCQs in 4 hours (garp.org). Then Exam Pass $25 (lifetime).",
+      "FRM Part 1 practice test: 25 questions free, then 50 timed in 120 minutes across GARP’s four topics. Official Part 1 is 100 MCQs in 4 hours (garp.org). Exam Pass $25 (lifetime).",
     keywords: [
       "frm level 1 mock test",
       "frm part 1 mock test",
@@ -526,9 +526,9 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "NBRC TMC practice test",
   },
   "series-63-readiness-check": {
-    title: "Series 63 Practice Test Free 2027 | 60Q, 25Q Free",
+    title: "Series 63 Practice Test 2027 | 25Q Free, 60Q Mock",
     description:
-      "Series 63 practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions on NASAA state law topics, 90 minutes, 72% target, topic readiness scoring — then fix weak law rows before the state sit. Independent — not official NASAA material.",
+      "Series 63 practice test: 25 NASAA law questions free, then 60 timed in 90 minutes with topic scores. Official: 60 scored / 75 min / pass 72 (verify nasaa.org). Not NASAA material.",
     keywords: [
       "series 63 practice test",
       "free series 63 practice test",
@@ -579,9 +579,9 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "Property & Casualty insurance practice test",
   },
   "gmat-focus-readiness-check": {
-    title: "Free GMAT Practice Test 2027 | 45-Question Mock",
+    title: "Free GMAT Practice Test 2027 | 25Q, 45Q Mock",
     description:
-      "Current-GMAT practice: free 25-question diagnostic, full mock 45 timed questions across Quant, Verbal, and Data Insights. Official exam is 64Q / 2h15 / 205–805. SuperScore live since Aug 2026. UniPrep bank rewritten October 2026 (no SC, no Quant geometry). Independent — not GMAC material.",
+      "GMAT practice test 2027: 25 questions free, then 45 timed across Quant, Verbal, and Data Insights. Official: 64Q / 2h15 / 205–805. SuperScore since Aug 2026. Not GMAC material.",
     keywords: [
       "gmat practice test",
       "gmat focus practice test",
@@ -595,6 +595,37 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     audience:
       "MBA and business master's applicants who want a baseline timed diagnostic before official GMAC prep or tutoring.",
     practiceTestLabel: "GMAT practice test",
+  },
+  "nclex-rn-readiness-check": {
+    title: "NCLEX-RN Practice Test 2027 | 25Q Free, 60Q Mock",
+    description:
+      "NCLEX-RN practice test: 25 questions free, then 60 timed clinical items with topic scores. Official CAT: 85–150 items / 5 hours (2026 test plan through Mar 2029). Not NCSBN material.",
+    keywords: [
+      "nclex-rn practice test",
+      "nclex practice questions",
+      "rn license exam practice test",
+      "free nclex-rn practice exam",
+    ],
+    headline: "NCLEX-RN Practice Test — Free Diagnostic + Timed Mock",
+    intro:
+      "An NCLEX-RN practice test here gives a fixed-length baseline before the adaptive CAT: **25 questions free, no signup**, then **60 timed questions in 75 minutes** grouped into Client Needs areas with a weak-topic report. NCSBN’s official exam is **computer-adaptive (85–150 items, up to five hours, including 15 unscored pretest items and three six-item case studies)** under the **2026 RN Test Plan (through 31 March 2029)** — verify fees and eligibility on ncsbn.org (US registration **$350 from 1 Feb 2027**). Repair pharmacology and prioritization gaps in the [NCLEX-RN Anki deck](/decks/nclex-rn-anki-deck); not NCSBN exam material.",
+    officialFormat:
+      "Official (NCSBN, verify at nclex.com): CAT 85–150 items / up to 5 hours / 2026 RN Test Plan. UniPrep: 25Q free, 60Q / 75 min / 70% readiness target.",
+    audience:
+      "RN graduates and repeat testers who want a free timed baseline before NCSBN’s adaptive exam.",
+    practiceTestLabel: "NCLEX-RN practice test",
+    examFaqs: [
+      {
+        question: "How many questions are on the NCLEX-RN?",
+        answer:
+          "Between 85 and 150 items in up to five hours on the adaptive exam, including 15 unscored pretest items (2026 RN Test Plan). This mock is a fixed 60-question diagnostic — not adaptive.",
+      },
+      {
+        question: "Is there a free NCLEX-RN practice test?",
+        answer:
+          "Yes — start with 25 questions free on this page, then optionally run the full 60-question timed check via Exam Pass.",
+      },
+    ],
   },
   "sat-readiness-check": {
     title: "Free Digital SAT Practice Test | 49-Question Mock",
@@ -1455,9 +1486,9 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "MRICS Quantity Surveying practice test",
   },
   "cfa-level-2-readiness-check": {
-    title: "CFA Level 2 Practice Exam | 25Q Free, 60Q Timed",
+    title: "CFA Level 2 Practice Exam 2027 | 25Q Free, 60Q",
     description:
-      "Free CFA Level 2 practice exam: 25 questions, no signup, then 60 vignettes in 120 minutes with topic scores. Official exam: 88 items, 22 vignettes, 4h24.",
+      "Free CFA Level 2 practice exam: 25 vignette questions free, then 60 in 120 minutes with topic scores. Official: 88 item-set questions in 22 vignettes / 4h24.",
     keywords: [
       "cfa level 2 practice exam",
       "cfa level 2 practice test",

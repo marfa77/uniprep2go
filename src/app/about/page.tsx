@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site";
 import { btnSecondary } from "@/lib/ui-button-classes";
 
 const aboutDescription =
-  "UniPrep2Go is an independent exam-prep publisher: original timed mocks mapped to official outlines, then focused Anki decks and PDFs for weak-topic repair. Not affiliated with FINRA, CFA Institute, GARP, PTCB, or state exam bodies.";
+  "Independent US exam prep: free timed mocks with topic reports, plus Anki decks and PDFs to fix weak topics. Not affiliated with FINRA or CFA Institute.";
 
 export const metadata: Metadata = withAiMetadata(
   {

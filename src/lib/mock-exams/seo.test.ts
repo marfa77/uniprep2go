@@ -66,8 +66,8 @@ describe("mock exam SEO", () => {
     const cfaL2 = getMockExamConfig("cfa-level-2-readiness-check");
     expect(cfaL1).toBeDefined();
     expect(cfaL2).toBeDefined();
-    expect(buildMockSeoTitle(cfaL1!)).toBe("CFA Level 1 Practice Test | 25Q Free, 60Q Timed");
-    expect(buildMockSeoTitle(cfaL2!)).toBe("CFA Level 2 Practice Exam | 25Q Free, 60Q Timed");
+    expect(buildMockSeoTitle(cfaL1!)).toBe("CFA Level 1 Practice Test 2027 | 25Q Free, 60Q");
+    expect(buildMockSeoTitle(cfaL2!)).toBe("CFA Level 2 Practice Exam 2027 | 25Q Free, 60Q");
     expect(buildMockSeoDescription(cfaL1!)).toContain("CFA Level 1 practice test");
     expect(buildMockSeoDescription(cfaL1!)).not.toContain("$9.99");
     expect(buildMockSeoDescription(cfaL2!)).toContain("CFA Level 2 practice exam");

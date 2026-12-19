@@ -46,7 +46,10 @@ const FORMULA_CARDS = deck.cards.filter((c) => c.formula).length;
 const botDecks = studyManifestDecks();
 const deckListLine = botDecks.map((d) => `${d.title} (${d.cardCount} cards)`).join("; ");
 
-const directAnswer = `Study UniPrep2Go Exam Pass decks as flashcards inside Telegram (@uniprep2go_bot). Open the bot and tap Open flashcards: swipe right if you knew a card and left to see it again. Preview users get ${PREVIEW_CARDS_PER_TOPIC} cards per topic; Exam Pass buyers (${EXAM_PASS_PRICE_USD} USD, lifetime per exam) unlock every card for exams they own. Decks in the bot today: ${deckListLine}.`;
+const metaDescription =
+  "Exam Pass flashcards in Telegram (@uniprep2go_bot): swipe CFA and finance decks on your phone. Free preview per topic; Exam Pass unlocks all cards.";
+
+const directAnswer = `Study UniPrep2Go Exam Pass decks as flashcards inside Telegram (${BOT_HANDLE}). Open the bot and tap Open flashcards: swipe right if you knew a card and left to see it again. Preview users get ${PREVIEW_CARDS_PER_TOPIC} cards per topic; Exam Pass buyers (${EXAM_PASS_PRICE_USD} USD, lifetime per exam) unlock every card for exams they own. Decks in the bot today: ${deckListLine}.`;
 
 const botPath = [
   { step: `Open ${BOT_HANDLE} in Telegram and press Start`, time: "10 s" },
@@ -114,12 +117,12 @@ const faqs = [
 
 export const metadata: Metadata = withAiMetadata(
   {
-    title: leafPageTitle("Exam Pass Flashcards in Telegram | Swipe to Study"),
-    description: directAnswer,
+    title: leafPageTitle("Telegram Exam Pass Flashcards | Swipe to Study"),
+    description: metaDescription,
     alternates: { canonical: "/study-in-telegram" },
     openGraph: {
       title: "Exam Pass flashcards in Telegram",
-      description: directAnswer,
+      description: metaDescription,
       url: "/study-in-telegram",
       type: "article",
     },

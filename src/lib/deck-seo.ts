@@ -788,7 +788,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "US and global CFA Level 1 candidates use a focused spaced-repetition deck (not a mega-dump) to apply the Standards, formulas and accounting rules across all 10 topics. Every card is a short case with a worked example and the common mistake. Start with the free timed mock, and add the formula sheet PDF if you want printable tables.",
   },
   "cfa-level-2-anki-deck": {
-    title: "CFA Level 2 Anki 2026 | 495 Cards + 60Q Mock (25Q Free)",
+    title: "CFA Level 2 Anki 2027 | 495 Cards + 60Q Mock (25Q Free)",
     headline: "CFA Level 2 Exam Prep — 495 Vignette Cards + Free Mock",
     studyLabel: "CFA Level 2 exam prep",
     description:
@@ -874,7 +874,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Series 7 Flashcards — 300 Top-Off Cards + 60Q Mock (25Q Free)",
     studyLabel: "Series 7 flashcards",
     description:
-      "Series 7 flashcards for FINRA Top-Off: 300 Anki cards (suitability, products, options, order flow) plus a 60-question timed practice test (free 25-question version) with job-function scoring. Official exam 130 questions (125 scored + 5 pretest) / 3h45 / pass 72 / FINRA fee $395. Independent — not FINRA material.",
+      "Series 7 flashcards: 300 FINRA Top-Off Anki cards plus a free 25Q diagnostic and 60Q timed mock with job-function scores. Official: 130Q / 3h45 / pass 72. Not FINRA material.",
     keywords: [
       "series 7 flashcards",
       "series 7 anki",
@@ -1017,11 +1017,11 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "US P&C licensing candidates drill policy structures, exclusions, and commercial lines on Anki, then use the free readiness check before state exam registration.",
   },
   "servsafe-manager-complete-study-guide": {
-    title: "ServSafe Manager Study Guide | PDF + 70 Questions",
+    title: "ServSafe Manager Study Guide 2027 | PDF + 70Q",
     headline: "ServSafe Manager Exam Prep — Printable Study Guide + 70 Questions",
     studyLabel: "ServSafe Manager exam prep",
     description:
-      "ServSafe Manager printable PDF study guide: 40 pages, 70 practice questions with rationales, 2-page cram sheet, and 7-day study plan. Pairs with the 300-card Anki deck and 90-question mock (free 25-question version).",
+      "ServSafe Manager PDF study guide: 40 pages, 70 practice questions, cram sheet, and 7-day plan. Pairs with the 300-card deck and free 25Q mock. Verify pass score on servsafe.com.",
     keywords: [
       "servsafe manager study guide pdf",
       "servsafe manager practice questions",
@@ -1341,6 +1341,8 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     title: "2027 PMP Exam Prep | 346 cards + Free Practice Test",
     // H1: per-slug override so only the year token changes (template output was "2026 PMP Exam Prep — 346 cards + Free Mock").
     headline: "2027 PMP Exam Prep — 346 cards + Free Mock",
+    description:
+      "2027 PMP prep: 346 ECO flashcards (People, Process, Business Environment) plus free domain mock. Official 180Q / 240 min. Independent — not PMI material.",
   },
   "bench-energy-oil-trader-anki-deck": {
     title: "Oil Trader Lexicon | 211 Crude Oil Anki Cards",

@@ -1930,6 +1930,16 @@ Run the [60-question Series 7 practice test (free 25-question version)](/mock-ex
 
 Representatives mix suitability standards for elderly clients, options exercise vs assignment, and when a principal must approve a trade. Cards isolate those rule boundaries. After Top-Off, state registration often still needs [Series 63 flashcards](/decks/series-63-anki-deck).`,
 
+  "servsafe-manager-complete-study-guide": `### What is inside (2027 manager sit)
+
+Printable **40-page ServSafe Manager PDF**: eight exam domains, **70 exam-style questions with rationales**, a **2-page cram sheet** (danger zone, cooking temps, Big 6, allergens), **7-day study plan**, glossary, and last-day checklist. Pairs with the [300-card ServSafe Manager Anki deck](/decks/servsafe-manager-anki-deck) and the [free ServSafe Manager mock](/mock-exams/servsafe-manager-mock) (25 questions free, then 90 timed).
+
+Official exam remains **90 questions (80 scored + 10 pilot) / 2 hours**; ServSafe’s FAQ currently lists **70% (56/80 scored)** as the pass mark — **verify on servsafe.com before you schedule**.
+
+### Study workflow
+
+Run the free mock for domain scores → read the PDF chapters for weak domains → drill matching Anki cards → reuse the cram sheet on exam morning. Independent prep — not National Restaurant Association material.`,
+
   "servsafe-manager-anki-deck": `### What is inside
 
 Food safety manager prompts: TCS temperature danger zone (41°F–135°F), cooking temperatures for poultry and ground meat, HACCP principles, hand-washing sequence, cross-contamination controls, Big 6 pathogens, and manager verification duties. Cards mirror ServSafe Manager domain language.

@@ -8,7 +8,7 @@ import {
   getPricedDeckBySlug,
   getPricedDecksByCategory,
 } from "@/lib/checkout-pricing";
-import { formatDeckContentLabel } from "@/lib/decks";
+import { formatDeckContentLabel, getDeckBySlug } from "@/lib/decks";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { finalize, leafPageTitle, shouldIndexMockExam } from "@/lib/seo";
@@ -40,6 +40,51 @@ const financeMockSlugs = [
 ] as const;
 
 /** Money-wave securities decks live as `professional` in catalog — pin them on this hub. */
+const financePathwayRows = [
+  {
+    exam: "CFA Level 1",
+    mockHref: "/mock-exams/cfa-level-1-readiness-check",
+    deckHref: "/decks/cfa-level-1-anki-deck",
+    note: "25Q free → 60Q timed mock; 348-card deck on 2027 weights",
+  },
+  {
+    exam: "CFA Level 2",
+    mockHref: "/mock-exams/cfa-level-2-readiness-check",
+    deckHref: "/decks/cfa-level-2-anki-deck",
+    note: "Vignette practice exam + item-set Anki repair",
+  },
+  {
+    exam: "FRM Part 1",
+    mockHref: "/mock-exams/frm-part-1-readiness-check",
+    deckHref: "/decks/frm-part-1-anki-deck",
+    note: "50Q timed mock; GARP four-topic deck",
+  },
+  {
+    exam: "FINRA SIE",
+    mockHref: "/mock-exams/sie-full-mock",
+    deckHref: "/decks/sie-exam-anki-deck",
+    note: "SIE ladder entry before Series 7",
+  },
+  {
+    exam: "Series 7 Top-Off",
+    mockHref: "/mock-exams/series-7-readiness-check",
+    deckHref: "/decks/series-7-anki-deck",
+    note: "300-card flashcards + 60Q suitability mock",
+  },
+  {
+    exam: "Series 63",
+    mockHref: "/mock-exams/series-63-readiness-check",
+    deckHref: "/decks/series-63-anki-deck",
+    note: "NASAA state-law mock after SIE / 7 prep",
+  },
+] as const;
+
+const financeSampleDeckSlugs = [
+  "cfa-level-1-anki-deck",
+  "frm-part-1-anki-deck",
+  "sie-exam-anki-deck",
+] as const;
+
 const securitiesMoneyDeckSlugs = [
   "series-65-anki-deck",
   "series-6-anki-deck",
@@ -58,7 +103,7 @@ export async function generateMetadata(): Promise<Metadata> {
     finalize({
       title,
       description:
-        "Finance and securities Anki decks for FINRA SIE → 7 → 63, Series 65/6/66, CFA, FRM, CFP, MLO, and EA — each paired with a free timed practice test.",
+        "Finance Anki decks for SIE, Series 7 & 63, CFA, FRM, and MBA tests — each linked to a free 25-question timed mock with topic scores. Independent prep.",
       alternates: { canonical: "/finance-anki-decks" },
       openGraph: {
         title: "Finance Anki Decks | FINRA, Series 65, CFA | UniPrep2Go",
@@ -170,6 +215,106 @@ export default async function FinanceAnkiDecksPage() {
         </div>
 
         <HubAboutIntro introMarkdown={hubIntro.intro} />
+
+        <section className="mt-10 max-w-3xl" id="finance-2027">
+          <h2 className="text-2xl font-semibold tracking-tight">2027 finance exam snapshot</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-8 text-[#4f493e]">
+            <li>
+              <strong>CFA Level I & II:</strong> 2027 topic outlines and windows are on cfainstitute.org — start
+              with the matching{" "}
+              <Link className="text-navy underline-offset-4 hover:underline" href="/mock-exams/cfa-level-1-readiness-check">
+                Level 1
+              </Link>{" "}
+              or{" "}
+              <Link className="text-navy underline-offset-4 hover:underline" href="/mock-exams/cfa-level-2-readiness-check">
+                Level 2
+              </Link>{" "}
+              practice test before buying a deck.
+            </li>
+            <li>
+              <strong>FRM Part 1:</strong> GARP lists 100 MCQs in 4 hours per cycle — use the{" "}
+              <Link className="text-navy underline-offset-4 hover:underline" href="/mock-exams/frm-part-1-readiness-check">
+                FRM Part 1 practice test
+              </Link>{" "}
+              for a 50-question timed baseline.
+            </li>
+            <li>
+              <strong>FINRA securities:</strong> FINRA publishes shorter Series 7 retake waiting periods from
+              19 January 2027 — confirm qualification fees and forms on finra.org before you schedule.
+            </li>
+            <li>
+              <strong>GMAT:</strong> SuperScore on Official Score Reports has been live since 12 August 2026; our{" "}
+              <Link className="text-navy underline-offset-4 hover:underline" href="/mock-exams/gmat-focus-readiness-check">
+                GMAT practice test
+              </Link>{" "}
+              matches the current three-section exam (not Sentence Correction).
+            </li>
+          </ul>
+        </section>
+
+        <section className="mt-10" id="core-pathways">
+          <h2 className="text-2xl font-semibold tracking-tight">Core mock ↔ deck pathways</h2>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#18140f]/15 font-mono text-xs uppercase tracking-[0.18em] text-[#7a6e5a]">
+                  <th className="px-3 py-3 font-medium">Exam</th>
+                  <th className="px-3 py-3 font-medium">Free practice test</th>
+                  <th className="px-3 py-3 font-medium">Anki deck</th>
+                  <th className="px-3 py-3 font-medium">What you get</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#18140f]/10">
+                {financePathwayRows.map((row) => (
+                  <tr key={row.exam}>
+                    <td className="px-3 py-3 font-medium">{row.exam}</td>
+                    <td className="px-3 py-3">
+                      <Link className="text-navy font-semibold" href={row.mockHref}>
+                        Start mock
+                      </Link>
+                    </td>
+                    <td className="px-3 py-3">
+                      <Link className="text-navy font-semibold" href={row.deckHref}>
+                        View deck
+                      </Link>
+                    </td>
+                    <td className="px-3 py-3 text-[#4f493e]">{row.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="mt-12 max-w-3xl" id="sample-flashcards">
+          <h2 className="text-2xl font-semibold tracking-tight">Sample flashcard previews</h2>
+          <p className="mt-3 text-base leading-8 text-[#4f493e]">
+            Three real card fronts from live finance decks — full backs ship in the downloadable .apkg.
+          </p>
+          <ol className="mt-6 space-y-6">
+            {financeSampleDeckSlugs.map((slug) => {
+              const deck = getDeckBySlug(slug);
+              const sample = deck?.sampleCards[0];
+              if (!deck || !sample) return null;
+              return (
+                <li key={slug} className="border-t border-[#18140f]/10 pt-6 first:border-t-0 first:pt-0">
+                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#1f3a5f]">
+                    {deck.shortName}{" "}
+                    <Link className="normal-case tracking-normal underline-offset-4 hover:underline" href={`/decks/${slug}`}>
+                      (deck)
+                    </Link>
+                  </p>
+                  <p className="mt-2 text-base font-medium leading-7">{sample.question}</p>
+                  <p className="mt-2 text-sm leading-7 text-[#4f493e]">
+                    <span className="font-semibold text-[#18140f]">Answer snapshot:</span>{" "}
+                    {sample.answer.slice(0, 220)}
+                    {sample.answer.length > 220 ? "…" : ""}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
 
         <section className="mt-10 max-w-3xl" id="how-it-works">
           <h2 className="text-2xl font-semibold tracking-tight">How finance prep works here</h2>

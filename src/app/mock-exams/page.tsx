@@ -71,7 +71,7 @@ export async function generateMetadata(): Promise<Metadata> {
     finalize({
       title: leafPageTitle("Free Mock Exams 2027 | SIE, CFA, FRM, ServSafe & More"),
       description:
-        "Timed mock exams for SIE, CFA, FRM, ServSafe, PTCB, insurance, and real estate — free 25-question diagnostic, then $25 Exam Pass per exam for unlimited full-length attempts. Topic scoring, answer review, no signup.",
+        "Timed mocks for SIE, CFA, FRM, ServSafe & more: 25 questions free, then $25 Exam Pass per exam for full sessions. Topic scores and answer review — no signup.",
       keywords: [
         "free practice test",
         "free sie practice test",

@@ -40,7 +40,7 @@ describe("buildDeckExamVersionModel", () => {
     expect(model!.sourceUrl.startsWith("https://www.cfainstitute.org")).toBe(true);
     expect(model!.lastReviewed).toMatch(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/);
     expect(model!.covers).toContain("495 cards");
-    expect(model!.version).toContain("2026");
+    expect(model!.version).toContain("2027");
   });
 
   it("builds NEBOSH model with GIC2 disclaimer", () => {

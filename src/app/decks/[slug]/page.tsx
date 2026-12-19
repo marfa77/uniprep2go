@@ -605,30 +605,38 @@ export default async function DeckPage({
                 Real excerpts from the PDF so you can judge layout and depth before checkout.
               </p>
             ) : null}
-            <div className="mt-5 space-y-6">
-              {deck.sampleCards.slice(0, 1).map((card) => (
-                <DeckSampleCard
-                  card={card}
-                  format={deck.format}
-                  key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
-                />
-              ))}
-            </div>
-            {deck.sampleCards.length > 1 ? (
-              <CollapsibleDetails
-                summary={`Show ${deck.sampleCards.length - 1} more ${deck.format === "PDF" ? "PDF previews" : "sample cards"}`}
-              >
-                <div className="space-y-6">
-                  {deck.sampleCards.slice(1).map((card) => (
-                    <DeckSampleCard
-                      card={card}
-                      format={deck.format}
-                      key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
-                    />
-                  ))}
-                </div>
-              </CollapsibleDetails>
-            ) : null}
+            {(() => {
+              const inlineSampleCount = Math.min(3, deck.sampleCards.length);
+              const collapsedSamples = deck.sampleCards.slice(inlineSampleCount);
+              return (
+                <>
+                  <div className="mt-5 space-y-6">
+                    {deck.sampleCards.slice(0, inlineSampleCount).map((card) => (
+                      <DeckSampleCard
+                        card={card}
+                        format={deck.format}
+                        key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
+                      />
+                    ))}
+                  </div>
+                  {collapsedSamples.length > 0 ? (
+                    <CollapsibleDetails
+                      summary={`Show ${collapsedSamples.length} more ${deck.format === "PDF" ? "PDF previews" : "sample cards"}`}
+                    >
+                      <div className="space-y-6">
+                        {collapsedSamples.map((card) => (
+                          <DeckSampleCard
+                            card={card}
+                            format={deck.format}
+                            key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
+                          />
+                        ))}
+                      </div>
+                    </CollapsibleDetails>
+                  ) : null}
+                </>
+              );
+            })()}
           </section>
         ) : null}
 

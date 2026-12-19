@@ -4605,7 +4605,7 @@ const rawDecks: Deck[] = [
     subtitle: "40-page printable ServSafe Manager PDF guide with cram sheets, practice questions, and answer rationales.",
     directAnswer:
       "UniPrep2Go sells an independent ServSafe Manager Complete Study Guide PDF with 40 pages of study content: 8 exam domains fully explained, a 7-day study plan, a 2-page quick-reference cram sheet, 70 exam-style multiple-choice questions, complete answer rationales, glossary, last-day checklist, and companion notes for drilling the 300-card Anki deck. It is delivered as a printable PDF digital download for {PRICE} through Gumroad. The guide is an independent study aid and is not official ServSafe, National Restaurant Association, FDA, or health department material.",
-    lastUpdated: "2026-06-02",
+    lastUpdated: "2026-12-19",
     audience:
       "First-time ServSafe Manager test takers, retesters, restaurant managers, and busy food service professionals who want a structured printable review system.",
     format: "PDF",
@@ -4618,7 +4618,7 @@ const rawDecks: Deck[] = [
       topics:
         "ServSafe Manager complete study guide: 8 exam domains, quick-reference cram sheet, Big 6 pathogens, allergens, time and temperature control, flow of food, cleaning and sanitizing, facilities, HACCP, 70 practice questions, answer rationales, glossary, last-day checklist, and companion Anki deck workflow",
       formulas: "Printable PDF review pages, FDA Food Code-aligned quick-reference rules, exam-style practice questions, answer rationales, and last-day checklist",
-      examYear: "Current ServSafe Manager food safety review",
+      examYear: "ServSafe Manager (verify pass score on servsafe.com, 2026–2027)",
       delivery: "Printable PDF digital download through Gumroad",
     },
     topicCoverage: [

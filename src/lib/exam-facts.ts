@@ -1157,9 +1157,9 @@ const examProfiles: Record<string, ExamFactsProfile> = {
   },
   "cfa-level-2": {
     examKey: "cfa-level-2",
-    pageHeading: "CFA Level 2 Exam — Facts, Topic Weights & Prep",
+    pageHeading: "CFA Level 2 Exam — 2027 Facts, Topic Weights & Prep",
     intro:
-      "The CFA Level 2 exam uses vignette-based item sets for investment professionals who passed Level 1. This page summarizes exam structure, topic weights, and independent UniPrep2Go study products (not official CFA Institute material).",
+      "The CFA Level 2 exam uses vignette-based item sets for investment professionals who passed Level 1. This page summarizes structure and 2027 topic weights read on cfainstitute.org in November 2026, plus independent UniPrep2Go study products (not official CFA Institute material).",
     exam_facts: {
       exam_name: "CFA Level 2",
       administered_by: "CFA Institute",
@@ -1169,7 +1169,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       time_limit: "4 hours 24 minutes total (two 132-minute sessions with an optional break)",
       passing_score: "No fixed passing score published; CFA Institute sets the MPS each cycle",
       delivery: "Computer-based at Prometric test centers",
-      outline_effective_date: "2026 Level II topic outline (CFA Institute)",
+      outline_effective_date: "2027 Level II topic outline (CFA Institute — verify on cfainstitute.org)",
       verify_at_url: "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-ii-exam",
     },
     official_sources: [

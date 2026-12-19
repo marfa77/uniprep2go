@@ -162,6 +162,16 @@ import { examPassCheckoutLabelForLocale } from "@/lib/mock-exams/mock-result-cop
 
 export const revalidate = 3600;
 
+/** GSC P1 mocks — show worked rationales in SSR HTML for CTR / indexing. */
+const SSR_WORKED_SAMPLE_MOCK_SLUGS = new Set([
+  "cfa-level-1-readiness-check",
+  "cfa-level-2-readiness-check",
+  "frm-part-1-readiness-check",
+  "gmat-focus-readiness-check",
+  "nclex-rn-readiness-check",
+  "series-63-readiness-check",
+]);
+
 export function generateStaticParams() {
   return getAllMockExams().map((config) => ({ slug: config.slug }));
 }
@@ -756,12 +766,7 @@ export default async function MockExamPage({
                 : getPinnedSampleQuestionIds(config.slug)
             }
             questions={sampleQuestions}
-            workedCount={
-              config.slug === "cfa-level-1-readiness-check" ||
-              config.slug === "cfa-level-2-readiness-check"
-                ? 3
-                : 0
-            }
+            workedCount={SSR_WORKED_SAMPLE_MOCK_SLUGS.has(config.slug) ? 3 : 0}
           />
           </div>
         ) : null}
