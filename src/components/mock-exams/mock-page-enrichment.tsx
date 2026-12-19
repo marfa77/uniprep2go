@@ -12,6 +12,7 @@ import {
   getRelatedForMock,
 } from "@/lib/exam-families";
 import { getMocksByVertical } from "@/lib/mock-exams/hub-clusters";
+import { isMockVerticalHubRoutable, mockVerticalHubHref } from "@/lib/mock-vertical-hub";
 import { shouldIndexMockExam } from "@/lib/seo";
 import { getMockOfficialResources, type MockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
@@ -78,14 +79,21 @@ export function MockExamBreadcrumb({
       <span aria-hidden className="mx-2">
         /
       </span>
-      {verticalLabel ? (
+      {verticalLabel && isMockVerticalHubRoutable(config.verticalId) ? (
         <>
           <Link
             className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-            href={`/mock-exams/v/${config.verticalId}`}
+            href={mockVerticalHubHref(config.verticalId)}
           >
             {verticalLabel}
           </Link>
+          <span aria-hidden className="mx-2">
+            /
+          </span>
+        </>
+      ) : verticalLabel ? (
+        <>
+          <span>{verticalLabel}</span>
           <span aria-hidden className="mx-2">
             /
           </span>
@@ -294,11 +302,11 @@ export function MockRelatedExamsSection({
             {enrichment?.relatedExamsBrowseHub ?? hubLink.anchor}
           </Link>
         </p>
-      ) : vertical ? (
+      ) : vertical && isMockVerticalHubRoutable(config.verticalId) ? (
         <p className="mt-4 text-sm">
           <Link
             className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-            href={`/mock-exams/v/${config.verticalId}`}
+            href={mockVerticalHubHref(config.verticalId)}
           >
             Browse all {vertical.label} mocks →
           </Link>
