@@ -37,7 +37,7 @@ const PADDING = new RegExp(
 );
 
 type Gate = { level: string; name: string; ok: boolean; detail?: string[] };
-type Audit = { slug: string; n: number; gates: Gate[] };
+type Audit = { slug: string; n: number; gates: Gate[] } | { slug: string; error: string };
 
 const liveDecks = new Set(availableDecks.map((d) => d.slug));
 const mocks = mockExamConfigs.filter((c) => c.status === "live");
@@ -79,8 +79,10 @@ const rows: Row[] = mocks.map((m) => {
   const bank = getQuestionBank(m.slug) ?? [];
   const issues: string[] = [];
   const audit = audits.get(m.slug);
-  const fails = audit?.gates.filter((g) => g.level === "FAIL" && !g.ok).map((g) => g.name.replace(/ (=|<=|>=).*$/, "")) ?? [];
-  const failGates = audit?.gates.filter((g) => g.level === "FAIL" && !g.ok) ?? [];
+  const gates = audit && "gates" in audit ? audit.gates : null;
+  if (!gates) issues.push("bank quality not audited: missing git export or audit result");
+  const failGates = gates?.filter((g) => g.level === "FAIL" && !g.ok) ?? [];
+  const fails = failGates.map((g) => g.name.replace(/ (=|<=|>=).*$/, ""));
   const affected = new Set(
     failGates.flatMap((g) => (g.detail ?? []).flatMap((d) => String(d).split(/[<:]/)[0].startsWith(m.slug) ? [String(d).split(/[<:]/)[0]] : [])),
   ).size;
@@ -96,6 +98,7 @@ const rows: Row[] = mocks.map((m) => {
   const civic = m.slug in citizenshipBanksBySlug;
   const status: Row["status"] =
     civic ? "civic"
+    : !gates ? "unreviewed"
     : padded > 0 || structural || affected > Math.max(6, bank.length * 0.1) ? (fails.length || padded ? "rewrite" : "ok")
     : fails.length > 0 ? "point-fix"
     : bank.length < hardFloor ? "small-bank"

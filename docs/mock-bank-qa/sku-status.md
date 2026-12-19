@@ -1,19 +1,19 @@
 # SKU status board
 
-Generated 2026-12-06 by `npm run sku:status` from the live mock configs, the git bank exports, `audit:bank-quality` and the dated rows in `bank-audit-ledger.md`. Do not edit by hand: add a ledger row for the work, then re-run.
+Generated 2026-12-19 by `npm run sku:status` from the live mock configs, the git bank exports, `audit:bank-quality` and the dated rows in `bank-audit-ledger.md`. Do not edit by hand: add a ledger row for the work, then re-run.
 
 Status: **ok** = 0 FAIL gates, no padding, bank at floor, content review in the ledger · **thin-bank** = clean and reviewed but bank below the 2× floor · **unreviewed** = mechanically clean, never content-reviewed · **small-bank** = clean gates but the unique bank is too small for Mock Pass retakes (60-from-60, 75-from-75…) · **point-fix** = FAIL gates on ≤10% of items (or ≤6), fixable in place · **civic** = citizenship test built on the official question pool (separate standard; never rebuilt from mock fixes; gates shown for reference) · **rewrite** = FAIL on >10% of items, a bank-level FAIL (key bias, longest-correct rate) or length padding. Small banks also list “bank N for NQ session” under issues.
 
 | Status | SKUs | with live Anki |
 |---|---|---|
-| ok | 98 | 56 |
+| ok | 96 | 54 |
 | thin-bank | 0 | 0 |
-| unreviewed | 0 | 0 |
-| small-bank | 12 | 0 |
+| unreviewed | 1 | 1 |
+| small-bank | 1 | 0 |
 | point-fix | 0 | 0 |
-| rewrite | 67 | 14 |
+| rewrite | 1 | 1 |
 | civic | 19 | 19 |
-| **total live mocks** | **196** | **89** |
+| **total live mocks** | **118** | **75** |
 
 Products without a mock and catalog totals: bottom of this file.
 
@@ -21,85 +21,9 @@ Products without a mock and catalog totals: bottom of this file.
 
 | Status | Mock | Anki | Session / bank | Last work | Issues |
 |---|---|---|---|---|---|
-| rewrite | `ak-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ar-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (15 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `az-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `co-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ga-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `il-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (19 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ma-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (15 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `mi-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (16 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nc-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (20 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nj-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (17 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `oh-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (14 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `pa-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `va-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (16 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `wa-real-estate-readiness-check` | live | 60 / 60 | — | FAIL (20 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `alcohol-server-readiness-check` | planned | 60 / 60 | — | FAIL (55 items + bank-level): template/thin distractor notes, thin/template explanations, each key letter 15-35% (n>=40); bank 60 for 60Q session; no content review in ledger |
-| rewrite | `aswb-masters-readiness-check` | planned | 60 / 60 | — | FAIL (16 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `cdl-air-brakes-readiness-check` | planned | 60 / 60 | — | FAIL (45 items + bank-level): template/thin distractor notes, thin/template explanations, each key letter 15-35% (n>=40); bank 60 for 60Q session; no content review in ledger |
-| rewrite | `cdl-combination-readiness-check` | planned | 60 / 60 | — | FAIL (45 items): thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `cdl-doubles-triples-readiness-check` | planned | 60 / 60 | — | FAIL (42 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `cdl-passenger-readiness-check` | planned | 60 / 60 | — | FAIL (26 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `cdl-tankers-readiness-check` | planned | 60 / 60 | — | FAIL (51 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `cosmetology-state-readiness-check` | planned | 60 / 60 | — | FAIL (8 items): template/thin distractor notes; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ct-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (15 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `de-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (15 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `esthetician-state-readiness-check` | planned | 60 / 60 | — | FAIL (13 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `hi-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (16 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ia-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (14 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `id-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (15 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `in-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (16 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ks-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (19 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ky-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (16 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `la-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (20 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `md-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (17 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `me-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `mn-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (16 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `mo-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (19 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ms-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (14 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `mt-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (16 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nabcep-associate-readiness-check` | planned | 60 / 60 | — | FAIL (57 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nbdhe-readiness-check` | planned | 60 / 60 | — | FAIL (16 items + bank-level): template/thin distractor notes, thin/template explanations, each key letter 15-35% (n>=40); bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nbstsa-cst-readiness-check` | planned | 60 / 60 | — | FAIL (17 items + bank-level): duplicate prompts, template/thin distractor notes, thin/template explanations, each key letter 15-35% (n>=40); bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nclex-pn-readiness-check` | planned | 60 / 60 | — | FAIL (14 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nd-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ne-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (16 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nh-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (19 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nha-cpt-phlebotomy-readiness-check` | planned | 60 / 60 | — | FAIL (10 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nm-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nnaap-cna-readiness-check` | planned | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `notary-public-readiness-check` | planned | 60 / 60 | — | FAIL (50 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nremt-paramedic-readiness-check` | planned | 60 / 60 | — | FAIL (7 items): duplicate prompts, template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `nv-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (19 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ok-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `or-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (16 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `osha-10-general-readiness-check` | planned | 60 / 60 | — | FAIL (49 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `praxis-core-readiness-check` | planned | 60 / 60 | 2026-10-04 | FAIL (0 items + bank-level): correct; bank 60 for 60Q session |
-| rewrite | `praxis-elementary-education-readiness-check` | planned | 60 / 60 | — | FAIL (44 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ri-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (19 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `sc-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `sd-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (21 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `tn-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (19 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `ut-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (20 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `veterinary-technician-vtne-readiness-check` | planned | 60 / 60 | 2026-10-15 | FAIL (13 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session |
-| rewrite | `vt-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `water-treatment-operator-1-readiness-check` | planned | 60 / 60 | — | FAIL (59 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `wi-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (17 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `wv-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (19 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| rewrite | `wy-real-estate-readiness-check` | planned | 60 / 60 | — | FAIL (18 items): template/thin distractor notes, thin/template explanations; bank 60 for 60Q session; no content review in ledger |
-| small-bank | `aswb-bachelors-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
-| small-bank | `aswb-clinical-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
-| small-bank | `nail-technician-state-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
-| small-bank | `nate-core-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
-| small-bank | `nha-ccma-readiness-check` | planned | 60 / 60 | — | bank 60 for 60Q session; no content review in ledger |
-| small-bank | `phr-hrci-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
-| small-bank | `physical-therapy-aide-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
-| small-bank | `plumbing-journeyman-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
-| small-bank | `praxis-special-education-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
-| small-bank | `precision-nutrition-l1-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
-| small-bank | `servsafe-food-handler-readiness-check` | planned | 60 / 60 | 2026-10-02 | bank 60 for 60Q session |
+| rewrite | `us-citizenship-readiness-check` | live | 30 / 128 | 2026-12-06 | FAIL (60 items + bank-level): correct, correct >40% longer than every distractor |
 | small-bank | `unarmed-security-officer-readiness-check` | planned | 60 / 60 | 2026-10-04 | bank 60 for 60Q session |
+| unreviewed | `sie-quick-diagnostic` | live | 25 / 250 | 2026-11-14 | bank quality not audited: missing git export or audit result |
 | ok | `abo-optician-readiness-check` | live | 60 / 220 | 2026-11-23 | — |
 | ok | `ace-cpt-readiness-check` | live | 60 / 300 | 2026-10-14 | — |
 | ok | `acsm-cpt-readiness-check` | live | 60 / 120 | 2026-10-18 | — |
@@ -112,15 +36,15 @@ Products without a mock and catalog totals: bottom of this file.
 | ok | `ccht-dialysis-readiness-check` | live | 60 / 220 | 2026-11-16 | — |
 | ok | `cdcp-readiness-check` | live | 40 / 250 | 2026-11-07 | — |
 | ok | `cem-readiness-check` | live | 50 / 250 | 2026-10-15 | — |
-| ok | `cfa-level-1-readiness-check` | live | 60 / 300 | 2026-11-28 | — |
-| ok | `cfa-level-2-readiness-check` | live | 60 / 250 | 2026-11-14 | — |
+| ok | `cfa-level-1-readiness-check` | live | 60 / 300 | 2026-12-19 | — |
+| ok | `cfa-level-2-readiness-check` | live | 60 / 250 | 2026-12-19 | — |
 | ok | `cfp-certification-readiness-check` | live | 120 / 240 | 2026-11-07 | — |
 | ok | `cfps-readiness-check` | live | 80 / 400 | 2026-10-14 | — |
 | ok | `cscs-nsca-readiness-check` | live | 60 / 250 | 2026-11-25 | — |
 | ok | `enrolled-agent-readiness-check` | live | 120 / 240 | 2026-11-07 | — |
 | ok | `epa-608-readiness-check` | live | 40 / 200 | 2026-10-13 | — |
 | ok | `fl-real-estate-readiness-check` | live | 60 / 120 | 2026-10-19 | — |
-| ok | `frm-part-1-readiness-check` | live | 50 / 250 | 2026-11-14 | — |
+| ok | `frm-part-1-readiness-check` | live | 50 / 250 | 2026-12-19 | — |
 | ok | `gmat-focus-readiness-check` | live | 45 / 200 | 2026-10-15 | — |
 | ok | `gre-readiness-check` | live | 30 / 350 | 2026-10-18 | — |
 | ok | `leed-ap-bd-c-readiness-check` | live | 60 / 120 | 2026-10-15 | — |
@@ -137,7 +61,7 @@ Products without a mock and catalog totals: bottom of this file.
 | ok | `parapro-readiness-check` | live | 60 / 220 | 2026-11-25 | — |
 | ok | `pmp-readiness-check` | live | 51 / 346 | 2026-11-14 | — |
 | ok | `property-casualty-insurance-readiness-check` | live | 60 / 250 | 2026-11-14 | — |
-| ok | `ptcb-pharmacy-technician-mock` | live | 90 / 270 | 2026-11-14 | — |
+| ok | `ptcb-pharmacy-technician-mock` | live | 90 / 270 | 2026-12-19 | — |
 | ok | `rd-exam-readiness-check` | live | 120 / 240 | 2026-10-16 | — |
 | ok | `real-estate-appraiser-readiness-check` | live | 60 / 120 | 2026-10-29 | — |
 | ok | `sat-readiness-check` | live | 49 / 160 | 2026-10-02 | — |
@@ -150,10 +74,8 @@ Products without a mock and catalog totals: bottom of this file.
 | ok | `series-99-readiness-check` | live | 120 / 240 | 2026-11-14 | — |
 | ok | `servsafe-manager-mock` | live | 90 / 270 | 2026-11-14 | — |
 | ok | `sie-full-mock` | live | 75 / 250 | 2026-11-14 | — |
-| ok | `sie-quick-diagnostic` | live | 25 / 250 | 2026-11-14 | — |
 | ok | `six-sigma-green-belt-readiness-check` | live | 60 / 120 | 2026-11-07 | — |
 | ok | `tx-real-estate-readiness-check` | live | 60 / 120 | 2026-10-14 | — |
-| ok | `us-citizenship-readiness-check` | live | 30 / 128 | 2026-11-22 | — |
 | ok | `veterinary-assistant-readiness-check` | live | 60 / 220 | 2026-11-26 | — |
 | ok | `well-ap-readiness-check` | live | 50 / 250 | 2026-10-13 | — |
 | ok | `aama-cma-readiness-check` | planned | 60 / 120 | 2026-10-15 | — |
@@ -198,18 +120,18 @@ Products without a mock and catalog totals: bottom of this file.
 | ok | `shrm-cp-readiness-check` | planned | 60 / 120 | 2026-10-14 | — |
 | ok | `shrm-scp-readiness-check` | planned | 60 / 120 | 2026-10-14 | — |
 | ok | `wastewater-operator-1-readiness-check` | planned | 60 / 120 | 2026-10-29 | — |
-| civic | `australian-citizenship-readiness-check` | live | 60 / 199 | 2026-11-19 | FAIL (176 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, distractor, correct |
+| civic | `australian-citizenship-readiness-check` | live | 60 / 199 | 2026-12-06 | FAIL (165 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
 | civic | `belgium-flanders-mo-readiness-check` | live | 60 / 300 | 2026-12-06 | — |
 | civic | `belgium-wallonie-citoyennete-readiness-check` | live | 60 / 120 | 2026-11-22 | — |
-| civic | `canadian-citizenship-readiness-check` | live | 60 / 200 | 2026-11-21 | FAIL (177 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, distractor, correct |
-| civic | `ccse-espana-readiness-check` | live | 60 / 60 | 2026-11-23 | FAIL (45 items + bank-level): thin/template explanations, distractor, correct; bank 60 for 60Q session |
+| civic | `canadian-citizenship-readiness-check` | live | 60 / 200 | 2026-12-06 | FAIL (132 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
+| civic | `ccse-espana-readiness-check` | live | 60 / 60 | 2026-12-06 | FAIL (54 items + bank-level): thin/template explanations, correct, correct >40% longer than every distractor; bank 60 for 60Q session |
 | civic | `czech-citizenship-readiness-check` | live | 60 / 60 | — | FAIL (14 items + bank-level): correct, correct >40% longer than every distractor; bank 60 for 60Q session; no content review in ledger |
 | civic | `denmark-indfoedsretsproeven-readiness-check` | live | 60 / 60 | 2026-11-03 | FAIL (15 items + bank-level): template/thin distractor notes, thin/template explanations, correct; bank 60 for 60Q session |
 | civic | `finland-kansalaisuuskoe-readiness-check` | live | 60 / 120 | 2026-11-07 | — |
-| civic | `leben-in-deutschland-readiness-check` | live | 60 / 296 | 2026-11-03 | FAIL (279 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, distractor, correct |
-| civic | `life-in-the-uk-readiness-check` | live | 60 / 201 | 2026-11-07 | FAIL (174 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, distractor, correct |
+| civic | `leben-in-deutschland-readiness-check` | live | 60 / 296 | 2026-12-06 | FAIL (159 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
+| civic | `life-in-the-uk-readiness-check` | live | 60 / 201 | 2026-12-06 | FAIL (160 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
 | civic | `luxembourg-vivre-ensemble-readiness-check` | live | 40 / 168 | 2026-10-24 | — |
-| civic | `naturalisation-francaise-readiness-check` | live | 60 / 200 | 2026-11-03 | FAIL (145 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, distractor, correct |
+| civic | `naturalisation-francaise-readiness-check` | live | 40 / 200 | 2026-12-06 | FAIL (134 items + bank-level): near-duplicate / templated stems (>=0.8), thin/template explanations, correct, correct >40% longer than every distractor |
 | civic | `naturalisation-suisse-readiness-check` | live | 60 / 120 | 2026-11-07 | — |
 | civic | `naturalizzazione-svizzera-readiness-check` | live | 60 / 120 | 2026-11-07 | — |
 | civic | `norway-statsborgerproven-readiness-check` | live | 60 / 60 | 2026-11-03 | FAIL (38 items + bank-level): template/thin distractor notes, thin/template explanations, correct, correct >40% longer than every distractor; bank 60 for 60Q session |
@@ -222,10 +144,10 @@ Products without a mock and catalog totals: bottom of this file.
 
 | Line | Count |
 |---|---|
-| Live mocks | 196 |
-| … with a live Anki / PDF pair | 89 |
-| … with a planned Anki pair | 107 |
-| Products without a mock (Anki, PDF, app, bundle) | 40 (available 26, planned 14) |
+| Live mocks | 118 |
+| … with a live Anki / PDF pair | 75 |
+| … with a planned Anki pair | 43 |
+| Products without a mock (Anki, PDF, app, bundle) | 118 (available 40, planned 78) |
 | Catalog decks total (`decks.ts`) | 235 (available 114) |
 | Language decks moved to Prep2Go (Gumroad file, Lemon pending) | 28 |
 
@@ -238,23 +160,47 @@ No bank gates apply; status comes from the ledger only (**reviewed** = has a dat
 | Status | Product | Sale | Category | Format | Last work |
 |---|---|---|---|---|---|
 | reviewed | `bench-energy-coal-trader-anki-deck` | available | professional | .apkg | 2026-11-02 |
-| reviewed | `cfa-level-1-formula-reference-2026` | available | finance | PDF | 2026-10-24 |
-| reviewed | `cfa-level-1-pass-pack` | available | finance | .apkg + PDF | 2026-11-05 |
-| reviewed | `cfa-level-2-formula-reference-2026` | available | finance | PDF | 2026-10-24 |
+| reviewed | `cfa-level-1-formula-reference-2026` | available | finance | PDF | 2026-12-19 |
+| reviewed | `cfa-level-1-pass-pack` | available | finance | .apkg + PDF | 2026-12-19 |
+| reviewed | `cfa-level-2-formula-reference-2026` | available | finance | PDF | 2026-12-19 |
 | reviewed | `portuguese-survival-anki-deck` | available | language | .apkg | 2026-10-24 |
-| reviewed | `ptcb-2026-pass-pack` | available | professional | .apkg + PDF | 2026-10-24 |
-| reviewed | `ptcb-study-guide-2026` | available | professional | PDF | 2026-10-24 |
+| reviewed | `ptcb-2026-pass-pack` | available | professional | .apkg + PDF | 2026-12-19 |
+| reviewed | `ptcb-study-guide-2026` | available | professional | PDF | 2026-12-19 |
+| reviewed | `aswb-bachelors-anki-deck` | planned | professional | .apkg | 2026-10-04 |
+| reviewed | `aswb-clinical-anki-deck` | planned | professional | .apkg | 2026-10-04 |
+| reviewed | `nail-technician-state-anki-deck` | planned | professional | .apkg | 2026-10-04 |
+| reviewed | `nate-core-anki-deck` | planned | professional | .apkg | 2026-10-04 |
+| reviewed | `phr-hrci-anki-deck` | planned | professional | .apkg | 2026-10-04 |
+| reviewed | `physical-therapy-aide-anki-deck` | planned | professional | .apkg | 2026-10-04 |
+| reviewed | `plumbing-journeyman-anki-deck` | planned | professional | .apkg | 2026-10-04 |
+| reviewed | `praxis-core-anki-deck` | planned | professional | .apkg | 2026-10-04 |
+| reviewed | `praxis-special-education-anki-deck` | planned | professional | .apkg | 2026-10-04 |
+| reviewed | `precision-nutrition-l1-anki-deck` | planned | professional | .apkg | 2026-10-04 |
+| reviewed | `servsafe-food-handler-anki-deck` | planned | professional | .apkg | 2026-10-02 |
+| reviewed | `veterinary-technician-vtne-anki-deck` | planned | professional | .apkg | 2026-10-15 |
+| unreviewed | `ak-real-estate-anki-deck` | available | professional | .apkg | — |
+| unreviewed | `ar-real-estate-anki-deck` | available | professional | .apkg | — |
 | unreviewed | `australia-survival-guide-prep2go-app` | available | immigration | App | — |
+| unreviewed | `az-real-estate-anki-deck` | available | professional | .apkg | — |
 | unreviewed | `bench-energy-metal-trader-anki-deck` | available | professional | .apkg | — |
 | unreviewed | `bench-energy-oil-trader-anki-deck` | available | professional | .apkg | — |
 | unreviewed | `canada-survival-guide-prep2go-app` | available | immigration | App | — |
 | unreviewed | `cat4-level-d-anki-deck-printable-pdf` | available | academic | .apkg | — |
+| unreviewed | `co-real-estate-anki-deck` | available | professional | .apkg | — |
 | unreviewed | `commodity-trader-pack-bundle` | available | professional | .apkg | — |
 | unreviewed | `delf-prim-printable-french-flashcards` | available | language | PDF | — |
+| unreviewed | `ga-real-estate-anki-deck` | available | professional | .apkg | — |
 | unreviewed | `germany-survival-guide-prep2go-app` | available | immigration | App | — |
 | unreviewed | `ib-biology-sl-anki-deck` | available | academic | .apkg | — |
+| unreviewed | `il-real-estate-anki-deck` | available | professional | .apkg | — |
 | unreviewed | `japan-survival-guide-prep2go-app` | available | immigration | App | — |
+| unreviewed | `ma-real-estate-anki-deck` | available | professional | .apkg | — |
+| unreviewed | `mi-real-estate-anki-deck` | available | professional | .apkg | — |
+| unreviewed | `nc-real-estate-anki-deck` | available | professional | .apkg | — |
 | unreviewed | `netherlands-survival-guide-prep2go-app` | available | immigration | App | — |
+| unreviewed | `nj-real-estate-anki-deck` | available | professional | .apkg | — |
+| unreviewed | `oh-real-estate-anki-deck` | available | professional | .apkg | — |
+| unreviewed | `pa-real-estate-anki-deck` | available | professional | .apkg | — |
 | unreviewed | `portugal-survival-guide-prep2go-app` | available | immigration | App | — |
 | unreviewed | `saudi-arabia-survival-guide-prep2go-app` | available | immigration | App | — |
 | unreviewed | `servsafe-manager-complete-study-guide` | available | professional | PDF | — |
@@ -263,20 +209,74 @@ No bank gates apply; status comes from the ledger only (**reviewed** = has a dat
 | unreviewed | `uae-survival-guide-prep2go-app` | available | immigration | App | — |
 | unreviewed | `uk-survival-guide-prep2go-app` | available | immigration | App | — |
 | unreviewed | `us-adaptation-english-prep2go-app` | available | immigration | App | — |
+| unreviewed | `va-real-estate-anki-deck` | available | professional | .apkg | — |
+| unreviewed | `wa-real-estate-anki-deck` | available | professional | .apkg | — |
+| unreviewed | `alcohol-server-anki-deck` | planned | professional | .apkg | — |
 | unreviewed | `arabic-survival-phrases-anki-deck` | planned | language | .apkg | — |
+| unreviewed | `aswb-masters-anki-deck` | planned | professional | .apkg | — |
 | unreviewed | `australian-citizenship-prep2go-app` | planned | immigration | App | — |
 | unreviewed | `canadian-citizenship-prep2go-app` | planned | immigration | App | — |
+| unreviewed | `cdl-air-brakes-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `cdl-combination-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `cdl-doubles-triples-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `cdl-passenger-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `cdl-tankers-anki-deck` | planned | professional | .apkg | — |
 | unreviewed | `cfa-level-1-formula-deck` | planned | finance | .apkg | — |
 | unreviewed | `citizenship-naturalization-anki-bundle` | planned | language | .apkg | — |
+| unreviewed | `cosmetology-state-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `ct-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `de-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `esthetician-state-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `hi-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `ia-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `id-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `in-real-estate-anki-deck` | planned | professional | .apkg | — |
 | unreviewed | `japanese-survival-phrases-anki-deck` | planned | language | .apkg | — |
 | unreviewed | `korean-survival-phrases-anki-deck` | planned | language | .apkg | — |
+| unreviewed | `ks-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `ky-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `la-real-estate-anki-deck` | planned | professional | .apkg | — |
 | unreviewed | `leben-in-deutschland-prep2go-app` | planned | immigration | App | — |
 | unreviewed | `life-in-the-uk-prep2go-app` | planned | immigration | App | — |
+| unreviewed | `md-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `me-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `mn-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `mo-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `ms-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `mt-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nabcep-associate-anki-deck` | planned | professional | .apkg | — |
 | unreviewed | `naturalisation-francaise-prep2go-app` | planned | immigration | App | — |
+| unreviewed | `nbdhe-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nbstsa-cst-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nclex-pn-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nd-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `ne-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nh-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nha-ccma-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nha-cpt-phlebotomy-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nm-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nnaap-cna-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `notary-public-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nremt-paramedic-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `nv-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `ok-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `or-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `osha-10-general-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `praxis-elementary-education-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `ri-real-estate-anki-deck` | planned | professional | .apkg | — |
 | unreviewed | `russian-survival-phrases-anki-deck` | planned | language | .apkg | — |
+| unreviewed | `sc-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `sd-real-estate-anki-deck` | planned | professional | .apkg | — |
 | unreviewed | `spanish-italian-paired-anki-deck` | planned | language | .apkg | — |
 | unreviewed | `swiss-citizenship-anki-deck` | planned | language | .apkg | — |
+| unreviewed | `tn-real-estate-anki-deck` | planned | professional | .apkg | — |
 | unreviewed | `us-citizenship-test-prep2go-app` | planned | immigration | App | — |
+| unreviewed | `ut-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `vt-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `water-treatment-operator-1-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `wi-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `wv-real-estate-anki-deck` | planned | professional | .apkg | — |
+| unreviewed | `wy-real-estate-anki-deck` | planned | professional | .apkg | — |
 
 ## Language decks sold on Prep2Go
 

@@ -1,6 +1,7 @@
 import { catalogAvailableDecks } from "@/lib/decks";
 import { getPricedDeckBySlug } from "@/lib/checkout-pricing";
 import { listLiveExamSkus } from "@/lib/exam-sku";
+import { storefrontDeckSlug } from "@/lib/exam-pass-materials";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { buildDeckFacts, buildMockExamSkuFacts } from "@/lib/llm-docs";
 
@@ -24,7 +25,7 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
-  const deck = await getPricedDeckBySlug(slug);
+  const deck = await getPricedDeckBySlug(storefrontDeckSlug(slug));
 
   if (deck) {
     return Response.json(buildDeckFacts(deck), {

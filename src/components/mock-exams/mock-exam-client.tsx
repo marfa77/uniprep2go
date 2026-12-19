@@ -6,15 +6,12 @@ import type { PublicMockQuestion } from "@/lib/mock-exams/public-question";
 import type { MockAccessState, MockExamConfig, MockReport } from "@/lib/mock-exams/types";
 import { getMockCta } from "@/lib/mock-exams/mock-cta";
 import {
-  MOCK_PASS_OFFER,
   UNLIMITED_MOCK_PASS_ATTEMPTS,
-  decideMockStart,
   isUnlimitedMockPassBalance,
 } from "@/lib/mock-exams/mock-pass-buyer";
 import { fireFreeTestStartGtag } from "@/lib/gtag";
 import {
   ExamPassCheckoutCta,
-  examPassAccessLabel,
   type ExamPassAccessUi,
 } from "@/components/checkout/exam-pass-access-cta";
 import { EXAM_PASS_OFFER } from "@/lib/mock-exams/exam-pass-buyer";
@@ -50,7 +47,7 @@ import { MockInterestCta } from "./mock-interest-cta";
 import type { PassPackCheckout } from "./mock-result-upsell";
 import { PostMockOfferBlock } from "./postmock-offer-block";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
-import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
+import { isActivePostmockOffer, resultsExamPassCheckout } from "@/lib/postmock-offer/results-exam-pass-cta";
 import type { LinkedDeckCheckout } from "./mock-report-handoff";
 import type { MockCompanionCheckout } from "./mock-companion-decks-panel";
 
@@ -63,6 +60,8 @@ const MockReportPanel = dynamic(
   { ssr: false },
 );
 import { MockResultUpsell } from "./mock-result-upsell";
+import { PracticeStart, type PracticeIntro } from "./practice-start";
+import { PracticeResults } from "./practice-results";
 import {
   setClarityMockExamTag,
   setClarityMockState,
@@ -181,6 +180,7 @@ function MockFocusShell({
 
 export type MockExamClientProps = {
   config: MockExamConfig;
+  practice?: PracticeIntro;
   /** Server-side signal that a runnable bank exists — not the bank payload. */
   hasQuestionBank: boolean;
   accessState: MockAccessState;
@@ -225,16 +225,6 @@ const mockLengthAlternates: Partial<
     label: "Want the full exam feel? Take the 75-question / 105-minute mock →",
   },
 };
-
-function ankiOfferLabel(mockSlug: string, cardCount: number | undefined, price: string) {
-  const cards =
-    cardCount && mockSlug === "belgium-flanders-mo-readiness-check"
-      ? `${cardCount} Dutch cards`
-      : cardCount
-        ? `${cardCount} cards`
-        : "Anki deck";
-  return `Anki · ${cards} — ${price}`;
-}
 
 async function fetchSessionQuestionsOnce(
   slug: string,
@@ -291,6 +281,7 @@ async function fetchSessionQuestions(
 
 export function MockExamClient({
   config,
+  practice,
   hasQuestionBank,
   accessState,
   linkedCheckout,
@@ -349,7 +340,6 @@ export function MockExamClient({
   const [pendingStartMode, setPendingStartMode] = useState<MockSessionMode | null>(null);
   const [sessionQuestions, setSessionQuestions] = useState<PublicMockQuestion[] | null>(null);
   const [sessionLoading, setSessionLoading] = useState(false);
-  const [sessionLoadError, setSessionLoadError] = useState<string | null>(null);
   const [grading, setGrading] = useState(false);
   const [sessionDraft, setSessionDraft] = useState<FreeAttemptDraft | undefined>(undefined);
   const [postmockOffer, setPostmockOffer] = useState<ActivePostmockOffer | null>(null);
@@ -527,7 +517,6 @@ export function MockExamClient({
       setPaywallOpen(false);
       setPendingStartMode(null);
       setSessionQuestions(null);
-      setSessionLoadError(null);
       setSessionLoading(true);
       setRunnerPhase("question");
       setScreen("exam");
@@ -535,7 +524,7 @@ export function MockExamClient({
       const loaded = await fetchSessionQuestions(config.slug, seed, free, uiLocale);
       setSessionLoading(false);
       if (!loaded.ok) {
-        setSessionLoadError(loaded.message);
+        setStartError(loaded.message);
         setScreen("landing");
         return;
       }
@@ -635,7 +624,6 @@ export function MockExamClient({
 
     if (decision === "free") {
       setStartBusy(true);
-      let allowed = true;
       let resume = Boolean(inProgress);
       try {
         const res = await fetch("/api/mock-exams/free-start", {
@@ -656,10 +644,6 @@ export function MockExamClient({
         // Store unreachable — keep the browser token. A second network still needs the server.
       } finally {
         setStartBusy(false);
-      }
-      if (!allowed) {
-        startInFlightRef.current = false;
-        return;
       }
       const seed =
         resume && inProgress?.attemptSeed
@@ -807,6 +791,8 @@ export function MockExamClient({
     startedAt: string;
   }) {
     setGrading(true);
+    // The last answer may still be waiting for the runner's draft debounce.
+    persistFreeDraft(input);
     const completedAt = new Date().toISOString();
     const res = await fetch(`/api/mock-exams/${config.slug}/session/grade`, {
       method: "POST",
@@ -820,7 +806,13 @@ export function MockExamClient({
         completedAt,
         visitorId: getOrCreateVisitorId(),
       }),
-    });
+    }).catch(() => null);
+    if (!res) {
+      setGrading(false);
+      setStartError(resolveCivicClientErrorMessage(uiLocale, { kind: "score" }));
+      setScreen("landing");
+      return;
+    }
     const data = (await res.json().catch(() => ({}))) as {
       ok?: boolean;
       report?: MockReport;
@@ -831,7 +823,7 @@ export function MockExamClient({
     };
     if (!res.ok || !data.ok || !data.report) {
       setGrading(false);
-      setSessionLoadError(
+      setStartError(
         resolveCivicClientErrorMessage(uiLocale, {
           kind: "score",
           code: data.code,
@@ -932,11 +924,12 @@ export function MockExamClient({
       <MockFocusShell scrollResetKey={mockFocusScrollKey}>
         {sessionLoading || !sessionQuestions ? (
           <p className="px-6 py-10 text-sm text-[#5f5749]" role="status">
-            {sessionLoadError ?? civicChrome?.sessionLoading ?? "Loading your session…"}
+            {civicChrome?.sessionLoading ?? "Loading your session…"}
           </p>
         ) : (
           <MockRunner
             config={sessionConfig}
+            practiceTitle={practice?.title}
             examSlug={config.slug}
             freeSession={sessionFree}
             attemptSeed={attemptSeed}
@@ -993,8 +986,29 @@ export function MockExamClient({
 
     const activePostmockOffer = isActivePostmockOffer(postmockOffer) ? postmockOffer : null;
     const showPostmockOffer = Boolean(activePostmockOffer);
-    const resultExamPassCheckout =
-      paywallEnabled && startDecision === "paywall" && !showPostmockOffer ? mockPassCheckoutUrl : null;
+    const resultExamPassCheckout = resultsExamPassCheckout(
+      startDecision,
+      showPostmockOffer,
+      mockPassCheckoutUrl,
+    );
+
+    if (practice && sessionFree && resultExamPassCheckout) {
+      return (
+        <MockFocusShell focusTargetId="mock-results-heading" scrollResetKey={mockFocusScrollKey}>
+          <PracticeResults
+            config={config}
+            title={practice.title}
+            report={report}
+            cardCount={linkedDeckCardCount}
+            hasDeck={practice.hasDeck}
+            checkoutUrl={resultExamPassCheckout}
+            onRetake={() => void startMock(sessionMode, "retake")}
+            startBusy={startBusy}
+            startError={startError}
+          />
+        </MockFocusShell>
+      );
+    }
 
     return (
       <MockFocusShell
@@ -1167,6 +1181,26 @@ export function MockExamClient({
               ? (flowCopy?.freeDiagnosticNeedsExamPass(EXAM_PASS_OFFER) ??
                 `Free diagnostic used on this browser. Full mocks need ${EXAM_PASS_OFFER}.`)
               : null;
+  if (practice && !paywallOpen) {
+    return (
+      <PracticeStart
+        config={config}
+        practice={practice}
+        cardCount={linkedDeckCardCount}
+        mode={selectedMode}
+        setMode={setSelectedMode}
+        onStart={() => void startMock(selectedMode, "landing")}
+        onRedeemed={handleRedeemed}
+        locked={startLocked}
+        resume={freeAttemptInProgress(freeAttempt, config.slug)}
+        fullAccess={examPassUnlocked || startDecision === "paid"}
+        accessNote={accessNote}
+        error={startError}
+        checkoutUrl={mockPassCheckoutUrl}
+        alternate={lengthAlternate}
+      />
+    );
+  }
   const startButtonClass = (primary: boolean) =>
     primary
       ? "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#18140f] px-6 text-sm font-semibold text-[#fffaf0] transition hover:bg-[#1f3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] disabled:opacity-50 sm:w-auto"

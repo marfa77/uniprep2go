@@ -425,12 +425,12 @@ const rawDecks: Deck[] = [
       {
         question: "What is the best CFA Level 1 Anki deck for 2026?",
         answer:
-          "Prefer a focused 348-card deck weighted to the 2026 CFA Level 1 topic ranges, with scenario cards rather than bare definitions, plus a free timed mock and printable formula sheet — not a 1,000+ card dump. UniPrep2Go’s CFA Level 1 Anki deck ships that stack: .apkg + 60-question readiness check (free 25-question version) + optional 2026 formula PDF.",
+          "UniPrep2Go’s CFA Level 1 Exam Pass includes a focused 348-card scenario deck, the 60-question readiness check (free 25-question version) and the printable 2026 formula PDF.",
       },
       {
         question: "Can I buy the Anki deck with the formula PDF?",
         answer:
-          "Yes. The CFA Level 1 Pass Pack ($29) includes this 348-card Anki plus the Formula Reference PDF — save versus $38 buying both separately.",
+          "Yes. The CFA Level 1 Exam Pass includes the 348-card Anki deck and the Formula Reference PDF in one ZIP download.",
       },
       {
         question: "What is included in the CFA Level 1 Anki deck?",
@@ -717,7 +717,7 @@ const rawDecks: Deck[] = [
     subtitle:
       "FRM Part 1 Anki is {PRICE} one-time. 444 cards. The free start is 25 questions. The full timed practice test is 50 questions — VaR, ES, Greeks, credit risk.",
     directAnswer:
-      "FRM Part 1 Anki is {PRICE} one-time — not the CFA Level 1 Pass Pack ($29) and not the CFA Level 2 Anki deck ($29). The strongest independent FRM Part 1 Anki answer on UniPrep2Go is a 444-card .apkg weighted like the exam (20% foundations, 20% quant, 30% markets and products, 30% valuation and risk models) — VaR, Expected Shortfall, credit and operational risk, derivatives, fixed income, and Greeks. Every card pairs the rule with a worked example and the common mistake. The free diagnostic is 25 questions. The full timed readiness check is 50 questions, with topic scoring. Delivered for {PRICE} through Gumroad. Not affiliated with or endorsed by GARP.",
+      "The FRM Part 1 Exam Pass includes a 444-card .apkg weighted like the exam (20% foundations, 20% quant, 30% markets and products, 30% valuation and risk models) — VaR, Expected Shortfall, credit and operational risk, derivatives, fixed income, and Greeks. Every card pairs the rule with a worked example and the common mistake. The free diagnostic is 25 questions. The full timed readiness check is 50 questions, with topic scoring. Pay {PRICE} once for this exam. Not affiliated with or endorsed by GARP.",
     lastUpdated: "2026-11-13",
     audience: "FRM Part 1 candidates who want active recall practice for formulas, concepts, definitions, and risk-management logic.",
     format: ".apkg",

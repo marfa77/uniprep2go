@@ -1,5 +1,6 @@
 import { catalogAvailableDecks } from "@/lib/decks";
 import { getPricedDeckBySlug } from "@/lib/checkout-pricing";
+import { storefrontDeckSlug } from "@/lib/exam-pass-materials";
 import { buildDeckMarkdown } from "@/lib/llm-docs";
 import { geoMarkdownHeaders } from "@/lib/seo";
 
@@ -21,7 +22,7 @@ export async function GET(
     return new Response("Not found", { status: 404 });
   }
 
-  const slug = deckMarkdown.slice(0, -3);
+  const slug = storefrontDeckSlug(deckMarkdown.slice(0, -3));
   const deck = await getPricedDeckBySlug(slug);
 
   if (!deck) {

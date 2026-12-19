@@ -8,6 +8,12 @@ import { buildResultUpsell } from "@/lib/mock-exams/result-upsell";
 import type { MockReport } from "@/lib/mock-exams/types";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
 import * as postmockClient from "@/lib/postmock-offer/client";
+import * as stripeClient from "@/lib/stripe/start-checkout-client";
+import { decideMockStart } from "@/lib/mock-exams/mock-pass-buyer";
+import { resultsExamPassCheckout } from "@/lib/postmock-offer/results-exam-pass-cta";
+import { trackMockEvent } from "./mock-analytics";
+
+vi.mock("./mock-analytics", () => ({ trackMockEvent: vi.fn() }));
 
 const report = {
   verdict: "BORDERLINE RISK",
@@ -42,9 +48,47 @@ const activeOffer: ActivePostmockOffer = {
   hasDeck: true,
 };
 
-describe("MockResultUpsell with active post-mock offer", () => {
+describe("MockResultUpsell checkout", () => {
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it("starts only the $25 checkout when the next attempt is still free", async () => {
+    const next = decideMockStart({ paywallEnabled: true, freeAttemptUsed: true, remaining: 0 });
+    const mockSlug = "cfa-level-1-readiness-check";
+    const url = `/api/stripe/checkout?kind=exam_pass&examSlug=${mockSlug}`;
+    const checkout = vi.spyOn(stripeClient, "postStripeCheckoutAndRedirect").mockResolvedValue();
+    const retake = vi.fn();
+    const container = document.createElement("div");
+    const root = createRoot(container);
+    try {
+      await act(async () => {
+        root.render(createElement(MockResultUpsell, {
+          upsell, mockSlug,
+          deckSlug: "cfa-level-1-anki-deck",
+          deckPageUrl: "/decks/cfa-level-1-anki-deck",
+          linkedCheckout: null,
+          isFreeDiagnostic: true,
+          startBusy: false,
+          onMockCta: retake,
+          mockPassCheckoutUrl: resultsExamPassCheckout(next, false, url),
+        }));
+      });
+      const button = container.querySelector("button");
+      expect(button?.textContent).toContain("$25");
+      await act(async () => { button?.click(); });
+      expect(checkout).toHaveBeenCalledExactlyOnceWith(url);
+      expect(retake).not.toHaveBeenCalled();
+      expect(trackMockEvent).toHaveBeenCalledWith(expect.objectContaining({
+        name: "mock_pass_checkout_click", mockSlug, destinationUrl: url,
+      }));
+      expect(resultsExamPassCheckout(next, true, url)).toBeNull();
+      for (const state of ["paid", "pending", "open"] as const) {
+        expect(resultsExamPassCheckout(state, false, url)).toBeNull();
+      }
+    } finally {
+      await act(async () => { root.unmount(); });
+    }
   });
 
   it("shows discounted Exam Pass label with list price struck through and uses postmock checkout", async () => {

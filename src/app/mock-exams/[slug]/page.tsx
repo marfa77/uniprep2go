@@ -7,6 +7,7 @@ import { OfficialSourceTrustStrip } from "@/components/official-source-trust";
 import { DeckExamFactsSection } from "@/components/decks/deck-exam-facts-section";
 import { DeckExamVersionBlock } from "@/components/decks/deck-exam-version-block";
 import { MockExamClientLoader } from "@/components/mock-exams/mock-exam-client-loader";
+import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import type { LinkedDeckCheckout } from "@/components/mock-exams/mock-report-handoff";
 import {
   MockExamBreadcrumb,
@@ -443,6 +444,39 @@ export default async function MockExamPage({
   const missCohort = await getPublicMissCohort(config.slug);
   const showHeroAccessCta =
     Boolean(accessState) && config.status !== "coming_soon" && runnable && isMockPaywallEnabled();
+  const practice = showHeroAccessCta && config.status === "live" && !citizenshipGuide &&
+    !civicPageLocale && mockRunnerUiLocale(slug) === "en"
+    ? {
+        title: config.shortTitle.replace(/ (Readiness|Full Mock|Mock|Quick Diagnostic)$/, "")
+          .replace(/^CFA L([12])$/, "CFA Level $1"),
+        headline: displayHeadline,
+        hasDeck: resolveExamSkuFromMockSlug(slug)?.hasDeck ?? false,
+      }
+    : undefined;
+  const startPanel = accessState ? (
+    <MockExamClientLoader
+      {...mockCheckoutLinks}
+      practice={practice}
+      accessState={accessState}
+      config={clientConfig}
+      paywallEnabled={isMockPaywallEnabled()}
+      linkedCheckout={linkedCheckout}
+      linkedDeckShortName={linkedDeck?.shortName}
+      officialPass={officialPassLineFromFacts(
+        (civicLocalizedExamFactsProfile ?? examFactsProfile)?.exam_facts,
+      )}
+      linkedDeckCardCount={linkedDeckCardCount}
+      linkedDeckPriceLabel={linkedDeckPriceLabel}
+      linkedDeckOffer={linkedDeckOffer}
+      packCheckout={packCheckout}
+      packShortName={pricedPassPack?.shortName}
+      packPriceLabel={packPriceLabel}
+      packSavingsNote={packMeta?.savingsNote}
+      companionCheckouts={companionCheckouts}
+      hasQuestionBank={runnable && questions.length > 0}
+      runnable={runnable}
+    />
+  ) : null;
   const heroDeckHidden = citizenshipGuide?.deckCta === "hidden";
   let answerBlock = runnable ? buildMockAnswerBlock(config) : null;
   if (answerBlock && civicEnrichment && civicPageLocale && !isFrExamenCiviqueMockSlug(config.slug)) {
@@ -459,12 +493,13 @@ export default async function MockExamPage({
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f3ea] text-[#18140f]">
+    <main className={practice ? "min-h-screen bg-[#f8f5ed] text-ink" : "min-h-screen bg-[#f7f3ea] text-[#18140f]"}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteHeader
+        practice={Boolean(practice)}
         chromeLocale={civicPageLocale}
         cta={{
           href: "#start-mock",
@@ -492,8 +527,11 @@ export default async function MockExamPage({
             : civicLandingArticleLang(config.slug)
         }
         tabIndex={-1}
-        className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"
+        className={practice
+          ? "mx-auto w-full max-w-2xl px-5 pb-10"
+          : "mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"}
       >
+        {practice ? startPanel : null}
         <MockExamBreadcrumb
           chromeLocale={civicPageLocale}
           config={clientConfig}
@@ -508,9 +546,11 @@ export default async function MockExamPage({
         <p className="mt-5 text-sm tracking-normal text-[#1f3a5f] sm:text-base">
           {displayEyebrow}
         </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-          {displayHeadline}
-        </h1>
+        {!practice ? (
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+            {displayHeadline}
+          </h1>
+        ) : null}
         {isFrExamenCiviqueMockSlug(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
             <p className="text-base font-medium leading-7 text-[#18140f]">{FR_EXAMEN_CIVIQUE_HERO_LINE}</p>
@@ -522,7 +562,7 @@ export default async function MockExamPage({
             <p className="text-base font-medium leading-7 text-[#18140f]">{civicHeroLine(config.slug)}</p>
           </div>
         ) : null}
-        {showHeroAccessCta ? (
+        {showHeroAccessCta && !practice ? (
           <MockHeroAccessCta
             {...mockCheckoutLinks}
             config={clientConfig}
@@ -624,30 +664,7 @@ export default async function MockExamPage({
           </>
         ) : null}
 
-        {/* Start CTA above enrichment — conversion bottleneck is view→start, not SEO depth. */}
-        {accessState ? (
-          <MockExamClientLoader
-            {...mockCheckoutLinks}
-            accessState={accessState}
-            config={clientConfig}
-            paywallEnabled={isMockPaywallEnabled()}
-            linkedCheckout={linkedCheckout}
-            linkedDeckShortName={linkedDeck?.shortName}
-            officialPass={officialPassLineFromFacts(
-              (civicLocalizedExamFactsProfile ?? examFactsProfile)?.exam_facts,
-            )}
-            linkedDeckCardCount={linkedDeckCardCount}
-            linkedDeckPriceLabel={linkedDeckPriceLabel}
-            linkedDeckOffer={linkedDeckOffer}
-            packCheckout={packCheckout}
-            packShortName={pricedPassPack?.shortName}
-            packPriceLabel={packPriceLabel}
-            packSavingsNote={packMeta?.savingsNote}
-            companionCheckouts={companionCheckouts}
-            hasQuestionBank={runnable && questions.length > 0}
-            runnable={runnable}
-          />
-        ) : null}
+        {!practice ? startPanel : null}
         <MockStartCountNote slug={config.slug} />
 
         {answerBlock ? (

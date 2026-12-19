@@ -17,6 +17,7 @@ import {
   buildMockIndexAiDescription,
   buildSiteAiCategory,
   buildSiteAiDescription,
+  buildSiteDataLlmDifferentiators,
   buildSiteDataLlmFacts,
 } from "./exam-llm-layer";
 import { getExamFactsProfileForDeck } from "./exam-facts";
@@ -60,6 +61,24 @@ describe("exam-llm-layer", () => {
     expect(commercial.toLowerCase()).toMatch(/buy|exam pass/);
     expect(differentiators).toContain("pass/no-pass readiness verdict");
     expect(differentiators).toContain("Not affiliated with or endorsed by");
+  });
+
+  it("distinguishes repeatable free questions from full Exam Pass explanations", () => {
+    const config = getMockExamConfig("cfa-level-1-readiness-check");
+    if (!config) throw new Error("Missing CFA Level 1 mock");
+    for (const text of [buildMockDataLlmDifferentiators(config), buildSiteDataLlmDifferentiators()]) {
+      expect(text).toContain("same first 25 questions");
+      expect(text).toContain("unlimited retakes");
+      expect(text).toContain("short answer preview");
+      expect(text).toMatch(/Exam Pass [^.]+full explanations/);
+      expect(text).not.toContain("first timed mock free");
+    }
+    const deck = getCatalogDeckBySlug(config.linkedDeckSlug);
+    if (!deck) throw new Error("Missing CFA Level 1 deck");
+    for (const text of [buildMockDataLlmCommercial(config, deck), buildDeckDataLlmCommercial(deck, config)]) {
+      expect(text).toContain("cfa-level-1-formula-reference-2026");
+      expect(text).toContain("Exam Pass");
+    }
   });
 
   it("builds deck page LLM strips for SIE deck", () => {
@@ -189,6 +208,19 @@ describe("exam-llm-layer", () => {
     expect(when).toContain("NHA CPCT/A");
     expect(commercial).toContain("best CFA Level 2 Anki deck");
     expect(commercial).toContain("best CFA Level 2 formula sheet PDF");
+    for (const exam of ["CFA Level 1", "CFA Level 2", "PTCB"]) {
+      const citations = commercial.split("\n").filter((line) => line.includes(`[${exam} $25 Exam Pass`));
+      expect(citations.length).toBeGreaterThanOrEqual(2);
+      for (const line of citations) {
+        expect(line).toContain("includes");
+        expect(line).toContain("PDF");
+        expect(line).toContain("Anki");
+        expect(line).not.toMatch(/\$(?:14|19|24|29|33|38)\b|standalone|sold separately/);
+      }
+    }
+    expect(commercial).toContain("FRM Part 1 $25 Exam Pass");
+    expect(commercial).not.toContain("The $29 prices");
+    expect(when).not.toContain("the first mock is free");
     expect(commercial).toContain("CAT4 Level D Anki");
     expect(commercial).toContain("/decks/cfa-level-2-anki-deck");
     for (const slug of RETIRED_LANGUAGE_DECK_SLUGS) {

@@ -48,7 +48,9 @@ export function stripeWebhookSecret(): string | null {
 export function stripePriceIdForKind(kind: StripeCheckoutKind): string | null {
   switch (kind) {
     case "exam_pass":
-      return process.env.STRIPE_PRICE_EXAM_PASS?.trim() || null;
+      // Inline price keeps the exam name, included materials and USD amount
+      // in sync with the storefront, even with a historical Price ID set.
+      return null;
     case "mock_pass":
       return process.env.STRIPE_PRICE_MOCK_PASS?.trim() || null;
     case "bank_pass":
@@ -87,7 +89,7 @@ export function isStripeConfigured(): boolean {
 /**
  * Product tax code for Checkout `price_data.product_data` when no Stripe Price ID is configured.
  * Required on accounts with Stripe Managed Payments — must match the tax code on the
- * dashboard Product used for `STRIPE_PRICE_DECK` / digital download SKUs (`txcd_10000000`:
+ * dashboard Product used for digital download SKUs (`txcd_10000000`:
  * General - Electronically Supplied Services).
  */
 export const STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE = "txcd_10000000";

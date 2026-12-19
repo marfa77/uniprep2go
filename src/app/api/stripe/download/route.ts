@@ -1,4 +1,6 @@
 import { getCatalogDeckBySlug } from "@/lib/decks";
+import { examPassPdfSlug } from "@/lib/exam-pass-materials";
+import { zipSync } from "fflate";
 import {
   catalogKeyDownloadExtension,
   isCatalogKeyFileSku,
@@ -25,7 +27,8 @@ export async function GET(request: Request) {
   }
 
   const purchase = await readStripePurchase(grant.sessionId);
-  if (!purchase || (purchase.kind !== "deck" && purchase.kind !== "exam_pass")) {
+  if (!purchase || purchase.deckSlug !== grant.deckSlug ||
+      (purchase.kind !== "deck" && purchase.kind !== "exam_pass")) {
     return Response.json({ ok: false, message: "Purchase not found." }, { status: 404 });
   }
 
@@ -40,15 +43,35 @@ export async function GET(request: Request) {
     return Response.json({ ok: false, message: "This product has no downloadable file." }, { status: 404 });
   }
 
-  const bytes = await readCatalogSkuBytes(slug, extension);
+  // Bundle at download time so account re-downloads and the original order
+  // always use the same current files. Legacy deck-only purchases stay intact.
+  const pdf = purchase.kind === "exam_pass" ? examPassPdfSlug(slug) : null;
+  const [bytes, companion] = await Promise.all([
+    readCatalogSkuBytes(slug, extension),
+    pdf ? readCatalogSkuBytes(pdf, "pdf") : null,
+  ]);
   if (!bytes) {
     return Response.json({ ok: false, message: "File is not in storage yet." }, { status: 404 });
   }
+  if (pdf && !companion) {
+    console.error("[stripe/download] missing Exam Pass PDF", pdf);
+    return Response.json(
+      { ok: false, message: "The complete download is temporarily unavailable. Retry from your account." },
+      { status: 503 },
+    );
+  }
 
-  return new Response(Buffer.from(bytes), {
+  const file = pdf && companion
+    ? zipSync({
+        [catalogSkuDownloadName(slug, extension)]: bytes,
+        [catalogSkuDownloadName(pdf, "pdf")]: companion,
+      }, { level: 0 })
+    : bytes;
+  const output = pdf ? "zip" : extension;
+  return new Response(Buffer.from(file), {
     headers: {
-      "Content-Type": catalogSkuContentType(extension),
-      "Content-Disposition": `attachment; filename="${catalogSkuDownloadName(slug, extension)}"`,
+      "Content-Type": catalogSkuContentType(output),
+      "Content-Disposition": `attachment; filename="${catalogSkuDownloadName(slug, output)}"`,
       "Cache-Control": "private, no-store",
     },
   });

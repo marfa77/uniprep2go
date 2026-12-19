@@ -87,6 +87,32 @@ describe("POST /api/stripe/checkout", () => {
     );
   });
 
+  it.each([
+    ["cfa-level-1-pass-pack", "cfa-level-1-anki-deck", "cfa-level-1-readiness-check"],
+    ["cfa-level-2-formula-reference-2026", "cfa-level-2-anki-deck", "cfa-level-2-readiness-check"],
+    ["ptcb-study-guide-2026", "ptcb-pharmacy-technician-anki-deck", "ptcb-pharmacy-technician-mock"],
+  ])("routes old %s links to the complete pass", async (slug, deckSlug, examSlug) => {
+    const response = await POST(new Request("https://uniprep2go.study/api/stripe/checkout", {
+      method: "POST",
+      body: JSON.stringify({ kind: "deck", deckSlug: slug }),
+    }));
+    expect(response.status).toBe(200);
+    expect(createStripeCheckoutSession).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: "exam_pass", deckSlug, examSlug }),
+    );
+  });
+
+  it("does not create a checkout for a different exam's deck", async () => {
+    const response = await POST(new Request("https://uniprep2go.study/api/stripe/checkout", {
+      method: "POST",
+      body: JSON.stringify({
+        kind: "exam_pass", deckSlug: "cfa-level-1-anki-deck", examSlug: "cfa-level-2-readiness-check",
+      }),
+    }));
+    expect(response.status).toBe(400);
+    expect(createStripeCheckoutSession).not.toHaveBeenCalled();
+  });
+
   it("rejects exam_pass when SKU cannot be resolved", async () => {
     const response = await POST(
       new Request("https://uniprep2go.study/api/stripe/checkout", {

@@ -1,4 +1,5 @@
 import type { ActivePostmockOffer } from "./client";
+import type { MockStartDecision } from "@/lib/mock-exams/mock-pass-buyer";
 import { POSTMOCK_OFFER_LIST_PRICE_USD } from "./constants";
 import { postmockOfferPrimaryButtonLabel } from "@/lib/mock-exams/postmock-offer-labels";
 
@@ -11,6 +12,16 @@ export function isActivePostmockOffer(
 }
 
 export { postmockOfferPrimaryButtonLabel } from "@/lib/mock-exams/postmock-offer-labels";
+
+/** A free retake is still available, but it must not replace the purchase path. */
+export function resultsExamPassCheckout(
+  nextStart: MockStartDecision | "pending",
+  hasActiveOffer: boolean,
+  checkoutUrl: string,
+): string | null {
+  if (hasActiveOffer || (nextStart !== "free" && nextStart !== "paywall")) return null;
+  return checkoutUrl;
+}
 
 /** Results-screen Exam Pass button copy when the 24h post-mock offer applies. */
 export function postmockResultsExamPassButtonText(mockSlug: string): string {

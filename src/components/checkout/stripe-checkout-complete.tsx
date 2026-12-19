@@ -5,6 +5,7 @@ import Link from "next/link";
 import { claimGoogleAdsPurchaseConversion } from "@/lib/google-ads-purchase-dedupe";
 import { fireGoogleAdsPurchaseConversion } from "@/lib/gtag";
 import { notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
+import { examPassPdfSlug } from "@/lib/exam-pass-materials";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 
 type CompleteState =
@@ -163,6 +164,7 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
     );
   }
 
+  const includesPdf = state.kind === "exam_pass" && state.deckSlug && examPassPdfSlug(state.deckSlug);
   const downloadHref =
     state.downloadPath ??
     (state.kind === "catalog_key" && state.deckSlug
@@ -199,13 +201,15 @@ export function StripeCheckoutComplete({ sessionId }: { sessionId: string }) {
               /login
             </Link>
             .
-            {downloadHref ? " Your Anki deck download is ready below." : ""}
+            {downloadHref && (includesPdf
+              ? " Unzip the download to open the PDF and import the .apkg file into Anki."
+              : " Your Anki deck download is ready below.")}
             {state.telegramStudyUrl ? " Telegram study is linked from the button below." : ""}
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {downloadHref ? (
               <a className={btnPrimary} href={downloadHref}>
-                Download deck
+                {includesPdf ? "Download Anki + PDF (ZIP)" : "Download deck"}
               </a>
             ) : null}
             {state.telegramStudyUrl ? (

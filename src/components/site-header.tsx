@@ -31,8 +31,10 @@ function defaultHeaderCta(): SiteHeaderCta {
 export async function SiteHeader({
   cta,
   chromeLocale,
+  practice = false,
 }: {
   cta?: SiteHeaderCta;
+  practice?: boolean;
   /** Localized mobile nav chrome (civic mock pages). */
   chromeLocale?: MockRunnerUiLocale | null;
 }) {
@@ -51,6 +53,18 @@ export async function SiteHeader({
       ]
     : headerLinksEn;
   const authLabel = buyer ? (nav?.account ?? "Account") : (nav?.signIn ?? "Sign in");
+  if (practice) {
+    return (
+      <header className="border-t-4 border-b border-t-navy border-b-line">
+        <div className="mx-auto flex max-w-2xl items-center justify-between px-5 py-3">
+          <Link className={cx("font-serif text-xl font-bold tracking-tight", btnFocus)} href="/">
+            {siteConfig.name}
+          </Link>
+          <MobileSiteNav compact authHref={authHref} authLabel={authLabel} />
+        </div>
+      </header>
+    );
+  }
   return (
     <header className="border-b border-line bg-paper">
       <div className="h-1 bg-navy" />
