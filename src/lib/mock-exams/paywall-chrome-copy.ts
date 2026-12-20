@@ -1,7 +1,9 @@
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { localeCopyOrEn } from "./locale-copy-fallback";
 import { EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
+import { examPassChargesInEuro } from "@/lib/exam-pass-checkout-pricing";
 import { FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON } from "@/lib/fr-examen-civique-purchase-path";
+import { civicExamPassListPriceLabel } from "./civic-exam-pass-price-label";
 import { examPassCheckoutLabelForLocale } from "./mock-result-copy-types";
 
 export type MockPaywallChromeCopy = {
@@ -89,8 +91,33 @@ const DE: MockPaywallChromeCopy = {
   checkoutButtonLabel: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ lebenslang`,
 };
 
-function withCheckout(locale: MockRunnerUiLocale, copy: MockPaywallChromeCopy): MockPaywallChromeCopy {
-  return { ...copy, checkoutButtonLabel: examPassCheckoutLabelForLocale(locale) };
+function withCheckout(
+  locale: MockRunnerUiLocale,
+  copy: MockPaywallChromeCopy,
+  mockSlug?: string,
+): MockPaywallChromeCopy {
+  return applyMockPaywallPricing(locale, copy, mockSlug);
+}
+
+function applyMockPaywallPricing(
+  locale: MockRunnerUiLocale,
+  copy: MockPaywallChromeCopy,
+  mockSlug?: string,
+): MockPaywallChromeCopy {
+  const checkoutButtonLabel = examPassCheckoutLabelForLocale(locale, mockSlug);
+  if (!mockSlug || !examPassChargesInEuro({ examSlug: mockSlug })) {
+    return { ...copy, checkoutButtonLabel };
+  }
+  const price = civicExamPassListPriceLabel(mockSlug, locale);
+  const usdPair = `$${EXAM_PASS_PRICE_USD} $`;
+  const replaceUsd = (text: string) => text.split(usdPair).join(price).split(`$${EXAM_PASS_PRICE_USD}`).join(price);
+  return {
+    ...copy,
+    checkoutButtonLabel,
+    bodyPassExhausted: replaceUsd(copy.bodyPassExhausted),
+    bodyCheckoutOffer: (qCount, freeQ, freeSuffix, checkoutButton) =>
+      replaceUsd(copy.bodyCheckoutOffer(qCount, freeQ, freeSuffix, checkoutButton)),
+  };
 }
 
 const TABLE: Partial<Record<MockRunnerUiLocale, MockPaywallChromeCopy>> = {
@@ -234,6 +261,10 @@ const TABLE: Partial<Record<MockRunnerUiLocale, MockPaywallChromeCopy>> = {
   }),
 };
 
-export function getMockPaywallChromeCopy(locale: MockRunnerUiLocale): MockPaywallChromeCopy {
-  return localeCopyOrEn(locale, TABLE, EN);
+export function getMockPaywallChromeCopy(
+  locale: MockRunnerUiLocale,
+  mockSlug?: string,
+): MockPaywallChromeCopy {
+  const base = localeCopyOrEn(locale, TABLE, EN);
+  return applyMockPaywallPricing(locale, base, mockSlug);
 }

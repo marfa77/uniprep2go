@@ -1735,7 +1735,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "belgium-flanders-mo-readiness-check": {
     title: "Flanders MO Practice Test: 60Q, 25Q Free",
     description:
-      "Flanders MO Dutch diagnostic: free 25-question start, full mock 60 timed questions from a 300-question bank, topic scores. Official AgII standaardtest is 41 MCQ / 120 min after the MO course — this page is independent. Live 300-card Anki (Exam Pass $25) on uniprep2go.study.",
+      "Flanders MO Dutch diagnostic: free 25-question start, full mock 60 timed questions from a 300-question bank, topic scores. Official AgII standaardtest is 41 MCQ / 120 min after the MO course — this page is independent. Live 300-card Anki (Exam Pass 25 € incl. btw) on uniprep2go.study.",
     keywords: ["maatschappelijke oriëntatie", "Flanders MO", "inburgering Vlaanderen"],
     headline: "Belgium Flanders MO Readiness Check (60 Questions; Free 25-Question Version)",
     intro:

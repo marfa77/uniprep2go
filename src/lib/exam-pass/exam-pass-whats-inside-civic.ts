@@ -1,4 +1,6 @@
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+import { examPassChargesInEuro } from "@/lib/exam-pass-checkout-pricing";
+import { civicExamPassListPriceLabel } from "@/lib/mock-exams/civic-exam-pass-price-label";
 import { EXAM_PASS_REFUND_SHORT } from "@/lib/storefront-catalog";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { FR_EXAMEN_CIVIQUE_WHATS_INSIDE } from "@/lib/fr-examen-civique-purchase-path";
@@ -157,8 +159,25 @@ const TABLE: Partial<Record<MockRunnerUiLocale, CivicWhatsInsideCopy>> = {
   sv: SV,
 };
 
+const LIFETIME_LABEL: Partial<Record<MockRunnerUiLocale, string>> = {
+  fr: "à vie",
+  es: "de por vida",
+  de: "lebenslang",
+  nl: "levenslang",
+  it: "a vita",
+  pt: "vitalício",
+  fi: "elinikäinen",
+};
+
 export function getCivicExamPassWhatsInsideCopy(
   locale: MockRunnerUiLocale,
+  examSlug?: string,
 ): CivicWhatsInsideCopy {
-  return localeCopyOrEn(locale, TABLE, EN);
+  const base = localeCopyOrEn(locale, TABLE, EN);
+  if (!examSlug || !examPassChargesInEuro({ examSlug }) || locale === "fr") {
+    return base;
+  }
+  const price = civicExamPassListPriceLabel(examSlug, locale);
+  const lifetime = LIFETIME_LABEL[locale] ?? "lifetime";
+  return { ...base, priceHeadline: `Exam Pass — ${price} · ${lifetime}` };
 }

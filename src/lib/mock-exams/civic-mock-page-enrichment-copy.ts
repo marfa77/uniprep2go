@@ -1,6 +1,10 @@
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { localeCopyOrEn } from "./locale-copy-fallback";
-import { EXAM_PASS_PRICE_USD, EXAM_PASS_PRODUCT_NAME } from "./exam-pass-buyer";
+import {
+  EXAM_PASS_PRODUCT_NAME,
+  examPassAnswerBlockTail as examPassAnswerBlockTailForExam,
+} from "./exam-pass-buyer";
+import { civicExamPassListPriceLabel } from "./civic-exam-pass-price-label";
 
 export type CivicPageEnrichmentCopy = {
   breadcrumbHub: string;
@@ -42,7 +46,11 @@ export type CivicPageEnrichmentCopy = {
     freeMinutes: number,
     examPassTail: string,
   ) => string;
-  examPassAnswerBlockTail: (questionCount: number, durationMinutes: number) => string;
+  examPassAnswerBlockTail: (
+    questionCount: number,
+    durationMinutes: number,
+    examSlug: string,
+  ) => string;
   sampleSectionHeading: (practiceLabel: string) => string;
   sampleCardLabel: (index: number) => string;
   verifyOfficialSiteLabel: string;
@@ -92,8 +100,8 @@ const EN: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "All citizenship & naturalization practice tests →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `UniPrep2Go's free ${practiceLabel} is a ${freeCount}-question, ${freeMinutes}-minute timed diagnostic with a free topic report and answer review — no email, no account. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `The full mock is ${q} questions / ${min} minutes on the $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} (lifetime for this exam; unlimited retakes, on-site flips, and the Anki deck when included).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    examPassAnswerBlockTailForExam({ questionCount: q, durationMinutes: min, slug }),
   sampleSectionHeading: (label) => `Sample ${label} practice questions`,
   sampleCardLabel: (i) => `Sample ${i}`,
   verifyOfficialSiteLabel: "Verify on the official site ↗",
@@ -146,8 +154,8 @@ const FR: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Tous les tests citoyenneté et naturalisation →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `Sur UniPrep2Go, ${practiceLabel} gratuite : ${freeCount} questions chronométrées (≈${freeMinutes} min), rapport par thème et aperçu des réponses — sans compte. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `Le simulateur complet compte ${q} questions en ${min} minutes avec l'${EXAM_PASS_PRODUCT_NAME} à ${EXAM_PASS_PRICE_USD} $ (à vie pour cet examen ; répétitions illimitées, cartes sur le site et paquet Anki si inclus).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `Le simulateur complet compte ${q} questions en ${min} minutes avec l'${EXAM_PASS_PRODUCT_NAME} à ${civicExamPassListPriceLabel(slug, "fr")} (à vie pour cet examen ; répétitions illimitées, cartes sur le site et paquet Anki si inclus).`,
   sampleSectionHeading: (label) => `Exemples de questions — ${label}`,
   sampleCardLabel: (i) => `Exemple ${i}`,
   verifyOfficialSiteLabel: "Vérifier sur le site officiel ↗",
@@ -197,8 +205,8 @@ const ES: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Todos los simulacros de ciudadanía y nacionalidad →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `En UniPrep2Go, ${practiceLabel} gratuita: ${freeCount} preguntas cronometradas (≈${freeMinutes} min), informe por tema y vista previa de respuestas — sin registro. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `El simulacro completo tiene ${q} preguntas / ${min} minutos con el ${EXAM_PASS_PRODUCT_NAME} de ${EXAM_PASS_PRICE_USD} $ (de por vida para este examen; repeticiones ilimitadas, tarjetas en el sitio y mazo Anki si está incluido).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `El simulacro completo tiene ${q} preguntas / ${min} minutos con el ${EXAM_PASS_PRODUCT_NAME} de ${civicExamPassListPriceLabel(slug, "es")} (de por vida para este examen; repeticiones ilimitadas, tarjetas en el sitio y mazo Anki si está incluido).`,
   sampleSectionHeading: (label) => `Preguntas de práctica de ejemplo — ${label}`,
   sampleCardLabel: (i) => `Ejemplo ${i}`,
   verifyOfficialSiteLabel: "Comprobar en el sitio oficial ↗",
@@ -248,8 +256,8 @@ const DE: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Alle Übungstests zu Einbürgerung und Staatsbürgerschaft →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `Bei UniPrep2Go: kostenlose ${practiceLabel} mit ${freeCount} Fragen (≈${freeMinutes} Min.), Themenbericht und Antwortvorschau — ohne Konto. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `Der vollständige Simulator hat ${q} Fragen / ${min} Minuten mit dem ${EXAM_PASS_PRODUCT_NAME} für ${EXAM_PASS_PRICE_USD} $ (lebenslang für diese Prüfung; unbegrenzte Versuche, Karten auf der Website und Anki-Deck wenn enthalten).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `Der vollständige Simulator hat ${q} Fragen / ${min} Minuten mit dem ${EXAM_PASS_PRODUCT_NAME} für ${civicExamPassListPriceLabel(slug, "de")} (lebenslang für diese Prüfung; unbegrenzte Versuche, Karten auf der Website und Anki-Deck wenn enthalten).`,
   sampleSectionHeading: (label) => `Beispielfragen — ${label}`,
   sampleCardLabel: (i) => `Beispiel ${i}`,
   verifyOfficialSiteLabel: "Auf der offiziellen Website prüfen ↗",
@@ -299,8 +307,8 @@ const NL: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Alle oefentests burgerschap en naturalisatie →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `Op UniPrep2Go: gratis ${practiceLabel} met ${freeCount} vragen (≈${freeMinutes} min), themarapport en antwoordvoorbeeld — zonder account. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `De volledige simulator telt ${q} vragen / ${min} minuten via de ${EXAM_PASS_PRODUCT_NAME} voor ${EXAM_PASS_PRICE_USD} $ (levenslang voor dit examen; onbeperkte pogingen, kaarten op de site en Anki-deck indien inbegrepen).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `De volledige simulator telt ${q} vragen / ${min} minuten via de ${EXAM_PASS_PRODUCT_NAME} voor ${civicExamPassListPriceLabel(slug, "nl")} (levenslang voor dit examen; onbeperkte pogingen, kaarten op de site en Anki-deck indien inbegrepen).`,
   sampleSectionHeading: (label) => `Voorbeeldvragen — ${label}`,
   sampleCardLabel: (i) => `Voorbeeld ${i}`,
   verifyOfficialSiteLabel: "Controleren op de officiële site ↗",
@@ -350,8 +358,8 @@ const IT: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Tutte le simulazioni cittadinanza e naturalizzazione →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `Su UniPrep2Go, ${practiceLabel} gratuita: ${freeCount} domande a tempo (≈${freeMinutes} min), rapporto per tema e anteprima risposte — senza account. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `La simulazione completa ha ${q} domande / ${min} minuti con l'${EXAM_PASS_PRODUCT_NAME} a ${EXAM_PASS_PRICE_USD} $ (a vita per questo esame; tentativi illimitati, card sul sito e mazzo Anki se incluso).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `La simulazione completa ha ${q} domande / ${min} minuti con l'${EXAM_PASS_PRODUCT_NAME} a ${civicExamPassListPriceLabel(slug, "it")} (a vita per questo esame; tentativi illimitati, card sul sito e mazzo Anki se incluso).`,
   sampleSectionHeading: (label) => `Domande di esempio — ${label}`,
   sampleCardLabel: (i) => `Esempio ${i}`,
   verifyOfficialSiteLabel: "Verifica sul sito ufficiale ↗",
@@ -401,8 +409,8 @@ const PT: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Todos os simulacros de nacionalidade e cidadania →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `Na UniPrep2Go, ${practiceLabel} gratuita: ${freeCount} perguntas cronometradas (≈${freeMinutes} min), relatório por tema e pré-visualização de respostas — sem registo. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `O simulacro completo tem ${q} perguntas / ${min} minutos no ${EXAM_PASS_PRODUCT_NAME} por ${EXAM_PASS_PRICE_USD} $ (vitalício para este exame; tentativas ilimitadas, cartões no site e baralho Anki quando incluído).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `O simulacro completo tem ${q} perguntas / ${min} minutos no ${EXAM_PASS_PRODUCT_NAME} por ${civicExamPassListPriceLabel(slug, "pt")} (vitalício para este exame; tentativas ilimitadas, cartões no site e baralho Anki quando incluído).`,
   sampleSectionHeading: (label) => `Perguntas de exemplo — ${label}`,
   sampleCardLabel: (i) => `Exemplo ${i}`,
   verifyOfficialSiteLabel: "Confirmar no site oficial ↗",
@@ -460,8 +468,8 @@ const CS: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Všechny tréninkové testy občanství a naturalizace →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `Na UniPrep2Go: bezplatná ${practiceLabel} — ${freeCount} otázek (≈${freeMinutes} min), přehled témat a náhled odpovědí — bez účtu. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `Plný simulátor má ${q} otázek / ${min} minut na ${EXAM_PASS_PRODUCT_NAME} za ${EXAM_PASS_PRICE_USD} $ (navždy pro tuto zkoušku; neomezené pokusy, kartičky na webu a Anki balíček, pokud je součástí).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `Plný simulátor má ${q} otázek / ${min} minut na ${EXAM_PASS_PRODUCT_NAME} za ${civicExamPassListPriceLabel(slug, "cs")} (navždy pro tuto zkoušku; neomezené pokusy, kartičky na webu a Anki balíček, pokud je součástí).`,
   sampleSectionHeading: (label) => `Ukázkové otázky — ${label}`,
   sampleCardLabel: (i) => `Ukázka ${i}`,
   verifyOfficialSiteLabel: "Ověřit na oficiálních stránkách ↗",
@@ -511,8 +519,8 @@ const PL: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Wszystkie symulacje obywatelstwa i naturalizacji →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `W UniPrep2Go: darmowa ${practiceLabel} — ${freeCount} pytań na czas (≈${freeMinutes} min), raport tematyczny i podgląd odpowiedzi — bez konta. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `Pełny symulator ma ${q} pytań / ${min} minut na ${EXAM_PASS_PRODUCT_NAME} za ${EXAM_PASS_PRICE_USD} $ (na zawsze dla tego egzaminu; nieograniczone podejścia, fiszki na stronie i talia Anki, gdy jest w pakiecie).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `Pełny symulator ma ${q} pytań / ${min} minut na ${EXAM_PASS_PRODUCT_NAME} za ${civicExamPassListPriceLabel(slug, "pl")} (na zawsze dla tego egzaminu; nieograniczone podejścia, fiszki na stronie i talia Anki, gdy jest w pakiecie).`,
   sampleSectionHeading: (label) => `Przykładowe pytania — ${label}`,
   sampleCardLabel: (i) => `Przykład ${i}`,
   verifyOfficialSiteLabel: "Sprawdź na stronie urzędowej ↗",
@@ -562,8 +570,8 @@ const DA: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Alle øvelsestests til statsborgerskab og naturalisation →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `På UniPrep2Go: gratis ${practiceLabel} med ${freeCount} spørgsmål (≈${freeMinutes} min), emnerapport og svarforhåndsvisning — uden konto. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `Den fulde prøve har ${q} spørgsmål / ${min} minutter på ${EXAM_PASS_PRODUCT_NAME} for ${EXAM_PASS_PRICE_USD} $ (livstid for denne prøve; ubegrænsede forsøg, kort på sitet og Anki, når det følger med).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `Den fulde prøve har ${q} spørgsmål / ${min} minutter på ${EXAM_PASS_PRODUCT_NAME} for ${civicExamPassListPriceLabel(slug, "da")} (livstid for denne prøve; ubegrænsede forsøg, kort på sitet og Anki, når det følger med).`,
   sampleSectionHeading: (label) => `Eksempelspørgsmål — ${label}`,
   sampleCardLabel: (i) => `Eksempel ${i}`,
   verifyOfficialSiteLabel: "Tjek på den officielle hjemmeside ↗",
@@ -618,8 +626,8 @@ const FI: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Kaikki kansalaisuuden ja naturalisaation harjoitukset →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `UniPrep2Go: ilmainen ${practiceLabel} — ${freeCount} kysymystä (≈${freeMinutes} min), aiheraportti ja vastausesikatselu — ilman tiliä. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `Täysi simulaattori on ${q} kysymystä / ${min} minuuttia ${EXAM_PASS_PRODUCT_NAME} hintaan ${EXAM_PASS_PRICE_USD} $ (elinikäinen tämän kokeen osalta; rajattomat yritykset, kortit sivustolla ja Anki-paketti mukana ollessa).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `Täysi simulaattori on ${q} kysymystä / ${min} minuuttia ${EXAM_PASS_PRODUCT_NAME} hintaan ${civicExamPassListPriceLabel(slug, "fi")} (elinikäinen tämän kokeen osalta; rajattomat yritykset, kortit sivustolla ja Anki-paketti mukana ollessa).`,
   sampleSectionHeading: (label) => `Esimerkkikysymyksiä — ${label}`,
   sampleCardLabel: (i) => `Esimerkki ${i}`,
   verifyOfficialSiteLabel: "Tarkista viralliselta sivustolta ↗",
@@ -669,8 +677,8 @@ const NB: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Alle øvingstester for statsborgerskap og naturalisasjon →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `På UniPrep2Go: gratis ${practiceLabel} med ${freeCount} spørsmål (≈${freeMinutes} min), emnerapport og svarforhåndsvisning — uten konto. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `Den fulle prøven har ${q} spørsmål / ${min} minutter på ${EXAM_PASS_PRODUCT_NAME} for ${EXAM_PASS_PRICE_USD} $ (livstid for denne prøven; ubegrensede forsøk, kort på nettstedet og Anki når det følger med).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `Den fulle prøven har ${q} spørsmål / ${min} minutter på ${EXAM_PASS_PRODUCT_NAME} for ${civicExamPassListPriceLabel(slug, "nb")} (livstid for denne prøven; ubegrensede forsøk, kort på nettstedet og Anki når det følger med).`,
   sampleSectionHeading: (label) => `Eksempelspørsmål — ${label}`,
   sampleCardLabel: (i) => `Eksempel ${i}`,
   verifyOfficialSiteLabel: "Sjekk på den offisielle nettsiden ↗",
@@ -720,8 +728,8 @@ const SV: CivicPageEnrichmentCopy = {
   relatedExamsBrowseHub: "Alla övningstester för medborgarskap och naturalisering →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
     `På UniPrep2Go: gratis ${practiceLabel} med ${freeCount} frågor (≈${freeMinutes} min), ämnesrapport och svarsförhandsvisning — utan konto. ${examPassTail}`,
-  examPassAnswerBlockTail: (q, min) =>
-    `Hela simuleringen har ${q} frågor / ${min} minuter på ${EXAM_PASS_PRODUCT_NAME} för ${EXAM_PASS_PRICE_USD} $ (livstid för detta prov; obegränsade försök, kort på webbplatsen och Anki-kortlek när den ingår).`,
+  examPassAnswerBlockTail: (q, min, slug) =>
+    `Hela simuleringen har ${q} frågor / ${min} minuter på ${EXAM_PASS_PRODUCT_NAME} för ${civicExamPassListPriceLabel(slug, "sv")} (livstid för detta prov; obegränsade försök, kort på webbplatsen och Anki-kortlek när den ingår).`,
   sampleSectionHeading: (label) => `Exempelfrågor — ${label}`,
   sampleCardLabel: (i) => `Exempel ${i}`,
   verifyOfficialSiteLabel: "Kontrollera på den officiella webbplatsen ↗",

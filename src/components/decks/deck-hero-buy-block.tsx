@@ -10,6 +10,7 @@ import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe
 import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import { publicDeckPurchaseCount } from "@/lib/deck-purchase-count";
 import {
+  FLANDERS_MO_MOCK_SLUG,
   FLANDERS_MO_UNOFFICIAL_NOTE,
   isFlandersMoDeckSlug,
 } from "@/lib/flanders-mo-purchase-path";
@@ -19,6 +20,7 @@ import {
   isFrExamenCiviqueDeckSlug,
 } from "@/lib/fr-examen-civique-purchase-path";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+import { examPassCheckoutLabelForLocale } from "@/lib/mock-exams/mock-result-copy";
 import { freeDiagnosticLinkText, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
 import { formatCompactDeckPurchases } from "@/lib/social-proof";
 import { EXAM_PASS_REFUND_SHORT } from "@/lib/storefront-catalog";
@@ -71,10 +73,13 @@ export function DeckHeroBuyBlock({
   const cardCount = Number(deck.facts.cards.match(/^\d+/)?.[0]) || undefined;
   const isExamPass = checkoutPath.includes("kind=exam_pass");
   const frenchDeck = isFrExamenCiviqueDeckSlug(deck.slug);
+  const flandersDeck = isFlandersMoDeckSlug(deck.slug);
   const shownPrice = isExamPass
     ? frenchDeck
       ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
-      : `Exam Pass — $${EXAM_PASS_PRICE_USD} · lifetime`
+      : flandersDeck
+        ? examPassCheckoutLabelForLocale("nl", FLANDERS_MO_MOCK_SLUG)
+        : `Exam Pass — $${EXAM_PASS_PRICE_USD} · lifetime`
     : priceLabel;
 
   return (
@@ -90,7 +95,14 @@ export function DeckHeroBuyBlock({
           className="mt-3"
           deckSlug={deck.slug}
           includesAnkiDeck={hasDeck}
-          locale={frenchDeck ? "fr" : undefined}
+          locale={frenchDeck ? "fr" : flandersDeck ? "nl" : undefined}
+          mockSlug={
+            frenchDeck
+              ? "naturalisation-francaise-readiness-check"
+              : flandersDeck
+                ? FLANDERS_MO_MOCK_SLUG
+                : liveMock?.slug
+          }
           questionCount={liveMock?.questionCount}
         />
       ) : null}

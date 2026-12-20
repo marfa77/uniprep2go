@@ -326,7 +326,11 @@ async function renderFullCivicLandingHtml(slug: string): Promise<string> {
     practiceLabel,
     25,
     45,
-    enrichment.examPassAnswerBlockTail(config.questionCount, config.durationMinutes),
+    enrichment.examPassAnswerBlockTail(
+      config.questionCount,
+      config.durationMinutes,
+      config.slug,
+    ),
   );
   const navCopy = getCivicSiteNavCopy(locale);
   const seoCopy = buildMockSeoPageCopy(config);

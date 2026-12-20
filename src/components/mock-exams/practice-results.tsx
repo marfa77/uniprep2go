@@ -5,7 +5,7 @@ import Link from "next/link";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { trackClarityMockCheckoutClickFromSource } from "@/lib/clarity-mock";
 import { examPassPdfSlug } from "@/lib/exam-pass-materials";
-import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
 import type { MockExamConfig, MockReport } from "@/lib/mock-exams/types";
 import { EXAM_PASS_REFUND_SHORT } from "@/lib/storefront-catalog";
 import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-href-client";
@@ -65,7 +65,7 @@ export function PracticeResults({
     pdf && (pdf.includes("formula-reference") ? "Formula reference PDF" : "Study guide PDF"),
     isDeckLoadedInStudyBot(deckSlug) && "Study in Telegram",
   ].filter(Boolean);
-  const checkoutLabel = `Get Exam Pass — $${EXAM_PASS_PRICE_USD}`;
+  const checkoutLabel = examPassCheckoutButtonLabelForMock(mockSlug);
 
   function trackCheckout() {
     const source = `mock_result:${mockSlug}:upsell:exam_pass`;

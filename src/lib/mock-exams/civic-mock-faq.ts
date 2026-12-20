@@ -9,7 +9,7 @@ import {
   buildCivicMockSearchFaqs,
   deckIsBuyableForConfig,
 } from "./civic-mock-search-faq-locale";
-import { EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
+import { examPassOfferFor } from "./exam-pass-buyer";
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import { buildMockExamFaqs } from "./seo";
 import type { MockExamConfig } from "./types";
@@ -84,6 +84,6 @@ export function civicJsonLdExamPassOfferDescription(
   const examPassFaq = faqs.find((faq) => /Exam Pass|Qué es|Was ist|Czym|Co je|Mikä|Hvad er|Vad är/i.test(faq.question));
   if (examPassFaq?.answer) return examPassFaq.answer;
   return scrubExamPassBuyerSurface(
-    `One-time $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime for this exam).`,
+    `One-time ${examPassOfferFor({ examSlug: config.slug })}.`,
   );
 }

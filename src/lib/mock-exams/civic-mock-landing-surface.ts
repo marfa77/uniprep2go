@@ -5,6 +5,8 @@ import {
 import { FR_EXAMEN_CIVIQUE_SEO } from "@/lib/fr-examen-civique-mock-surface";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+import { EUROZONE_EXAM_PASS_EXAM_SLUGS } from "@/lib/exam-pass-checkout-pricing";
+import { civicExamPassListPriceLabel } from "@/lib/mock-exams/civic-exam-pass-price-label";
 import { freeDiagnosticMinutes, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
 import { getMockLandingCopy } from "@/lib/mock-exams/landing-copy";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
@@ -31,6 +33,13 @@ type SurfaceRow = CivicLandingSurface & {
   ) => string;
 };
 
+function civicHeroExamPassPrice(slug: string, locale: MockRunnerUiLocale): string {
+  if (EUROZONE_EXAM_PASS_EXAM_SLUGS.has(slug)) {
+    return civicExamPassListPriceLabel(slug, locale);
+  }
+  return `${EXAM_PASS_PRICE_USD} $`;
+}
+
 const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
   "ccse-espana-readiness-check": {
     headline: "Simulacro CCSE (España) gratuito — control de preparación",
@@ -41,7 +50,7 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
     headerCta: "Prueba gratuita",
     unofficialNote: "Entrenamiento independiente — no es material oficial del Instituto Cervantes.",
     heroPassLine: (config, cards) =>
-      `Gratis: 25 preguntas · informe por tema. Exam Pass ${EXAM_PASS_PRICE_USD} $ de por vida: simulacro ${config.questionCount} preguntas / ${config.durationMinutes} min, tarjetas en el sitio, mazo Anki ${cards} tarjetas. No oficial.`,
+      `Gratis: 25 preguntas · informe por tema. Exam Pass ${civicHeroExamPassPrice("ccse-espana-readiness-check", "es")} de por vida: simulacro ${config.questionCount} preguntas / ${config.durationMinutes} min, tarjetas en el sitio, mazo Anki ${cards} tarjetas. No oficial.`,
   },
   "leben-in-deutschland-readiness-check": {
     headline: "Leben in Deutschland — kostenlose Übungsprüfung",
@@ -51,7 +60,7 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
     headerCta: "Kostenlose Übung",
     unofficialNote: "Unabhängiges Training — kein offizielles BAMF-Material.",
     heroPassLine: (config, cards) =>
-      `Kostenlos: 25 Fragen · Themenbericht. Exam Pass ${EXAM_PASS_PRICE_USD} $ lebenslang: Simulator ${config.questionCount} Fragen / ${config.durationMinutes} Min., Karten auf der Website, Anki-Deck ${cards} Karten. Nicht offiziell.`,
+      `Kostenlos: 25 Fragen · Themenbericht. Exam Pass ${civicHeroExamPassPrice("leben-in-deutschland-readiness-check", "de")} lebenslang: Simulator ${config.questionCount} Fragen / ${config.durationMinutes} Min., Karten auf der Website, Anki-Deck ${cards} Karten. Nicht offiziell.`,
   },
   "swiss-citizenship-readiness-check": {
     headline: "Einbürgerung Schweiz — kostenlose Übungsprüfung",
@@ -70,7 +79,7 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
     headerCta: "Test gratuit",
     unofficialNote: "Entraînement indépendant — pas de matériel officiel SFA.",
     heroPassLine: (config, cards) =>
-      `Gratuit : 25 questions · rapport par thème. Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie : simulateur ${config.questionCount} questions / ${config.durationMinutes} min, cartes sur le site, deck Anki ${cards} cartes. Non officiel.`,
+      `Gratuit : 25 questions · rapport par thème. Exam Pass ${civicHeroExamPassPrice("luxembourg-vivre-ensemble-readiness-check", "fr")} à vie : simulateur ${config.questionCount} questions / ${config.durationMinutes} min, cartes sur le site, deck Anki ${cards} cartes. Non officiel.`,
   },
   "belgium-wallonie-citoyennete-readiness-check": {
     headline: "Citoyenneté wallonne — test d'entraînement gratuit",
@@ -79,7 +88,7 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
     headerCta: "Test gratuit",
     unofficialNote: "Entraînement indépendant — pas de matériel officiel du CRI.",
     heroPassLine: (config, cards) =>
-      `Gratuit : 25 questions · rapport par thème. Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie : simulateur ${config.questionCount} questions / ${config.durationMinutes} min, deck Anki ${cards} cartes. Non officiel.`,
+      `Gratuit : 25 questions · rapport par thème. Exam Pass ${civicHeroExamPassPrice("belgium-wallonie-citoyennete-readiness-check", "fr")} à vie : simulateur ${config.questionCount} questions / ${config.durationMinutes} min, deck Anki ${cards} cartes. Non officiel.`,
   },
   "naturalisation-suisse-readiness-check": {
     headline: "Naturalisation suisse — test d'entraînement gratuit",
@@ -106,7 +115,7 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
     headerCta: "Teste gratuito",
     unofficialNote: "Preparação independente — não é material oficial do IRN.",
     heroPassLine: (config, cards) =>
-      `Grátis: 25 perguntas · relatório por tema. Exam Pass ${EXAM_PASS_PRICE_USD} $ vitalício: simulacro ${config.questionCount} perguntas / ${config.durationMinutes} min, baralho Anki ${cards} cartões. Não oficial.`,
+      `Grátis: 25 perguntas · relatório por tema. Exam Pass ${civicHeroExamPassPrice("portugal-nacionalidade-readiness-check", "pt")} vitalício: simulacro ${config.questionCount} perguntas / ${config.durationMinutes} min, baralho Anki ${cards} cartões. Não oficial.`,
   },
   "czech-citizenship-readiness-check": {
     headline: "Občanství ČR — bezplatný tréninkový test",
@@ -142,7 +151,7 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
     headerCta: "Ilmainen testi",
     unofficialNote: "Riippumaton valmistautuminen — ei Maahanmuuttoviraston virallista materiaalia.",
     heroPassLine: (config, cards) =>
-      `Ilmaiseksi: 25 kysymystä · aiheraportti. Exam Pass ${EXAM_PASS_PRICE_USD} $ elinikäinen: simulaattori ${config.questionCount} kysymystä / ${config.durationMinutes} min, Anki-paketti ${cards} korttia. Ei virallinen.`,
+      `Ilmaiseksi: 25 kysymystä · aiheraportti. Exam Pass ${civicHeroExamPassPrice("finland-kansalaisuuskoe-readiness-check", "fi")} elinikäinen: simulaattori ${config.questionCount} kysymystä / ${config.durationMinutes} min, Anki-paketti ${cards} korttia. Ei virallinen.`,
   },
   "norway-statsborgerproven-readiness-check": {
     headline: "Statsborgerprøven — gratis øvelsesprøve",
@@ -163,7 +172,7 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
     unofficialNote:
       "Onafhankelijke oefening — niet gelieerd aan Agentschap Integratie & Inburgering (AgII).",
     heroPassLine: (config, cards) =>
-      `Gratis: 25 vragen · themarapport. Exam Pass ${EXAM_PASS_PRICE_USD} $ levenslang: simulator ${config.questionCount} vragen / ${config.durationMinutes} min, kaarten op de site, Anki-deck ${cards} kaarten. Niet officieel.`,
+      `Gratis: 25 vragen · themarapport. Exam Pass ${civicHeroExamPassPrice("belgium-flanders-mo-readiness-check", "nl")} levenslang: simulator ${config.questionCount} vragen / ${config.durationMinutes} min, kaarten op de site, Anki-deck ${cards} kaarten. Niet officieel.`,
   },
   "sweden-medborgarskapsprov-readiness-check": {
     headline: "Medborgarskapsprov — gratis övningsprov",

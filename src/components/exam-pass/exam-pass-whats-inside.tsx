@@ -12,6 +12,8 @@ import { getCivicExamPassWhatsInsideCopy } from "@/lib/exam-pass/exam-pass-whats
 
 export type ExamPassWhatsInsideProps = {
   deckSlug: string;
+  /** When set, eurozone civic copy uses EUR TTC list prices on the headline. */
+  mockSlug?: string;
   questionCount?: number;
   /** When false, omit the Anki line (no linked deck SKU). */
   includesAnkiDeck?: boolean;
@@ -26,6 +28,7 @@ export type ExamPassWhatsInsideProps = {
 /** Shared buyer list: full mocks, flips, Anki when included, Telegram when in bot. */
 export function ExamPassWhatsInside({
   deckSlug,
+  mockSlug,
   questionCount,
   includesAnkiDeck = true,
   cardCount,
@@ -36,7 +39,7 @@ export function ExamPassWhatsInside({
   const telegram = isDeckLoadedInStudyBot(deckSlug);
   const civicLocale =
     locale && locale !== "en" ? locale : isFrExamenCiviqueDeckSlug(deckSlug) ? "fr" : null;
-  const civicCopy = civicLocale ? getCivicExamPassWhatsInsideCopy(civicLocale) : null;
+  const civicCopy = civicLocale ? getCivicExamPassWhatsInsideCopy(civicLocale, mockSlug) : null;
   const flanders = isFlandersMoDeckSlug(deckSlug);
   const flandersInside =
     flanders ? flandersMoWhatsInsideCopy(locale ?? civicLocale) : null;
