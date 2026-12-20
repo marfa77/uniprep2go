@@ -185,6 +185,7 @@ export function MockHeroAccessCta({
                 bankSize={bankSize}
                 deckSlug={linkedDeck?.slug ?? ""}
                 includesAnkiDeck={examPassHasDeck}
+                mockSlug={config.slug}
                 questionCount={config.questionCount}
               />
             )}

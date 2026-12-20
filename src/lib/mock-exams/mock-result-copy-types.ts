@@ -1,7 +1,10 @@
 import type { MockRunnerUiLocale } from "./runner-ui-locale-types";
 import type { DiagnosticTopicLabel } from "./result-upsell";
 import { EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
-import { formatExamPassListPriceDisplay } from "../exam-pass-checkout-pricing";
+import {
+  formatExamPassListPriceDisplay,
+  formatExamPassListPriceWithTaxHint,
+} from "../exam-pass-checkout-pricing";
 import { mockPassCheckoutButtonLabel } from "./checkout-cta-labels";
 import type { MockPacingAnalysis } from "./types";
 
@@ -134,7 +137,7 @@ export function examPassCheckoutLabelForLocale(
   examSlug?: string,
 ): string {
   const price = examSlug
-    ? formatExamPassListPriceDisplay({ examSlug })
+    ? formatExamPassListPriceWithTaxHint({ examSlug, locale })
     : `$${EXAM_PASS_PRICE_USD}`;
   const template = EXAM_PASS_CHECKOUT_TEMPLATE_BY_LOCALE[locale];
   if (!template) {

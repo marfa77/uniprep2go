@@ -16,6 +16,8 @@ import {
 
 export type ExamPassWhatsInsideProps = {
   deckSlug: string;
+  /** When set, eurozone civic copy uses EUR TTC list prices on the headline. */
+  mockSlug?: string;
   /** Timed mock session length from exam config. */
   questionCount?: number;
   /** Live unique question bank size when known (server-loaded). */
@@ -33,6 +35,7 @@ export type ExamPassWhatsInsideProps = {
 /** Shared buyer list: full mocks, flips, Anki when included, Telegram when in bot. */
 export function ExamPassWhatsInside({
   deckSlug,
+  mockSlug,
   questionCount,
   bankSize,
   includesAnkiDeck = true,
@@ -44,7 +47,7 @@ export function ExamPassWhatsInside({
   const telegram = isDeckLoadedInStudyBot(deckSlug);
   const civicLocale =
     locale && locale !== "en" ? locale : isFrExamenCiviqueDeckSlug(deckSlug) ? "fr" : null;
-  const civicCopy = civicLocale ? getCivicExamPassWhatsInsideCopy(civicLocale) : null;
+  const civicCopy = civicLocale ? getCivicExamPassWhatsInsideCopy(civicLocale, mockSlug) : null;
   const flanders = isFlandersMoDeckSlug(deckSlug);
   const flandersInside =
     flanders ? flandersMoWhatsInsideCopy(locale ?? civicLocale) : null;

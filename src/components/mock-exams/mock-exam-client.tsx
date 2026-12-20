@@ -14,7 +14,7 @@ import {
   ExamPassCheckoutCta,
   type ExamPassAccessUi,
 } from "@/components/checkout/exam-pass-access-cta";
-import { EXAM_PASS_OFFER } from "@/lib/mock-exams/exam-pass-buyer";
+import { examPassOfferFor } from "@/lib/mock-exams/exam-pass-buyer";
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
 import { fetchClientProductAccess, notifyProductAccessRefresh } from "@/lib/mock-exams/client-access";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
@@ -1130,9 +1130,11 @@ export function MockExamClient({
                 ? getMockResultCopy(resultsLocale).freeFinishedShort(
                     resolveFreeQuestionCount(config),
                     config.questionCount,
-                    EXAM_PASS_OFFER,
+                    examPassOfferFor({ examSlug: config.slug }),
                   )
-                : getMockResultCopy(resultsLocale).freeFinishedFull(EXAM_PASS_OFFER)}
+                : getMockResultCopy(resultsLocale).freeFinishedFull(
+                    examPassOfferFor({ examSlug: config.slug }),
+                  )}
             </p>
           ) : null}
           {paywallOpen ? (
@@ -1212,8 +1214,10 @@ export function MockExamClient({
               : (flowCopy?.passAttemptsLeft(pass.remaining) ??
                 `Pass active: ${pass.remaining} attempt${pass.remaining === 1 ? "" : "s"} left.`)
             : needsPaywall
-              ? (flowCopy?.freeDiagnosticNeedsExamPass(EXAM_PASS_OFFER) ??
-                `Free diagnostic used on this browser. Full mocks need ${EXAM_PASS_OFFER}.`)
+              ? (flowCopy?.freeDiagnosticNeedsExamPass(
+                  examPassOfferFor({ examSlug: config.slug }),
+                ) ??
+                `Free diagnostic used on this browser. Full mocks need ${examPassOfferFor({ examSlug: config.slug })}.`)
               : null;
   if (practice && !paywallOpen) {
     return (

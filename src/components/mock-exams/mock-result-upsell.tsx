@@ -165,6 +165,7 @@ export function MockResultUpsell({
           deckSlug={deckSlug}
           includesAnkiDeck={includesAnkiDeck}
           locale={uiLocale !== "en" ? uiLocale : undefined}
+          mockSlug={mockSlug}
           questionCount={fullQuestionCount}
         />
         {bankCarousel ? (

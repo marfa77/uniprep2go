@@ -104,7 +104,7 @@ export function MockPassPaywall({
 
   const freeAttemptLabel = formatFreeAttempt(freeAttempt);
   const uiLocale = mockRunnerUiLocale(mockSlug);
-  const chrome = getMockPaywallChromeCopy(uiLocale);
+  const chrome = getMockPaywallChromeCopy(uiLocale, mockSlug);
   const civicPageLocale = civicMockPageUiLocale(mockSlug);
   const haveKeySummary = civicPageLocale
     ? getCivicPageEnrichmentCopy(civicPageLocale).haveActivationKey
@@ -185,6 +185,7 @@ export function MockPassPaywall({
           deckSlug={deckSlug}
           includesAnkiDeck={includesAnkiDeck}
           locale={uiLocale !== "en" ? uiLocale : undefined}
+          mockSlug={mockSlug}
           questionCount={questionCount}
         />
         <p className="text-xs leading-5 text-[#5f5749]">{oneTimeLifetimeAccessNote}</p>
