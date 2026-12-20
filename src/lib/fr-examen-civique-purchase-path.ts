@@ -1,7 +1,7 @@
 /** French Examen civique — Google Ads / Stripe Exam Pass copy (mock + deck). */
 
 import type { MockExamConfig, MockTopic } from "@/lib/mock-exams/types";
-import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+import { civicExamPassListPriceLabel } from "@/lib/mock-exams/civic-exam-pass-price-label";
 
 export const FR_EXAMEN_CIVIQUE_MOCK_SLUG = "naturalisation-francaise-readiness-check";
 export const FR_EXAMEN_CIVIQUE_DECK_SLUG = "naturalisation-francaise-anki-deck";
@@ -21,7 +21,11 @@ export const FR_EXAMEN_CIVIQUE_MOCK_EYEBROW =
 export const FR_EXAMEN_CIVIQUE_HERO_LINE =
   "Test d'entraînement examen civique : 25 questions gratuites en français, sans compte.";
 
-export const FR_EXAMEN_CIVIQUE_PASS_LINE = `Gratuit : 25 questions · rapport par thème. Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie : simulateur 40 questions / 45 min, cartes à retourner sur le site, deck Anki 200 cartes. Non officiel.`;
+function frExamenCiviqueExamPassPrice(): string {
+  return civicExamPassListPriceLabel(FR_EXAMEN_CIVIQUE_MOCK_SLUG, "fr");
+}
+
+export const FR_EXAMEN_CIVIQUE_PASS_LINE = `Gratuit : 25 questions · rapport par thème. Exam Pass ${frExamenCiviqueExamPassPrice()} à vie : simulateur 40 questions / 45 min, cartes à retourner sur le site, deck Anki 200 cartes. Non officiel.`;
 
 export const FR_EXAMEN_CIVIQUE_AUDIENCE_LINE =
   "Ce parcours couvre les thèmes du livret du citoyen pour la naturalisation par décret et le même examen civique (40 QCM / 32 bonnes réponses) exigé pour une première carte de séjour pluriannuelle ou une première carte de résident depuis le 1ᵉʳ janvier 2026 — programmes d'épreuve différents, format identique. Le français B1/B2 reste une preuve distincte.";
@@ -32,7 +36,7 @@ export const FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE =
 export const FR_EXAMEN_CIVIQUE_TRUST_STRIP =
   "Questions originales UniPrep2Go, alignées sur le livret du citoyen. Format officiel : 40 QCM, 45 minutes maximum, 32 bonnes réponses (80 %).";
 
-export const FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON = `Obtenir l'Exam Pass — ${EXAM_PASS_PRICE_USD} $ à vie`;
+export const FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON = `Obtenir l'Exam Pass — ${frExamenCiviqueExamPassPrice()} à vie`;
 
 export const FR_EXAMEN_CIVIQUE_EXAM_CYCLE =
   "Examen civique 2026 — format officiel 40 QCM / 45 min / 32 bonnes réponses";
@@ -64,7 +68,7 @@ export const FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_LEAD =
 
 export const FR_EXAMEN_CIVIQUE_WHATS_INSIDE = {
   heading: "Contenu de l'Exam Pass",
-  priceHeadline: `Exam Pass — ${EXAM_PASS_PRICE_USD} $ à vie`,
+  priceHeadline: `Exam Pass — ${frExamenCiviqueExamPassPrice()} à vie`,
   mocks: (n: number) =>
     `Simulateurs chronométrés (${n} questions) — tentatives illimitées pour cet examen`,
   flips: "Mode cartes sur le site pour la banque de cet examen",
@@ -73,7 +77,7 @@ export const FR_EXAMEN_CIVIQUE_WHATS_INSIDE = {
     "Paiement unique, accès à vie pour cet examen. Remboursement sous 7 jours si vous n'avez pas lancé de session complète.",
 } as const;
 
-export const FR_EXAMEN_CIVIQUE_DECK_DELIVERY_LINE = `Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie · simulateur complet + cartes sur le site + deck .apkg 200 cartes`;
+export const FR_EXAMEN_CIVIQUE_DECK_DELIVERY_LINE = `Exam Pass ${frExamenCiviqueExamPassPrice()} à vie · simulateur complet + cartes sur le site + deck .apkg 200 cartes`;
 
 export const FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL = "Naturalisation & examen civique";
 
@@ -133,5 +137,5 @@ export function isFrExamenCiviqueDeckSlug(slug: string): boolean {
 }
 
 export function frExamenCiviqueHeroPassLine(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">): string {
-  return `Gratuit : 25 questions · rapport par thème. Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie : simulateur ${config.questionCount} questions / ${config.durationMinutes} min, cartes sur le site, deck Anki 200 cartes. Non officiel.`;
+  return `Gratuit : 25 questions · rapport par thème. Exam Pass ${frExamenCiviqueExamPassPrice()} à vie : simulateur ${config.questionCount} questions / ${config.durationMinutes} min, cartes sur le site, deck Anki 200 cartes. Non officiel.`;
 }

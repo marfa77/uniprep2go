@@ -181,7 +181,13 @@ describe("civic mock landing hero SSR", () => {
       }
     }
 
-    expect(examPassCheckoutLabelForLocale(locale!)).toContain(String(EXAM_PASS_PRICE_USD));
+    expect(examPassCheckoutLabelForLocale(locale!, slug)).toMatch(/25/);
+    if (slug === "belgium-flanders-mo-readiness-check") {
+      expect(examPassCheckoutLabelForLocale(locale!, slug)).toContain("25 € incl. btw");
+    }
+    if (slug === "naturalisation-francaise-readiness-check") {
+      expect(examPassCheckoutLabelForLocale("fr", slug)).toContain("25 € TTC");
+    }
 
     const headingMatches = html.match(/Qué incluye|Inhalt|Cosa include|Obsah/gi) ?? [];
     if (usesGenericCivicLandingSurface(slug) || slug === "naturalisation-francaise-readiness-check") {

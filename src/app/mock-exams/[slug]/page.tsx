@@ -487,7 +487,11 @@ export default async function MockExamPage({
         practiceLabel,
         resolveFreeQuestionCount(config),
         freeDiagnosticMinutes(config),
-        civicEnrichment.examPassAnswerBlockTail(config.questionCount, config.durationMinutes),
+        civicEnrichment.examPassAnswerBlockTail(
+          config.questionCount,
+          config.durationMinutes,
+          config.slug,
+        ),
       ),
     );
   }
@@ -581,6 +585,7 @@ export default async function MockExamPage({
               cardCount={frDeckCardCount}
               deckSlug={FR_EXAMEN_CIVIQUE_DECK_SLUG}
               includesAnkiDeck
+              mockSlug={config.slug}
               questionCount={config.questionCount}
               locale="fr"
             />
@@ -603,6 +608,7 @@ export default async function MockExamPage({
               deckSlug={config.linkedDeckSlug}
               includesAnkiDeck={resolveExamSkuFromMockSlug(config.slug)?.hasDeck ?? false}
               locale={genericCivicLocale}
+              mockSlug={config.slug}
               questionCount={config.questionCount}
             />
             {civicUnofficial ? (

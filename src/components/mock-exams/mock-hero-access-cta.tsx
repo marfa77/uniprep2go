@@ -181,6 +181,7 @@ export function MockHeroAccessCta({
               <ExamPassWhatsInside
                 deckSlug={linkedDeck?.slug ?? ""}
                 includesAnkiDeck={examPassHasDeck}
+                mockSlug={config.slug}
                 questionCount={config.questionCount}
               />
             )}

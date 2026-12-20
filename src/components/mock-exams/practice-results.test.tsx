@@ -117,7 +117,7 @@ describe("PracticeResults", () => {
   it("tracks the list-price checkout once and does not trigger a retry", async () => {
     render();
     const checkout = container.querySelector("button")!;
-    expect(checkout.textContent).toBe("Get Exam Pass — $25");
+    expect(checkout.textContent).toBe("Get Exam Pass — $25 · lifetime");
     await act(async () => checkout.click());
     expect(postStripeCheckoutAndRedirect).toHaveBeenCalledExactlyOnceWith(checkoutUrl);
     const source = `mock_result:${config.slug}:upsell:exam_pass`;
