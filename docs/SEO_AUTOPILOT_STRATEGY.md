@@ -253,6 +253,14 @@ Already in code (do not redo):
 
 ## Run log
 
+### 2026-12-21 — Weekly US visibility automation — ABORT (no secrets / wrong Cloud Env)
+
+**Why:** Cron weekly visibility run. Agent booted empty Personal env (not `marfa77/uniprep2go`); `OPENROUTER_API_KEY` missing (hard abort for LLM path; OpenRouter also forbidden by repo rule); GSC + Telegram secrets missing.  
+**Did:** `audit:seo:rules` + `audit:aeo` → `docs/seo-audits/2026-12-21-*`, `docs/aeo-audits/2026-12-21-*`; brief `docs/seo-weekly/2026-12-21-brief.md`. Live spot-check on US citizenship mock/blog/deck + `/which-citizenship-anki-deck` + SIE mock (no GSC numbers invented). Noted stale template path `/answers/which-citizenship-anki-deck` → 404 (canonical is `/which-citizenship-anki-deck`).  
+**Shipped content:** none (0 URL title/meta/H1 edits).  
+**Telegram:** not sent (tokens missing). IndexNow: skipped (no deploy).  
+**Next:** rebind automation to UniPrep Cloud Environment with GSC + Telegram; `gsc:export` for US-first + FINRA + CFA pair (measure date 2026-12-19 passed); reconcile template (USCIS-first) vs prompt FINRA freeze vs this file’s CFA lock; optional 301 from `/answers/which-citizenship-anki-deck`. Recheck **2027-01-04**.
+
 ### 2026-10-24 — CFA pair becomes the only weekly push
 
 **Why:** 28d export 2026-10-18: CFA L1 mock 152 impr @ 14.1 and L2 mock 59 @ 23.3, both 0 clicks, on `cfa level 1 practice test` (pos 11.4) and `cfa level 2 practice exam` (pos 23.8). Series 63 and PTCB sit at pos 2–4 with 2 and 9 impressions.  
