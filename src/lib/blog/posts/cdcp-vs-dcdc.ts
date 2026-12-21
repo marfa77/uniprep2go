@@ -5,11 +5,11 @@ const CHECKED = "23 Nov 2026";
 export const cdcpVsDcdcPost: BlogPostDraft = {
   slug: "cdcp-vs-dcdc-data-center-certification-first-step",
   title: "CDCP vs DCDC: Which Data Center Certification Should You Get First?",
-  titleTag: "CDCP vs DCDC: Data Center Certification Comparison & First Step",
+  titleTag: "CDCP vs DCDC (BICSI) 2027: Which Data Center Cert First?",
   metaDescription:
-    "CDCP is a 2-day course with no prerequisites. DCDC requires 3 years of experience and costs $725. Here is which one opens doors, and which one closes them if you pick it too early.",
+    "CDCP is EPI's foundation data centre credential (EXIN-accredited), not BICSI. DCDC is BICSI's design consultant exam with eligibility rules. Which to take first — and common mistakes.",
   publishedAt: "2026-07-28",
-  contentUpdated: "2026-11-23",
+  contentUpdated: "2026-12-21",
   eyebrow: "CDCP · Data center infrastructure",
   clusterId: "cdcp",
   relatedSlugs: [
@@ -17,7 +17,7 @@ export const cdcpVsDcdcPost: BlogPostDraft = {
     "nebosh-igc-vs-international-diploma-employers",
   ],
   intro:
-    "**CDCP (Certified Data Centre Professional) and DCDC (Data Center Design Consultant) both cover data center infrastructure, but they sit at different points in a career.** CDCP is EPI's foundation credential: a 2-day course followed by a short exam, with no prerequisites. DCDC is BICSI's design credential: an exam you can only apply for once you meet one of three experience or credential options. The figures below come from EPI, EXIN and the BICSI DCDC Certification Handbook (version 4), checked " +
+    "**CDCP is EPI's (EXIN-accredited) foundation data centre credential, not a BICSI certification; DCDC is BICSI's Data Center Design Consultant credential with published eligibility requirements.** CDCP is a 2-day course followed by a short exam, with no prerequisites. DCDC is an exam you can only apply for once you meet one of three experience or credential options. The figures below come from EPI, EXIN and the BICSI DCDC Certification Handbook (version 4), checked " +
     CHECKED +
     ". To test your foundation knowledge first, try the [CDCP readiness check](/mock-exams/cdcp-readiness-check).",
   mockSlug: "cdcp-readiness-check",
@@ -118,6 +118,11 @@ export const cdcpVsDcdcPost: BlogPostDraft = {
     },
   ],
   faqs: [
+    {
+      question: "Is CDCP a BICSI certification?",
+      answer:
+        "No. CDCP (Certified Data Centre Professional) is issued by EPI and accredited by EXIN — a foundation operations credential, not part of BICSI's certification portfolio. DCDC (Data Center Design Consultant) is BICSI's design credential with separate eligibility and exam rules.",
+    },
     {
       question: "Is CDCP or DCDC better for beginners?",
       answer:

@@ -184,7 +184,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "FINRA SIE practice test",
   },
   "servsafe-manager-mock": {
-    title: "ServSafe Manager Practice Test 2027 | 25Q Free, 90Q Mock",
+    title: "ServSafe Manager 2027: 90 Questions & Answers | 25Q Free",
     description:
       "ServSafe Manager practice test — free 25-question diagnostic, no signup; full mock: 90 timed questions, 120 minutes, official pass 70% (56/80 scored) · 75% UniPrep2Go readiness target, food-safety topic scoring — then repair with the linked 300-card Anki deck. Official form is 90Q (80 scored + 10 pilot) / 2 hours. Independent — not NRA/ServSafe material.",
     keywords: [
@@ -195,7 +195,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
       "servsafe manager exam questions",
       "servsafe anki",
     ],
-    headline: "Free ServSafe Manager Practice Test",
+    headline: "Free ServSafe Manager Practice Test 2027 — 90 Questions with Answers",
     intro:
       "A full-length ServSafe Manager / CFPM-style mock: 90 questions drawn from a 270-question original bank (retakes see new questions), 120 minutes, official pass 70% (56/80 scored) · 75% UniPrep2Go readiness target with topic scoring — then drill weak domains in the linked 300-card Anki deck (PDF study guide sold separately). Official exam is 90 multiple-choice (80 scored + 10 unscored pilot) in 2 hours. Topics: foodborne illness, time/temperature, hygiene, cleaning/sanitizing, receiving/storage, HACCP, and manager duties.",
     audience:
@@ -1008,7 +1008,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     practiceTestLabel: "Precision Nutrition L1 practice test",
   },
   "unarmed-security-officer-readiness-check": {
-    title: "Free Unarmed Security Officer Practice Test 2026 | 60Q Mock",
+    title: "Unarmed Security Test 2027 | 25Q Free Guard Quiz",
     description:
       "Unarmed security practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness. State-specific. Independent. Not an armed card.",
     keywords: [
@@ -2124,11 +2124,23 @@ export function buildMockExamFaqs(config: MockExamConfig) {
     }));
 }
 
+/** Bing/GSC point edits — per-slug answer-first blocks only (2026-12-21). */
+const MOCK_ANSWER_BLOCK_OVERRIDES: Partial<Record<string, string>> = {
+  "servsafe-manager-mock":
+    "Start with a free 25-question ServSafe Manager diagnostic (no signup): timed, with topic scores and a short answer preview on missed items. Exam Pass unlocks the full 90-question / 120-minute mock with complete error explanations on every question. The official ServSafe Manager exam is 90 multiple-choice questions (80 scored + 10 pilot) in 2 hours; passing is 70% (56 of 80 scored).",
+  "unarmed-security-officer-readiness-check":
+    "Start with a free 25-question unarmed security diagnostic (no signup), then unlock the full 60-question / 75-minute timed mock on Exam Pass. Guard card and training rules vary by state — in California, BSIS requires guards who lack skills-training certificates to finish 16 hours within 30 days of employment and the remaining 16 hours within six months (bsis.ca.gov guard fact sheet).",
+};
+
 /** First extractable sentence on the landing: what the free run is, what the full mock costs. */
 export function buildMockAnswerBlock(config: MockExamConfig) {
   if (config.status === "coming_soon") return null;
   if (isFrExamenCiviqueMockSlug(config.slug)) {
     return buildFrExamenCiviqueAnswerBlock(config);
+  }
+  const override = MOCK_ANSWER_BLOCK_OVERRIDES[config.slug];
+  if (override) {
+    return scrubExamPassBuyerSurface(override);
   }
   const label = getMockSeoProfile(config).practiceTestLabel;
   if (!hasShortFreeDiagnostic(config)) {

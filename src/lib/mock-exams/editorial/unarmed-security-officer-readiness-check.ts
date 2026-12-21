@@ -51,6 +51,10 @@ export const unarmedSecurityOfficerEditorial: MockEditorialBundle = {
   ],
   faqs: [
     {
+      question: "Is there a free unarmed security practice test?",
+      answer: `Yes. Start with the free ${FREE_DIAGNOSTIC_QUESTIONS}-question timed diagnostic on this page (no signup, unlimited retakes) to see topic scores and a short answer preview. The full ${config.questionCount}-question / ${config.durationMinutes}-minute mock with complete error explanations is included with Exam Pass ($${EXAM_PASS_PRICE_USD}, lifetime for this exam).`,
+    },
+    {
       question: "Is there a national security guard licence?",
       answer: "No. Each state sets its own registration and training rules, so check the agency that licenses guards in your state.",
     },
