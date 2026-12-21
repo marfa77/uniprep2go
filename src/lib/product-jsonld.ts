@@ -292,6 +292,7 @@ export function buildSiteOrganizationJsonLd() {
       name: siteConfig.primaryMarket,
     },
     knowsAbout: siteConfig.primaryUseCases,
+    sameAs: ["https://www.threads.com/@uniprep2go"],
     /** Checkout / studio parent — not the primary site Organization. */
     parentOrganization: {
       "@type": "Organization" as const,
