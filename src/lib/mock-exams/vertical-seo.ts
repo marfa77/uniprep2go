@@ -65,7 +65,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "Where to go after the mock",
         body:
-          "After your topic report, open [building certification Anki decks](/building-certification-anki-decks) for Gumroad products that match this hub, run the [NEBOSH IGC practice test](/mock-exams/nebosh-readiness-check) before GIC1/GIC2, the [WELL AP practice test](/mock-exams/well-ap-readiness-check) for wellness credentials, or read [EPA 608 practice test expectations](/blog/epa-608-practice-test-what-to-expect) when refrigerants are the weak cluster. Keep the official candidate handbook open beside Anki — the mock diagnoses gaps; flashcards repair them.",
+          "After your topic report, open [building certification Anki decks](/building-certification-anki-decks) that match this hub, run the [NEBOSH IGC practice test](/mock-exams/nebosh-readiness-check) before GIC1/GIC2, the [WELL AP practice test](/mock-exams/well-ap-readiness-check) for wellness credentials, or read [EPA 608 practice test expectations](/blog/epa-608-practice-test-what-to-expect) when refrigerants are the weak cluster. Keep the official candidate handbook open beside Anki — the mock diagnoses gaps; flashcards repair them.",
       },
     ],
     faqs: [

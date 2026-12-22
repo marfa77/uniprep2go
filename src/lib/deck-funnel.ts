@@ -1,6 +1,7 @@
 import { getBuildingCompanionDeckSlug } from "./building-cert-clusters";
 import { getCatalogDeckBySlug, type CatalogAvailableDeck } from "./decks";
 import { getDeckLinkedMock } from "./deck-seo";
+import { storefrontDeckSlug } from "./exam-pass-materials";
 import { getMockExamConfig } from "./mock-exams/configs";
 import type { MockExamConfig } from "./mock-exams/types";
 
@@ -52,7 +53,8 @@ export function getCompanionNote(deckSlug: string): string | undefined {
 export function getCompanionDeck(deckSlug: string): CatalogAvailableDeck | undefined {
   const companionSlug =
     COMPANION_DECK_BY_SLUG[deckSlug] ?? getBuildingCompanionDeckSlug(deckSlug);
-  if (!companionSlug) {
+  // A PDF that now ships inside the Exam Pass redirects to this same page: not a second product.
+  if (!companionSlug || storefrontDeckSlug(companionSlug) === deckSlug) {
     return undefined;
   }
 

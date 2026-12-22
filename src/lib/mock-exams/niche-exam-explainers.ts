@@ -1312,7 +1312,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "MLS students and working scientists booking national MLS(ASCP) — not MLT technician candidates and not phlebotomy-only PBT.",
     howToPrepare:
-      "Take this 60-question timed check (free 25-question version) for a topic report, then use the BOC MLS content guideline and a full-length CAT-style bank for stamina. The matching Anki deck is planned (waitlist), not a live Gumroad SKU.",
+      "Take this 60-question timed check (free 25-question version) for a topic report, then use the BOC MLS content guideline and a full-length CAT-style bank for stamina. The matching Anki deck is planned but not available yet.",
     examFaqs: [
       {
         question: "How many questions are on the ASCP MLS exam?",

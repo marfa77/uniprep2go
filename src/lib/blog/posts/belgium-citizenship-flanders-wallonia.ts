@@ -31,7 +31,7 @@ export const belgiumCitizenshipFlandersWalloniaPost: BlogPostDraft = {
       },
       {
         href: "/decks/belgium-flanders-mo-anki-deck",
-        label: "Get the Flanders MO deck — $23 · lifetime",
+        label: "Get the Flanders MO Exam Pass",
       },
       {
         href: "/decks/belgium-wallonie-citoyennete-anki-deck",
@@ -119,7 +119,7 @@ export const belgiumCitizenshipFlandersWalloniaPost: BlogPostDraft = {
         {
           type: "steps",
           items: [
-            { title: "Flanders", body: "Work on Dutch with the [Dutch A2 inburgering deck](/decks/dutch-a2-inburgering-anki-deck) and practise MO themes with the [Flanders MO readiness check](/mock-exams/belgium-flanders-mo-readiness-check)." },
+            { title: "Flanders", body: "Work on Dutch with the [Dutch A2 inburgering deck](https://www.prep2go.study/shop/deck/inburgering-a2-anki-deck) and practise MO themes with the [Flanders MO readiness check](/mock-exams/belgium-flanders-mo-readiness-check)." },
             { title: "Wallonia", body: "Follow the welcome module, then the citizenship training; review themes with the [Wallonie citoyenneté readiness check](/mock-exams/belgium-wallonie-citoyennete-readiness-check)." },
             { title: "Nationality", body: "Check the federal conditions with your municipality before applying; the regional certificate is only one part." },
           ],

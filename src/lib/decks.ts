@@ -461,7 +461,7 @@ const rawDecks: Deck[] = [
       },
       {
         question: "How do I import the deck into Anki?",
-        answer: "Download the .apkg file from your Gumroad receipt, open the desktop Anki app, choose File then Import, select the .apkg file, and the deck appears in your deck list ready for study.",
+        answer: "Download the .apkg file from your checkout confirmation page or email, open the desktop Anki app, choose File then Import, select the .apkg file, and the deck appears in your deck list ready for study.",
       },
       {
         question: "Does the deck work on AnkiDroid and AnkiMobile?",
@@ -471,7 +471,7 @@ const rawDecks: Deck[] = [
     importSteps: [
       {
         title: "Download the .apkg file",
-        detail: "After checkout, open your Gumroad receipt email or library and download the CFA Level 1 deck .apkg file to your computer.",
+        detail: "After checkout, open the confirmation page or email and download the CFA Level 1 deck .apkg file to your computer.",
       },
       {
         title: "Install the Anki desktop app",
@@ -1380,7 +1380,7 @@ const rawDecks: Deck[] = [
       },
       {
         question: "How do I import the deck into Anki?",
-        answer: "Download the .apkg file from your Gumroad receipt, open the desktop Anki app, choose File then Import, select the .apkg file, and the deck appears in your deck list ready for study.",
+        answer: "Download the .apkg file from your checkout confirmation page or email, open the desktop Anki app, choose File then Import, select the .apkg file, and the deck appears in your deck list ready for study.",
       },
       {
         question: "How does this compare with the official CFA Level 2 exam?",
@@ -1400,7 +1400,7 @@ const rawDecks: Deck[] = [
     importSteps: [
       {
         title: "Download the .apkg file",
-        detail: "After checkout, open your Gumroad receipt email or library and download the CFA Level 2 deck .apkg file to your computer.",
+        detail: "After checkout, open the confirmation page or email and download the CFA Level 2 deck .apkg file to your computer.",
       },
       {
         title: "Import into Anki",

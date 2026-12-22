@@ -116,7 +116,7 @@ export const italyCitizenshipB1Post: BlogPostDraft = {
           items: [
             { title: "Confirm what your office accepts", body: "Ask your Prefettura or consulate which certificates and level they accept before you pay for an exam." },
             { title: "Train all skills, not just grammar", body: "Every skill must pass on its own, so a strong written score will not carry a weak speaking score." },
-            { title: "Build everyday vocabulary", body: "Use the [Italian B1 vocabulary deck](/decks/celi-b1-italian-anki-deck) daily, and practise speaking on everyday topics out loud." },
+            { title: "Build everyday vocabulary", body: "Use the [Italian B1 vocabulary deck](https://www.prep2go.study/shop/celi-a2-anki-deck) daily, and practise speaking on everyday topics out loud." },
           ],
         },
       ],

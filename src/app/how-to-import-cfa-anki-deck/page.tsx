@@ -12,7 +12,8 @@ const directAnswer =
 export const metadata: Metadata = withAiMetadata(
   {
     title: "How to import the CFA Level 1 Anki deck",
-    description: directAnswer,
+    description:
+      "Import the CFA Level 1 Anki deck in 5 minutes: download the .apkg, open Anki desktop, choose File then Import, and sync to your phone with AnkiWeb.",
     alternates: {
       canonical: "/how-to-import-cfa-anki-deck",
     },

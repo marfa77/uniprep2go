@@ -68,7 +68,7 @@ export const LAYER_B_MOCK_SLUGS = [
 export const LAYER_B_BLOG_SLUGS = ["life-in-the-uk-test-why-one-in-three-fail"] as const;
 
 /** Stable hub lastmod — do not stamp every deploy. Bump only when hub copy ships. */
-export const GOOGLE_SITEMAP_HUB_LASTMOD = "2026-08-27";
+export const GOOGLE_SITEMAP_HUB_LASTMOD = "2026-12-19";
 
 /** Support / intent lastmod when page has no content date field. */
 export const GOOGLE_SITEMAP_SUPPORT_LASTMOD = "2026-08-27";

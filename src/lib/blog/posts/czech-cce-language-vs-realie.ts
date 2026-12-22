@@ -111,7 +111,7 @@ export const czechCceLanguageVsRealiePost: BlogPostDraft = {
         {
           type: "steps",
           items: [
-            { title: "Language first if your Czech is below B1", body: "It takes longest and needs 60% in every part. Drill vocabulary with the [Czech CCE deck](/decks/czech-a2-cce-anki-deck)." },
+            { title: "Language first if your Czech is below B1", body: "It takes longest and needs 60% in every part. Drill vocabulary with the [Czech CCE deck](https://www.prep2go.study/shop/deck/czech-cce-anki-deck)." },
             { title: "Realities alongside", body: "The 300 questions are public; work through them and test yourself with the [Czech citizenship readiness check](/mock-exams/czech-citizenship-readiness-check)." },
             { title: "Book both together if you are ready", body: "Registering for both costs CZK 5,700 and saves a second registration." },
           ],
