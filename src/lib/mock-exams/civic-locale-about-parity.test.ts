@@ -17,8 +17,8 @@ function numberedSteps(text: string): number {
 /** Facts that must survive translation (digits / official ratios). */
 const LOCALIZED_INTRO_FACT_ANCHORS: Readonly<Record<string, readonly string[]>> = {
   "ccse-espana-readiness-check": ["343", "25", "DELE", "60"],
-  "luxembourg-vivre-ensemble-readiness-check": ["168", "28/40", "40"],
-  "belgium-wallonie-citoyennete-readiness-check": ["60", "400", "18", "36", "120"],
+  "luxembourg-vivre-ensemble-readiness-check": ["220", "28/40", "40"],
+  "belgium-wallonie-citoyennete-readiness-check": ["60", "400", "18", "36", "166"],
   "leben-in-deutschland-readiness-check": ["33", "17", "60"],
   "swiss-citizenship-readiness-check": ["207"],
   "naturalisation-suisse-readiness-check": ["207"],

@@ -138,7 +138,7 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "Independent readiness check on Our Common Bond themes. Official test: 20 MCQs / 45 minutes / 75% plus all 5 values questions correct. This diagnostic is 60 questions / 45 minutes / 75% and does not enforce the values dual-gate. Not Home Affairs material.",
     description:
-      `60-question Australian citizenship diagnostic (free 25-question version). Official exam is 20Q/45min with a values dual-gate — this page is longer theme practice without that gate. Pairs with the country Anki deck (${EXAM_PASS_OFFER}).`,
+      `60-question Australian citizenship diagnostic (free 25-question version) drawn from a 300-question bank. Official exam is 20Q/45min with a values dual-gate — this page is longer theme practice without that gate. Pairs with the country Anki deck (${EXAM_PASS_OFFER}).`,
     examBody:
       "Australia Home Affairs — citizenship test (20Q + values gate; this page is a longer diagnostic)",
     questionSourceNote: NOTE,
@@ -163,14 +163,14 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       60,
     ),
     officialSourceNote:
-      "Independent readiness check on CCSE themes. Instituto Cervantes (Rome exam page, read 2026-11-23): 25 questions in 5 tasks, 45 minutes, 15 of 25. Tasks are 3-option items or true/false. Wrong and blank answers score 0 and are not subtracted. About 60% of the items are government, legislation, and civic participation, and about 40% are culture, history, and society. The current exams page still points to the CCSE 2026 manual. This diagnostic is 60 questions / 45 minutes / 60%. DELE A2 is a separate exam. Not Cervantes material.",
+      "Independent readiness check on CCSE themes. Instituto Cervantes (Rome exam page, read 2026-11-23): 25 questions in 5 tasks, 45 minutes, 15 of 25. Tasks are 3-option items or true/false. Wrong and blank answers score 0 and are not subtracted. About 60% of the items are government, legislation, and civic participation, and about 40% are culture, history, and society. The current exams page still points to the CCSE 2026 manual. This diagnostic draws 60 questions from a 299-question bank, 45 minutes, 60%. DELE A2 is a separate exam. Not Cervantes material.",
     description:
-      `60-question CCSE diagnostic (free 25-question version) for Spanish nationality civics — longer than the official 25-question, 5-task Cervantes exam. DELE A2 is separate. Pairs with the CCSE España Anki deck (${EXAM_PASS_OFFER}).`,
+      `60-question CCSE diagnostic (free 25-question version) drawn from a 299-question bank for Spanish nationality civics — longer than the official 25-question, 5-task Cervantes exam. DELE A2 is separate. Pairs with the CCSE España Anki deck (${EXAM_PASS_OFFER}).`,
     examBody:
       "Instituto Cervantes — CCSE (25Q official; DELE A2 separate)",
     questionSourceNote:
       "Questions sourced from the Prep2Go Immigration app CCSE (España) deck (Q&A converted to MCQ with distractors sampled from the same deck). Independent readiness check — not official Instituto Cervantes material.",
-    lastUpdated: "2026-11-23",
+    lastUpdated: "2026-12-09",
     searchAliases: [
       "CCSE",
       "CCSE España",
@@ -197,14 +197,14 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       70,
     ),
     officialSourceNote:
-      "Switzerland has no single federal citizenship MCQ — canton/commune tests vary. This is an independent German-language diagnostic of federal Staatskunde themes only (60Q session / 45 min / 70% from a 120-item bank). Not SEM or cantonal exam material.",
+      "Switzerland has no single federal citizenship MCQ — canton/commune tests vary. This is an independent German-language diagnostic of federal Staatskunde themes only (60Q session / 45 min / 70% from a 300-question bank). Not SEM or cantonal exam material.",
     description:
-      `60-question German federal Staatskunde diagnostic (free 25-question version) from a 120-item bank for Swiss ordinary naturalisation. Canton/commune knowledge tests differ — this page covers federal themes only. Pairs with the Swiss language Anki deck (${EXAM_PASS_OFFER}).`,
+      `60-question German federal Staatskunde diagnostic (free 25-question version) from a 300-question bank for Swiss ordinary naturalisation. Canton/commune knowledge tests differ — this page covers federal themes only. Pairs with the Swiss language Anki deck (${EXAM_PASS_OFFER}).`,
     examBody:
       "Switzerland — federal Staatskunde DE (no federal MCQ; canton/commune varies)",
     questionSourceNote:
-      "Original UniPrep2Go bank: 120 German Staatskunde MCQs (30 per topic), expanded 2026-11-07; session draws 60. Prep2Go app deck lineage for early items. Independent — not official Swiss government material.",
-    lastUpdated: "2026-11-07",
+      "300 German Staatskunde MCQs; each session still draws 60. The linked Anki deck stays 207 cards. Independent — not official Swiss government material.",
+    lastUpdated: "2026-12-09",
     searchAliases: [
       "Swiss citizenship test",
       "Einbürgerung Schweiz",
@@ -230,14 +230,14 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       70,
     ),
     officialSourceNote:
-      "Switzerland has no single federal citizenship MCQ — canton/commune tests vary. This is an independent French-language diagnostic of federal civics themes only (60Q session / 45 min / 70% from a 120-item bank). Not SEM or cantonal exam material.",
+      "Switzerland has no single federal citizenship MCQ — canton/commune tests vary. This is an independent French-language diagnostic of federal civics themes only (60Q session / 45 min / 70% from a 220-item bank). Not SEM or cantonal exam material.",
     description:
-      `60-question French federal civics diagnostic (free 25-question version) from a 120-item bank for Swiss ordinary naturalisation. Canton/commune tests differ — this page covers federal themes only. Pairs with the Swiss language Anki deck (${EXAM_PASS_OFFER}).`,
+      `60-question French federal civics diagnostic (free 25-question version) from a 220-item bank for Swiss ordinary naturalisation. Canton/commune tests differ — this page covers federal themes only. Pairs with the Swiss language Anki deck (${EXAM_PASS_OFFER}).`,
     examBody:
       "Switzerland — federal Staatskunde FR (no federal MCQ; canton/commune varies)",
     questionSourceNote:
-      "Original UniPrep2Go bank: 120 French civics MCQs (30 per topic), expanded 2026-11-07; session draws 60. Prep2Go app deck lineage for early items. Independent — not official Swiss government material.",
-    lastUpdated: "2026-11-07",
+      "Original UniPrep2Go bank: 220 French civics MCQs; each session still draws 60. Expanded 2026-12-09. Prep2Go app deck lineage for early items. Independent — not official Swiss government material.",
+    lastUpdated: "2026-12-09",
     searchAliases: [
       "naturalisation suisse test",
       "examen naturalisation suisse",
@@ -262,14 +262,14 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       70,
     ),
     officialSourceNote:
-      "Switzerland has no single federal citizenship MCQ — canton/commune tests vary. This is an independent Italian-language diagnostic of federal civics themes only (60Q session / 45 min / 70% from a 120-item bank). Not SEM or cantonal exam material.",
+      "Switzerland has no single federal citizenship MCQ — canton/commune tests vary. This is an independent Italian-language diagnostic of federal civics themes only (60Q session / 45 min / 70% from a 220-item bank). Not SEM or cantonal exam material.",
     description:
-      `60-question Italian federal civics diagnostic (free 25-question version) from a 120-item bank for Swiss ordinary naturalisation. Canton/commune tests differ — this page covers federal themes only. Pairs with the Swiss language Anki deck (${EXAM_PASS_OFFER}).`,
+      `60-question Italian federal civics diagnostic (free 25-question version) from a 220-item bank for Swiss ordinary naturalisation. Canton/commune tests differ — this page covers federal themes only. Pairs with the Swiss language Anki deck (${EXAM_PASS_OFFER}).`,
     examBody:
       "Switzerland — federal Staatskunde IT (no federal MCQ; canton/commune varies)",
     questionSourceNote:
-      "Original UniPrep2Go bank: 120 Italian civics MCQs (30 per topic), expanded 2026-11-07; session draws 60. Prep2Go app deck lineage for early items. Independent — not official Swiss government material.",
-    lastUpdated: "2026-11-07",
+      "Original UniPrep2Go bank: 220 Italian civics MCQs; each session still draws 60. Expanded 2026-12-09. Prep2Go app deck lineage for early items. Independent — not official Swiss government material.",
+    lastUpdated: "2026-12-09",
     searchAliases: [
       "naturalizzazione svizzera test",
       "esame cittadinanza svizzera",
@@ -294,13 +294,13 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       70,
     ),
     officialSourceNote:
-      "Independent readiness check on Czech citizenship / reálie themes — not official MV ČR or NPI material. Official zkouška z reálií is 30 questions / 30 minutes / 60% from the NPI pool; this diagnostic is 60 questions / 45 minutes / 70%. Permanent residence usually needs language (often A2), not reálie.",
+      "Independent readiness check on Czech citizenship / reálie themes — not official MV ČR or NPI material. Official zkouška z reálií is 30 questions / 30 minutes / 60% from the NPI pool. This diagnostic draws 60 questions in 45 minutes from a 300-question bank, with a 70% target. Permanent residence usually needs language (often A2), not reálie.",
     description:
-      "60-question Czech reálie readiness diagnostic (free 25-question version) (45 min, 70% pass) for citizenship civics themes — longer than the official 30/30/60% exam. Pairs with the live Czech Citizenship Anki deck. Independent prep — not Interior Ministry / NPI material.",
-    examBody: "Czech Republic — zkouška z českých reálií (citizenship); not the permanent-residence language exam",
+      "Czech reálie diagnostic: 60 questions (free 25-question start) drawn from a 300-question bank, 45 minutes, 70%. Official exam is 30Q/30min/60%. Live 169-card Anki. Independent prep — not Interior Ministry / NPI material.",
+    examBody: "Czech Republic — zkouška z českých reálií (citizenship); this page draws 60 from a 300-question bank",
     questionSourceNote:
-      "Questions rewritten from Prep2Go Czech Citizenship civics themes as full-stem MCQs with parallel-form near-miss distractors. Independent diagnostic — not the official NPI 300-item booklet.",
-    lastUpdated: "2026-08-31",
+      "300 Czech questions on reálie themes. Each session still draws 60 questions in 45 minutes. Independent diagnostic — not the official NPI 300-item booklet.",
+    lastUpdated: "2026-12-09",
     searchAliases: [
       "Czech citizenship test",
       "občanství ČR test",
@@ -329,11 +329,11 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "Poland has no official citizenship civics exam in force today — this is an independent readiness check on proposed / future “wiedza o Polsce” themes. Not MSWiA, UDSC, or NAWA material. Live naturalisation exam hurdle is usually PaF B1 language.",
     description:
-      "60-question Polish-language civics diagnostic (free 25-question version) for a proposed knowledge-of-Poland / test obywatelski path — not an official exam (none is required for citizenship today). Pairs with the live Polish Citizenship Anki deck. Independent prep.",
+      "60-question Polish-language civics diagnostic (free 25-question version) drawn from a 300-question bank, for a proposed knowledge-of-Poland / test obywatelski path — not an official exam (none is required for citizenship today). Pairs with the live 170-card Polish Citizenship Anki deck. Independent prep.",
     examBody: "Poland — proposed citizenship civics (no official test yet); language via PaF B1",
     questionSourceNote:
-      "Questions rewritten from Prep2Go Polish Citizenship civics themes as full-stem MCQs with parallel-form near-miss distractors. Independent future-proofing diagnostic — not an official Polish government citizenship test.",
-    lastUpdated: "2026-08-12",
+      "300 Polish questions on proposed wiedza o Polsce themes. Each session still draws 60 questions in 45 minutes. Independent future-proofing diagnostic — not an official Polish government citizenship test.",
+    lastUpdated: "2026-12-09",
     searchAliases: [
       "Polish citizenship test",
       "obywatelstwo polskie test",
@@ -360,14 +360,14 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       70,
     ),
     officialSourceNote:
-      "Independent readiness check on Indfødsretsprøven themes. Official exam: 45 MCQs / 45 minutes / 36/45 plus ≥4/5 values questions (~946 DKK). This diagnostic is 60 questions / 45 minutes / 70% without the values dual-gate. Not official Danish government material.",
+      "Independent readiness check on Indfødsretsprøven themes. Official exam: 45 MCQs / 45 minutes / 36/45 plus ≥4/5 values questions. Next sitting 26 May 2027; register by 21 April 2027. The 2027 fee is not set; the 2026 fee was 946 DKK. This diagnostic is 60 questions / 45 minutes / 70% without the values dual-gate. Not official Danish government material.",
     description:
-      "60-question Danish Indfødsretsprøven diagnostic (free 25-question version). Official test is 45Q/45min with an 80% + values dual-gate — this page is longer theme practice. Waitlist Anki. Independent prep.",
+      "Danish Indfødsretsprøven diagnostic: 60 questions (free 25-question version) drawn from a 206-question bank. Official test is 45Q/45min with an 80% + values dual-gate — this page is longer theme practice. Live 191-card Anki. Independent prep.",
     examBody:
       "Denmark — Indfødsretsprøven (45Q official + values gate; this page is a longer diagnostic)",
     questionSourceNote:
-      "Questions rewritten from Prep2Go Denmark Indfødsretsprøven themes as full-stem MCQs with parallel-form near-miss distractors. Independent readiness check — not official Danish government material.",
-    lastUpdated: "2026-08-04",
+      "206 Danish questions on Indfødsretsprøven themes. Each session still draws 60 questions in 45 minutes and does not apply the values dual-gate. Independent readiness check — not official Danish government material.",
+    lastUpdated: "2026-12-09",
     searchAliases: ["Indfødsretsprøven", "Danish citizenship test", "Denmark citizenship quiz"],
   }),
   nicheReadinessConfig({
@@ -388,14 +388,14 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       70,
     ),
     officialSourceNote:
-      "Portugal’s 2026 nationality law mandates a civic knowledge test, but official Q/time/pass were not yet published when this bank shipped — treat format as pending regulation. This is an independent 60Q / 45 min / 70% theme diagnostic on the five legal themes. Not official IRN material.",
+      "Portugal’s 2026 nationality law mandates a civic knowledge test, but official Q/time/pass were not yet published when this bank shipped — treat format as pending regulation. This is an independent 60-question / 45-minute / 70% diagnostic drawn from a 220-question bank on the legal themes. Not official IRN material.",
     description:
-      "60-question Portuguese nationality civic diagnostic (free 25-question version) on history, culture, institutions, rights, and society. Official exam format still pending implementing rules — independent prep, not IRN.",
+      "60-question Portuguese nationality civic diagnostic (free 25-question version) drawn from a 220-question bank, 45 minutes, 70% target. Official exam format still pending implementing rules — independent prep, not IRN.",
     examBody:
       "Portugal — nationality civic knowledge (format pending regulation; independent diagnostic)",
     questionSourceNote:
-      "Questions rewritten from Prep2Go Portugal Nacionalidade civics themes as full-stem MCQs with parallel-form near-miss distractors. Independent readiness check — not official IRN / AIMA material.",
-    lastUpdated: "2026-08-04",
+      "220 European Portuguese questions on the 2026 nationality knowledge areas. Each session still draws 60 questions in 45 minutes. Independent diagnostic — not official IRN / AIMA material.",
+    lastUpdated: "2026-12-09",
     searchAliases: ["nacionalidade portuguesa", "conhecimento cívico nacionalidade", "Portugal citizenship test"],
   }),
   nicheReadinessConfig({
@@ -416,14 +416,14 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       70,
     ),
     officialSourceNote:
-      "Independent readiness check on Statsborgerprøven / samfunnskunnskap themes. Official HK-dir exam: 36 questions (32 scored) / 60 minutes / 24/32 (75%), Norwegian only. This diagnostic is 60 questions / 45 minutes / 70%. Not UDI/HK-dir material.",
+      "Independent readiness check on Statsborgerprøven / samfunnskunnskap themes. Official HK-dir exam: 36 questions (32 scored) / 60 minutes / 24/32 (75%), Norwegian only. This diagnostic draws 60 questions in 45 minutes from a 179-question bank, with a 70% target. Not UDI/HK-dir material.",
     description:
-      "60-question Norwegian Statsborgerprøven diagnostic (free 25-question version) — longer/shorter-time than the official 36Q/60min/75% HK-dir exam. Waitlist Anki. Independent prep.",
+      "Norwegian Statsborgerprøven diagnostic: 60 questions (free 25-question start) drawn from a 179-question bank, 45 minutes, 70%. Official HK-dir exam is 36Q (32 scored) / 60 min / 75%. Live 170-card Anki. Independent prep.",
     examBody:
-      "Norway — Statsborgerprøven (HK-dir; 36Q official; this page is a longer diagnostic)",
+      "Norway — Statsborgerprøven (HK-dir; 36Q official; this page draws 60 from a 179-question bank)",
     questionSourceNote:
-      "Questions rewritten from Prep2Go Norway Statsborgerprøven civics themes as full-stem MCQs with parallel-form near-miss distractors. Independent readiness check — not official UDI material.",
-    lastUpdated: "2026-08-04",
+      "179 Norwegian questions on Statsborgerprøven themes. Each session still draws 60 questions in 45 minutes. Independent diagnostic — not official UDI / HK-dir material.",
+    lastUpdated: "2026-12-09",
     searchAliases: ["Statsborgerprøven", "Norwegian citizenship test", "statsborgerskap quiz"],
   }),
   nicheReadinessConfig({
@@ -446,12 +446,12 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "Sweden’s Medborgarskapsprov society-knowledge test is new/rolling out (from Aug 2026); exact Q/time/pass/cost were unpublished at bank ship time. This is an independent 60Q / 45 min / 70% Samhällskunskap theme diagnostic — not official UHR/Migrationsverket material.",
     description:
-      "60-question Swedish citizenship society-knowledge diagnostic (free 25-question version) for the new Medborgarskapsprov path. Official format may still be settling — independent theme practice + waitlist Anki.",
+      "Swedish Medborgarskapsprov diagnostic: 60 questions (free 25-question version) drawn from a 203-question bank. Official format may still be settling — independent theme practice. Live 170-card Anki.",
     examBody:
       "Sweden — Medborgarskapsprov (new society test; official format confirm on UHR)",
     questionSourceNote:
-      "Questions rewritten from Prep2Go Sweden Medborgarskapsprov themes as full-stem MCQs with parallel-form near-miss distractors. Independent readiness check — not official Swedish Migration Agency material.",
-    lastUpdated: "2026-08-04",
+      "203 Swedish questions on Medborgarskapsprov themes. Each session still draws 60 questions in 45 minutes. Independent readiness check — not official Swedish Migration Agency material.",
+    lastUpdated: "2026-12-09",
     searchAliases: ["Medborgarskapsprov", "Swedish citizenship test", "medborgarskap quiz"],
   }),
   nicheReadinessConfig({
@@ -501,14 +501,14 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       70,
     ),
     officialSourceNote:
-      "Wallonia has no civics multiple-choice exam. The parcours d'intégration (decree in force 1 January 2025) is free. Pages read 22 Nov 2026: a welcome module, at least 60 hours of citizenship training, French classes of at least 400 hours unless a placement test shows A2 (A2 dispenses the French course; a lower score is not a sanction, but the 400 hours still have to be shown), and socio-professional orientation when required. wallonie.be, updated 23 July 2026, says a primo-arrivant finishes within 18 months of the residence-permit order, and that deadline can be extended. parcoursintegration.be also shows 3 months to contact the CRI and 36 months on its diagram. Those two official pages do not use the same deadline; confirm it with the CRI. This independent diagnostic is 60 questions / 45 minutes / 70%, drawn from a 120-question bank. The 165-card Anki deck is live. Not official CRI material.",
+      "Wallonia has no civics multiple-choice exam. The parcours d'intégration (decree in force 1 January 2025) is free. Pages read 22 Nov 2026: a welcome module, at least 60 hours of citizenship training, French classes of at least 400 hours unless a placement test shows A2 (A2 dispenses the French course; a lower score is not a sanction, but the 400 hours still have to be shown), and socio-professional orientation when required. wallonie.be, updated 23 July 2026, says a primo-arrivant finishes within 18 months of the residence-permit order, and that deadline can be extended. parcoursintegration.be also shows 3 months to contact the CRI and 36 months on its diagram. Those two official pages do not use the same deadline; confirm it with the CRI. This independent diagnostic is 60 questions / 45 minutes / 70%, drawn from a 166-question bank. The 165-card Anki deck is live. Not official CRI material.",
     description:
-      "60-question Wallonie citoyenneté theme diagnostic (free 25-question version) drawn from a 120-question bank. Wallonia has no civics MCQ: the live path is the free parcours, with 60 hours of citizenship training and French classes unless a placement test shows A2. Live 165-card Anki deck. Independent prep.",
+      "60-question Wallonie citoyenneté theme diagnostic (free 25-question version) drawn from a 166-question bank. Wallonia has no civics MCQ: the live path is the free parcours, with 60 hours of citizenship training and French classes unless a placement test shows A2. Live 165-card Anki deck. Independent prep.",
     examBody:
       "Belgium Wallonia — citoyenneté / parcours (no official QCM bank; proposed federal test separate)",
     questionSourceNote:
-      "120 French questions on Wallonie citoyenneté themes. Each timed attempt draws 60. Not official Walloon government material.",
-    lastUpdated: "2026-11-22",
+      "166 French questions on Wallonie citoyenneté themes. Each timed attempt draws 60. Not official Walloon government material.",
+    lastUpdated: "2026-12-09",
     searchAliases: ["citoyenneté Wallonie", "parcours d'intégration", "Belgium citizenship Wallonia"],
   }),
   nicheReadinessConfig({
@@ -525,14 +525,14 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       { id: "histoire-europe", label: "Histoire & intégration européenne", questionCount: 10, weightPercent: 25, targetPercent: 70 },
     ],
     officialSourceNote:
-      "Independent simulation in the official Vivre ensemble format: 40 MCQs in 60 minutes, 10 fundamental rights / 20 state & communal institutions / 10 history & European integration (règlement grand-ducal of 7 April 2017), drawn from a 168-question French bank checked against the 2023 Constitution. The regulation does not publish a pass mark; the 70% (28/40) target mirrors the figure prep sites cite. Sproochentest is separate. Not official SFA material.",
+      "Independent simulation in the official Vivre ensemble format: 40 MCQs in 60 minutes, 10 fundamental rights / 20 state & communal institutions / 10 history & European integration (règlement grand-ducal of 7 April 2017), drawn from a 220-question French bank checked against the 2023 Constitution. The regulation does not publish a pass mark; the 70% (28/40) target mirrors the figure prep sites cite. Sproochentest is separate. Not official SFA material.",
     description:
       `Luxembourg Vivre ensemble exam simulation in the official format: free 25-question diagnostic, full mock 40 questions, 60 minutes, 10/20/10 module split, score per module. Fix weak modules with the FR + EN Anki pair (239 cards per language; ${EXAM_PASS_OFFER}). Independent prep.`,
     examBody:
       "Luxembourg — Vivre ensemble (40Q official or course; Sproochentest separate)",
     questionSourceNote:
       "Original French MCQs written by UniPrep2Go for the three official modules, with a specific explanation for every wrong option. Facts and article numbers checked against the Constitution of 1 July 2023, the 2017 nationality law and regulation, and guichet.lu. Not official Luxembourg government material.",
-    lastUpdated: "2026-10-02",
+    lastUpdated: "2026-12-09",
     searchAliases: ["Vivre ensemble Luxembourg", "Luxembourg citizenship test", "nationalité luxembourgeoise"],
   }),
   nicheReadinessConfig({
@@ -553,15 +553,15 @@ export const citizenshipMockExamConfigs: MockExamConfig[] = [
       70,
     ),
     officialSourceNote:
-      "Finland’s kansalaisuuskoe applies to citizenship applications submitted from 1 March 2027 by applicants aged 18–64 (Citizenship Act amendment SäädK 552/2026, effective 1 Jan 2027). Migri organizes the digital on-site multiple-choice test in Finnish or Swedish; Helsingin yliopisto writes the learning material and questions, due around the turn of 2026–2027. The Act requires most (valtaosa) answers correct; proposals cited ~20–40 MCQs and ~70% — confirm binding format when Migri publishes. This is an independent 60Q / 45 min / 70% Finnish diagnostic from a 120-question bank — not official Maahanmuuttovirasto material. The Exam Pass includes the 120-card Finland kansalaisuuskoe Anki deck.",
+      "Finland’s kansalaisuuskoe applies to citizenship applications submitted from 1 March 2027 by applicants aged 18–64 (Citizenship Act amendment SäädK 552/2026, effective 1 Jan 2027). Migri organizes the digital on-site multiple-choice test in Finnish or Swedish; Helsingin yliopisto writes the learning material and questions, due around the turn of 2026–2027. The Act requires most (valtaosa) answers correct; proposals cited ~20–40 MCQs and ~70% — confirm binding format when Migri publishes. This is an independent 60Q / 45 min / 70% Finnish diagnostic from a 220-question bank — not official Maahanmuuttovirasto material. The Exam Pass includes the 120-card Finland kansalaisuuskoe Anki deck.",
     description:
-      "60-question Finnish-language kansalaisuuskoe diagnostic (free 25-question version) for the 2027 citizenship test path, drawn from 120 unique questions across state and democracy, history and EU, rights, and everyday services. Official item bank not published yet. The Exam Pass includes the 120-card Anki deck.",
+      "60-question Finnish-language kansalaisuuskoe diagnostic (free 25-question version) for the 2027 citizenship test path, drawn from 220 unique questions across state and democracy, history and EU, rights, and everyday services. Official item bank not published yet. The Exam Pass includes the 120-card Anki deck.",
     ankiDeckCardCount: 120,
     examBody:
       "Finland — kansalaisuuskoe (Migri; applications from 1 Mar 2027; format confirm on migri.fi)",
     questionSourceNote:
-      "Authored by UniPrep2Go for Finland kansalaisuuskoe (2027) theme practice — 120 independent Finnish MCQs (30 per theme) on the topic areas named in the amended Citizenship Act and Migri guidance, each wrong option with its own explanation. Not official Maahanmuuttovirasto or University of Helsinki material.",
-    lastUpdated: "2026-11-07",
+      "Authored by UniPrep2Go for Finland kansalaisuuskoe (2027) theme practice — 220 independent Finnish MCQs across four themes named in the amended Citizenship Act and Migri guidance, each wrong option with its own explanation. Not official Maahanmuuttovirasto or University of Helsinki material.",
+    lastUpdated: "2026-12-09",
     searchAliases: [
       "kansalaisuuskoe",
       "Finnish citizenship test",

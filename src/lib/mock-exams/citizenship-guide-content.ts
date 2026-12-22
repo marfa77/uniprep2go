@@ -137,11 +137,11 @@ const GUIDE_CONTENT: Record<CitizenshipGuidePilotSlug, CitizenshipGuideContent> 
       "Migri will publish binding rules and learning materials before the first sitting. Figures below mix confirmed law dates with provisional format discussion — confirm on migri.fi.",
     rows: [
       { label: "Applies from", official: "Applications from 1 March 2027, ages 18–64", diagnostic: "Practice anytime (prep hub)" },
-      { label: "Questions", official: "~20–40 MCQ (provisional — confirm Migri)", diagnostic: "60 per attempt from a 120-question bank" },
+      { label: "Questions", official: "~20–40 MCQ (provisional — confirm Migri)", diagnostic: "60 per attempt from a 220-question bank" },
       { label: "Time", official: "Not stably published yet", diagnostic: "45 minutes" },
       { label: "Pass score", official: "Most answers correct by law; ~70% proposed — confirm Migri", diagnostic: "70% on this diagnostic" },
       { label: "Language", official: "Finnish or Swedish, digital on site", diagnostic: "Finnish (this page)" },
-      { label: "Spaced recall", official: "Learning package on migri.fi (when published)", diagnostic: "120-card Finnish Anki deck ($9) — same bank as this mock" },
+      { label: "Spaced recall", official: "Learning package on migri.fi (when published)", diagnostic: "120-card Finnish Anki deck ($9); the mock bank is 220" },
       { label: "Source", official: "Migri + University of Helsinki material and questions", diagnostic: "Independent theme practice — not Migri items" },
     ],
     languageVsCivics: {

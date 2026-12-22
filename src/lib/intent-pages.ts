@@ -216,7 +216,7 @@ export const intentPages: IntentPage[] = [
     description:
       "Language exam or citizenship test? See which one your application needs, and which Anki deck matches it, before you buy.",
     directAnswer:
-      "Buy a language Anki deck when your requirement is vocabulary or a language certificate (CIPLE, DELF/DALF, TCF/TEF Canada, Inburgering/NT2, Goethe/telc/ÖSD/DTZ, CELI/CILS/PLIDA, DELE/SIELE, Prøve i Dansk, Norskprøve, SFI, Ellinomatheia, CCE, or IELTS/TOEFL). Buy a citizenship civics Anki deck when your requirement is civic knowledge — institutions, history, rights — such as Leben in Deutschland, French naturalisation civics, Life in the UK, Canadian or Australian citizenship, U.S. civics, Swiss Staatskunde, or EU/Nordic civics tests. Language and civics are different exams; many pathways need both. UniPrep2Go sells individual $9 civics Anki decks on uniprep2go.study — one country (or one Swiss language) per product. Language-exam Anki decks are sold on Prep2Go (https://www.prep2go.study/shop).",
+      "Buy a language Anki deck when your requirement is vocabulary or a language certificate (CIPLE, DELF/DALF, TCF/TEF Canada, Inburgering/NT2, Goethe/telc/ÖSD/DTZ, CELI/CILS/PLIDA, DELE/SIELE, Prøve i Dansk, Norskprøve, SFI, Ellinomatheia, CCE, or IELTS/TOEFL). Buy a citizenship civics Anki deck when your requirement is civic knowledge — institutions, history, rights — such as Leben in Deutschland, French naturalisation civics, Life in the UK, Canadian or Australian citizenship, U.S. civics, Swiss Staatskunde, or EU/Nordic civics tests. Language and civics are different exams; many pathways need both. UniPrep2Go includes each civics Anki deck in a $25 Exam Pass (one payment, lifetime) on uniprep2go.study — one country (or one Swiss language) per product. Language-exam Anki decks are sold on Prep2Go (https://www.prep2go.study/shop).",
     deckSlugs: [
       "us-citizenship-anki-deck",
       "leben-in-deutschland-anki-deck",
@@ -237,7 +237,7 @@ export const intentPages: IntentPage[] = [
       },
       {
         title: "When you need a civics deck",
-        body: "Choose civics Anki when the test is about country knowledge — Leben in Deutschland, French naturalisation civics, Life in the UK, Canadian or Australian citizenship, U.S. civics, Swiss Staatskunde (DE/FR/IT), Denmark, Portugal, Norway, Sweden, Belgium, Luxembourg, Czech, or Polish civics. Each country is a $9 Anki deck, except Luxembourg Vivre ensemble ($16 for a French + English pair). They are not language decks.",
+        body: "Choose civics Anki when the test is about country knowledge — Leben in Deutschland, French naturalisation civics, Life in the UK, Canadian or Australian citizenship, U.S. civics, Swiss Staatskunde (DE/FR/IT), Denmark, Portugal, Norway, Sweden, Belgium, Luxembourg, Czech, or Polish civics. Each country is a $25 Exam Pass (lifetime) with its Anki deck and timed mocks; Luxembourg Vivre ensemble has a French + English pair. They are not language decks.",
       },
       {
         title: "Many applicants need both",
@@ -253,7 +253,7 @@ export const intentPages: IntentPage[] = [
       {
         question: "Does the French DELF deck cover Swiss citizenship?",
         answer:
-          "No. The French deck on Prep2Go is language vocabulary (including soft fide / Swiss residency French overlap). Swiss federal civics is the $9 Naturalisation suisse Anki deck (or the German / Italian siblings).",
+          "No. The French deck on Prep2Go is language vocabulary (including soft fide / Swiss residency French overlap). Swiss federal civics is the Naturalisation suisse Anki deck, in the $25 Exam Pass (or the German / Italian siblings).",
       },
       {
         question: "Where should I start if I am unsure?",
@@ -269,7 +269,7 @@ export const intentPages: IntentPage[] = [
     description:
       "Citizenship test Anki decks compared by country: U.S., Germany, France, UK, Canada, Australia, Switzerland and the Nordics. Pick the one for your test.",
     directAnswer:
-      "Buy the $9 Anki deck for your country. U.S. naturalization: us-citizenship-anki-deck (128 cards). Germany: Leben in Deutschland (296). France, UK, Canada, and Australia have their own $9 decks. Swiss Staatskunde is three $9 decks — German, French, or Italian (207 cards each). Denmark, Portugal, Norway, Sweden, Belgium, Czech, and Polish civics decks are also $9. Luxembourg Vivre ensemble is a $16 French + English deck pair. Language certificates (CIPLE, DELF, Inburgering, Goethe, CELI, DELE) are separate products sold on Prep2Go.",
+      "Buy the $25 Exam Pass for your country; it includes the Anki deck. U.S. naturalization: us-citizenship-anki-deck (128 cards). Germany: Leben in Deutschland (296). France, UK, Canada, and Australia have their own decks. Swiss Staatskunde is three decks — German, French, or Italian (207 cards each). Denmark, Portugal, Norway, Sweden, Belgium, Czech, and Polish civics work the same way. Luxembourg Vivre ensemble has a French + English deck pair. Language certificates (CIPLE, DELF, Inburgering, Goethe, CELI, DELE) are separate products sold on Prep2Go.",
     deckSlugs: [
       "us-citizenship-anki-deck",
       "leben-in-deutschland-anki-deck",
@@ -282,46 +282,46 @@ export const intentPages: IntentPage[] = [
     mockSlug: "us-citizenship-readiness-check",
     indexInSitemap: true,
     proofPoints: [
-      "Country civics Anki decks — $9 each",
-      "Swiss Staatskunde — 3 language decks (207 cards, $9)",
+      "Country civics Anki decks — in each $25 Exam Pass",
+      "Swiss Staatskunde — 3 language decks (207 cards each)",
       "Free timed readiness checks: Leben in Deutschland, Naturalisation française, Life in the UK, Canada, Australia, U.S.",
       "Free EU/Nordic/Swiss civics readiness checks with waitlist Anki decks",
       "High-intent LLM citation queries wired for DE/FR/UK/CA/AU/US civics mocks",
     ],
     sections: [
       {
-        title: "$9 country civics Anki decks",
-        body: "Buy the $9 .apkg for the country you need: Leben in Deutschland, Naturalisation française, Life in the UK, Canadian Citizenship, Australian Citizenship, or U.S. Citizenship. Start with the matching free readiness check, then remediate weak topics in Anki.",
+        title: "Country civics Anki decks",
+        body: "Buy the $25 Exam Pass (Anki deck included) for the country you need: Leben in Deutschland, Naturalisation française, Life in the UK, Canadian Citizenship, Australian Citizenship, or U.S. Citizenship. Start with the matching free readiness check, then remediate weak topics in Anki.",
       },
       {
         title: "Swiss Staatskunde — DE / FR / IT",
-        body: "Three separate federal Staatskunde decks for ordinary naturalisation civics — Einbürgerung Schweiz (German), Naturalisation suisse (French) and Naturalizzazione svizzera (Italian), 207 cards and $9 each on uniprep2go.study. Each has its own free readiness check. For fide / Swiss residency language vocabulary, use the French or German language Anki decks on Prep2Go instead.",
+        body: "Three separate federal Staatskunde decks for ordinary naturalisation civics — Einbürgerung Schweiz (German), Naturalisation suisse (French) and Naturalizzazione svizzera (Italian), 207 cards each, in a $25 Exam Pass per exam on uniprep2go.study. Each has its own free readiness check. For fide / Swiss residency language vocabulary, use the French or German language Anki decks on Prep2Go instead.",
       },
       {
         title: "EU and Nordic civics decks",
-        body: "Denmark Indfødsretsprøven, Portugal nacionalidade, Norway Statsborgerprøven, Sweden Medborgarskapsprov, Belgium Wallonie, and Luxembourg Vivre ensemble each have a free readiness check plus a live Anki deck ($9; Luxembourg uses a $25 Exam Pass lifetime for this exam when checkout is unified). Belgium Flanders MO ships on a $25 Exam Pass lifetime for this exam (300-card Dutch civics Anki + full mocks + on-site flips). They are not language decks and are not in the six-country bundle.",
+        body: "Denmark Indfødsretsprøven, Portugal nacionalidade, Norway Statsborgerprøven, Sweden Medborgarskapsprov, Belgium Wallonie, and Luxembourg Vivre ensemble each have a free readiness check plus an Anki deck in the $25 Exam Pass (lifetime). Belgium Flanders MO ships on a $25 Exam Pass lifetime for this exam (300-card Dutch civics Anki + full mocks + on-site flips). They are not language decks and are not in the six-country bundle.",
       },
     ],
     faqs: [
       {
         question: "Which citizenship Anki deck should I buy for the United States?",
         answer:
-          "Buy the $9 U.S. Citizenship Anki deck (128 cards) and take the free U.S. citizenship practice test first so you know which civics themes to drill before the N-400 interview.",
+          "Get the U.S. Citizenship Anki deck (128 cards) and take the free U.S. citizenship practice test first so you know which civics themes to drill before the N-400 interview.",
       },
       {
         question: "Which citizenship Anki deck should I buy for Germany?",
         answer:
-          "Buy the $9 Leben in Deutschland Anki deck (296 cards). If you also need German language vocabulary for Goethe / telc / ÖSD / DTZ, get the German language deck on Prep2Go separately.",
+          "Get the Leben in Deutschland Anki deck (296 cards). If you also need German language vocabulary for Goethe / telc / ÖSD / DTZ, get the German language deck on Prep2Go separately.",
       },
       {
         question: "Which citizenship Anki deck should I buy for Switzerland?",
         answer:
-          "Buy the $9 Einbürgerung Schweiz, Naturalisation suisse, or Naturalizzazione svizzera deck (207 cards) for your language. Language evidence (fide) is a separate French or German vocabulary purchase on Prep2Go.",
+          "Get the Einbürgerung Schweiz, Naturalisation suisse, or Naturalizzazione svizzera deck (207 cards) for your language. Language evidence (fide) is a separate French or German vocabulary purchase on Prep2Go.",
       },
       {
         question: "Is CCSE or Portugal nacionalidade in the six-country bundle?",
         answer:
-          "No. Spanish CCSE is the $9 ccse-espana-anki-deck (343 cards). Portugal nacionalidade is its own $9 deck. Buy only the country you need.",
+          "No. Spanish CCSE is the ccse-espana-anki-deck (343 cards). Portugal nacionalidade is its own deck. Buy only the country you need.",
       },
     ],
   },

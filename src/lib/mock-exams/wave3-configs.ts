@@ -325,12 +325,12 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
       { id: "physio", label: "Physiological integrity" }
     ]),
     officialSourceNote:
-      "Mapped to NCSBN themes. Independent diagnostic: 60 questions / 75 minutes drawn from a 120-item bank. Not the official NCLEX-RN CAT.",
+      "Mapped to NCSBN themes. Independent diagnostic: 60 questions / 75 minutes drawn from a 300-item bank. Not the official NCLEX-RN CAT.",
     description:
-      "60-question NCLEX-RN readiness check (free 25-question version) drawn from a 120-item bank, with topic scoring. Not the official CAT.",
+      "60-question NCLEX-RN readiness check (free 25-question version) drawn from a 300-item bank, with topic scoring. Not the official CAT.",
     examBody: "NCSBN",
     questionSourceNote:
-      "Original UniPrep2Go bank: 120 questions, 30 per topic. Each session draws 60. Not NCSBN material.",
+      "Original UniPrep2Go bank: 300 questions. Each session draws 60. Not NCSBN material.",
     lastUpdated: "2026-11-07",
     searchAliases: ["NCLEX-RN", "RN license exam"],
   }),
@@ -543,12 +543,12 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
       { id: "processing", label: "Processing & QA" }
     ]),
     officialSourceNote:
-      "ASPT (aspt.org, checked 2026-11-02) does not publish a question count or a passing score. Posted sittings are 2-hour in-person blocks and 3-hour online blocks; that is the calendar window, not an item count. A certification lapsed more than 3 years has to be retaken. ASPT is not NHA CPT and not ASCP PBT. This check is 60 questions / 75 minutes from a 120-item bank. The matching Anki deck is planned and is not a live download.",
+      "ASPT (aspt.org, checked 2026-11-02) does not publish a question count or a passing score. Posted sittings are 2-hour in-person blocks and 3-hour online blocks; that is the calendar window, not an item count. A certification lapsed more than 3 years has to be retaken. ASPT is not NHA CPT and not ASCP PBT. This check is 60 questions / 75 minutes from a 300-item bank. The matching Anki deck is planned and is not a live download.",
     description:
-      "60-question / 75-minute ASPT phlebotomy readiness check (free first 25) from a 120-item bank. ASPT does not publish an item count. Not NHA CPT and not ASCP PBT.",
+      "60-question / 75-minute ASPT phlebotomy readiness check (free first 25) from a 300-item bank. ASPT does not publish an item count. Not NHA CPT and not ASCP PBT.",
     examBody: "ASPT",
     questionSourceNote:
-      "Original UniPrep2Go bank: 120 questions, 30 per topic. Each session is still 60 questions / 75 minutes and draws 15 from each topic.",
+      "Original UniPrep2Go bank: 300 questions. Each session is still 60 questions / 75 minutes and draws 15 from each topic.",
     lastUpdated: "2026-11-02",
     searchAliases: ["ASPT", "phlebotomy technician"],
   }),
@@ -566,12 +566,12 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
       { id: "instruments", label: "Instruments & regulations" }
     ]),
     officialSourceNote:
-      "Independent diagnostic on ABO-NCLE National Opticianry Competency Exam (NOCE / ABO Basic) themes — optics, lenses, fitting, instruments/regs. Official NOCE is typically 125 MCQ / 2 hours (about 100 scored + pretest); pass is criterion-referenced (Modified Angoff) and ABO-NCLE does not publish a percent cut — verify the Basic Exam Handbook at abo-ncle.org. This UniPrep2Go check is 60 questions / 75 minutes / 70% readiness target, drawn from a 220-question bank. Spectacle NOCE only — not NCLE contact lenses and not optometry. Not ABO-NCLE exam material.",
+      "Independent diagnostic on ABO-NCLE National Opticianry Competency Exam (NOCE / ABO Basic) themes — optics, lenses, fitting, instruments/regs. Official NOCE is typically 125 MCQ / 2 hours (about 100 scored + pretest); pass is criterion-referenced (Modified Angoff) and ABO-NCLE does not publish a percent cut — verify the Basic Exam Handbook at abo-ncle.org. This UniPrep2Go check is 60 questions / 75 minutes / 70% readiness target, drawn from a 300-question bank. Spectacle NOCE only — not NCLE contact lenses and not optometry. Not ABO-NCLE exam material.",
     description:
-      "60-question / 75-minute ABO Optician (NOCE) readiness check (free 25-question version) drawn from a 220-question bank — shorter than the official ~125Q / 2h form.",
+      "60-question / 75-minute ABO Optician (NOCE) readiness check (free 25-question version) drawn from a 300-question bank — shorter than the official ~125Q / 2h form.",
     examBody: "ABO-NCLE (NOCE / ABO Basic)",
     questionSourceNote:
-      "Original UniPrep2Go bank: 220 questions (optics 55, lenses 55, fitting 55, instruments 55). Each session is still 60 questions / 75 minutes and draws 15 from each topic.",
+      "Original UniPrep2Go bank: 300 questions. Each session is still 60 questions / 75 minutes and draws 15 from each topic.",
     searchAliases: ["ABO", "optician exam", "ABO-NCLE", "NOCE practice test"],
     lastUpdated: "2026-11-23",
   }),
@@ -912,12 +912,12 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
       15,
     ),
     officialSourceNote:
-      "NASAA Series 66, delivered by FINRA: 100 scored questions plus 10 unscored, 150 minutes, pass at 73 of the 100 scored. It is not a 70% cut. A valid SIE and Series 7 are co-requisites at registration. This UniPrep2Go check is 60 questions / 75 minutes from a 120-item bank, with a 70% readiness target that is ours. Not NASAA or FINRA material. The $25 Exam Pass includes the Series 66 Anki deck.",
+      "NASAA Series 66, delivered by FINRA: 100 scored questions plus 10 unscored, 150 minutes, pass at 73 of the 100 scored. It is not a 70% cut. A valid SIE and Series 7 are co-requisites at registration. This UniPrep2Go check is 60 questions / 75 minutes from a 300-item bank, with a 70% readiness target that is ours. Not NASAA or FINRA material. The $25 Exam Pass includes the Series 66 Anki deck.",
     description:
-      "60-question / 75-minute Series 66 check (free first 25) from a 120-item bank. Official exam: 110 questions, 150 minutes, pass 73 of 100.",
+      "60-question / 75-minute Series 66 check (free first 25) from a 300-item bank. Official exam: 110 questions, 150 minutes, pass 73 of 100.",
     lastUpdated: "2026-10-29",
     examBody: "NASAA / FINRA delivery",
-    questionSourceNote: "Original UniPrep2Go local bank. Thin items rewritten 2026-10-29. Session is 60 from 120.",
+    questionSourceNote: "Original UniPrep2Go local bank. Session is 60 from 300.",
     searchAliases: ["Series 66", "65+63 combo"],
   }),
   nicheReadinessConfig({
@@ -983,12 +983,12 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
       { id: "application", label: "Classroom application" }
     ]),
     officialSourceNote:
-      "Official ETS ParaPro (1755): 90 selected-response questions in 150 minutes, about 30 each in reading, writing, and mathematics. About two-thirds of each subject test skills and about one-third apply them in class. Some items may be unscored. States and districts set the cut; there is no national percent. This UniPrep2Go check is 60 questions / 75 minutes drawn from a 220-question bank (reading 55, writing 55, math 55, classroom application 55). Independent practice, not ETS material.",
+      "Official ETS ParaPro (1755): 90 selected-response questions in 150 minutes, about 30 each in reading, writing, and mathematics. About two-thirds of each subject test skills and about one-third apply them in class. Some items may be unscored. States and districts set the cut; there is no national percent. This UniPrep2Go check is 60 questions / 75 minutes drawn from a 300-question bank. Independent practice, not ETS material.",
     description:
-      "60-question / 75-minute ParaPro readiness check (free 25-question version) drawn from a 220-question bank. Official ETS form is 90 questions / 150 minutes.",
+      "60-question / 75-minute ParaPro readiness check (free 25-question version) drawn from a 300-question bank. Official ETS form is 90 questions / 150 minutes.",
     examBody: "ETS",
     questionSourceNote:
-      "Original UniPrep2Go bank: 220 questions (reading 55, writing 55, math 55, classroom application 55). Each session is still 60 questions / 75 minutes and draws 15 from each topic.",
+      "Original UniPrep2Go bank: 300 questions. Each session is still 60 questions / 75 minutes and draws 15 from each topic.",
     lastUpdated: "2026-11-25",
     searchAliases: ["ParaPro", "paraprofessional exam"],
   }),
