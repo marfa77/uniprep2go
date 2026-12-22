@@ -112,10 +112,10 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       },
     ],
     officialSourceNote:
-      "Official SIE: 80 items (75 scored + 5 unscored pretest), 105 minutes, passing score 70 on FINRA's equated scale. This 75-question diagnostic mirrors the scored portion with a UniPrep2Go readiness target of 70%. Each attempt draws 75 questions in FINRA's section mix (12 / 33 / 23 / 7) from a 250-question original bank, so Exam Pass retakes see new questions.",
+      "Official SIE: 80 items (75 scored + 5 unscored pretest), 105 minutes, passing score 70 on FINRA's equated scale. This 75-question diagnostic mirrors the scored portion with a UniPrep2Go readiness target of 70%. Each attempt draws 75 questions in FINRA's section mix (12 / 33 / 23 / 7) from a 337-question original bank, so Exam Pass retakes see new questions.",
     disclaimer: financeDisclaimer("FINRA"),
     description:
-      "A timed 75-question SIE diagnostic drawn from a 250-question bank, with topic-weighted scoring, full question review, and a readiness verdict aligned to the official outline.",
+      "A timed 75-question SIE diagnostic drawn from a 337-question bank, with topic-weighted scoring, full question review, and a readiness verdict aligned to the official outline.",
     examBody: "FINRA",
     lastUpdated: "2026-11-19",
   },
@@ -249,7 +249,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       { id: "portfolio", label: "Portfolio Management", questionCount: 6, weightPercent: 10, targetPercent: 70 },
     ],
     officialSourceNote:
-      "Readiness check with six mini-vignette questions in each of the ten 2026 CFA Level II topics (2 minutes per question), drawn from a 250-question bank (25 per topic) so retakes see new cases. Official exam: 88 item-set questions in 22 vignettes across two 132-minute sessions (4h24 total); topic weights run 5-15%; CFA Institute sets the minimum passing score (MPS) after each administration. UniPrep2Go readiness target: 70%. Not a full CFA Institute mock exam.",
+      "Readiness check with six mini-vignette questions in each of the ten 2026 CFA Level II topics (2 minutes per question), drawn from a 300-question bank so retakes see new cases. Official exam: 88 item-set questions in 22 vignettes across two 132-minute sessions (4h24 total); topic weights run 5-15%; CFA Institute sets the minimum passing score (MPS) after each administration. UniPrep2Go readiness target: 70%. Not a full CFA Institute mock exam.",
     disclaimer: financeDisclaimer("CFA Institute"),
     description:
       "A 60-question, 120-minute CFA Level 2 readiness diagnostic: short case vignettes with calculations and judgment calls, scored per topic across all ten curriculum areas. Independent prep — not CFA Institute material.",
@@ -318,10 +318,10 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
     officialSourceNote:
       "Readiness check aligned to 2026 FRM Part 1 topic weights. Official exam: 100 multiple-choice questions, 4 hours; GARP does not publish a fixed passing score and sets the cutoff each cycle. UniPrep2Go readiness target: 70%. Not official GARP exam material.",
     questionSourceNote:
-      "Original UniPrep2Go questions for the FRM Part 1 readiness check: a 250-item bank weighted 50 Foundations / 50 Quantitative Analysis / 75 Financial Markets and Products / 75 Valuation and Risk Models, mostly calculation and scenario questions with a teaching note on every wrong answer. Most were written for the mock; the rest are converted from worked examples in the 444-card FRM Part 1 Anki deck. Each attempt draws 50 in the topic mix, so retakes see new questions.",
+      "Original UniPrep2Go questions for the FRM Part 1 readiness check: a 300-item bank across the four Part 1 areas, mostly calculation and scenario questions with a teaching note on every wrong answer. Most were written for the mock; the rest are converted from worked examples in the 444-card FRM Part 1 Anki deck. Each attempt draws 50 in the topic mix, so retakes see new questions.",
     disclaimer: financeDisclaimer("GARP"),
     description:
-      "FRM Part 1 readiness diagnostic. The free start is 25 questions. The full check is 50 questions drawn from a 250-question bank, with weighted topic scoring, answer review, and a linked Anki deck repair plan for weak topics.",
+      "FRM Part 1 readiness diagnostic. The free start is 25 questions. The full check is 50 questions drawn from a 300-question bank, with weighted topic scoring, answer review, and a linked Anki deck repair plan for weak topics.",
     examBody: "GARP",
     lastUpdated: "2026-11-19",
   },
@@ -557,7 +557,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       },
     ],
     officialSourceNote:
-      "Modeled on the ServSafe Manager exam: 90 questions (80 scored + 10 unscored pilot), 120 minutes. Official pass 70% (56/80 scored) per current ServSafe FAQ; our mock uses 75% as a UniPrep2Go readiness target (margin above the official standard). Each attempt draws 90 questions in the topic mix from a bank of 270 original items, so retakes see new questions.",
+      "Modeled on the ServSafe Manager exam: 90 questions (80 scored + 10 unscored pilot), 120 minutes. Official pass 70% (56/80 scored) per current ServSafe FAQ; our mock uses 75% as a UniPrep2Go readiness target (margin above the official standard). Each attempt draws 90 questions in the topic mix from a bank of 315 original items, so retakes see new questions.",
     disclaimer: servSafeDisclaimer,
     description:
       "A timed 90-question ServSafe Manager mock with topic-weighted scoring, full question review, and a pass/no-pass readiness verdict aligned to the official exam format.",

@@ -776,7 +776,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s Czech Citizenship check the official exam?",
-        a: "No. It is an independent 60-question / 45-minute diagnostic. Use the official interactive model test and NPI databank for format match. The linked $9 Czech Citizenship Anki deck is separate spaced-repetition prep.",
+        a: "No. It is an independent 60-question / 45-minute diagnostic. Use the official interactive model test and NPI databank for format match. The linked Czech Citizenship Anki deck (in the $25 Exam Pass) is separate spaced-repetition prep.",
       },
     ],
     trademark_note:
@@ -1606,7 +1606,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go's ParaPro check the official exam?",
-        a: "No. The UniPrep2Go 60-question readiness check (free 25-question version) is drawn from a 220-question bank and is independent practice — not ETS exam material. The Anki deck is Exam Pass $25 (lifetime) for 220 cards from that bank.",
+        a: "No. The UniPrep2Go 60-question readiness check (free 25-question version) is drawn from a 300-question bank and is independent practice — not ETS exam material. The Anki deck is Exam Pass $25 (lifetime) for 220 cards from that bank.",
       },
     ],
     trademark_note:
@@ -3967,7 +3967,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s veterinary assistant check the official AVA exam?",
-        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent diagnostic from a 220-item bank. The matching Anki deck is Exam Pass $25 (lifetime) for 220 cards. Not NAVTA or VetMedTeam material.",
+        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent diagnostic from a 300-item bank. The matching Anki deck is Exam Pass $25 (lifetime) for 220 cards. Not NAVTA or VetMedTeam material.",
       },
     ],
     trademark_note:
@@ -4206,7 +4206,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     candidate_qa: [
       {
         q: "How many questions are on the ABO NOCE?",
-        a: "Typically 125 multiple-choice questions in 2 hours, with about 100 scored. Pass is criterion-referenced. UniPrep’s check is a shorter 60-question / 75-minute diagnostic (free 25-question version) drawn from a 220-question bank.",
+        a: "Typically 125 multiple-choice questions in 2 hours, with about 100 scored. Pass is criterion-referenced. UniPrep’s check is a shorter 60-question / 75-minute diagnostic (free 25-question version) drawn from a 300-question bank.",
       },
       {
         q: "Is this the NCLE contact-lens exam?",

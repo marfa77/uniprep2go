@@ -327,9 +327,9 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "Official NHA CMAA (2021 test plan): 110 scored + 25 pretest (135 total) / 2 hours 15 minutes / scaled pass 390 on 200–500. This check is a shorter 60-question / 50-minute diagnostic mapped to CMAA themes — not an NHA exam and not CCMA/CBCS.",
     description:
-      "60-question / 50-minute NHA CMAA readiness check (free first 25) from a 120-item bank. Official form: 135 questions (110 scored + 25 pretest) in 2 hours 15 minutes, scaled pass 390. Not CCMA or CPC.",
+      "60-question / 50-minute NHA CMAA readiness check (free first 25) from a 300-item bank. Official form: 135 questions (110 scored + 25 pretest) in 2 hours 15 minutes, scaled pass 390. Not CCMA or CPC.",
     examBody: "NHA",
-    questionSourceNote: "Original UniPrep2Go 120-item bank, expanded 2026-10-27. Each timed attempt draws 60.",
+    questionSourceNote: "Original UniPrep2Go 300-item bank, expanded 2026-10-27. Each timed attempt draws 60.",
     lastUpdated: "2026-10-27",
   }),
   readinessConfig({

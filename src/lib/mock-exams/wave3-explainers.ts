@@ -578,7 +578,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       "ASPT (American Society of Phlebotomy Technicians) certifies phlebotomy technicians on blood collection, tube handling, safety, and specimen processing. It is not NHA CPT and not ASCP PBT.",
     administeredBy: "ASPT",
     officialFormat:
-      "ASPT does not publish a question count or a passing score. Posted sittings are 2 hours in person and 3 hours online. A lapse of more than 3 years means a retake. This page is 60 questions / 75 minutes from a 120-item bank. The 100Q and 150Q figures on other sites are not used here.",
+      "ASPT does not publish a question count or a passing score. Posted sittings are 2 hours in person and 3 hours online. A lapse of more than 3 years means a retake. This page is 60 questions / 75 minutes from a 300-item bank. The 100Q and 150Q figures on other sites are not used here.",
     examFaqs: [
       {
         question: "What is the ASPT Phlebotomy exam?",
@@ -604,7 +604,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       "The ABO-NCLE National Opticianry Competency Exam (NOCE / ABO Basic) certifies spectacle-dispensing opticians on ophthalmic optics, lenses, fitting/dispensing, instruments, and related regulations — separate from the NCLE contact-lens exam.",
     administeredBy: "ABO-NCLE",
     officialFormat:
-      "Official NOCE: typically 125 multiple-choice items in 2 hours (about 100 scored + pretest). Pass is criterion-referenced (Modified Angoff); ABO-NCLE does not publish a percent cut — verify the Basic Exam Handbook at abo-ncle.org. This UniPrep2Go session is a 60-question / 75-minute diagnostic (free 25-question version) drawn from a 220-question bank.",
+      "Official NOCE: typically 125 multiple-choice items in 2 hours (about 100 scored + pretest). Pass is criterion-referenced (Modified Angoff); ABO-NCLE does not publish a percent cut — verify the Basic Exam Handbook at abo-ncle.org. This UniPrep2Go session is a 60-question / 75-minute diagnostic (free 25-question version) drawn from a 300-question bank.",
     examFaqs: [
       {
         question: "What is the ABO Optician (NOCE) exam?",
@@ -614,7 +614,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "How many questions are on the official ABO NOCE?",
         answer:
-          "Typically 125 multiple-choice questions in 2 hours, with about 100 scored. UniPrep’s check is a shorter 60-question / 75-minute diagnostic (free 25-question version) drawn from a 220-question bank.",
+          "Typically 125 multiple-choice questions in 2 hours, with about 100 scored. UniPrep’s check is a shorter 60-question / 75-minute diagnostic (free 25-question version) drawn from a 300-question bank.",
       },
       {
         question: "Is this an official ABO Optician exam?",
@@ -977,12 +977,12 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       "The Series 66 is NASAA’s Uniform Combined State Law Exam, delivered by FINRA. With a valid SIE and Series 7 it qualifies a person as both an agent and an investment adviser representative. It is shorter than the Series 65 because SIE and Series 7 topics are left off.",
     administeredBy: "NASAA / FINRA delivery",
     officialFormat:
-      "The official exam is 100 scored questions plus 10 unscored pretest items, in 150 minutes. Pass is 73 of the 100 scored questions, not a 70% cut. This UniPrep2Go session is 60 questions in 75 minutes from a 120-item bank. The 70% readiness target is ours.",
+      "The official exam is 100 scored questions plus 10 unscored pretest items, in 150 minutes. Pass is 73 of the 100 scored questions, not a 70% cut. This UniPrep2Go session is 60 questions in 75 minutes from a 300-item bank. The 70% readiness target is ours.",
     examFaqs: [
       {
         question: "How many questions are on the Series 66?",
         answer:
-          "FINRA lists 100 scored questions and 10 unscored questions, with 150 minutes to finish. You need 73 of the 100 scored questions. This check is 60 questions in 75 minutes from a 120-item bank.",
+          "FINRA lists 100 scored questions and 10 unscored questions, with 150 minutes to finish. You need 73 of the 100 scored questions. This check is 60 questions in 75 minutes from a 300-item bank.",
       },
       {
         question: "Is this an official Series 66 exam?",
@@ -1044,7 +1044,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       "The ETS ParaPro Assessment (1755) is a 90-question / 150-minute selected-response exam covering reading, writing, and math for instructional paraprofessionals. About two-thirds of items test basic skills and about one-third apply them in classroom contexts. States and districts set the cut score — verify locally.",
     administeredBy: "ETS",
     officialFormat:
-      "Official: 90 selected-response / 150 minutes. UniPrep2Go check: free 25-question diagnostic, full mock 60 questions / 75 minutes drawn from a 220-question bank — shorter diagnostic, not a full ETS form.",
+      "Official: 90 selected-response / 150 minutes. UniPrep2Go check: free 25-question diagnostic, full mock 60 questions / 75 minutes drawn from a 300-question bank — shorter diagnostic, not a full ETS form.",
     examFaqs: [
       {
         question: "What is the ParaPro exam?",
@@ -1349,7 +1349,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official Veterinary Assistant exam?",
         answer:
-          "No. UniPrep2Go provides an independent 60-question / 75-minute diagnostic from a 220-item bank, plus a 220-card Anki deck. Not NAVTA or VetMedTeam material.",
+          "No. UniPrep2Go provides an independent 60-question / 75-minute diagnostic from a 300-item bank, plus a 220-card Anki deck. Not NAVTA or VetMedTeam material.",
       },
       {
         question: "Who can sit the official AVA exam?",

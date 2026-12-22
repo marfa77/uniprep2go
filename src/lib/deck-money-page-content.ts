@@ -81,7 +81,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "pmp-anki-deck":
     "Exam Pass $25 (lifetime) · 346+ PMP cards for 2026 ECO (People / Process / Business Environment) + free domain readiness check. Official exam is 180Q / 240 min.",
   "parapro-anki-deck":
-    "Exam Pass $25 (lifetime) · 220 ParaPro cards (reading, writing, math, classroom application) from the same 220-question bank as the 60Q / 75 min diagnostic (free 25-question version). Official ETS ParaPro is 90Q / 150 min.",
+    "Exam Pass $25 (lifetime) · 220 ParaPro cards (reading, writing, math, classroom application), plus a 60Q / 75 min diagnostic from a 300-question bank (free 25-question version). Official ETS ParaPro is 90Q / 150 min.",
   "acsm-cpt-anki-deck":
     "Exam Pass $25 (lifetime) · 120 ACSM-CPT cards + 60Q / 75-min timed check (free 25-question version) from the same 120-item bank — official 135 items / 150 min / scaled 550. Ownable .apkg vs Mometrix volume banks.",
   "ashrae-certifications-anki-deck":
@@ -103,9 +103,9 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "medicare-counseling-anki-deck":
     "Planned SHIP Medicare counseling Anki. Take the 60Q diagnostic (free 25-question version) now — no national published Q-count; verify your state SHIP/OCCT path.",
   "czech-citizenship-anki-deck":
-    "$9 / 169 Czech reálie cards + 60Q / 45 min diagnostic (free 25-question version) — official zkouška z reálií is 30Q / 30 min / 60% from the NPI ~300-item pool.",
+    "$25 Exam Pass · 169 Czech reálie cards + 60Q / 45 min diagnostic drawn from a 300-question bank (free 25-question version) — official zkouška z reálií is 30Q / 30 min / 60% from the NPI ~300-item pool.",
   "finland-kansalaisuuskoe-anki-deck":
-    "$9 / 120 Finnish kansalaisuuskoe cards + 60Q / 45 min diagnostic (25Q free) from the same bank — official Migri/UH learning package when published; confirm valtaosa pass rule on migri.fi.",
+    "$25 Exam Pass · 120 Finnish kansalaisuuskoe cards + 60Q / 45 min diagnostic (25Q free) drawn from a 220-question bank — official Migri/UH learning package when published; confirm valtaosa pass rule on migri.fi.",
   "danish-a2-prove-i-dansk-anki-deck":
     "1,000 Danish PD2/PD3 cards with audio (≈ B1/B1+, not PD1/A2) — residence/citizenship language framing vs free AnkiWeb LITE 100.",
   "nha-cbcs-anki-deck":
@@ -157,7 +157,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "armed-security-officer-anki-deck":
     "Planned 120-card armed security Anki. 60Q / 75 min written diagnostic live now (free 25-question version) — state-specific; ≠ unarmed card; range qualification separate.",
   "veterinary-assistant-anki-deck":
-    "Exam Pass $25 (lifetime) · 220-card veterinary assistant / AVA Anki. 60Q / 75 min diagnostic (free 25-question version) from that 220-item bank — official NAVTA AVA typically 100Q / 150 min / 75%. ≠ VTNE.",
+    "Exam Pass $25 (lifetime) · 220-card veterinary assistant / AVA Anki. 60Q / 75 min diagnostic (free 25-question version) from a 300-item bank — official NAVTA AVA typically 100Q / 150 min / 75%. ≠ VTNE.",
   "medical-scribe-anki-deck":
     "Exam Pass $25 (lifetime) · 120 medical scribe cards (SOAP/HPI, terminology, EHR workflow, HIPAA) + 60Q / 75 min diagnostic (free 25-question version) from a 120 unique bank — AHDPG MSCE is typically ~100Q / 75 min / 80%; ≠ CCMA/CMA.",
   "ielts-toefl-english-for-russian-speakers-anki-deck":
@@ -222,9 +222,9 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "medicare-counseling-anki-deck":
     "Planned SHIP Medicare counseling cards for Parts A/B/C/D themes, rights/appeals, fraud awareness, and counseling standards. The 60-question diagnostic (free 25-question version) is live; there is no public national Q-count — verify your state SHIP/OCCT path. Not a state SHIP certificate.",
   "czech-citizenship-anki-deck":
-    "Live Anki deck for Czech citizenship reálie (zkouška z českých reálií) themes: state & rights, history/geography/EU, society, and public services. 60Q diagnostic live now (free 25-question version); official exam is 30Q/30min/60% from the NPI pool. Language B1 is a separate sitting; permanent residence usually needs A2 language, not this civics deck.",
+    "Live Anki deck for Czech citizenship reálie (zkouška z českých reálií) themes: state & rights, history/geography/EU, society, and public services. The 60Q / 45 min diagnostic (free 25-question version) is drawn from a 300-question bank; official exam is 30Q/30min/60% from the NPI pool. Language B1 is a separate sitting; permanent residence usually needs A2 language, not this civics deck.",
   "finland-kansalaisuuskoe-anki-deck":
-    "120 Finnish civics cards for the 2027 kansalaisuuskoe: state/democracy, history–EU, rights/society, and everyday services — same validated bank as the [60-question readiness check](/mock-exams/finland-kansalaisuuskoe-readiness-check) (free 25-question version). Run the mock for theme scores, then spaced-recall weak themes in Anki while Migri and the University of Helsinki publish official materials.",
+    "120 Finnish civics cards for the 2027 kansalaisuuskoe: state/democracy, history–EU, rights/society, and everyday services. The [60-question readiness check](/mock-exams/finland-kansalaisuuskoe-readiness-check) (free 25-question version) draws from a 220-question bank. Run the mock for theme scores, then spaced-recall weak themes in Anki while Migri and the University of Helsinki publish official materials.",
   "danish-a2-prove-i-dansk-anki-deck":
     "1,000 Danish vocabulary cards with audio for Prøve i Dansk PD2 / PD3 (≈ CEFR B1 / B1+, not A2/PD1) plus residence and citizenship language themes. Ownable $26 .apkg — prefer over the free Prep2Go AnkiWeb LITE 100 when you need full pathway coverage; not a timed listening/writing substitute for official sample papers on danskogproever.dk.",
   "nha-cbcs-anki-deck":
@@ -270,7 +270,7 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "armed-security-officer-anki-deck":
     "Planned armed security Anki for use of force & law, weapons safety, patrol & emergencies, and ethics. 60-question / 75-minute written readiness check (free 25-question version) is live; licensing is state-specific — range qualification and unarmed credentials are separate.",
   "veterinary-assistant-anki-deck":
-    "220-card veterinary assistant Anki for restraint, nursing assist, hospital procedures, and safety/zoonosis. The 60-question / 75-minute readiness check (free 25-question version) is drawn from that 220-item bank; official NAVTA AVA via VetMedTeam is typically 100Q / 150 min / 75%. Not VTNE.",
+    "220-card veterinary assistant Anki for restraint, nursing assist, hospital procedures, and safety/zoonosis. The 60-question / 75-minute readiness check (free 25-question version) is drawn from a 300-item bank; official NAVTA AVA via VetMedTeam is typically 100Q / 150 min / 75%. Not VTNE.",
   "medical-scribe-anki-deck":
     "Planned medical scribe Anki for SOAP/HPI documentation, terminology & abbreviations, EHR workflow, and HIPAA. 60-question / 75-minute readiness check (free 25-question version) is live; AHDPG MSCE is typically ~100Q / 75 min / 80% (AMSP; CMSP adds hours). Not CCMA/CMA clinical assistant.",
   "ielts-toefl-english-for-russian-speakers-anki-deck":
@@ -473,7 +473,7 @@ export const positioningOverrides: Partial<
   "parapro-anki-deck": {
     ourEdge: [
       "220 ParaPro cards for reading, writing, math, and classroom application",
-      "60Q / 75 min diagnostic from the same 220-question bank (free 25-question version) — official ETS form is 90Q / 150 min",
+      "60Q / 75 min diagnostic from a 300-question bank (free 25-question version) — official ETS form is 90Q / 150 min",
       "The cut score is set by the state or district — verify locally",
       "Independent prep — not ETS exam material",
     ],
@@ -503,12 +503,12 @@ export const positioningOverrides: Partial<
   "czech-citizenship-anki-deck": {
     ourEdge: [
       "Live reálie Anki deck for Czech citizenship civics themes",
-      "60Q / 45 min timed diagnostic live now (free 25-question version)",
+      "60 questions in 45 minutes drawn from a 300-question bank (free 25-question version)",
       "Honest: official exam is 30Q / 30 min / 60% from the NPI ~300-item pool",
       "B1 language is separate; permanent residence usually needs A2 language, not reálie",
     ],
     summaryProse:
-      "Official NPI databank and model test own exam-day format. UniPrep wins when you want a free longer timed diagnostic plus an ownable Anki deck for spaced reálie recall — not a third-party AI dump that skips the 30/30/60% honesty.",
+      "Official NPI databank and model test own exam-day format. UniPrep wins when you want a free timed diagnostic — 60 questions drawn from a 300-question bank — plus an ownable 169-card Anki deck for spaced reálie recall. The official exam stays 30 questions / 30 minutes / 60%.",
   },
   "aha-bls-provider-anki-deck": {
     ourEdge: [
@@ -763,7 +763,7 @@ export const positioningOverrides: Partial<
   "veterinary-assistant-anki-deck": {
     ourEdge: [
       "220-card veterinary assistant / AVA Anki, Exam Pass $25 (lifetime)",
-      "60Q / 75 min timed diagnostic from the same 220-item bank (free 25-question version)",
+      "60Q / 75 min timed diagnostic from a 300-item bank (free 25-question version)",
       "Honest: official NAVTA AVA typically 100Q / 150 min / 75%",
       "≠ VTNE (veterinary technician)",
     ],
@@ -954,7 +954,7 @@ IRS SEE registration, official study materials, or the three-part SEE delivered 
 
   "aspt-phlebotomy-anki-deck": `### What this page is
 
-A planned 120-card ASPT phlebotomy Anki (venipuncture, order of draw & tubes, safety/infection, processing & QA) paired with a **live 60-question / 75-minute** readiness check drawn from a 120-item bank (free 25-question version). The deck is **not a live Stripe checkout on uniprep2go.study SKU** yet — do not treat this page as a buyable .apkg.
+A planned 120-card ASPT phlebotomy Anki (venipuncture, order of draw & tubes, safety/infection, processing & QA) paired with a **live 60-question / 75-minute** readiness check drawn from a 300-item bank (free 25-question version). The deck is **not a live Stripe checkout on uniprep2go.study SKU** yet — do not treat this page as a buyable .apkg.
 
 ### ASPT vs NHA vs ASCP
 
@@ -1289,7 +1289,7 @@ Multi-pathway Dutch framing (Inburgering + NT2 A2 + naturalisatie vocabulary) on
 
   "german-a2-anki-deck": `### Which German exams this deck targets
 
-**Goethe-Institut A2**, **telc Deutsch A2**, **ÖSD A2**, and **DTZ** immigrant integration pathways share a large A2 vocabulary core. The same lexicon supports everyday German toward **residence / Einbürgerung language** expectations and **fide / Swiss residency German** prep — soft overlap only. This is **not** a Leben in Deutschland civics deck (buy the $9 Leben in Deutschland Anki deck) and **not** Swiss Staatskunde (buy the $9 Einbürgerung Schweiz Anki deck).
+**Goethe-Institut A2**, **telc Deutsch A2**, **ÖSD A2**, and **DTZ** immigrant integration pathways share a large A2 vocabulary core. The same lexicon supports everyday German toward **residence / Einbürgerung language** expectations and **fide / Swiss residency German** prep — soft overlap only. This is **not** a Leben in Deutschland civics deck (get the Leben in Deutschland Anki deck) and **not** Swiss Staatskunde (get the Einbürgerung Schweiz Anki deck).
 
 Use this deck as the spaced-repetition layer beside your chosen institute’s practice papers.
 
@@ -1401,7 +1401,7 @@ Your state board bulletin, instructor-led firearms hours, or range qualification
 
 ### Plan with the free veterinary assistant mock
 
-**Start:** Take the [60-question Veterinary Assistant readiness check (free 25-question version)](/mock-exams/veterinary-assistant-readiness-check) (75 minutes / 70% diagnostic) from the same 220-item bank. **Then:** 15–20 new cards a day on the weakest topic, using your NAVTA-approved program materials beside the deck.
+**Start:** Take the [60-question Veterinary Assistant readiness check (free 25-question version)](/mock-exams/veterinary-assistant-readiness-check) (75 minutes / 70% diagnostic) from a 300-item bank. **Then:** 15–20 new cards a day on the weakest topic, using your NAVTA-approved program materials beside the deck.
 
 Official NAVTA AVA via VetMedTeam: typically **100 questions / 150 minutes / 75% / $100** for graduates of a NAVTA-approved program. Our mock is a shorter diagnostic — not a full-length AVA form. **Not the VTNE** (veterinary technician). The deck is **Exam Pass $25 (lifetime)**.
 
@@ -2096,7 +2096,7 @@ PMI eligibility hours, authorized training, or the official Pearson VUE / online
 
   "parapro-anki-deck": `### What is inside
 
-220 ParaPro cards for ETS Assessment 1755 themes: reading skills, writing skills, mathematics, and classroom application. Same 220-question bank as the free timed readiness check.
+220 ParaPro cards for ETS Assessment 1755 themes: reading skills, writing skills, mathematics, and classroom application. Separate 300-question bank powers the free timed readiness check.
 
 ### Plan with the free ParaPro mock (live now)
 
@@ -2144,7 +2144,7 @@ State SHIP training, OCCT scheduling, or your program’s certificate. Anki is p
 
   "finland-kansalaisuuskoe-anki-deck": `### What is inside
 
-120 Finnish question-to-answer civics cards across four Migri-aligned themes: valtio ja demokratia, historia–EU, oikeudet ja yhteiskunta, and palvelut ja arki — built from the same bank as the free timed mock.
+120 Finnish question-to-answer civics cards across four Migri-aligned themes: valtio ja demokratia, historia–EU, oikeudet ja yhteiskunta, and palvelut ja arki. The free timed mock draws 60 questions from a 220-question bank.
 
 ### Plan with the free Finnish mock (live now)
 
@@ -2164,11 +2164,11 @@ Czech citizenship reálie Anki for zkouška z českých reálií themes: state/c
 
 ### Plan with the free Czech reálie mock (live now)
 
-**Phase 1:** Confirm you need reálie (citizenship) vs language-only permanent residence (often A2). **Phase 2:** Sit the [60-question Czech Citizenship readiness check (free 25-question version)](/mock-exams/czech-citizenship-readiness-check) (45 min / 70% diagnostic). **Phase 3:** Drill the official NPI ~300-item databank and interactive 30-question model test on [cestina-pro-cizince.cz](https://cestina-pro-cizince.cz/obcanstvi/). **Phase 4:** Import this Anki deck for daily spaced recall of weak reálie topics; keep B1 language on a separate track (Czech CCE Anki).
+**Phase 1:** Confirm you need reálie (citizenship) vs language-only permanent residence (often A2). **Phase 2:** Sit the [60-question Czech Citizenship readiness check (free 25-question version)](/mock-exams/czech-citizenship-readiness-check) (45 min / 70% diagnostic, drawn from a 300-question bank). **Phase 3:** Drill the official NPI ~300-item databank and interactive 30-question model test on [cestina-pro-cizince.cz](https://cestina-pro-cizince.cz/obcanstvi/). **Phase 4:** Import this 169-card Anki deck for daily spaced recall of weak reálie topics; keep B1 language on a separate track (Czech CCE Anki).
 
 ### Pitfalls this deck targets
 
-Candidates treat a longer free diagnostic as the official 30/30/60% form, confuse trvalý pobyt A2 language with citizenship reálie, or skip the published NPI pool. Cards (when shipped) force civic framing under spaced recall.
+Candidates treat the 60-question diagnostic as the official 30/30/60% form, confuse trvalý pobyt A2 language with citizenship reálie, or skip the published NPI pool. The live deck is spaced recall of those civic facts, not the official 30-question paper.
 
 ### What this does not replace
 

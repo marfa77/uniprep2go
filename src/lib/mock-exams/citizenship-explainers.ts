@@ -8,15 +8,15 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "czech-citizenship-readiness-check": {
     practiceTestName: "Czech Citizenship / Reálie Readiness Check",
     whatIsExam:
-      "Czech citizenship (státní občanství) usually requires two separate state exams: Czech language at B1 and the Czech realities exam (zkouška z českých reálií). They are not one sitting. The realities exam is a written multiple-choice test — officially 30 questions in 30 minutes, 60% (18/30) to pass, typically CZK 2,000 per attempt — drawn from the National Pedagogical Institute (NPI ČR) published pool of about 300 items across 30 topics (civic fundamentals, geography, history & culture). Permanent residence (trvalý pobyt) usually needs A2 language evidence, not reálie. This UniPrep2Go page is an independent longer diagnostic (60 questions, 45 minutes, 70% pass mark) on overlapping themes — not the official NPI booklet, not Interior Ministry material, and not a substitute for the live 30-question format.",
+      "Czech citizenship (státní občanství) usually requires two separate state exams: Czech language at B1 and the Czech realities exam (zkouška z českých reálií). They are not one sitting. The realities exam is a written multiple-choice test — officially 30 questions in 30 minutes, 60% (18/30) to pass, typically CZK 2,000 per attempt — drawn from the National Pedagogical Institute (NPI ČR) published pool of about 300 items across 30 topics (civic fundamentals, geography, history & culture). Permanent residence (trvalý pobyt) usually needs A2 language evidence, not reálie. This UniPrep2Go page is an independent diagnostic: each sitting draws 60 questions in 45 minutes from a 300-question bank, with a 70% target. It is not the official NPI booklet, not Interior Ministry material, and not a substitute for the live 30-question format.",
     administeredBy:
       "Realities exam: regional exam centres under MV ČR / NPI frameworks (often ÚJOP UK and krajská centra). Language: separate CCE / certified B1 pathway. Confirm booking, fees, and exemptions on official MV ČR and exam-centre pages.",
     officialFormat:
-      "Official zkouška z reálií: 30 MCQs, 30 minutes, 4 options, 60% pass, paper booklet + answer sheet, ~CZK 2,000, unlimited retakes for the full fee. UniPrep2Go readiness check on this page: 60 timed questions, 45 minutes, 70% diagnostic pass — use it to find weak domains, then drill the official NPI 300-item pool and model test before exam day.",
+      "Official zkouška z reálií: 30 MCQs, 30 minutes, 4 options, 60% pass, paper booklet + answer sheet, ~CZK 2,000, unlimited retakes for the full fee. UniPrep2Go readiness check on this page: 60 timed questions drawn from a 300-question bank, 45 minutes, 70% diagnostic target — use it to find weak domains, then drill the official NPI 300-item pool and model test before exam day.",
     whoFor:
       "Citizenship applicants who need B1 Czech plus reálie; learners who confuse permanent-residence A2 language with the citizenship realities exam; and anyone who wants a harder timed diagnostic before paying for an official sitting. Not legal advice and not the official NPI exam.",
     howToPrepare:
-      "1) Confirm whether you need reálie (citizenship) or only language (often A2 for permanent residence). 2) Study the official NPI 300-question pool — one live item per topic. 3) Drill institutions (Parliament 200/81, President, Czech POINT, Úřad práce, emergency numbers, Schengen, koruna not euro). 4) Take this 60-question readiness check (free 25-question version) for topic scoring, then repair weak areas. 5) Sit an NPI-style 30-question timed set before booking. Drill weak reálie topics with the live Czech Citizenship Anki deck; use Czech CCE Anki for language.",
+      "1) Confirm whether you need reálie (citizenship) or only language (often A2 for permanent residence). 2) Study the official NPI 300-question pool — one live item per topic. 3) Drill institutions (Parliament 200/81, President, Czech POINT, Úřad práce, emergency numbers, Schengen, koruna not euro). 4) Take this readiness check: 60 questions (free 25-question start) drawn from a 300-question bank, then repair weak areas. 5) Sit an NPI-style 30-question timed set before booking. Drill weak reálie topics with the live Czech Citizenship Anki deck; use Czech CCE Anki for language.",
     topicBlurbs: [
       {
         id: "state-rights",
@@ -52,7 +52,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "Is this UniPrep2Go test the official Czech reálie exam?",
         answer:
-          "No. This is an independent 60-question readiness diagnostic (45 minutes, 70% pass). The official exam is 30 questions / 30 minutes / 60% from the NPI pool — not this page.",
+          "No. This is an independent diagnostic: 60 questions in 45 minutes drawn from a 300-question bank, with a 70% target. The official exam is 30 questions / 30 minutes / 60% from the NPI pool — not this page.",
       },
       {
         question: "Do I need reálie for permanent residence in Czechia?",
@@ -77,7 +77,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "Is there a free Czech citizenship practice test?",
         answer:
-          "Yes — take the free UniPrep2Go Czech Citizenship readiness check on this page for topic scoring, then drill the official NPI model test for format match.",
+          "Yes. The free start is 25 questions. The full check draws 60 questions in 45 minutes from a 300-question bank. Then drill the official NPI model test for the 30-question format.",
       },
     ],
     keywords: [
@@ -101,7 +101,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Residency-route applicants who need PaF B1 now and want civic fluency if a test obywatelski appears; people comparing Poland’s language-first path with Czech reálie or other EU civics exams; and learners who confuse Karta Polaka interviews with naturalisation. Not a substitute for official legal advice or PaF registration.",
     howToPrepare:
-      "Scenario A (apply under current rules): prioritise PaF B1 — cases, aspect, formal writing, timed mocks, speaking. Scenario B (future-proof): raise language toward B2 argumentation, learn Constitution 1997 and key state institutions in simplified Polish, follow Sejm/presidential news, practice answering “Why Poland?” aloud, and use this 60-question readiness check (free 25-question version) to find weak civics domains. Repair weak civics topics with the live Polish Citizenship Anki deck; use the Polish Certyfikat Anki deck for language.",
+      "Scenario A (apply under current rules): prioritise PaF B1 — cases, aspect, formal writing, timed mocks, speaking. Scenario B (future-proof): raise language toward B2 argumentation, learn Constitution 1997 and key state institutions in simplified Polish, follow Sejm/presidential news, practice answering “Why Poland?” aloud, and use this readiness check — 60 questions drawn from a 300-question bank (free 25-question version) — to find weak civics domains. Repair weak civics topics with the live 170-card Polish Citizenship Anki deck; use the Polish Certyfikat Anki deck for language.",
     topicBlurbs: [
       {
         id: "state-rights",
@@ -178,15 +178,15 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "denmark-indfoedsretsproeven-readiness-check": {
     practiceTestName: "Denmark Indfødsretsprøven Readiness Check",
     whatIsExam:
-      "Denmark’s Indfødsretsprøven is the live national citizenship knowledge test for many naturalisation applicants. Officially it is a written multiple-choice exam: 45 questions in 45 minutes, with a dual pass gate — typically 36/45 correct overall plus a separate values/democracy subsection that must also be passed — and a fee around 946 DKK per attempt (confirm current nyidanmark.dk figures). Content covers constitution and democracy, Danish society and history, welfare and daily life, and geography/EU context. Language requirements (Danish) are separate from this civics sitting. This UniPrep2Go page is an independent longer diagnostic (60 questions, 45 minutes, 70% single pass mark) on overlapping themes — not the official booklet, not Udlændinge- og Integrationsministeriet material, and not a substitute for the dual-gate 45-question format.",
+      "Denmark’s Indfødsretsprøven is the live national citizenship knowledge test for many naturalisation applicants. Officially it is a written multiple-choice exam: 45 questions in 45 minutes, with a dual pass gate: 36 of 45 overall, including at least 4 of the 5 values questions. The 2026 fee was 946 DKK; the 2027 fee is not set. Next sitting 26 May 2027; register at a language centre by 21 April 2027. Content covers constitution and democracy, Danish society and history, welfare and daily life, and geography/EU context. Language requirements (Danish) are separate from this civics sitting. This UniPrep2Go page draws 60 questions in 45 minutes from a 206-question bank, with a 70% single pass mark, on overlapping themes — not the official booklet, not Udlændinge- og Integrationsministeriet material, and not a substitute for the dual-gate 45-question format.",
     administeredBy:
       "Danish Agency for International Recruitment and Integration / New to Denmark frameworks; sittings via authorised exam centres listed on nyidanmark.dk. Confirm booking windows, fees, and exemptions on official pages before you register.",
     officialFormat:
-      "Official Indfødsretsprøven: 45 MCQs, 45 minutes, dual gate (~36/45 overall + values items), ~946 DKK. UniPrep2Go readiness check on this page: 60 timed questions, 45 minutes, 70% single diagnostic pass — use it to find weak domains, then drill official sample papers for dual-gate fidelity.",
+      "Official Indfødsretsprøven: 45 MCQs, 45 minutes, dual gate (36/45 overall and at least 4 of 5 values). Next sitting 26 May 2027; the 2027 fee is not set (2026 was 946 DKK). UniPrep2Go on this page: 60 timed questions drawn from a 206-question bank, 45 minutes, 70% single diagnostic pass — then drill the free past papers for the dual gate.",
     whoFor:
       "Naturalisation applicants who must sit Indfødsretsprøven; residents who confuse language proof with the citizenship knowledge test; and anyone who wants a harder timed diagnostic before paying the official fee. Not legal advice and not the official Danish exam.",
     howToPrepare:
-      "1) Confirm you need Indfødsretsprøven (not only Danish language evidence). 2) Study official sample sets and the dual values gate — passing overall is not enough if values fail. 3) Drill Folketing, monarchy vs government, welfare institutions, holidays, and geography/EU. 4) Take this 60-question readiness check (free 25-question version) for topic scoring, then repair weak areas. 5) Sit a 45-question timed set matching official timing before booking. Repair weak topics with the live Denmark Indfødsretsprøven Anki deck.",
+      "1) Confirm you need Indfødsretsprøven (not only Danish language evidence). 2) Study official sample sets and the dual values gate — passing overall is not enough if values fail. 3) Drill Folketing, monarchy vs government, welfare institutions, holidays, and geography/EU. 4) Take this readiness check — 60 questions drawn from a 206-question bank (free 25-question version) — for topic scoring, then repair weak areas. 5) Sit a 45-question timed set matching official timing before booking. Repair weak topics with the live 191-card Denmark Indfødsretsprøven Anki deck.",
     topicBlurbs: [
       {
         id: "constitution-democracy",
@@ -222,7 +222,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "What is the official Indfødsretsprøven format?",
         answer:
-          "Typically 45 questions in 45 minutes with a dual pass gate (about 36/45 overall plus a values/democracy subsection). Confirm current cut scores and fee (~946 DKK) on nyidanmark.dk before booking.",
+          "45 questions in 45 minutes. You need 36 of 45, including at least 4 of the 5 values questions. Next sitting 26 May 2027; register by 21 April 2027. The 2027 fee is not set; the 2026 fee was 946 DKK.",
       },
       {
         question: "Is this UniPrep2Go test the official Danish citizenship exam?",
@@ -237,7 +237,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "How much does Indfødsretsprøven cost?",
         answer:
-          "Fees have been in the region of ~946 DKK per attempt; always confirm the current amount and retake rules on nyidanmark.dk before you register.",
+          "The 2026 fee was 946 DKK. SIRI has not published the 2027 fee. Register at a language centre by 21 April 2027 for the 26 May sitting, and confirm the fee on danskogproever.dk.",
       },
       {
         question: "Is there a free Danish citizenship practice test?",
@@ -262,15 +262,15 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "sweden-medborgarskapsprov-readiness-check": {
     practiceTestName: "Sweden Medborgarskapsprov Readiness Check (Proposed)",
     whatIsExam:
-      "Sweden’s Medborgarskapsprov is a proposed / newly announced citizenship knowledge exam track (public rollout discussion around August 2026). As of this page, a full official exam-day format — question count, time limit, pass mark, fee, and published item bank — has not been locked as a stable, takeable specification for all applicants. Until Migrationsverket (or the designated body) publishes binding rules, treat every number you see online as provisional. Language and residence requirements continue under current Swedish naturalisation rules. This UniPrep2Go readiness check is an independent Swedish-language speculative diagnostic (60 questions, 45 minutes, 70% pass) on state/democracy, history/geography/EU, rights/society, and services themes — useful for civic literacy and future-proofing, not a substitute for an unpublished official paper.",
+      "Sweden’s Medborgarskapsprov is a proposed / newly announced citizenship knowledge exam track (public rollout discussion around August 2026). As of this page, a full official exam-day format — question count, time limit, pass mark, fee, and published item bank — has not been locked as a stable, takeable specification for all applicants. Until Migrationsverket (or the designated body) publishes binding rules, treat every number you see online as provisional. Language and residence requirements continue under current Swedish naturalisation rules. This UniPrep2Go readiness check draws 60 questions in 45 minutes from a 203-question bank, with a 70% pass, on state/democracy, history/geography/EU, rights/society, and services themes — useful for civic literacy and future-proofing, not a substitute for an unpublished official paper.",
     administeredBy:
       "Proposed / forthcoming under Swedish Migration Agency (Migrationsverket) frameworks once implementing rules exist. Confirm live status on migrationsverket.se before you assume a bookable citizenship MCQ exists.",
     officialFormat:
-      "PROPOSED / NEW (Aug 2026 discussion): official Medborgarskapsprov format unpublished — no stable public Q-count, timer, or cut score yet. UniPrep2Go mock on this page: speculative 60 questions / 45 minutes / 70% diagnostic only — not Migrationsverket material.",
+      "PROPOSED / NEW (Aug 2026 discussion): official Medborgarskapsprov format unpublished — no stable public Q-count, timer, or cut score yet. UniPrep2Go mock on this page: 60 questions drawn from a 203-question bank / 45 minutes / 70% diagnostic only — not Migrationsverket material.",
     whoFor:
       "Applicants watching Sweden’s proposed citizenship knowledge test; permanent residents who want civic literacy while language/residence remain the live bottlenecks; and learners comparing Nordic civics exams. Not legal advice and not an official exam sitting.",
     howToPrepare:
-      "1) Verify whether Medborgarskapsprov is actually required for your application date — proposed rules can change. 2) Keep language and residence documentation current under today’s pathway. 3) Build literacy on Riksdag, government, rights, history, EU/Nordic context, and public services in Swedish. 4) Use this speculative 60-question check (free 25-question version) to find weak domains. 5) When an official sample bank appears, switch drills to that format. Repair weak topics with the live Sweden Medborgarskapsprov Anki deck.",
+      "1) Verify whether Medborgarskapsprov is actually required for your application date — proposed rules can change. 2) Keep language and residence documentation current under today’s pathway. 3) Build literacy on Riksdag, government, rights, history, EU/Nordic context, and public services in Swedish. 4) Use this check — 60 questions drawn from a 203-question bank (free 25-question version) — to find weak domains. 5) When an official sample bank appears, switch drills to that format. Repair weak topics with the live 170-card Sweden Medborgarskapsprov Anki deck.",
     topicBlurbs: [
       {
         id: "state-democracy",
@@ -346,15 +346,15 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "norway-statsborgerproven-readiness-check": {
     practiceTestName: "Norway Statsborgerprøven Readiness Check",
     whatIsExam:
-      "Norway’s Statsborgerprøven is the live citizenship knowledge test administered under HK-dir frameworks for many applicants who need documented knowledge of Norwegian society. Officially it is typically 36 questions in 60 minutes, of which 32 are scored, with a 75% pass mark on the scored set (confirm current HK-dir / Kompetanse Norge figures). Themes include state and democracy, history/geography/EEA context, rights and society, and public services. Norwegian language requirements are a separate pathway. This UniPrep2Go page is an independent diagnostic (60 questions, 45 minutes, 70% pass) on overlapping themes — longer and differently timed than the official paper, not UDI or HK-dir material, and not a substitute for the 36-question / 75% sitting.",
+      "Norway’s Statsborgerprøven is the live citizenship knowledge test administered under HK-dir frameworks for many applicants who need documented knowledge of Norwegian society. Officially it is typically 36 questions in 60 minutes, of which 32 are scored, with a 75% pass mark on the scored set (confirm current HK-dir / Kompetanse Norge figures). Themes include state and democracy, history/geography/EEA context, rights and society, and public services. Norwegian language requirements are a separate pathway. This UniPrep2Go page is an independent diagnostic: each sitting draws 60 questions in 45 minutes from a 179-question bank, with a 70% target. It is longer and differently timed than the official paper, not UDI or HK-dir material, and not a substitute for the 36-question / 75% sitting.",
     administeredBy:
       "HK-dir / Kompetanse Norge exam frameworks for the knowledge test; naturalisation decisions via UDI. Confirm booking, fees, and exemptions on official udi.no and HK-dir pages.",
     officialFormat:
-      "Official Statsborgerprøven: 36 questions (32 scored), 60 minutes, 75% on scored items (HK-dir). UniPrep2Go readiness check on this page: 60 timed questions, 45 minutes, 70% diagnostic pass — use for topic scoring, then drill official sample papers for format match.",
+      "Official Statsborgerprøven: 36 questions (32 scored), 60 minutes, 75% on scored items (HK-dir). UniPrep2Go readiness check on this page: 60 timed questions drawn from a 179-question bank, 45 minutes, 70% diagnostic target — use for topic scoring, then drill official sample papers for format match.",
     whoFor:
       "Applicants who must sit Statsborgerprøven; residents who confuse Norwegian language tests with the citizenship knowledge exam; and anyone wanting a longer timed diagnostic before booking. Not legal advice and not the official HK-dir exam.",
     howToPrepare:
-      "1) Confirm you need Statsborgerprøven for your UDI pathway. 2) Study official sample items and the 32-scored / 75% rule. 3) Drill Storting, government, rights, history, EEA/Schengen context, and public services. 4) Take this 60-question readiness check (free 25-question version), then repair weak domains. 5) Sit a 36-question / 60-minute timed set before exam day. Repair weak topics with the live Norway Statsborgerprøven Anki deck.",
+      "1) Confirm you need Statsborgerprøven for your UDI pathway. 2) Study official sample items and the 32-scored / 75% rule. 3) Drill Storting, government, rights, history, EEA/Schengen context, and public services. 4) Take this readiness check: 60 questions (free 25-question start) drawn from a 179-question bank, then repair weak domains. 5) Sit a 36-question / 60-minute timed set before exam day. Repair weak topics with the live 170-card Norway Statsborgerprøven Anki deck.",
     topicBlurbs: [
       {
         id: "state-democracy",
@@ -395,7 +395,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "Is this UniPrep2Go test the official Norwegian citizenship exam?",
         answer:
-          "No. This is an independent 60-question readiness diagnostic (45 minutes, 70% pass). The official exam is shorter, differently timed, and scored under HK-dir rules — not this page.",
+          "No. This is an independent diagnostic: 60 questions in 45 minutes drawn from a 179-question bank, with a 70% target. The official exam is 36 questions, differently timed, and scored under HK-dir rules — not this page.",
       },
       {
         question: "Is Statsborgerprøven the same as the Norwegian language test?",
@@ -410,12 +410,12 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "Is there a free Norwegian citizenship practice test?",
         answer:
-          "Yes — take the free UniPrep2Go Statsborgerprøven readiness check on this page, then practice official samples for 36Q / 60min / 75% fidelity.",
+          "Yes. The free start is 25 questions. The full check draws 60 questions in 45 minutes from a 179-question bank. Then practice official samples for the 36-question / 60-minute / 75% format.",
       },
       {
         question: "How should I use a 60-question mock if the official test is 36 questions?",
         answer:
-          "Use the longer mock to surface weak topics under time pressure, then switch to official-length timed sets so exam-day pacing matches HK-dir rules.",
+          "Use the 60-question sitting, drawn from the 179-question bank, to surface weak topics under time pressure, then switch to a 36-question / 60-minute set so exam-day pacing matches HK-dir rules.",
       },
     ],
     keywords: [
@@ -434,7 +434,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     administeredBy:
       "Luxembourg government frameworks published on Guichet.lu (nationality / Vivre ensemble). Confirm whether your path is the exam sitting, the course, or an exemption before you book.",
     officialFormat:
-      "Official Vivre ensemble exam: 40 MCQs in 1 hour (10 rights / 20 institutions / 10 history & EU); pass mark not published in the regulation (prep sites cite 28/40) — OR the 24-hour course (6/12/6 hours). CAI / citizens’ pact holders skip the history module of the course only, not the exam. UniPrep2Go simulation on this page: the same 40 questions / 60 minutes / 10-20-10 split from a 168-question bank, 70% (28/40) target, score per module.",
+      "Official Vivre ensemble exam: 40 MCQs in 1 hour (10 rights / 20 institutions / 10 history & EU); pass mark not published in the regulation (prep sites cite 28/40) — OR the 24-hour course (6/12/6 hours). CAI / citizens’ pact holders skip the history module of the course only, not the exam. UniPrep2Go simulation on this page: the same 40 questions / 60 minutes / 10-20-10 split from a 220-question bank, 70% (28/40) target, score per module.",
     whoFor:
       "Nationality applicants choosing between the Vivre ensemble exam and the course; residents who confuse language certificates with the living-together requirement; and anyone wanting a timed civics diagnostic. Not legal advice and not the official Luxembourg exam.",
     howToPrepare:
@@ -488,7 +488,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "Is there a free Luxembourg citizenship practice test?",
         answer:
-          "Yes — this page is a free simulation in the official format: 40 French questions in 60 minutes (10 rights, 20 institutions, 10 history & EU), drawn from a 168-question bank, with a score per module and an explanation for every wrong option.",
+          "Yes — this page is a free simulation in the official format: 40 French questions in 60 minutes (10 rights, 20 institutions, 10 history & EU), drawn from a 220-question bank, with a score per module and an explanation for every wrong option.",
       },
       {
         question: "Who administers the Luxembourg Vivre ensemble exam?",
@@ -508,15 +508,15 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "finland-kansalaisuuskoe-readiness-check": {
     practiceTestName: "Finland Kansalaisuuskoe Readiness Check (2027)",
     whatIsExam:
-      "Finland’s kansalaisuuskoe is a new citizenship knowledge test required for applications submitted from 1 March 2027 under the amended Citizenship Act (effective 1 January 2027). Maahanmuuttovirasto (Migri) will organise a digital multiple-choice test, taken on site in Finnish or Swedish, for applicants aged 18–64; Helsingin yliopisto writes the learning material and questions, with the material due on migri.fi around the turn of 2026–2027 and first sittings expected around March 2027. The amended Act (SäädK 552/2026) requires most (valtaosa) answers correct; government communications cited roughly 20–40 questions and about 70% — treat those figures as provisional until Migri publishes binding rules. Topics include legislation, fundamental and human rights, equality, Finnish history, and culture. Exemptions: a Finnish/Swedish matriculation exam, a higher-education degree completed in Finland in Finnish or Swedish, or very weighty reasons. There is no official public question bank yet. This UniPrep2Go page is an independent Finnish-language diagnostic (60 questions per attempt from a 120-question bank, 45 minutes, 70% pass) on overlapping themes — not Migri material and not a substitute for the official test.",
+      "Finland’s kansalaisuuskoe is a new citizenship knowledge test required for applications submitted from 1 March 2027 under the amended Citizenship Act (effective 1 January 2027). Maahanmuuttovirasto (Migri) will organise a digital multiple-choice test, taken on site in Finnish or Swedish, for applicants aged 18–64; Helsingin yliopisto writes the learning material and questions, with the material due on migri.fi around the turn of 2026–2027 and first sittings expected around March 2027. The amended Act (SäädK 552/2026) requires most (valtaosa) answers correct; government communications cited roughly 20–40 questions and about 70% — treat those figures as provisional until Migri publishes binding rules. Topics include legislation, fundamental and human rights, equality, Finnish history, and culture. Exemptions: a Finnish/Swedish matriculation exam, a higher-education degree completed in Finland in Finnish or Swedish, or very weighty reasons. There is no official public question bank yet. This UniPrep2Go page is an independent Finnish-language diagnostic (60 questions per attempt from a 220-question bank, 45 minutes, 70% pass) on overlapping themes — not Migri material and not a substitute for the official test.",
     administeredBy:
       "Maahanmuuttovirasto (Migri) for the citizenship test; learning materials prepared by the University of Helsinki and published on migri.fi. Confirm application timing, exemptions, and booking on migri.fi before you assume exam-day rules.",
     officialFormat:
-      "NEW from 1 Mar 2027 applications: digital on-site kansalaisuuskoe in Finnish or Swedish; the Act requires most answers correct, and government proposals cited ~20–40 MCQs and ~70% — confirm final format on migri.fi when materials ship. UniPrep2Go readiness check on this page: 60 timed questions (15 per theme, drawn from 120), 45 minutes, 70% diagnostic pass — longer than the proposed official test, for topic scoring only.",
+      "NEW from 1 Mar 2027 applications: digital on-site kansalaisuuskoe in Finnish or Swedish; the Act requires most answers correct, and government proposals cited ~20–40 MCQs and ~70% — confirm final format on migri.fi when materials ship. UniPrep2Go readiness check on this page: 60 timed questions (15 per theme, drawn from 220), 45 minutes, 70% diagnostic pass — longer than the proposed official test, for topic scoring only.",
     whoFor:
       "Applicants filing Finnish citizenship from March 2027 onward who cannot rely on a Finnish/Swedish matriculation or degree exemption; residents who want Finnish-language civic literacy while waiting for Migri’s official bank; and learners comparing Nordic citizenship tests. Not legal advice and not the official Migri exam.",
     howToPrepare:
-      "1) Check whether your application date falls under the 1 March 2027 rule and whether a degree/matriculation exemption applies. 2) Watch migri.fi for the University of Helsinki learning package — study that first when it publishes. 3) Build literacy on Eduskunta, government, rights, equality, history, EU membership (1995), and everyday services (Kela, police, municipal employment services). 4) Take this 60-question Finnish readiness check (free 25-question version) and repair weak domains. 5) Drill misses in the linked 120-card Finnish Anki deck (same bank). 6) When official samples appear, prioritise Migri’s published items.",
+      "1) Check whether your application date falls under the 1 March 2027 rule and whether a degree/matriculation exemption applies. 2) Watch migri.fi for the University of Helsinki learning package — study that first when it publishes. 3) Build literacy on Eduskunta, government, rights, equality, history, EU membership (1995), and everyday services (Kela, police, municipal employment services). 4) Take this 60-question Finnish readiness check (free 25-question version) and repair weak domains. 5) Drill misses in the linked 120-card Finnish Anki deck. 6) When official samples appear, prioritise Migri’s published items.",
     topicBlurbs: [
       {
         id: "state-democracy",
@@ -577,7 +577,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "Myykö UniPrep2Go Suomen kansalaisuuskoe-Anki-pakkaa?",
         answer:
-          "Kyllä — 120 kortin suomenkielinen Anki-pakka samaan pankkiin kuin tämä mock. Ota ensin ilmainen valmiustesti, sitten Anki heikoille teemoille. Itsenäinen harjoitusmateriaali — ei Migri-materiaalia.",
+          "Kyllä — 120 kortin suomenkielinen Anki-pakka. Harjoitustesti arpoo 60 kysymystä 220:n pankista. Ota ensin ilmainen valmiustesti, sitten Anki heikoille teemoille. Itsenäinen harjoitusmateriaali — ei Migri-materiaalia.",
       },
     ],
     keywords: [
@@ -681,15 +681,15 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "belgium-wallonie-citoyennete-readiness-check": {
     practiceTestName: "Belgium Wallonie Citoyenneté Readiness Check",
     whatIsExam:
-      "Wallonia does not currently run a single Walloon QCM “citizenship exam” equivalent to CCSE or Life in the UK. For many newcomers the live hurdles are French language (often around A2 in integration frameworks) plus parcours d’intégration / citoyenneté course and municipal steps — not one regional multiple-choice passport paper. Belgium has also discussed a future federal citizenship knowledge test; until enacted, treat federal Q-counts as proposed only. This UniPrep2Go readiness check is an independent French-language diagnostic (60 questions drawn from a 120-question bank, 45 minutes, 70% pass) on Wallonie citoyenneté-style themes — institutions/integration, history/geography/EU, rights/nationality, and society/daily life — for civic literacy and future-proofing, not an official Walloon government exam booklet.",
+      "Wallonia does not currently run a single Walloon QCM “citizenship exam” equivalent to CCSE or Life in the UK. For many newcomers the live hurdles are French language (often around A2 in integration frameworks) plus parcours d’intégration / citoyenneté course and municipal steps — not one regional multiple-choice passport paper. Belgium has also discussed a future federal citizenship knowledge test; until enacted, treat federal Q-counts as proposed only. This UniPrep2Go readiness check is an independent French-language diagnostic (60 questions drawn from a 166-question bank, 45 minutes, 70% pass) on Wallonie citoyenneté-style themes — institutions/integration, history/geography/EU, rights/nationality, and society/daily life — for civic literacy and future-proofing, not an official Walloon government exam booklet.",
     administeredBy:
       "Wallonia: parcours d’intégration / citoyenneté partners and municipal services. Naturalisation: federal / municipal pathways. Proposed federal test: not a stable bookable national MCQ yet — verify on official Walloon and Belgian pages.",
     officialFormat:
-      "No Walloon citizenship QCM. Live parcours, pages read 22 Nov 2026: free; citizenship training at least 60 hours; French at least 400 hours unless a placement test shows A2, which dispenses that course. A score below A2 is not a sanction. wallonie.be (updated 23 July 2026) says 18 months from the residence-permit order, extendable. The CRI site also shows 3 months to make contact and 36 months on its diagram. Confirm the deadline with the CRI. UniPrep2Go mock: 60 questions drawn from a 120-question bank, 45 minutes, 70%.",
+      "No Walloon citizenship QCM. Live parcours, pages read 22 Nov 2026: free; citizenship training at least 60 hours; French at least 400 hours unless a placement test shows A2, which dispenses that course. A score below A2 is not a sanction. wallonie.be (updated 23 July 2026) says 18 months from the residence-permit order, extendable. The CRI site also shows 3 months to make contact and 36 months on its diagram. Confirm the deadline with the CRI. UniPrep2Go mock: 60 questions drawn from a 166-question bank, 45 minutes, 70%.",
     whoFor:
       "Newcomers in Wallonia preparing integration / citoyenneté and French A2-style requirements; applicants who wrongly expect a regional MCQ; and learners future-proofing against a proposed federal test. Not legal advice and not official Walloon material.",
     howToPrepare:
-      "1) Confirm your parcours contract with the CRI, including the 60-hour citizenship course and whether A2 already dispenses the French hours. 2) Use this 60-question check, drawn from 120 (free 25-question version), to find weak themes. 3) Drill those themes with the live 165-card Belgium Wallonie Citoyenneté Anki deck. 4) If a federal test is enacted, switch to that official bank.",
+      "1) Confirm your parcours contract with the CRI, including the 60-hour citizenship course and whether A2 already dispenses the French hours. 2) Use this 60-question check, drawn from 166 (free 25-question version), to find weak themes. 3) Drill those themes with the live 165-card Belgium Wallonie Citoyenneté Anki deck. 4) If a federal test is enacted, switch to that official bank.",
     topicBlurbs: [
       {
         id: "institutions-integration",
@@ -765,15 +765,15 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "portugal-nacionalidade-readiness-check": {
     practiceTestName: "Portugal Nacionalidade Readiness Check (Pending Civic Test)",
     whatIsExam:
-      "Portugal’s nationality pathway has introduced / is introducing a NEW civic knowledge requirement whose exam-day format remains PENDING and unpublished as a stable public specification (question count, timer, pass mark, fee, and official bank). Legal discussion centres on five civic themes — state and rights, nationality and civic participation, history/geography/EU, and society/public services among the mapped domains — but until Justiça / IRN (or the designated body) publishes a binding paper, treat every Q-count you see online as speculative. CIPLE A2 language evidence remains a separate, live hurdle for many applicants. This UniPrep2Go readiness check is an independent Portuguese-language speculative diagnostic (60 questions, 45 minutes, 70% pass) on those five-theme civic areas — useful for literacy and future-proofing, not IRN/AIMA exam material.",
+      "Portugal’s nationality pathway has introduced / is introducing a NEW civic knowledge requirement whose exam-day format remains PENDING and unpublished as a stable public specification (question count, timer, pass mark, fee, and official bank). Legal discussion centres on five civic themes — state and rights, nationality and civic participation, history/geography/EU, and society/public services among the mapped domains — but until Justiça / IRN (or the designated body) publishes a binding paper, treat every Q-count you see online as speculative. CIPLE A2 language evidence remains a separate, live hurdle for many applicants. This UniPrep2Go readiness check is an independent Portuguese-language diagnostic: 60 questions drawn from a 220-question bank, 45 minutes, 70% pass, on those civic areas — useful for literacy and future-proofing, not IRN/AIMA exam material.",
     administeredBy:
       "Nationality procedures via Justiça / IRN frameworks; language via CAPLE / CIPLE centres. Pending civic test administrator and booking rules: confirm on justica.gov.pt and official notices before you assume a bookable MCQ exists.",
     officialFormat:
-      "NEW / PENDING: official Portuguese nationality civic test format unpublished — no stable public Q-count, timer, or cut score yet. Five legal civic themes guide study. UniPrep2Go mock: speculative 60 questions / 45 minutes / 70% diagnostic only — not official IRN material.",
+      "NEW / PENDING: official Portuguese nationality civic test format unpublished — no stable public Q-count, timer, or cut score yet. Five legal civic themes guide study. UniPrep2Go mock: 60 questions / 45 minutes / 70%, drawn from a 220-question bank — not official IRN material.",
     whoFor:
       "Nationality applicants watching Portugal’s new civic knowledge requirement; CIPLE A2 candidates who want parallel civics literacy; and learners comparing Portugal with Spain’s CCSE. Not legal advice and not an official exam sitting.",
     howToPrepare:
-      "1) Verify whether the civic test is required for your application date and which exemptions apply. 2) Keep CIPLE A2 (or qualifying Portuguese schooling) on track — language is still a live bottleneck for many. 3) Study the five civic themes: state/rights, nationality/participation, history/geography/EU, society/services. 4) Use this speculative 60-question check (free 25-question version) to find weak domains. 5) Switch to the official bank the day Justiça publishes it. Repair weak topics with the live Portugal Nacionalidade Anki deck.",
+      "1) Verify whether the civic test is required for your application date and which exemptions apply. 2) Keep CIPLE A2 (or qualifying Portuguese schooling) on track — language is still a live bottleneck for many. 3) Study the five civic themes: state/rights, nationality/participation, history/geography/EU, society/services. 4) Use this 60-question check (free 25-question version), drawn from a 220-question bank, to find weak domains. 5) Switch to the official bank the day Justiça publishes it. Repair weak topics with the live 220-card Portugal Nacionalidade Anki deck.",
     topicBlurbs: [
       {
         id: "state-rights",
@@ -834,7 +834,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "Is there a free Portugal nacionalidade practice test?",
         answer:
-          "Yes — this UniPrep2Go readiness check is a free speculative timed diagnostic on the mapped civic themes.",
+          "Yes. The free start is 25 questions. The full check is 60 timed questions in 45 minutes, drawn from a 220-question bank, with a 70% readiness target.",
       },
     ],
     keywords: [
@@ -849,11 +849,11 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "ccse-espana-readiness-check": {
     practiceTestName: "CCSE (España) Readiness Check",
     whatIsExam:
-      "Spain’s CCSE (conocimientos constitucionales y socioculturales de España) is the live Instituto Cervantes civics exam required for most nacionalidad española applications by residence. The Cervantes exam page describes 25 questions in 5 tasks, 45 minutes, and a pass at 15 of 25. Tasks are 3-option items or true/false. Wrong and blank answers are not subtracted. About 60% of the items are government, legislation, and civic participation, and about 40% are culture, history, and society. DELE A2 is a separate language exam. This UniPrep2Go page is an independent longer diagnostic (60 questions, 45 minutes, 60% pass) — not Cervantes material and not a substitute for the official 25-question paper. Pair weak topics with the 343-card CCSE España Anki deck.",
+      "Spain’s CCSE (conocimientos constitucionales y socioculturales de España) is the live Instituto Cervantes civics exam required for most nacionalidad española applications by residence. The Cervantes exam page describes 25 questions in 5 tasks, 45 minutes, and a pass at 15 of 25. Tasks are 3-option items or true/false. Wrong and blank answers are not subtracted. About 60% of the items are government, legislation, and civic participation, and about 40% are culture, history, and society. DELE A2 is a separate language exam. This UniPrep2Go page draws 60 questions from a 299-question bank, 45 minutes, 60% pass — not Cervantes material and not a substitute for the official 25-question paper or the free manual. Pair weak topics with the 343-card CCSE España Anki deck.",
     administeredBy:
       "Instituto Cervantes exam centres worldwide for CCSE; nationality decisions via Spanish Ministry of Justice / civil registry pathways. Language: DELE or recognised equivalents separately.",
     officialFormat:
-      "Official CCSE, from the Cervantes exam page read 2026-11-23: 25 questions in 5 tasks, 45 minutes, 15 of 25. Items are 3-option or true/false, and wrong or blank answers are not subtracted. About 60% cover government, legislation, and civic participation; about 40% cover culture, history, and society. DELE A2 is separate. This UniPrep2Go check is 60 questions in 45 minutes with the same 60% mark.",
+      "Official CCSE, from the Cervantes exam page read 2026-11-23: 25 questions in 5 tasks, 45 minutes, 15 of 25. Items are 3-option or true/false, and wrong or blank answers are not subtracted. About 60% cover government, legislation, and civic participation; about 40% cover culture, history, and society. DELE A2 is separate. This UniPrep2Go check draws 60 questions from a 299-question bank in 45 minutes with the same 60% mark.",
     whoFor:
       "Residence-route nationality applicants who need CCSE plus DESE/DELE language evidence; learners who confuse CCSE with DELE A2; and anyone wanting a longer timed diagnostic before booking Cervantes. Not legal advice and not the official CCSE.",
     howToPrepare:
@@ -1269,7 +1269,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "swiss-citizenship-readiness-check": {
     practiceTestName: "Einbürgerung Schweiz Readiness Check (Federal DE)",
     whatIsExam:
-      "Switzerland has NO single federal multiple-choice naturalisation exam for the whole country. Ordinary naturalisation is cantonal and communal: each Kanton/Gemeinde sets interviews, local knowledge checks, or written tests that vary widely. What is relatively stable is the federal Staatskunde theme set (politics and direct democracy, history/culture, geography/social system, naturalisation procedure) that SEM frameworks expect applicants to know — often assessed locally in German, French, or Italian. This UniPrep2Go page is an independent German-language diagnostic (60 questions, 45 minutes, 70% pass) on those federal DE themes only — not SEM material, not a cantonal exam paper, and not a substitute for your Gemeinde’s actual interview or test format.",
+      "Switzerland has NO single federal multiple-choice naturalisation exam for the whole country. Ordinary naturalisation is cantonal and communal: each Kanton/Gemeinde sets interviews, local knowledge checks, or written tests that vary widely. What is relatively stable is the federal Staatskunde theme set (politics and direct democracy, history/culture, geography/social system, naturalisation procedure) that SEM frameworks expect applicants to know — often assessed locally in German, French, or Italian. This UniPrep2Go page draws 60 questions from a 300-question German bank, 45 minutes, 70% pass, on those federal DE themes only — not SEM material, not a cantonal exam paper, and not a substitute for your Gemeinde’s actual interview or test format.",
     administeredBy:
       "Federal framework: SEM (State Secretariat for Migration). Exam-day reality: your canton and commune decide format, language, and pass rules. Always confirm with your Einwohnerkontrolle / naturalisation office.",
     officialFormat:
@@ -1353,7 +1353,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "naturalisation-suisse-readiness-check": {
     practiceTestName: "Naturalisation Suisse Readiness Check (Federal FR)",
     whatIsExam:
-      "La Suisse n’a PAS d’examen fédéral unique en QCM pour la naturalisation ordinaire. La procédure est cantonale et communale : chaque canton/commune organise entretien, test local ou les deux, avec des formats très variables. Ce qui reste stable, ce sont les thèmes fédéraux de connaissances civiques (politique et démocratie directe, histoire/culture, géographie/système social, procédure de naturalisation) attendus dans le cadre SEM — souvent évalués localement en français, allemand ou italien. Cette page UniPrep2Go est un diagnostic indépendant en français (60 questions, 45 minutes, 70 %) sur ces thèmes fédéraux FR uniquement — pas un matériel SEM, pas l’examen de votre commune, et pas un substitut à l’entretien local.",
+      "La Suisse n’a PAS d’examen fédéral unique en QCM pour la naturalisation ordinaire. La procédure est cantonale et communale : chaque canton/commune organise entretien, test local ou les deux, avec des formats très variables. Ce qui reste stable, ce sont les thèmes fédéraux de connaissances civiques (politique et démocratie directe, histoire/culture, géographie/système social, procédure de naturalisation) attendus dans le cadre SEM — souvent évalués localement en français, allemand ou italien. Cette page UniPrep2Go est un diagnostic indépendant en français (60 questions tirées d'une banque de 220, 45 minutes, 70 %) sur ces thèmes fédéraux FR uniquement — pas un matériel SEM, pas l’examen de votre commune, et pas un substitut à l’entretien local.",
     administeredBy:
       "Cadre fédéral : SEM (Secrétariat d’État aux migrations). Réalité du jour J : votre canton et votre commune fixent format, langue et règles. Vérifiez toujours auprès du contrôle des habitants / service de naturalisation.",
     officialFormat:
@@ -1437,7 +1437,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
   "naturalizzazione-svizzera-readiness-check": {
     practiceTestName: "Naturalizzazione Svizzera Readiness Check (Federal IT)",
     whatIsExam:
-      "La Svizzera NON ha un unico esame federale a quiz per la naturalizzazione ordinaria. La procedura è cantonale e comunale: ogni Cantone/Comune organizza colloquio, prova locale o entrambi, con formati molto diversi. Ciò che resta stabile è il blocco federale di Staatskunde (politica e democrazia diretta, storia/cultura, geografia/sistema sociale, procedura di naturalizzazione) atteso nei quadri SEM — spesso valutato localmente in italiano, tedesco o francese. Questa pagina UniPrep2Go è un diagnostico indipendente in italiano (60 domande, 45 minuti, 70%) solo sui temi federali IT — non materiale SEM, non l’esame del vostro Comune, e non un sostituto del colloquio locale.",
+      "La Svizzera NON ha un unico esame federale a quiz per la naturalizzazione ordinaria. La procedura è cantonale e comunale: ogni Cantone/Comune organizza colloquio, prova locale o entrambi, con formati molto diversi. Ciò che resta stabile è il blocco federale di Staatskunde (politica e democrazia diretta, storia/cultura, geografia/sistema sociale, procedura di naturalizzazione) atteso nei quadri SEM — spesso valutato localmente in italiano, tedesco o francese. Questa pagina UniPrep2Go è un diagnostico indipendente in italiano (60 domande tratte da una banca di 220, 45 minuti, 70%) solo sui temi federali IT — non materiale SEM, non l’esame del vostro Comune, e non un sostituto del colloquio locale.",
     administeredBy:
       "Quadro federale: SEM (Segreteria di Stato della migrazione). Realtà del giorno dell’esame: il vostro Cantone e Comune fissano formato, lingua e regole. Verificate sempre presso il controllo abitanti / ufficio naturalizzazioni.",
     officialFormat:
