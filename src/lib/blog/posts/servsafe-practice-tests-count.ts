@@ -23,7 +23,7 @@ export const servsafePracticeTestsCountPost: BlogPostDraft = {
     mockLabel: "Take the free ServSafe Manager mock",
     deckLabel: "Drill weak domains with Anki",
     summary:
-      "Ready for a diagnostic? Take the free ServSafe Manager mock, timed and scored by topic (UniPrep Mock Pass $19, unlimited mocks). Then drill weak spots with the ServSafe Manager Anki deck before you pay for the real exam.",
+      "Ready for a diagnostic? Take the free ServSafe Manager mock, timed and scored by topic. Then drill weak spots with the ServSafe Manager Anki deck before you pay for the real exam.",
   },
   sections: [
     {

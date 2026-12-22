@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     finalize({
       title,
       description:
-        "Browse UniPrep2Go Anki decks and study guides for FINRA, CFA, FRM, EPA 608, LEED, ServSafe, PTCB, and more — each paired with a free timed practice test where available.",
+        "Anki decks and study guides for FINRA, CFA, FRM, EPA 608, LEED, ServSafe and PTCB exams, most with a free timed practice test.",
       alternates: { canonical: "/decks" },
       openGraph: {
         title: "Anki Decks & Exam Prep Catalog | UniPrep2Go",

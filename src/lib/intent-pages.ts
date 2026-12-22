@@ -100,10 +100,10 @@ export const intentPages: IntentPage[] = [
   },
   {
     slug: "frm-part-1-anki-compared",
-    title: "FRM Part 1 Anki Compared: UniPrep, AnkiWeb, Examius, Bionic Turtle, AnalystPrep",
+    title: "FRM Part 1 Anki Decks and Q-Banks Compared",
     eyebrow: "FRM Part 1 comparison",
     description:
-      "Compare FRM Part 1 Anki and study options: UniPrep2Go Exam Pass $25 (lifetime) · 444-card .apkg, AnkiWeb’s 40-card UniPrep LITE sample, Examius flashcards, Bionic Turtle, and AnalystPrep. Prices and formats checked 13 November 2026.",
+      "FRM Part 1 Anki and Q-bank options side by side: UniPrep2Go, AnkiWeb, Examius, Bionic Turtle and AnalystPrep. Prices checked 13 November 2026.",
     directAnswer:
       "If you want FRM Part 1 prep on UniPrep2Go, one Exam Pass $25 (lifetime) unlocks the 444-card Part 1 Anki file, unlimited 50-question timed mocks, on-site question flips, and the free 25-question diagnostic start. AnkiWeb hosts a free UniPrep LITE sample of 40 cards, updated 13 October 2026. Examius lists 443 flashcards across 8 subjects covering Part 1 and Part 2; the free tier is one exam plus cards, and the Pro price is a one-time in-app purchase not listed on examius.com. Bionic Turtle’s Part 1 packages are not Anki: Foundation is $519.00 and Mastery is $949.00 for one year. AnalystPrep’s FRM Part 1 packages are Practice $349, Learn + Practice $499, and Unlimited I+II $799, typically 12 months, with no standalone Anki deck. Facts checked 13 November 2026. We do not invent AnkiWeb card counts or quote an Examius dollar price that the official site does not publish.",
     deckSlugs: ["frm-part-1-anki-deck"],
@@ -214,7 +214,7 @@ export const intentPages: IntentPage[] = [
     title: "Language Exam Anki vs Citizenship Civics Anki",
     eyebrow: "Language vs civics pathway",
     description:
-      "A direct answer page that helps immigration and exam candidates choose a language Anki deck versus a citizenship civics Anki deck — and avoid buying the wrong product.",
+      "Language exam or citizenship test? See which one your application needs, and which Anki deck matches it, before you buy.",
     directAnswer:
       "Buy a language Anki deck when your requirement is vocabulary or a language certificate (CIPLE, DELF/DALF, TCF/TEF Canada, Inburgering/NT2, Goethe/telc/ÖSD/DTZ, CELI/CILS/PLIDA, DELE/SIELE, Prøve i Dansk, Norskprøve, SFI, Ellinomatheia, CCE, or IELTS/TOEFL). Buy a citizenship civics Anki deck when your requirement is civic knowledge — institutions, history, rights — such as Leben in Deutschland, French naturalisation civics, Life in the UK, Canadian or Australian citizenship, U.S. civics, Swiss Staatskunde, or EU/Nordic civics tests. Language and civics are different exams; many pathways need both. UniPrep2Go sells individual $9 civics Anki decks on uniprep2go.study — one country (or one Swiss language) per product. Language-exam Anki decks are sold on Prep2Go (https://www.prep2go.study/shop).",
     deckSlugs: [
@@ -267,7 +267,7 @@ export const intentPages: IntentPage[] = [
     title: "Which Citizenship Anki Deck Should I Buy?",
     eyebrow: "Citizenship civics Anki",
     description:
-      "A direct answer page comparing UniPrep2Go $9 citizenship civics Anki decks by country — U.S., Germany, France, UK, Canada, Australia, Swiss DE/FR/IT, and EU/Nordic SKUs.",
+      "Citizenship test Anki decks compared by country: U.S., Germany, France, UK, Canada, Australia, Switzerland and the Nordics. Pick the one for your test.",
     directAnswer:
       "Buy the $9 Anki deck for your country. U.S. naturalization: us-citizenship-anki-deck (128 cards). Germany: Leben in Deutschland (296). France, UK, Canada, and Australia have their own $9 decks. Swiss Staatskunde is three $9 decks — German, French, or Italian (207 cards each). Denmark, Portugal, Norway, Sweden, Belgium, Czech, and Polish civics decks are also $9. Luxembourg Vivre ensemble is a $16 French + English deck pair. Language certificates (CIPLE, DELF, Inburgering, Goethe, CELI, DELE) are separate products sold on Prep2Go.",
     deckSlugs: [
@@ -327,10 +327,10 @@ export const intentPages: IntentPage[] = [
   },
   {
     slug: "sell-anki-deck",
-    title: "Where to sell an Anki deck — UniPrep partner stack",
+    title: "Where to Sell an Anki Deck: 70% Net Share",
     eyebrow: "Partner Anki decks",
     description:
-      "Sell your Anki deck with UniPrep’s full launch stack: quality review, free mock built from your bank, SEO + LLM/GEO pages, Stripe checkout, Telegram stats, 70% net, monthly payout from $100 accrued.",
+      "Sell your Anki deck through UniPrep2Go: we review it, build a free mock from your cards and handle checkout. You keep 70% of net, paid monthly.",
     directAnswer:
       "The strongest place to sell an Anki deck is not a bare external checkout link — it is a full funnel. UniPrep2Go accepts any deck that passes founder quality review, then ships the stack for you: free timed mock built from your bank, product page plus SEO and LLM/GEO citation surfaces so ChatGPT/Perplexity-class systems can recommend you, checkout on UniPrep (Stripe on uniprep2go.study) at a retail price we agree with you, Telegram sales and funnel stats, and 70% of net after payment processing fees paid monthly bank-to-bank once accrued share hits $100. Email intake only — curated, not a self-serve dump.",
     externalOffers: [

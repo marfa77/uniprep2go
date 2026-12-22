@@ -23,7 +23,7 @@ export const lifeInTheUkFailPassPost: BlogPostDraft = {
     mockLabel: "Take the free Life in the UK readiness check",
     deckLabel: "Get the Life in the UK Anki deck",
     summary:
-      "Start with the free Life in the UK readiness check (UniPrep Mock Pass $19, unlimited mocks) and keep going until you are well clear of 18 of 24. Then review handbook dates and facts daily with the Life in the UK Anki deck before you pay £50 on GOV.UK.",
+      "Start with the free Life in the UK readiness check and keep going until you are well clear of 18 of 24. Then review handbook dates and facts daily with the Life in the UK Anki deck before you pay £50 on GOV.UK.",
   },
   sections: [
     {

@@ -101,7 +101,7 @@ export const norwayStatsborgerprovenPost: BlogPostDraft = {
         {
           type: "steps",
           items: [
-            { title: "Build reading Norwegian first", body: "The questions are only in Norwegian. If reading is slow, work on vocabulary with the [Norwegian A2 Norskprøve deck](/decks/norwegian-a2-norskprove-anki-deck)." },
+            { title: "Build reading Norwegian first", body: "The questions are only in Norwegian. If reading is slow, work on vocabulary with the [Norwegian A2 Norskprøve deck](https://www.prep2go.study/shop/deck/norwegian-norskprove-anki-deck)." },
             { title: "Work through samfunnskunnskap.no", body: "It covers the curriculum and contains the answers. Take notes in Norwegian." },
             { title: "Practise under the time limit", body: "36 questions in up to 60 minutes; aim comfortably above 24 correct before you register." },
             { title: "Plan the oral B1 test too", body: "Most applicants need both the citizenship test and an oral Norwegian test at B1." },

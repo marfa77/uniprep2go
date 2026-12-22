@@ -444,7 +444,7 @@ export default async function MockExamPage({
   const missCohort = await getPublicMissCohort(config.slug);
   const showHeroAccessCta =
     Boolean(accessState) && config.status !== "coming_soon" && runnable && isMockPaywallEnabled();
-  const practice = showHeroAccessCta && config.status === "live" && !citizenshipGuide &&
+  const practice = showHeroAccessCta && config.status === "live" &&
     !civicPageLocale && mockRunnerUiLocale(slug) === "en"
     ? {
         title: config.shortTitle.replace(/ (Readiness|Full Mock|Mock|Quick Diagnostic)$/, "")
@@ -533,32 +533,35 @@ export default async function MockExamPage({
         tabIndex={-1}
         className={practice
           ? "mx-auto w-full max-w-2xl px-5 pb-10"
-          : "mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12"}
+          : "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-10 lg:px-12"}
       >
         {practice ? startPanel : null}
-        <MockExamBreadcrumb
-          chromeLocale={civicPageLocale}
-          config={clientConfig}
-          enrichment={civicEnrichment ?? undefined}
-          verticalLabelOverride={
-            isFrExamenCiviqueMockSlug(config.slug)
-              ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
-              : undefined
-          }
-        />
+        {/* On phones the EU cookie banner covers the bottom of the first screen, so the breadcrumb and
+            eyebrow give way there to keep the free start button visible above it. */}
+        <div className={practice ? undefined : "max-sm:hidden"}>
+          <MockExamBreadcrumb
+            chromeLocale={civicPageLocale}
+            config={clientConfig}
+            enrichment={civicEnrichment ?? undefined}
+            verticalLabelOverride={
+              isFrExamenCiviqueMockSlug(config.slug)
+                ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
+                : undefined
+            }
+          />
+        </div>
 
-        <p className="mt-5 text-sm tracking-normal text-[#1f3a5f] sm:text-base">
+        <p className={`${practice ? "" : "max-sm:hidden "}mt-5 text-sm tracking-normal text-[#1f3a5f] sm:text-base`}>
           {displayEyebrow}
         </p>
         {!practice ? (
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+          <h1 className="text-3xl font-semibold sm:mt-4 tracking-tight text-balance sm:text-5xl">
             {displayHeadline}
           </h1>
         ) : null}
         {isFrExamenCiviqueMockSlug(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
             <p className="text-base font-medium leading-7 text-[#18140f]">{FR_EXAMEN_CIVIQUE_HERO_LINE}</p>
-            <p className="text-sm leading-6 text-[#4f493e]">{FR_EXAMEN_CIVIQUE_AUDIENCE_LINE}</p>
           </div>
         ) : null}
         {genericCivicLocale && civicHeroLine(config.slug) ? (
@@ -580,6 +583,7 @@ export default async function MockExamPage({
         ) : null}
         {isFrExamenCiviqueMockSlug(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
+            <p className="text-sm leading-6 text-[#4f493e]">{FR_EXAMEN_CIVIQUE_AUDIENCE_LINE}</p>
             <p className="text-sm leading-6 text-[#4f493e]">{frHeroPassLine}</p>
             <ExamPassWhatsInside
               cardCount={frDeckCardCount}

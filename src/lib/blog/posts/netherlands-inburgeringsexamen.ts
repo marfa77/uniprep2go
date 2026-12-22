@@ -104,7 +104,7 @@ export const netherlandsInburgeringsexamenPost: BlogPostDraft = {
           items: [
             { title: "Check Mijn Inburgering", body: "See your route, which exams you need and your deadline." },
             { title: "Use DUO's practice exams", body: "inburgeren.nl offers practice material for each exam." },
-            { title: "Build vocabulary every day", body: "The [Dutch inburgering Anki deck](/decks/dutch-a2-inburgering-anki-deck) covers everyday words for reading and listening." },
+            { title: "Build vocabulary every day", body: "The [Dutch inburgering Anki deck](https://www.prep2go.study/shop/deck/inburgering-a2-anki-deck) covers everyday words for reading and listening." },
             { title: "Book one exam at a time", body: "Each exam is separate, so you can pass them one by one." },
           ],
         },
