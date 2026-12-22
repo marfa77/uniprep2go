@@ -252,7 +252,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         format: "25 free, no signup; full timed mock 90 questions / 110 minutes with domain scores",
         access: "Free start; Exam Pass for retakes",
         notes:
-          "Independent diagnostic on the January 2026 outline, drawn from a 180-item bank. Readiness target is 70%. Official pass is scaled 1,400.",
+          "Independent diagnostic on the January 2026 outline, drawn from a 321-item bank. Readiness target is 70%. Official pass is scaled 1,400.",
       },
       {
         name: "PTCB — PTCE Practice Bank",
@@ -294,7 +294,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         format: "25 free, no signup; full timed mock 60 questions / 90 minutes with job-function scores",
         access: "Free start; Exam Pass for retakes",
         notes:
-          "Independent diagnostic drawn from a 120-item bank. Shorter than the 130-question sitting. Readiness target is 72.",
+          "Independent diagnostic drawn from a 250-item bank. Shorter than the 130-question sitting. Readiness target is 72.",
       },
       {
         name: "Achievable — free Series 7 practice exam",
@@ -353,7 +353,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         format: "25 free, no signup; full timed mock 90 questions / 120 minutes with topic scores",
         access: "Free start; Exam Pass for retakes",
         notes:
-          "Independent diagnostic drawn from a 180-item bank. Official pass on the current ServSafe FAQ is 70% (56 of 80 scored); this mock uses a 75% UniPrep2Go readiness target. The older Examinee Handbook PDF still prints 75%.",
+          "Independent diagnostic drawn from a 315-item bank. Official pass on the current ServSafe FAQ is 70% (56 of 80 scored); this mock uses a 75% UniPrep2Go readiness target. The older Examinee Handbook PDF still prints 75%.",
       },
       {
         name: "Effortless Math — free ServSafe Manager practice",
@@ -455,7 +455,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
     heading: "Free kansalaisuuskoe practice options compared",
     checkedDate: "2026-11-07",
     lead:
-      "Finland’s official University of Helsinki learning package is still rolling out on migri.fi — third-party Finnish drills already compete on length and per-theme feedback. UniPrep2Go pairs a longer timed diagnostic (25 questions free with no signup, then 60 questions in 45 minutes from a 120-question bank with theme scores) with a matching 120-card Finnish Anki deck ($9 civic SKU when Stripe checkout is live) — honest vs the Act’s valtaosa pass rule and provisional ~20–40 official MCQs.",
+      "Finland’s official University of Helsinki learning package is still rolling out on migri.fi — third-party Finnish drills already compete on length and per-theme feedback. UniPrep2Go pairs a longer timed diagnostic (25 questions free with no signup, then 60 questions in 45 minutes from a 220-question bank with theme scores) with a 120-card Finnish Anki deck (in the $25 Exam Pass) — honest vs the Act’s valtaosa pass rule and provisional ~20–40 official MCQs.",
     rows: [
       {
         name: "UniPrep2Go kansalaisuuskoe readiness check",
@@ -463,7 +463,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         format: "25 free, no signup; full timed mock 60 questions / 45 minutes with four theme scores",
         access: "Free start; Exam Pass for retakes",
         notes:
-          "Finnish stems; 120 unique questions (30 per theme); same bank as the 120-card Anki deck. Independent — not Migri material.",
+          "Finnish stems; 220 unique questions; the linked Anki deck stays 120 cards. Independent — not Migri material.",
       },
       {
         name: "Maahanmuuttovirasto — citizenship test overview",
@@ -556,7 +556,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
         format: "25 free, no signup; full timed mock 60 questions / 75 minutes in NASAA’s scored area mix",
         access: "Free start; Exam Pass for retakes",
         notes:
-          "Independent diagnostic drawn from a 120-item bank. Readiness target is 72%, matching 43 of 60. The 5 pretest items are not in this session.",
+          "Independent diagnostic drawn from a 250-item bank. Readiness target is 72%, matching 43 of 60. The 5 pretest items are not in this session.",
       },
       {
         name: "Achievable — free Series 63 practice exam",

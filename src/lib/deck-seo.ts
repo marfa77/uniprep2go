@@ -247,7 +247,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "swiss residency german vocabulary",
     ],
     intro:
-      "Learners preparing Goethe A2, telc A2, ÖSD A2, DTZ, or high-frequency German for residence / Einbürgerung language and fide / Swiss residency share one A2–B1 vocabulary bank — then practice each exam's format separately. For Leben in Deutschland civics, buy the $9 Leben in Deutschland Anki deck; for Swiss civics, buy the $9 Einbürgerung Schweiz Anki deck.",
+      "Learners preparing Goethe A2, telc A2, ÖSD A2, DTZ, or high-frequency German for residence / Einbürgerung language and fide / Swiss residency share one A2–B1 vocabulary bank — then practice each exam's format separately. For Leben in Deutschland civics, get the Leben in Deutschland Anki deck; for Swiss civics, get the Einbürgerung Schweiz Anki deck.",
   },
   "celi-b1-italian-anki-deck": {
     title: "CELI CILS PLIDA Italian Anki Deck | 2171 Cards",
@@ -715,10 +715,10 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
   },
   "czech-citizenship-anki-deck": {
     title: "Czech Citizenship Anki Deck | Zkouška z Reálií",
-    headline: "Czech Reálie Prep — 169 Cards · $9",
+    headline: "Czech Reálie Prep — 169 Cards · $25 Exam Pass",
     studyLabel: "Czech zkouška z reálií prep",
     description:
-      "Czech citizenship reálie Anki: 169 cards for $9. Official exam is 30Q/30min/60% (NPI pool); free UniPrep2Go check is a longer diagnostic. Not MV ČR material. Permanent residence usually needs language, not this deck.",
+      "Czech citizenship reálie Anki: 169 cards in the $25 Exam Pass. Official exam is 30Q/30min/60% (NPI pool). The free check draws 60 questions from a 300-question bank. Not MV ČR material. Permanent residence usually needs language, not this deck.",
     keywords: [
       "czech citizenship anki",
       "občanství anki",
@@ -727,14 +727,14 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "czech naturalisation deck",
     ],
     intro:
-      "Live reálie Anki deck ($9). Drill the 60-question diagnostic (free 25-question version) + official NPI model test, then repair weak topics with spaced repetition.",
+      "Reálie Anki deck in the $25 Exam Pass. Each sitting draws 60 questions from a 300-question bank (free 25-question start). Then use the official NPI model test and repair weak topics with spaced repetition.",
   },
   "polish-citizenship-anki-deck": {
     title: "Polish Citizenship Anki Deck | Proposed Wiedza o Polsce",
-    headline: "Polish Citizenship Civics — 170 Cards · $9",
+    headline: "Polish Citizenship Civics — 170 Cards · $25 Exam Pass",
     studyLabel: "Proposed Polish civics / PaF-adjacent prep",
     description:
-      "Live $9 Anki deck for proposed Polish knowledge-of-Poland themes. No official citizenship civics exam is required today (PaF B1 is the live hurdle). Free readiness check + deck. Independent — not government material.",
+      "170-card Anki deck in the $25 Exam Pass for proposed Polish knowledge-of-Poland themes. The free check draws 60 questions from a 300-question bank. No official citizenship civics exam is required today (PaF B1 is the live hurdle).",
     keywords: [
       "polish citizenship anki",
       "obywatelstwo anki",
@@ -743,7 +743,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "polish naturalisation deck",
     ],
     intro:
-      "Live civics Anki deck for a proposed test obywatelski path. Poland has no official citizenship knowledge MCQ yet — drill the free readiness check, then repair weak themes with the deck.",
+      "Live 170-card civics deck. Each sitting draws 60 questions from a 300-question bank (free 25-question start). Poland has no official citizenship knowledge MCQ yet.",
   },
 
   "delf-b2-french-anki-deck": {
@@ -766,7 +766,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "tef canada quebec anki",
     ],
     intro:
-      "Candidates preparing DELF / DALF diplomas, TCF Canada or TEF Canada for Canadian immigration, TCF ANF for French naturalization, TCF général for French universities, or high-frequency French for fide / Swiss residency language prep use one shared vocabulary bank — then practice each exam's format separately. For Swiss civics, buy the $9 Naturalisation suisse Anki deck.",
+      "Candidates preparing DELF / DALF diplomas, TCF Canada or TEF Canada for Canadian immigration, TCF ANF for French naturalization, TCF général for French universities, or high-frequency French for fide / Swiss residency language prep use one shared vocabulary bank — then practice each exam's format separately. For Swiss civics, get the Naturalisation suisse Anki deck.",
     audience:
       "DELF / DALF diploma candidates, Canada immigration applicants (TCF Canada / TEF Canada), French naturalization (TCF ANF), French university applicants (TCF général), and fide / Swiss residency French language learners.",
   },
