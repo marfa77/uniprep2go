@@ -101,7 +101,7 @@ export const franceNaturalization2026Post: BlogPostDraft = {
         {
           type: "steps",
           items: [
-            { title: "Get the language certificate first", body: "B2 takes longest. The [French DELF deck](/decks/delf-b2-french-anki-deck) helps with vocabulary while you study for the TCF or TEF." },
+            { title: "Get the language certificate first", body: "B2 takes longest. The [French DELF deck](https://www.prep2go.study/shop/delf-a2-anki-deck) helps with vocabulary while you study for the TCF or TEF." },
             { title: "Learn the four civic areas", body: "History, the Republic's principles and institutions, citizenship rights and duties, and France in Europe and the world." },
             { title: "Practise under time", body: "40 questions in 45 minutes with 32 to pass: try the [naturalisation française readiness check](/mock-exams/naturalisation-francaise-readiness-check)." },
             { title: "Book an approved centre", body: "Pre-register online with France Éducation International or find a CCI Paris Île-de-France centre." },

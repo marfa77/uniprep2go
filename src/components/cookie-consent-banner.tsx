@@ -92,16 +92,16 @@ export function CookieConsentBanner() {
           </p>
         </div>
 
-        <div className="flex w-full min-w-0 flex-col gap-2 max-sm:flex-col sm:w-auto sm:flex-row sm:shrink-0 [html[data-mock-session]_&]:flex-col sm:[html[data-mock-session]_&]:flex-row">
+        <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0">
           <button
-            className={`${btnSecondarySm} w-full min-w-0 whitespace-normal text-center max-sm:px-3 max-sm:py-2 sm:w-auto sm:whitespace-nowrap`}
+            className={`${btnSecondarySm} w-full min-w-0 whitespace-normal text-center max-sm:px-2 max-sm:py-2 sm:w-auto sm:whitespace-nowrap`}
             type="button"
             onClick={() => writeCookieConsent("rejected")}
           >
             {rejectLabel}
           </button>
           <button
-            className={`${btnPrimarySm} w-full min-w-0 whitespace-normal text-center max-sm:px-3 max-sm:py-2 sm:w-auto sm:whitespace-nowrap`}
+            className={`${btnPrimarySm} w-full min-w-0 whitespace-normal text-center max-sm:px-2 max-sm:py-2 sm:w-auto sm:whitespace-nowrap`}
             type="button"
             onClick={() => writeCookieConsent("accepted")}
           >

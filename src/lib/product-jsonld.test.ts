@@ -168,6 +168,7 @@ describe("product json-ld", () => {
       knowsAbout: expect.arrayContaining([
         "FINRA SIE, Series 7, and Series 63 exam prep",
       ]),
+      sameAs: ["https://www.threads.com/@uniprep2go"],
       parentOrganization: {
         "@type": "Organization",
         name: "PixID Studio",

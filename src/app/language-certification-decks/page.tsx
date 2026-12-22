@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     finalize({
       title,
       description:
-        "Country citizenship civics Anki decks and DELF Prim printable French flashcards for ages 7–12. Language-exam Anki decks (CIPLE, DELE, DELF, CELI, Inburgering, IELTS / TOEFL English) are sold on Prep2Go.",
+        "Citizenship test Anki decks by country, plus printable DELF Prim French flashcards for ages 7–12. Language-exam decks are sold on Prep2Go.",
       alternates: { canonical: "/language-certification-decks" },
       openGraph: {
         title: "Citizenship & Language Anki Decks | UniPrep2Go",

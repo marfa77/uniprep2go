@@ -95,7 +95,8 @@ const faqs = [
 export const metadata: Metadata = withAiMetadata(
   {
     title: leafPageTitle("Anki Starter Kit | Use Prep2Go Deck in 15 Min"),
-    description: directAnswer,
+    description:
+      "Set up your Anki deck in about 15 minutes: install Anki, import the .apkg, sync through a free AnkiWeb account, then review daily on your phone.",
     alternates: {
       canonical: "/anki-starter-kit",
     },

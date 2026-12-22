@@ -103,7 +103,7 @@ describe("google sitemap allowlist", () => {
       ? config.rules.find((rule) => rule.userAgent === "Googlebot")
       : undefined;
     expect(googleRule?.allow).toBe("/");
-    expect(googleRule?.disallow).toEqual(["/*?utm_source=llm"]);
+    expect(googleRule?.disallow).toEqual(["/admin", "/api/stripe/", "/*?utm_source=llm"]);
   });
 
   it("uses content dates for lastmod and elevates Layer B money priorities", () => {

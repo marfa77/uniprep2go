@@ -362,7 +362,7 @@ function buildLaunchFaqs(deck: PlannedDeck, mockPath: string | null, apkgReady: 
     ? {
         question: "When do I receive the .apkg file?",
         answer:
-          "Immediately after checkout. Open your Gumroad receipt or library and download the Anki .apkg file, then import it in Anki desktop (File → Import).",
+          "Immediately after checkout. Open your checkout confirmation page or email and download the Anki .apkg file, then import it in Anki desktop (File → Import).",
       }
     : {
         question: "When do I receive the .apkg file?",
@@ -388,7 +388,7 @@ function buildImportSteps(apkgReady: boolean): ImportStep[] {
       {
         title: "Download the .apkg file",
         detail:
-          "After checkout, open your Gumroad receipt email or library and download the Anki .apkg file to your computer.",
+          "After checkout, open the confirmation page or email and download the Anki .apkg file to your computer.",
       },
       {
         title: "Import into Anki",

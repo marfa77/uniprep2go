@@ -107,7 +107,7 @@ export const spainCitizenshipCcseDelePost: BlogPostDraft = {
       blocks: [
         {
           type: "p",
-          text: "The DELE is the Instituto Cervantes' Spanish diploma, run separately from the CCSE. Check with the Ministry of Justice which level you need and whether you are exempt, then book a DELE session through the Instituto Cervantes. For vocabulary, use the [DELE A2 Spanish deck](/decks/dele-a2-spanish-anki-deck).",
+          text: "The DELE is the Instituto Cervantes' Spanish diploma, run separately from the CCSE. Check with the Ministry of Justice which level you need and whether you are exempt, then book a DELE session through the Instituto Cervantes. For vocabulary, use the [DELE A2 Spanish deck](https://www.prep2go.study/shop/dele-a2-anki-deck).",
         },
       ],
     },

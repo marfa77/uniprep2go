@@ -36,7 +36,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         // UTM LLM catalog dupes. Markdown mirrors stay crawlable so Googlebot sees their
         // X-Robots-Tag: noindex and rel=canonical headers.
-        disallow: ["/*?utm_source=llm"],
+        // Googlebot ignores the "*" group once it has its own, so private paths repeat here.
+        disallow: ["/admin", "/api/stripe/", "/*?utm_source=llm"],
       },
       ...aiCrawlers.map((userAgent) => ({
         userAgent,

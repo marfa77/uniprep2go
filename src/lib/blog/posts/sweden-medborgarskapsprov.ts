@@ -96,7 +96,7 @@ export const swedenMedborgarskapsprovPost: BlogPostDraft = {
           type: "steps",
           items: [
             { title: "Read Sverige i fokus chapter by chapter", body: "Listen to the audio version too; the test is in Swedish." },
-            { title: "Build your Swedish", body: "Reading speed matters; the [Swedish SFI deck](/decks/swedish-a2-sfi-anki-deck) helps with everyday vocabulary." },
+            { title: "Build your Swedish", body: "Reading speed matters; the [Swedish SFI deck](https://www.prep2go.study/shop/deck/swedish-sfi-anki-deck) helps with everyday vocabulary." },
             { title: "Practise society questions", body: "Use the [Sweden medborgarskapsprov readiness check](/mock-exams/sweden-medborgarskapsprov-readiness-check) and check every answer against Sverige i fokus." },
             { title: "Watch for UHR's announcement", body: "Dates, fees and the number of questions for the April–May 2027 test will appear on uhr.se." },
           ],
