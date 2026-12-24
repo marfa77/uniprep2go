@@ -11,7 +11,8 @@ import {
   getVerticalSummaries,
   groupMocksByFamily,
 } from "@/lib/mock-exams/hub-clusters";
-import { filterMockSearchIndex, toMockSearchIndexItem } from "@/lib/mock-exams/search-index";
+import { toMockSearchIndexItem } from "@/lib/mock-exams/search-index";
+import { filterMockSearchIndex } from "@/lib/mock-exams/search-match";
 import { MOCK_VERTICALS } from "@/lib/mock-exams/taxonomy";
 import type { MockVerticalId } from "@/lib/mock-exams/types";
 import { HubAboutIntro } from "@/components/hubs/hub-about-section";
