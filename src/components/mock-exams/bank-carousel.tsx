@@ -129,7 +129,7 @@ export function QuestionCardFace({
       )}
       <div
         className="fixed inset-x-0 z-20 border-t border-[#18140f]/10 bg-[#f7f3ea]/95 px-4 py-2 backdrop-blur sm:py-3"
-        style={{ bottom: "var(--cookie-banner-offset, 0px)" }}
+        style={{ bottom: 0 }}
       >
         <div className="mx-auto flex max-w-2xl gap-2 sm:flex-wrap">
           <button className={`${navyBtn} flex-[1.4] whitespace-nowrap px-3 sm:flex-none sm:px-6`} disabled={Boolean(revealed)} onClick={onReveal} type="button">

@@ -17,7 +17,7 @@ export function CookieSettingsFooterLink({
   chromeLocale?: MockRunnerUiLocale | null;
 } = {}) {
   const [open, setOpen] = useState(false);
-  const { storedConsent, analyticsGranted } = useAnalyticsConsentState();
+  const { storedConsent, scriptsAllowed } = useAnalyticsConsentState();
   const copy =
     chromeLocale && chromeLocale !== "en" ? getCivicCookieConsentCopy(chromeLocale) : null;
 
@@ -30,12 +30,12 @@ export function CookieSettingsFooterLink({
   const statusLabel = copy
     ? storedConsent === "accepted"
       ? copy.statusAccepted
-      : storedConsent === "rejected" || !analyticsGranted
+      : !scriptsAllowed
         ? copy.statusRejected
         : copy.statusDefault
     : storedConsent === "accepted"
       ? "Analytics on"
-      : storedConsent === "rejected" || !analyticsGranted
+      : !scriptsAllowed
         ? "Analytics off"
         : "Default for your region";
 

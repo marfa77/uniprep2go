@@ -26,21 +26,15 @@ export function readBrowserPrivacyOptOut(): boolean {
   return false;
 }
 
-export function shouldShowCookieConsentBanner(input: {
-  region: ConsentRegionMode;
+/** Third-party analytics scripts load for everyone except visitors who opted out. */
+export function mayLoadAnalyticsScripts(input: {
   storedConsent: CookieConsentValue | null;
   privacyOptOut: boolean;
 }): boolean {
-  if (input.region !== "eu") {
-    return false;
-  }
-  if (input.privacyOptOut) {
-    return false;
-  }
-  return input.storedConsent === null;
+  return !input.privacyOptOut && input.storedConsent !== "rejected";
 }
 
-/** Whether third-party analytics (GA, Ahrefs, Clarity recording) may run. */
+/** Whether analytics may set cookies. EU, EEA, UK and Swiss visitors stay cookieless until they opt in. */
 export function isAnalyticsGranted(input: {
   region: ConsentRegionMode;
   storedConsent: CookieConsentValue | null;
@@ -56,18 +50,6 @@ export function isAnalyticsGranted(input: {
     return true;
   }
   return input.region === "non-eu";
-}
-
-export function isAwaitingEuConsentChoice(input: {
-  region: ConsentRegionMode;
-  storedConsent: CookieConsentValue | null;
-  privacyOptOut: boolean;
-}): boolean {
-  return (
-    input.region === "eu" &&
-    input.storedConsent === null &&
-    !input.privacyOptOut
-  );
 }
 
 export function openCookieSettingsPanel() {

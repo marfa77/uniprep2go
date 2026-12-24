@@ -79,7 +79,7 @@ function learnOptionPrefix(
 }
 
 const practiceShell =
-  "mx-auto flex min-h-[calc(100dvh-var(--cookie-banner-offset,0px))] w-full max-w-2xl flex-col border-t-4 border-navy bg-[#F8F5ED] font-sans text-ink antialiased";
+  "mx-auto flex min-h-dvh w-full max-w-2xl flex-col border-t-4 border-navy bg-[#F8F5ED] font-sans text-ink antialiased";
 const practiceLink =
   "py-1 text-sm font-semibold text-muted underline decoration-line underline-offset-4 hover:text-navy focus-visible:outline-navy";
 

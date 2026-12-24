@@ -3,7 +3,6 @@ import { headers } from "next/headers";
 import { Geist_Mono, Literata, Source_Sans_3 } from "next/font/google";
 import { AttributionBootstrap } from "@/components/attribution-bootstrap";
 import { ConsentRegionProvider } from "@/components/consent-region-provider";
-import { CookieConsentBanner } from "@/components/cookie-consent-banner";
 import { ClarityScripts } from "@/components/clarity-scripts";
 import { GtagScripts } from "@/components/gtag-scripts";
 import { GoogleAnalytics } from "@/components/google-analytics";
@@ -61,7 +60,6 @@ export default async function RootLayout({
           <AttributionBootstrap />
           <PrivacySignalsBootstrap />
           <GoogleAnalytics />
-          <CookieConsentBanner />
         </ConsentRegionProvider>
       </body>
     </html>

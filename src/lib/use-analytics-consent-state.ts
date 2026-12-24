@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   isAnalyticsGranted,
   readBrowserPrivacyOptOut,
-  shouldShowCookieConsentBanner,
+  mayLoadAnalyticsScripts,
 } from "@/lib/analytics-consent";
 import { useConsentRegionMode } from "@/components/consent-region-provider";
 import {
@@ -32,7 +32,7 @@ export function useAnalyticsConsentState() {
     region,
     storedConsent,
     privacyOptOut,
-    bannerOpen: shouldShowCookieConsentBanner(input),
+    scriptsAllowed: mayLoadAnalyticsScripts(input),
     analyticsGranted: isAnalyticsGranted(input),
   };
 }

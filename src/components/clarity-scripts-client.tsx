@@ -2,21 +2,34 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   CLARITY_CONSENT_DENIED,
   CLARITY_CONSENT_GRANTED,
   CLARITY_PROJECT_ID,
 } from "@/lib/clarity";
+import { mayLoadAnalyticsScripts, readBrowserPrivacyOptOut } from "@/lib/analytics-consent";
 import type { ConsentRegionMode } from "@/lib/consent-region";
+import { readCookieConsent } from "@/lib/cookie-consent";
 
 type ClarityScriptsClientProps = {
   region: ConsentRegionMode;
 };
 
-/** Loads Microsoft Clarity once (skipped on /admin). */
+/** Loads Microsoft Clarity once. Skipped on /admin and for visitors who opted out. */
 export function ClarityScriptsClient({ region }: ClarityScriptsClientProps) {
   const pathname = usePathname() ?? "";
-  if (pathname.startsWith("/admin")) {
+  // The stored choice is only readable in the browser, so decide after mount.
+  const [allowed, setAllowed] = useState(false);
+  useEffect(() => {
+    setAllowed(
+      mayLoadAnalyticsScripts({
+        storedConsent: readCookieConsent(),
+        privacyOptOut: readBrowserPrivacyOptOut(),
+      }),
+    );
+  }, []);
+  if (!allowed || pathname.startsWith("/admin")) {
     return null;
   }
 

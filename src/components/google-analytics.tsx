@@ -30,28 +30,17 @@ function loadAhrefsAnalytics() {
 }
 
 export function GoogleAnalytics() {
-  const { analyticsGranted, storedConsent, privacyOptOut, region } = useAnalyticsConsentState();
+  const { analyticsGranted, scriptsAllowed } = useAnalyticsConsentState();
 
   useEffect(() => {
-    if (
-      region === "eu" &&
-      storedConsent === null &&
-      !privacyOptOut
-    ) {
+    applyGoogleConsentUpdate(analyticsGranted);
+    applyClarityConsentUpdate(analyticsGranted);
+    if (!scriptsAllowed) {
       return;
     }
-
-    if (analyticsGranted) {
-      applyGoogleConsentUpdate(true);
-      applyClarityConsentUpdate(true);
-      configureGoogleAnalyticsProperty();
-      loadAhrefsAnalytics();
-      return;
-    }
-
-    applyGoogleConsentUpdate(false);
-    applyClarityConsentUpdate(false);
-  }, [analyticsGranted, privacyOptOut, region, storedConsent]);
+    configureGoogleAnalyticsProperty();
+    loadAhrefsAnalytics();
+  }, [analyticsGranted, scriptsAllowed]);
 
   return null;
 }

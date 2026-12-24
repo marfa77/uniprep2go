@@ -148,8 +148,7 @@ function MockFocusShell({
     [],
   );
 
-  // The cookie banner compacts while a session is open and the shell stops above it,
-  // so Next / Review & submit stay clickable before a consent choice.
+  // Marks an open session so the landing and footer behind it are hidden (globals.css).
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.mockSession = "active";
@@ -168,7 +167,7 @@ function MockFocusShell({
     <MockFocusScrollContext.Provider value={scrollApi}>
       <div
         ref={scrollRef}
-        className="fixed inset-x-0 top-0 bottom-[var(--cookie-banner-offset,0px)] z-40 overflow-y-auto overscroll-contain bg-[#f7f3ea]"
+        className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-[#f7f3ea]"
         data-mock-focus-scroll
       >
         <div className="mx-auto min-h-full w-full max-w-4xl">{children}</div>
