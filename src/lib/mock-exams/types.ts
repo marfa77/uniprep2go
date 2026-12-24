@@ -77,6 +77,8 @@ export type MockExamConfig = {
   topics: MockTopic[];
   officialSourceNote: string;
   disclaimer: string;
+  /** One line under the headline when the mock scope needs saying before Start. */
+  scopeNote?: string;
   description: string;
   examBody: string;
   lastUpdated: string;

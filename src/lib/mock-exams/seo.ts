@@ -41,6 +41,7 @@ import {
   getMockEditorialMetaDescriptionOverride,
 } from "./editorial";
 import { mockRunnerUiLocale } from "./runner-ui-locale";
+import { resolveExamSkuFromMockSlug } from "../exam-sku";
 import {
   freeDiagnosticFirstQuestionsFaqSnippet,
   freeDiagnosticWhyFaqAnswer,
@@ -2132,11 +2133,11 @@ export function buildMockAnswerBlock(config: MockExamConfig) {
   }
   const label = getMockSeoProfile(config).practiceTestLabel;
   if (!hasShortFreeDiagnostic(config)) {
-    return `${siteConfig.name}'s free ${label} is a ${config.questionCount}-question, ${config.durationMinutes}-minute timed mock with a free topic report and answer review — no email, no account.`;
+    return `${siteConfig.name}'s free ${label} is a ${config.questionCount}-question, ${config.durationMinutes}-minute timed mock with a free topic report and short answer preview — no email, no account.`;
   }
   const freeCount = resolveFreeQuestionCount(config);
   return scrubExamPassBuyerSurface(
-    `${siteConfig.name}'s free ${label} is a ${freeCount}-question, ${freeDiagnosticMinutes(config)}-minute timed diagnostic with a free topic report and answer review — no email, no account. ${examPassAnswerBlockTail(config)}`,
+    `${siteConfig.name}'s free ${label} is a ${freeCount}-question, ${freeDiagnosticMinutes(config)}-minute timed diagnostic with a free topic report and short answer preview — no email, no account. ${examPassAnswerBlockTail(config, resolveExamSkuFromMockSlug(config.slug)?.hasDeck)}`,
   );
 }
 

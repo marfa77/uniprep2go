@@ -451,6 +451,7 @@ export default async function MockExamPage({
           .replace(/^CFA L([12])$/, "CFA Level $1"),
         headline: displayHeadline,
         hasDeck: resolveExamSkuFromMockSlug(slug)?.hasDeck ?? false,
+        scopeNote: config.scopeNote,
       }
     : undefined;
   const startPanel = accessState ? (

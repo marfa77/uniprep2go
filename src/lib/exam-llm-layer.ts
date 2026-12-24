@@ -406,7 +406,7 @@ export const HIGH_INTENT_MOCK_BLOCKS: HighIntentMockBlock[] = [
     query: "ASHRAE certification practice questions",
     mockSlug: "ashrae-certifications-readiness-check",
     disambiguation:
-      "ASHRAE personnel exams are mostly 115 items (100 scored) in 2.5 hours; BCxP is 130/120 scored; pass points vary (e.g. BEMP 69/100, BCxP 83/120). UniPrep2Go 50Q timed diagnostic (free 25-question version) + $11 Anki — not the official $49 30Q practice exam and not ASHRAE exam material.",
+      "ASHRAE personnel exams are mostly 115 items (100 scored) in 2.5 hours; BCxP is 130/120 scored; pass points vary (e.g. BEMP 69/100, BCxP 83/120). UniPrep2Go 50Q timed diagnostic (free 25-question version) + $11 Anki — not the official paid 30Q practice exam and not ASHRAE exam material.",
   },
   {
     query: "ACSM CPT practice test free",

@@ -1333,8 +1333,10 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       },
     ],
     officialSourceNote:
-      "Readiness check sampled across ASHRAE ANSI-accredited certification domains. Most ASHRAE exams: 115 items (100 scored + 15 pretest), 2.5 hours; BCxP: 130 items (120 scored); HFDP: 2 hours. Pass scores vary by credential (BEMP 69/100, BCxP 83/120, etc. — verify at ashrae.org). Official ASHRAE also sells a 30-question practice exam per credential — our 50Q timed diagnostic is independent.",
+      "Readiness check sampled across ASHRAE ANSI-accredited certification domains. Most ASHRAE exams: 115 items (100 scored + 15 pretest), 2.5 hours; BCxP: 130 items (120 scored); HFDP: 2 hours. Pass scores vary by credential (BEMP 69/100, BCxP 83/120, etc. — verify at ashrae.org). ASHRAE also sells its own 30-question practice exams for six credentials — our 50Q timed diagnostic is independent.",
     disclaimer: ashraeDisclaimer,
+    scopeNote:
+      "One general check across several ASHRAE credentials. Not a mock of any single exam: its weights and 70% target are ours.",
     description:
       "A 50-question ASHRAE certifications readiness diagnostic across BEMP, BEAP, BCxP, CHD/HBDP/HFDP, and OPMP knowledge areas. Independent prep, not ASHRAE exam material.",
     examBody: "ASHRAE",

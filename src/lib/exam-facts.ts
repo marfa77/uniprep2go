@@ -2303,7 +2303,8 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "All seven ASHRAE certification programs are accredited under ANSI/ISO/IEC 17024 — verify current ANAB listing at ashrae.org.",
       "BEMP exam content outline was updated with new tasks — an updated BEMP Study Guide was planned for Society Year 2025–26 (verify at ashrae.org).",
       "BCxP eligibility and PDH rules include updates for 2026 teaching credit limits — verify the current BCxP candidate guidebook.",
-      "ASHRAE publishes 30-question official practice exams per credential ($49, one-time use) — not required for eligibility.",
+      "ASHRAE sells one 30-question practice exam each for CHD, BCxP, BEAP, BEMP, HBDP, and HFDP (one-time use, not required for eligibility). Its practice-exam page lists $49 while its certification FAQ still says $39 — confirm the price at checkout.",
+      "OPMP is being sunsetted: ASHRAE says all OPMP certifications expire on December 31, 2027. Check ashrae.org before starting an OPMP application.",
     ],
     high_yield_facts: [
       "Most ASHRAE exams: 115 total items with 100 scored and 15 unidentified pretest questions interspersed throughout the form.",
@@ -2316,7 +2317,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     candidate_qa: [
       {
         q: "How many ASHRAE personnel certifications are there?",
-        a: "Seven ANSI-accredited programs: BCxP, BEAP, BEMP, CHD, HBDP, HFDP, and OPMP — each with a separate exam and eligibility requirements.",
+        a: "Seven ANSI-accredited programs: BCxP, BEAP, BEMP, CHD, HBDP, HFDP, and OPMP — each with a separate exam and eligibility requirements. ASHRAE also offers the newer Certified Decarbonization Professional (CDP), which our check does not cover. OPMP is being sunsetted: ASHRAE says all OPMP certifications expire on December 31, 2027.",
       },
       {
         q: "How long are ASHRAE certification exams?",
