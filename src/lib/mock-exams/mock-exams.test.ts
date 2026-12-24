@@ -1,3 +1,4 @@
+import { isDroppedDeckSlug } from "../dropped-decks";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -882,7 +883,9 @@ describe("llm visibility", () => {
 
       expect(facts.slug).toBe(config.slug);
       expect(facts.landing_page).toContain(`/mock-exams/${config.slug}`);
-      expect(facts.linked_deck_slug).toBe(config.linkedDeckSlug);
+      expect(facts.linked_deck_slug).toBe(
+        isDroppedDeckSlug(config.linkedDeckSlug) ? null : config.linkedDeckSlug,
+      );
       expect(markdown).toContain(`/api/mock-exams/${config.slug}`);
       expect(markdown).toContain("## FAQ");
       expect(markdown).toContain(config.disclaimer.slice(0, 40));

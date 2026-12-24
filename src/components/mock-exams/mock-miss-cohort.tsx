@@ -1,3 +1,4 @@
+import { isDroppedDeckSlug } from "@/lib/dropped-decks";
 import Link from "next/link";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import type { PublicMissCohort } from "@/lib/mock-exams/miss-cohort";
@@ -49,15 +50,17 @@ export function MockMissCohortPanel({
             )
           : `Average first-attempt accuracy ${cohort.overallAccuracyPercent}%. Most missed topic: ${cohort.mostMissed.label} (${cohort.mostMissed.accuracyPercent}% correct). This is UniPrep2Go session data — not the official exam pass rate.`}
       </p>
-      <p className="mt-4">
-        <Link
-          className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-          href={deckHref}
-        >
-          {copy?.deckLink(cohort.mostMissed.label) ??
-            `Practice ${cohort.mostMissed.label} in the linked deck`}
-        </Link>
-      </p>
+      {isDroppedDeckSlug(config.linkedDeckSlug) ? null : (
+        <p className="mt-4">
+          <Link
+            className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
+            href={deckHref}
+          >
+            {copy?.deckLink(cohort.mostMissed.label) ??
+              `Practice ${cohort.mostMissed.label} in the linked deck`}
+          </Link>
+        </p>
+      )}
       <p className="mt-3 text-xs leading-5 text-[#7a6e5a]">
         {copy?.finePrint(MISS_COHORT_PUBLISH_MIN) ??
           `Shown only after ${MISS_COHORT_PUBLISH_MIN} first timed exam-mode completes. Learn mode and retakes are excluded.`}

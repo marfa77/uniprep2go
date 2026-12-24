@@ -1,3 +1,4 @@
+import { isDroppedDeckSlug } from "@/lib/dropped-decks";
 import Link from "next/link";
 import { getCatalogDeckBySlug, getDeckBySlug } from "@/lib/decks";
 import { mockReadinessTargetLabel } from "@/lib/mock-exams/mock-labels";
@@ -314,16 +315,18 @@ export function MockExamAboutSection({
             : mockFunnelNoticeForLinkedDeck(linkedDeck, config)}
         </p>
       ) : null}
-      <Link
-        className="inline-flex font-semibold text-[#1f3a5f] underline-offset-4 hover:underline"
-        href={`/decks/${config.linkedDeckSlug}`}
-      >
-        {waitlist || !deckBuyable
-          ? (aboutLabels?.deckWaitlistLink(deckDisplayName) ??
-            `Join the ${deckDisplayName} Anki waitlist`)
-          : (aboutLabels?.deckIncludedLink(deckDisplayName) ??
-            `Exam Pass includes the ${deckDisplayName} Anki deck — see product page`)}
-      </Link>
+      {isDroppedDeckSlug(config.linkedDeckSlug) ? null : (
+        <Link
+          className="inline-flex font-semibold text-[#1f3a5f] underline-offset-4 hover:underline"
+          href={`/decks/${config.linkedDeckSlug}`}
+        >
+          {waitlist || !deckBuyable
+            ? (aboutLabels?.deckWaitlistLink(deckDisplayName) ??
+              `Join the ${deckDisplayName} Anki waitlist`)
+            : (aboutLabels?.deckIncludedLink(deckDisplayName) ??
+              `Exam Pass includes the ${deckDisplayName} Anki deck — see product page`)}
+        </Link>
+      )}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { isDroppedDeckSlug } from "../dropped-decks";
 import { getCatalogDeckBySlug, getDeckBySlug } from "../decks";
 import { getAllMockExams, getMockExamConfig } from "./configs";
 import {
@@ -62,6 +63,7 @@ export function publicMockAccessMode(accessMode: MockAccessMode): string {
 export function buildMockExamFacts(config: MockExamConfig) {
   const linkedDeck = getCatalogDeckBySlug(config.linkedDeckSlug);
   const catalogDeck = getDeckBySlug(config.linkedDeckSlug);
+  const droppedDeck = isDroppedDeckSlug(config.linkedDeckSlug);
   const seoIndexed = shouldIndexMockExam(config.slug);
   const seo = getMockSeoProfile(config);
   const pageCopy = buildMockSeoPageCopy(config);
@@ -80,10 +82,10 @@ export function buildMockExamFacts(config: MockExamConfig) {
     type: "practice_test",
     publisher: siteConfig.name,
     seller: linkedDeck?.checkoutSeller ?? "PixID Studio",
-    linked_deck_slug: config.linkedDeckSlug,
-    linked_deck_url: absoluteUrl(`/decks/${config.linkedDeckSlug}`),
+    linked_deck_slug: droppedDeck ? null : config.linkedDeckSlug,
+    linked_deck_url: droppedDeck ? null : absoluteUrl(`/decks/${config.linkedDeckSlug}`),
     linked_deck_checkout_url: publicDeckCheckoutBySlug(config.linkedDeckSlug),
-    linked_deck_status: catalogDeck?.status ?? (linkedDeck ? "available" : "planned"),
+    linked_deck_status: droppedDeck ? "none" : catalogDeck?.status ?? (linkedDeck ? "available" : "planned"),
     status: config.status,
     index_status: seoIndexed ? "indexed" : "noindex",
     seo_indexed: seoIndexed,
@@ -118,11 +120,11 @@ export function buildMockExamFacts(config: MockExamConfig) {
     funnel: {
       step_1: "free_timed_mock",
       step_2: "topic_readiness_report",
-      step_3: "linked_deck_remediation",
-      linked_deck_slug: config.linkedDeckSlug,
-      linked_deck_product_url: absoluteUrl(`/decks/${config.linkedDeckSlug}`),
+      step_3: droppedDeck ? "exam_pass" : "linked_deck_remediation",
+      linked_deck_slug: droppedDeck ? null : config.linkedDeckSlug,
+      linked_deck_product_url: droppedDeck ? null : absoluteUrl(`/decks/${config.linkedDeckSlug}`),
       linked_deck_checkout_url: publicDeckCheckoutBySlug(config.linkedDeckSlug),
-      linked_deck_status: catalogDeck?.status ?? (linkedDeck ? "available" : "planned"),
+      linked_deck_status: droppedDeck ? "none" : catalogDeck?.status ?? (linkedDeck ? "available" : "planned"),
     },
     report_features: [
       "pass/no-pass readiness verdict",
@@ -202,9 +204,13 @@ ${officialLinks}
 - Practice test label: ${pageCopy.practiceTestLabel}
 - Vertical: ${config.verticalId} (${absoluteUrl(mockVerticalHubHref(config.verticalId))})
 - Family: ${config.familyId}
-- Linked deck: ${config.linkedDeckSlug}
+${
+    isDroppedDeckSlug(config.linkedDeckSlug)
+      ? "- Downloadable deck: none for this exam"
+      : `- Linked deck: ${config.linkedDeckSlug}
 - Linked deck status: ${facts.linked_deck_status}
-- Linked deck checkout: ${facts.linked_deck_checkout_url ?? "waitlist / not on sale yet"}
+- Linked deck checkout: ${facts.linked_deck_checkout_url ?? "waitlist / not on sale yet"}`
+  }
 - Status: ${config.status}
 - Access mode: ${facts.access_mode}
 - Questions: ${config.questionCount}

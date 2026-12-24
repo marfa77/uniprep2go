@@ -1,3 +1,4 @@
+import { isDroppedDeckSlug } from "@/lib/dropped-decks";
 import type { MockExamConfig, MockReport } from "@/lib/mock-exams/types";
 import type { MockSessionMode } from "@/lib/mock-exams/session-mode";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
@@ -110,13 +111,15 @@ export function MockReportPanel({
           </li>
         ))}
       </ol>
-      <p className="mt-6 text-sm leading-7 text-[#4f493e]">
-        {copy.repairPlanFooterBefore}
-        <a className="font-medium underline decoration-[#18140f]/20 underline-offset-4" href={report.linkedDeckUrl}>
-          {deckShortName}
-        </a>
-        {copy.repairPlanFooterAfter}
-      </p>
+      {isDroppedDeckSlug(config.linkedDeckSlug) ? null : (
+        <p className="mt-6 text-sm leading-7 text-[#4f493e]">
+          {copy.repairPlanFooterBefore}
+          <a className="font-medium underline decoration-[#18140f]/20 underline-offset-4" href={report.linkedDeckUrl}>
+            {deckShortName}
+          </a>
+          {copy.repairPlanFooterAfter}
+        </p>
+      )}
     </section>
   );
   const pacingSection = showExamPacing ? (
