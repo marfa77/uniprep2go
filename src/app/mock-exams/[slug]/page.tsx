@@ -475,6 +475,7 @@ export default async function MockExamPage({
       packSavingsNote={packMeta?.savingsNote}
       companionCheckouts={companionCheckouts}
       hasQuestionBank={runnable && questions.length > 0}
+      questionBankSize={runnable ? questions.length : undefined}
       runnable={runnable}
     />
   ) : null;
@@ -573,6 +574,7 @@ export default async function MockExamPage({
         {showHeroAccessCta && !practice ? (
           <MockHeroAccessCta
             {...mockCheckoutLinks}
+            bankSize={runnable ? questions.length : undefined}
             config={clientConfig}
             deckPriceLabel={linkedDeckPriceLabel}
             hasQuestionBank={questions.length > 0}
@@ -587,6 +589,7 @@ export default async function MockExamPage({
             <p className="text-sm leading-6 text-[#4f493e]">{FR_EXAMEN_CIVIQUE_AUDIENCE_LINE}</p>
             <p className="text-sm leading-6 text-[#4f493e]">{frHeroPassLine}</p>
             <ExamPassWhatsInside
+              bankSize={runnable ? questions.length : undefined}
               cardCount={frDeckCardCount}
               deckSlug={FR_EXAMEN_CIVIQUE_DECK_SLUG}
               includesAnkiDeck
@@ -609,6 +612,7 @@ export default async function MockExamPage({
           <div className="mt-4 max-w-3xl space-y-2">
             <p className="text-sm leading-6 text-[#4f493e]">{civicHeroPassLine}</p>
             <ExamPassWhatsInside
+              bankSize={runnable ? questions.length : undefined}
               cardCount={civicDeckCardCount ?? undefined}
               deckSlug={config.linkedDeckSlug}
               includesAnkiDeck={resolveExamSkuFromMockSlug(config.slug)?.hasDeck ?? false}
