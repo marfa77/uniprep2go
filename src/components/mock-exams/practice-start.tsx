@@ -12,7 +12,7 @@ import { isDeckLoadedInStudyBot } from "@/lib/study/study-bot-manifest";
 import { trackMockEvent } from "./mock-analytics";
 import { MockPassKeyForm } from "./mock-pass-key-form";
 
-export type PracticeIntro = { title: string; headline: string; hasDeck: boolean };
+export type PracticeIntro = { title: string; headline: string; hasDeck: boolean; scopeNote?: string };
 
 type PracticeStartProps = {
   practice: PracticeIntro;
@@ -32,7 +32,7 @@ type PracticeStartProps = {
 };
 
 export function PracticeStart({
-  practice: { title, headline, hasDeck }, config, cardCount, mode, setMode,
+  practice: { title, headline, hasDeck, scopeNote }, config, cardCount, mode, setMode,
   onStart, onRedeemed, locked, resume, fullAccess, accessNote, error, checkoutUrl, alternate,
 }: PracticeStartProps) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
@@ -55,6 +55,7 @@ export function PracticeStart({
       <p className="mt-2.5 text-base leading-[1.45] text-muted">
         {fullAccess ? accessNote : `Try ${count} questions free. See mistakes you can work on.`}
       </p>
+      {scopeNote && <p className="mt-2 text-sm leading-[1.45] text-ink">{scopeNote}</p>}
       <p className="mt-3 font-mono text-[13px] leading-snug tabular-nums">
         {count} questions · {mode === "learn" ? "Untimed" : `${minutes} min`}{!fullAccess && " · No signup"}
       </p>
@@ -80,7 +81,7 @@ export function PracticeStart({
       </button>
       {error && <p className="mt-2 text-sm text-[#7a2e2e]" role="alert">{error}</p>}
       {!fullAccess && (
-        <p className="mt-2.5 text-center text-[13px] text-muted">Retake the same {count} questions anytime.</p>
+        <p className="mt-2.5 text-center text-[13px] text-muted">Free: topic scores and a short answer preview. Retake the same {count} questions anytime.</p>
       )}
 
       <hr className="my-7 border-line" />

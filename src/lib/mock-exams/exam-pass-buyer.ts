@@ -117,11 +117,18 @@ export function examPassFreePracticeYesFullMock(
 
 export function examPassAnswerBlockTail(
   config: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "slug">,
+  hasDeck?: boolean,
 ): string {
   const price = listPriceLabel({ examSlug: config.slug });
+  const perks =
+    hasDeck === undefined
+      ? "unlimited retakes, on-site flips, and the Anki deck when included"
+      : hasDeck
+        ? "unlimited retakes, full explanations, on-site flips, and the Anki deck"
+        : "unlimited retakes, full explanations, and on-site flips; no downloadable deck for this exam";
   return (
     `The full mock is ${config.questionCount} questions / ${config.durationMinutes} minutes on the ` +
-    `${price} ${EXAM_PASS_PRODUCT_NAME} (lifetime for this exam; unlimited retakes, on-site flips, and the Anki deck when included).`
+    `${price} ${EXAM_PASS_PRODUCT_NAME} (lifetime for this exam; ${perks}).`
   );
 }
 

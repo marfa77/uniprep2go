@@ -99,7 +99,7 @@ const EN: CivicPageEnrichmentCopy = {
   relatedExamsHeading: "Related exams in this path",
   relatedExamsBrowseHub: "All citizenship & naturalization practice tests →",
   landingAnswerBlock: (practiceLabel, freeCount, freeMinutes, examPassTail) =>
-    `UniPrep2Go's free ${practiceLabel} is a ${freeCount}-question, ${freeMinutes}-minute timed diagnostic with a free topic report and answer review — no email, no account. ${examPassTail}`,
+    `UniPrep2Go's free ${practiceLabel} is a ${freeCount}-question, ${freeMinutes}-minute timed diagnostic with a free topic report and short answer preview — no email, no account. ${examPassTail}`,
   examPassAnswerBlockTail: (q, min, slug) =>
     examPassAnswerBlockTailForExam({ questionCount: q, durationMinutes: min, slug }),
   sampleSectionHeading: (label) => `Sample ${label} practice questions`,

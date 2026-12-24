@@ -10,9 +10,19 @@ import {
   mockSessionModeLabel,
   parseMockSessionModeFromSource,
 } from "./mock-exams/session-mode";
+import { resolveExamSkuFromMockSlug } from "./exam-sku";
+import { EXAM_PASS_PRICE_USD } from "./mock-exams/exam-pass-buyer";
 import type { MockExamConfig } from "./mock-exams/types";
 import { getRedisClient } from "./redis";
 import { sendTelegramMessage } from "./telegram-client";
+
+/** Many mocks reserve a deck slug before the deck exists; say so instead of implying it is on sale. */
+function linkedDeckLine(event: FunnelEvent, mock?: MockExamConfig) {
+  const noDeck = mock ? resolveExamSkuFromMockSlug(mock.slug)?.hasDeck === false : false;
+  return noDeck
+    ? "Linked deck: none on sale (mock-only Exam Pass)"
+    : `Linked deck: ${mock?.linkedDeckSlug ?? event.deckSlug}`;
+}
 
 const NOTIFY_CHAT_ID_KEY = "telegram:notifyChatId";
 
@@ -121,7 +131,6 @@ export function toMockStartedMessage(
 ) {
   const mockTitle = mock?.title ?? event.source?.replace(/^mock:/, "") ?? "unknown mock";
   const mockSlug = mock?.slug ?? event.source?.match(/^mock:([^:]+)/)?.[1] ?? "unknown";
-  const linkedDeck = mock?.linkedDeckSlug ?? event.deckSlug;
   const mode = parseMockSessionModeFromSource(event.source);
   const modeLabel = mode ? mockSessionModeLabel(mode) : "unknown";
 
@@ -132,7 +141,7 @@ export function toMockStartedMessage(
     `Mock slug: ${mockSlug}`,
     `Mode: ${modeLabel}`,
     `Access: ${mockStartAccessLabel(event.source)}`,
-    `Linked deck: ${linkedDeck}`,
+    linkedDeckLine(event, mock),
   ];
 
   if (observation && observation.n >= 1) {
@@ -220,7 +229,7 @@ export function toMockInterestMessage(event: FunnelEvent, mock?: MockExamConfig,
     "",
     `Mock: ${mock?.title ?? event.source ?? "unknown"}`,
     `Mock slug: ${mock?.slug ?? "unknown"}`,
-    `Linked deck: ${mock?.linkedDeckSlug ?? event.deckSlug}`,
+    linkedDeckLine(event, mock),
     `Email: ${email ?? "n/a"}`,
     `Source: ${event.source ?? "unknown"}`,
     `Path: ${event.path ?? "n/a"}`,
@@ -290,7 +299,7 @@ export function toMockPassPaywallViewMessage(event: FunnelEvent, mock?: MockExam
     `Mock slug: ${mock?.slug ?? mockSlugFromSource(event.source) ?? "n/a"}`,
     `Where: ${paywallPlacementLabel(placement)}`,
     `Why: ${reason}`,
-    `Linked deck: ${mock?.linkedDeckSlug ?? event.deckSlug}`,
+    linkedDeckLine(event, mock),
     `Country: ${event.country ?? "n/a"}`,
     `Region: ${event.region ?? "n/a"}`,
     `City: ${event.city ?? "n/a"}`,
@@ -304,12 +313,12 @@ export function toMockPassPaywallViewMessage(event: FunnelEvent, mock?: MockExam
 export function toMockPassCheckoutClickMessage(event: FunnelEvent, mock?: MockExamConfig) {
   const placement = event.source?.match(/:pass:checkout:([a-z]+)/)?.[1] ?? "n/a";
   return [
-    "💳 UniPrep2Go Mock Pass — pay click ($19 unlimited)",
+    `💳 UniPrep2Go Exam Pass — pay click ($${EXAM_PASS_PRICE_USD} list)`,
     "",
     `Mock: ${mock?.title ?? "n/a"}`,
     `Mock slug: ${mock?.slug ?? mockSlugFromSource(event.source) ?? "n/a"}`,
     `Paywall: ${paywallPlacementLabel(placement === "n/a" ? undefined : placement)}`,
-    `Linked deck: ${mock?.linkedDeckSlug ?? event.deckSlug}`,
+    linkedDeckLine(event, mock),
     `Destination: ${event.destinationUrl ?? "n/a"}`,
     `Country: ${event.country ?? "n/a"}`,
     `Region: ${event.region ?? "n/a"}`,
@@ -344,7 +353,7 @@ export function toBankPassPaywallViewMessage(event: FunnelEvent, mock?: MockExam
     "Where: after the 9 free cards",
     `Mock: ${mock?.title ?? "n/a"}`,
     `Mock slug: ${mock?.slug ?? mockSlugFromSource(event.source) ?? "n/a"}`,
-    `Linked deck: ${mock?.linkedDeckSlug ?? event.deckSlug}`,
+    linkedDeckLine(event, mock),
     `Country: ${event.country ?? "n/a"}`,
     `Region: ${event.region ?? "n/a"}`,
     `City: ${event.city ?? "n/a"}`,
@@ -361,7 +370,7 @@ export function toBankPassCheckoutClickMessage(event: FunnelEvent, mock?: MockEx
     "",
     `Mock: ${mock?.title ?? "n/a"}`,
     `Mock slug: ${mock?.slug ?? mockSlugFromSource(event.source) ?? "n/a"}`,
-    `Linked deck: ${mock?.linkedDeckSlug ?? event.deckSlug}`,
+    linkedDeckLine(event, mock),
     `Destination: ${event.destinationUrl ?? "n/a"}`,
     `Country: ${event.country ?? "n/a"}`,
     `Visitor: ${event.visitorId ?? "n/a"}`,
@@ -376,7 +385,7 @@ export function toBankPassRedeemMessage(event: FunnelEvent, mock?: MockExamConfi
     "Carousel: question bank on the site",
     `Mock: ${mock?.title ?? "n/a"}`,
     `Mock slug: ${mock?.slug ?? mockSlugFromSource(event.source) ?? "n/a"}`,
-    `Linked deck: ${mock?.linkedDeckSlug ?? event.deckSlug}`,
+    linkedDeckLine(event, mock),
     `Country: ${event.country ?? "n/a"}`,
     `Visitor: ${event.visitorId ?? "n/a"}`,
     `Time: ${event.occurredAt}`,

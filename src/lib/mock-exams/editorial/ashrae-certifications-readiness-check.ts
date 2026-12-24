@@ -20,6 +20,7 @@ export const ashraeCertificationsEditorial: MockEditorialBundle = {
       paragraphs: [
         "ASHRAE says certification validates competence in critical job knowledge and skills. Its browse page groups the credentials into families: building decarbonisation (Certified Decarbonization Professional, CDP), building design (BEMP, Certified HVAC Designer, Healthcare Facility Design Professional and High-Performance Building Design Professional), building performance (Building Commissioning Professional and Building Energy Assessment Professional) and building operations (Operations & Performance Management Professional).",
         "**Each certification has its own requirements.** Eligibility, fees and the exam outline are set on that credential's own ASHRAE page, so check the one you want. UniPrep2Go is not affiliated with ASHRAE, and this check is independent practice, not ASHRAE exam material.",
+        "**OPMP is closing.** ASHRAE says all OPMP certifications expire on **31 December 2027**. Check the [OPMP page](https://www.ashrae.org/professional-development/ashrae-certification/certification-types/opmp-operations-and-performance-management-professional-certification) before applying. This check does not cover CDP.",
       ],
     },
     {
@@ -67,7 +68,7 @@ export const ashraeCertificationsEditorial: MockEditorialBundle = {
   faqs: [
     {
       question: "How many ASHRAE certifications are there?",
-      answer: "ASHRAE's browse page lists them in four families: building decarbonisation, building design, building performance and building operations. Each has its own page with its own requirements.",
+      answer: "ASHRAE's browse page lists them in four families: building decarbonisation, building design, building performance and building operations. Each has its own page with its own requirements. OPMP is being sunsetted and expires on 31 December 2027.",
     },
     {
       question: "Do all ASHRAE certifications have the same eligibility?",
@@ -76,10 +77,6 @@ export const ashraeCertificationsEditorial: MockEditorialBundle = {
     {
       question: "What are the BEMP eligibility routes?",
       answer: "One of four: a PE or architect licence plus 2 years of modelling, a bachelor's plus 5 years, an associate's or technical qualification plus 7 years, or a high school diploma plus 10 years. The last three include at least 2 years of energy modelling.",
-    },
-    {
-      question: "How much does the BEMP application cost?",
-      answer: "$495 for ASHRAE members, $295 for Developing Economies members and $745 for non-members. Non-native English speakers may apply for 30 extra minutes of testing time.",
     },
     {
       question: "How often must I recertify BEMP?",
@@ -96,6 +93,11 @@ export const ashraeCertificationsEditorial: MockEditorialBundle = {
       label: "ASHRAE — BEMP certification",
       url: "https://www.ashrae.org/professional-development/ashrae-certification/certification-types/bemp-building-energy-modeling-professional-certification",
       checked: CHECKED,
+    },
+    {
+      label: "ASHRAE — OPMP certification",
+      url: "https://www.ashrae.org/professional-development/ashrae-certification/certification-types/opmp-operations-and-performance-management-professional-certification",
+      checked: "24 Dec 2026",
     },
   ],
 };

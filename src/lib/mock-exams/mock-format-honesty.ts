@@ -132,6 +132,7 @@ function formatOfficialSegment(specs: OfficialFormatSpecs): string {
   if (specs.durationMinutes !== undefined) parts.push(`${specs.durationMinutes} minutes`);
   if (specs.passPercent !== undefined) parts.push(`${specs.passPercent}%`);
   const core = parts.join(" / ");
+  if (!specs.sourceHint) return core;
   return core ? `${core} (${specs.sourceHint})` : specs.sourceHint;
 }
 
@@ -170,7 +171,9 @@ export function buildMockOfficialSourceTrustBody(input: {
         : "";
     return (
       `Unofficial practice: our ${config.questionCount}-question, ${config.durationMinutes}-minute mock${passPart}; ` +
-      `the official exam is ${formatOfficialSegment(specs)}. ` +
+      (/varies by credential/i.test(input.examFacts?.passing_score ?? "")
+        ? `official exams differ by credential (most are ${formatOfficialSegment({ ...specs, sourceHint: "" })}). `
+        : `the official exam is ${formatOfficialSegment(specs)}. `) +
       "Questions are original UniPrep2Go study aids — not leaked official items."
     );
   }
