@@ -188,7 +188,7 @@ const LEben_GUIDE_DE: CitizenshipGuideContent = {
   slug: "leben-in-deutschland-readiness-check",
   examLabel: "Einbürgerungstest / Leben in Deutschland",
   comparisonNote:
-    "Das BAMF veröffentlicht den offiziellen 33-Fragen-Einbürgerungstest. Diese Seite ist ein längerer kostenloser Diagnosetest zu ähnlichen Themen — kein Prüfungszentrumsmaterial.",
+    "Der offizielle Einbürgerungstest, den das BAMF veröffentlicht, hat 33 Fragen. Unsere Übung zu ähnlichen Themen ist länger und kostenlos, stammt aber nicht aus einem Prüfungszentrum.",
   rows: [
     { label: "Fragen", official: "33 Multiple-Choice", diagnostic: "60 Multiple-Choice" },
     { label: "Zeit", official: "60 Minuten", diagnostic: "60 Minuten" },
@@ -210,33 +210,33 @@ const LEben_GUIDE_DE: CitizenshipGuideContent = {
     },
   ],
   languageVsCivics: {
-    heading: "Einbürgerungstest ist Staatskunde — nicht Goethe, telc, ÖSD oder DTZ",
+    heading: "Ist der Einbürgerungstest auch ein Deutschtest?",
     paragraphs: [
-      "Leben in Deutschland / Einbürgerungstest prüft Gesellschafts- und Verfassungswissen auf Deutsch. Das ist getrennt von Deutschsprachzertifikaten (Goethe, telc, ÖSD, DTZ), die viele Einbürgerungsdossiers zusätzlich verlangen.",
-      "Manche Integrationswege nutzen eine kürzere LiD-Variante (15 richtig) — klären Sie vor der Anmeldung, ob Sie Einbürgerungstest (17) oder Integrations-LiD brauchen.",
+      "Nein. Er fragt auf Deutsch, was Sie über Gesellschaft und Verfassung wissen. Ein Sprachzertifikat wie Goethe, telc, ÖSD oder DTZ ist etwas anderes, und viele Einbürgerungsanträge verlangen es zusätzlich.",
+      "Für den Integrationskurs reichen im Test „Leben in Deutschland“ 15 richtige Antworten, für die Einbürgerung brauchen Sie 17. Klären Sie vor der Anmeldung, welche Grenze für Sie gilt.",
     ],
   },
-  failTrapsHeading: "Typische Fehler vor dem BAMF-Termin",
+  failTrapsHeading: "Was vor dem BAMF-Termin oft schiefgeht",
   failTraps: [
     {
-      title: "Nur Bundesthemen und kein Bundesland",
+      title: "Das eigene Bundesland vergessen",
       detail:
-        "Etwa ein Drittel der offiziellen Aufgaben kann landesspezifisch sein. Laden Sie den Fragenkatalog für Ihr Bundesland von BAMF herunter und üben Sie ihn getrennt von diesem Bundes-Diagnoseblock.",
+        "Drei der 33 Fragen betreffen Ihr Bundesland. Laden Sie deshalb beim BAMF auch die Fragen für Ihr Land herunter und lernen Sie sie zusätzlich zu unserer Übung.",
     },
     {
-      title: "Deutsch-A2-Vokabeldeck als Staatskunde-Ersatz",
+      title: "Vokabeln statt Staatskunde lernen",
       detail:
-        "Sprachkarten ersetzen nicht den Einbürgerungstest-Katalog. Kombinieren Sie Sprache mit Staatskunde-MCQs — das verknüpfte Anki-Bündel deckt Staatskunde ab, keine telc-Grammatik.",
+        "Ein A2-Vokabeldeck hilft beim Deutsch, ersetzt aber den Fragenkatalog nicht. Üben Sie beides. Unser Anki-Deck deckt Staatskunde ab, keine telc-Grammatik.",
     },
     {
-      title: "Einbürgerungstest mit allgemeinem Integrations-LiD verwechseln",
+      title: "Die falsche Bestehensgrenze im Kopf haben",
       detail:
-        "Einbürgerung braucht meist 17/33. Manche Aufenthalts-/Integrationswege akzeptieren 15/33. Prüfen Sie Ihren Weg auf bamf.de, bevor Sie für die falsche Grenze optimieren.",
+        "Für die Einbürgerung brauchen Sie meist 17 von 33. Bei manchen Aufenthalts- und Integrationswegen reichen 15 von 33. Schauen Sie auf bamf.de nach, was für Sie gilt.",
     },
     {
-      title: "55 % in dieser 60-Fragen-Übung mit 17/33 am Prüfungstag gleichsetzen",
+      title: "Unsere 55 % für das Prüfungsergebnis halten",
       detail:
-        "Andere Länge, andere Bestehensregel. Nutzen Sie diese Übung für Themen-Scores, dann einen strengen 33-Fragen-Block zur offiziellen Schwelle, bevor Sie die Testgebühr zahlen.",
+        "Unsere Übung hat 60 Fragen und eine eigene Grenze, die Prüfung verlangt 17 von 33. Sehen Sie hier, welche Themen schwach sind. Bevor Sie die Testgebühr zahlen, machen Sie noch einen Durchgang mit 33 Fragen und der offiziellen Grenze.",
     },
   ],
   blogAngleSlug: "germany-einbuergerungstest-vs-leben-in-deutschland-difference",

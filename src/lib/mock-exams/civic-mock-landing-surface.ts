@@ -56,7 +56,7 @@ const SURFACE_BY_SLUG: Readonly<Record<string, SurfaceRow>> = {
     headline: "Leben in Deutschland — kostenlose Übungsprüfung",
     eyebrow:
       "BAMF — Einbürgerungstest / Leben in Deutschland (33 Fragen offiziell) · Übungstest",
-    heroLine: "Zeitgesteuerter Trainingslauf zu LiD-Themen — Schwächen mit dem verknüpften Anki-Deck schließen.",
+    heroLine: "Üben Sie die LiD-Themen unter Zeit und wiederholen Sie, was noch nicht sitzt, mit dem passenden Anki-Deck.",
     headerCta: "Kostenlose Übung",
     unofficialNote: "Unabhängiges Training — kein offizielles BAMF-Material.",
     heroPassLine: (config, cards) =>

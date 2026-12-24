@@ -22,7 +22,10 @@ type PracticeStartProps = {
   setMode: (mode: MockSessionMode) => void;
   onStart: () => void;
   onRedeemed: (remaining: number) => void;
-  locked: boolean;
+  /** Page scripts are not ready yet, so a click would be lost. */
+  disabled: boolean;
+  /** The reader has pressed Start and the session is on its way. */
+  starting: boolean;
   resume: boolean;
   fullAccess: boolean;
   accessNote: string | null;
@@ -33,7 +36,7 @@ type PracticeStartProps = {
 
 export function PracticeStart({
   practice: { title, headline, hasDeck, scopeNote }, config, cardCount, mode, setMode,
-  onStart, onRedeemed, locked, resume, fullAccess, accessNote, error, checkoutUrl, alternate,
+  onStart, onRedeemed, disabled, starting, resume, fullAccess, accessNote, error, checkoutUrl, alternate,
 }: PracticeStartProps) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   const count = fullAccess ? config.questionCount : freeQuestionCount;
@@ -75,9 +78,9 @@ export function PracticeStart({
       <p className="mt-2 text-[13px] text-muted" id="mode-caption">
         {mode === "exam" ? "Exam mode: review after you finish." : "Learn mode: check each answer as you go."}
       </p>
-      <button type="button" onClick={onStart} disabled={locked} aria-busy={locked}
+      <button type="button" onClick={onStart} disabled={disabled || starting} aria-busy={starting}
         className="mt-5 min-h-[52px] w-full rounded-[6px] bg-navy px-3 font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-60">
-        {locked ? "Starting…" : action}
+        {starting ? "Starting…" : action}
       </button>
       {error && <p className="mt-2 text-sm text-[#7a2e2e]" role="alert">{error}</p>}
       {!fullAccess && (

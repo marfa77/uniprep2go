@@ -4,10 +4,10 @@ import { EXAM_PASS_PRICE_USD } from "../exam-pass-buyer";
 const CHECKED = "23 Nov 2026";
 
 const CFA_L1_2027_ROWS: MockEditorialBundle["weightTable"] = {
-  heading: "CFA Level I topic weights for 2027 exams (what changed)",
+  heading: "How the CFA Level I topic weights change for 2027",
   introParagraphs: [
-    "From the 2027 exam cycle, CFA Institute retitled several topics and shifted weight bands. Quantitative Methods, Financial Statement Analysis, Equities, and Fixed Income now share the **11–14%** band — the same tier as each other, not a single ethics-heavy headline.",
-    "Per-topic question counts on this check come from the live question bank at render time.",
+    "If you sit in the 2027 exam cycle, check that your study plan uses the new weights. CFA Institute renamed several topics and moved some of the ranges.",
+    "Quantitative Methods, Financial Statement Analysis, Equities and Fixed Income are now each **11–14%** of the exam. Ethics is still large, but it no longer stands alone at the top.",
   ],
   rows: [
     {
@@ -76,7 +76,7 @@ const CFA_L1_2027_ROWS: MockEditorialBundle["weightTable"] = {
     },
   ],
   footnoteParagraphs: [
-    "Official weights: CFA Institute Level I exam page (2027 table). Questions on this check: drawn from the configured session topic quotas for this mock.",
+    "The official weights come from the 2027 table on CFA Institute's Level I exam page. The question counts show how many questions our own practice test takes from each topic. It is not an official CFA Institute test.",
   ],
 };
 
@@ -84,41 +84,43 @@ export const cfaLevel1Editorial: MockEditorialBundle = {
   slug: "cfa-level-1-readiness-check",
   replaceExamFactsDomainWeights: true,
   howToPrepare:
-    "Use the free 25-question start to rank 2027 topic bands, then study the largest weights first (Quant, FSA, Equities, Fixed Income, Ethics). Pair curriculum readings with the CFA Level 1 Anki deck and full 60-question timed mocks on the Exam Pass before CFA Institute official tests.",
+    "Start with the free 25 questions to see where you are weak under the 2027 topics. Then give the most time to the heaviest ones: Quantitative Methods, Financial Statement Analysis, Equities, Fixed Income and Ethics. Read the curriculum, review with the CFA Level 1 Anki deck, and do timed 60-question practice tests before you move on to CFA Institute's official ones.",
   weightTable: CFA_L1_2027_ROWS,
   sections: [
     {
-      heading: "Level I exam format and question style",
+      heading: "What the Level I exam looks like",
       paragraphs: [
-        "The Level I exam is **180 three-option multiple-choice questions** in **two 135-minute sessions** of 90 questions (~90 seconds each).",
-        "Stems avoid except/true/false patterns; CFA Institute minimizes “not” where possible. All questions are equally weighted with **no penalty for wrong answers**.",
+        "You get **180 multiple-choice questions with three options each**, split into **two sessions of 135 minutes** with 90 questions apiece. That works out to about 90 seconds a question.",
+        "CFA Institute avoids “except” and “true or false” wording, and keeps “not” to a minimum where it can. Every question counts the same and there is **no penalty for a wrong answer**, so never leave one blank.",
       ],
     },
     {
-      heading: "Dates, fees and how often you can sit",
+      heading: "When you can sit and what it costs",
       paragraphs: [
-        "Exams run **four times per year** (typically February, May, August, November). You may sit **at most twice per calendar year**, not in consecutive windows or within six months of each other.",
-        "Level I fee is **USD 1,140 early / 1,490 standard**; the one-time enrollment fee was removed from 29 April 2025. Rescheduling within a window costs **USD 250**. Check the [current window on CFA Program dates and fees](https://www.cfainstitute.org/programs/cfa-program/dates-fees) before you register.",
+        "The exam runs **four times a year**, typically in February, May, August and November. You can sit **at most twice in a calendar year**, and your attempts cannot be in back-to-back windows or within six months of each other.",
+        "Level I costs **USD 1,140 if you register early and USD 1,490 at the standard rate**. The one-time enrollment fee was removed from 29 April 2025. Moving your appointment within a window costs **USD 250**.",
+        "Before you register, check the [current window on CFA Program dates and fees](https://www.cfainstitute.org/programs/cfa-program/dates-fees).",
       ],
     },
     {
-      heading: "Results and the minimum passing score",
+      heading: "How you find out whether you passed",
       paragraphs: [
-        "Results arrive by email **within about 5–7 weeks** after the window closes: pass/fail, topic performance, and a scale score versus the minimum passing score (MPS).",
-        "CFA Institute sets the MPS after significant curriculum or population changes and otherwise maintains it through equating — there is **no fixed published percentage**. UniPrep’s **70% readiness target** is a diagnostic bar, not the official pass mark. See [CFA exam results](https://www.cfainstitute.org/programs/cfa-program/candidate-resources/exam-results) and CFA Institute’s pass-rate methodology — we do not quote pass-rate percentages here.",
+        "Your result arrives by email **about 5–7 weeks** after the window closes. It shows pass or fail, how you did by topic, and your scale score next to the minimum passing score (MPS).",
+        "There is **no fixed published percentage** for passing. CFA Institute sets the MPS after significant changes to the curriculum or the candidate population, and otherwise keeps it steady through equating. The **70% readiness target** on our practice test is our own yardstick and is separate from the official pass mark. The official explanation is on [CFA exam results](https://www.cfainstitute.org/programs/cfa-program/candidate-resources/exam-results).",
       ],
     },
     {
-      heading: "Practical Skills Module (PSM)",
+      heading: "The Practical Skills Module (PSM) you also need",
       paragraphs: [
-        "You must complete **one PSM at each level** before CFA Institute releases exam results, and you cannot reuse the same module at another level.",
+        "Before CFA Institute releases your result, you must complete **one PSM for that level**. You cannot reuse the same module at another level, so it is worth putting it on your calendar early.",
       ],
     },
     {
-      heading: "A 12-week plan that uses this mock",
+      heading: "A 12-week plan",
       paragraphs: [
-        "**Week 0:** Free 25-question start. **Weeks 1–8:** Curriculum by 2027 weight — largest bands first — plus the [CFA Level 1 Anki deck](/decks/cfa-level-1-anki-deck). **Weeks 9–10:** Full **60-question timed runs** on the Exam Pass, aiming for the 70% readiness target on every topic. **Weeks 11–12:** CFA Institute official mocks in the Learning Ecosystem, then a final UniPrep run.",
-        "Successful candidates report **over 300 hours per level** on average (CFA Institute Level II preparation guidance applies to total study commitment per level).",
+        "Take the free 25 questions before you open a book. Some will feel unfair, and that is fine: you want to see which topics you already half know.",
+        "Spend weeks 1 to 8 on the curriculum, heaviest 2027 topics first, and keep the [CFA Level 1 Anki deck](/decks/cfa-level-1-anki-deck) for the train. In weeks 9 and 10, do **timed 60-question runs** with the Exam Pass and aim for 70% on every topic. In weeks 11 and 12, take CFA Institute's official mocks in the Learning Ecosystem, then finish with one more run of ours.",
+        "Twelve weeks is only the outline, so check your total hours. CFA Institute's Level II preparation guidance says successful candidates report **over 300 hours per level** on average.",
       ],
     },
   ],
@@ -126,27 +128,27 @@ export const cfaLevel1Editorial: MockEditorialBundle = {
     {
       question: "Did the CFA Level 1 topic weights change for 2027?",
       answer:
-        "Yes. Ethics is now 10–15% (was 15–20%); Quant is 11–14% (was 6–9%); Derivatives is 6–9% and renamed Derivatives and Risk Management; Corporate Issuers is Corporate Finance; Equities and Portfolio Management are Equities and Portfolio Construction — see the 2027 table on cfainstitute.org (checked 23 Nov 2026).",
+        "Yes. Ethics is now 10–15% (was 15–20%), Quant is 11–14% (was 6–9%), and Derivatives, renamed Derivatives and Risk Management, is 6–9%. Corporate Issuers is now called Corporate Finance, and the two equity and portfolio topics are Equities and Portfolio Construction.",
     },
     {
       question: "How much does the CFA Level 1 exam cost?",
       answer:
-        "USD 1,140 early / 1,490 standard; no enrollment fee; USD 250 to reschedule within a window (cfainstitute.org dates and fees, checked 23 Nov 2026).",
+        "USD 1,140 with early registration or USD 1,490 at the standard rate, with no enrollment fee. Rescheduling within a window costs USD 250.",
     },
     {
       question: "How many times a year can I take CFA Level 1?",
       answer:
-        "Up to twice per calendar year, not in consecutive windows or within six months (CFA Institute, checked 23 Nov 2026).",
+        "Up to twice in a calendar year. The two attempts cannot be in consecutive windows or within six months of each other.",
     },
     {
       question: "When do CFA Level 1 results come out and what is the passing score?",
       answer:
-        "Typically within 5–7 weeks after the window; CFA Institute sets the MPS each cycle — not a fixed percent (cfainstitute.org exam results, checked 23 Nov 2026).",
+        "Results typically come within 5–7 weeks after the window. CFA Institute sets the minimum passing score, and it is not a fixed percentage.",
     },
     {
       question: "What is the PSM requirement?",
       answer:
-        "One Practical Skills Module per level before results are released; cannot repeat the same module at another level (cfainstitute.org, checked 23 Nov 2026).",
+        "You need one Practical Skills Module per level before your results are released. A module you used at one level does not count again at another.",
     },
   ],
   sources: [
@@ -171,5 +173,5 @@ export const cfaLevel1Editorial: MockEditorialBundle = {
       checked: CHECKED,
     },
   ],
-  ctaAfterWeights: `See which 2027 topics you're weakest in. Take the **free 25-question start** (no signup); unlimited 60-question timed mocks are **$${EXAM_PASS_PRICE_USD} Exam Pass** (lifetime).`,
+  ctaAfterWeights: `Find out which 2027 topics are your weak ones. The **first 25 questions are free**, no signup, and you can retake them as often as you like. The **$${EXAM_PASS_PRICE_USD} Exam Pass**, paid once, opens the timed 60-question test.`,
 };

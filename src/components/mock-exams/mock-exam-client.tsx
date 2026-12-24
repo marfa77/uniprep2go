@@ -1221,9 +1221,18 @@ export function MockExamClient({
         cardCount={linkedDeckCardCount}
         mode={selectedMode}
         setMode={setSelectedMode}
-        onStart={() => void startMock(selectedMode, "landing")}
+        onStart={() => {
+          if (startLocked) {
+            // The pass check is still running: remember the click and start as soon as it is done.
+            pendingHeroStartRef.current = true;
+            setPendingHeroStart(true);
+            return;
+          }
+          void startMock(selectedMode, "landing");
+        }}
         onRedeemed={handleRedeemed}
-        locked={startLocked}
+        disabled={!accessHydrated || !hasQuestionBank}
+        starting={startBusy || pendingHeroStart}
         resume={freeAttemptInProgress(freeAttempt, config.slug)}
         fullAccess={examPassUnlocked || startDecision === "paid"}
         accessNote={accessNote}

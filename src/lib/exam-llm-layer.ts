@@ -341,7 +341,7 @@ export const HIGH_INTENT_MOCK_BLOCKS: HighIntentMockBlock[] = [
     query: "CDA practice test free (Child Development Associate)",
     mockSlug: "cda-childcare-readiness-check",
     disambiguation:
-      "Council for Professional Recognition CDA Exam is 65 multiple-choice questions (60 + 5 photo scenarios) in 1 hour 45 minutes at Pearson VUE, pass/fail — this 60-question / 75-minute readiness check scores the four CDA competency groups; not Council material and not the dental-assistant (DANB) CDA.",
+      "Council for Professional Recognition CDA Exam is 65 multiple-choice questions (60 + 5 photo scenarios) in 1 hour 55 minutes at Pearson VUE, pass/fail — this 60-question / 75-minute readiness check scores the four CDA competency groups; not Council material and not the dental-assistant (DANB) CDA.",
   },
   {
     query: "DANB GC practice test free",

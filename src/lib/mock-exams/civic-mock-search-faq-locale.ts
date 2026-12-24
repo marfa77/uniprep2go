@@ -367,8 +367,8 @@ export function buildCivicMockSearchFaqs(
         ? `¿Qué puntuación necesitas en esta ${label}?`
         : locale === "de"
           ? deMasculineUebungstest
-            ? `Welche Punktzahl brauchst du bei diesem ${label}?`
-            : `Welche Punktzahl brauchst du bei dieser ${label}?`
+            ? `Welche Punktzahl brauchen Sie bei diesem ${label}?`
+            : `Welche Punktzahl brauchen Sie bei dieser ${label}?`
           : locale === "fr"
             ? `Quel score viser sur ce ${label} ?`
             : locale === "nl"

@@ -1,3 +1,4 @@
+import { EXAM_PASS_PRICE_USD } from "../../mock-exams/editorial/config-copy";
 import type { BlogPostDraft } from "../types";
 
 export const examPrepToolsComparisonPost: BlogPostDraft = {
@@ -16,14 +17,14 @@ export const examPrepToolsComparisonPost: BlogPostDraft = {
     "finra-sie-exam-prep-why-people-fail",
   ],
   intro:
-    "If you have an exam coming up, you probably don't need another list of 50 study websites. You need to know **which tool will actually help you pass** — without wasting weeks on material you already know or paying for a full course when you only need to fix a few weak areas. Maybe you've already studied and want to know whether you're ready. Maybe you need free questions, a large Q-bank, an AI tutor, flashcards, or a way to memorize formulas. Or your exam is close and you simply need to find out **where you're still losing points**. Different platforms solve these problems differently. This guide compares **OpenExamPrep, Career Employer, Anki, Quizlet, UWorld, Kaplan, official exam resources, and UniPrep2Go** so you can choose for the stage you're at. The key question isn't “Which platform is the best?” It's: **What do I need to do next to improve my exam result?**",
+    "There is no single best one, so pick by what you need next. For the rules of your exam, go to the official provider. For a lot of free questions, look at **OpenExamPrep** or **Career Employer**; for a full paid course, **UWorld** or **Kaplan**; for memorizing, **Anki** or **Quizlet**. If you have already studied and want to know where you are still losing points, that is what **UniPrep2Go** is for. UniPrep2Go is our product and we sell one of the options in this comparison, so read our part of it with that in mind.",
   mockSlug: "series-63-readiness-check",
   deckSlug: "series-63-anki-deck",
   cta: {
     mockLabel: "Start a free timed mock",
     deckLabel: "Series 63 flashcards",
     summary:
-      "Already studied? Take one timed UniPrep2Go mock (first attempt free, no signup), read the weak-topic report, then drill only those rows — not another 500 random questions.",
+      "Already studied? Try the first 25 questions of a timed UniPrep2Go mock free, with no signup, see which topics are weak, and spend your next sessions on those.",
     extraLinks: [
       { href: "/mock-exams/sie-full-mock", label: "SIE timed mock" },
       { href: "/mock-exams/ptcb-pharmacy-technician-mock", label: "PTCB timed mock" },
@@ -69,39 +70,14 @@ export const examPrepToolsComparisonPost: BlogPostDraft = {
             ],
           ],
         },
-        {
-          type: "p",
-          text: "There isn't one universal winner. If you need official information, start with the exam sponsor. If you need thousands of detailed items, a premium Q-bank may be right. If you want free practice across a huge range of exams, OpenExamPrep or Career Employer may be better. If you want spaced repetition, use Anki. If you want AI from your own notes, consider Quizlet. If you've already studied and want to **find your weak topics first, focus on them, and retest**, that's [UniPrep2Go's timed-mock loop](/mock-exams).",
-        },
       ],
     },
     {
-      heading: "The five types of exam-prep tools",
+      heading: "Official exam preparation",
       blocks: [
         {
-          type: "topics",
-          items: [
-            {
-              title: "Official exam preparation",
-              body: "Verify format, eligibility, registration, outline, passing rules, and official practice on the exam body's site. Example: [CFA Institute candidate resources](https://www.cfainstitute.org/programs/cfa-program/candidate-resources). Official materials are the final authority on the actual exam.",
-            },
-            {
-              title: "Premium question banks",
-              body: "[UWorld](https://www.uworld.com/) (for example CPA: large Q-bank, practice exams, SmartPath-style analytics) and [Kaplan](https://www.kaplanfinancial.com/) (customizable QBanks, checkpoint exams) are built for comprehensive paid preparation — not a three-topic repair sprint.",
-            },
-            {
-              title: "Free exam-prep platforms",
-              body: "[OpenExamPrep](https://open-exam-prep.com/exams) offers a large free library of questions and exam pages, plus guides, flashcards, podcasts, and AI helpers. [Career Employer](https://careeremployer.com/) offers free tests, guides, flashcards, and cheat sheets — and a public first-attempt data layer. Best when you want a lot of material without buying a course.",
-            },
-            {
-              title: "Flashcard and AI study platforms",
-              body: "[Anki](https://apps.ankiweb.net/) is a spaced-repetition engine (SM-2 / FSRS). [Quizlet](https://help.quizlet.com/hc/en-us/articles/25946589648013-Studying-with-Practice-Tests) can generate flashcards, guides, and timed practice tests from uploaded notes. Excellent for recall; they do not start from your exam blueprint unless you (or a publisher) put that content in.",
-            },
-            {
-              title: "Diagnostic + targeted repair",
-              body: "Find the gaps first. UniPrep2Go is built here: timed mock → topic report → Anki/PDF on those rows → retest. See the [SIE](/mock-exams/sie-full-mock), [Series 63](/mock-exams/series-63-readiness-check), [PTCB](/mock-exams/ptcb-pharmacy-technician-mock), or [CFA Level 1](/mock-exams/cfa-level-1-readiness-check) checks.",
-            },
-          ],
+          type: "p",
+          text: "Start here, whatever else you use. The exam organization has the final word on format, outline, eligibility, registration, scoring and official practice. Two examples are [CFA Institute candidate resources](https://www.cfainstitute.org/programs/cfa-program/candidate-resources) and [ASCP BOC exam prep](https://www.ascp.org/education/certification-credentials/bocexamprep), which includes Interactive Practice Exams with topic filters and peer comparison. Independent sites add to these and do not replace them.",
         },
       ],
     },
@@ -110,11 +86,11 @@ export const examPrepToolsComparisonPost: BlogPostDraft = {
       blocks: [
         {
           type: "p",
-          text: "[OpenExamPrep](https://open-exam-prep.com/) is one of the largest free libraries in this comparison. It offers a very large free question library and exam pages, plus study guides, flashcards, podcasts, and AI assistance ([their exams index](https://open-exam-prep.com/exams)).",
+          text: "[OpenExamPrep](https://open-exam-prep.com/) is one of the largest free libraries here. It has a very large question library and exam pages, plus study guides, flashcards, podcasts and AI help ([their exams index](https://open-exam-prep.com/exams)).",
         },
         {
           type: "p",
-          text: "What it does well is **breadth**. If you have an obscure certification and want free material immediately, it is one of the first places to check. The trade-off is the same: it answers “What free material is available for my exam?” UniPrep2Go answers “What should I study next?” after a timed diagnostic.",
+          text: "Its strength is breadth. If your certification is unusual and you want free material today, it is one of the first places to check.",
         },
       ],
     },
@@ -123,46 +99,11 @@ export const examPrepToolsComparisonPost: BlogPostDraft = {
       blocks: [
         {
           type: "p",
-          text: "[Career Employer](https://careeremployer.com/) combines free preparation with **aggregate learner-performance data**. It publishes a public [data dashboard](https://careeremployer.com/data) on how its own learners perform. That is more than a simple question bank.",
+          text: "[Career Employer](https://careeremployer.com/) offers free tests, study guides, flashcards and cheat sheets, and it also publishes how its learners perform on a public [data dashboard](https://careeremployer.com/data). Practice pages can report first-attempt accuracy by section against exam weighting, which shows where improvement may recover the most points. Their [CPP practice test](https://careeremployer.com/test-prep/practice-tests/cpp-practice-test) discussion of Core Payroll versus Accounting is an example.",
         },
         {
           type: "p",
-          text: "Practice pages can report section-level first-attempt accuracy against exam weighting — not only the lowest-scoring topic, but where improvement may recover the most points (for example their [CPP practice test](https://careeremployer.com/test-prep/practice-tests/cpp-practice-test) discussion of Core Payroll vs Accounting). Methodology uses first attempts, excludes answers after explanations, filters bots, and applies sample-size floors before publishing blocks. That transparency is unusual and worth crediting.",
-        },
-        {
-          type: "p",
-          text: "Limitation they document themselves: statistics describe **Career Employer learners on Career Employer questions**, not the official exam population. A “student” is a browser, not necessarily a unique human; the sample is self-selected. So its accuracy figures are not official pass rates.",
-        },
-      ],
-    },
-    {
-      heading: "UniPrep2Go",
-      blocks: [
-        {
-          type: "p",
-          text: "UniPrep2Go’s workflow is **free timed mock → weak-topic report → targeted study → retest**. The product is not the largest library. After the mock you repair with an exam-mapped Anki deck or a short PDF, then sit the check again. Try [all mocks](/mock-exams), or go straight to [SIE](/mock-exams/sie-full-mock) / [SIE Anki](/decks/sie-exam-anki-deck), [Series 63](/mock-exams/series-63-readiness-check) / [Series 63 flashcards](/decks/series-63-anki-deck), [PTCB](/mock-exams/ptcb-pharmacy-technician-mock) / [PTCB Anki](/decks/ptcb-pharmacy-technician-anki-deck), [CFA Level 1](/mock-exams/cfa-level-1-readiness-check) / [CFA L1 Anki](/decks/cfa-level-1-anki-deck), [FRM Part 1](/mock-exams/frm-part-1-readiness-check), or [ASCP MLS](/mock-exams/ascp-mls-readiness-check).",
-        },
-        {
-          type: "p",
-          text: "It is most useful when you have already studied some of the material, the exam is approaching, you don't want another full course, and you want diagnosis plus spaced repetition. OpenExamPrep emphasizes breadth. Career Employer emphasizes free prep + aggregate learner data. UniPrep2Go emphasizes **your performance → your weak topics → your next study action**. Free 25-question diagnostic, no signup; we do not publish invented cohort stats until first exam-mode completes clear a real sample floor.",
-        },
-      ],
-    },
-    {
-      heading: "Anki",
-      blocks: [
-        {
-          type: "p",
-          text: "[Anki](https://apps.ankiweb.net/) is a learning engine, not an exam publisher. Difficult cards return more often; known cards recede. Excellent for vocabulary, formulas, definitions, and regs. The gap is **what should go in the deck**. UniPrep2Go + Anki is the intended pair: the mock names the weak topics; the [exam-specific .apkg](/decks) is what you recall. See also [Anki vs Quizlet for licensing exams](/blog/anki-vs-quizlet-professional-exam-prep).",
-        },
-      ],
-    },
-    {
-      heading: "Quizlet",
-      blocks: [
-        {
-          type: "p",
-          text: "[Quizlet](https://quizlet.com/features/ai-study-tools) can turn your notes or PDF into flashcards, guides, and practice tests with configurable question count, types, and timer ([Practice Tests help](https://help.quizlet.com/hc/en-us/articles/25946589648013-Studying-with-Practice-Tests)). Strength: convenience from **your** material. UniPrep2Go starts from the **exam blueprint and a timed diagnostic**, not a blank upload. Quizlet: “Give me material and I'll help you study it.” UniPrep2Go: “Let's first find out what you need to study.” A weak-topic report on AI-generated items from unvetted notes is not the same as a blueprint-mapped mock.",
+          text: "Their method uses first attempts, excludes answers given after explanations, filters bots and requires a minimum sample before publishing. That openness is unusual and deserves credit. They also document the limits: the numbers describe Career Employer learners on Career Employer questions, the sample is self-selected, and a \"student\" is a browser rather than necessarily one person. These are not official pass rates.",
         },
       ],
     },
@@ -171,21 +112,50 @@ export const examPrepToolsComparisonPost: BlogPostDraft = {
       blocks: [
         {
           type: "p",
-          text: "[UWorld](https://www.uworld.com/) wins on Q-bank depth, explanations, and exam simulation (for example [CPA practice exams / SmartPath](https://accounting.uworld.com/cpa-review/cpa-courses/features/practice-exams/)). UniPrep2Go should not pretend to beat that. [Kaplan Financial](https://www.kaplanfinancial.com/) is the traditional course + QBank + checkpoints model — strong for first-timers who want a full program. [Mometrix](https://www.mometrix.com/) is simplified guides/courses/flashcards. UniPrep2Go is the lighter diagnostic layer you can run **after** a course, not instead of official or premium instruction when you still need to learn the curriculum.",
+          text: "If you still need to learn the material from the start, a paid course may be worth it. [UWorld](https://www.uworld.com/) is strong on question bank depth, explanations and exam simulation, for example its [CPA practice exams and SmartPath](https://accounting.uworld.com/cpa-review/cpa-courses/features/practice-exams/). We do not claim to beat that.",
+        },
+        {
+          type: "p",
+          text: "[Kaplan Financial](https://www.kaplanfinancial.com/) is the traditional course with customizable question banks and checkpoint exams, and suits first-timers who want a full program. [Mometrix](https://www.mometrix.com/) offers simplified guides, courses and flashcards.",
         },
       ],
     },
     {
-      heading: "Official exam preparation",
+      heading: "Anki or Quizlet for memorizing",
       blocks: [
         {
           type: "p",
-          text: "Start with the exam organization for format, outline, eligibility, scoring, and official practice. [CFA Institute candidate resources](https://www.cfainstitute.org/programs/cfa-program/candidate-resources). [ASCP BOC exam prep](https://www.ascp.org/education/certification-credentials/bocexamprep), including Interactive Practice Exams with topic filters and peer comparison. Independent sites complement that. They do not replace it.",
+          text: "[Anki](https://apps.ankiweb.net/) is a spaced-repetition engine (SM-2 or FSRS): hard cards come back often and easy ones fade out. It gives you control over intervals and is very good for vocabulary, formulas, definitions and regulations. It does not decide what goes in the deck.",
+        },
+        {
+          type: "p",
+          text: "[Quizlet](https://quizlet.com/features/ai-study-tools) can turn your notes or a PDF into flashcards, guides and practice tests with your choice of question count, types and timer ([Practice Tests help](https://help.quizlet.com/hc/en-us/articles/25946589648013-Studying-with-Practice-Tests)). It is convenient and good for collaboration, but the result is only as good as what you upload, and it does not start from your exam's blueprint unless you or a publisher put that in.",
+        },
+        {
+          type: "p",
+          text: "For a licensing exam the cards matter more than the app. An outdated card on a perfect schedule is still outdated. There is more in [Anki vs Quizlet for professional exams](/blog/anki-vs-quizlet-professional-exam-prep).",
         },
       ],
     },
     {
-      heading: "Head-to-head",
+      heading: "UniPrep2Go, our own tool",
+      blocks: [
+        {
+          type: "p",
+          text: "You take a timed mock, read a report of your weak topics, study those with an exam-mapped Anki deck or a short PDF, and test again. It is not the largest library. It helps most when you have studied already, the exam is close and you don't want another full course.",
+        },
+        {
+          type: "p",
+          text: `The first 25 questions of a mock are free with no signup, and you can retake them as often as you like. The rest comes with the $${EXAM_PASS_PRICE_USD} Exam Pass, paid once. Our mocks are our own practice tests, not official ones.`,
+        },
+        {
+          type: "p",
+          text: "You can browse [all mocks](/mock-exams) or go straight to [SIE](/mock-exams/sie-full-mock) and [SIE Anki](/decks/sie-exam-anki-deck), [Series 63](/mock-exams/series-63-readiness-check) and [Series 63 flashcards](/decks/series-63-anki-deck), [PTCB](/mock-exams/ptcb-pharmacy-technician-mock) and [PTCB Anki](/decks/ptcb-pharmacy-technician-anki-deck), [CFA Level 1](/mock-exams/cfa-level-1-readiness-check) and [CFA L1 Anki](/decks/cfa-level-1-anki-deck), [FRM Part 1](/mock-exams/frm-part-1-readiness-check) or [ASCP MLS](/mock-exams/ascp-mls-readiness-check). All exam decks are under [decks](/decks).",
+        },
+      ],
+    },
+    {
+      heading: "Side by side",
       blocks: [
         {
           type: "table",
@@ -214,119 +184,40 @@ export const examPrepToolsComparisonPost: BlogPostDraft = {
         },
         {
           type: "p",
-          text: "*First UniPrep2Go mock free, no signup; further attempts are paid. †Aggregate “what learners miss” stays unpublished until first exam-mode completes meet a real sample floor — we will not invent Career Employer-scale tables.",
+          text: "*The first 25 UniPrep2Go questions are free with no signup; the rest needs the Exam Pass. †We will not publish figures on what learners miss until enough first attempts in exam mode have been completed, with bots removed.",
         },
       ],
     },
     {
-      heading: "Career Employer vs OpenExamPrep",
+      heading: "Should you pay, and what to check first",
       blocks: [
         {
           type: "p",
-          text: "These are the two most important **free libraries** to compare. OpenExamPrep is built around **scale** (a large question library, AI, podcasts). Career Employer emphasizes **practice analytics and first-attempt learner data** with a public methodology. Choose OpenExamPrep to find lots of free questions and formats for an unfamiliar exam. Choose Career Employer for domain-level first-try stats. If you are already reasonably prepared, neither volume nor aggregate tables necessarily answers **what you personally should study next** — that is a diagnostic-first workflow.",
-        },
-      ],
-    },
-    {
-      heading: "Career Employer vs UniPrep2Go",
-      blocks: [
-        {
-          type: "p",
-          text: "Both can be used for free practice. The difference is **after the test**. Career Employer has invested in population-level insight: how *its learners* perform on a domain. UniPrep2Go is built for the individual loop: how *you* performed, where *you* are weak, what to drill ([example: Series 63 mock](/mock-exams/series-63-readiness-check) → [deck](/decks/series-63-anki-deck)). Neither is inherently better. Over time UniPrep2Go can add honest aggregate rows **on top of** the personal report — not instead of it, and not with fake 1,842-attempt headlines.",
-        },
-      ],
-    },
-    {
-      heading: "OpenExamPrep vs UniPrep2Go",
-      blocks: [
-        {
-          type: "p",
-          text: "OpenExamPrep’s philosophy is give learners as much free material as possible. UniPrep2Go’s is help learners decide what material they need. Obscure cert, hundreds of free items immediately → OpenExamPrep. Already studied, two or three domains left → a [timed UniPrep2Go mock](/mock-exams). OpenExamPrep: “What can I study?” UniPrep2Go: “What should I study?”",
-        },
-      ],
-    },
-    {
-      heading: "Anki vs Quizlet",
-      blocks: [
-        {
-          type: "p",
-          text: "They are not interchangeable. Anki: control over intervals, structure, long-term retention. Quizlet: convenience, collaboration, AI from your files. For a licensing exam the **quality of the cards** matters more than the app. Irrelevant or outdated items on a perfect FSRS schedule are still a bad resource. Longer write-up: [Anki vs Quizlet for professional exams](/blog/anki-vs-quizlet-professional-exam-prep).",
-        },
-      ],
-    },
-    {
-      heading: "Free vs paid, and how to choose",
-      blocks: [
-        {
-          type: "p",
-          text: "Free is not automatically worse; paid is not automatically better. Ask what the payment buys: instruction, reviewed items, simulation, instructors, analytics. $300 for another full course is often unnecessary if you already studied and only need a diagnostic. Starting from zero → a comprehensive course can be worth it. Uncertain about readiness → test first. Close to exam day → prioritize weaknesses. Need to memorize facts → targeted spaced repetition.",
+          text: "Free is not automatically worse and paid is not automatically better. Ask what the money buys: instruction, reviewed questions, simulation, instructors or analytics. If you are starting from zero, a full course can be worth it. If you have already studied, $300 for another one is often unnecessary when a diagnostic would do. Before you rely on any of them, check:",
         },
         {
           type: "ol",
           items: [
-            "Is it current (version, outline, scoring, recent changes)? A huge outdated library is not an advantage.",
-            "Does it cover the actual blueprint, domain by domain?",
-            "Can you see why an answer is correct — and why the others fail?",
-            "Can you see weak areas, not only a total score?",
-            "Does it tell you what to do next?",
-            "Is it independent practice or official material? Don't confuse “aligned to the outline” with “written by the exam body.”",
-            "Is there a last-reviewed / update policy?",
+            "Is it current with the outline, scoring and recent changes? A huge outdated library is no advantage.",
+            "Does it cover the real blueprint, domain by domain?",
+            "Can you see why an answer is right and why the others are wrong?",
+            "Does it show weak areas as well as a total score, and tell you what to do next?",
+            "Is it independent practice or official material? \"Aligned to the outline\" does not mean written by the exam body.",
+            "Does it say when it was last reviewed or how it is updated?",
           ],
         },
       ],
     },
     {
-      heading: "What makes a good practice test",
-      blocks: [
-        {
-          type: "ul",
-          items: [
-            "Exam-like structure and timing where practical.",
-            "Difficulty that doesn't mint false confidence.",
-            "Blueprint-weighted coverage.",
-            "Explanations for the key and the traps.",
-            "Topic reporting.",
-            "Current content for exams that change.",
-          ],
-        },
-        {
-          type: "p",
-          text: "A practice score is a **measurement**, not a pass probability. “I scored 80%, therefore I will pass” depends on item quality, difficulty, whether you've seen the items, and official scoring. Reputable prep should not sell a mock percent as an official chance of passing. Treat a diagnostic like an exam: timer, no notes, then review misses, guesses, slow items, and weak domains. A guessed-correct item is almost as important as a miss.",
-        },
-      ],
-    },
-    {
-      heading: "Topic tracking beats a two-point score bump",
+      heading: "How to read a practice score",
       blocks: [
         {
           type: "p",
-          text: "74% then 76% looks like almost nothing. If the weak domain moved from 58% to 71% while the others held, that is the improvement that matters. Candidate A does 500 more random questions and stays “about 74%.” Candidate B sees Domain C at 59% and spends three sessions there. Volume without a next action is not a plan.",
+          text: "A practice score is a measurement, not your chance of passing. It depends on how good and how hard the questions are, whether you have seen them before and how the real exam is scored. Take the test like the exam, with a timer and no notes. A good one has similar structure and timing, coverage weighted like the blueprint, realistic difficulty and explanations for the traps.",
         },
-      ],
-    },
-    {
-      heading: "A practical decision tree",
-      blocks: [
-        {
-          type: "ol",
-          items: [
-            "Need to understand the exam itself? Official provider.",
-            "Need comprehensive instruction? Course / UWorld / Kaplan / Mometrix.",
-            "Mainly need free practice? OpenExamPrep / Career Employer / UniPrep2Go.",
-            "Need to know what *other learners* miss? Career Employer (their sample, their items).",
-            "Need to know what *you* miss? A diagnostic mock such as [UniPrep2Go](/mock-exams).",
-            "Need to memorize facts or formulas? Anki / Quizlet / targeted cards.",
-            "Already know weak topics? Targeted remediation, then retest. If you're not improving, change the method — don't buy another 500 random items.",
-          ],
-        },
-      ],
-    },
-    {
-      heading: "The loop UniPrep2Go is built for",
-      blocks: [
         {
           type: "p",
-          text: "The strongest version is not “we sell Anki decks.” It is **we help you decide what to study**: free diagnostic → personal weak-topic report → targeted deck/PDF → retest. Official blueprint first; learn with whatever course or library you need; diagnose here; repair; finish with official practice where the body offers it. Aggregate first-party tables can come later, with the same honesty Career Employer uses (first attempts, bots out, sample floors). We will not publish fake SIE 8,400-attempt charts.",
+          text: "Afterwards, review your misses, your lucky guesses, the slow questions and the weak domains. Going from 74% to 76% looks like nothing, but if your weakest domain moved from 58% to 71% while the others held, that is real progress. Five hundred more random questions may leave you at about 74%. Three sessions on the weak domain give you a better use of the week, and if you still don't improve, change the method.",
         },
       ],
     },
@@ -335,7 +226,7 @@ export const examPrepToolsComparisonPost: BlogPostDraft = {
     {
       question: "What is the best free exam-prep website?",
       answer:
-        "There is no universal winner. OpenExamPrep is particularly strong for breadth. Career Employer is interesting for free practice plus first-attempt learner data. UniPrep2Go focuses on a timed diagnostic and targeted remediation. Pick by the job you have now.",
+        "It depends on the job. OpenExamPrep is strong on breadth, Career Employer adds first-attempt learner data, and UniPrep2Go (ours) focuses on finding your weak topics.",
     },
     {
       question: "Is OpenExamPrep really free?",
@@ -345,49 +236,34 @@ export const examPrepToolsComparisonPost: BlogPostDraft = {
     {
       question: "Is Career Employer free?",
       answer:
-        "Career Employer states that its practice tests, study guides, flashcards, and cheat sheets are free to use, with no account required. Confirm on careeremployer.com.",
+        "Career Employer states that its practice tests, study guides, flashcards and cheat sheets are free to use, with no account required. Confirm on careeremployer.com.",
     },
     {
       question: "Is Career Employer's data official?",
       answer:
-        "No. Their statistics describe performance on Career Employer's independently written practice questions and their self-selected learner population (browsers, not necessarily unique humans). They are not official exam pass rates. Career Employer documents this in its methodology.",
-    },
-    {
-      question: "Is Anki good for exam preparation?",
-      answer:
-        "Yes, particularly for memorization-heavy material. Its strength is spaced repetition, not exam-specific content. Pair it with a blueprint-mapped deck and a diagnostic mock so you know which topics to filter.",
-    },
-    {
-      question: "Is Quizlet better than Anki?",
-      answer:
-        "Not universally. Anki is stronger when you want control over scheduling. Quizlet is more convenient for turning your own notes into activities, including AI practice tests. For licensing exams, card quality and currency beat the app brand.",
+        "No. It describes how their own self-selected learners do on questions Career Employer writes, and they say so in their methodology.",
     },
     {
       question: "Should I use a question bank or flashcards?",
       answer:
-        "They do different jobs. Question banks test whether you can apply knowledge. Flashcards help you retrieve it. Many candidates use both at different stages.",
-    },
-    {
-      question: "Should I pay for an exam-prep course?",
-      answer:
-        "If you're starting from zero, a comprehensive course can be valuable. If you've already studied and only need to find remaining weaknesses, take a diagnostic before buying another course.",
+        "Question banks test whether you can apply what you know, and flashcards help you remember it. Many candidates use both at different stages.",
     },
     {
       question: "How many practice tests should I take?",
       answer:
-        "There is no universal number. The useful question is whether each test changes your preparation. If you keep testing without fixing recurring weak domains, more tests may not help.",
+        "There is no set number. Keep going while each test changes what you study, and stop to fix things when the same weak domains keep coming back.",
     },
     {
       question: "Are free practice tests reliable?",
       answer:
-        "Some are excellent; some aren't. Look for current outline alignment, explanations, realistic difficulty, and a last-reviewed date. Independent items are not live exam questions.",
+        "Some are excellent and some aren't. Look for alignment with the current outline, explanations, realistic difficulty and a last-reviewed date, and remember that independent questions are not live exam questions.",
     },
     {
-      question: "Can I use multiple exam-prep platforms?",
+      question: "Can I use more than one platform?",
       answer:
-        "Yes — often that's the best approach: official resources → course or free library → diagnostic mock → Anki → retest. The goal is passing, not loyalty to one homepage.",
+        "Yes, and it often works best: official resources, then a course or free library, then a diagnostic, flashcards and a retest.",
     },
   ],
   bottomLine:
-    "There is no single best exam-prep website. **Official providers** are the authority. **OpenExamPrep** is enormous free breadth. **Career Employer** is free practice plus unusually transparent learner-performance data. **UWorld and Kaplan** are deeper commercial prep. **Mometrix** is broad guides. **Anki** is spaced repetition. **Quizlet** turns your material into activities. **UniPrep2Go** is mock → weak topics → drill → retest. The strongest strategy is often **Learn → Test → Diagnose → Repair → Retest**, not one perfect platform. Career Employer statistics describe their own items and learners, not official exams. UniPrep2Go is independent and not affiliated with or endorsed by the exam organizations named here — verify current rules with the sponsor.",
+    "Learn with whatever course or library suits you, test yourself, fix what the test shows and test again, and finish with official practice where the exam body offers it. Career Employer's statistics describe its own questions and learners, not official exams. UniPrep2Go is our own product, independent and not affiliated with or endorsed by the exam organizations named here, so verify current rules with the sponsor.",
 };

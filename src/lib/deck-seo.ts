@@ -1029,7 +1029,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "servsafe pdf download",
     ],
     intro:
-      "Managers who prefer printable study material use this PDF for domain review and 70 exam-style questions — then drill weak topics in the companion Anki deck or free online mock.",
+      "If you like to study on paper, this guide walks you through each exam domain and gives you 70 exam-style questions to check yourself. For the topics that still feel shaky, go back over them with the companion Anki deck or the free online practice test.",
   },
   "cat4-level-d-anki-deck-printable-pdf": {
     title: "CAT4 Level D Exam Prep | 200 Anki + 49-Page PDF",
