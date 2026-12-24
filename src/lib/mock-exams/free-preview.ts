@@ -41,5 +41,5 @@ export function curatedCivicJsonLdFreeOffer(locale: string, freeCount: number, f
   if (locale === "nl") {
     return `${freeCount} oefenvragen over alle thema's gratis · ${freeMin} min · onbeperkt herhalen. Themarapport en antwoordreview inbegrepen.`;
   }
-  return `Same ${freeCount} practice questions free / ${freeMin}-minute sample (unlimited retakes). Full topic report and answer review included.`;
+  return `Same ${freeCount} practice questions free / ${freeMin}-minute sample (unlimited retakes). Topic scores and a short answer preview included.`;
 }

@@ -108,7 +108,7 @@ const EN: CivicPageEnrichmentCopy = {
   featuredFaqHeading: (shortTitle) => `${shortTitle} — quick answers`,
   jsonLdFreeOfferName: (freeCount) => `Free ${freeCount}-question diagnostic`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
-    `First ${freeCount} questions free in fixed bank order / ${freeMin}-minute diagnostic (unlimited retakes). Full topic report and answer review included.`,
+    `First ${freeCount} questions free in fixed bank order / ${freeMin}-minute diagnostic (unlimited retakes). Topic scores and a short answer preview included.`,
 };
 
 const FR: CivicPageEnrichmentCopy = {

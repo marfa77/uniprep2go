@@ -2303,7 +2303,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "All seven ASHRAE certification programs are accredited under ANSI/ISO/IEC 17024 — verify current ANAB listing at ashrae.org.",
       "BEMP exam content outline was updated with new tasks — an updated BEMP Study Guide was planned for Society Year 2025–26 (verify at ashrae.org).",
       "BCxP eligibility and PDH rules include updates for 2026 teaching credit limits — verify the current BCxP candidate guidebook.",
-      "ASHRAE sells one 30-question practice exam each for CHD, BCxP, BEAP, BEMP, HBDP, and HFDP (one-time use, not required for eligibility). Its practice-exam page lists $49 while its certification FAQ still says $39 — confirm the price at checkout.",
+      "ASHRAE sells one 30-question practice exam each for CHD, BCxP, BEAP, BEMP, HBDP, and HFDP (one-time use, not required for eligibility). Its practice-exam page lists $49; its certification FAQ shows a lower price, so confirm at checkout.",
       "OPMP is being sunsetted: ASHRAE says all OPMP certifications expire on December 31, 2027. Check ashrae.org before starting an OPMP application.",
     ],
     high_yield_facts: [

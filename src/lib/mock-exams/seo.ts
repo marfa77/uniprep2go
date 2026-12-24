@@ -124,8 +124,8 @@ function defaultProfile(config: MockExamConfig): MockSeoProfile {
   return {
     title: `Free ${practiceName} 2027 | ${config.questionCount} Questions Online`,
     description: niche
-      ? `${practiceName.replace(/^Free\s+/i, "")}: ${freeAccessClause(config)}, no signup, full topic report and answer review. ${fullMockClause} ${niche.administeredBy.replace(/\.+$/, "")}. Independent prep — not official exam material.`
-      : `${examLabel} ${type}: ${freeAccessClause(config)}, no signup, full topic report and answer review. ${fullMockClause} Independent prep — not official exam material.`,
+      ? `${practiceName.replace(/^Free\s+/i, "")}: ${freeAccessClause(config)}, no signup, topic scores and a short answer preview. ${fullMockClause} ${niche.administeredBy.replace(/\.+$/, "")}. Independent prep — not official exam material.`
+      : `${examLabel} ${type}: ${freeAccessClause(config)}, no signup, topic scores and a short answer preview. ${fullMockClause} Independent prep — not official exam material.`,
     keywords: [
       ...(niche?.keywords ?? []),
       `free ${config.shortTitle.toLowerCase()} practice test`,

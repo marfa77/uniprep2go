@@ -5,6 +5,8 @@ import { toMockStartedMessage } from "@/lib/telegram-notify";
 import { getMockExamConfig } from "./configs";
 import { buildMockOfficialSourceTrustStripForConfig } from "./mock-format-honesty";
 import { buildMockAnswerBlock } from "./seo";
+import { scrubExamPassBuyerSurface } from "../public-buy-surfaces";
+import { deepScrubBuyerPayload } from "../public-buyer-wire";
 
 const danb = getMockExamConfig("danb-ice-readiness-check")!;
 const ashrae = getMockExamConfig("ashrae-certifications-readiness-check")!;
@@ -29,5 +31,9 @@ describe("DANB ICE and ASHRAE landing honesty", () => {
     expect(strip).toContain("official exams differ by credential (most are 115 questions / 150 minutes)");
     const facts = getExamFactsProfileForDeck(ashrae.linkedDeckSlug)!;
     expect(facts.whats_changed.join(" ")).toContain("December 31, 2027");
+    // The buyer-surface scrubber rewrites retired UniPrep2Go prices such as $39, so third-party prices must survive it.
+    const priceLine = facts.whats_changed.find((line) => line.includes("practice-exam page"))!;
+    expect(scrubExamPassBuyerSurface(priceLine)).toBe(priceLine);
+    expect(deepScrubBuyerPayload(priceLine)).toBe(priceLine);
   });
 });

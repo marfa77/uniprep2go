@@ -334,7 +334,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
               hasCuratedPreview(config.slug) && civicLocale
                 ? curatedCivicJsonLdFreeOffer(civicLocale, freeQuestionCount, freeDurationMinutes)
                 : civicEnrichment?.jsonLdFreeOfferDescription(freeQuestionCount, freeDurationMinutes) ??
-                  `${freeVersionLine(config).replace(/^free/, "Free")}. Full topic report and answer review included, Exam or Learn mode.`,
+                  `${freeVersionLine(config).replace(/^free/, "Free")}. Topic scores and a short answer preview included, Exam or Learn mode.`,
             price: 0,
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
