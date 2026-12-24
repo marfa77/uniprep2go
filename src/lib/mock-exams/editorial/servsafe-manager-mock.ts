@@ -18,6 +18,12 @@ export const servsafeManagerEditorial: MockEditorialBundle = {
   howToPrepare: `Check your state and local food safety rules first, since they decide whether training hours or a particular certificate is required. Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then study temperatures, cross-contamination and HACCP, and drill numbers in the [ServSafe Manager Anki deck](/decks/servsafe-manager-anki-deck).`,
   sections: [
     {
+      heading: "75% readiness target vs the official 70% pass score",
+      paragraphs: [
+        `ServSafe's official pass line is **70%** (**56 of 80** scored). This mock's **${target}%** readiness target adds margin above that cut; it does not replace a proctored ServSafe exam.`,
+      ],
+    },
+    {
       heading: "ServSafe Manager exam facts: questions, passing score and proctoring",
       paragraphs: [
         "The National Restaurant Association runs ServSafe. Passing the exam earns the **ServSafe Food Protection Manager Certification**, accredited by the ANSI National Accreditation Board (ANAB) under Conference for Food Protection (CFP) standards.",
@@ -71,6 +77,10 @@ export const servsafeManagerEditorial: MockEditorialBundle = {
     },
   ],
   faqs: [
+    {
+      question: "Does the practice test show the answers?",
+      answer: `The free ${FREE_DIAGNOSTIC_QUESTIONS}-question run shows topic scores and a short answer preview on a few misses — not full explanations on every item. Exam Pass adds the full ${config.questionCount}-question mock with explanations for every question in your report.`,
+    },
     {
       question: "How many questions are on the ServSafe Manager exam?",
       answer:

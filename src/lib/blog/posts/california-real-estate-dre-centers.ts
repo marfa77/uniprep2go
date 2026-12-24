@@ -3,11 +3,11 @@ import type { BlogPostDraft } from "../types";
 export const californiaRealEstateDreCentersPost: BlogPostDraft = {
   slug: "california-real-estate-exam-dre-test-centers",
   title: "California Real Estate Exam: What the DRE Test Centers Actually Look Like",
-  titleTag: "California Real Estate Exam: DRE Test Centers & Format 2027",
+  titleTag: "California Real Estate Exam Locations 2027: DRE Test Centers",
   metaDescription:
     "The California real estate exam has a 51% first-time pass rate. Here is exactly what happens at DRE test centers, what to bring, and the California-specific laws that kill most scores.",
   publishedAt: "2026-07-27",
-  contentUpdated: "2026-11-24",
+  contentUpdated: "2026-12-21",
   eyebrow: "California DRE · Real estate licensing",
   clusterId: "california-real-estate",
   relatedSlugs: ["california-real-estate-exam-psi-vs-pearson-vue"],
@@ -32,16 +32,16 @@ export const californiaRealEstateDreCentersPost: BlogPostDraft = {
         {
           type: "ul",
           items: [
-            "**La Palma** (Orange County) — 1 Centerpointe Drive, Suite 370",
-            "**Oakland** — 1515 Clay Street, Room 703",
-            "**Sacramento** — 651 Bannon Street (North Entrance)",
-            "**Fresno** — 2550 Mariposa Mall, Room 3004",
-            "**San Diego** — 8620 Spectrum Center Blvd, Suite 301B",
+            "**Fresno** — electronic exams",
+            "**San Diego** — electronic exams",
+            "**Los Angeles Vicinity** (La Palma) — electronic exams",
+            "**Oakland** — electronic exams",
+            "**Sacramento** — electronic exams",
           ],
         },
         {
           type: "p",
-          text: "You schedule through DRE eLicensing once your application is accepted. DRE says exams at all five centers are currently electronic, locations within an area may vary, and requests for a specific site cannot be granted. Arrive 30 minutes early; sessions start on time. Confirm addresses on dre.ca.gov before you travel.",
+          text: "You schedule through [DRE eLicensing](https://www.dre.ca.gov/elicense/) once your application is accepted. DRE lists these five exam areas on its [How and where exams are scheduled](https://www.dre.ca.gov/examinees/HowWhereScheduled.html) page — all electronic — and notes that locations within an area may vary; requests for a specific site cannot be granted. Arrive 30 minutes early; sessions start on time.",
         },
       ],
     },
@@ -237,9 +237,14 @@ export const californiaRealEstateDreCentersPost: BlogPostDraft = {
   ],
   faqs: [
     {
+      question: "How do I find DRE exam availability and dates?",
+      answer:
+        "After DRE accepts your application, sign in to the eLicensing portal to pick an exam date and one of the five exam areas (Fresno, San Diego, Los Angeles Vicinity, Oakland or Sacramento). DRE states examination scheduling depends on application volume, that availability is subject to each facility's seating capacity and demand for that site, and that you cannot request a specific location within an area (DRE HowWhereScheduled.html, checked 21 Dec 2026).",
+    },
+    {
       question: "Can I take the California real estate exam online?",
       answer:
-        "No. DRE administers the exams at its five exam centers (Fresno, La Palma, Oakland, Sacramento and San Diego), in an electronic format.",
+        "No. DRE administers salesperson and broker exams in person at its five electronic exam areas (Fresno, San Diego, Los Angeles Vicinity, Oakland and Sacramento).",
     },
     {
       question: "How many times can I retake the California real estate exam?",

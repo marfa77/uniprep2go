@@ -10,7 +10,7 @@ const body = (slug: string) => {
 describe("WP-B 1 — California DRE posts", () => {
   it("DRE-centers post: WP-E drops the unsourced pass rate, WP-D year 2027, DRE weights", () => {
     const p = getBlogPostBySlug("california-real-estate-exam-dre-test-centers")!;
-    expect(p.titleTag).toBe("California Real Estate Exam: DRE Test Centers & Format 2027");
+    expect(p.titleTag).toBe("California Real Estate Exam Locations 2027: DRE Test Centers");
     expect(fitSeoTitle(p.titleTag, 60).length).toBeLessThanOrEqual(60);
     const b = body(p.slug);
     expect(b).not.toMatch(/51%|nearly \*\*50%\*\*|18 calendar days|105 correct/);

@@ -56,7 +56,7 @@ describe("mock exam SEO", () => {
     expect(sie).toBeDefined();
 
     expect(buildMockSeoTitle(servSafe!)).toBe(
-      "ServSafe Manager Practice Test 2027 | 25Q Free, 90Q Mock",
+      "ServSafe Manager 2027: 90 Questions & Answers | 25Q Free",
     );
     expect(buildMockSeoDescription(servSafe!)).toContain("90 timed questions");
     expect(buildMockSeoDescription(servSafe!)).toContain("70%");
@@ -122,8 +122,8 @@ describe("mock exam SEO", () => {
     expect(buildMockSeoTitle(nbrc!)).toContain("2027");
     expect(buildMockSeoTitle(cbcs!)).toContain("2027");
     expect(buildMockSeoTitle(cbcs!)).not.toContain("Practice Test 2026");
-    expect(getMockSeoProfile(unarmed!).title).toContain("2026");
-    expect(getMockSeoProfile(unarmed!).title).not.toContain("2027");
+    expect(getMockSeoProfile(unarmed!).title).toContain("2027");
+    expect(getMockSeoProfile(unarmed!).title).toContain("Guard");
     expect(buildMockSeoTitle(ptcb!)).toContain("2026");
   });
 
