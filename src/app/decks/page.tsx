@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -92,12 +91,6 @@ export default async function DecksHubPage() {
         id="main-content"
         tabIndex={-1}
       >
-        <LlmFactsStrip
-          hubName="Anki decks catalog"
-          hubPath="/decks"
-          pathwayCount={allDecks.length}
-          variant="hub"
-        />
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Catalog · all decks and references</p>
         <h1 className="mt-3 text-5xl tracking-tight text-ink">Decks</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">

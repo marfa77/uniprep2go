@@ -53,7 +53,7 @@ export const neboshEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then management systems and culture. Write one short scenario answer at the end of the week.`,
         "**Week 2:** Health, ergonomics and hazardous agents. Drill terms and controls daily in the [Anki deck](/decks/nebosh-anki-deck).",
         "**Week 3:** Work equipment, fire, electricity and risk assessment. Practise one full scenario from your Learning Partner under time.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, review every miss, and finish with another timed scenario. Access: ${mockAccessLine(config)}. Comparing qualifications? See [NEBOSH IGC vs International Diploma](/blog/nebosh-igc-vs-international-diploma-employers).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, review every miss, and finish with another timed scenario. ${mockAccessLine(config)}. Comparing qualifications? See [NEBOSH IGC vs International Diploma](/blog/nebosh-igc-vs-international-diploma-employers).`,
       ],
     },
   ],

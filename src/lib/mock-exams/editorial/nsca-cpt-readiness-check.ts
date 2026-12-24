@@ -57,7 +57,7 @@ export const nscaCptEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then read the NSCA domain list and mark which of the four topics cost you the most marks.`,
         "**Week 2:** Exercise technique across machine, free weight, bodyweight and cardiovascular work, since Program Execution carries the largest share.",
         "**Week 3:** Programme design, goal setting and special populations, then client assessment and the basic nutrition review.",
-        `**Week 4:** Revisit safety, emergency response and legal issues, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Comparing certifications? See the [NASM CPT practice test](/mock-exams/nasm-cpt-readiness-check), the [ACE CPT practice test](/mock-exams/ace-cpt-readiness-check) or the [CSCS practice test](/mock-exams/cscs-nsca-readiness-check). UniPrep2Go is not affiliated with NSCA.`,
+        `**Week 4:** Revisit safety, emergency response and legal issues, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}. Comparing certifications? See the [NASM CPT practice test](/mock-exams/nasm-cpt-readiness-check), the [ACE CPT practice test](/mock-exams/ace-cpt-readiness-check) or the [CSCS practice test](/mock-exams/cscs-nsca-readiness-check). UniPrep2Go is not affiliated with NSCA.`,
       ],
     },
   ],

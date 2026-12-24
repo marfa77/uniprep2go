@@ -62,7 +62,7 @@ export const nbstsaCstEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then preoperative preparation and the intraoperative procedures that carry the heaviest weight.`,
         "**Week 2:** Postoperative procedures, then sterile technique, microbiology and the care of the sterile field.",
         "**Week 3:** Anatomy and physiology, surgical pharmacology, then equipment sterilization, maintenance, counts and safety.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review every miss by topic. Access: ${mockAccessLine(config)}. Studying for sterile processing too? See the [CRCST practice test](/mock-exams/crcst-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review every miss by topic. ${mockAccessLine(config)}. Studying for sterile processing too? See the [CRCST practice test](/mock-exams/crcst-readiness-check).`,
       ],
     },
   ],

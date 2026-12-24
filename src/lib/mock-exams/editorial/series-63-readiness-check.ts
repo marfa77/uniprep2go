@@ -65,7 +65,7 @@ export const series63Editorial: MockEditorialBundle = {
         `**Days 1–3:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Learn the definitions first: agent, broker-dealer, investment adviser, IAR, issuer, and the exclusions for each. Most later questions depend on getting the definition right.`,
         "**Days 4–9:** Ethics and communications, then registration and the administrator's powers. Write out the prohibited-practice lists in your own words and drill them daily in the [Series 63 flashcards](/decks/series-63-anki-deck).",
         `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute mock (the same length and time as the scored part of the real exam), review every explanation, and repeat on a fresh draw until you clear 43 of 60 comfortably.`,
-        `Access: ${mockAccessLine(config)}. If you also need adviser registration, compare the [Series 66 practice test](/mock-exams/series-66-readiness-check) and the [Series 65 practice test](/mock-exams/series-65-readiness-check).`,
+        `${mockAccessLine(config)}. If you also need adviser registration, compare the [Series 66 practice test](/mock-exams/series-66-readiness-check) and the [Series 65 practice test](/mock-exams/series-65-readiness-check).`,
       ],
     },
     {

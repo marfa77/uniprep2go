@@ -58,7 +58,7 @@ export const cdlCombinationEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Days 1–3:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then read the combination vehicles section of your state's manual. Write out the coupling sequence from memory.`,
         "**Days 4–9:** One area a day. Spend extra time on the air system of a combination (supply and emergency lines, the tractor protection valve), which is where many questions come from.",
-        `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. Access: ${mockAccessLine(config)}.`,
+        `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. ${mockAccessLine(config)}.`,
       ],
     },
   ],

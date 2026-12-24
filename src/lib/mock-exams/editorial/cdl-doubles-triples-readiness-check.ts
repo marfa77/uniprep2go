@@ -58,7 +58,7 @@ export const cdlDoublesTriplesEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Days 1–3:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then your state manual's doubles/triples section. Write out the coupling sequence from memory.`,
         "**Days 4–9:** One area a day, with daily review in the [Anki deck](/decks/cdl-doubles-triples-anki-deck). Spend extra time on handling and stability; it is the longest item on the federal list.",
-        `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. Access: ${mockAccessLine(config)}.`,
+        `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. ${mockAccessLine(config)}.`,
       ],
     },
   ],

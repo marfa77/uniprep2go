@@ -66,7 +66,7 @@ export const series66Editorial: MockEditorialBundle = {
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Then study registration: agents, broker-dealers, advisers, and who is excluded or exempt.`,
         "**Week 2:** Ethics and fiduciary duty. List prohibited practices, custody rules and the disclosures a client must receive.",
         "**Week 3:** Products and recommendations. For each product, write down who it suits and what can go wrong, then practise client scenarios.",
-        `**Week 4:** Sit the full check of ${config.questionCount} questions in ${config.durationMinutes} minutes. Access: ${mockAccessLine(config)}. Review every explanation, then retake on a fresh draw.`,
+        `**Week 4:** Sit the full check of ${config.questionCount} questions in ${config.durationMinutes} minutes. ${mockAccessLine(config)}. Review every explanation, then retake on a fresh draw.`,
       ],
     },
   ],

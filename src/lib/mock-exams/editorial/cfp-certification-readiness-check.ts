@@ -53,7 +53,7 @@ export const cfpEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then retirement planning (18%): plan types, contribution and distribution rules, and Social Security.`,
         "**Week 2:** Investment planning and general principles: risk and return measures, asset allocation, time value of money and the financial planning process.",
         "**Week 3:** Tax, insurance and estate planning, plus professional conduct and the psychology of financial planning. Drill limits and rules in the [Anki deck](/decks/cfp-certification-anki-deck).",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation, then CFP Board's included practice exam under exam timing. Access: ${mockAccessLine(config)}. Also considering tax representation? See the [Enrolled Agent practice test](/mock-exams/enrolled-agent-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation, then CFP Board's included practice exam under exam timing. ${mockAccessLine(config)}. Also considering tax representation? See the [Enrolled Agent practice test](/mock-exams/enrolled-agent-readiness-check).`,
       ],
     },
     {

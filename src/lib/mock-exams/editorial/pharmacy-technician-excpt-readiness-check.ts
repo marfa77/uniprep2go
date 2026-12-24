@@ -54,7 +54,7 @@ export const pharmacyTechnicianExcptEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then role and general duties plus pharmacy law.`,
         "**Week 2:** Drugs and drug therapy. Build your own list of brand and generic names and drug classes, and test yourself on it each day.",
         "**Week 3:** The dispensing process: work through calculations and prescription steps, then medication safety and quality.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, review every miss by topic, then repeat the weakest topic. Access: ${mockAccessLine(config)}. Comparing credentials? See the [PTCB pharmacy technician practice test](/mock-exams/ptcb-pharmacy-technician-mock).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, review every miss by topic, then repeat the weakest topic. ${mockAccessLine(config)}. Comparing credentials? See the [PTCB pharmacy technician practice test](/mock-exams/ptcb-pharmacy-technician-mock).`,
       ],
     },
   ],

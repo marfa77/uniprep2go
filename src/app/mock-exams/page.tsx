@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
 import { HubAboutIntro } from "@/components/hubs/hub-about-section";
 import { mergeHubFaqs } from "@/components/hubs/hub-about-section";
 import { MockExamsFamilyIndex } from "@/components/mock-exams/mock-exams-family-index";
@@ -182,7 +181,6 @@ export default function MockExamsIndexPage() {
           . {indexedCount} timed practice tests on this index. {mockFreeAccessNotice}
         </p>
         <OfficialSourceTrustStrip className="mt-6 max-w-3xl" />
-        <LlmFactsStrip mockCount={indexedCount} variant="mock-index" />
         <HubAboutIntro introMarkdown={hubIntro.intro} />
 
         <Suspense

@@ -60,7 +60,7 @@ export const cemEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Before training:** take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, learn the core economics formulas (payback, net present value, life-cycle cost) and unit conversions, and start your binder.`,
         "**During training:** add worked examples for each subject section to the binder, tabbed by section so you can find them in seconds. Drill formulas in the [Anki deck](/decks/cem-anki-deck).",
-        `**Before the exam:** sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, practise looking things up quickly in your binder, and review every explanation. Access: ${mockAccessLine(config)}.`,
+        `**Before the exam:** sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, practise looking things up quickly in your binder, and review every explanation. ${mockAccessLine(config)}.`,
       ],
     },
   ],

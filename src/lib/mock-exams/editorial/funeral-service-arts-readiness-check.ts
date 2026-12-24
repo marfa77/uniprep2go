@@ -66,7 +66,7 @@ export const funeralServiceArtsEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then funeral arranging and directing.`,
         "**Week 2:** Marketing and merchandising, then counselling. Practise explaining a choice to a family in plain words.",
         "**Week 3:** Legal and regulatory compliance, then cemetery and crematory operations. Add your own state's laws.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Then start your Sciences review. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Then start your Sciences review. ${mockAccessLine(config)}.`,
       ],
     },
   ],

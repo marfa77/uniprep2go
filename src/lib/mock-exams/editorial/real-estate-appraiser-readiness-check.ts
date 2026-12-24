@@ -62,7 +62,7 @@ export const realEstateAppraiserEditorial: MockEditorialBundle = {
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Then learn the standards: what each rule requires and when it applies.`,
         "**Week 2:** The three approaches to value. For each one, write when an appraiser would lean on it and what data it needs.",
         "**Week 3:** Calculations. Work a few problems each day, because arithmetic takes time you must budget on a long exam.",
-        `**Week 4:** Review ethics and reporting, then sit the full check of ${config.questionCount} questions in ${config.durationMinutes} minutes. Access: ${mockAccessLine(config)}. Read every explanation and retake.`,
+        `**Week 4:** Review ethics and reporting, then sit the full check of ${config.questionCount} questions in ${config.durationMinutes} minutes. ${mockAccessLine(config)}. Read every explanation and retake.`,
       ],
     },
   ],

@@ -63,7 +63,7 @@ export const cdlHazmatEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Days 1–3:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then read the hazmat section of your state's manual.`,
         "**Days 4–9:** One topic a day. Make a table of hazard classes and their placards, and practise reading a shipping paper line by line.",
-        `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. Access: ${mockAccessLine(config)}. Also testing for another endorsement? See the tankers check or the [general knowledge check](/mock-exams/cdl-general-knowledge-readiness-check).`,
+        `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. ${mockAccessLine(config)}. Also testing for another endorsement? See the tankers check or the [general knowledge check](/mock-exams/cdl-general-knowledge-readiness-check).`,
       ],
     },
   ],

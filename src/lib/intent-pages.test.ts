@@ -1,3 +1,4 @@
+import { GSC_NOINDEX_DECK_SLUGS } from "./gsc-hidden-skus";
 import { describe, expect, it } from "vitest";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
@@ -97,12 +98,14 @@ describe("intent pages visibility", () => {
     expect(JSON.stringify(rules)).toContain("\"allow\":\"/\"");
   });
 
-  it("lists every available HTML deck page in the sitemap and omits planned decks", () => {
+  it("lists every indexable deck page in the sitemap and omits planned decks", () => {
     const urls = sitemap().map((entry) => entry.url);
 
     for (const deck of storefrontAvailableDecks) {
       if (isPrep2GoAppDeckSlug(deck.slug)) continue;
-      expect(urls).toContain(absoluteUrl(`/decks/${deck.slug}`));
+      expect(urls.includes(absoluteUrl(`/decks/${deck.slug}`)), deck.slug).toBe(
+        !GSC_NOINDEX_DECK_SLUGS.has(deck.slug),
+      );
       expect(urls).not.toContain(absoluteUrl(`/${deck.slug}.md`));
     }
     for (const slug of [

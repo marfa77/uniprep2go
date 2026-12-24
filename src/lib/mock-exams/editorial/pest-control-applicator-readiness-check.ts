@@ -64,7 +64,7 @@ export const pestControlApplicatorEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Then read three real labels end to end and mark which words are mandatory and which are advisory.`,
         "**Week 2:** Pests and pesticides. Build a table of the pests in your category and the controls the label allows.",
         "**Week 3:** Application, equipment and safety. Practise the exposure and toxicity reasoning in your own words.",
-        `**Week 4:** Laws, storage and environment, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Laws, storage and environment, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}.`,
       ],
     },
   ],

@@ -61,7 +61,7 @@ export const medicareCounselingEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then Medicare basics. Explain each part of Medicare in your own words to a friend.`,
         "**Week 2:** Rights, appeals and fraud. Practise describing what a person can do if coverage is denied or something looks wrong.",
-        `**Week 3:** Counselling skills with role-play, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. Access: ${mockAccessLine(config)}.`,
+        `**Week 3:** Counselling skills with role-play, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. ${mockAccessLine(config)}.`,
       ],
     },
   ],

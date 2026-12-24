@@ -63,7 +63,7 @@ export const californiaRealEstateEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then practice and disclosures every day; it is the largest area.`,
         "**Week 2:** Agency and fiduciary duties, plus property ownership and land use. Review California rules daily in the [Anki deck](/decks/california-real-estate-exam-anki-deck).",
         "**Week 3:** Valuation, contracts, financing and transfer. Keep each new term to one card and review the misses.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss by area. Access: ${mockAccessLine(config)}. For DRE test-centre logistics, see the [DRE test centres guide](/blog/california-real-estate-exam-dre-test-centers).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss by area. ${mockAccessLine(config)}. For DRE test-centre logistics, see the [DRE test centres guide](/blog/california-real-estate-exam-dre-test-centers).`,
       ],
     },
   ],

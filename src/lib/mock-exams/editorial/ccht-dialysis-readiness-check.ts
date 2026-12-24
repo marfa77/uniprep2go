@@ -70,7 +70,7 @@ export const cchtDialysisEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Then learn how diffusion and ultrafiltration work and why each machine check is done.`,
         "**Week 2:** Pressure alarms and what each one means. Practise your response to each alarm step by step.",
         "**Week 3:** Complications such as hypotension and cramping, then water treatment monitoring and infection control.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Review every miss by topic. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Review every miss by topic. ${mockAccessLine(config)}.`,
       ],
     },
   ],

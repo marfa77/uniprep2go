@@ -1,9 +1,9 @@
-import { getAllBlogPosts } from "./blog";
+import { getListedBlogPosts } from "./blog";
 import { availableDecks, storefrontAvailableDecks } from "./decks";
 import { getAllMockExams } from "./mock-exams/configs";
 import { getVerticalSummaries } from "./mock-exams/hub-clusters";
 import { isPrep2GoAppDeckSlug } from "./prep2go-app-decks";
-import { shouldIndexMockExam } from "./seo";
+import { shouldIndexDeck, shouldIndexMockExam } from "./seo";
 
 export { isPrep2GoAppDeckSlug };
 
@@ -108,7 +108,7 @@ export function deckSitemapPriority(slug: string, category: string): number {
 
 export function getGoogleSitemapDeckSlugs(): string[] {
   return storefrontAvailableDecks
-    .filter((deck) => !isPrep2GoAppDeckSlug(deck.slug))
+    .filter((deck) => !isPrep2GoAppDeckSlug(deck.slug) && shouldIndexDeck(deck))
     .map((deck) => deck.slug);
 }
 
@@ -123,7 +123,7 @@ export function getGoogleSitemapVerticalPaths(): string[] {
 }
 
 export function getGoogleSitemapBlogSlugs(): string[] {
-  return getAllBlogPosts().map((post) => post.slug);
+  return getListedBlogPosts().map((post) => post.slug);
 }
 
 export function isExcludedFromGoogleSitemap(pathname: string): boolean {

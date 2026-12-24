@@ -53,7 +53,7 @@ export const nabcepAssociateEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then safety and core knowledge, the newest domains.`,
         "**Week 2:** Components and design: string sizing, inverter types and system configurations.",
         "**Week 3:** Installation, operations and maintenance, plus sales and economics basics.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],

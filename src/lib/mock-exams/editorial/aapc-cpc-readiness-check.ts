@@ -61,7 +61,7 @@ export const aapcCpcEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then the coding guidelines. Tab your books the way you plan to use them.`,
         "**Week 2:** E/M coding. Practise reading a note and finding the supporting detail fast.",
         "**Week 3:** Surgery and anesthesia, then compliance and billing.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses against your books. Access: ${mockAccessLine(config)}. Also considering inpatient coding? See the [CCS-style check](/mock-exams/aapc-ccs-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses against your books. ${mockAccessLine(config)}. Also considering inpatient coding? See the [CCS-style check](/mock-exams/aapc-ccs-readiness-check).`,
       ],
     },
   ],

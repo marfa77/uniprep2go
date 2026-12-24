@@ -61,7 +61,7 @@ export const ashraeCertificationsEditorial: MockEditorialBundle = {
         `**Week 1:** Choose your certification, download its guidebook and outline, and take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start.`,
         "**Week 2:** Study your weakest area, using the official outline as a checklist.",
         "**Week 3:** Cover your remaining areas, and try ASHRAE's own practice exam if your credential offers one.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Related: the [LEED AP BD+C practice test](/mock-exams/leed-ap-bd-c-readiness-check) or the [CEM practice test](/mock-exams/cem-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}. Related: the [LEED AP BD+C practice test](/mock-exams/leed-ap-bd-c-readiness-check) or the [CEM practice test](/mock-exams/cem-readiness-check).`,
       ],
     },
   ],

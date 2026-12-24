@@ -45,7 +45,7 @@ export const unarmedSecurityOfficerEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Find your state's guard agency and write down the age, background check and training hours it requires.`,
         "**Week 2:** Law and patrol. Describe from memory when a private person may detain someone and what you would write afterwards.",
-        `**Week 3:** Emergencies, ethics and report writing, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Thinking about a firearm permit later? Read the [armed security officer practice test](/mock-exams/armed-security-officer-readiness-check).`,
+        `**Week 3:** Emergencies, ethics and report writing, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}. Thinking about a firearm permit later? Read the [armed security officer practice test](/mock-exams/armed-security-officer-readiness-check).`,
       ],
     },
   ],

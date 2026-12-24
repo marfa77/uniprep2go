@@ -68,7 +68,7 @@ export const cdlTankersEditorial: MockEditorialBundle = {
         `**Days 1–3:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Then read the tank vehicle chapter of your state's manual.`,
         "**Days 4–6:** Study surge. Explain to yourself why a partly filled smooth-bore tank behaves differently from a baffled one.",
         "**Days 7–10:** Work through braking and curves for each load level, then the emergency systems.",
-        `**Days 11–14:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws and review each miss against your manual. Access: ${mockAccessLine(config)}.`,
+        `**Days 11–14:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws and review each miss against your manual. ${mockAccessLine(config)}.`,
       ],
     },
   ],

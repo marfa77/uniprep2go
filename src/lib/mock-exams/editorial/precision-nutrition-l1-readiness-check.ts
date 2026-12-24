@@ -60,7 +60,7 @@ export const precisionNutritionL1Editorial: MockEditorialBundle = {
       paragraphs: [
         `**Start:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start to see which areas need most attention.`,
         "**During the course:** finish each chapter's knowledge check before moving on, and keep notes on the coaching tools you would use with a real client.",
-        `**Before your exam attempt:** sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss against the relevant chapter. Access: ${mockAccessLine(config)}.`,
+        `**Before your exam attempt:** sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss against the relevant chapter. ${mockAccessLine(config)}.`,
       ],
     },
   ],

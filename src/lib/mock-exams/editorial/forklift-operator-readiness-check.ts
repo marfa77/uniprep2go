@@ -61,7 +61,7 @@ export const forkliftOperatorEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Days 1–2:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Read your truck's operator manual and your employer's safety rules.`,
         "**Days 3–5:** Study stability and capacity, then the pre-use inspection. Practise the inspection on a real truck if your employer allows it.",
-        `**Days 6–7:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check and review each miss. Access: ${mockAccessLine(config)}.`,
+        `**Days 6–7:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check and review each miss. ${mockAccessLine(config)}.`,
       ],
     },
     {

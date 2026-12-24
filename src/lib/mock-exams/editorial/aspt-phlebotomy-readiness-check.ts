@@ -66,7 +66,7 @@ export const asptPhlebotomyEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Send your application and documentation, then take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start to find weak areas.`,
         "**Week 2:** Order of draw, tube additives and specimen handling every day with the [Anki deck](/decks/aspt-phlebotomy-anki-deck); work through ASPT's study guide when it arrives.",
-        `**Week 3:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}.`,
+        `**Week 3:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],

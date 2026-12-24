@@ -63,7 +63,7 @@ export const cdlAirBrakesEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Days 1–3:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then read the air brakes section of your state's manual. Learn the part names.`,
         "**Days 4–9:** One topic a day. Write out the pre-trip air brake checks in order, then the air loss tests, from memory.",
-        `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. Access: ${mockAccessLine(config)}. Preparing for a Group A licence? See the [combination vehicles check](/mock-exams/cdl-combination-readiness-check). For the test that comes first, see the [general knowledge check](/mock-exams/cdl-general-knowledge-readiness-check).`,
+        `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. ${mockAccessLine(config)}. Preparing for a Group A licence? See the [combination vehicles check](/mock-exams/cdl-combination-readiness-check). For the test that comes first, see the [general knowledge check](/mock-exams/cdl-general-knowledge-readiness-check).`,
       ],
     },
   ],

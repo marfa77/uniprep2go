@@ -58,7 +58,7 @@ export const osha10GeneralEditorial: MockEditorialBundle = {
       heading: "A 2-week plan",
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then worker rights, walking-working surfaces and hazard communication.`,
-        `**Week 2:** Protective equipment and electrical safety. Then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}.`,
+        `**Week 2:** Protective equipment and electrical safety. Then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}.`,
       ],
     },
   ],

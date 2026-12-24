@@ -53,7 +53,7 @@ export const mricsQsEditorial: MockEditorialBundle = {
         `**Weeks 1–2:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. For each technical competency, write the one project example you would lead with and the follow-up question you fear most.`,
         "**Weeks 3–4:** Contracts and measurement: walk through a variation, a payment application and a final account you handled, step by step. Drill terms in the [MRICS QS Anki deck](/decks/mrics-quantity-surveying-anki-deck).",
         "**Week 5:** Cost planning and project finance: explain how your estimates moved from early budget to tender, and what you advised when they changed.",
-        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation and retake on a fresh draw. Then run a mock interview on your case study. Access: ${mockAccessLine(config)}. Unsure whether to aim for MRICS or AssocRICS first? See [AssocRICS vs MRICS](/blog/mrics-apc-vs-assocrics-pathway-cost).`,
+        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation and retake on a fresh draw. Then run a mock interview on your case study. ${mockAccessLine(config)}. Unsure whether to aim for MRICS or AssocRICS first? See [AssocRICS vs MRICS](/blog/mrics-apc-vs-assocrics-pathway-cost).`,
       ],
     },
     {

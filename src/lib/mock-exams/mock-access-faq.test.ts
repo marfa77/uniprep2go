@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mockAccessSuffixFor, withMockAccessDisclosure } from "./mock-access-faq";
 import { decks } from "../decks";
-import { buildMockExamFaqs } from "./seo";
+import { buildMockAnswerBlock } from "./seo";
 import { getMockExamConfig } from "./configs";
 
 describe("mock access FAQ disclosure", () => {
@@ -32,11 +32,9 @@ describe("mock access FAQ disclosure", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("states the rule in mock page FAQs", () => {
-    const faqs = buildMockExamFaqs(getMockExamConfig("series-63-readiness-check")!);
-    const free = faqs.find((faq) => /^Is there a free/i.test(faq.question));
-    expect(free?.answer).toMatch(/first 25 questions are free on every mock, in fixed bank order/);
-    expect(free?.answer).toContain("The full 60-question");
-    expect(faqs.some((faq) => /How many free attempts/i.test(faq.question))).toBe(true);
+  it("states the free start on the practice page", () => {
+    const block = buildMockAnswerBlock(getMockExamConfig("series-63-readiness-check")!);
+    expect(block).toContain("Start with 25 free questions");
+    expect(block).toContain("60 questions");
   });
 });

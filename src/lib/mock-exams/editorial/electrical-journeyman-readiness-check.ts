@@ -54,7 +54,7 @@ export const electricalJourneymanEditorial: MockEditorialBundle = {
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Tab your NEC by chapter and learn where the main tables live: conductor ampacity, conduit fill, box fill and grounding conductor sizing.`,
         "**Week 2:** Branch circuits, feeders and services: work load calculations step by step until you can set them up without notes.",
         "**Week 3:** Wiring methods, equipment and special occupancies. For each question you miss, find the article that answers it and write the article number on a card in the [Anki deck](/decks/electrical-journeyman-anki-deck).",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws, timing how long each Code look-up takes. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws, timing how long each Code look-up takes. ${mockAccessLine(config)}.`,
       ],
     },
     {

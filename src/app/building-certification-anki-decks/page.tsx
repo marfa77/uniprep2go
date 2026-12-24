@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { formatDeckPriceLabel, getPricedDeckBySlug } from "@/lib/checkout-pricing";
@@ -157,12 +156,6 @@ export default async function BuildingCertificationHubPage() {
         id="main-content"
         tabIndex={-1}
       >
-        <LlmFactsStrip
-          hubName="building certification hub"
-          hubPath={`/${BUILDING_CERTIFICATION_HUB_SLUG}`}
-          pathwayCount={BUILDING_MOCK_DECK_REPAIR_PAIRS.length}
-          variant="hub"
-        />
         <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">
           Building certification hub
         </p>

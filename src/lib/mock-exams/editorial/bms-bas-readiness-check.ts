@@ -54,7 +54,7 @@ export const bmsBasEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then BACnet and networking. Draw a small network from memory and label each device.`,
         "**Week 2:** HVAC control sequences and plant logic. Pick one air handler on your site and write its sequence of operation in your own words.",
         "**Week 3:** Alarms, trends, schedules and operator workflows, then integration, commissioning and troubleshooting. Practise reasoning from a symptom back to a cause.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review each miss by topic. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review each miss by topic. ${mockAccessLine(config)}.`,
       ],
     },
   ],

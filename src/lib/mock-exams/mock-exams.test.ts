@@ -8,7 +8,6 @@ import { EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import { getAllMockExams, getMockExamConfig, primaryMock, validateMockExamConfig } from "./configs";
 import {
   buildMockExamFacts,
-  buildMockExamFaqs,
   buildMockExamMarkdown,
   buildMockExamPageJsonLd,
 } from "./llm";
@@ -869,11 +868,6 @@ describe("llm visibility", () => {
     expect(markdown).not.toContain("free_demand_test");
     expect(facts.verify_at_url).toContain("finra.org");
     expect(facts.official_resources?.length).toBeGreaterThan(0);
-
-    const faqs = buildMockExamFaqs(config!);
-    const reportFaq = faqs.find((faq) => faq.question.includes("What does the report show"));
-    expect(reportFaq?.answer.toLowerCase()).toContain("uniprep2go.study");
-    expect(reportFaq?.answer.toLowerCase()).not.toContain("waitlist or deck when available");
   });
 
   it("exposes every configured mock through LLM facts and markdown", () => {

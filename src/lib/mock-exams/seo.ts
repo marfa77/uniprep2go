@@ -1,3 +1,4 @@
+import { hasWrittenMockPage } from "./written-page";
 import { isDroppedDeckSlug } from "../dropped-decks";
 import type { MockExamConfig } from "./types";
 import { getNicheExamExplainer } from "./niche-exam-explainers";
@@ -2064,6 +2065,23 @@ export function buildMockSearchFaqs(config: MockExamConfig) {
   ];
 }
 
+/** Older hand-written exam FAQs, minus the kinds of question the article's own FAQ already answers. */
+function examFaqsNotInArticle<T extends { question: string }>(examFaqs: T[], articleFaqs: T[]): T[] {
+  const kinds = [/^what is the\b/i, /^how many questions/i, /\bfree\b/i, /\b(pass|passing|score)\b/i, /\bretake/i];
+  const answered = kinds.filter((kind) => articleFaqs.some((faq) => kind.test(faq.question)));
+  return examFaqs.filter(
+    (faq) => !/^what is the\b/i.test(faq.question) && !answered.some((kind) => kind.test(faq.question)),
+  );
+}
+
+function dedupeFaqs(faqs: Array<{ question: string; answer: string }>) {
+  const seen = new Set<string>();
+  return faqs.filter((faq) => {
+    const key = normalizeFaqQuestionKey(faq.question);
+    return seen.has(key) ? false : Boolean(seen.add(key));
+  });
+}
+
 export function buildMockExamFaqs(config: MockExamConfig) {
   if (isFrExamenCiviqueMockSlug(config.slug)) {
     return buildFrExamenCiviqueMockFaqs(config).map((faq) => ({
@@ -2085,6 +2103,24 @@ export function buildMockExamFaqs(config: MockExamConfig) {
   const editorialDropKeys = new Set(
     getMockEditorialDropFaqQuestions(config.slug).map(normalizeFaqQuestionKey),
   );
+
+  if (hasWrittenMockPage(config.slug)) {
+    return dedupeFaqs([
+      ...(headTermFaq ? [headTermFaq] : []),
+      ...(qCountFaq ? [qCountFaq] : []),
+      ...editorialFaqs,
+      ...examFaqsNotInArticle(profile.examFaqs ?? [], editorialFaqs).filter(
+        (faq) => !editorialDropKeys.has(normalizeFaqQuestionKey(faq.question)),
+      ),
+      {
+        question: `What do I get for $${EXAM_PASS_PRICE_USD}?`,
+        answer: examPassWhatYouGetFaqAnswer(config, resolveExamSkuFromMockSlug(config.slug)?.hasDeck),
+      },
+    ]).map((faq) => ({
+      question: scrubExamPassBuyerSurface(faq.question),
+      answer: scrubExamPassBuyerSurface(faq.answer),
+    }));
+  }
 
   const faqs = [
     ...(headTermFaq ? [headTermFaq] : []),
@@ -2134,13 +2170,11 @@ export function buildMockAnswerBlock(config: MockExamConfig) {
   if (isFrExamenCiviqueMockSlug(config.slug)) {
     return buildFrExamenCiviqueAnswerBlock(config);
   }
-  const label = getMockSeoProfile(config).practiceTestLabel;
   if (!hasShortFreeDiagnostic(config)) {
-    return `${siteConfig.name}'s free ${label} is a ${config.questionCount}-question, ${config.durationMinutes}-minute timed mock with a free topic report and short answer preview — no email, no account.`;
+    return `The whole test is free: ${config.questionCount} questions in ${config.durationMinutes} minutes, no account needed. At the end you see your score by topic and a short look at the answers.`;
   }
-  const freeCount = resolveFreeQuestionCount(config);
   return scrubExamPassBuyerSurface(
-    `${siteConfig.name}'s free ${label} is a ${freeCount}-question, ${freeDiagnosticMinutes(config)}-minute timed diagnostic with a free topic report and short answer preview — no email, no account. ${examPassAnswerBlockTail(config, resolveExamSkuFromMockSlug(config.slug)?.hasDeck)}`,
+    `Start with ${resolveFreeQuestionCount(config)} free questions. They take about ${freeDiagnosticMinutes(config)} minutes and you do not need an account. At the end you see your score by topic and a short look at the answers. ${examPassAnswerBlockTail(config, resolveExamSkuFromMockSlug(config.slug)?.hasDeck)}`,
   );
 }
 

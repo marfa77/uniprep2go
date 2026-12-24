@@ -56,7 +56,7 @@ export const servsafeManagerEditorial: MockEditorialBundle = {
         `**Days 1–4:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then foodborne illness and personal hygiene. Learn which symptoms and diagnoses require excluding a food handler versus restricting them.`,
         "**Days 5–9:** Time and temperature: write one table of minimum internal cooking temperatures, hot- and cold-holding limits and cooling steps, and drill it daily in the [Anki deck](/decks/servsafe-manager-anki-deck).",
         "**Days 10–12:** Receiving, storage, cleaning and sanitizing, then HACCP: practise naming the critical control point and the corrective action in short scenarios.",
-        `**Days 13–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute mock. It passes at **${target}%**, a margin above ServSafe's 70%. Review every explanation and retake on a fresh draw. Access: ${mockAccessLine(config)}. For a topic-by-topic reading plan, see the [ServSafe Manager study guide](/blog/servsafe-manager-exam-study-guide-2026).`,
+        `**Days 13–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute mock. It passes at **${target}%**, a margin above ServSafe's 70%. Review every explanation and retake on a fresh draw. ${mockAccessLine(config)}. For a topic-by-topic reading plan, see the [ServSafe Manager study guide](/blog/servsafe-manager-exam-study-guide-2026).`,
       ],
     },
     {

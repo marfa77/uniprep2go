@@ -68,7 +68,7 @@ export const medicalBillingSpecialistEditorial: MockEditorialBundle = {
         `**Week 1:** Check your employer's or programme's expectations. Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start.`,
         "**Week 2:** The claims process from start to finish, then coding awareness.",
         "**Week 3:** Payer rules and compliance. Write down the questions your employer's payers would raise.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses. Access: ${mockAccessLine(config)}. If you are aiming for a certification, see the [AAPC CPC practice test](/mock-exams/aapc-cpc-readiness-check) or the [NHA CBCS practice test](/mock-exams/nha-cbcs-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses. ${mockAccessLine(config)}. If you are aiming for a certification, see the [AAPC CPC practice test](/mock-exams/aapc-cpc-readiness-check) or the [NHA CBCS practice test](/mock-exams/nha-cbcs-readiness-check).`,
       ],
     },
   ],

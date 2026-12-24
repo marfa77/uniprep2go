@@ -60,7 +60,7 @@ export const issaCptEditorial: MockEditorialBundle = {
         `**Week 1:** Decide which exam path you are taking, then take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start.`,
         "**Week 2:** Anatomy and physiology, then training principles and programming.",
         "**Week 3:** Special populations and assessment, then nutrition, behaviour and business.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses. Access: ${mockAccessLine(config)}. Comparing certifications? See the [NASM CPT](/mock-exams/nasm-cpt-readiness-check), [ACE CPT](/mock-exams/ace-cpt-readiness-check) and [NSCA CPT](/mock-exams/nsca-cpt-readiness-check) practice tests.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses. ${mockAccessLine(config)}. Comparing certifications? See the [NASM CPT](/mock-exams/nasm-cpt-readiness-check), [ACE CPT](/mock-exams/ace-cpt-readiness-check) and [NSCA CPT](/mock-exams/nsca-cpt-readiness-check) practice tests.`,
       ],
     },
   ],

@@ -59,7 +59,7 @@ export const wellApEditorial: MockEditorialBundle = {
         `**Weeks 1–2:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then read the WELL AP Handbook and IWBI's exam guide. Note which concepts you score lowest on.`,
         "**Weeks 3–4:** One or two concepts a day: intents first, then the features and what each requires. Add cards daily in the [Anki deck](/decks/well-ap-anki-deck).",
         "**Week 5:** Certification process and WELL at scale; practise reading the kind of reference tables the exam embeds.",
-        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}. Comparing credentials? See [WELL AP vs Fitwel](/blog/well-ap-vs-fitwel-certification-2026).`,
+        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}. Comparing credentials? See [WELL AP vs Fitwel](/blog/well-ap-vs-fitwel-certification-2026).`,
       ],
     },
   ],

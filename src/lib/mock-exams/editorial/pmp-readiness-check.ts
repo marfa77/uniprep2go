@@ -68,7 +68,7 @@ export const pmpEditorial: MockEditorialBundle = {
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Mark ECO tasks you have never done at work; scenario questions catch you there.`,
         "**Week 2:** Process (41%), task by task: integrated planning and choosing a delivery approach, scope, schedule, finance, quality, procurement, status, and closure. Know the predictive and the agile or hybrid version of each.",
         "**Week 3:** People and Business Environment: conflict, team leadership, stakeholders, governance, compliance, risk, and change. Drill terms and agile ceremonies in the [PMP flashcards](/decks/pmp-anki-deck).",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. It passes only when **all three domains reach ${target}%**, so a strong Process score cannot hide a weak domain. Then move to full 180-question practice for stamina. Access: ${mockAccessLine(config)}. Not eligible yet? See the [CAPM practice test](/mock-exams/capm-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. It passes only when **all three domains reach ${target}%**, so a strong Process score cannot hide a weak domain. Then move to full 180-question practice for stamina. ${mockAccessLine(config)}. Not eligible yet? See the [CAPM practice test](/mock-exams/capm-readiness-check).`,
       ],
     },
     {

@@ -44,7 +44,7 @@ export const armedSecurityOfficerEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Confirm your state's age, citizenship, background and permit rules in writing.`,
         "**Week 2:** Use-of-force law and de-escalation. Explain a past news incident to yourself using the legal standards you have studied.",
-        `**Week 3:** Patrol, emergencies and ethics, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Still on the basics? Start with the [unarmed security officer practice test](/mock-exams/unarmed-security-officer-readiness-check).`,
+        `**Week 3:** Patrol, emergencies and ethics, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}. Still on the basics? Start with the [unarmed security officer practice test](/mock-exams/unarmed-security-officer-readiness-check).`,
       ],
     },
   ],

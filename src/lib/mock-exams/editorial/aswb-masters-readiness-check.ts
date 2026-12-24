@@ -63,7 +63,7 @@ export const aswbMastersEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Read the content outline in the guidebook and note your weakest topic.`,
         "**Week 2:** Ethics and professional relationships. Practise reading each scenario and naming the duty at stake before you look at the options.",
         "**Week 3:** Human development, assessment and intervention. Write short notes on the steps of working with a client, in order.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review every miss. Access: ${mockAccessLine(config)}. Taking a different level? See the [Bachelors check](/mock-exams/aswb-bachelors-readiness-check) or the [Clinical check](/mock-exams/aswb-clinical-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review every miss. ${mockAccessLine(config)}. Taking a different level? See the [Bachelors check](/mock-exams/aswb-bachelors-readiness-check) or the [Clinical check](/mock-exams/aswb-clinical-readiness-check).`,
       ],
     },
   ],

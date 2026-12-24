@@ -381,8 +381,7 @@ describe("LLM documents", () => {
     expect(llms).toContain(`${RETIRED_LANGUAGE_DECKS_NOTE} → ${PREP2GO_SHOP_URL}`);
     expect(llms).toContain("## Exam prep guides");
     expect(llms).toContain("/blog/cdl-general-knowledge-test-50-questions-what-to-expect");
-    expect(llms).toContain("/blog/canada-citizenship-test-20-questions-630-dollars");
-    expect(llms).toContain("/blog/us-naturalization-civics-test-100-questions-only-10");
+    expect(llms).not.toContain("/blog/canada-citizenship-test-20-questions-630-dollars");
     expect(llms).toContain("Full guide index");
     expect(llms).toContain("## For Anki authors (sell on UniPrep)");
     expect(llms).toContain("/sell-anki-deck");

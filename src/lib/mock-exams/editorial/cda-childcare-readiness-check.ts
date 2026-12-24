@@ -60,7 +60,7 @@ export const cdaChildcareEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then safe and healthy learning environments.`,
         "**Week 2:** Physical and cognitive development, with portfolio work alongside.",
         "**Week 3:** Social and emotional development, communication, and working with families.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],

@@ -68,7 +68,7 @@ export const waterTreatmentOperatorEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then draw the path water takes through a plant from intake to delivery and mark where chlorine is added.`,
         "**Week 2:** Sampling and testing. Practise explaining why each test is run and what you would do if a result looked wrong.",
         "**Week 3:** Safety and reporting. Review gas, chemical and walkway hazards, then how results are documented and sent to regulators.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Working towards the other side of the plant? See the [wastewater operator practice test](/mock-exams/wastewater-operator-1-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}. Working towards the other side of the plant? See the [wastewater operator practice test](/mock-exams/wastewater-operator-1-readiness-check).`,
       ],
     },
   ],

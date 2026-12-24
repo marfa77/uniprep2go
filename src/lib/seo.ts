@@ -1,3 +1,4 @@
+import { GSC_NOINDEX_DECK_SLUGS } from "./gsc-hidden-skus";
 import type { Metadata } from "next";
 import { getHomeCatalogCounts } from "./catalog-stats";
 import type { Deck } from "./decks";
@@ -223,7 +224,7 @@ export function mockExamRobots(slug: string): Metadata["robots"] | undefined {
 
 /** Planned waitlist decks stay crawlable for GEO/notify but are not Google-indexed. */
 export function shouldIndexDeck(deck: Pick<Deck, "status" | "slug">): boolean {
-  if (isGscHiddenWeakDeckSlug(deck.slug)) return false;
+  if (isGscHiddenWeakDeckSlug(deck.slug) || GSC_NOINDEX_DECK_SLUGS.has(deck.slug)) return false;
   if (deck.status === "planned") return false;
   if (isLegacyStorefrontDeckSlug(deck.slug)) return false;
   return true;

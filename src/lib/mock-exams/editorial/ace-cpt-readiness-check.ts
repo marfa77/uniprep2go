@@ -54,7 +54,7 @@ export const aceCptEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Read ACE's exam content outline and mark the tasks you have not done with real clients.`,
         "**Week 2:** Screening and program design: health history, readiness questionnaires, assessments, and building a progression for different client goals.",
         "**Week 3:** Instruction and professional practice: cueing and spotting, common technique faults, scope of practice and legal duties. Watch movement videos and name the fault before reading the answer.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every explanation. Access: ${mockAccessLine(config)}. Comparing certifications? See the [NASM CPT practice test](/mock-exams/nasm-cpt-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every explanation. ${mockAccessLine(config)}. Comparing certifications? See the [NASM CPT practice test](/mock-exams/nasm-cpt-readiness-check).`,
       ],
     },
     {

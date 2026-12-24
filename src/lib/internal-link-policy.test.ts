@@ -51,12 +51,11 @@ function routableHubPaths(): HubPath[] {
 }
 
 describe("internal link policy (Ahrefs PR #178 regression)", () => {
-  it("treats seven non-routable vertical hub paths (6 hidden + social-work)", () => {
+  it("treats hidden and empty vertical hub paths as non-routable", () => {
     const expected = [
       ...GSC_HIDDEN_WEAK_VERTICAL_HUB_IDS.map((id) => `/mock-exams/v/${id}`),
       ...EMPTY_MOCK_VERTICAL_HUB_PATHS,
     ];
-    expect(expected).toHaveLength(7);
     for (const path of expected) {
       expect(isNonRoutableMockVerticalHubPath(path), path).toBe(true);
       expect(mockVerticalHubHref(path.replace("/mock-exams/v/", "")), path).toBe("/mock-exams");

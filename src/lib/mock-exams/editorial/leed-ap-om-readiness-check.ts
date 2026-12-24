@@ -57,7 +57,7 @@ export const leedApOmEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. If you are taking the combined exam, refresh the Green Associate basics with the [LEED Green Associate practice test](/mock-exams/leed-green-associate-readiness-check).`,
         "**Week 2:** Energy and atmosphere, the area with the most at stake in operating buildings: metering, benchmarking, commissioning and refrigerant management.",
         "**Week 3:** Water, sites, materials and indoor environmental quality: the policies, plans and tracking an existing building needs. Drill thresholds in the [Anki deck](/decks/leed-ap-om-anki-deck).",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws and review every explanation. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws and review every explanation. ${mockAccessLine(config)}.`,
       ],
     },
     {

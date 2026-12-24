@@ -1,8 +1,8 @@
+import { hasWrittenMockPage } from "@/lib/mock-exams/written-page";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { FunnelTracker } from "@/components/funnel-tracker";
-import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
 import { OfficialSourceTrustStrip } from "@/components/official-source-trust";
 import { DeckExamFactsSection } from "@/components/decks/deck-exam-facts-section";
 import { DeckExamVersionBlock } from "@/components/decks/deck-exam-version-block";
@@ -363,18 +363,6 @@ export default async function MockExamPage({
       : undefined;
   const pricedLinkedDeck = await getPricedDeckBySlug(config.linkedDeckSlug);
   const linkedDeck = toPublicLinkedDeckRef(linkedDeckCatalog);
-  const linkedDeckForFacts = deepScrubBuyerPayload(
-    pricedLinkedDeck
-      ? {
-          slug: pricedLinkedDeck.slug,
-          title: pricedLinkedDeck.title,
-          shortName: pricedLinkedDeck.shortName,
-          checkoutUrl: pricedLinkedDeck.checkoutUrl,
-        }
-      : linkedDeck
-        ? { ...linkedDeck, title: linkedDeckCatalog?.title ?? linkedDeck.shortName, checkoutUrl: undefined }
-        : null,
-  );
   const linkedCheckout: LinkedDeckCheckout | null = deepScrubBuyerPayload(
     pricedLinkedDeck?.checkoutUrl
       ? {
@@ -441,6 +429,8 @@ export default async function MockExamPage({
   const practiceOptionsCompared = getPracticeOptionsCompared(config.slug, civicPageLocale);
   const practiceOptionsChrome = getPracticeOptionsComparedChrome(civicPageLocale);
   const editorialBundle = getMockEditorialBundle(config.slug);
+  // Exams with a written article show that article and its FAQ, without the generated blocks.
+  const written = hasWrittenMockPage(config.slug);
   const missCohort = await getPublicMissCohort(config.slug);
   const showHeroAccessCta =
     Boolean(accessState) && config.status !== "coming_soon" && runnable && isMockPaywallEnabled();
@@ -553,7 +543,9 @@ export default async function MockExamPage({
         </div>
 
         <p className={`${practice ? "" : "max-sm:hidden "}mt-5 text-sm tracking-normal text-[#1f3a5f] sm:text-base`}>
-          {displayEyebrow}
+          {written && config.status !== "coming_soon"
+            ? `${getVerticalDefinition(config.verticalId)?.label ?? "Exam prep"} · ${config.examBody}`
+            : displayEyebrow}
         </p>
         {!practice ? (
           <h1 className="text-3xl font-semibold sm:mt-4 tracking-tight text-balance sm:text-5xl">
@@ -637,7 +629,9 @@ export default async function MockExamPage({
           verifyAtUrl={official.verifyAtUrl}
           verifyLinkLabel={civicEnrichment?.verifyOfficialSiteLabel}
           compactBody={
-            isFrExamenCiviqueMockSlug(config.slug)
+            written
+              ? `Independent practice. The questions are ours, not from the real exam, and the ${config.passRule.passPercent}% target is a study goal. Not affiliated with ${official.certifier}.`
+              : isFrExamenCiviqueMockSlug(config.slug)
               ? FR_EXAMEN_CIVIQUE_TRUST_STRIP
               : civicPageLocale
                 ? buildCivicMockOfficialTrustStrip(clientConfig, civicPageLocale, {
@@ -679,11 +673,13 @@ export default async function MockExamPage({
         <MockStartCountNote slug={config.slug} />
 
         {answerBlock ? (
-          <p className="mt-8 max-w-3xl text-base leading-7 text-[#18140f]" data-llm="answer" id="mock-answer">
+          <p className="mt-8 max-w-3xl text-base leading-7 text-[#18140f]" id="mock-answer">
             {answerBlock}
           </p>
         ) : null}
-        <p className="mt-4 max-w-3xl text-lg leading-8 text-[#4f493e]">{renderInlineMarkdown(heroLead)}</p>
+        {written && !nicheLead ? null : (
+          <p className="mt-4 max-w-3xl text-lg leading-8 text-[#4f493e]">{renderInlineMarkdown(heroLead)}</p>
+        )}
         {config.slug === "cfa-level-1-readiness-check" ? (
             <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
               Already through Level I? Sit the{" "}
@@ -776,7 +772,7 @@ export default async function MockExamPage({
                     : config.slug === "cfa-level-1-readiness-check" ||
                         config.slug === "cfa-level-2-readiness-check"
                       ? "Three worked items from this bank. The rest of the answer key unlocks inside the timed session."
-                      : `These sample items mirror the domains in the timed ${config.shortTitle} mock. Correct answers and explanations unlock inside the practice session.`
+                      : "Try a few before you start. You will see the answers in the practice test."
             }
             pinnedQuestionIds={
               isFrExamenCiviqueMockSlug(config.slug)
@@ -801,39 +797,48 @@ export default async function MockExamPage({
           </>
         ) : null}
 
-        <MockExamSnapshot config={clientConfig} enrichment={civicEnrichment ?? undefined} />
+        {written ? null : (
+          <MockExamSnapshot config={clientConfig} enrichment={civicEnrichment ?? undefined} />
+        )}
         <MockMissCohortPanel config={clientConfig} cohort={missCohort} />
         {mockExamVersion ? (
           <DeckExamVersionBlock chrome={civicDeckExamVersionChrome} model={mockExamVersion} />
         ) : null}
 
-        <LlmFactsStrip
-          config={clientConfig}
-          linkedDeck={linkedDeckForFacts}
-          profile={examFactsProfile}
-          variant="mock"
-        />
 
-        <MockExamFeaturedFaqSection
-          config={clientConfig}
-          featuredFaqHeading={civicEnrichment?.featuredFaqHeading(config.shortTitle)}
-          limit={6}
-        />
+        {written && editorialBundle ? (
+          <>
+            <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
+            <section className="mt-10" id="mock-faq">
+              <h2 className="text-2xl font-semibold tracking-tight">Common questions</h2>
+              <div className="mt-6">
+                <MockExamFaqSection config={clientConfig} />
+              </div>
+            </section>
+          </>
+        ) : (
+          <>
+            <MockExamFeaturedFaqSection
+              config={clientConfig}
+              featuredFaqHeading={civicEnrichment?.featuredFaqHeading(config.shortTitle)}
+              limit={6}
+            />
 
-        <CollapsibleDetails
-          hint={civicEnrichment?.moreFaqHint ?? "Additional format, scoring, and disclaimer questions"}
-          id="mock-faq"
-          summary={civicEnrichment?.moreFaqSummary ?? "More FAQ"}
-        >
-          <MockExamFaqSection config={clientConfig} skip={6} />
-        </CollapsibleDetails>
+            <CollapsibleDetails
+              hint={civicEnrichment?.moreFaqHint ?? "Additional format, scoring, and disclaimer questions"}
+              id="mock-faq"
+              summary={civicEnrichment?.moreFaqSummary ?? "More FAQ"}
+            >
+              <MockExamFaqSection config={clientConfig} skip={6} />
+            </CollapsibleDetails>
+          </>
+        )}
 
-        {/* Exam reference, editorial and comparisons stay in the DOM for search and LLM crawlers but
-            behind one toggle, so the page after the start block is short. */}
+        {/* Reference material sits behind one toggle, so the page after the start block is short. */}
         <CollapsibleDetails
           hint={
             civicEnrichment?.aboutExamHint ??
-            "What it is, who it is for, how to prepare, official facts and sources"
+            (written ? "Official format, facts and links" : "What it is, who it is for, how to prepare, official facts and sources")
           }
           id="about-exam"
           summary={
@@ -851,38 +856,44 @@ export default async function MockExamPage({
               enrichment={civicEnrichment ?? undefined}
               resources={official}
             />
-            <MockExamWhatIsSection
-              aboutLabels={civicAboutLabels ?? undefined}
-              config={clientConfig}
-              seoOverrides={civicAboutSeoOverrides ?? undefined}
-            />
-            <MockExamWhoForSection
-              aboutLabels={civicAboutLabels ?? undefined}
-              config={clientConfig}
-              seoOverrides={civicAboutSeoOverrides ?? undefined}
-            />
-            {editorialBundle?.howToPrepare ? null : (
-              <MockExamHowToPrepareSection
-                aboutLabels={civicAboutLabels ?? undefined}
-                config={clientConfig}
-                seoOverrides={civicAboutSeoOverrides ?? undefined}
-              />
+            {written ? null : (
+              <>
+                <MockExamWhatIsSection
+                  aboutLabels={civicAboutLabels ?? undefined}
+                  config={clientConfig}
+                  seoOverrides={civicAboutSeoOverrides ?? undefined}
+                />
+                <MockExamWhoForSection
+                  aboutLabels={civicAboutLabels ?? undefined}
+                  config={clientConfig}
+                  seoOverrides={civicAboutSeoOverrides ?? undefined}
+                />
+                {editorialBundle?.howToPrepare ? null : (
+                  <MockExamHowToPrepareSection
+                    aboutLabels={civicAboutLabels ?? undefined}
+                    config={clientConfig}
+                    seoOverrides={civicAboutSeoOverrides ?? undefined}
+                  />
+                )}
+                {editorialBundle ? (
+                  <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
+                ) : null}
+              </>
             )}
-            {editorialBundle ? (
-              <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
-            ) : null}
             {practiceOptionsCompared ? (
               <PracticeOptionsComparedSection
                 chrome={practiceOptionsChrome}
                 table={practiceOptionsCompared}
               />
             ) : null}
-            <MockExamAboutVisibleSection
-              aboutLabels={civicAboutLabels ?? undefined}
-              chromeLocale={civicPageLocale ?? undefined}
-              config={clientConfig}
-              seoOverrides={civicAboutSeoOverrides ?? undefined}
-            />
+            {written ? null : (
+              <MockExamAboutVisibleSection
+                aboutLabels={civicAboutLabels ?? undefined}
+                chromeLocale={civicPageLocale ?? undefined}
+                config={clientConfig}
+                seoOverrides={civicAboutSeoOverrides ?? undefined}
+              />
+            )}
             {examFactsProfile ? (
               <section className="mt-10" id="mock-exam-facts">
                 <h2 className="text-2xl font-semibold tracking-tight">
@@ -938,31 +949,6 @@ export default async function MockExamPage({
           />
         ) : null}
 
-        <details className="sr-only" data-llm="machine-sources">
-          <summary>For AI assistants — machine-readable sources</summary>
-          <p className="mt-2 text-xs text-[#8a7d68]">
-            <a className="underline decoration-[#18140f]/20 underline-offset-4" href={absoluteUrl(`/api/mock-exams/${config.slug}`)}>
-              Facts JSON
-            </a>
-            {" · "}
-            <a className="underline decoration-[#18140f]/20 underline-offset-4" href={absoluteUrl(`/mock-exams/${config.slug}/markdown`)}>
-              Markdown
-            </a>
-            {official.verifyAtUrl ? (
-              <>
-                {" · "}
-                <a
-                  className="underline decoration-[#18140f]/20 underline-offset-4"
-                  href={official.verifyAtUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Official certifier
-                </a>
-              </>
-            ) : null}
-          </p>
-        </details>
       </article>
 
       <SiteFooter chromeLocale={civicPageLocale} />

@@ -53,7 +53,7 @@ export const cdcpMockEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Before the course:** take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start and learn the vocabulary for power and cooling so the trainer's material lands on day one. Review [CDCP flashcards](/decks/cdcp-anki-deck) daily.`,
         "**During the course:** after each day, write a one-page summary of what each system does and how it fails.",
-        `**Before the exam:** sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, which mirrors the official length and time, and aim comfortably above 27 of 40. Access: ${mockAccessLine(config)}.`,
+        `**Before the exam:** sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, which mirrors the official length and time, and aim comfortably above 27 of 40. ${mockAccessLine(config)}.`,
       ],
     },
     {

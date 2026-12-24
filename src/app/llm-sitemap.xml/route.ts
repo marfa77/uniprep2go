@@ -1,4 +1,4 @@
-import { getAllBlogPosts } from "@/lib/blog";
+import { getListedBlogPosts } from "@/lib/blog";
 import { availableDecks } from "@/lib/decks";
 import { intentPages } from "@/lib/intent-pages";
 import { getAllMockExams } from "@/lib/mock-exams/configs";
@@ -12,7 +12,7 @@ export function GET() {
     (page) => page.slug !== "anki-decks-for-language-exams",
   );
 
-  const blogPosts = getAllBlogPosts();
+  const blogPosts = getListedBlogPosts();
 
   const urls = [
     absoluteUrl("/llms.txt"),

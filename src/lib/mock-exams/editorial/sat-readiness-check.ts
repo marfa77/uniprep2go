@@ -52,7 +52,7 @@ export const satEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start and one full Bluebook practice test; list the question types you miss most, by section.`,
         "**Weeks 2–3:** Reading and Writing: short passages daily, plus grammar rules and vocabulary in the [Anki deck](/decks/sat-anki-deck).",
         "**Weeks 4–5:** Math by topic, then mixed sets at the real pace of about a minute and a half per question.",
-        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then a second Bluebook test. Access: ${mockAccessLine(config)}.`,
+        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then a second Bluebook test. ${mockAccessLine(config)}.`,
       ],
     },
   ],

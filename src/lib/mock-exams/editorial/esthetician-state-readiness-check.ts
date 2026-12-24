@@ -62,7 +62,7 @@ export const estheticianStateEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Label skin layers and gland types on a blank diagram.`,
         "**Week 2:** Treatments. For each, write what it does, when to avoid it and what you would tell a client afterwards.",
         "**Week 3:** Infection control and safety, then laws and professional practice. Quiz yourself on contraindications.",
-        `**Week 4:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws, then fix the topic with the lowest score. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws, then fix the topic with the lowest score. ${mockAccessLine(config)}.`,
       ],
     },
   ],

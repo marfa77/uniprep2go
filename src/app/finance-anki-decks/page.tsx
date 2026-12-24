@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -159,12 +158,6 @@ export default async function FinanceAnkiDecksPage() {
         id="main-content"
         tabIndex={-1}
       >
-        <LlmFactsStrip
-          hubName="finance exam prep hub"
-          hubPath="/finance-anki-decks"
-          pathwayCount={financeDecks.length + financeMocks.length}
-          variant="hub"
-        />
         <h1 className="text-5xl tracking-tight text-ink">Finance</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">
           CFA, FRM, and FINRA securities prep — each exam has a timed mock and a deck. The first mock attempt is

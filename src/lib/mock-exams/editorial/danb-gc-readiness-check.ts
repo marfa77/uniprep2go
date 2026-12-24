@@ -72,7 +72,7 @@ export const danbGcEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Read the official outline and list the topics you cannot explain.`,
         "**Week 2:** Spend most of your time on chairside dentistry, then materials, patient management and evaluation.",
-        `**Week 3:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws and review each miss. Access: ${mockAccessLine(config)}.`,
+        `**Week 3:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws and review each miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],

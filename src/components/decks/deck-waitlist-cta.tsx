@@ -150,7 +150,7 @@ export function DeckWaitlistCta({
         >
           We accept partner Anki decks
         </a>{" "}
-        — QC, free mock from your bank, SEO/GEO publish, 70% net, payout from $100.
+        and pay 70% of net sales.
       </p>
       <form className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={registerInterest}>
         {emailField}

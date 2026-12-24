@@ -63,7 +63,7 @@ export const cosmetologyStateEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Download your state's bulletin and mark its outline against our four topics.`,
         "**Week 2:** Science and safety. Redraw cell, skin and hair structure diagrams from memory, then list pH and chemical safety rules.",
         "**Week 3:** Hair services and skin and nail services. Explain each procedure aloud in order, including why each product is chosen.",
-        `**Week 4:** Laws and salon rules, then sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Laws and salon rules, then sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}.`,
       ],
     },
   ],

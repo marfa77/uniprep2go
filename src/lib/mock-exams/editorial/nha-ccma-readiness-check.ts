@@ -58,7 +58,7 @@ export const nhaCcmaEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then clinical patient care. Practise stating each procedure's steps aloud.`,
         "**Week 2:** Phlebotomy and EKG. Memorise the order of draw and lead placement, and why each rule exists.",
         "**Week 3:** Safety, infection control, then administrative and communication topics, including EHR case studies. Write down any term you hesitate on and review the list each evening.",
-        `**Week 4:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws, then take NHA's own timed practice test to rehearse a long sitting. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws, then take NHA's own timed practice test to rehearse a long sitting. ${mockAccessLine(config)}.`,
       ],
     },
   ],

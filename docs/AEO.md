@@ -18,7 +18,7 @@ npm run llm:citation-test    # live models when keys present
 |-------|--------|
 | `/llms.txt` + UTMs | `src/lib/llm-docs.ts` · route · `public/llms.txt` |
 | AI robots allowlist | `src/app/robots.ts` (GPTBot, …) |
-| `ai:description` + llms alternate + `data-llm` | homepage `src/app/page.tsx` |
+| `ai:description` + llms alternate (no hidden page text: Google treats it as spam) | homepage `src/app/page.tsx` |
 | Citation ops | `scripts/llm-citation-test.ts` |
 | Press / republication kit | `/press` · `docs/PRESS_OUTREACH.md` |
 

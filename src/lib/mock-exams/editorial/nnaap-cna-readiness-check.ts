@@ -52,7 +52,7 @@ export const nnaapCnaEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Read your state handbook's skills list and practise hand hygiene and one measurement skill every day until each step is automatic.`,
         "**Week 2:** Knowledge areas: safety, infection control and residents' rights. Drill terms and normal ranges in the [Anki deck](/decks/nnaap-cna-anki-deck), and practise two new skills a day with a partner reading the steps.",
-        `**Week 3:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then run full timed skills sets of five, including the measurement skill. Access: ${mockAccessLine(config)}.`,
+        `**Week 3:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then run full timed skills sets of five, including the measurement skill. ${mockAccessLine(config)}.`,
       ],
     },
     {

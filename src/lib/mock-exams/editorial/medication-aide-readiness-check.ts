@@ -60,7 +60,7 @@ export const medicationAideEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Write out the rights you check before every dose and say them aloud until they are automatic.`,
         "**Week 2:** Routes and forms, then side effects. For each route, note one safety point and one thing to report.",
-        `**Week 3:** Documentation and scope, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. Access: ${mockAccessLine(config)}.`,
+        `**Week 3:** Documentation and scope, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. ${mockAccessLine(config)}.`,
       ],
     },
   ],

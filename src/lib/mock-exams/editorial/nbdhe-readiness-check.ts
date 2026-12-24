@@ -68,7 +68,7 @@ export const nbdheEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then the science foundations, since they underpin every clinical question.`,
         "**Week 2:** Assessment and diagnosis. Practise reading charts and radiographs from your coursework.",
         "**Week 3:** Planning and implementation, then evaluation, ethics, research principles and community health.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then try longer case sets from your coursework. Access: ${mockAccessLine(config)}. Studying for another dental exam? See the [DANB GC practice test](/mock-exams/danb-gc-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then try longer case sets from your coursework. ${mockAccessLine(config)}. Studying for another dental exam? See the [DANB GC practice test](/mock-exams/danb-gc-readiness-check).`,
       ],
     },
   ],

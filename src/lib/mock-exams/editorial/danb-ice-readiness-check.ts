@@ -67,7 +67,7 @@ export const danbIceEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Days 1–3:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Read the official outline and note what you cannot yet explain.`,
         "**Days 4–10:** Study one topic a day. Spend extra time on instrument processing and on preventing cross-contamination. At the end of each day, close your notes and write down five points you remember, then check them.",
-        `**Days 11–14:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws and review each miss. Access: ${mockAccessLine(config)}.`,
+        `**Days 11–14:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws and review each miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],

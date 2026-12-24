@@ -77,7 +77,7 @@ export const series79Editorial: MockEditorialBundle = {
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then work through financial statements and valuation methods. Practise saying which method suits a given company and why.`,
         "**Week 2:** Offerings and underwriting. Learn the main offering types, how securities are registered and which exemptions apply.",
         "**Week 3:** Mergers, tender offers and restructurings. Put each deal in order, step by step, with the disclosure at each stage.",
-        `**Week 4:** Review rules and conduct, then sit the full check: ${config.questionCount} questions in ${config.durationMinutes} minutes. Access: ${mockAccessLine(config)}. Read every explanation and retake.`,
+        `**Week 4:** Review rules and conduct, then sit the full check: ${config.questionCount} questions in ${config.durationMinutes} minutes. ${mockAccessLine(config)}. Read every explanation and retake.`,
       ],
     },
   ],

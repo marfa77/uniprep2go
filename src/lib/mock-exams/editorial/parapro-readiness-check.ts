@@ -57,7 +57,7 @@ export const paraproEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Then download the ETS Study Companion and work through its reading and writing samples.`,
         "**Week 2:** Maths. Redo every question you missed, write out the method for each one, and note which kinds of problem slow you down so you can return to them in week 3.",
-        `**Week 3:** Classroom application questions, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Also sitting a teacher exam? See the Praxis Core practice test.`,
+        `**Week 3:** Classroom application questions, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}. Also sitting a teacher exam? See the Praxis Core practice test.`,
       ],
     },
   ],

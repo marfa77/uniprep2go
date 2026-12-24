@@ -61,7 +61,7 @@ export const aamaCmaEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then clinical workflow and infection control, since they open the largest category.`,
         "**Week 2:** Procedures, examinations and pharmacology. Write out drug classes and common abbreviations from memory.",
         "**Week 3:** Legal and ethical issues, communication, then billing, coding, insurance and scheduling.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then practise at the real pace of 40-minute segments. Access: ${mockAccessLine(config)}. Comparing credentials? See the NHA CCMA practice test.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then practise at the real pace of 40-minute segments. ${mockAccessLine(config)}. Comparing credentials? See the NHA CCMA practice test.`,
       ],
     },
   ],

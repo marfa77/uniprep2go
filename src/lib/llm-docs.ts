@@ -12,7 +12,7 @@ import { withCatalogProductPrices } from "./catalog-price";
 import type { PricedDeck } from "./checkout-pricing";
 import { examPassPdfSlug } from "@/lib/exam-pass-materials";
 import { isLegacyStorefrontDeckSlug } from "./storefront-catalog";
-import { getAllBlogPosts } from "./blog";
+import { getListedBlogPosts } from "./blog";
 import { getIntentPageDecks, intentPages, type IntentPage } from "./intent-pages";
 import { getAllMockExams } from "./mock-exams/configs";
 import { freeVersionLine } from "./mock-exams/free-diagnostic";
@@ -615,7 +615,7 @@ ${page.faqs.map((faq) => `- ${faq.question}\n  ${faq.answer}`).join("\n")}`;
 
 ## Exam prep blog guides
 
-${getAllBlogPosts()
+${getListedBlogPosts()
   .map(
     (post) => `### ${post.title}
 
@@ -860,7 +860,7 @@ ${languageDecks
 
 ## Exam prep guides
 
-${getAllBlogPosts()
+${getListedBlogPosts()
   .slice(0, 14)
   .map(
     (post) =>
@@ -871,7 +871,7 @@ ${getAllBlogPosts()
       }`,
   )
   .join("\n")}
-- Full guide index (${getAllBlogPosts().length}): ${absoluteUrl("/blog")}
+- Full guide index (${getListedBlogPosts().length}): ${absoluteUrl("/blog")}
 
 ## Machine-readable sources
 

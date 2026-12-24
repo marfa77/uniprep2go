@@ -9,10 +9,12 @@ import {
   getBlogPostsByCluster,
   getBlogPostsForDeckSlug,
   getBlogPostsForMockSlug,
+  getListedBlogPosts,
   getRelatedBlogPosts,
 } from "./index";
 import { getMockExamConfig } from "../mock-exams/configs";
 import { getDeckBySlug } from "../decks";
+import { LISTED_BLOG_SLUGS } from "../gsc-hidden-skus";
 import { getRetiredLanguageDeckRedirect, isRetiredLanguageDeckSlug } from "../retired-language-decks";
 import { fitMetaDescription, fitSeoTitle } from "../seo";
 import { absoluteUrl } from "../site";
@@ -104,134 +106,18 @@ describe("blog guides", () => {
     }
   });
 
-  it("wires niche exams as content clusters", () => {
+  it("lists only the guides that earn a place in Google", async () => {
+    const urls = sitemap().map((entry) => entry.url);
+    const listed = new Set(getListedBlogPosts().map((post) => post.slug));
+    expect(listed.size).toBe(LISTED_BLOG_SLUGS.size);
+    for (const post of getAllBlogPosts()) {
+      expect(urls.includes(absoluteUrl(`/blog/${post.slug}`)), post.slug).toBe(listed.has(post.slug));
+      expect(getRelatedBlogPosts(post).every((related) => listed.has(related.slug)), post.slug).toBe(true);
+    }
     expect(getBlogPostsByCluster("servsafe").map((post) => post.slug).sort()).toEqual([
       "florida-food-manager-certification-dbpr-rules",
-      "how-many-practice-tests-before-servsafe-manager-exam",
-      "servsafe-manager-exam-study-guide-2026",
       "servsafe-manager-florida-requirements-2026",
     ]);
-    expect(getBlogPostsByCluster("epa-608").map((post) => post.slug).sort()).toEqual([
-      "epa-608-practice-test-what-to-expect",
-      "epa-608-type-1-vs-type-2-which-first",
-      "memorize-epa-608-refrigerant-numbers-method",
-    ]);
-    expect(getBlogPostsByCluster("cdcp").map((post) => post.slug)).toEqual([
-      "cdcp-vs-dcdc-data-center-certification-first-step",
-    ]);
-    expect(getBlogPostsByCluster("california-real-estate").map((post) => post.slug).sort()).toEqual([
-      "california-real-estate-exam-dre-test-centers",
-      "california-real-estate-exam-psi-vs-pearson-vue",
-    ]);
-    expect(getBlogPostsByCluster("swiss-citizenship").map((post) => post.slug)).toEqual([
-      "swiss-citizenship-test-cantonal-format-questions",
-    ]);
-    expect(getBlogPostsByCluster("cdl-hazmat").map((post) => post.slug)).toEqual([
-      "cdl-hazmat-endorsement-state-fingerprinting-background-check",
-    ]);
-    expect(getBlogPostsByCluster("cdl-general-knowledge").map((post) => post.slug)).toEqual([
-      "cdl-general-knowledge-test-50-questions-what-to-expect",
-    ]);
-    expect(getBlogPostsByCluster("leben-in-deutschland").map((post) => post.slug).sort()).toEqual([
-      "germany-einbuergerungstest-vs-leben-in-deutschland-difference",
-      "leben-in-deutschland-test-english-preparation-guide",
-    ]);
-    expect(getBlogPostsByCluster("france-naturalisation").map((post) => post.slug)).toEqual([
-      "france-naturalization-2026-civic-exam-b2-language-test",
-    ]);
-    expect(getBlogPostsByCluster("netherlands-inburgering").map((post) => post.slug)).toEqual([
-      "netherlands-inburgeringsexamen-five-exams-pass-guide",
-    ]);
-    expect(getBlogPostsByCluster("life-in-the-uk").map((post) => post.slug)).toEqual([
-      "life-in-the-uk-test-why-one-in-three-fail",
-    ]);
-    expect(getBlogPostsByCluster("us-citizenship").map((post) => post.slug)).toEqual([
-      "us-naturalization-civics-test-100-questions-only-10",
-    ]);
-    expect(getBlogPostsByCluster("canada-citizenship").map((post) => post.slug)).toEqual([
-      "canada-citizenship-test-20-questions-630-dollars",
-    ]);
-    expect(getBlogPostsByCluster("australian-citizenship").map((post) => post.slug)).toEqual([
-      "australian-citizenship-test-our-common-bond-complete-guide",
-    ]);
-    expect(getBlogPostsByCluster("czech-citizenship").map((post) => post.slug)).toEqual([
-      "czech-cce-language-vs-realie-civics-two-exams",
-      "czech-citizenship-exam-zkouska-z-realii-complete-guide",
-    ]);
-    expect(getBlogPostsByCluster("polish-citizenship").map((post) => post.slug)).toEqual([
-      "polish-citizenship-wiedza-o-polsce-gap-2026",
-    ]);
-    expect(getBlogPostsByCluster("portugal-nacionalidade").map((post) => post.slug)).toEqual([
-      "portugal-nationality-test-2026-new-civic-exam",
-    ]);
-    expect(getBlogPostsByCluster("denmark-citizenship").map((post) => post.slug)).toEqual([
-      "denmark-indfoedsretsproeven-47-percent-pass-rate",
-    ]);
-    expect(getBlogPostsByCluster("norway-citizenship").map((post) => post.slug)).toEqual([
-      "norway-statsborgerproven-format-questions-pass",
-    ]);
-    expect(getBlogPostsByCluster("sweden-citizenship").map((post) => post.slug)).toEqual([
-      "sweden-medborgarskapsprov-2026-new-test",
-    ]);
-    expect(getBlogPostsByCluster("finland-citizenship").map((post) => post.slug)).toEqual([
-      "finland-kansalaisuuskoe-2027-new-test",
-    ]);
-    expect(getBlogPostsByCluster("belgium-citizenship").map((post) => post.slug)).toEqual([
-      "wallonie-citoyennete-francais-a2-parcours-integration",
-      "belgium-citizenship-test-flanders-vs-wallonia",
-    ]);
-    expect(getBlogPostsByCluster("luxembourg-citizenship").map((post) => post.slug)).toEqual([
-      "luxembourg-vivre-ensemble-test-format-pass",
-    ]);
-    expect(getBlogPostsByCluster("italy-citizenship").map((post) => post.slug)).toEqual([
-      "italy-citizenship-b1-test-cils-celi-not-civics",
-    ]);
-    expect(getBlogPostsByCluster("spain-citizenship").map((post) => post.slug)).toEqual([
-      "spain-citizenship-ccse-dele-a2-two-exams",
-    ]);
-    expect(getBlogPostsByCluster("nebosh").map((post) => post.slug)).toEqual([
-      "nebosh-igc-vs-international-diploma-employers",
-    ]);
-    expect(getBlogPostsByCluster("mrics").map((post) => post.slug)).toEqual([
-      "mrics-apc-vs-assocrics-pathway-cost",
-    ]);
-    expect(getBlogPostsByCluster("well-ap").map((post) => post.slug)).toEqual([
-      "well-ap-vs-fitwel-certification-2026",
-    ]);
-    expect(getBlogPostsByCluster("exam-prep-tools").map((post) => post.slug)).toEqual([
-      "exam-prep-tools-comparison-uniprep2go",
-    ]);
-    const hub = getBlogPostBySlug("exam-prep-tools-comparison-uniprep2go");
-    expect(hub?.title).toContain("Best Free Exam Prep");
-    const glance = hub?.sections[0]?.blocks.find((block) => block.type === "table");
-    expect(glance && glance.type === "table" ? glance.rows.flat().join(" ") : "").toContain(
-      "](/mock-exams)",
-    );
-    expect(glance && glance.type === "table" ? glance.rows.flat().join(" ") : "").toContain(
-      "open-exam-prep.com",
-    );
-    expect(getBlogPostsByCluster("anki-study").map((post) => post.slug).sort()).toEqual([
-      "anki-vs-quizlet-professional-exam-prep",
-      "how-long-anki-decks-stay-current-exam-shelf-life",
-    ]);
-    expect(getBlogPostsByCluster("leed-ga").map((post) => post.slug)).toEqual([
-      "can-you-pass-leed-ga-free-resources-only",
-    ]);
-    expect(getBlogPostsByCluster("cfa-frm").map((post) => post.slug)).toEqual([
-      "cfa-level-1-vs-frm-part-1-which-to-choose",
-    ]);
-    expect(getBlogPostsByCluster("finra-sie").map((post) => post.slug).sort()).toEqual([
-      "finra-exam-retake-waiting-period-2027",
-      "finra-options-questions-read-without-getting-tricked",
-      "finra-sie-exam-prep-why-people-fail",
-    ]);
-
-    expect(getBlogPostsByCluster("nbrc").map((post) => post.slug)).toEqual(["nbrc-tmc-to-rt-exam-2027"]);
-
-    const florida = getBlogPostBySlug("servsafe-manager-florida-requirements-2026");
-    expect(getRelatedBlogPosts(florida!).map((post) => post.slug)).toContain(
-      "servsafe-manager-exam-study-guide-2026",
-    );
   });
 
   it("links guides to live mock and deck slugs", () => {
@@ -412,78 +298,16 @@ describe("blog guides", () => {
     );
   });
 
-  it("exposes reverse lookups from mock and deck slugs to guides", () => {
-    expect(getBlogPostsForMockSlug("leben-in-deutschland-readiness-check")).toHaveLength(2);
-    expect(getBlogPostsForDeckSlug("leben-in-deutschland-anki-deck").map((p) => p.slug)).toEqual(
-      expect.arrayContaining([
-        "leben-in-deutschland-test-english-preparation-guide",
-        "germany-einbuergerungstest-vs-leben-in-deutschland-difference",
-      ]),
-    );
-    expect(getBlogPostsForMockSlug("naturalisation-francaise-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("life-in-the-uk-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("us-citizenship-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("canadian-citizenship-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForDeckSlug("dutch-a2-inburgering-anki-deck").map((p) => p.slug)).toEqual(
-      expect.arrayContaining([
-        "netherlands-inburgeringsexamen-five-exams-pass-guide",
-        "belgium-citizenship-test-flanders-vs-wallonia",
-      ]),
-    );
-    expect(getBlogPostsForDeckSlug("delf-b2-french-anki-deck").map((p) => p.slug)).toContain(
-      "france-naturalization-2026-civic-exam-b2-language-test",
-    );
-    expect(getBlogPostsForMockSlug("california-real-estate-readiness-check").map((p) => p.slug)).toEqual(
-      expect.arrayContaining([
-        "california-real-estate-exam-dre-test-centers",
-        "california-real-estate-exam-psi-vs-pearson-vue",
-      ]),
-    );
-    expect(getBlogPostsForDeckSlug("hvac-epa-608-anki-deck").map((p) => p.slug)).toEqual(
-      expect.arrayContaining([
-        "epa-608-practice-test-what-to-expect",
-        "epa-608-type-1-vs-type-2-which-first",
-        "memorize-epa-608-refrigerant-numbers-method",
-        "anki-vs-quizlet-professional-exam-prep",
-        "how-long-anki-decks-stay-current-exam-shelf-life",
-      ]),
-    );
-    expect(getBlogPostsForMockSlug("cdcp-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("sie-full-mock").map((p) => p.slug).sort()).toEqual([
-      "finra-exam-retake-waiting-period-2027",
-      "finra-options-questions-read-without-getting-tricked",
-      "finra-sie-exam-prep-why-people-fail",
-    ]);
-    expect(getBlogPostsForMockSlug("swiss-citizenship-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("cdl-hazmat-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("cdl-general-knowledge-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("nebosh-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("mrics-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("well-ap-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("leed-green-associate-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("cfa-level-1-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("portugal-nacionalidade-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("czech-citizenship-readiness-check")).toHaveLength(2);
-    expect(getBlogPostsForMockSlug("denmark-indfoedsretsproeven-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("norway-statsborgerproven-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("sweden-medborgarskapsprov-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("finland-kansalaisuuskoe-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("belgium-flanders-mo-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("belgium-wallonie-citoyennete-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("luxembourg-vivre-ensemble-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("ccse-espana-readiness-check")).toHaveLength(1);
-    expect(getBlogPostsForMockSlug("nbrc-tmc-readiness-check").map((p) => p.slug)).toEqual([
-      "nbrc-tmc-to-rt-exam-2027",
-    ]);
-    expect(getBlogPostsForDeckSlug("celi-b1-italian-anki-deck").map((p) => p.slug)).toContain(
-      "italy-citizenship-b1-test-cils-celi-not-civics",
+  it("exposes reverse lookups from mock and deck slugs to listed guides", () => {
+    expect(getBlogPostsForMockSlug("leben-in-deutschland-readiness-check")).toHaveLength(0);
+    expect(getBlogPostsForDeckSlug("hvac-epa-608-anki-deck").map((p) => p.slug)).toContain(
+      "anki-vs-quizlet-professional-exam-prep",
     );
   });
 
   it("meets Google indexability checklist for every guide", async () => {
     const titles = new Set<string>();
     const metas = new Set<string>();
-    const sitemapUrls = new Set(sitemap().map((entry) => entry.url));
 
     for (const post of getAllBlogPosts()) {
       expect(post.relatedSlugs.length).toBeGreaterThanOrEqual(1);
@@ -494,7 +318,6 @@ describe("blog guides", () => {
       for (const image of post.inlineImages) {
         expect(existsSync(join(process.cwd(), "public", image.src))).toBe(true);
       }
-      expect(sitemapUrls.has(absoluteUrl(`/blog/${post.slug}`))).toBe(true);
       expect(fitSeoTitle(post.titleTag, 60).length).toBeLessThanOrEqual(60);
       expect(fitMetaDescription(post.metaDescription).length).toBeLessThanOrEqual(155);
       expect(titles.has(post.titleTag)).toBe(false);

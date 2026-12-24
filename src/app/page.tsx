@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { FunnelTracker } from "@/components/funnel-tracker";
-import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -110,7 +109,6 @@ export default async function HomePage() {
   const availableDecks = await getPricedDecks();
   const catalogGroups = await getPricedDecksByCategory();
   const mockExams = getAllMockExams();
-  const indexedMockCount = mockExams.filter((mock) => shouldIndexMockExam(mock.slug)).length;
   const featuredMocks = featuredMockSlugs
     .map((slug) => getMockExamConfig(slug))
     .filter((mock): mock is MockExamConfig => mock !== undefined);
@@ -254,11 +252,6 @@ export default async function HomePage() {
             ))}
           </div>
           <div className="mx-auto max-w-6xl px-6 pb-8 sm:px-10">
-            <LlmFactsStrip
-              deckCount={availableDecks.length}
-              mockCount={indexedMockCount}
-              variant="site"
-            />
           </div>
         </section>
 

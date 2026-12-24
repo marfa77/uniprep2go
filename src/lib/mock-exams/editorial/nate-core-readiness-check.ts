@@ -56,7 +56,7 @@ export const nateCoreEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then safety, which carries 18% of the Core exam.`,
         "**Week 2:** Basic electricity, the largest section at 26%. Practise reading circuits and meter values until you can do it without notes.",
         "**Week 3:** Tools, basic construction and using basic science, then temperature and humidity measurements and achieving desired conditions.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss against the Core KATE. Because the real Core exam is closed book, practise without notes or phone. This check is longer than the real exam, so finish it in one sitting and watch how your accuracy holds up late in the session. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss against the Core KATE. Because the real Core exam is closed book, practise without notes or phone. This check is longer than the real exam, so finish it in one sitting and watch how your accuracy holds up late in the session. ${mockAccessLine(config)}.`,
       ],
     },
   ],

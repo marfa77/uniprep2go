@@ -69,7 +69,7 @@ export const cdlPassengerEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Days 1–3:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then read the passenger section of your state's manual.`,
         "**Days 4–9:** One topic a day. Write out what you would do at a railroad crossing and in a bus fire, step by step.",
-        `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. Access: ${mockAccessLine(config)}. Not yet through the first test? Start with the [general knowledge check](/mock-exams/cdl-general-knowledge-readiness-check).`,
+        `**Days 10–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. ${mockAccessLine(config)}. Not yet through the first test? Start with the [general knowledge check](/mock-exams/cdl-general-knowledge-readiness-check).`,
       ],
     },
   ],

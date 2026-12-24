@@ -62,7 +62,7 @@ export const shrmScpEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then list the topics where you guessed.`,
         "**Week 2:** People and Organization. For every scenario, decide who the stakeholders are before you read the options.",
         "**Week 3:** Workplace and Leadership. Practise the strategic view: what outcome does the business need?",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}. Not yet at the strategic level? See the [SHRM-CP practice test](/mock-exams/shrm-cp-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}. Not yet at the strategic level? See the [SHRM-CP practice test](/mock-exams/shrm-cp-readiness-check).`,
       ],
     },
   ],

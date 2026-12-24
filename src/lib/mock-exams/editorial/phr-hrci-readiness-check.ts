@@ -79,7 +79,7 @@ export const phrHrciEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then start on employee and labour relations, the largest area.`,
         "**Week 2:** Engagement and total rewards. Make a one-page list of the U.S. laws you meet, with what each covers.",
         "**Week 3:** Talent, learning and development, business management and HR information.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}. Comparing HR credentials? See the [SHRM-CP practice test](/mock-exams/shrm-cp-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}. Comparing HR credentials? See the [SHRM-CP practice test](/mock-exams/shrm-cp-readiness-check).`,
       ],
     },
   ],
