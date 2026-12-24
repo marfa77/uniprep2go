@@ -1,5 +1,4 @@
 /* Telegram Mini App: flashcard study. Colours follow the user's Telegram theme. */
-html[data-tg-app] [role="dialog"][aria-label="Cookie consent"] { display: none !important; }
 html[data-tg-app], html[data-tg-app] body { background: var(--tg-theme-secondary-bg-color, #f1f2f4); }
 
 .sa {

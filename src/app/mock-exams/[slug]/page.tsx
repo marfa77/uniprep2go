@@ -537,7 +537,7 @@ export default async function MockExamPage({
           : "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-10 lg:px-12"}
       >
         {practice ? startPanel : null}
-        {/* On phones the EU cookie banner covers the bottom of the first screen, so the breadcrumb and
+        {/* On phones the first screen is short, so the breadcrumb and
             eyebrow give way there to keep the free start button visible above it. */}
         <div className={practice ? undefined : "max-sm:hidden"}>
           <MockExamBreadcrumb

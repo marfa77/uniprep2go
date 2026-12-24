@@ -47,9 +47,9 @@ export const privacySections = sections([
     paragraphs: ["We collect limited technical and usage information to operate and improve the website."],
     bullets: [
       "Page and funnel events such as page views, section views, and checkout clicks.",
-      "Google Analytics page and interaction data when analytics cookies are allowed for your visit.",
-      "Ahrefs Analytics traffic and page view data when analytics cookies are allowed for your visit.",
-      "Microsoft Clarity session recordings and interaction data when analytics are allowed (project ID zoszna91ic). Clarity may capture page views, clicks, and scroll behavior in a masked form; we do not intentionally collect payment card numbers or passwords in recordings.",
+      "Google Analytics page and interaction data unless you turn analytics off.",
+      "Ahrefs Analytics traffic and page view data unless you turn analytics off.",
+      "Microsoft Clarity session recordings and interaction data unless you turn analytics off (project ID zoszna91ic). Clarity may capture page views, clicks, and scroll behavior in a masked form; we do not intentionally collect payment card numbers or passwords in recordings.",
       "Technical metadata such as browser user agent, page path, and referrer URL when events are sent.",
       "Email address when you opt in to a planned-deck or waitlist notification form.",
       "Cookie consent preference stored in your browser local storage.",
@@ -79,7 +79,7 @@ export const privacySections = sections([
     id: "legal-basis",
     title: "Legal bases for processing",
     paragraphs: [
-      "Where applicable privacy law requires a legal basis, we rely on consent for optional analytics and for waitlist email notifications, legitimate interests for essential site operation and security, and contractual necessity when responding to support requests related to a purchase.",
+      "Where applicable privacy law requires a legal basis, we rely on consent for optional analytics cookies in the regions listed below and for waitlist email notifications, legitimate interests for cookieless analytics, essential site operation and security, and contractual necessity when responding to support requests related to a purchase.",
     ],
   },
   {
@@ -90,9 +90,9 @@ export const privacySections = sections([
     ],
     bullets: [
       "{checkoutProvider} when you click through to purchase a product.",
-      "Google when Google Analytics and Google Ads tags are allowed for your visit.",
-      "Ahrefs when Ahrefs Analytics is allowed for your visit.",
-      "Microsoft when Microsoft Clarity session recording is allowed for your visit.",
+      "Google through Google Analytics and Google Ads tags.",
+      "Ahrefs through Ahrefs Analytics, unless you turn analytics off.",
+      "Microsoft through Microsoft Clarity session recording, unless you turn analytics off.",
       "Hosting, deployment, and infrastructure providers that process server logs.",
       "Authorities or advisers if required by law or to protect legal rights.",
     ],
@@ -116,9 +116,9 @@ export const privacySections = sections([
     id: "analytics-regions",
     title: "Analytics and session recording by region",
     paragraphs: [
-      "Visitors in the European Union, European Economic Area, United Kingdom, or Switzerland see a cookie banner before optional analytics load. Until you accept, we do not set optional analytics cookies and Microsoft Clarity session recording stays off.",
-      "Visitors in other regions do not see that banner. Optional analytics, including Microsoft Clarity, Google Analytics, Ahrefs Analytics, and Google Ads measurement tags, are allowed by default unless you opt out.",
-      "Anyone can open Do not track / Cookie settings in the site footer to turn optional analytics off or back on. We also honour Global Privacy Control and Do Not Track where your browser sends those signals on your first visit.",
+      "We do not show a cookie banner. Microsoft Clarity, Google Analytics, Ahrefs Analytics, and Google Ads measurement tags load by default in every region. For visitors in the European Union, European Economic Area, United Kingdom, or Switzerland we tell Google and Microsoft that cookie consent has not been given, so these tools run without analytics cookies unless you choose Allow analytics in the footer settings. Clarity can still record page interactions in this mode.",
+      "For visitors in other regions, these tools may set cookies by default unless you opt out.",
+      "Anyone can open Do not track / Cookie settings in the site footer to turn optional analytics off or back on. The choice applies fully from the next page you load. We also honour Global Privacy Control and Do Not Track where your browser sends those signals on your first visit.",
     ],
   },
   {
@@ -259,7 +259,7 @@ export const cookieSections = sections([
     paragraphs: ["We group technologies into the following categories:"],
     bullets: [
       "Strictly necessary: required to remember your cookie consent choice.",
-      "Analytics (optional): Google Analytics, Ahrefs Analytics, and Microsoft Clarity when analytics are allowed for your visit.",
+      "Analytics (optional): Google Analytics, Ahrefs Analytics, and Microsoft Clarity. They load by default and you can turn them off.",
       "First-party metrics (always on): anonymous page views, section views, and checkout clicks sent to our own server without third-party cookies.",
       "Third-party checkout: technologies that may be set when you open {checkoutProvider} to complete a purchase.",
     ],
@@ -270,10 +270,10 @@ export const cookieSections = sections([
     paragraphs: ["The following table describes the main technologies currently used on {siteUrl}:"],
     bullets: [
       "uniprep2go_cookie_consent (local storage, strictly necessary): stores accepted or rejected analytics preference until you clear site data.",
-      "Google Analytics cookies such as _ga and _ga_* (analytics, optional): used to measure site usage when you accept analytics cookies. Measurement ID: G-NDF8PVD7N3.",
-      "Ahrefs Analytics script (analytics, optional): loads from analytics.ahrefs.com with site key X11yI8gl/4QXmr55ol2GlA when analytics are allowed.",
-      "Microsoft Clarity (analytics, optional): session recording from clarity.ms when analytics are allowed. Project ID: zoszna91ic.",
-      "uniprep2go_consent_region (cookie, strictly necessary): remembers whether your visit is in a region that requires a consent banner (refreshed daily from network location).",
+      "Google Analytics cookies such as _ga and _ga_* (analytics, optional): used to measure site usage. In the EU, EEA, UK, and Switzerland they are set only if you choose Allow analytics. Measurement ID: G-NDF8PVD7N3.",
+      "Ahrefs Analytics script (analytics, optional): loads from analytics.ahrefs.com with site key X11yI8gl/4QXmr55ol2GlA unless you turn analytics off.",
+      "Microsoft Clarity (analytics, optional): session recording from clarity.ms unless you turn analytics off. Project ID: zoszna91ic.",
+      "uniprep2go_consent_region (cookie, strictly necessary): remembers whether your visit is in a region where analytics cookies stay off by default (refreshed daily from network location).",
       "First-party analytics events (first-party metrics, always on): page views, section views, and checkout click events sent to /api/events without third-party cookies.",
       "{checkoutProvider} checkout pages (third-party): may set their own cookies or storage when you leave our site to purchase a product.",
     ],
@@ -282,15 +282,15 @@ export const cookieSections = sections([
     id: "choices",
     title: "Your choices",
     paragraphs: [
-      "If you are in the EU, EEA, UK, or Switzerland, you can accept or reject optional analytics using the banner on your first visit. Visitors elsewhere are not shown that banner but can use Do not track / Cookie settings in the footer at any time.",
-      "Turning off optional analytics stops Google Analytics, Ahrefs Analytics, and Microsoft Clarity session recording. First-party /api/events metrics still run because they do not use third-party cookies.",
+      "Use Do not track / Cookie settings in the footer at any time to allow or turn off optional analytics. In the EU, EEA, UK, and Switzerland analytics run without cookies until you allow them; elsewhere analytics cookies are on by default.",
+      "Turning off optional analytics stops Ahrefs Analytics and Microsoft Clarity from the next page you load and removes cookie permission from Google tags. First-party /api/events metrics still run because they do not use third-party cookies.",
     ],
   },
   {
     id: "browser",
     title: "Browser controls",
     paragraphs: [
-      "Most browsers allow you to manage cookies and site data through privacy settings. Clearing site data for {siteUrl} will remove your stored consent preference and show the banner again.",
+      "Most browsers allow you to manage cookies and site data through privacy settings. Clearing site data for {siteUrl} will remove your stored preference and return you to the default for your region.",
     ],
   },
   {

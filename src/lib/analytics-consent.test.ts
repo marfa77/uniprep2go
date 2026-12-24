@@ -1,33 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
   isAnalyticsGranted,
-  isAwaitingEuConsentChoice,
-  shouldShowCookieConsentBanner,
+  mayLoadAnalyticsScripts,
 } from "./analytics-consent";
 
 describe("analytics-consent", () => {
-  it("shows the banner only in eu when no choice yet", () => {
-    expect(
-      shouldShowCookieConsentBanner({
-        region: "eu",
-        storedConsent: null,
-        privacyOptOut: false,
-      }),
-    ).toBe(true);
-    expect(
-      shouldShowCookieConsentBanner({
-        region: "non-eu",
-        storedConsent: null,
-        privacyOptOut: false,
-      }),
-    ).toBe(false);
-    expect(
-      shouldShowCookieConsentBanner({
-        region: "eu",
-        storedConsent: "accepted",
-        privacyOptOut: false,
-      }),
-    ).toBe(false);
+  it("loads analytics scripts unless the visitor opted out", () => {
+    expect(mayLoadAnalyticsScripts({ storedConsent: null, privacyOptOut: false })).toBe(true);
+    expect(mayLoadAnalyticsScripts({ storedConsent: "accepted", privacyOptOut: false })).toBe(true);
+    expect(mayLoadAnalyticsScripts({ storedConsent: "rejected", privacyOptOut: false })).toBe(false);
+    expect(mayLoadAnalyticsScripts({ storedConsent: null, privacyOptOut: true })).toBe(false);
   });
 
   it("grants analytics by default outside eu", () => {
@@ -65,13 +47,6 @@ describe("analytics-consent", () => {
     expect(
       isAnalyticsGranted({
         region: "non-eu",
-        storedConsent: null,
-        privacyOptOut: true,
-      }),
-    ).toBe(false);
-    expect(
-      isAwaitingEuConsentChoice({
-        region: "eu",
         storedConsent: null,
         privacyOptOut: true,
       }),

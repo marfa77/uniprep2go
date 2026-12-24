@@ -11,7 +11,6 @@ import {
 } from "@/components/mock-exams/mock-page-enrichment";
 import { DeckExamFactsSection } from "@/components/decks/deck-exam-facts-section";
 import { PracticeOptionsComparedSection } from "@/components/mock-exams/practice-options-compared";
-import { CookieConsentBanner } from "@/components/cookie-consent-banner";
 import { DeckExamVersionBlock } from "@/components/decks/deck-exam-version-block";
 import {
   MockCitizenshipGuideFailTraps,
@@ -88,7 +87,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/lib/use-analytics-consent-state", () => ({
-  useAnalyticsConsentState: () => ({ bannerOpen: true }),
+  useAnalyticsConsentState: () => ({ storedConsent: null, analyticsGranted: false, scriptsAllowed: true }),
 }));
 
 vi.mock("next/headers", () => ({
@@ -457,7 +456,6 @@ async function renderFullCivicLandingHtml(slug: string): Promise<string> {
       ) : null}
       <MockRelatedExamsSection config={clientConfig} enrichment={enrichment} />
       <SiteFooter chromeLocale={locale} />
-      <CookieConsentBanner />
     </div>,
   );
 

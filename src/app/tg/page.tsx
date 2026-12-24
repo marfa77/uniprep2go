@@ -22,7 +22,7 @@ export default function TelegramStudyPage() {
     <>
       <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
       <script
-        // Mark the document so the site's cookie banner and page chrome stay hidden inside Telegram.
+        // Mark the document so page chrome stays hidden inside Telegram.
         dangerouslySetInnerHTML={{ __html: "document.documentElement.setAttribute('data-tg-app','');" }}
       />
       <StudyApp />

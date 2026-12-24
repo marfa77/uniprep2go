@@ -9,7 +9,6 @@ import {
 } from "@/components/checkout/exam-pass-access-cta";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
-import { useAnalyticsConsentState } from "@/lib/use-analytics-consent-state";
 import {
   isInternalStripeCheckoutHref,
   normalizeInternalStripeCheckoutHref,
@@ -45,7 +44,6 @@ export function DeckStickyCheckoutBar({
   practiceMockLabel = "Free practice test",
 }: DeckStickyCheckoutBarProps) {
   const [heroVisible, setHeroVisible] = useState(true);
-  const { bannerOpen: cookieBannerOpen } = useAnalyticsConsentState();
 
   useEffect(() => {
     const sentinel = document.getElementById("deck-hero-cta");
@@ -119,7 +117,7 @@ export function DeckStickyCheckoutBar({
       aria-label="Checkout actions"
       className={cx(
         "fixed inset-x-0 z-40 border-t border-[#18140f]/15 bg-[#fffaf0]/95 backdrop-blur-sm motion-safe:transition-[bottom] motion-safe:duration-200",
-        cookieBannerOpen ? "bottom-[var(--cookie-banner-offset,0px)]" : "bottom-0",
+        "bottom-0",
       )}
     >
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-10">

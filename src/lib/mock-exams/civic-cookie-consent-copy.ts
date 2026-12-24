@@ -13,15 +13,6 @@ export type CivicCookieConsentCopy = {
   turnOff: string;
   allow: string;
   close: string;
-  bannerAriaLabel: string;
-  bannerTitle: string;
-  bannerMobileLead: string;
-  bannerDetailsLink: string;
-  bannerBody: string;
-  rejectAnalytics: string;
-  acceptAnalytics: string;
-  /** Word between cookie and privacy policy links in the banner body (e.g. "and", "y", "et"). */
-  policyAnd: string;
 };
 
 const EN: CivicCookieConsentCopy = {
@@ -37,15 +28,6 @@ const EN: CivicCookieConsentCopy = {
   turnOff: "Turn off analytics",
   allow: "Allow analytics",
   close: "Close",
-  bannerAriaLabel: "Cookie consent",
-  bannerTitle: "Cookies and analytics",
-  bannerMobileLead: "Optional analytics cookies.",
-  bannerDetailsLink: "Details",
-  bannerBody:
-    "We use strictly necessary local storage for your cookie choice. Optional Google Analytics, Ahrefs Analytics, and Microsoft Clarity session recording load only when you accept. Basic first-party page metrics run without cookies. See our",
-  rejectAnalytics: "Reject analytics",
-  acceptAnalytics: "Accept analytics",
-  policyAnd: "and",
 };
 
 const FR: CivicCookieConsentCopy = {
@@ -61,15 +43,6 @@ const FR: CivicCookieConsentCopy = {
   turnOff: "Désactiver l'analytique",
   allow: "Autoriser l'analytique",
   close: "Fermer",
-  bannerAriaLabel: "Consentement cookies",
-  bannerTitle: "Cookies et analytique",
-  bannerMobileLead: "Cookies analytiques optionnels.",
-  bannerDetailsLink: "Détails",
-  bannerBody:
-    "Stockage local strictement nécessaire pour votre choix. Google Analytics, Ahrefs Analytics et Microsoft Clarity ne se chargent qu'après acceptation. Les métriques first-party /api/events fonctionnent sans cookies tiers. Voir notre",
-  rejectAnalytics: "Refuser l'analytique",
-  acceptAnalytics: "Accepter l'analytique",
-  policyAnd: "et",
 };
 
 const ES: Partial<CivicCookieConsentCopy> = {
@@ -237,140 +210,6 @@ const SV: Partial<CivicCookieConsentCopy> = {
   close: "Stäng",
 };
 
-const BANNER_ONLY: Partial<Record<MockRunnerUiLocale, Pick<
-  CivicCookieConsentCopy,
-  | "bannerAriaLabel"
-  | "bannerTitle"
-  | "bannerMobileLead"
-  | "bannerDetailsLink"
-  | "bannerBody"
-  | "rejectAnalytics"
-  | "acceptAnalytics"
-  | "policyAnd"
->>> = {
-  es: {
-    bannerAriaLabel: "Consentimiento de cookies",
-    bannerTitle: "Cookies y analítica",
-    bannerMobileLead: "Cookies analíticas opcionales.",
-    bannerDetailsLink: "Detalles",
-    bannerBody:
-      "Almacenamiento local necesario para su elección. Google Analytics, Ahrefs Analytics y Microsoft Clarity solo se cargan si acepta. Las métricas propias /api/events funcionan sin cookies de terceros. Consulte nuestra",
-    rejectAnalytics: "Rechazar analítica",
-    acceptAnalytics: "Aceptar analítica",
-    policyAnd: "y",
-  },
-  de: {
-    bannerAriaLabel: "Cookie-Einwilligung",
-    bannerTitle: "Cookies und Analyse",
-    bannerMobileLead: "Optionale Analyse-Cookies.",
-    bannerDetailsLink: "Details",
-    bannerBody:
-      "Notwendiger lokaler Speicher für Ihre Wahl. Google Analytics, Ahrefs Analytics und Microsoft Clarity laden nur nach Zustimmung. First-Party-/api/events-Metriken ohne Drittanbieter-Cookies. Siehe unsere",
-    rejectAnalytics: "Analyse ablehnen",
-    acceptAnalytics: "Analyse akzeptieren",
-    policyAnd: "und",
-  },
-  nl: {
-    bannerAriaLabel: "Cookietoestemming",
-    bannerTitle: "Cookies en analyse",
-    bannerMobileLead: "Optionele analytische cookies.",
-    bannerDetailsLink: "Details",
-    bannerBody:
-      "Strikt noodzakelijke lokale opslag voor uw keuze. Google Analytics, Ahrefs Analytics en Microsoft Clarity laden alleen na acceptatie. First-party /api/events zonder cookies van derden. Zie ons",
-    rejectAnalytics: "Analyse weigeren",
-    acceptAnalytics: "Analyse accepteren",
-    policyAnd: "en",
-  },
-  it: {
-    bannerAriaLabel: "Consenso cookie",
-    bannerTitle: "Cookie e analisi",
-    bannerMobileLead: "Cookie analitici facoltativi.",
-    bannerDetailsLink: "Dettagli",
-    bannerBody:
-      "Memoria locale necessaria per la scelta. Google Analytics, Ahrefs Analytics e Microsoft Clarity si caricano solo se accetti. Metriche first-party /api/events senza cookie di terze parti. Consulta la nostra",
-    rejectAnalytics: "Rifiuta analisi",
-    acceptAnalytics: "Accetta analisi",
-    policyAnd: "e",
-  },
-  pt: {
-    bannerAriaLabel: "Consentimento de cookies",
-    bannerTitle: "Cookies e análise",
-    bannerMobileLead: "Cookies analíticos opcionais.",
-    bannerDetailsLink: "Detalhes",
-    bannerBody:
-      "Armazenamento local necessário para a sua escolha. Google Analytics, Ahrefs Analytics e Microsoft Clarity só carregam após aceitar. Métricas próprias /api/events sem cookies de terceiros. Consulte a nossa",
-    rejectAnalytics: "Rejeitar análise",
-    acceptAnalytics: "Aceitar análise",
-    policyAnd: "e",
-  },
-  cs: {
-    bannerAriaLabel: "Souhlas s cookies",
-    bannerTitle: "Cookies a analytika",
-    bannerMobileLead: "Volitelné analytické cookies.",
-    bannerDetailsLink: "Podrobnosti",
-    bannerBody:
-      "Nezbytné lokální úložiště pro vaši volbu. Google Analytics, Ahrefs Analytics a Microsoft Clarity se načtou jen po souhlasu. Metriky first-party /api/events běží bez cookies třetích stran. Viz naše",
-    rejectAnalytics: "Odmítnout analytiku",
-    acceptAnalytics: "Přijmout analytiku",
-    policyAnd: "a",
-  },
-  pl: {
-    bannerAriaLabel: "Zgoda na cookies",
-    bannerTitle: "Pliki cookie i analityka",
-    bannerMobileLead: "Opcjonalne pliki cookie analityczne.",
-    bannerDetailsLink: "Szczegóły",
-    bannerBody:
-      "Niezbędna pamięć lokalna dla Twojego wyboru. Google Analytics, Ahrefs Analytics i Microsoft Clarity ładują się dopiero po akceptacji. Metryki first-party /api/events bez cookies stron trzecich. Zobacz naszą",
-    rejectAnalytics: "Odrzuć analitykę",
-    acceptAnalytics: "Akceptuj analitykę",
-    policyAnd: "i",
-  },
-  da: {
-    bannerAriaLabel: "Samtykke til cookies",
-    bannerTitle: "Cookies og analyse",
-    bannerMobileLead: "Valgfrie analytiske cookies.",
-    bannerDetailsLink: "Detaljer",
-    bannerBody:
-      "Nødvendig lokal lagring til dit valg. Google Analytics, Ahrefs Analytics og Microsoft Clarity indlæses kun ved accept. First-party /api/events uden tredjepartscookies. Se vores",
-    rejectAnalytics: "Afvis analyse",
-    acceptAnalytics: "Acceptér analyse",
-    policyAnd: "og",
-  },
-  fi: {
-    bannerAriaLabel: "Evästesuostumus",
-    bannerTitle: "Evästeet ja analytiikka",
-    bannerMobileLead: "Valinnaiset analytiikkaevästeet.",
-    bannerDetailsLink: "Lisätiedot",
-    bannerBody:
-      "Välttämätön paikallinen tallennus valinnalle. Google Analytics, Ahrefs Analytics ja Microsoft Clarity latautuvat vain hyväksynnällä. First-party /api/events ilman kolmannen osapuolen evästeitä. Katso",
-    rejectAnalytics: "Hylkää analytiikka",
-    acceptAnalytics: "Hyväksy analytiikka",
-    policyAnd: "ja",
-  },
-  nb: {
-    bannerAriaLabel: "Informasjonskapsel-samtykke",
-    bannerTitle: "Informasjonskapsler og analyse",
-    bannerMobileLead: "Valgfrie analyse-informasjonskapsler.",
-    bannerDetailsLink: "Detaljer",
-    bannerBody:
-      "Nødvendig lokal lagring for valget ditt. Google Analytics, Ahrefs Analytics og Microsoft Clarity lastes bare ved godkjenning. First-party /api/events uten tredjepartscookies. Se vår",
-    rejectAnalytics: "Avslå analyse",
-    acceptAnalytics: "Godta analyse",
-    policyAnd: "og",
-  },
-  sv: {
-    bannerAriaLabel: "Samtycke till cookies",
-    bannerTitle: "Cookies och analys",
-    bannerMobileLead: "Valfria analys-cookies.",
-    bannerDetailsLink: "Detaljer",
-    bannerBody:
-      "Nödvändig lokal lagring för ditt val. Google Analytics, Ahrefs Analytics och Microsoft Clarity laddas endast vid godkännande. First-party /api/events utan tredjepartscookies. Se vår",
-    rejectAnalytics: "Avvisa analys",
-    acceptAnalytics: "Godkänn analys",
-    policyAnd: "och",
-  },
-};
-
 const BY_LOCALE: Record<MockRunnerUiLocale, Partial<CivicCookieConsentCopy>> = {
   en: EN,
   fr: FR,
@@ -391,5 +230,5 @@ export function getCivicCookieConsentCopy(
   locale: MockRunnerUiLocale,
 ): CivicCookieConsentCopy {
   const row = localeCopyOrEn(locale, BY_LOCALE, EN);
-  return { ...EN, ...row, ...(BANNER_ONLY[locale] ?? {}) };
+  return { ...EN, ...row };
 }

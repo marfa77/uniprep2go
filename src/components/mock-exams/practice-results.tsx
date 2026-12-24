@@ -80,7 +80,7 @@ export function PracticeResults({
   }
 
   return (
-    <div className="mx-auto min-h-[calc(100dvh-var(--cookie-banner-offset,0px))] w-full max-w-2xl border-t-4 border-navy bg-[#f8f5ed] font-sans text-ink antialiased">
+    <div className="mx-auto min-h-dvh w-full max-w-2xl border-t-4 border-navy bg-[#f8f5ed] font-sans text-ink antialiased">
       <header className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5">
         <Link className="font-serif text-lg font-bold tracking-tight" href="/">UniPrep2Go</Link>
         <span className="text-right text-sm font-medium text-muted">{title}</span>
