@@ -125,7 +125,7 @@ export function examPassAnswerBlockTail(
   const deck = hasDeck === undefined ? " and the Anki deck when there is one" : hasDeck ? " and the Anki deck" : "";
   return (
     `The ${price} ${EXAM_PASS_PRODUCT_NAME} opens the full test (${config.questionCount} questions, ${config.durationMinutes} minutes) ` +
-    `with unlimited retakes, every explanation${deck}. You pay once.${hasDeck === false ? " This exam has no downloadable deck." : ""}`
+    `with ${deck ? `unlimited retakes, every explanation${deck}` : "unlimited retakes and every explanation"}. You pay once.${hasDeck === false ? " This exam has no downloadable deck." : ""}`
   );
 }
 
