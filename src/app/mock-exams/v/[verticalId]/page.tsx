@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getMockClusterImage } from "@/lib/mock-exams/cluster-images";
@@ -89,7 +89,10 @@ export default async function MockVerticalPage({ params, searchParams }: PagePro
   const { verticalId } = await params;
   const { q } = await searchParams;
 
-  if (!isVerticalId(verticalId) || isGscHiddenWeakVerticalHub(verticalId)) {
+  if (isGscHiddenWeakVerticalHub(verticalId)) {
+    permanentRedirect("/mock-exams");
+  }
+  if (!isVerticalId(verticalId)) {
     notFound();
   }
 
