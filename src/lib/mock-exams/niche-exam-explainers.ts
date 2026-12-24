@@ -1231,7 +1231,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       "The Child Development Associate (CDA) Credential™ from the Council for Professional Recognition is the most widely recognized entry credential in early childhood education. Candidates complete 120 hours of training, a Professional Portfolio, the computer-based CDA Exam at Pearson VUE, and — unless a qualifying exam result waives it — a Verification Visit with a CDA Professional Development Specialist. Settings include Preschool, Infant-Toddler, Family Child Care, Home Visitor, and center-based Birth to Five. This is the childcare CDA, not the dental assistant (DANB) CDA.",
     administeredBy: "Council for Professional Recognition (CDA Exam delivered by Pearson VUE)",
     officialFormat:
-      "Official CDA Exam: 65 multiple-choice questions (60 standard + 5 scenario questions with a short narrative and photo), up to 1 hour 45 minutes inside a 2-hour appointment, English or Spanish. Unanswered questions count as wrong. Results are pass/fail; the Council does not publish a numeric cut score. This UniPrep2Go check is a 60-question / 75-minute diagnostic (free 25-question version) with a 70% readiness target and topic scoring — not a Council exam form.",
+      "Official CDA Exam: 65 multiple-choice questions (60 standard + 5 scenario questions with a short narrative and photo), 1 hour 55 minutes after a 15-minute introduction, English or Spanish. Unanswered questions count as wrong. Results are pass/fail; the Council does not publish a numeric cut score. This UniPrep2Go check is a 60-question / 75-minute diagnostic (free 25-question version) with a 70% readiness target and topic scoring — not a Council exam form.",
     whoFor:
       "Early childhood teachers, assistant teachers, family child care providers, and home visitors working toward a first CDA or a new setting — especially candidates who received a Ready to Schedule notice and want a timed check of the CDA Functional Areas before booking Pearson VUE.",
     howToPrepare:
@@ -1267,17 +1267,17 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "How many questions are on the CDA Exam and how long is it?",
         answer:
-          "The CDA Exam has 65 multiple-choice questions — 60 standard questions and 5 scenario questions with a short story and photo. You have up to 1 hour 45 minutes; the Pearson VUE appointment is 2 hours including instructions.",
+          "The CDA Exam has 65 multiple-choice questions — 60 standard questions and 5 scenario questions with a short story and photo. You have 1 hour 55 minutes, after 15 minutes for instructions and three practice questions.",
       },
       {
         question: "What score do you need to pass the CDA Exam?",
         answer:
-          "The CDA Exam is reported as pass/fail and the Council does not publish a numeric passing score. A strong exam result can also waive the Verification Visit, so aim well above a bare pass.",
+          "We could not find a published passing number on the Council's site. A strong result can also spare you the Verification Visit, so aim well above a bare pass.",
       },
       {
         question: "Is this UniPrep2Go check the official CDA Exam?",
         answer:
-          "No. It is an independent 60-question timed diagnostic mapped to CDA Competency Standards themes. The Council publishes free official sample questions for each setting — use both.",
+          "No. We wrote these 60 questions ourselves around the CDA Competency Standards. The Council publishes free sample questions for each setting, so use both.",
       },
     ],
     keywords: [

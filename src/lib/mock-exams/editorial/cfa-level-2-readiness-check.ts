@@ -6,54 +6,56 @@ const CHECKED = "23 Nov 2026";
 export const cfaLevel2Editorial: MockEditorialBundle = {
   slug: "cfa-level-2-readiness-check",
   howToPrepare:
-    "Run the free 25-question vignette start, then block study by the 10–15% topic bands (Financial Statement Analysis, Equities, Fixed Income, Portfolio Construction, Ethics). Pair item-set practice with the Level 2 formula sheet and Anki deck; finish with CFA Institute mocks when registered.",
+    "Start with the free 25 vignette questions to see where you stand. Then study in blocks, giving the most time to the topics weighted 10–15%: Financial Statement Analysis, Equities, Fixed Income, Portfolio Construction and Ethics. Practise with item sets, keep the Level 2 formula sheet and Anki deck close, and finish with CFA Institute's mocks once you are registered.",
   sections: [
     {
       heading: "How Level II item sets work",
       paragraphs: [
-        "Level II is **88 multiple-choice questions in 22 vignettes** across **two 132-minute sessions** (about 4 hours 24 minutes with an optional break). Each session has **11 item sets**; **20 sets are scored** and **2 are trial sets** that do not count.",
-        "Topics are randomly distributed across sessions — each vignette opens with its topic and point value. Financial Statement Analysis items use **IFRS by default** unless U.S. GAAP is stated. There is **no penalty for guessing**; answer every question.",
+        "Instead of standalone questions, you read a short case, called a vignette, and answer the questions attached to it. The exam has **88 multiple-choice questions in 22 vignettes**, split into **two sessions of 132 minutes**. With the optional break, expect about 4 hours 24 minutes.",
+        "Each session has **11 item sets**. Across the exam, **20 sets are scored** and **2 are trial sets** that do not count, and you should treat every one as if it does.",
+        "Topics are spread randomly across the two sessions, and each vignette tells you its topic and point value up front. Financial Statement Analysis uses **IFRS by default** unless the vignette says U.S. GAAP. There is **no penalty for guessing**, so answer everything.",
       ],
     },
     {
-      heading: "How to work a vignette in 12 minutes",
+      heading: "How to spend your 12 minutes on a vignette",
       paragraphs: [
-        "Budget **about 12 minutes per item set** (132 minutes ÷ 11 sets per session). Read the **questions before the vignette**, underline the numbers you need, and avoid re-deriving formulas from scratch — keep the [CFA Level 2 formula sheet](/decks/cfa-level-2-anki-deck) handy for lookup under time pressure.",
+        "You have **about 12 minutes for each item set**, because 132 minutes are shared by 11 sets. Read the **questions before the vignette**, so you know which numbers to look for, and mark them as you find them.",
+        "Deriving a formula from scratch eats those minutes fast. Keep the [CFA Level 2 formula sheet](/decks/cfa-level-2-anki-deck) beside you while you study, until looking things up is something you no longer need.",
       ],
     },
     {
-      heading: "Fees, windows and the PSM",
+      heading: "Fees, exam windows and the PSM",
       paragraphs: [
-        "Exam fees match Level I: **USD 1,140 early / USD 1,490 standard**, with **USD 250** to reschedule within a window. You may sit **up to twice per calendar year** with the same spacing rule as Level I (not consecutive windows, not within six months). Check current windows on the [CFA Program dates and fees tool](https://www.cfainstitute.org/programs/cfa-program/dates-fees).",
-        "You must complete **one Practical Skills Module (PSM) per level** before CFA Institute releases results; the Level II PSM must differ from the one you used at Level I.",
+        "Level II costs the same as Level I: **USD 1,140 early or USD 1,490 standard**, and **USD 250** to reschedule within a window. You can sit **up to twice in a calendar year**, but not in consecutive windows or within six months. Current windows are on the [CFA Program dates and fees tool](https://www.cfainstitute.org/programs/cfa-program/dates-fees).",
+        "You also need to complete **one Practical Skills Module (PSM)** for this level before CFA Institute releases your result. It has to be a different module from the one you used at Level I.",
       ],
     },
     {
-      heading: "A 10-week Level II plan with this mock",
+      heading: "A 10-week plan for Level II",
       paragraphs: [
-        "CFA Institute notes that successful candidates report **over 300 hours** of study per level on average.",
-        `**Week 0:** Free 25-question diagnostic. **Weeks 1–6:** Topic blocks weighted to the largest bands. **Weeks 7–8:** **60 vignette-question timed runs** on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam). **Weeks 9–10:** CFA Institute Learning Ecosystem mocks, then a final UniPrep run.`,
+        "CFA Institute notes that successful candidates report **over 300 hours** of study per level on average, so plan your weeks around real hours.",
+        `Begin with the free 25 questions. Use weeks 1 to 6 for topic blocks, biggest weights first. In weeks 7 and 8, do **timed runs of 60 vignette questions** on the $${EXAM_PASS_PRICE_USD} Exam Pass, paid once for this exam. Keep weeks 9 and 10 for CFA Institute's Learning Ecosystem mocks, then take one last run of our practice test. It is ours, not an official one.`,
       ],
     },
   ],
   faqs: [
     {
       question: "How many item sets are scored on CFA Level 2?",
-      answer: "20 of 22 item sets are scored; 2 trial sets do not count (cfainstitute.org Level II exam page, checked 23 Nov 2026).",
+      answer: "20 of the 22. The other 2 are trial sets, and they do not count toward your score.",
     },
     {
       question: "Does CFA Level 2 use IFRS or US GAAP?",
       answer:
-        "IFRS unless the vignette states U.S. GAAP (CFA Institute Level II exam tips, checked 23 Nov 2026).",
+        "Assume IFRS unless the vignette states U.S. GAAP.",
     },
     {
       question: "How long should I spend per item set?",
-      answer: "About 12 minutes per item set — 132 minutes per session divided across 11 sets.",
+      answer: "About 12 minutes. That is what you get when a 132-minute session is shared across 11 sets.",
     },
     {
       question: "Do I need to complete a PSM for Level 2?",
       answer:
-        "Yes — one PSM per level, and it must be different from the module completed at Level I (cfainstitute.org, checked 23 Nov 2026).",
+        "Yes, one per level, and it must differ from the module you completed at Level I.",
     },
   ],
   sources: [
@@ -74,5 +76,5 @@ export const cfaLevel2Editorial: MockEditorialBundle = {
     },
   ],
   ctaAfterWeights:
-    `Try **25 free vignette questions**, no signup; then run **60 timed** with the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
+    `Try **25 free vignette questions**, no signup. When you want the timed set of 60, it comes with the $${EXAM_PASS_PRICE_USD} Exam Pass, paid once for this exam.`,
 };

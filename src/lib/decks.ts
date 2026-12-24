@@ -4604,12 +4604,12 @@ const rawDecks: Deck[] = [
     status: "available",
     title: "ServSafe Manager Complete Study Guide — PDF + 70 Practice Questions",
     shortName: "ServSafe Manager Study Guide",
-    subtitle: "40-page printable ServSafe Manager PDF guide with cram sheets, practice questions, and answer rationales.",
+    subtitle: "A 40-page PDF you can print, with the ServSafe Manager material explained, practice questions and the reasoning behind each answer.",
     directAnswer:
-      "UniPrep2Go sells an independent ServSafe Manager Complete Study Guide PDF with 40 pages of study content: 8 exam domains fully explained, a 7-day study plan, a 2-page quick-reference cram sheet, 70 exam-style multiple-choice questions, complete answer rationales, glossary, last-day checklist, and companion notes for drilling the 300-card Anki deck. It is delivered as a printable PDF digital download for {PRICE} through Gumroad. The guide is an independent study aid and is not official ServSafe, National Restaurant Association, FDA, or health department material.",
+      "This study guide prepares you for the ServSafe Manager exam. In 40 pages you get 8 exam domains fully explained, a 7-day study plan and a 2-page cram sheet. It ends with 70 exam-style multiple-choice questions with the reasoning behind every answer. You also get a glossary, a last-day checklist and notes on using it with the 300-card Anki deck. The PDF costs {PRICE}, and you can download it right after checkout. UniPrep2Go wrote it independently, and it is not official ServSafe, National Restaurant Association, FDA, or health department material.",
     lastUpdated: "2026-06-02",
     audience:
-      "First-time ServSafe Manager test takers, retesters, restaurant managers, and busy food service professionals who want a structured printable review system.",
+      "People sitting ServSafe Manager for the first time or again, restaurant managers and busy food service staff who would rather follow a printed plan.",
     format: "PDF",
     coverImage: "/covers/servsafe-manager-complete-study-guide.webp",
     checkoutUrl: "https://pixidstudio.gumroad.com/l/lyvna?wanted=true",
@@ -4633,19 +4633,19 @@ const rawDecks: Deck[] = [
       {
         question: "Quick-reference cram sheet for exam-day numbers",
         answer:
-          "The 2-page cram sheet puts the danger zone, minimum cooking temperatures, and receiving limits in one scannable layout — the numbers that win or lose the ServSafe Manager exam.",
+          "The 2-page cram sheet puts the danger zone, minimum cooking temperatures and receiving limits where you can find them at a glance. These are numbers you want to know cold before the ServSafe Manager exam.",
         imageUrl: "/samples/servsafe-manager-complete-study-guide-sample-1.webp",
       },
       {
         question: "9 major allergens and the 7 HACCP principles",
         answer:
-          "Allergen tags and a numbered HACCP walkthrough make two of the most testable topic areas easy to review the morning of the exam.",
+          "The allergens are labelled and the HACCP steps are numbered, so you can look over both on the morning of the exam.",
         imageUrl: "/samples/servsafe-manager-complete-study-guide-sample-2.webp",
       },
       {
         question: "The Big 6 pathogens — exclude vs. restrict",
         answer:
-          "Each Big 6 pathogen is mapped to linked foods, key controls, and when a sick handler must be excluded from the operation — not just restricted.",
+          "For each of the Big 6 pathogens you see the foods it is linked to, how to control it and when a sick food handler has to be excluded from the operation, not only restricted.",
         imageUrl: "/samples/servsafe-manager-complete-study-guide-sample-3.webp",
       },
     ],
@@ -4653,32 +4653,32 @@ const rawDecks: Deck[] = [
       {
         question: "What does the ServSafe Manager Complete Study Guide include?",
         answer:
-          "It includes a 40-page printable PDF with 8 exam domains fully explained, a 7-day study plan, 2-page quick-reference cram sheet, 70 exam-style multiple-choice questions, complete answer rationales, glossary, last-day checklist, and companion notes for using the 300-card Anki deck.",
+          "You get a 40-page printable PDF with 8 exam domains fully explained, a 7-day plan, a cram sheet, 70 exam-style multiple-choice questions with explained answers, a glossary, a last-day checklist and notes on the 300-card Anki deck.",
       },
       {
         question: "Is this an Anki deck?",
         answer:
-          "No. This product is a printable PDF study guide and practice-question pack. It is designed to pair with the separate 300-card ServSafe Manager Anki Deck, which is available as a .apkg flashcard product.",
+          "No, it is a printable PDF with a study guide and practice questions. The 300-card ServSafe Manager Anki Deck is a separate .apkg flashcard product that works well alongside it.",
       },
       {
         question: "Who is this PDF for?",
         answer:
-          "It is for first-time ServSafe Manager test takers, retesters, restaurant managers, hospitality students, and busy food service professionals who want structured printable review.",
+          "It suits you if you want to study on paper with a clear plan, whether this is your first attempt or a retake. Restaurant managers, hospitality students and food service staff are who we had in mind.",
       },
       {
         question: "Is this official ServSafe material?",
         answer:
-          "No. This is an independent educational product and is not affiliated with, endorsed by, or sponsored by ServSafe, the National Restaurant Association, or the FDA.",
+          "No. We made it independently, and it is not affiliated with, endorsed by, or sponsored by ServSafe, the National Restaurant Association, or the FDA.",
       },
       {
         question: "Does this guarantee a passing score?",
         answer:
-          "No. It is a supplementary study aid and does not guarantee an exam result. State and local food safety rules may vary.",
+          "No study guide can, and this one does not guarantee a result. Food safety rules may also differ by state and locality, so check yours.",
       },
       {
         question: "How should I use it before exam day?",
         answer:
-          "Follow the 7-day study plan: read each domain, drill the matching Anki cards if you use the companion deck, take all 70 practice questions, review every rationale, then use the cram sheet and last-day checklist for weak spots.",
+          "Follow the 7-day plan and read one domain at a time, with the matching Anki cards if you have the deck. Answer all 70 questions, read why each answer is right, and keep the cram sheet and checklist for your weak spots.",
       },
     ],
   },

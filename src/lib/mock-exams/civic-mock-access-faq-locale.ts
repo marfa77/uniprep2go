@@ -47,67 +47,67 @@ const TABLE: Partial<Record<MockRunnerUiLocale, AccessTailCopy>> = {
     tail: (exam) =>
       `Cada simulación UniPrep2Go${exam ? `, incluida la de ${exam},` : ""} incluye las ${FREE_DIAGNOSTIC_QUESTIONS} primeras preguntas gratis en orden fijo (modo Examen o Aprendizaje, sin registro) con repeticiones gratuitas ilimitadas en esa muestra; las simulaciones completas, la puntuación de preparación y las explicaciones completas requieren Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Una. Las primeras ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} preguntas son gratis (orden fijo, repeticiones gratuitas ilimitadas); el simulacro completo y las explicaciones detalladas requieren Exam Pass ${EXAM_PASS_PRICE_USD} $ de por vida.`,
+      `Una. Las primeras ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} preguntas son gratis (orden fijo, repeticiones gratuitas ilimitadas); el simulacro completo y las explicaciones detalladas requieren Exam Pass ${civicExamPassListPriceLabel(config.slug, "es")} de por vida.`,
   },
   de: {
     tail: () =>
       `Jede UniPrep2Go-Prüfungssimulation enthält die ersten ${FREE_DIAGNOSTIC_QUESTIONS} Fragen kostenlos in fester Reihenfolge (Prüfungs- oder Lernmodus, ohne Anmeldung) mit unbegrenzten Gratis-Wiederholungen; volle Simulationen, Bereitschaftsbewertung und vollständige Erklärungen laufen über Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Eine. Die ersten ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} Fragen sind gratis (feste Reihenfolge, unbegrenzte Gratis-Wiederholungen); volle Simulation und Erklärungen über Exam Pass ${EXAM_PASS_PRICE_USD} $ lebenslang.`,
+      `So viele Sie möchten: Die ersten ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} Fragen sind gratis (feste Reihenfolge, unbegrenzte Gratis-Wiederholungen); volle Simulation und Erklärungen gibt es mit dem Exam Pass für ${civicExamPassListPriceLabel(config.slug, "de")} lebenslang.`,
   },
   nl: {
     tail: () =>
       `Elke UniPrep2Go-oefensimulatie bevat de eerste ${FREE_DIAGNOSTIC_QUESTIONS} vragen gratis in vaste volgorde (Examen- of Leermodus, geen account) met onbeperkte gratis herkansingen op dat staal; volledige simulaties, gereedheidsscore en volledige uitleg vereisen Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Eén. De eerste ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} vragen zijn gratis (vaste volgorde, onbeperkte gratis herkansingen); volledige simulatie en uitleg via Exam Pass ${EXAM_PASS_PRICE_USD} $ levenslang.`,
+      `Eén. De eerste ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} vragen zijn gratis (vaste volgorde, onbeperkte gratis herkansingen); volledige simulatie en uitleg via Exam Pass ${civicExamPassListPriceLabel(config.slug, "nl")} levenslang.`,
   },
   it: {
     tail: () =>
       `Ogni simulazione UniPrep2Go include le prime ${FREE_DIAGNOSTIC_QUESTIONS} domande gratuite in ordine fisso (modalità Esame o Apprendimento, senza account) con ripetizioni gratuite illimitate su quel campione; simulazioni complete, punteggio di preparazione e spiegazioni complete richiedono Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Una. Le prime ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} domande sono gratuite (ordine fisso, ripetizioni gratuite illimitate); simulazione completa e spiegazioni tramite Exam Pass ${EXAM_PASS_PRICE_USD} $ a vita.`,
+      `Una. Le prime ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} domande sono gratuite (ordine fisso, ripetizioni gratuite illimitate); simulazione completa e spiegazioni tramite Exam Pass ${civicExamPassListPriceLabel(config.slug, "it")} a vita.`,
   },
   pt: {
     tail: () =>
       `Cada simulação UniPrep2Go inclui as primeiras ${FREE_DIAGNOSTIC_QUESTIONS} perguntas grátis em ordem fixa (modo Exame ou Aprendizagem, sem registo) com repetições grátis ilimitadas nessa amostra; simulações completas, pontuação de preparação e explicações completas requerem Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Uma. As primeiras ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} perguntas são grátis (ordem fixa, repetições grátis ilimitadas); simulação completa e explicações via Exam Pass ${EXAM_PASS_PRICE_USD} $ vitalício.`,
+      `Uma. As primeiras ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} perguntas são grátis (ordem fixa, repetições grátis ilimitadas); simulação completa e explicações via Exam Pass ${civicExamPassListPriceLabel(config.slug, "pt")} vitalício.`,
   },
   cs: {
     tail: () =>
       `Každá simulace UniPrep2Go zahrnuje prvních ${FREE_DIAGNOSTIC_QUESTIONS} otázek zdarma ve stejném pořadí (režim zkoušky nebo učení, bez registrace) s neomezenými bezplatnými opakováními; plné simulace, skóre připravenosti a úplná vysvětlení vyžadují Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Jedna. Prvních ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} otázek je zdarma (pevné pořadí, neomezená bezplatná opakování); plná simulace a vysvětlení přes Exam Pass ${EXAM_PASS_PRICE_USD} $ navždy.`,
+      `Jedna. Prvních ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} otázek je zdarma (pevné pořadí, neomezená bezplatná opakování); plná simulace a vysvětlení přes Exam Pass ${civicExamPassListPriceLabel(config.slug, "cs")} navždy.`,
   },
   pl: {
     tail: () =>
       `Każda symulacja UniPrep2Go obejmuje pierwsze ${FREE_DIAGNOSTIC_QUESTIONS} pytań gratis w stałej kolejności (tryb egzaminu lub nauki, bez rejestracji) z nieograniczonymi darmowymi powtórkami tej próbki; pełne symulacje, wynik gotowości i pełne wyjaśnienia wymagają Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Jedna. Pierwsze ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} pytań są gratis (stała kolejność, nieograniczone darmowe powtórki); pełna symulacja i wyjaśnienia przez Exam Pass ${EXAM_PASS_PRICE_USD} $ na zawsze.`,
+      `Jedna. Pierwsze ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} pytań są gratis (stała kolejność, nieograniczone darmowe powtórki); pełna symulacja i wyjaśnienia przez Exam Pass ${civicExamPassListPriceLabel(config.slug, "pl")} na zawsze.`,
   },
   da: {
     tail: () =>
       `Hver UniPrep2Go-øvelsessimulation inkluderer de første ${FREE_DIAGNOSTIC_QUESTIONS} spørgsmål gratis i fast rækkefølge (eksamens- eller læretilstand, uden konto) med ubegrænsede gratis genforsøg på den prøve; fulde simulationer, klarhedsscore og fulde forklaringer kræver Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Én. De første ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} spørgsmål er gratis (fast rækkefølge, ubegrænsede gratis genforsøg); fuld simulation og forklaringer via Exam Pass ${EXAM_PASS_PRICE_USD} $ livstid.`,
+      `Én. De første ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} spørgsmål er gratis (fast rækkefølge, ubegrænsede gratis genforsøg); fuld simulation og forklaringer via Exam Pass ${civicExamPassListPriceLabel(config.slug, "da")} livstid.`,
   },
   fi: {
     tail: () =>
       `Jokainen UniPrep2Go-simulaatio sisältää ensimmäiset ${FREE_DIAGNOSTIC_QUESTIONS} kysymystä ilmaiseksi samassa järjestyksessä (tentti- tai opiskelutila, ei tiliä) rajoittamattomilla ilmaisilla uusinnoilla; täydet simulaatiot, valmiuspisteet ja täydet selitykset vaativat Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Yksi. Ensimmäiset ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} kysymystä ovat ilmaisia (kiinteä järjestys, rajattomat ilmaiset uusinnat); täysi simulaatio ja selitykset Exam Passilla ${EXAM_PASS_PRICE_USD} $ eliniäksi.`,
+      `Yksi. Ensimmäiset ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} kysymystä ovat ilmaisia (kiinteä järjestys, rajattomat ilmaiset uusinnat); täysi simulaatio ja selitykset Exam Passilla ${civicExamPassListPriceLabel(config.slug, "fi")} eliniäksi.`,
   },
   nb: {
     tail: () =>
       `Hver UniPrep2Go-øvingssimulering inkluderer de første ${FREE_DIAGNOSTIC_QUESTIONS} spørsmålene gratis i fast rekkefølge (eksamens- eller læremodus, uten konto) med ubegrensede gratis forsøk på den prøven; fulle simuleringer, klarhetsscore og full forklaring krever Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `Én. De første ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} spørsmålene er gratis (fast rekkefølge, ubegrensede gratis forsøk); full simulering og forklaringer via Exam Pass ${EXAM_PASS_PRICE_USD} $ livstid.`,
+      `Én. De første ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} spørsmålene er gratis (fast rekkefølge, ubegrensede gratis forsøk); full simulering og forklaringer via Exam Pass ${civicExamPassListPriceLabel(config.slug, "nb")} livstid.`,
   },
   sv: {
     tail: () =>
       `Varje UniPrep2Go-övningssimulering inkluderar de första ${FREE_DIAGNOSTIC_QUESTIONS} frågorna gratis i samma ordning (tentamen- eller inlärningsläge, inget konto) med obegränsade gratis omtag på det urvalet; fullständiga simuleringar, beredskapspoäng och fullständiga förklaringar kräver Exam Pass ${EXAM_PASS_PRICE_USD} $ (${EXAM_PASS_OFFER}).`,
     ruleOneAttempt: (config) =>
-      `En. De första ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} frågorna är gratis (fast ordning, obegränsade gratis omtag); full simulering och förklaringar via Exam Pass ${EXAM_PASS_PRICE_USD} $ livstid.`,
+      `En. De första ${config.freeQuestionCount ?? FREE_DIAGNOSTIC_QUESTIONS} frågorna är gratis (fast ordning, obegränsade gratis omtag); full simulering och förklaringar via Exam Pass ${civicExamPassListPriceLabel(config.slug, "sv")} livstid.`,
   },
 };
 

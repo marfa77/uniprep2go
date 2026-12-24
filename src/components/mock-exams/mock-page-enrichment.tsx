@@ -266,19 +266,30 @@ export function MockRelatedExamsSection({
     return null;
   }
 
-  const hubLink = getFamilyHubLinkForMock(config.slug);
+  // Small families get padded with other exams, so do not present those as the same path.
+  const pathHrefs = new Set(
+    [
+      ...(family?.members.map((member) => member.mock) ?? []),
+      ...getMocksByVertical(config.verticalId).map((mock) => mock.slug),
+    ].map((slug) => `/mock-exams/${slug}`),
+  );
+  const isPadded =
+    !enrichment &&
+    familyLinks.some((link) => link.href.startsWith("/mock-exams/") && !pathHrefs.has(link.href));
+  const hubLink = isPadded ? null : getFamilyHubLinkForMock(config.slug);
   const vertical = getVerticalDefinition(config.verticalId);
   const viewerLocale = enrichment ? civicMockPageUiLocale(config.slug) : null;
 
   return (
     <section className="mt-12" id="related-exams">
       <h2 className="text-2xl font-semibold tracking-tight">
-        {enrichment?.relatedExamsHeading ?? "Related exams in this path"}
+        {enrichment?.relatedExamsHeading ??
+          (isPadded ? "Other practice tests" : "Related exams in this path")}
         {enrichment?.breadcrumbVertical ? (
           <span className="mt-1 block text-base font-normal text-[#5f5749]">
             {enrichment.breadcrumbVertical}
           </span>
-        ) : family ? (
+        ) : isPadded ? null : family ? (
           <span className="mt-1 block text-base font-normal text-[#5f5749]">{family.label}</span>
         ) : vertical ? (
           <span className="mt-1 block text-base font-normal text-[#5f5749]">{vertical.label}</span>
