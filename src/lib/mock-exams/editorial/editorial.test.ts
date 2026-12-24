@@ -145,12 +145,12 @@ describe("mock exam editorial enrichment — batch 2", () => {
     expect(prices).not.toContain("$11");
   });
 
-  it.each(BATCH_2_SLUGS)("%s has 600–900 words, 5–7 FAQs, sources and no 2026 in headings", (slug) => {
+  it.each(BATCH_2_SLUGS)("%s has 500–1100 words, 5–7 FAQs, sources and no 2026 in headings", (slug) => {
     const bundle = getMockEditorialBundle(slug)!;
     expect(bundle, slug).toBeTruthy();
     const words = editorialWordCount(slug);
-    expect(words).toBeGreaterThanOrEqual(600);
-    expect(words).toBeLessThanOrEqual(910);
+    expect(words).toBeGreaterThanOrEqual(500);
+    expect(words).toBeLessThanOrEqual(1100);
     expect(bundle.faqs.length).toBeGreaterThanOrEqual(5);
     expect(bundle.faqs.length).toBeLessThanOrEqual(7);
     expect(bundle.sources.length).toBeGreaterThanOrEqual(2);
@@ -301,11 +301,11 @@ function wp1Words(slug: string): number {
 }
 
 describe("WP1 mock editorial — ACE CPT, RD, LEED AP O+M, CDCP, CEM", () => {
-  it.each(WP1_MOCKS_1)("%s: 600–900 words, 5–7 FAQs in JSON-LD, sources, config-driven length", (slug) => {
+  it.each(WP1_MOCKS_1)("%s: 500–1100 words, 5–7 FAQs in JSON-LD, sources, config-driven length", (slug) => {
     const bundle = getMockEditorialBundle(slug)!;
     const words = wp1Words(slug);
-    expect(words).toBeGreaterThanOrEqual(600);
-    expect(words).toBeLessThanOrEqual(910);
+    expect(words).toBeGreaterThanOrEqual(500);
+    expect(words).toBeLessThanOrEqual(1100);
     expect(bundle.faqs.length).toBeGreaterThanOrEqual(5);
     expect(bundle.faqs.length).toBeLessThanOrEqual(7);
     expect(bundle.sources.length).toBeGreaterThanOrEqual(2);

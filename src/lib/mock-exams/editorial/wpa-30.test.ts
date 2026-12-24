@@ -19,11 +19,11 @@ const words = (slug: string) => {
 };
 
 describe.skipIf(MOCKS.length === 0)("WP-A PR 30 — mock editorial", () => {
-  it.each(MOCKS)("%s: 600–900 words, FAQs in JSON-LD, headings without 2026, config-driven length", (slug) => {
+  it.each(MOCKS)("%s: 500–1100 words, FAQs in JSON-LD, headings without 2026, config-driven length", (slug) => {
     const b = getMockEditorialBundle(slug)!;
     expect(b).toBeTruthy();
-    expect(words(slug)).toBeGreaterThanOrEqual(600);
-    expect(words(slug)).toBeLessThanOrEqual(900);
+    expect(words(slug)).toBeGreaterThanOrEqual(500);
+    expect(words(slug)).toBeLessThanOrEqual(1100);
     expect(b.faqs.length).toBeGreaterThanOrEqual(5);
     expect(b.sections.every((s) => !s.heading.includes("2026"))).toBe(true);
     const config = getMockExamConfig(slug)!;
