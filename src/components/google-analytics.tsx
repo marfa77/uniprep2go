@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
+import {
+  isAnalyticsGranted,
+  mayLoadAnalyticsScripts,
+  readBrowserPrivacyOptOut,
+} from "@/lib/analytics-consent";
 import { applyClarityConsentUpdate } from "@/lib/clarity";
+import { readCookieConsent } from "@/lib/cookie-consent";
 import {
   applyGoogleConsentUpdate,
   configureGoogleAnalyticsProperty,
@@ -30,17 +36,25 @@ function loadAhrefsAnalytics() {
 }
 
 export function GoogleAnalytics() {
-  const { analyticsGranted, scriptsAllowed } = useAnalyticsConsentState();
+  const { region, storedConsent } = useAnalyticsConsentState();
 
   useEffect(() => {
+    // Read the choice directly: during hydration the hook still reports "no choice yet",
+    // and one early run is enough to load a script the visitor turned off.
+    const input = {
+      region,
+      storedConsent: readCookieConsent(),
+      privacyOptOut: readBrowserPrivacyOptOut(),
+    };
+    const analyticsGranted = isAnalyticsGranted(input);
     applyGoogleConsentUpdate(analyticsGranted);
     applyClarityConsentUpdate(analyticsGranted);
-    if (!scriptsAllowed) {
+    if (!mayLoadAnalyticsScripts(input)) {
       return;
     }
     configureGoogleAnalyticsProperty();
     loadAhrefsAnalytics();
-  }, [analyticsGranted, scriptsAllowed]);
+  }, [region, storedConsent]);
 
   return null;
 }
