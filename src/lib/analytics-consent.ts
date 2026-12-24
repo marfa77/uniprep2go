@@ -26,7 +26,7 @@ export function readBrowserPrivacyOptOut(): boolean {
   return false;
 }
 
-/** Third-party analytics scripts load for everyone except visitors who opted out. */
+/** Google Analytics and Ahrefs load for everyone except visitors who opted out. Clarity always loads. */
 export function mayLoadAnalyticsScripts(input: {
   storedConsent: CookieConsentValue | null;
   privacyOptOut: boolean;

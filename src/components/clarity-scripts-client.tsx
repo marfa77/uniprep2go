@@ -8,7 +8,7 @@ import {
   CLARITY_CONSENT_GRANTED,
   CLARITY_PROJECT_ID,
 } from "@/lib/clarity";
-import { mayLoadAnalyticsScripts, readBrowserPrivacyOptOut } from "@/lib/analytics-consent";
+import { isAnalyticsGranted, readBrowserPrivacyOptOut } from "@/lib/analytics-consent";
 import type { ConsentRegionMode } from "@/lib/consent-region";
 import { readCookieConsent } from "@/lib/cookie-consent";
 
@@ -16,25 +16,28 @@ type ClarityScriptsClientProps = {
   region: ConsentRegionMode;
 };
 
-/** Loads Microsoft Clarity once. Skipped on /admin and for visitors who opted out. */
+/**
+ * Loads Microsoft Clarity for every visitor (skipped on /admin only).
+ * Opting out keeps it cookieless; it does not stop the recording, and the policies say so.
+ */
 export function ClarityScriptsClient({ region }: ClarityScriptsClientProps) {
   const pathname = usePathname() ?? "";
-  // The stored choice is only readable in the browser, so decide after mount.
-  const [allowed, setAllowed] = useState(false);
+  // The stored choice is only readable in the browser, so pick the consent signal after mount.
+  const [cookiesAllowed, setCookiesAllowed] = useState<boolean | null>(null);
   useEffect(() => {
-    setAllowed(
-      mayLoadAnalyticsScripts({
+    setCookiesAllowed(
+      isAnalyticsGranted({
+        region,
         storedConsent: readCookieConsent(),
         privacyOptOut: readBrowserPrivacyOptOut(),
       }),
     );
-  }, []);
-  if (!allowed || pathname.startsWith("/admin")) {
+  }, [region]);
+  if (cookiesAllowed === null || pathname.startsWith("/admin")) {
     return null;
   }
 
-  const bootstrapConsent =
-    region === "non-eu" ? CLARITY_CONSENT_GRANTED : CLARITY_CONSENT_DENIED;
+  const bootstrapConsent = cookiesAllowed ? CLARITY_CONSENT_GRANTED : CLARITY_CONSENT_DENIED;
   const consentLiteral = JSON.stringify(bootstrapConsent);
 
   return (

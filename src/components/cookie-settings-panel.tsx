@@ -72,8 +72,9 @@ export function CookieSettingsFooterLink({
               ) : (
                 <>
                   Current status: <span className="font-medium text-[#18140f]">{statusLabel}</span>.
-                  Optional analytics include Google Analytics, Ahrefs Analytics, and Microsoft Clarity
-                  session recording. First-party /api/events metrics always run without third-party cookies.
+                  You can turn off Google Analytics and Ahrefs Analytics. Microsoft Clarity session
+                  recording always runs; when analytics are off, it runs without cookies. First-party
+                  /api/events metrics always run without third-party cookies.
                 </>
               )}
             </p>
