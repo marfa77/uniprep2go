@@ -6,7 +6,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import {
   filterMockSearchIndex,
   type MockSearchIndexItem,
-} from "@/lib/mock-exams/search-index";
+} from "@/lib/mock-exams/search-match";
 import { formatMockStatLine } from "@/lib/mock-exams/mock-labels";
 import { ledgerList } from "@/lib/ui-button-classes";
 

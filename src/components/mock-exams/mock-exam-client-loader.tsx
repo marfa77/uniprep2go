@@ -4,7 +4,7 @@ import { MockExamClient, type MockExamClientProps } from "@/components/mock-exam
 
 /**
  * Loaded with the page on purpose. Behind `next/dynamic` the server-rendered start card was visible
- * at once but stayed dead for about ten seconds, because React hydrated that boundary last.
+ * at once but could not be clicked until the separate chunk arrived.
  */
 export function MockExamClientLoader(props: MockExamClientProps) {
   return <MockExamClient {...props} />;

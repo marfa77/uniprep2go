@@ -1,10 +1,12 @@
-import { resolveInternalHref } from "./internal-redirects";
+// Used by client components: keep internal-redirects.ts out, it reaches the SEO catalog.
+import { PATH_REDIRECTS } from "./path-redirects";
 import { isLegacyStorefrontDeckSlug } from "./storefront-catalog";
 
 /** Old PDF and pack URLs sell the same exam as their storefront redirect. */
 export function storefrontDeckSlug(slug: string): string {
   if (!isLegacyStorefrontDeckSlug(slug)) return slug;
-  return resolveInternalHref(`/decks/${slug}`).slice("/decks/".length);
+  const path = `/decks/${slug}`;
+  return (PATH_REDIRECTS[path] ?? path).slice("/decks/".length);
 }
 
 const pdfByDeck = new Map(

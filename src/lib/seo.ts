@@ -8,7 +8,7 @@ import {
   isNicheGooglePrioritySlug,
 } from "./mock-exams/hub-clusters";
 import { getNicheExamExplainer } from "./mock-exams/niche-exam-explainers";
-import { isMockExamRunnable } from "./mock-exams/question-bank";
+import { LIVE_MOCKS_WITHOUT_BANK } from "./mock-exams/live-mocks-without-bank";
 import {
   isGscHiddenWeakDeckSlug,
   isGscHiddenWeakMockSlug,
@@ -206,7 +206,7 @@ export function shouldIndexMockExam(slug: string): boolean {
     return false;
   }
   if (config.status === "live") {
-    return isMockExamRunnable(slug);
+    return !LIVE_MOCKS_WITHOUT_BANK.has(slug);
   }
   if (config.status === "coming_soon") {
     const explainer = getNicheExamExplainer(slug);
