@@ -54,7 +54,7 @@ export const gmatFocusEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then GMAC's free Official Starter Kit (more than 70 sample questions and two full-length practice exams) for a baseline. List the question types you miss most.`,
         "**Week 2:** Quant without a calculator: number properties, ratios, rates, percentages and algebra. Do timed sets of 21 to build the pace of about two minutes per question.",
         "**Week 3:** Verbal and Data Insights. Practise Critical Reasoning by naming the conclusion and the assumption before reading answers. For Data Sufficiency, decide whether each statement alone is enough before doing any arithmetic.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation, then take the second official practice exam in your chosen section order. Access: ${mockAccessLine(config)}. Deciding between tests? Compare with the [GRE practice test](/mock-exams/gre-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation, then take the second official practice exam in your chosen section order. ${mockAccessLine(config)}. Deciding between tests? Compare with the [GRE practice test](/mock-exams/gre-readiness-check).`,
       ],
     },
     {

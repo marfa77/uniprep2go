@@ -43,7 +43,7 @@ export const cscsEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then Exercise Science: muscle physiology, energy systems and biomechanics. These underpin many Practical/Applied answers.`,
         "**Week 2:** Program Design. For each sport scenario, practise moving from a needs analysis to exercise choice, order, load, volume and rest. Drill load and rest ranges in the [Anki deck](/decks/cscs-nsca-anki-deck).",
         "**Week 3:** Exercise Technique and Program Implementation. Watch lifts and drills on video and name the fault you see, since the exam uses video and image items. Then cover test selection, order and interpretation.",
-        `**Week 4:** Sport Psychology, Nutrition and Organization and Administration, then the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws. Access: ${mockAccessLine(config)}. Working with general fitness clients instead? Compare the [NSCA-CPT practice test](/mock-exams/nsca-cpt-readiness-check).`,
+        `**Week 4:** Sport Psychology, Nutrition and Organization and Administration, then the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws. ${mockAccessLine(config)}. Working with general fitness clients instead? Compare the [NSCA-CPT practice test](/mock-exams/nsca-cpt-readiness-check).`,
       ],
     },
     {

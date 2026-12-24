@@ -61,7 +61,7 @@ export const servsafeFoodHandlerEditorial: MockEditorialBundle = {
       heading: "A 2-week plan",
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then contamination and personal hygiene. Write down the handwashing steps from memory, and note which questions you missed and why.`,
-        `**Week 2:** Time and temperature, then cleaning and allergens. Then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Aiming for a supervisory role? See the [ServSafe Manager practice test](/mock-exams/servsafe-manager-mock).`,
+        `**Week 2:** Time and temperature, then cleaning and allergens. Then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}. Aiming for a supervisory role? See the [ServSafe Manager practice test](/mock-exams/servsafe-manager-mock).`,
       ],
     },
   ],

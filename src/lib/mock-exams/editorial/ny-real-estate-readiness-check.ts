@@ -61,7 +61,7 @@ export const nyRealEstateEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Note your weakest topic, then review licence law and Department rules.`,
         "**Week 2:** Agency, contracts, disclosure and fair housing. Write each New York requirement in your own words.",
         "**Week 3:** Finance, valuation, closing, then ownership and land use.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice. The real exam gives 1 hour 30 minutes, so compare your pace with that. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice. The real exam gives 1 hour 30 minutes, so compare your pace with that. ${mockAccessLine(config)}.`,
       ],
     },
   ],

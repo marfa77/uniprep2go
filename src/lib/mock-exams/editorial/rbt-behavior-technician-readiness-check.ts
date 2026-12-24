@@ -74,7 +74,7 @@ export const rbtBehaviorTechnicianEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then data collection, graphing and assessment. Practise reading a graph aloud.`,
         "**Week 2:** Skill acquisition, then behaviour reduction. Together these two areas are 33 of the 75 scored questions.",
-        `**Week 3:** Documentation, reporting and ethics. Then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}.`,
+        `**Week 3:** Documentation, reporting and ethics. Then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}.`,
       ],
     },
   ],

@@ -63,7 +63,7 @@ export const mortgageLoanOriginatorEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then the origination process from application to closing.`,
         "**Week 2:** Mortgage products and how their features differ.",
         "**Week 3:** Federal law, then ethics and Uniform State content.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and review every miss. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and review every miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],

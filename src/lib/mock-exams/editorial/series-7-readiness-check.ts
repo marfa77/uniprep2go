@@ -58,7 +58,7 @@ export const series7Editorial: MockEditorialBundle = {
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Cover Functions 1, 2 and 4 (34 items together): communications, account opening, order handling, settlement and margin.`,
         "**Weeks 2–3:** Function 3. Rotate equities and debt, municipal securities, options strategies (spreads, straddles, breakevens and maximum gain or loss), packaged products, retirement accounts, and suitability. Drill missed rules daily in the [Series 7 flashcards](/decks/series-7-anki-deck).",
         `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute mock, review every explanation, and retake on a fresh draw. On exam day, budget roughly 1.7 minutes per item: 225 minutes for 130 items.`,
-        `Access: ${mockAccessLine(config)}. After Series 7, most candidates also need state registration: see the [Series 63 practice test](/mock-exams/series-63-readiness-check) or the [Series 66 practice test](/mock-exams/series-66-readiness-check).`,
+        `${mockAccessLine(config)}. After Series 7, most candidates also need state registration: see the [Series 63 practice test](/mock-exams/series-63-readiness-check) or the [Series 66 practice test](/mock-exams/series-66-readiness-check).`,
       ],
     },
     {

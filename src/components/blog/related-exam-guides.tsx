@@ -32,7 +32,7 @@ export function RelatedExamGuidesSection({
   mockSlug,
   deckSlug,
   heading = "Exam prep guides",
-  lead = "State rules, test-day logistics, and study plans that point back to this practice path.",
+  lead = "Rules, test day and study plans for this exam.",
   browseAllLabel = "Browse all exam prep guides →",
 }: RelatedExamGuidesSectionProps) {
   const guides = resolveGuides({ mockSlug, deckSlug });

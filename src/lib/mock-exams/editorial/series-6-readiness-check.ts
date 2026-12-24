@@ -79,7 +79,7 @@ export const series6Editorial: MockEditorialBundle = {
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Then learn mutual funds: share classes, sales charges, expenses and how investors buy and redeem.`,
         "**Week 2:** Variable annuities and variable life insurance. Learn the separate account, sub-accounts, surrender charges and death benefits, and how each differs from a fund.",
         "**Week 3:** Unit investment trusts and 529 plans, then suitability. Practise matching each product to a customer profile and saying why it fits.",
-        `**Week 4:** Review communications and account rules, then sit the full check: ${config.questionCount} questions in ${config.durationMinutes} minutes. Access: ${mockAccessLine(config)}. Go through every explanation, then retake.`,
+        `**Week 4:** Review communications and account rules, then sit the full check: ${config.questionCount} questions in ${config.durationMinutes} minutes. ${mockAccessLine(config)}. Go through every explanation, then retake.`,
       ],
     },
   ],

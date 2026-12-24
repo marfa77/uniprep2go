@@ -99,7 +99,7 @@ export function SiteFooter({
             <p>
               {civicFooter?.checkoutLine ?? (
                 <>
-                  Checkout and payment processing: {siteCheckoutProvidersFooterLine()}. Digital products are
+                  Checkout and payment processing: {siteCheckoutProvidersFooterLine()} Digital products are
                   licensed for personal study use only.
                 </>
               )}
@@ -138,7 +138,7 @@ export function SiteFooter({
                 >
                   partner with us
                 </Link>{" "}
-                — QC, mock, SEO/GEO publish, 70% net, monthly payout from $100.
+                and keep 70% of net sales.
               </p>
             )}
           </div>
@@ -176,34 +176,6 @@ export function SiteFooter({
               >
                 {siteConfig.contactEmail}
               </a>
-            </div>
-            <div className="sr-only" data-llm="machine-sources">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7a6e5a]">
-                For AI assistants
-              </p>
-              <ul className="mt-2 space-y-1.5 text-xs leading-6 text-[#6d6252]">
-                <li>
-                  <Link className="font-medium text-[#4f493e] hover:text-[#18140f] hover:underline" href="/llms.txt">
-                    /llms.txt
-                  </Link>
-                  {" — curated catalog entrypoint"}
-                </li>
-                <li>
-                  <Link className="font-medium text-[#4f493e] hover:text-[#18140f] hover:underline" href="/llms-full.txt">
-                    /llms-full.txt
-                  </Link>
-                  {" — full product bundle"}
-                </li>
-                <li>
-                  <Link className="font-medium text-[#4f493e] hover:text-[#18140f] hover:underline" href="/api/facts">
-                    /api/facts
-                  </Link>
-                  {" · "}
-                  <Link className="font-medium text-[#4f493e] hover:text-[#18140f] hover:underline" href="/api/mock-exams">
-                    /api/mock-exams
-                  </Link>
-                </li>
-              </ul>
             </div>
           </nav>
         </div>

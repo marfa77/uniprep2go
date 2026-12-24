@@ -54,7 +54,7 @@ export const ahaBlsProviderEditorial: MockEditorialBundle = {
         `**Days 1 to 3:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then adult CPR and AED use. Say each step aloud until it is automatic.`,
         "**Days 4 to 7:** Child and infant CPR, then choking and opioid emergencies. Note every place where the approach differs by age.",
         "**Days 8 to 11:** Team dynamics and special situations. Practise the roles in a resuscitation team and how you hand over.",
-        `**Days 12 to 14:** Sit the full check of ${config.questionCount} questions in ${config.durationMinutes} minutes, review each miss, then book or finish your hands-on session. Access: ${mockAccessLine(config)}.`,
+        `**Days 12 to 14:** Sit the full check of ${config.questionCount} questions in ${config.durationMinutes} minutes, review each miss, then book or finish your hands-on session. ${mockAccessLine(config)}.`,
       ],
     },
   ],

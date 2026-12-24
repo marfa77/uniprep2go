@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FunnelTracker } from "@/components/funnel-tracker";
 import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
-import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -226,7 +225,6 @@ export default async function DeckPage({
         priceLabel,
       )
     : "Notify me when Anki launches";
-  const linkedMock = getDeckLinkedMock(deck.slug);
   const practiceMock = getDeckPracticeMock(deck.slug);
   const standaloneExamSku = resolveExamSkuFromDeckSlug(deck.slug);
   const examAccessSnap =
@@ -559,8 +557,7 @@ export default async function DeckPage({
                 </div>
                 {isPlanned ? (
                   <p className="mt-3 text-sm text-[#5f5749]">
-                    Anki deck planned — free practice test is live now. Waitlist pings the founder in
-                    Telegram.
+                    The deck is not ready yet. The free practice test is.
                   </p>
                 ) : null}
               </>
@@ -575,12 +572,6 @@ export default async function DeckPage({
           <CfaLevel2FormulaPreviewSection />
         ) : null}
 
-        <LlmFactsStrip
-          deck={deck}
-          linkedMock={linkedMock}
-          profile={examFactsProfile}
-          variant="deck"
-        />
 
         {isPlanned ? (
           <DeckWaitlistCta
@@ -789,8 +780,7 @@ export default async function DeckPage({
 
         {deckExamVersion ? <DeckExamVersionBlock model={deckExamVersion} /> : null}
 
-        {/* Exam reference and editorial live behind one toggle so the buy path stays short; the
-            text stays in the DOM for search and LLM crawlers. */}
+        {/* Exam reference and editorial live behind one toggle so the buy path stays short. */}
         <CollapsibleDetails
           hint={deckMoreAboutHint(deck)}
           id="more-about"
@@ -801,8 +791,12 @@ export default async function DeckPage({
               <DeckExamFactsSection deck={deck} profile={examFactsProfile} />
             ) : null}
             {deckEditorial ? <DeckEditorialSection bundle={deckEditorial} /> : null}
-            <DeckSeoSections deck={deck} />
-            <DeckPositioningSection deck={deck} />
+            {deckEditorial ? null : (
+              <>
+                <DeckSeoSections deck={deck} />
+                <DeckPositioningSection deck={deck} />
+              </>
+            )}
             <DeckUniqueContentSection deck={deck} />
           </div>
         </CollapsibleDetails>

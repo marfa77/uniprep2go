@@ -72,7 +72,7 @@ export const nremtAemtEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then medical and OB/GYN, the largest content area.`,
         "**Week 2:** Airway, then cardiology and resuscitation; learn the AEMT medications alongside the conditions they treat.",
         "**Week 3:** Trauma and EMS operations, then mixed scenario sets for clinical judgment.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],

@@ -65,7 +65,7 @@ export const mblexEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then anatomy and physiology and kinesiology.`,
         "**Week 2:** Pathology, contraindications, areas of caution and special populations.",
         "**Week 3:** Client assessment and treatment planning, then the effects of soft tissue manipulation, including hot and cold applications.",
-        `**Week 4:** Ethics, boundaries and professional practice, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check against the clock. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Ethics, boundaries and professional practice, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check against the clock. ${mockAccessLine(config)}.`,
       ],
     },
   ],

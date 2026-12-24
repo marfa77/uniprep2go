@@ -66,7 +66,7 @@ export const physicalTherapyAideEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then patient transfers and body mechanics. Rehearse each lift step by step.`,
         "**Week 2:** Setting up equipment and assisting with modalities, then basic anatomy. Link each body area to the tasks you would help with.",
-        `**Week 3:** Ethics and scope, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. Access: ${mockAccessLine(config)}.`,
+        `**Week 3:** Ethics and scope, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. ${mockAccessLine(config)}.`,
       ],
     },
   ],

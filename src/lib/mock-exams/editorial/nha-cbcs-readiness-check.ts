@@ -66,7 +66,7 @@ export const nhaCbcsEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then coding guidelines with worked examples.`,
         "**Week 2:** Claims, payer rules and reimbursement. Trace one claim from check-in to payment on paper.",
         "**Week 3:** Compliance, privacy and the revenue cycle as a whole.",
-        `**Week 4:** Take the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and review every miss. Access: ${mockAccessLine(config)}. If you are also considering the AAPC route, see the [AAPC CPC practice test](/mock-exams/aapc-cpc-readiness-check).`,
+        `**Week 4:** Take the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and review every miss. ${mockAccessLine(config)}. If you are also considering the AAPC route, see the [AAPC CPC practice test](/mock-exams/aapc-cpc-readiness-check).`,
       ],
     },
   ],

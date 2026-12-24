@@ -55,7 +55,7 @@ export const acsmCptEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then Domain I: the initial consultation and how you assess a new client.`,
         "**Week 2:** Domain II, the biggest block. Practise turning a client profile into a programme and explaining each choice.",
         "**Week 3:** Domains III and IV: leading a session, educating clients, and the legal and professional side of the job.",
-        `**Week 4:** Sit the full check of ${config.questionCount} questions in ${config.durationMinutes} minutes on fresh draws, review every miss against the outline, then repeat. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full check of ${config.questionCount} questions in ${config.durationMinutes} minutes on fresh draws, review every miss against the outline, then repeat. ${mockAccessLine(config)}.`,
       ],
     },
   ],

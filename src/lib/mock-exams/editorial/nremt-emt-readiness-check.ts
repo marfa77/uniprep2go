@@ -68,7 +68,7 @@ export const nremtEmtEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then scene size-up and primary assessment.`,
         "**Week 2:** Airway, respiration and ventilation, then cardiology and resuscitation.",
         "**Week 3:** Trauma, medical emergencies, secondary assessment, then patient treatment and transport.",
-        `**Week 4:** Operations, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and review every miss against the 2025 domains. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Operations, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and review every miss against the 2025 domains. ${mockAccessLine(config)}.`,
       ],
     },
   ],

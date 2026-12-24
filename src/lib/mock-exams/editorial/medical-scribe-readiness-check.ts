@@ -65,7 +65,7 @@ export const medicalScribeEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then terminology. Learn word parts, not single words.`,
         "**Week 2:** Documentation. Listen to a short recording and write a note from it, with no help.",
         "**Week 3:** Workflow and privacy rules. Say aloud what a scribe may and may not do.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}.`,
       ],
     },
   ],

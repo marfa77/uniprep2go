@@ -1,3 +1,4 @@
+import { LISTED_BLOG_SLUGS } from "@/lib/gsc-hidden-skus";
 import { withMockAccessDisclosure } from "@/lib/mock-exams/mock-access-faq";
 import { examPrepToolsComparisonPost } from "./posts/exam-prep-tools-comparison";
 import { ankiDeckShelfLifePost } from "./posts/anki-deck-shelf-life";
@@ -141,6 +142,11 @@ export function getAllBlogPosts(): BlogPost[] {
   return blogPosts;
 }
 
+/** Guides shown in our lists and sitemaps. The rest open by link only. */
+export function getListedBlogPosts(): BlogPost[] {
+  return blogPosts.filter((post) => LISTED_BLOG_SLUGS.has(post.slug));
+}
+
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
 }
@@ -152,17 +158,17 @@ export function getBlogPostSlugs(): string[] {
 export function getRelatedBlogPosts(post: BlogPost): BlogPost[] {
   return post.relatedSlugs
     .map((slug) => getBlogPostBySlug(slug))
-    .filter((related): related is BlogPost => related !== undefined);
+    .filter((related): related is BlogPost => related !== undefined && LISTED_BLOG_SLUGS.has(related.slug));
 }
 
 export function getBlogPostsByCluster(clusterId: string): BlogPost[] {
-  return blogPosts.filter((post) => post.clusterId === clusterId);
+  return getListedBlogPosts().filter((post) => post.clusterId === clusterId);
 }
 
 export function getBlogPostsForMockSlug(mockSlug: string): BlogPost[] {
-  return blogPosts.filter((post) => post.mockSlug === mockSlug);
+  return getListedBlogPosts().filter((post) => post.mockSlug === mockSlug);
 }
 
 export function getBlogPostsForDeckSlug(deckSlug: string): BlogPost[] {
-  return blogPosts.filter((post) => post.deckSlug === deckSlug);
+  return getListedBlogPosts().filter((post) => post.deckSlug === deckSlug);
 }

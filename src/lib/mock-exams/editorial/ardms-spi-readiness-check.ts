@@ -72,7 +72,7 @@ export const ardmsSpiEditorial: MockEditorialBundle = {
         `**Weeks 1–2:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then wave parameters and propagation until you can explain each relationship in words.`,
         "**Weeks 3–4:** Transducers, resolution and image optimisation, with daily formula review in the [Anki deck](/decks/ardms-spi-anki-deck).",
         "**Week 5:** Doppler and haemodynamics, then artifacts and safety.",
-        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and rework every miss. Access: ${mockAccessLine(config)}.`,
+        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and rework every miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],

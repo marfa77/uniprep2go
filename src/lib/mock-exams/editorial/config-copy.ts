@@ -26,7 +26,7 @@ export function topicLabel(config: MockExamConfig, topicId: string): string {
 
 /** "25 questions free, then the full mock on Exam Pass ($25 lifetime, this exam)". */
 export function mockAccessLine(config: MockExamConfig): string {
-  return `**${FREE_DIAGNOSTIC_QUESTIONS} questions free, no signup**, then the full **${config.questionCount}-question / ${config.durationMinutes}-minute** mock on ${EXAM_PASS_OFFER} (unlimited retakes for this exam)`;
+  return `**${FREE_DIAGNOSTIC_QUESTIONS} questions free, no signup**. The full **${config.questionCount}-question, ${config.durationMinutes}-minute** test comes with the Exam Pass`;
 }
 
 /** FAQ tail for unlimited retakes — editorial bundles. */

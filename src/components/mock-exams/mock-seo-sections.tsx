@@ -205,12 +205,13 @@ export function MockExamTopicOutlineSection({
   return (
     <section className="mt-10" id="topic-outline">
       <h2 className="text-2xl font-semibold tracking-tight">
-        {enrichment?.topicOutlineHeading ?? "Topic outline"}
+        {enrichment?.topicOutlineHeading ?? "What the test covers"}
       </h2>
-      <p className="mt-4 text-base leading-8 text-[#4f493e]">
-        {enrichment?.topicOutlineLead(config.shortTitle, topicSummary) ??
-          `Core domains candidates usually study for ${config.shortTitle}: ${topicSummary}.`}
-      </p>
+      {enrichment ? (
+        <p className="mt-4 text-base leading-8 text-[#4f493e]">
+          {enrichment.topicOutlineLead(config.shortTitle, topicSummary)}
+        </p>
+      ) : null}
       <ul className="mt-5 space-y-4">
         {config.topics.map((topic) => {
           const label = civicDisplayTopicLabel(config.slug, topic.id, topic.label);

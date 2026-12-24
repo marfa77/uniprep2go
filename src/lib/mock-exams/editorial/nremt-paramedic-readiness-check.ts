@@ -61,7 +61,7 @@ export const nremtParamedicEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then medical and OB/GYN, the largest content area.`,
         "**Week 2:** Cardiology and resuscitation, then airway and ventilation; for each topic, practise what you would do first and why.",
         "**Week 3:** Trauma and EMS operations, plus mixed scenario sets for clinical judgment.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],

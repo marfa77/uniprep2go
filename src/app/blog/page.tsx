@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { ledgerList } from "@/lib/ui-button-classes";
 import { SiteHeader } from "@/components/site-header";
-import { getAllBlogPosts } from "@/lib/blog";
+import { getListedBlogPosts } from "@/lib/blog";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { finalize, leafPageTitle } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -42,7 +42,7 @@ export const metadata: Metadata = withAiMetadata(
 );
 
 export default function BlogIndexPage() {
-  const posts = getAllBlogPosts();
+  const posts = getListedBlogPosts();
   const pageUrl = absoluteUrl("/blog");
   const jsonLd = {
     "@context": "https://schema.org",

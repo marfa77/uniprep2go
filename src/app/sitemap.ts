@@ -1,3 +1,4 @@
+import { GSC_NOINDEX_DECK_SLUGS } from "../lib/gsc-hidden-skus";
 import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "../lib/blog";
 import { storefrontAvailableDecks } from "../lib/decks";
@@ -89,7 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
 
   const deckPages = storefrontAvailableDecks
-    .filter((deck) => !isPrep2GoAppDeckSlug(deck.slug))
+    .filter((deck) => !isPrep2GoAppDeckSlug(deck.slug) && !GSC_NOINDEX_DECK_SLUGS.has(deck.slug))
     .map((deck) => ({
       url: `${siteUrl}/decks/${deck.slug}`,
       lastModified: parseSitemapDate(deck.lastUpdated),

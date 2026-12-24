@@ -14,9 +14,9 @@ const ashrae = getMockExamConfig("ashrae-certifications-readiness-check")!;
 describe("DANB ICE and ASHRAE landing honesty", () => {
   it("promises only the free preview and never a deck DANB ICE does not have", () => {
     const block = buildMockAnswerBlock(danb)!;
-    expect(block).toContain("short answer preview");
-    expect(block).toContain("no downloadable deck for this exam");
-    expect(buildMockAnswerBlock(ashrae)).toContain("and the Anki deck)");
+    expect(block).toContain("a short look at the answers");
+    expect(block).toContain("This exam has no downloadable deck.");
+    expect(buildMockAnswerBlock(ashrae)).toContain("and the Anki deck.");
   });
 
   it("does not present a reserved deck slug as a product in the start alert", () => {

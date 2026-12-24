@@ -57,7 +57,7 @@ export const firstAidCprEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then CPR and AED. Say the sequence of steps aloud until it is automatic.`,
         "**Week 2:** Bleeding and shock. Practise describing what you would check first and why.",
         "**Week 3:** Medical emergencies, then injury and environment. For each scenario, name the danger to you before the treatment for the casualty.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}. If you need a provider-level card, see the [AHA BLS Provider practice test](/mock-exams/aha-bls-provider-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}. If you need a provider-level card, see the [AHA BLS Provider practice test](/mock-exams/aha-bls-provider-readiness-check).`,
       ],
     },
   ],

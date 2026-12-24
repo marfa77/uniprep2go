@@ -58,7 +58,7 @@ export const ascpMltEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then note which bench loses you the most points.`,
         "**Week 2:** Hematology and chemistry, including quality control and sample handling.",
         "**Week 3:** Blood bank and microbiology. Practise reading a short case and choosing one best answer.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, answering in order. Access: ${mockAccessLine(config)}. Aiming for the scientist credential? See the [ASCP MLS practice test](/mock-exams/ascp-mls-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, answering in order. ${mockAccessLine(config)}. Aiming for the scientist credential? See the [ASCP MLS practice test](/mock-exams/ascp-mls-readiness-check).`,
       ],
     },
   ],

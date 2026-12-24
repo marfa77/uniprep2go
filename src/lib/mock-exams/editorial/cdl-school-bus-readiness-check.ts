@@ -61,7 +61,7 @@ export const cdlSchoolBusEditorial: MockEditorialBundle = {
         `**Days 1–3:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Then read the school bus chapter of your state's manual and mark every point that surprised you.`,
         "**Days 4–6:** Learn the loading and unloading procedure step by step, then the railroad crossing rules. Write each procedure in your own words and check it against the manual.",
         "**Days 7–10:** Study emergency exits and evacuation. Say the order of actions out loud until you can do it without notes.",
-        `**Days 11–14:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws and review every miss against your manual. Access: ${mockAccessLine(config)}.`,
+        `**Days 11–14:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws and review every miss against your manual. ${mockAccessLine(config)}.`,
       ],
     },
   ],

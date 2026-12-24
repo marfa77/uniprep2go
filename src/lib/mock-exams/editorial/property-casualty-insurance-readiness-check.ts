@@ -54,7 +54,7 @@ export const propertyCasualtyInsuranceEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then ${topicLabel(config, "pc-general")} and ${topicLabel(config, "pc-property-basics")}: perils versus hazards, actual cash value versus replacement cost, coinsurance, and how a policy is built (declarations, insuring agreement, conditions, exclusions).`,
         `**Week 2:** ${topicLabel(config, "pc-dwelling-homeowners")}, ${topicLabel(config, "pc-auto")}, then ${topicLabel(config, "pc-casualty")} and ${topicLabel(config, "pc-commercial-property")}. Note what each form covers, excludes and who is an insured, and drill those in the [Anki deck](/decks/property-casualty-insurance-exam-anki-deck).`,
-        `**Week 3:** Your state's law section from its handbook, then the full ${config.questionCount}-question / ${config.durationMinutes}-minute mock. Retake on a fresh draw. Access: ${mockAccessLine(config)}.`,
+        `**Week 3:** Your state's law section from its handbook, then the full ${config.questionCount}-question / ${config.durationMinutes}-minute mock. Retake on a fresh draw. ${mockAccessLine(config)}.`,
         "If you also plan to sell life or health products, the [Life & Health practice test](/mock-exams/life-and-health-insurance-readiness-check) covers the other major line.",
       ],
     },

@@ -69,7 +69,7 @@ export const shrmCpEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Mark which misses were knowledge gaps and which were bad scenario choices.`,
         "**Week 2:** People and Organization. After each scenario, say why the best option beat the second best.",
         "**Week 3:** Workplace and the competency block. Practise answering without going back to earlier items.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}. Aiming higher? See the [SHRM-SCP practice test](/mock-exams/shrm-scp-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}. Aiming higher? See the [SHRM-SCP practice test](/mock-exams/shrm-scp-readiness-check).`,
       ],
     },
   ],

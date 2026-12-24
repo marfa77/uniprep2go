@@ -57,7 +57,7 @@ export const greEditorial: MockEditorialBundle = {
         `**Week 1:** Take an official POWERPREP test and the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start; list your weakest question types.`,
         "**Week 2:** Verbal: 20 new vocabulary cards a day in the [Anki deck](/decks/gre-anki-deck) and daily reading-comprehension sets. Write one Issue essay in 30 minutes.",
         "**Week 3:** Quant: work by topic, then mixed sets at the real pace, about 1.5 to 1.75 minutes per question.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, review every miss, and take a second POWERPREP test. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, review every miss, and take a second POWERPREP test. ${mockAccessLine(config)}.`,
       ],
     },
   ],

@@ -69,7 +69,7 @@ export const series99Editorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Then follow a trade from account opening to settlement, noting every record created on the way.`,
         "**Week 2:** Transfers, fails, segregation, margin and stock loan. For each, write down what triggers it and what the firm must do next. Add the conduct rules from Function 2.",
-        `**Week 3:** Sit the full check: ${config.questionCount} questions in ${config.durationMinutes} minutes. Access: ${mockAccessLine(config)}. Read every explanation and retake on a new draw.`,
+        `**Week 3:** Sit the full check: ${config.questionCount} questions in ${config.durationMinutes} minutes. ${mockAccessLine(config)}. Read every explanation and retake on a new draw.`,
       ],
     },
   ],

@@ -5,7 +5,7 @@
  * Fails if:
  * - llm-meta / llm-docs lack utm_source=llm
  * - robots missing GPTBot
- * - homepage missing ai:description / llms alternate / data-llm
+ * - homepage missing ai:description / llms alternate
  * - public/llms.txt missing, short, or without UTM (run after llms:export)
  *
  * Usage: npm run check:aeo
@@ -75,7 +75,7 @@ ok =
   }) && ok;
 
 ok =
-  check("homepage ai layer (ai:description + llms alternate + data-llm)", () => {
+  check("homepage ai layer (ai:description + llms alternate)", () => {
     const page = read("src/app/page.tsx");
     if (!page.includes("withAiMetadata") || !page.includes("linkLlmsCatalog")) {
       throw new Error("homepage must use withAiMetadata({ linkLlmsCatalog: true })");
@@ -83,8 +83,8 @@ ok =
     if (!page.includes("buildSiteAiDescription") && !page.includes("aiDescription")) {
       throw new Error("homepage missing aiDescription wiring");
     }
-    if (!page.includes("LlmFactsStrip") && !page.includes('data-llm="facts"')) {
-      throw new Error("homepage missing data-llm facts strip");
+    if (page.includes("sr-only\" data-llm")) {
+      throw new Error("homepage must not carry hidden text for crawlers");
     }
   }) && ok;
 

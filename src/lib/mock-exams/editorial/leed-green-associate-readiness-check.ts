@@ -57,7 +57,7 @@ export const leedGreenAssociateEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then the LEED process and integrative process: certification levels, roles, and how credits and prerequisites differ.`,
         "**Week 2:** Location and transportation, sustainable sites, water efficiency, and energy and atmosphere. Make one card per credit intent and key threshold and drill them in the [Anki deck](/decks/leed-green-associate-anki-deck).",
-        `**Week 3:** Materials, resources and indoor environmental quality, then the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws. Access: ${mockAccessLine(config)}. Before paying for extra materials, read [whether free resources are enough for LEED GA](/blog/can-you-pass-leed-ga-free-resources-only).`,
+        `**Week 3:** Materials, resources and indoor environmental quality, then the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws. ${mockAccessLine(config)}. Before paying for extra materials, read [whether free resources are enough for LEED GA](/blog/can-you-pass-leed-ga-free-resources-only).`,
       ],
     },
     {

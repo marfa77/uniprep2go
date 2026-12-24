@@ -67,7 +67,7 @@ export const nbrcTmcEditorial: MockEditorialBundle = {
       heading: "How to use this check before and after the change",
       paragraphs: [
         `This check follows the TMC outline areas: ${perTopic}. It overlaps the RT Breadth of Knowledge portion, but this is **not** an RT Examination simulation and does not reproduce the clinical-judgment case mix. The NBRC offers a free official RT practice exam and paid Self-Assessment Examinations for that.`,
-        `Study your weakest area against the RT outline, then retake on a fresh draw. Access: ${accessLine}.`,
+        `Study your weakest area against the RT outline, then retake on a fresh draw. ${accessLine}.`,
       ],
     },
     {

@@ -49,7 +49,7 @@ export const rdExamEditorial: MockEditorialBundle = {
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start and confirm which specifications your test date falls under. Begin with nutrition care, the largest domain in both outlines: screening, assessment, diagnosis (PES statements), intervention and monitoring.`,
         "**Week 2:** Medical nutrition therapy by condition, plus calculations: energy and protein needs, tube feeding and parenteral nutrition. Drill formulas and normal values in the [Anki deck](/decks/rd-exam-anki-deck).",
         "**Week 3:** Management and foodservice: leadership, budgeting, quality improvement, menu planning, procurement, production and food safety. If you test in 2027, add community and public health nutrition, which becomes its own 22% domain.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws, then review every explanation. Practise pacing: on the real exam, unanswered questions below the 125 minimum mean a fail. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check twice on fresh draws, then review every explanation. Practise pacing: on the real exam, unanswered questions below the 125 minimum mean a fail. ${mockAccessLine(config)}.`,
       ],
     },
     {

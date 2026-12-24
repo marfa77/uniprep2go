@@ -46,7 +46,7 @@ export const plumbingJourneymanEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Confirm which plumbing code edition your jurisdiction has adopted, and note which sections your exam is allowed to reference.`,
         "**Week 2:** Drain-waste-vent systems. Sketch a bathroom group and label each vent from memory.",
         "**Week 3:** Water supply, then fixtures and appliances. Rework any calculation you missed with the code book open, and write the formula next to the answer so you can reuse it.",
-        `**Week 4:** Code and safety, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Code and safety, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}.`,
       ],
     },
   ],

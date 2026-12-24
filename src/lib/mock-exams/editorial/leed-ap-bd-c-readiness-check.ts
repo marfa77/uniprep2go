@@ -56,7 +56,7 @@ export const leedApBdcEditorial: MockEditorialBundle = {
         `**Weeks 1–2:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then the handbook and all prerequisites; they apply to every project.`,
         "**Weeks 3–4:** Energy and atmosphere, then water and sites, with daily review in the [Anki deck](/decks/leed-ap-bd-c-anki-deck).",
         "**Week 5:** Materials, indoor environmental quality, and the integrative process.",
-        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss by credit category. Access: ${mockAccessLine(config)}.`,
+        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss by credit category. ${mockAccessLine(config)}.`,
       ],
     },
     {

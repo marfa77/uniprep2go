@@ -59,7 +59,7 @@ export const cdlGeneralKnowledgeEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Days 1–3:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then the general knowledge chapters of your state manual.`,
         "**Days 4–10:** One area a day, starting with your weakest; spend extra time on inspection, which runs through the whole manual, and say each inspection step out loud.",
-        `**Days 11–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. Access: ${mockAccessLine(config)}. More detail is in the [CDL General Knowledge guide](/blog/cdl-general-knowledge-test-50-questions-what-to-expect).`,
+        `**Days 11–14:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws until you score comfortably above 80%. ${mockAccessLine(config)}. More detail is in the [CDL General Knowledge guide](/blog/cdl-general-knowledge-test-50-questions-what-to-expect).`,
       ],
     },
   ],

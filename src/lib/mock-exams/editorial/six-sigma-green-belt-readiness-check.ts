@@ -52,7 +52,7 @@ export const sixSigmaGreenBeltEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Note which questions you could not answer quickly, and tab your reference at those topics.`,
         "**Week 2:** Measure and measurement system analysis. Work each calculation by hand with the basic calculator you will bring.",
         "**Week 3:** Analyze, then improve and control. For each hypothesis test or chart, write down when you would pick it and when you would not.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, using only your bound reference. Review every miss. Access: ${mockAccessLine(config)}. Comparing credentials? See the [PMP practice test](/mock-exams/pmp-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, using only your bound reference. Review every miss. ${mockAccessLine(config)}. Comparing credentials? See the [PMP practice test](/mock-exams/pmp-readiness-check).`,
       ],
     },
   ],

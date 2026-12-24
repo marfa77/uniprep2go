@@ -57,7 +57,7 @@ export const cfpsEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Note the areas you missed, then tab your copy of the Fire Protection Handbook by the same eight areas.`,
         "**Week 2:** Fire suppression, detection and alarm, and confining fires. For every question you miss, find the page in the handbook and write the page number beside it.",
         "**Week 3:** Safety in the built environment, fire prevention programs, facility hazard management, and organising fire and rescue services.",
-        `**Week 4:** Information and analysis, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Practise looking things up without opening every chapter. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Information and analysis, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Practise looking things up without opening every chapter. ${mockAccessLine(config)}.`,
       ],
     },
   ],

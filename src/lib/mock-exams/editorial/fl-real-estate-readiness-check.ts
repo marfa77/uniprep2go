@@ -58,7 +58,7 @@ export const flRealEstateEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then Florida licence law and Commission rules. Read each explanation, including the ones you answered correctly.`,
         "**Week 2:** Contracts, titles and conveyances. Write the steps of a transfer from memory, then check them against your course notes.",
         "**Week 3:** Finance, appraisal and maths. Work calculations by hand until the method is automatic, then move to brokerage and property practice.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, review every miss by topic, and repeat your weakest grouping. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, review every miss by topic, and repeat your weakest grouping. ${mockAccessLine(config)}.`,
       ],
     },
   ],

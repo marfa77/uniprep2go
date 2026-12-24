@@ -71,7 +71,7 @@ export const barberStateEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then infection control. Write the order of cleaning, disinfecting and storing tools.`,
         "**Week 2:** Cutting and shaving. Walk through each service step by step and name what could go wrong.",
         "**Week 3:** Chemistry, then laws and shop rules. Build a one-page sheet of product cautions and licensing terms.",
-        `**Week 4:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws, review misses by topic and repeat the weak topic. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws, review misses by topic and repeat the weak topic. ${mockAccessLine(config)}.`,
       ],
     },
   ],

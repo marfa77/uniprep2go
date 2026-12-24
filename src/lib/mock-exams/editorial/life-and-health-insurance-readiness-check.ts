@@ -54,7 +54,7 @@ export const lifeHealthInsuranceEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Study ${topicLabel(config, "ins-general")} and ${topicLabel(config, "ins-life-basics")}: insurable interest, risk, contract law, and the main policy types.`,
         `**Week 2:** ${topicLabel(config, "ins-provisions")}, ${topicLabel(config, "ins-annuities")}, and ${topicLabel(config, "ins-health")}. For each rider and provision, note what it does and when it applies. Drill them in the [Anki deck](/decks/life-and-health-insurance-exam-anki-deck).`,
-        `**Week 3:** Your state's law section from its handbook, then the full ${config.questionCount}-question / ${config.durationMinutes}-minute mock. Retake on a fresh draw. Access: ${mockAccessLine(config)}.`,
+        `**Week 3:** Your state's law section from its handbook, then the full ${config.questionCount}-question / ${config.durationMinutes}-minute mock. Retake on a fresh draw. ${mockAccessLine(config)}.`,
         "Some states also require prelicensing education. California, for example, requires a 12-hour course on ethics and the California Insurance Code (including one hour on insurance fraud) for Life and for Accident and Health licenses. Check your state's rule before you book.",
       ],
     },

@@ -68,7 +68,7 @@ export const nclexPnEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then coordinated care and safety and infection control.`,
         "**Week 2:** Pharmacological therapies and basic care and comfort.",
         "**Week 3:** Reduction of risk potential, physiological adaptation, then psychosocial integrity and health promotion.",
-        `**Week 4:** Practise the six clinical judgment steps on case questions, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Practise the six clinical judgment steps on case questions, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check. ${mockAccessLine(config)}.`,
       ],
     },
   ],

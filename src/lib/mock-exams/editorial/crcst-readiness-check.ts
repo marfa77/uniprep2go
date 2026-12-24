@@ -61,7 +61,7 @@ export const crcstEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then cleaning and decontamination.`,
         "**Week 2:** Inspection, assembly and packaging, linking each step to what you see in the department. Ask your supervisor to sign off hours as you complete them, rather than all at the end.",
         "**Week 3:** Sterilization methods and monitoring, then storage and distribution.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],

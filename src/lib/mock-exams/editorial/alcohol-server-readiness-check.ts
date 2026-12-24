@@ -53,7 +53,7 @@ export const alcoholServerEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Read your own state's server rules and write down the age, deadline and liability points.`,
         "**Week 2:** Intoxication signs and ID checking. Say your refusal wording out loud until it feels natural.",
-        `**Week 3:** Intervention scenarios, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Working with food as well? See the [food handler practice test](/mock-exams/servsafe-food-handler-readiness-check).`,
+        `**Week 3:** Intervention scenarios, then sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}. Working with food as well? See the [food handler practice test](/mock-exams/servsafe-food-handler-readiness-check).`,
       ],
     },
   ],

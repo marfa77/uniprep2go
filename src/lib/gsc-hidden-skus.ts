@@ -57,7 +57,49 @@ export const GSC_HIDDEN_WEAK_VERTICAL_HUB_IDS = [
   "beauty",
   "fitness",
   "imaging",
+  // 24 Dec 2026: no Google impressions in 90 days and almost only shared text.
+  "surgical",
+  "veterinary",
+  "education",
+  "nutrition",
 ] as const;
+
+/** Deck pages with no Google impressions in 90 days (24 Dec 2026). Still on sale, only noindex. */
+export const GSC_NOINDEX_DECK_SLUGS: ReadonlySet<string> = new Set([
+  "cscs-nsca-anki-deck",
+  "bench-energy-coal-trader-anki-deck",
+  "ar-real-estate-anki-deck",
+  "ny-real-estate-anki-deck",
+  "medical-scribe-anki-deck",
+  "ak-real-estate-anki-deck",
+  "six-sigma-green-belt-anki-deck",
+  "al-real-estate-anki-deck",
+  "parapro-anki-deck",
+  "nha-cpct-anki-deck",
+]);
+
+/**
+ * Guides that stay in Google and in our own lists. The other guides had no impressions in 90 days
+ * (24 Dec 2026): their pages still open by link, but are noindex and unlisted.
+ */
+export const LISTED_BLOG_SLUGS: ReadonlySet<string> = new Set([
+  "mrics-apc-vs-assocrics-pathway-cost",
+  "exam-prep-tools-comparison-uniprep2go",
+  "cdl-hazmat-endorsement-state-fingerprinting-background-check",
+  "well-ap-vs-fitwel-certification-2026",
+  "cfa-level-1-vs-frm-part-1-which-to-choose",
+  "anki-vs-quizlet-professional-exam-prep",
+  "servsafe-manager-florida-requirements-2026",
+  "belgium-citizenship-test-flanders-vs-wallonia",
+  "luxembourg-vivre-ensemble-test-format-pass",
+  "finra-options-questions-read-without-getting-tricked",
+  "florida-food-manager-certification-dbpr-rules",
+  "finra-sie-exam-prep-why-people-fail",
+  "cdl-general-knowledge-test-50-questions-what-to-expect",
+  // Published on 23 Nov 2026, about rules that change in January 2027: too new to judge.
+  "finra-exam-retake-waiting-period-2027",
+  "nbrc-tmc-to-rt-exam-2027",
+]);
 
 const hiddenDeckSet = new Set<string>([
   ...GSC_HIDDEN_STATE_RE_DECK_SLUGS,

@@ -150,22 +150,20 @@ describe("mock exam SEO", () => {
       expect(paid?.question).toContain("$25");
       expect(paid?.answer).not.toMatch(/\$19/);
       expect(paid?.answer).not.toMatch(/any mock/i);
-      expect(paid?.answer).toMatch(/this exam/i);
+      expect(paid?.answer).toContain(`-question test for ${config!.shortTitle}`);
       const free = faqs.find((faq) => /^Is there a free/i.test(faq.question));
-      expect(free?.answer).not.toMatch(/unlimited attempts on any mock/i);
+      expect(free?.answer ?? "").not.toMatch(/unlimited attempts on any mock/i);
       const block = buildMockAnswerBlock(config!);
       expect(block).not.toMatch(/\$19/);
       expect(block).not.toMatch(/any mock/i);
     }
   });
 
-  it("exposes search-intent FAQs on the HTML page and in JSON-LD", () => {
-    const config = getMockExamConfig("servsafe-manager-mock");
-    expect(config).toBeDefined();
-
-    const faqs = buildMockExamFaqs(config!);
-    expect(faqs.some((faq) => faq.question.includes("free ServSafe Manager practice test"))).toBe(true);
-    expect(faqs.some((faq) => faq.question.includes("How many questions"))).toBe(true);
-    expect(faqs.length).toBeGreaterThanOrEqual(8);
+  it("shows the article's own FAQ once, without the generated questions", () => {
+    const config = getMockExamConfig("danb-gc-readiness-check")!;
+    const questions = buildMockExamFaqs(config).map((faq) => faq.question);
+    expect(questions.filter((question) => /^How many questions/i.test(question))).toHaveLength(1);
+    expect(questions.some((question) => /^(Where can I take|How many free attempts|What does the report)/i.test(question))).toBe(false);
+    expect(questions.at(-1)).toBe("What do I get for $25?");
   });
 });

@@ -54,7 +54,7 @@ export const notaryPublicEditorial: MockEditorialBundle = {
         `**Week 1:** Find your state's notary office and official handbook. Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start.`,
         "**Week 2:** Notarial duties, then signer identification and journals. Note where your state's rules differ from the general ideas in our questions.",
         "**Week 3:** Certificates and notarial wording, then misconduct and liability.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then re-read your state's handbook on the topics you missed. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then re-read your state's handbook on the topics you missed. ${mockAccessLine(config)}.`,
       ],
     },
   ],

@@ -61,7 +61,7 @@ export const praxisElementaryEducationEditorial: MockEditorialBundle = {
         `**Week 1:** Read the Study Companion, take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then work on your weakest topic.`,
         "**Week 2:** Reading and language arts, then mathematics. Redo every miss on paper and write out your steps, so you can see where an error began.",
         "**Week 3:** Social studies and science. Practise the calculator-based questions in mathematics and science with a scientific calculator.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. Access: ${mockAccessLine(config)}. Also preparing for another Praxis test? See the [Praxis Core practice test](/mock-exams/praxis-core-readiness-check) or the [Praxis Special Education practice test](/mock-exams/praxis-special-education-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws. ${mockAccessLine(config)}. Also preparing for another Praxis test? See the [Praxis Core practice test](/mock-exams/praxis-core-readiness-check) or the [Praxis Special Education practice test](/mock-exams/praxis-special-education-readiness-check).`,
       ],
     },
   ],

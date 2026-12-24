@@ -65,7 +65,7 @@ export const aapcCcsEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then diagnosis coding and the guidelines, since coding skills carry the most weight.`,
         "**Week 2:** Procedure coding. Practise building codes step by step from the scenario.",
         "**Week 3:** Documentation, provider queries and regulatory compliance, then information technology basics.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then work through your weak topics. Access: ${mockAccessLine(config)}. Also coding? See the [CPC practice test](/mock-exams/aapc-cpc-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then work through your weak topics. ${mockAccessLine(config)}. Also coding? See the [CPC practice test](/mock-exams/aapc-cpc-readiness-check).`,
       ],
     },
   ],

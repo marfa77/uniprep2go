@@ -82,12 +82,14 @@ export function examPassFullMockRunsLine(
 
 export function examPassWhatYouGetFaqAnswer(
   config: Pick<MockExamConfig, "questionCount" | "shortTitle" | "slug">,
+  hasDeck?: boolean,
 ): string {
   const price = listPriceLabel({ examSlug: config.slug });
+  const deck = hasDeck === undefined ? " and the Anki deck when this exam has one" : hasDeck ? " and the Anki deck" : "";
   return (
-    `${EXAM_PASS_PRODUCT_NAME} for this exam: one-time ${price} on uniprep2go.study (secure card payment, lifetime for ${config.shortTitle}). ` +
-    `Unlimited full timed ${config.questionCount}-question sessions in Exam or Learn mode for this exam, on-site flip mode for its question bank, and the downloadable Anki deck when this SKU ships one. ` +
-    "No subscription — every attempt includes the full topic report and answer review."
+    `Every full ${config.questionCount}-question test for ${config.shortTitle} with unlimited retakes, ` +
+    `the explanation for each question${deck ? `, flashcards on the site${deck}` : " and flashcards on the site"}. ` +
+    `You pay ${price} once. There is no subscription and your access does not expire.`
   );
 }
 
@@ -120,15 +122,10 @@ export function examPassAnswerBlockTail(
   hasDeck?: boolean,
 ): string {
   const price = listPriceLabel({ examSlug: config.slug });
-  const perks =
-    hasDeck === undefined
-      ? "unlimited retakes, on-site flips, and the Anki deck when included"
-      : hasDeck
-        ? "unlimited retakes, full explanations, on-site flips, and the Anki deck"
-        : "unlimited retakes, full explanations, and on-site flips; no downloadable deck for this exam";
+  const deck = hasDeck === undefined ? " and the Anki deck when there is one" : hasDeck ? " and the Anki deck" : "";
   return (
-    `The full mock is ${config.questionCount} questions / ${config.durationMinutes} minutes on the ` +
-    `${price} ${EXAM_PASS_PRODUCT_NAME} (lifetime for this exam; ${perks}).`
+    `The ${price} ${EXAM_PASS_PRODUCT_NAME} opens the full test (${config.questionCount} questions, ${config.durationMinutes} minutes) ` +
+    `with unlimited retakes, every explanation${deck}. You pay once.${hasDeck === false ? " This exam has no downloadable deck." : ""}`
   );
 }
 

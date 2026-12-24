@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LlmFactsStrip } from "@/components/llm/llm-facts-strip";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getMockClusterImage } from "@/lib/mock-exams/cluster-images";
@@ -177,12 +176,6 @@ export default async function MockVerticalPage({ params, searchParams }: PagePro
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <LlmFactsStrip
-        hubName={vertical.seoTitle}
-        hubPath={`/mock-exams/v/${verticalId}`}
-        pathwayCount={mocks.length}
-        variant="hub"
       />
       <SiteHeader />
 

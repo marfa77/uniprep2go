@@ -62,7 +62,7 @@ export const capmEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then read PMI's Exam Content Outline and note your weakest topic.`,
         "**Week 2:** Project fundamentals and predictive methods. Draw the life cycle and the planning areas from memory.",
         "**Week 3:** Business analysis and agile frameworks. Explain in your own words how an agile team differs from a predictive one.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses by topic. Access: ${mockAccessLine(config)}. Thinking ahead to the next PMI credential? See the [PMP practice test](/mock-exams/pmp-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses by topic. ${mockAccessLine(config)}. Thinking ahead to the next PMI credential? See the [PMP practice test](/mock-exams/pmp-readiness-check).`,
       ],
     },
   ],

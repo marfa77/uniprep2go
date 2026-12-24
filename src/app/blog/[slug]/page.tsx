@@ -1,3 +1,4 @@
+import { LISTED_BLOG_SLUGS } from "@/lib/gsc-hidden-skus";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogPostView } from "@/components/blog/blog-post-view";
@@ -34,11 +35,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alternates: {
         canonical: path,
       },
-      robots: {
-        index: true,
-        follow: true,
-        googleBot: { index: true, follow: true, "max-image-preview": "large" },
-      },
+      robots: LISTED_BLOG_SLUGS.has(post.slug)
+        ? {
+            index: true,
+            follow: true,
+            googleBot: { index: true, follow: true, "max-image-preview": "large" },
+          }
+        : { index: false, follow: true },
       openGraph: {
         type: "article",
         title: post.title,

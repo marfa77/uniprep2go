@@ -52,7 +52,7 @@ export const txRealEstateEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Write down which of the four topics scored lowest.`,
         "**Week 2:** Licence law and agency. Learn the rules, then the Texas disclosures that go with them.",
         "**Week 3:** Contracts and promulgated forms, then finance, closing and the calculations. Redo every miss the next day.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss by topic. Access: ${mockAccessLine(config)}. For a state comparison, see the [California real estate practice test](/mock-exams/california-real-estate-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss by topic. ${mockAccessLine(config)}. For a state comparison, see the [California real estate practice test](/mock-exams/california-real-estate-readiness-check).`,
       ],
     },
   ],

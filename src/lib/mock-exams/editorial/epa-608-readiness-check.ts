@@ -59,7 +59,7 @@ export const epa608Editorial: MockEditorialBundle = {
       paragraphs: [
         `**Days 1–2:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then Core. Core counts on every test and blocks Universal if you take it open-book.`,
         "**Days 3–5:** The type groups you need. For each, write the recovery requirements and leak-repair rules on one page, and drill them in the [Anki deck](/decks/hvac-epa-608-anki-deck).",
-        `**Days 6–7:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and aim well above 70% in every group, not just overall. Access: ${mockAccessLine(config)}. For what test day looks like, read [EPA 608 practice test: what to expect](/blog/epa-608-practice-test-what-to-expect).`,
+        `**Days 6–7:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check and aim well above 70% in every group, not just overall. ${mockAccessLine(config)}. For what test day looks like, read [EPA 608 practice test: what to expect](/blog/epa-608-practice-test-what-to-expect).`,
       ],
     },
     {

@@ -59,7 +59,7 @@ export const vtneEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then pharmacy and pharmacology. Make flash notes of drug classes and dose calculations.`,
         "**Week 2:** Nursing care. Walk through each patient scenario and say what you would monitor and why. Keep a list of the points you miss and revisit it at the end of the week.",
         "**Week 3:** Diagnostics, then surgery and dentistry. Review lab values, imaging terms, anaesthesia monitoring and dental care steps, and write a short summary of each.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, and then review every miss. Access: ${mockAccessLine(config)}. Not yet a technician? See the [veterinary assistant practice test](/mock-exams/veterinary-assistant-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, and then review every miss. ${mockAccessLine(config)}. Not yet a technician? See the [veterinary assistant practice test](/mock-exams/veterinary-assistant-readiness-check).`,
       ],
     },
   ],

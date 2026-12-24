@@ -52,7 +52,7 @@ export const enrolledAgentEditorial: MockEditorialBundle = {
       paragraphs: [
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Many candidates start with the part closest to their daily work. Read that part's content outline in the bulletin and mark the domains you have never handled.`,
         "**Weeks 2–3:** Study the largest domains first: income, deductions and credits for Part 1; business tax preparation and entities for Part 2; practices, procedures and representation for Part 3. Drill thresholds and deadlines in the [Anki deck](/decks/enrolled-agent-anki-deck).",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation, and book the part while your three-year carryover clock is in mind. Access: ${mockAccessLine(config)}. Also weighing financial planning credentials? See the [CFP practice test](/mock-exams/cfp-certification-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation, and book the part while your three-year carryover clock is in mind. ${mockAccessLine(config)}. Also weighing financial planning credentials? See the [CFP practice test](/mock-exams/cfp-certification-readiness-check).`,
       ],
     },
     {

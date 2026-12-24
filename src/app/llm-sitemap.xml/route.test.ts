@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GET } from "./route";
-import { getAllBlogPosts } from "@/lib/blog";
+import { getListedBlogPosts } from "@/lib/blog";
 import { availableDecks } from "@/lib/decks";
 import { getAllMockExams } from "@/lib/mock-exams/configs";
 import { shouldIndexMockExam } from "@/lib/seo";
@@ -18,7 +18,7 @@ describe("LLM sitemap", () => {
     expect(body).toContain(`<loc>${absoluteUrl("/api/mock-exams")}</loc>`);
     expect(body).toContain(`<loc>${absoluteUrl("/blog")}</loc>`);
 
-    for (const post of getAllBlogPosts()) {
+    for (const post of getListedBlogPosts()) {
       expect(body).toContain(`<loc>${absoluteUrl(`/blog/${post.slug}`)}</loc>`);
     }
 

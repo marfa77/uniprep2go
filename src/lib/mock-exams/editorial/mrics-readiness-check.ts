@@ -51,7 +51,7 @@ export const mricsEditorial: MockEditorialBundle = {
         `**Weeks 1–2:** Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start. Re-read your summary of experience competency by competency and list three questions an assessor could ask on each Level 2 and Level 3 claim.`,
         "**Weeks 3–4:** Ethics and the Rules of Conduct: conflicts of interest, client money, complaints handling and professional indemnity. Drill definitions and scenarios in the [MRICS Anki deck](/decks/mrics-anki-deck).",
         "**Weeks 5–6:** Write and time the 10-minute case study presentation. Rehearse it out loud until it lands within the limit without rushing.",
-        `**Weeks 7–8:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation, then hold two mock interviews with your counsellor using the 10/10/30/10 structure. Access: ${mockAccessLine(config)}. On the Quantity Surveying pathway? Add the [MRICS QS practice test](/mock-exams/mrics-quantity-surveying-readiness-check).`,
+        `**Weeks 7–8:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation, then hold two mock interviews with your counsellor using the 10/10/30/10 structure. ${mockAccessLine(config)}. On the Quantity Surveying pathway? Add the [MRICS QS practice test](/mock-exams/mrics-quantity-surveying-readiness-check).`,
       ],
     },
     {

@@ -61,7 +61,7 @@ export const nailTechnicianStateEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then infection control. Sketch a station set-up and mark each disinfection step.`,
         "**Week 2:** Nail anatomy. Name every structure and describe the conditions that tell you to decline a service.",
         "**Week 3:** Services, then product chemistry. Write each service as a numbered routine and list each product's safety notes.",
-        `**Week 4:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws and repeat your lowest topic. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question, ${config.durationMinutes}-minute check on fresh draws and repeat your lowest topic. ${mockAccessLine(config)}.`,
       ],
     },
   ],

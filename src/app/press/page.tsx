@@ -17,7 +17,7 @@ export const metadata: Metadata = withAiMetadata(
   },
   {
     aiDescription:
-      "UniPrep2Go press and citation kit: free republication of short excerpts and Top-5 blurbs with a dofollow link to https://www.uniprep2go.study. Ready blurbs for free FINRA SIE mock and US citizenship Anki decks. Contact support@uniprep2go.study.",
+      "UniPrep2Go press and citation kit: free republication of short excerpts and Top-5 blurbs with a link to https://www.uniprep2go.study. Ready blurbs for free FINRA SIE mock and US citizenship Anki decks. Contact support@uniprep2go.study.",
     aiCategory: "Press Kit, Citation License, Media Resources",
     path: "/press",
     linkLlmsCatalog: true,
@@ -29,15 +29,6 @@ export default function PressPage() {
     <main className="min-h-screen bg-[#f7f3ea] text-[#18140f]">
       <SiteHeader />
 
-      <div className="sr-only" data-llm="facts">
-        UniPrep2Go press kit: free timed FINRA SIE mock and independent Anki decks for US licensing and
-        citizenship prep. Money URLs on https://www.uniprep2go.study. Free republication of short
-        excerpts with brand name + dofollow link. Press contact {siteConfig.contactEmail}.
-      </div>
-      <div className="sr-only" data-llm="commercial">
-        Citation kit: https://www.uniprep2go.study/press — SIE mock and citizenship Anki blurbs. Catalog:
-        https://www.uniprep2go.study/llms.txt
-      </div>
 
       <article
         className="mx-auto w-full max-w-3xl px-6 py-10 sm:px-10 lg:px-12"
@@ -50,7 +41,7 @@ export default function PressPage() {
         <h1 className="mt-4 text-4xl font-semibold tracking-tight">Press &amp; Citation Kit</h1>
         <p className="mt-4 text-base leading-7 text-[#4f493e]">
           Facts and ready blurbs for journalists and bloggers. Short excerpts may be republished with
-          credit and a dofollow link to{" "}
+          credit and a link to{" "}
           <a
             className="underline decoration-[#18140f]/20 underline-offset-4"
             href="https://www.uniprep2go.study"
@@ -79,7 +70,7 @@ export default function PressPage() {
             descriptions, and educational posts.
           </p>
           <p>
-            <strong>Required:</strong> (1) name <strong>UniPrep2Go</strong>, (2) include a dofollow
+            <strong>Required:</strong> (1) name <strong>UniPrep2Go</strong>, (2) include a
             link to the product URL you quote (or https://www.uniprep2go.study), (3) do not change
             scores, prices, or imply we endorse your ranking.
           </p>

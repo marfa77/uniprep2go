@@ -61,7 +61,7 @@ export const aboOpticianEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then ophthalmic optics, the biggest domain at 25 questions.`,
         "**Week 2:** Ophthalmic products and dispensing procedures, 20 questions each, then ocular anatomy and refraction.",
         "**Week 3:** Instrumentation, then laws, regulations and standards. Check your state board's rules as well, because laws and regulations are tested and your state requirement supersedes ABO-NCLE's where they differ. Make a one-page summary of the rules you need to recall.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then work through your misses by domain and return to the domains with the most questions first. Aim to finish with time to review flagged items. Access: ${mockAccessLine(config)}.`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then work through your misses by domain and return to the domains with the most questions first. Aim to finish with time to review flagged items. ${mockAccessLine(config)}.`,
       ],
     },
   ],

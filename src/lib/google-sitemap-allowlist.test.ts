@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
 import { availableDecks } from "./decks";
-import { getAllBlogPosts } from "./blog";
+import { getListedBlogPosts } from "./blog";
 import { gaivotaEpisodes, gaivotaSeries } from "./gaivota-comics";
 import {
   getGoogleSitemapBlogSlugs,
@@ -16,12 +16,12 @@ import { shouldIndexMockExam } from "./seo";
 import { absoluteUrl, siteConfig } from "./site";
 
 describe("google sitemap allowlist", () => {
-  it("keeps for-sale decks, indexable mocks, every blog post, and vertical hubs", () => {
+  it("keeps indexable decks and mocks, listed guides, and vertical hubs", () => {
     const urls = sitemap().map((entry) => entry.url);
     const unique = new Set(urls);
 
     expect(unique.size).toBe(urls.length);
-    expect(urls.length).toBeGreaterThanOrEqual(240);
+    expect(urls.length).toBeGreaterThanOrEqual(180);
     expect(urls.length).toBeLessThanOrEqual(360);
 
     const deckSlugs = getGoogleSitemapDeckSlugs();
@@ -40,14 +40,14 @@ describe("google sitemap allowlist", () => {
     for (const path of getGoogleSitemapVerticalPaths()) {
       expect(urls).toContain(absoluteUrl(path));
     }
-    expect(getGoogleSitemapVerticalPaths().length).toBeGreaterThanOrEqual(14);
+    expect(getGoogleSitemapVerticalPaths().length).toBeGreaterThanOrEqual(10);
 
     for (const slug of GOOGLE_SITEMAP_INTENT_SLUGS) {
       expect(urls).toContain(absoluteUrl(`/${slug}`));
     }
     expect(urls).not.toContain(absoluteUrl("/cursor-rules-for-indie-hackers"));
 
-    expect(getGoogleSitemapBlogSlugs().length).toBe(getAllBlogPosts().length);
+    expect(getGoogleSitemapBlogSlugs().length).toBe(getListedBlogPosts().length);
     for (const slug of getGoogleSitemapBlogSlugs()) {
       expect(urls).toContain(absoluteUrl(`/blog/${slug}`));
     }

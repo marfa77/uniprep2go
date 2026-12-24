@@ -60,7 +60,7 @@ export const series65Editorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then laws and ethics: who is an investment adviser or IAR, exclusions and exemptions, custody, and unethical practices.`,
         "**Week 2:** Investment products and their risks. For each product, note who it suits and what can go wrong.",
         "**Week 3:** Economics and client recommendations: return measures, bond pricing, asset allocation and tax treatment of accounts. Drill formulas daily in the [Anki deck](/decks/series-65-anki-deck).",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation and retake on a fresh draw. On exam day you have about 77 seconds per question (180 minutes for 140). Access: ${mockAccessLine(config)}. Also registering as an agent? See the [Series 63 practice test](/mock-exams/series-63-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, review every explanation and retake on a fresh draw. On exam day you have about 77 seconds per question (180 minutes for 140). ${mockAccessLine(config)}. Also registering as an agent? See the [Series 63 practice test](/mock-exams/series-63-readiness-check).`,
       ],
     },
     {

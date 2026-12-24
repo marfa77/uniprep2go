@@ -62,7 +62,7 @@ export const nhaCptPhlebotomyEditorial: MockEditorialBundle = {
         `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then anatomy and routine collection technique.`,
         "**Week 2:** Equipment, additives and order of draw. Draw the tube sequence from memory each day.",
         "**Week 3:** Safety, compliance, patient preparation and specimen processing, followed by special collections.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, then rework weak topics. Access: ${mockAccessLine(config)}. Working towards office roles instead? Compare the [NHA CCMA practice test](/mock-exams/nha-ccma-readiness-check).`,
+        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check, then rework weak topics. ${mockAccessLine(config)}. Working towards office roles instead? Compare the [NHA CCMA practice test](/mock-exams/nha-ccma-readiness-check).`,
       ],
     },
   ],

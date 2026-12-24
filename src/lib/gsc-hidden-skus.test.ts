@@ -22,7 +22,7 @@ describe("GSC hidden weak SKUs (2026-12-19 audit)", () => {
     expect(GSC_HIDDEN_PREP2GO_CIVIC_DECK_SLUGS.length).toBeGreaterThanOrEqual(19);
     expect(GSC_HIDDEN_NICHE_DECK_SLUGS.length).toBe(4);
     expect(GSC_HIDDEN_WEAK_MOCK_SLUGS.length).toBe(4);
-    expect(GSC_HIDDEN_WEAK_VERTICAL_HUB_IDS.length).toBe(6);
+    expect(GSC_HIDDEN_WEAK_VERTICAL_HUB_IDS.length).toBe(10);
     expect(decks.length).toBe(
       GSC_HIDDEN_STATE_RE_DECK_SLUGS.length +
         GSC_HIDDEN_PREP2GO_CIVIC_DECK_SLUGS.length +

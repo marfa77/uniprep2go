@@ -69,7 +69,7 @@ export const nasmCptEditorial: MockEditorialBundle = {
         `**Weeks 1–2:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then anatomy and the OPT model; book CPR/AED if you have not.`,
         "**Weeks 3–4:** Assessments and program design, worked through client scenarios.",
         "**Week 5:** Nutrition, behaviour change and professional practice.",
-        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. Access: ${mockAccessLine(config)}.`,
+        `**Week 6:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws and review every miss. ${mockAccessLine(config)}.`,
       ],
     },
   ],
