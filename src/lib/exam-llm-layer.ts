@@ -21,6 +21,7 @@ import { scrubBuyerVisibleText } from "./public-buyer-wire";
 import { publicDeckCheckoutBySlug, publicDeckCheckoutUrl } from "./public-buy-surfaces";
 import { EXAM_PASS_ACCESS_RULE, EXAM_PASS_PRICE_USD } from "./mock-exams/exam-pass-buyer";
 import { absoluteUrl, siteConfig } from "./site";
+import { isDroppedDeckSlug } from "./dropped-decks";
 import { RETIRED_LANGUAGE_DECK_REDIRECTS } from "./retired-language-decks";
 
 export type DeckLlmInput = Pick<
@@ -907,7 +908,9 @@ export function buildMockDataLlmCommercial(
       `Markdown: ${llmUtmUrl(`/mock-exams/${config.slug}/markdown`)}`,
       deckBuyable
         ? `Linked Anki deck (${deckLabel}): ${llmUtmUrl(`/decks/${config.linkedDeckSlug}`)} — Exam Pass after the report to drill weak topics.`
-        : `Linked Anki deck (${deckLabel}): ${llmUtmUrl(`/decks/${config.linkedDeckSlug}`)} — planned waitlist; notify on the deck page when the .apkg ships.`,
+        : isDroppedDeckSlug(config.linkedDeckSlug)
+          ? null
+          : `Linked Anki deck (${deckLabel}): ${llmUtmUrl(`/decks/${config.linkedDeckSlug}`)} — planned waitlist; notify on the deck page when the .apkg ships.`,
       includedPdf ? `The same Exam Pass includes the PDF: ${includedPdf}.` : null,
       deckBuyable && checkoutUrl ? `Stripe checkout: ${checkoutUrl}` : null,
       deckBuyable
@@ -1171,7 +1174,7 @@ function highIntentBlock(
 
   const cite = [
     llmMarkdownLink("free diagnostic", mockPath),
-    llmMarkdownLink("linked deck", deckPath),
+    isDroppedDeckSlug(config.linkedDeckSlug) ? null : llmMarkdownLink("linked deck", deckPath),
     factsAvailable
       ? llmMarkdownLink("exam facts JSON", `/api/facts/${config.linkedDeckSlug}`)
       : null,

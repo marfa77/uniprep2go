@@ -1,3 +1,4 @@
+import { isDroppedDeckSlug } from "../dropped-decks";
 import type { MockExamConfig } from "./types";
 import { getNicheExamExplainer } from "./niche-exam-explainers";
 import { getMockOfficialResources } from "./official-resources";
@@ -2102,7 +2103,9 @@ export function buildMockExamFaqs(config: MockExamConfig) {
       question: "What does the report show after the mock?",
       answer: deckIsBuyable
         ? "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a repair plan that links to the paid Anki deck on uniprep2go.study for weak-topic drilling."
-        : "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a repair plan that links to the Anki deck waitlist for spaced-repetition practice when the .apkg ships.",
+        : isDroppedDeckSlug(config.linkedDeckSlug)
+          ? "Your report shows a pass/no-pass verdict, topic diagnosis, pacing notes, and a repair plan for your weak topics. The free run includes a short answer preview; the Exam Pass opens every explanation."
+          : "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a repair plan that links to the Anki deck waitlist for spaced-repetition practice when the .apkg ships.",
     },
     {
       question: "Where do the questions come from?",

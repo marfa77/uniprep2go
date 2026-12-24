@@ -1,3 +1,4 @@
+import { isDroppedDeckSlug } from "./dropped-decks";
 import {
   categoryLabels,
   categoryOrder,
@@ -257,7 +258,9 @@ export function buildMockExamSkuFacts(config: MockExamConfig) {
     description: scrubStandaloneDeckProductFraming(mockFacts.description, config.linkedDeckSlug),
     facts_json: absoluteUrl(`/api/facts/${config.slug}`),
     mock_facts_json: absoluteUrl(`/api/mock-exams/${config.slug}`),
-    linked_deck_facts_json: absoluteUrl(`/api/facts/${config.linkedDeckSlug}`),
+    linked_deck_facts_json: isDroppedDeckSlug(config.linkedDeckSlug)
+      ? null
+      : absoluteUrl(`/api/facts/${config.linkedDeckSlug}`),
     direct_answer: scrubStandaloneDeckProductFraming(
       `${EXAM_PASS_PRODUCT_NAME} for ${config.shortTitle}: ${EXAM_PASS_SCOPE_LINE}`,
       config.linkedDeckSlug,
@@ -556,7 +559,7 @@ ${getAllMockExams()
     return `### ${mock.title}
 
 - Slug: ${mock.slug}
-- Linked deck: ${mock.linkedDeckSlug}
+- Linked deck: ${isDroppedDeckSlug(mock.linkedDeckSlug) ? "none for this exam" : mock.linkedDeckSlug}
 - Status: ${mock.status}
 - Questions: ${mock.questionCount}
 - Duration: ${mock.durationMinutes} minutes

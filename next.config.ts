@@ -4,6 +4,7 @@ import {
   RETIRED_LANGUAGE_DECK_REDIRECTS,
   buildRetiredLanguageDeckRedirects,
 } from "./src/lib/retired-language-decks";
+import { DROPPED_DECK_REDIRECTS } from "./src/lib/dropped-decks";
 import { PAUSED_MOCK_VERTICALS } from "./src/lib/mock-exams/paused-mocks";
 
 const LEGACY_PASS_PACK_REDIRECTS = [
@@ -105,6 +106,11 @@ const nextConfig: NextConfig = {
       // Language-exam decks moved to Prep2Go — 301 every per-deck URL to the matching landing.
       ...buildRetiredLanguageDeckRedirects(),
       ...LEGACY_PASS_PACK_REDIRECTS,
+      // Decks that will not ship: send the old page to the exam's practice test.
+      ...Object.entries(DROPPED_DECK_REDIRECTS).flatMap(([slug, destination]) => [
+        { source: `/decks/${slug}`, destination, permanent: true },
+        { source: `/${slug}.md`, destination, permanent: true },
+      ]),
       // Gaivota comics are sold on Prep2Go (Lemon) — same paths there.
       {
         source: "/comics/gaivota-em-portugal",
