@@ -663,31 +663,31 @@
     "id": "cdl-hazmat-readiness-check-classes-placards-021",
     "examSlug": "cdl-hazmat-readiness-check",
     "topicId": "classes-placards",
-    "prompt": "Mixed Table 2 freight may take a substitute diamond when the rules allow it, and a Table 1 explosive is sitting in another bay. Which diamond may you use for that mixed Table 2 freight?",
+    "prompt": "You are carrying hazardous materials and stop for fuel. What must you do?",
     "options": [
       {
         "id": "a",
-        "text": "The DANGEROUS placard for mixed Table 2 freight when the rules allow it"
+        "text": "Never leave the vehicle unattended without meeting the attendance rules for hazardous materials"
       },
       {
         "id": "b",
-        "text": "A DANGEROUS diamond in place of the Table 1 explosive placard that bay still requires"
+        "text": "Park next to an open flame if the fuel station allows it"
       },
       {
         "id": "c",
-        "text": "No diamond at all, because two Table 2 classes cancel each other on one trailer"
+        "text": "Turn off the hazard lights and leave the keys in the ignition"
       },
       {
         "id": "d",
-        "text": "A Class 9 diamond, because mixed Table 2 freight counts as miscellaneous material"
+        "text": "Leave the vehicle unattended if the stop lasts less than 30 minutes"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "When the rules allow it, mixed Table 2 freight may display the DANGEROUS placard instead of a separate placard for each category. Do not use DANGEROUS in place of a Table 1 placard, which that explosive still needs at any amount.",
+    "explanation": "A vehicle carrying placarded hazardous materials must be attended, meaning the driver is in or within 100 feet and has a clear view of it, except in limited cases such as the driver's duty to the vehicle. Fueling also has rules: the engine must be off and someone must be at the nozzle.",
     "distractorExplanations": {
-      "b": "Uses DANGEROUS to cover a Table 1 explosive. Table 1 materials keep their own placards; DANGEROUS is not a substitute for them.",
-      "c": "Treats two Table 2 classes as a reason to drop placards. Mixing categories does not cancel a placard the rules require.",
-      "d": "Confuses mixed Table 2 freight with Class 9 miscellaneous material. A Class 9 diamond does not replace the DANGEROUS option."
+      "b": "Hazmat vehicles must stay away from open flames.",
+      "c": "Leaving the keys in an unattended hazmat vehicle does not meet the attendance rules and is unsafe.",
+      "d": "There is no 30-minute exception; placarded hazmat loads must be attended."
     },
     "difficulty": "hard",
     "sourceNote": "Original UniPrep2Go local bank (2026-10-29)."
@@ -762,31 +762,31 @@
     "id": "cdl-hazmat-readiness-check-classes-placards-024",
     "examSlug": "cdl-hazmat-readiness-check",
     "topicId": "classes-placards",
-    "prompt": "After the walkaround you tuck the shipping packet beneath a pillow in the sleeper so the cab looks tidy for the trip. Where must that packet ride while you drive?",
+    "prompt": "Where must shipping papers for hazardous materials be kept when the driver is at the vehicle's controls?",
     "options": [
       {
         "id": "a",
-        "text": "Under the sleeper pillow, as long as you can find the packet at the next fuel stop"
+        "text": "In a locked toolbox on the trailer"
       },
       {
         "id": "b",
-        "text": "In a locked outside box where wind cannot pull the pages loose"
+        "text": "In the shipper's office until the delivery is complete"
       },
       {
         "id": "c",
-        "text": "Back in the terminal file, with a note that the load was already checked"
+        "text": "In the sleeper berth under the mattress"
       },
       {
         "id": "d",
-        "text": "Within the driver's reach while driving, tabbed or on top of the other papers"
+        "text": "Within immediate reach while restrained by the seat belt, or in a holder on the driver's door"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Hazardous materials papers must be within the driver's reach and tabbed or on top so the hazardous entries are obvious. The sleeper berth, a locked outside box, and a file left at the terminal all fail that rule.",
+    "explanation": "When the driver is at the controls, hazmat shipping papers must be within immediate reach while the driver is restrained by the seat belt, or readily visible to someone entering the cab, for example in a holder on the driver's door. When the driver is not in the cab, they go in the door holder or on the driver's seat. This lets emergency responders find them quickly.",
     "distractorExplanations": {
-      "a": "Treats the sleeper as good enough storage. A pillow in the berth is not within reach at the controls, and the packet is not tabbed or on top.",
-      "b": "Hides the packet where you cannot reach it while belted. Wind protection does not satisfy the reach rule.",
-      "c": "Leaves the packet at the terminal. The papers have to ride where you can produce them during the trip."
+      "a": "Papers on the trailer are not accessible to the driver or to responders at the cab.",
+      "b": "The shipping papers must travel with the shipment.",
+      "c": "Papers under a mattress in the sleeper are not within reach and are hard for responders to find."
     },
     "difficulty": "medium",
     "sourceNote": "Original UniPrep2Go local bank (2026-10-29)."
@@ -795,7 +795,7 @@
     "id": "cdl-hazmat-readiness-check-classes-placards-025",
     "examSlug": "cdl-hazmat-readiness-check",
     "topicId": "classes-placards",
-    "prompt": "Written by the buyer a nickname sits where the regulated product name should be, and the class and code are missing. Which entries do the papers have to show?",
+    "prompt": "A nickname written by the buyer sits where the regulated product name should be, and the class and code are missing. Which entries do the papers have to show?",
     "options": [
       {
         "id": "a",

@@ -69,7 +69,7 @@
     "id": "ascp-mls-readiness-check-blood-bank-003",
     "examSlug": "ascp-mls-readiness-check",
     "topicId": "blood-bank",
-    "prompt": "The Rh(D) typing discrepancy most concerning for a woman of childbearing potential is",
+    "prompt": "The Rh(D) typing discrepancy most concerning for a woman of childbearing potential is:",
     "options": [
       {
         "id": "a",
@@ -89,7 +89,7 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Weak D interpretation affects RhIG and transfusion decisions; follow current AABB/lab policy. Further testing follows laboratory policy.",
+    "explanation": "A weak or discrepant D result in a woman of childbearing potential matters because it decides whether she is treated as Rh-negative for Rh immune globulin and transfusion. Samples that type weakly or give discrepant D results are sent for further testing (for example molecular RHD typing) under AABB and laboratory policy before the Rh type is reported.",
     "distractorExplanations": {
       "a": "A negative antibody screen without transfusion history does not resolve a weak or discrepant D type that still affects RhIG eligibility.",
       "b": "Concordant forward and reverse ABO results are the expected finding and raise no D-typing concern.",
@@ -267,7 +267,7 @@
     "id": "ascp-mls-readiness-check-blood-bank-009",
     "examSlug": "ascp-mls-readiness-check",
     "topicId": "blood-bank",
-    "prompt": "A unit labeled CMV-safe for at-risk neonates is often",
+    "prompt": "A unit labeled CMV-safe for at-risk neonates is often:",
     "options": [
       {
         "id": "a",
@@ -287,7 +287,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Leukoreduction/CMV-seronegative strategies reduce CMV transmission risk.",
+    "explanation": "CMV is carried in white blood cells, so leukoreduced units (which remove most leukocytes) are considered CMV-safe for at-risk neonates; CMV-seronegative units are an alternative or additional safeguard, depending on institutional policy.",
     "distractorExplanations": {
       "b": "Irradiation prevents TA-GVHD by disabling donor lymphocytes; it does not reduce CMV transmission risk.",
       "c": "Washing removes plasma proteins to prevent allergic reactions; donor CMV antibodies are not the transmission risk.",
@@ -300,7 +300,7 @@
     "id": "ascp-mls-readiness-check-blood-bank-010",
     "examSlug": "ascp-mls-readiness-check",
     "topicId": "blood-bank",
-    "prompt": "In ABO discrepancy with weaker-than-expected reverse reactions in elderly patients, consider",
+    "prompt": "In ABO discrepancy with weaker-than-expected reverse reactions in elderly patients, consider:",
     "options": [
       {
         "id": "a",
@@ -320,7 +320,7 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Weak reverse reactions can reflect low antibody titers; resolve before transfusion.",
+    "explanation": "Reverse (serum) typing detects the patient's anti-A and anti-B. Elderly patients may have low immunoglobulin levels (hypogammaglobulinemia), so their isoagglutinins are weak and reverse reactions are weaker than expected. The discrepancy must be resolved, for example by incubating the reverse typing longer, before blood is issued.",
     "distractorExplanations": {
       "a": "Acquired B causes an extra forward-type reaction, not weak reverse reactions; it is a red cell antigen problem.",
       "b": "Cold autoantibodies cause unexpected extra reverse reactions, not weaker-than-expected ones.",
@@ -399,7 +399,7 @@
     "id": "ascp-mls-readiness-check-blood-bank-013",
     "examSlug": "ascp-mls-readiness-check",
     "topicId": "blood-bank",
-    "prompt": "Emergency uncrossmatched blood for a bleeding unknown patient is typically",
+    "prompt": "Emergency uncrossmatched blood for a bleeding unknown patient is typically:",
     "options": [
       {
         "id": "a",
@@ -419,7 +419,7 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "O RBCs are universal donor red cells in emergencies; Rh choice follows policy/risk. Rh selection follows the institution's emergency-release policy.",
+    "explanation": "Group O red cells lack A and B antigens, so they can be given to a patient whose ABO group is unknown. O-negative units are preferred for women of childbearing potential to avoid anti-D formation; the final Rh choice follows the institution's emergency-release policy.",
     "distractorExplanations": {
       "a": "Old records cannot confirm an unknown patient's identity; uncrossmatched RBCs are group O until a current type is done.",
       "b": "Reverses the policy; O-negative is preferred for females of childbearing potential to avoid anti-D formation.",
@@ -630,7 +630,7 @@
     "id": "ascp-mls-readiness-check-chemistry-005",
     "examSlug": "ascp-mls-readiness-check",
     "topicId": "chemistry",
-    "prompt": "A critically high potassium result should first prompt",
+    "prompt": "A critically high potassium result should first prompt:",
     "options": [
       {
         "id": "a",
@@ -650,7 +650,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Critical values require rapid verification for preanalytics (hemolysis falsely ↑K+) and clinician notification. Clinical correlation follows the critical-value protocol.",
+    "explanation": "A critically high potassium must be checked for hemolysis first, because hemolyzed red cells release potassium and falsely raise the result; if the sample is hemolyzed, a redraw is needed. If the sample is intact, the result is reported to the clinician immediately under the critical-value protocol.",
     "distractorExplanations": {
       "b": "Waiting hours for a recollection delays a possibly lethal result; criticals are called promptly once integrity is checked.",
       "c": "Critical values require direct, documented verbal notification with read-back, not passive electronic reporting.",
@@ -683,7 +683,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Lipemia causes optical and sometimes electrolyte artifacts; ultracentrifugation/clearing may help.",
+    "explanation": "Lipemic samples are turbid, which interferes with photometric assays. In methods that dilute the sample before measuring, the lipid volume displaces plasma water and can falsely lower electrolyte results (pseudohyponatremia). Ultracentrifugation or clearing agents remove the lipids before testing.",
     "distractorExplanations": {
       "b": "That describes pseudohyperkalemia from thrombocytosis, not lipemia; lipemia interferes optically and by volume.",
       "c": "Lipemia interferes through light scatter and volume displacement, not by binding analytes such as bilirubin.",

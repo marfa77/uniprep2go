@@ -531,31 +531,31 @@
     "id": "forklift-operator-readiness-check-stability-017",
     "examSlug": "forklift-operator-readiness-check",
     "topicId": "stability",
-    "prompt": "Halfway toward an upper beam, the carriage keeps climbing with freight aboard and the hoist lever stays held. What does continued hoisting do to stability as the freight goes higher?",
+    "prompt": "At the start of the shift, when must the operator inspect the forklift?",
     "options": [
       {
         "id": "a",
-        "text": "The center of gravity rises and a tip grows more likely"
+        "text": "Before the forklift is placed in service, and any unsafe condition must be reported and corrected"
       },
       {
         "id": "b",
-        "text": "The center of gravity drops and the tip chance disappears"
+        "text": "Only if the operator notices a problem while driving"
       },
       {
         "id": "c",
-        "text": "The center of gravity stays put no matter how high it goes"
+        "text": "Only at the end of the shift, after the last load is moved"
       },
       {
         "id": "d",
-        "text": "Rated capacity climbs because the mast is now extended farther"
+        "text": "Only once a month, during scheduled maintenance"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "As the carriage climbs, the raised freight moves the center of gravity up and makes a tip more likely. Continued hoisting does not lower that center or raise rated capacity.",
+    "explanation": "OSHA requires powered industrial trucks to be examined before being placed in service, at least daily, or after each shift when used around the clock. Defects that affect safety must be reported and corrected before the truck is used.",
     "distractorExplanations": {
-      "b": "Continued hoisting raises the center of gravity. It does not drop that center or make a tip less likely.",
-      "c": "Height is not neutral. As the freight goes higher, the combined center of gravity moves up with it.",
-      "d": "Extending the mast does not increase rated capacity. Height does not add capacity on the plate; it moves the center of gravity up and makes a tip more likely."
+      "b": "Waiting until a problem appears while driving can lead to an accident; the check must be done before use.",
+      "c": "An inspection after the shift would not find defects before the truck is used.",
+      "d": "Monthly maintenance does not replace the daily pre-use examination."
     },
     "difficulty": "medium",
     "sourceNote": "Original UniPrep2Go local bank (2026-10-29)."
@@ -564,31 +564,31 @@
     "id": "forklift-operator-readiness-check-stability-018",
     "examSlug": "forklift-operator-readiness-check",
     "topicId": "stability",
-    "prompt": "The run ends at a blind corner and the unit remains high after clearing the beam he just left. What sequence belongs before any steering input at that corner?",
+    "prompt": "Before driving a forklift across a dock board or bridge plate, what should the operator check?",
     "options": [
       {
         "id": "a",
-        "text": "Steer through the corner while the unit is still up high"
+        "text": "That the truck crosses at full speed to avoid stopping on the plate"
       },
       {
         "id": "b",
-        "text": "Lower the load first, then turn"
+        "text": "That the plate is secured, in good condition, and rated for the combined weight of the truck and load"
       },
       {
         "id": "c",
-        "text": "Raise the unit farther so the corner has extra clearance"
+        "text": "That the plate is painted a bright color, regardless of its condition"
       },
       {
         "id": "d",
-        "text": "Tilt the mast forward and pivot while the load stays high"
+        "text": "That the load is raised as high as possible so it clears the plate"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "He should lower the load and only then turn. Steering through the blind corner while the unit is still high is the miss, even if the beam is already cleared.",
+    "explanation": "Dock boards and bridge plates must be secured against movement and strong enough to carry the forklift and its load. The operator should check them before crossing and drive slowly and carefully, with the load low.",
     "distractorExplanations": {
-      "a": "Turning while the unit is still high is the miss at this blind corner. The load comes down before the steering input.",
-      "c": "More height does not buy a safer corner. It raises the mass and makes the turn less stable.",
-      "d": "Forward tilt with the load still high moves the mass forward during the pivot, which is the opposite of the right sequence."
+      "a": "Crossing fast makes it harder to control the truck and can dislodge an unsecured plate.",
+      "c": "Color does not show that a plate is secure or strong enough.",
+      "d": "A raised load raises the center of gravity and increases the risk of a tipover."
     },
     "difficulty": "medium",
     "sourceNote": "Original UniPrep2Go local bank (2026-10-29)."
@@ -597,31 +597,31 @@
     "id": "forklift-operator-readiness-check-stability-019",
     "examSlug": "forklift-operator-readiness-check",
     "topicId": "stability",
-    "prompt": "Descending the outdoor approach with freight aboard, a coworker urges her to aim the forks toward the lower end. Which way should that freight face on this incline?",
+    "prompt": "A pedestrian walks into the aisle while a loaded forklift is approaching. Who has the right of way?",
     "options": [
       {
         "id": "a",
-        "text": "Downgrade, forks aimed at the lower end of the approach"
+        "text": "The forklift, if the operator sounds the horn once"
       },
       {
         "id": "b",
-        "text": "Across the slope so both drive wheels share the incline"
+        "text": "The forklift, because it is carrying a load and cannot stop quickly"
       },
       {
         "id": "c",
-        "text": "Upgrade, with the load facing uphill"
+        "text": "The pedestrian; the operator should slow down, stop if needed, and yield"
       },
       {
         "id": "d",
-        "text": "Whichever heading reaches the dock door in fewer moves"
+        "text": "Whoever reaches the crossing point first"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "On this incline with freight aboard, the load faces upgrade. Aiming the forks toward the lower end puts the load downhill, which is the miss under OSHA 1910.178.",
+    "explanation": "Forklift operators must yield to pedestrians and keep a safe distance. Because a forklift is heavy and takes time to stop, the operator should slow down, stop if necessary, and let the pedestrian pass.",
     "distractorExplanations": {
-      "a": "Forks aimed at the lower end put a loaded truck downgrade. On this incline the freight must face uphill.",
-      "b": "Crossing the incline is a lateral-tip setup. The freight should face upgrade, not sit across the slope.",
-      "d": "Fewer moves to the door does not set fork direction. With freight aboard, the load faces up the incline."
+      "a": "Sounding the horn warns others but does not give the forklift the right of way over pedestrians.",
+      "b": "Carrying a load does not give the forklift priority; it makes careful yielding more important.",
+      "d": "Right of way is not decided by who arrives first; pedestrians have priority."
     },
     "difficulty": "hard",
     "sourceNote": "Original UniPrep2Go local bank (2026-10-29)."

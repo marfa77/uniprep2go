@@ -3,7 +3,7 @@
     "id": "series-79-readiness-check-valuation-001",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "A DCF valuation discounts projected free cash flows using",
+    "prompt": "A DCF valuation discounts projected free cash flows using:",
     "options": [
       {
         "id": "a",
@@ -56,7 +56,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "EV = equity value + net debt (and other claims as applicable), sometimes including minority interest and preferred stock.",
+    "explanation": "Enterprise value is typically market capitalization plus net debt (debt minus cash), and may also include minority interest and preferred stock. It represents the value of the whole firm to all capital providers.",
     "distractorExplanations": {
       "a": "Subtracting net debt from market capitalization gives equity value, which reverses the enterprise-value build.",
       "c": "Cash is subtracted, not added, when moving from equity value to EV; adding it overstates enterprise value.",
@@ -69,7 +69,7 @@
     "id": "series-79-readiness-check-valuation-003",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "In comparable company analysis, the peer group should",
+    "prompt": "In comparable company analysis, the peer group should:",
     "options": [
       {
         "id": "a",
@@ -89,7 +89,7 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Comps require genuinely comparable operating and financial characteristics.",
+    "explanation": "In comparable company analysis the peer group should have similar business models, size, growth and risk profiles, so the multiples reflect comparable operating and financial characteristics.",
     "distractorExplanations": {
       "a": "Industry code alone is not enough; peers with very different size and growth trade at different multiples and distort the range.",
       "b": "Cherry-picking the highest-multiple names biases the valuation upward instead of reflecting true comparability.",
@@ -102,7 +102,7 @@
     "id": "series-79-readiness-check-valuation-004",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "EV/EBITDA is often preferred over P/E when comparing firms because EBITDA",
+    "prompt": "EV/EBITDA is often preferred over P/E when comparing firms because EBITDA:",
     "options": [
       {
         "id": "a",
@@ -135,7 +135,7 @@
     "id": "series-79-readiness-check-valuation-005",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "Terminal value in a DCF often uses the Gordon Growth model: TV = FCF × (1+g) / (WACC − g). If g exceeds WACC",
+    "prompt": "Terminal value in a DCF often uses the Gordon Growth model: TV = FCF × (1+g) / (WACC − g). If g exceeds WACC:",
     "options": [
       {
         "id": "a",
@@ -168,7 +168,7 @@
     "id": "series-79-readiness-check-valuation-006",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "Precedent transaction multiples typically include a control premium because",
+    "prompt": "Precedent transaction multiples typically include a control premium because:",
     "options": [
       {
         "id": "a",
@@ -188,7 +188,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Control transactions often price above minority trading levels.",
+    "explanation": "Precedent transaction multiples usually include a control premium because the buyer acquires 100% control and expects synergies, so prices are above minority trading levels.",
     "distractorExplanations": {
       "a": "Reversed: deals usually price at a premium to the unaffected trading price, not below it.",
       "c": "Seller tax costs are not the source of the control premium; buyers pay for control rights and synergies.",
@@ -201,7 +201,7 @@
     "id": "series-79-readiness-check-valuation-007",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "Net Working Capital in M&A models usually excludes",
+    "prompt": "Net Working Capital in M&A models usually excludes:",
     "options": [
       {
         "id": "a",
@@ -234,7 +234,7 @@
     "id": "series-79-readiness-check-valuation-008",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "A 10% increase in projected terminal growth rate, all else equal, generally",
+    "prompt": "A 10% increase in projected terminal growth rate, all else equal, generally:",
     "options": [
       {
         "id": "a",
@@ -287,7 +287,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Liquidation values assets at disposal, not ongoing operations.",
+    "explanation": "Liquidation valuation is most appropriate when a firm ceases operations and its assets are sold piecemeal, rather than valued as a going concern.",
     "distractorExplanations": {
       "b": "A going concern with strong growth is valued on continuing operations, with a DCF or trading comps, rather than by liquidating assets.",
       "c": "A whole-company sale to a strategic buyer is valued as a going concern using DCF, comps, and precedents.",
@@ -300,7 +300,7 @@
     "id": "series-79-readiness-check-valuation-010",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "Beta in CAPM measures",
+    "prompt": "Beta in CAPM measures:",
     "options": [
       {
         "id": "a",
@@ -399,7 +399,7 @@
     "id": "series-79-readiness-check-valuation-013",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "A football field chart in an pitch book displays",
+    "prompt": "A football field chart in a pitch book displays:",
     "options": [
       {
         "id": "a",
@@ -432,7 +432,7 @@
     "id": "series-79-readiness-check-valuation-014",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "If net debt is $200M and market cap is $800M, Enterprise Value is approximately",
+    "prompt": "If net debt is $200M and market cap is $800M, Enterprise Value is approximately:",
     "options": [
       {
         "id": "a",
@@ -465,7 +465,7 @@
     "id": "series-79-readiness-check-valuation-015",
     "examSlug": "series-79-readiness-check",
     "topicId": "valuation",
-    "prompt": "Sensitivity analysis in a DCF model primarily helps bankers",
+    "prompt": "Sensitivity analysis in a DCF model primarily helps bankers:",
     "options": [
       {
         "id": "a",
