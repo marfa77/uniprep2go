@@ -29,7 +29,7 @@ export const MOCK_ACCESS_SHORT = `First ${FREE_DIAGNOSTIC_QUESTIONS} questions f
 
 /** Canonical access rule for landings, FAQs and LLM-visible docs. */
 export const MOCK_ACCESS_RULE =
-  `The first ${FREE_DIAGNOSTIC_QUESTIONS} questions of every UniPrep2Go mock are free in fixed bank order (Exam or Learn mode, no signup) with unlimited retakes — topic scores on that sample only. ` +
+  `The first ${FREE_DIAGNOSTIC_QUESTIONS} questions of every UniPrep2Go mock are free across all topics (Exam or Learn mode, no signup) with unlimited retakes — topic scores on that sample only. ` +
   EXAM_PASS_ACCESS_RULE;
 
 /** Per-mock access copy when the free diagnostic count differs from the global default. */
@@ -41,7 +41,7 @@ export function mockAccessRuleFor(
     return MOCK_ACCESS_RULE;
   }
   return (
-    `The first ${freeCount} questions of this mock are free in fixed bank order (${freeDiagnosticMinutes(config)} minutes at exam pace, Exam or Learn mode, no signup) with unlimited retakes — topic scores on that sample only. ` +
+    `The first ${freeCount} questions of this mock are free across all topics (${freeDiagnosticMinutes(config)} minutes at exam pace, Exam or Learn mode, no signup) with unlimited retakes — topic scores on that sample only. ` +
     EXAM_PASS_ACCESS_RULE
   );
 }

@@ -52,8 +52,8 @@ export function freeVersionLine(config: FreeCountConfig & { durationMinutes: num
     return `fixed ${freeQuestionCount}-question practice sample / ${freeDurationMinutes} minutes (unlimited free retakes, no signup); full ${config.questionCount}-question mock and answer review on ${EXAM_PASS_GENERIC_LABEL}`;
   }
   return hasShortFreeDiagnostic(config)
-    ? `first ${freeQuestionCount} questions free in fixed bank order / ${freeDurationMinutes}-minute diagnostic (unlimited retakes, no signup); full ${config.questionCount}-question mock, readiness score, and error explanations on ${EXAM_PASS_GENERIC_LABEL}`
-    : `first ${freeQuestionCount} questions free in fixed bank order / ${freeDurationMinutes}-minute mock (unlimited retakes, no signup)`;
+    ? `first ${freeQuestionCount} questions free across all topics / ${freeDurationMinutes}-minute diagnostic (unlimited retakes, no signup); full ${config.questionCount}-question mock, readiness score, and error explanations on ${EXAM_PASS_GENERIC_LABEL}`
+    : `first ${freeQuestionCount} questions free across all topics / ${freeDurationMinutes}-minute mock (unlimited retakes, no signup)`;
 }
 
 /** Card/stat line for hubs and catalog cards. */
@@ -97,8 +97,8 @@ export function freeAccessClause(
     return `same ${freeCount} practice questions free, unlimited retakes`;
   }
   return hasShortFreeDiagnostic(config)
-    ? `first ${freeCount} questions free in bank order, unlimited retakes`
-    : "first questions free in bank order, unlimited retakes";
+    ? `${freeCount} questions free across all topics, unlimited retakes`
+    : `${freeCount} questions free across all topics, unlimited retakes`;
 }
 
 /** "free 60-question practice test" is no longer true past 25 Q: "60-question practice test (free 25-question version)". */

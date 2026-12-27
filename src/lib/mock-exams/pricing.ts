@@ -36,7 +36,7 @@ export function mockAccessRuleFor(
     return EXAM_PASS_ACCESS_RULE;
   }
   return (
-    `The first ${config.freeQuestionCount} questions of this mock are free in fixed bank order (Exam or Learn mode, no signup) with unlimited retakes and topic scores on that sample. ` +
+    `The first ${config.freeQuestionCount} questions of this mock are free across all topics (Exam or Learn mode, no signup) with unlimited retakes and topic scores on that sample. ` +
     `Full-length mocks, readiness score, error explanations, and bank flips run on one $${EXAM_PASS_PRICE_USD} Exam Pass (${EXAM_PASS_OFFER}).`
   );
 }

@@ -736,7 +736,7 @@ ${buildExamHighIntentSection(16)}
 
 ## Mock access and pricing
 
-- Free: the same first 25 questions in bank order, unlimited retakes, no signup, Exam or Learn mode. Includes topic scores and a short answer preview.
+- Free: the same first 25 questions, taken from all topics, unlimited retakes, no signup, Exam or Learn mode. Includes topic scores and a short answer preview.
 - ${EXAM_PASS_OFFER}: ${EXAM_PASS_SCOPE_LINE}. Includes the readiness score and full explanations.
 - Example checkout entry: ${publicExamPassCheckoutUrl({ examSlug: "cfa-level-1-readiness-check", returnPath: "/mock-exams/cfa-level-1-readiness-check" }) ?? absoluteUrl("/mock-exams/cfa-level-1-readiness-check")}
 

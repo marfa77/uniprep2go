@@ -62,7 +62,7 @@ const howItWorksSteps = [
 const ledgerFacts = [
   {
     title: "Live practice tests",
-    body: "Timed sessions follow the published topic weights. The first 25 questions are free in bank order with unlimited retakes.",
+    body: "Timed sessions follow the published topic weights. 25 questions from all topics are free with unlimited retakes.",
   },
   {
     title: "Anki and PDF catalog",

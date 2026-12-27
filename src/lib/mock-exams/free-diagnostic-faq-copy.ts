@@ -9,7 +9,7 @@ function englishWhyAnswer(config: MockExamConfig): string {
   const freeCount = resolveFreeQuestionCount(config);
   const freeMin = freeDiagnosticMinutes(config);
   const fullCount = config.questionCount;
-  return `It is a diagnostic: the free ${freeCount} questions are always the first ${freeCount} questions in the bank in the same order (unlimited free retakes). Exam Pass unlocks the full ${fullCount}-question timed mock. Enough to rank your weakest topics, short enough to finish in about ${freeMin} minutes in one sitting. With 1–6 questions per topic it is a quick read, not a verdict; for a full-length timed score, run the ${fullCount}-question / ${config.durationMinutes}-minute mock.`;
+  return `It is a diagnostic: the free ${freeCount} questions are the same first ${freeCount} questions every time, taken from all topics (unlimited free retakes). Exam Pass unlocks the full ${fullCount}-question timed mock. Enough to rank your weakest topics, short enough to finish in about ${freeMin} minutes in one sitting. With 1–6 questions per topic it is a quick read, not a verdict; for a full-length timed score, run the ${fullCount}-question / ${config.durationMinutes}-minute mock.`;
 }
 
 function englishFreeCountSnippet(config: MockExamConfig): string {
@@ -18,7 +18,7 @@ function englishFreeCountSnippet(config: MockExamConfig): string {
   if (hasCuratedPreview(config.slug)) {
     return ` The free sample covers all ${config.topics.length} topics in ${freeCount} questions (${freeMin} minutes). You can repeat the same set for free.`;
   }
-  return ` The free first attempt is the first ${freeCount} questions in the bank / ${freeMin}-minute diagnostic (unlimited free retakes); the full session runs on the $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} for this exam.`;
+  return ` The free first attempt is ${freeCount} questions from all topics / ${freeMin}-minute diagnostic (unlimited free retakes); the full session runs on the $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} for this exam.`;
 }
 
 type FaqStrings = { whyFreeDiagnostic: (config: MockExamConfig) => string };
