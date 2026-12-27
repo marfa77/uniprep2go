@@ -27,6 +27,7 @@ describe("site config", () => {
 
   it("uses a site-wide footer disclaimer", () => {
     expect(siteConfig.footerDisclaimer.independence).toContain("independent publisher");
+    expect(siteConfig.footerDisclaimer.independence).not.toMatch(/^UniPrep2Go is an independent publisher of supplementary/i);
     expect(siteConfig.footerDisclaimer.trademarks).toContain("CFA Institute");
     expect(siteConfig.footerDisclaimer.trademarks).toContain("FINRA");
   });

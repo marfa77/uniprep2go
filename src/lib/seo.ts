@@ -14,7 +14,7 @@ import {
   isGscHiddenWeakMockSlug,
 } from "./gsc-hidden-skus";
 import { isLegacyStorefrontDeckSlug } from "./storefront-catalog";
-import { absoluteUrl, siteConfig } from "./site";
+import { absoluteUrl, siteConfig, sitePositioning } from "./site";
 
 /** State real-estate mocks Google may index — hub spear + majors only. */
 export const INDEXABLE_STATE_RE_SLUGS = new Set([
@@ -67,39 +67,6 @@ export const thinContentRobots: Metadata["robots"] = {
 export const privatePageRobots: Metadata["robots"] = {
   index: false,
   follow: false,
-};
-
-export const defaultMetadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: `${SITE_NAME} | US Exam Prep — Free Practice Tests & Flashcards`,
-    template: `%s | ${SITE_NAME}`,
-  },
-  description: SERVICE_DESCRIPTION_SHORT,
-  keywords: [...SEO_KEYWORDS],
-  applicationName: SITE_NAME,
-  authors: [{ name: SITE_NAME, url: siteConfig.url }],
-  creator: SITE_NAME,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    siteName: SITE_NAME,
-    title: `${SITE_NAME} — Free Practice Tests & Exam Prep`,
-    description: SERVICE_TAGLINE,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_NAME,
-    description: SERVICE_TAGLINE,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
 };
 
 /**
@@ -173,6 +140,41 @@ export function fitMetaDescription(
 
   return fitSeoTitle(trimmed, max);
 }
+
+const SITE_DEFAULT_META_DESCRIPTION = fitMetaDescription(sitePositioning.lead);
+
+export const defaultMetadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: sitePositioning.homeTitle,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DEFAULT_META_DESCRIPTION,
+  keywords: [...SEO_KEYWORDS],
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: siteConfig.url }],
+  creator: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: SITE_NAME,
+    title: sitePositioning.homeTitle,
+    description: SITE_DEFAULT_META_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: sitePositioning.homeTitle,
+    description: SITE_DEFAULT_META_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+};
 
 /** @deprecated Prefer fitSeoTitle — kept for tests and hub pages with title template suffix. */
 export function truncateSeoTitle(title: string, max = SEO_TITLE_MAX): string {
@@ -298,14 +300,9 @@ export type HomeCatalogCounts = {
   availableDeckCount: number;
 };
 
-export function buildHomeMetadata(counts: HomeCatalogCounts): Metadata {
-  const title = fitSeoTitle(
-    `UniPrep2Go — Free Practice Tests & Anki Decks for ${counts.indexedMockCount}+ Exams`,
-    SERP_TITLE_ABSOLUTE_MAX,
-  );
-  const description = fitMetaDescription(
-    `${counts.indexedMockCount} free timed practice tests and ${counts.availableDeckCount} Anki decks and PDFs on UniPrep2Go. Start with 25 questions free, no signup, topic scoring, then drill weak topics in the matching deck.`,
-  );
+export function buildHomeMetadata(_counts: HomeCatalogCounts): Metadata {
+  const title = fitSeoTitle(sitePositioning.homeTitle, SERP_TITLE_ABSOLUTE_MAX);
+  const description = fitMetaDescription(sitePositioning.lead);
 
   return finalize({
     title: {
@@ -322,7 +319,7 @@ export function buildHomeMetadata(counts: HomeCatalogCounts): Metadata {
           url: "/home/hero.webp",
           width: 1200,
           height: 630,
-          alt: "UniPrep2Go free online practice tests for US licensing exams",
+          alt: "UniPrep2Go — independent exam preparation and certificates of achievement",
         },
       ],
     },

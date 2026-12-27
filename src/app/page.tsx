@@ -18,7 +18,7 @@ import { buildFeaturedMockItemListJsonLd } from "@/lib/mock-exams/llm";
 import { isPrep2GoAppDeckSlug } from "@/lib/prep2go-app-decks";
 import { formatMockStatLine } from "@/lib/mock-exams/mock-labels";
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
-import { siteConfig } from "@/lib/site";
+import { siteConfig, sitePositioning } from "@/lib/site";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { btnPrimary, btnPrimarySm, btnSecondary, ledgerCard, ledgerList } from "@/lib/ui-button-classes";
 
@@ -172,16 +172,30 @@ export default async function HomePage() {
         source="mock:cfa-level-1-readiness-check:home"
       />
       <main id="main-content" tabIndex={-1}>
-        {/* 1. Hero — CFA Level 1 practice test (pair lock 2026-10-24). */}
+        {/* 1. Hero — site positioning + CFA query anchor (pair lock 2026-10-24). */}
         <section className="border-b border-line bg-paper">
           <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5f5749]">
-              Free · no signup
+              {sitePositioning.scaleLine}
             </p>
             <h1 className="mt-3 max-w-3xl text-5xl text-balance text-[#18140f] sm:text-6xl">
-              Free practice tests and Anki decks for finance, licensing and healthcare exams
+              {sitePositioning.h1}
             </h1>
-            <h2 className="mt-6 max-w-3xl text-3xl text-balance text-[#18140f] sm:text-4xl">
+            <p className="mt-6 max-w-3xl text-xl leading-8 text-[#5f5749]">{sitePositioning.lead}</p>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-[#5f5749]">
+              {sitePositioning.independence}
+            </p>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-[#5f5749]">
+              {sitePositioning.certificate}{" "}
+              <Link
+                className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
+                href="/certificates/sample/sie-full-mock"
+              >
+                See a sample certificate
+              </Link>
+              .
+            </p>
+            <h2 className="mt-8 max-w-3xl text-3xl text-balance text-[#18140f] sm:text-4xl">
               <Link
                 className="font-semibold text-[#1f3a5f] underline-offset-4 hover:underline"
                 href="/mock-exams/cfa-level-1-readiness-check"
@@ -189,9 +203,9 @@ export default async function HomePage() {
                 CFA Level 1 Practice Test
               </Link>
             </h2>
-            <p className="mt-4 max-w-2xl text-xl leading-8 text-[#5f5749]">
-              25 questions free, no signup. The full timed mock is 60 questions in 90 minutes
-              and scores every topic. The matching Anki deck drills only the weak ones.
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-[#5f5749]">
+              25-question diagnostic, then a full 60-question timed session in 90 minutes with
+              topic scoring. The matching Anki deck drills only the weak topics.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
