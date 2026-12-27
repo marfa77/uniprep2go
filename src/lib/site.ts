@@ -45,7 +45,7 @@ export const siteConfig = {
   googleAdsPurchaseLabel: "1b5aCNT4psYdEPnSu61F",
   googleAdsBeginCheckoutLabel: "ehD5CNf4psYdEPnSu61F",
   ahrefsAnalyticsKey: "X11yI8gl/4QXmr55ol2GlA",
-  legalLastUpdated: "2026-06-01",
+  legalLastUpdated: "2026-12-27",
   footerDisclaimer: {
     independence:
       "UniPrep2Go is an independent publisher of supplementary study materials. Our Anki decks and timed practice content are for personal exam preparation only — not official exam materials, curriculum replacements, or professional advice.",

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { claimAttempt } from "@/lib/certificates/certificate-store";
 import { MOCK_ATTEMPT_GRANT_COOKIE } from "@/lib/mock-attempt-grant";
 import { mockBankUnavailableJson } from "@/lib/mock-exams/mock-bank-api";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
@@ -54,6 +55,11 @@ export async function POST(
   const revealed = revealMockAnswer(sessionQuestions, questionId, optionId);
   if (!revealed) {
     return Response.json({ ok: false, message: "Question not in this session." }, { status: 404 });
+  }
+
+  if (!free) {
+    // An attempt with checked answers is practice and cannot earn a certificate.
+    await claimAttempt(slug, attemptSeed).catch((error) => console.error("[mock/reveal] claim failed", error));
   }
 
   const access = await snapshotExamSkuAccess(slug);

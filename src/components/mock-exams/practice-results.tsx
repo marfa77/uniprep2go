@@ -172,6 +172,7 @@ export function PracticeResults({
                   : " and an Anki deck")}
               </span>
             </li>
+            <li>Certificate with your name when you pass a full mock</li>
             {kit.length > 0 && <li>{kit.join(" · ")}</li>}
           </ul>
 

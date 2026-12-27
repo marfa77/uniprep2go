@@ -62,6 +62,9 @@ const MockReportPanel = dynamic(
 import { MockResultUpsell } from "./mock-result-upsell";
 import { PracticeStart, type PracticeIntro } from "./practice-start";
 import { PracticeResults } from "./practice-results";
+import { CertificateEarnedCard } from "@/components/certificates/certificate-earned-card";
+import type { CertificateClaim } from "@/lib/certificates/certificate";
+import { getCertificateCopy } from "@/lib/certificates/certificate-copy";
 import {
   setClarityMockExamTag,
   setClarityMockState,
@@ -341,6 +344,7 @@ export function MockExamClient({
   const [sessionLoading, setSessionLoading] = useState(false);
   const [grading, setGrading] = useState(false);
   const [sessionDraft, setSessionDraft] = useState<FreeAttemptDraft | undefined>(undefined);
+  const [certificateClaim, setCertificateClaim] = useState<CertificateClaim | null>(null);
   const [postmockOffer, setPostmockOffer] = useState<ActivePostmockOffer | null>(null);
   const [postmockBuyerEmail, setPostmockBuyerEmail] = useState<string | null>(null);
   const [interactiveReady, setInteractiveReady] = useState(false);
@@ -848,6 +852,7 @@ export function MockExamClient({
       message?: string;
       code?: string;
       postmockOffer?: ActivePostmockOffer | null;
+      certificate?: CertificateClaim | null;
       buyerEmail?: string | null;
     };
     if (!res.ok || !data.ok || !data.report) {
@@ -864,6 +869,7 @@ export function MockExamClient({
     }
     const nextReport = data.report;
 
+    setCertificateClaim(data.certificate ?? null);
     setPostmockOffer(data.postmockOffer ?? null);
     setPostmockBuyerEmail(data.buyerEmail ?? null);
     setReport(nextReport);
@@ -1045,6 +1051,18 @@ export function MockExamClient({
         scrollResetKey={mockFocusScrollKey}
       >
         <div className="space-y-6 px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:space-y-8 sm:px-6 sm:py-6">
+          {certificateClaim ? (
+            <CertificateEarnedCard
+              claim={certificateClaim}
+              examSlug={config.slug}
+              key={certificateClaim.id}
+              locale={resultsLocale}
+            />
+          ) : !sessionFree && report.scorePercent < report.passThresholdPercent ? (
+            <p className="text-sm leading-6 text-muted">
+              {getCertificateCopy(resultsLocale).notYet(report.passThresholdPercent)}
+            </p>
+          ) : null}
           {activePostmockOffer ? (
             <PostMockOfferBlock
               attemptSeed={attemptSeed}

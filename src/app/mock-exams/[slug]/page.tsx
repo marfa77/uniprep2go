@@ -116,6 +116,7 @@ import {
   getPracticeOptionsComparedChrome,
 } from "@/lib/mock-exams/practice-options-compared";
 import { PracticeOptionsComparedSection } from "@/components/mock-exams/practice-options-compared";
+import { CertificateLandingSection } from "@/components/certificates/certificate-landing-section";
 import { MockExamEditorialSection } from "@/components/mock-exams/mock-exam-editorial-section";
 import { getMockEditorialBundle } from "@/lib/mock-exams/editorial";
 import { buildSocialMetadata } from "@/lib/social-metadata";
@@ -795,6 +796,10 @@ export default async function MockExamPage({
             <MockCitizenshipGuideLanguageNote guide={citizenshipGuide} />
             <MockCitizenshipGuideFailTraps guide={citizenshipGuide} />
           </>
+        ) : null}
+
+        {showHeroAccessCta && config.status === "live" ? (
+          <CertificateLandingSection config={clientConfig} locale={civicPageLocale} />
         ) : null}
 
         {written ? null : (
