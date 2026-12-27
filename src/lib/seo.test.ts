@@ -46,25 +46,24 @@ describe("seo utilities (Barakhlo patterns)", () => {
     });
   });
 
-  it("builds homepage metadata from live catalog counts without CFA title cannibalization", () => {
+  it("builds homepage metadata from approved independent positioning copy", async () => {
+    const { sitePositioning } = await import("./site");
     const counts = getHomeCatalogCounts();
     const meta = buildHomeMetadata(counts);
     const title =
       typeof meta.title === "object" && meta.title && "absolute" in meta.title
         ? meta.title.absolute
         : String(meta.title);
-    expect(title).toContain(String(counts.indexedMockCount));
-    expect(title.toLowerCase()).not.toContain("cfa level 1 practice test");
-  });
-
-  it("homepage meta description deck count matches priced catalog (excludes Prep2Go app guides)", () => {
-    const counts = getHomeCatalogCounts();
-    const meta = buildHomeMetadata(counts);
-    const deckPhrase = `${counts.availableDeckCount} Anki decks and PDFs on UniPrep2Go.`;
-    expect(meta.description).toContain(deckPhrase);
-    expect(meta.openGraph?.description).toContain(deckPhrase);
-    expect(meta.twitter?.description).toContain(deckPhrase);
-    expect(meta.description).not.toContain("111 Anki");
+    expect(title).toContain("Independent Standard");
+    expect(title.toLowerCase()).not.toContain("free practice");
+    expect(meta.description).toContain("113 exams");
+    expect(sitePositioning.lead).toContain("Certificate of Achievement");
+    expect(meta.openGraph?.title).toBe(title);
+    expect(meta.twitter?.title).toBe(title);
+    expect(meta.openGraph?.description).toBe(meta.description);
+    expect(meta.description?.length).toBeLessThanOrEqual(155);
+    expect(sitePositioning.catalogExamCount).toBe(113);
+    expect(sitePositioning.catalogCountryCount).toBe(77);
   });
 
   it("truncates long titles for Ahrefs-safe length without ellipsis", () => {

@@ -1,11 +1,24 @@
+/** Approved public homepage positioning (Dec 2026). Exam/country counts are editorial, not live catalog tallies. */
+export const sitePositioning = {
+  homeTitle: "UniPrep2Go | The Independent Standard for Exam Preparation",
+  h1: "The independent standard for exam preparation",
+  lead:
+    "UniPrep2Go prepares candidates for 113 exams for 77 countries: finance, licensing, healthcare, citizenship and professional certification. Full-length timed practice, a result scored by topic, and a UniPrep2Go Certificate of Achievement for every passed full practice test.",
+  independence:
+    "We answer to the candidate, not to an exam body. That independence is our strength. It lets us write original questions, follow the published exam outline, and state the result plainly.",
+  certificate:
+    "Pass the full-length timed practice test. Receive a UniPrep2Go Certificate of Achievement, with your name, your score, the date and a certificate number that can be checked.",
+  scaleLine: "113 exams for 77 countries. One independent standard.",
+  catalogExamCount: 113,
+  catalogCountryCount: 77,
+} as const;
+
 export const siteConfig = {
   name: "UniPrep2Go",
   url: "https://uniprep2go.study",
-  description:
-    "Free timed practice tests with topic scoring for US licensing and finance exams — CFA, FRM, California real estate, FINRA — plus focused Anki decks and printable formula PDFs for daily remediation after your mock.",
+  description: sitePositioning.lead,
   primaryMarket: "United States",
-  primaryPositioning:
-    "US exam prep built around free timed online mocks and readiness checks — topic scoring, answer review, and pass/no-pass reports — with focused Anki decks and printable PDFs as the linked remediation layer (not bloated mega-deck dumps).",
+  primaryPositioning: `${sitePositioning.independence} ${sitePositioning.scaleLine}`,
   primaryUseCases: [
     "FINRA SIE, Series 7, and Series 63 exam prep",
     "US insurance and California real estate licensing exam prep",
@@ -48,7 +61,7 @@ export const siteConfig = {
   legalLastUpdated: "2026-12-27",
   footerDisclaimer: {
     independence:
-      "UniPrep2Go is an independent publisher of supplementary study materials. Our Anki decks and timed practice content are for personal exam preparation only — not official exam materials, curriculum replacements, or professional advice.",
+      "UniPrep2Go is an independent publisher. We answer to the candidate, not to an exam body. Our timed practice and study materials are for personal exam preparation only — not official exam materials, licenses, or credentials.",
     trademarks:
       "CFA® and Chartered Financial Analyst® are trademarks owned by CFA Institute. Other exam, credential, and program names on this site belong to their respective owners. No exam body or government authority — including CFA Institute, FINRA, GARP, IB, CAPLE, or immigration agencies — endorses, promotes, sponsors, or warrants our products.",
   },
