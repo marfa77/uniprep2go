@@ -228,7 +228,8 @@ describe("LLM documents", () => {
 
     expect(catalog.catalog_size).toBe(catalogAvailableDecks.length);
     expect(catalog.primary_market).toBe("United States");
-    expect(catalog.primary_positioning).toContain("free timed online");
+    expect(catalog.primary_positioning).toContain("We answer to the candidate");
+    expect(catalog.primary_positioning).toContain("One independent standard");
     expect(catalog.primary_use_cases).toContain("FINRA SIE, Series 7, and Series 63 exam prep");
     expect(catalog.primary_use_cases).toContain(
       "US insurance and California real estate licensing exam prep",
@@ -405,7 +406,8 @@ describe("LLM documents", () => {
     expect(bundle).toContain("## Anki onboarding");
     expect(bundle).toContain("10-minute daily reviews");
     expect(bundle).toContain("Primary market: United States");
-    expect(bundle).toContain("free timed online mocks and readiness checks");
+    expect(bundle).toContain("113 exams for 77 countries");
+    expect(bundle).toContain("Certificate of Achievement");
     expect(bundle).toContain("## Flashcard decks & PDFs");
     expect(bundle).toContain("## Mock exams (all verticals)");
     expect(bundle).toContain("## Intent answer pages");
