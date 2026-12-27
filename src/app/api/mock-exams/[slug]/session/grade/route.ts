@@ -7,6 +7,7 @@ import {
   gradeMockSession,
 } from "@/lib/mock-exams/mock-session-server";
 import { createPostmockOfferAfterGrade } from "@/lib/postmock-offer/create-after-grade";
+import { issueCertificateAfterGrade } from "@/lib/certificates/issue-after-grade";
 import { getBuyerSession } from "@/lib/buyer/get-buyer-session";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 import {
@@ -79,6 +80,15 @@ export async function POST(
     console.error("[mock/grade] postmock offer failed", error);
   }
 
+  let certificate = null;
+  if (!free) {
+    try {
+      certificate = await issueCertificateAfterGrade({ examSlug: slug, attemptSeed, report: result.report });
+    } catch (error) {
+      console.error("[mock/grade] certificate failed", error);
+    }
+  }
+
   const buyerSession = await getBuyerSession();
   const access = await snapshotExamSkuAccess(slug);
   const fullReportAccess = hasFullMockReportAccess({
@@ -98,6 +108,7 @@ export async function POST(
     ok: true,
     report,
     postmockOffer,
+    certificate,
     buyerEmail: buyerSession?.email ?? null,
   });
 }

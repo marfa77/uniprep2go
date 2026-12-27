@@ -97,6 +97,7 @@ export function PracticeStart({
           <ul className="mt-3 space-y-1.5 text-sm leading-[1.45] text-muted">
             <li>Unlimited {config.questionCount}-question mocks · {config.durationMinutes} min each</li>
             <li>Full explanations and question bank</li>
+            <li><a className="underline underline-offset-4" href="#certificate">Certificate for LinkedIn</a> when you pass</li>
             {materials.length > 0 && <li>{new Intl.ListFormat("en").format(materials)}</li>}
           </ul>
         </>

@@ -31,6 +31,7 @@ import { DeckUniqueContentSection } from "@/components/decks/deck-unique-content
 import { DeckStickyCheckoutBar } from "@/components/decks/deck-sticky-checkout-bar";
 import { DeckPurchaseCountNote } from "@/components/decks/deck-purchase-count";
 import { ReportLayoutPreview } from "@/components/mock-exams/report-layout-preview";
+import { CertificateLandingSection } from "@/components/certificates/certificate-landing-section";
 import { DeckWaitlistCta } from "@/components/decks/deck-waitlist-cta";
 import { CfaLevel2FormulaPreviewSection } from "@/components/decks/cfa-level-2-formula-preview-section";
 import { RelatedExamGuidesSection } from "@/components/blog/related-exam-guides";
@@ -622,6 +623,8 @@ export default async function DeckPage({
             ) : null}
           </section>
         ) : null}
+
+        {deckCheckoutPath && practiceMock?.status === "live" ? <CertificateLandingSection config={practiceMock} /> : null}
 
         {!isPlanned &&
         availableDeck &&
