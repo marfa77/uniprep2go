@@ -49,7 +49,7 @@ describe("free diagnostic", () => {
     const bank = getQuestionBank(config.slug);
     const session = buildSessionQuestionSet(bank, config, "ignored", true);
     expect(session).toHaveLength(25);
-    expect(freeAccessClause(config)).toMatch(/^first 25 questions free in bank order, unlimited retakes$/);
+    expect(freeAccessClause(config)).toMatch(/^25 questions free across all topics, unlimited retakes$/);
   });
 
   it("exposes free session facts on every mock in the API and markdown", () => {

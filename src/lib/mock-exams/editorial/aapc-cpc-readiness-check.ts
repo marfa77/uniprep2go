@@ -7,92 +7,104 @@ import {
   topicLabel,
 } from "./config-copy";
 
-const CHECKED = "29 Nov 2026";
+const CHECKED = "27 Dec 2026";
 const SLUG = "aapc-cpc-readiness-check";
 const config = requireMockConfig(SLUG);
 
 export const aapcCpcEditorial: MockEditorialBundle = {
   slug: SLUG,
-  howToPrepare: `The CPC is an open-book coding exam, so speed with your code books matters as much as knowledge. Take the free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then practise finding codes quickly in coding guidelines, E/M and surgery before you work on compliance and billing.`,
+  howToPrepare: `The CPC is an open-book exam, so finding a code quickly matters as much as knowing the rules. Start with the ${FREE_DIAGNOSTIC_QUESTIONS} free questions to see which topic is weakest. Then practise with your code books open, because that is how you will sit the real exam.`,
   sections: [
     {
-      heading: "What does the CPC exam test?",
+      heading: "What is on the CPC exam?",
       paragraphs: [
-        "AAPC says the CPC exam tests the proper application of **CPT** procedure codes, **HCPCS Level II** codes and **ICD-10-CM** diagnosis codes. It covers outpatient and physician services, including evaluation and management (E/M), linking diagnoses to procedures, compliance and payer rules, modifiers, and fraud and abuse.",
-        "The exam has **100 questions** and lasts **4 hours**. That is a little over two minutes a question, so you cannot afford to read every code section from the top.",
-        "Most questions give a short scenario and ask you to pick the right code, the right modifier or the right diagnosis link. Practise finding the answer in your book, not just recalling it.",
+        "You get **100 multiple-choice questions** and **4 hours**, in one sitting. That is about 2.4 minutes a question. To pass, you need **70%**, which means at least 70 correct answers.",
+        "AAPC publishes how many questions come from each area:",
+      ],
+      bullets: [
+        "**Surgery, 36 questions:** six from each CPT series, from 10000 (skin) to 60000 (nervous system).",
+        "**Other CPT sections, 28 questions:** six each on E/M, radiology, pathology and laboratory, and medicine, plus four on anesthesia.",
+        "**Codes and rules, 18 questions:** coding guidelines 7, ICD-10-CM 5, HCPCS Level II 3, compliance 3.",
+        "**Medical terminology and anatomy, 8 questions:** four each.",
+        "**Cases, 10 questions:** you read a medical record and choose the right codes.",
       ],
     },
     {
       heading: "Which books can you bring?",
       paragraphs: [
-        "AAPC lists the approved books. You need the **CPT** book in the AMA Professional edition only, and your choice of **ICD-10-CM** and **HCPCS Level II** books.",
-        "In print, you may bring one copy of each, either the current year, the previous year, or a mix. eBooks must be the current year and are provided in the testing platform. Study guides and other references are prohibited. So are phones, calculators and smartwatches.",
+        "Three: the **CPT Professional Edition** from the AMA, and any publisher's **ICD-10-CM** and **HCPCS Level II** books. No other CPT book is accepted.",
+        "Print books can be from the current or the previous year, one copy of each. AAPC recommends the current year, because the codes change annually. If you choose eBooks, you use the current-year versions inside the exam software, with a search function.",
+        "You can add tabs and short handwritten notes about everyday coding. You cannot paste in reference pages or write in practice questions. Study guides, scratch paper, phones and smartwatches are not allowed. You cannot bring a calculator either, but there is one on the screen.",
       ],
     },
     {
-      heading: "What is not allowed in the room?",
+      heading: "How much does it cost, and how do you book?",
       paragraphs: [
-        "Because the exam is open book, the rules about what you may bring are strict. Only the approved books are allowed. Study guides and other references are prohibited, and so are phones, calculators and smartwatches.",
-        "Check your books against the AAPC list well before exam day. Mixing a current-year and a previous-year print book is allowed, but you should know which edition you are using.",
+        "One attempt costs **$425** and two attempts cost **$499**. If you are not sure you will pass first time, the second attempt adds $74.",
+        "You buy a voucher from AAPC, choose print books or eBooks, and then pick a date. You can sit the exam at a testing center or at home with a live proctor. At home you need an external webcam, because a built-in one is not accepted. AAPC says to register three weeks before your exam date.",
+        "Results usually arrive in 7 to 10 business days. If you do not pass, AAPC shows you the areas where you scored 65% or less.",
       ],
     },
     {
-      heading: "How to book and sit the exam",
+      heading: "What does CPC-A mean?",
       paragraphs: [
-        "You can test online at home with a live remote proctor, or at a testing centre. All AAPC exams have been electronic since 2024.",
-        "AAPC lists the exam voucher as **starting at $425**. Register at least **three weeks** before your exam date.",
-        "To keep the credential, you need an AAPC annual membership and **36 CEUs** every two years.",
+        "If you pass without two years of coding experience, your credential has an A for apprentice: **CPC-A**. You can remove the A with two years of coding work, or with one year of work plus AAPC's Practicode program or an 80-hour coding course. You can also do it without a job, by completing both Practicode and the course.",
+        "To keep the credential, you pay for AAPC membership every year and earn **36 CEUs** every two years.",
       ],
     },
     {
-      heading: "What this check covers",
-      paragraphs: ["This check samples the main areas in four topics:"],
+      heading: "What this practice test does and does not cover",
+      paragraphs: [
+        "Our questions check whether you know the rules. They do not ask you to look up codes, so you do not need your books. The four topics have equal weight, which is not how AAPC weights the real exam:",
+      ],
       bullets: [
-        `**${topicLabel(config, "coding-guidelines")}:** applying guidelines to choose the right code and modifier.`,
-        `**${topicLabel(config, "evaluation-management")}:** E/M levels and the documentation behind them.`,
-        `**${topicLabel(config, "surgery-anesthesia")}:** procedure and anesthesia coding from the scenario.`,
-        `**${topicLabel(config, "compliance-billing")}:** payer rules, billing, and fraud and abuse.`,
+        `**${topicLabel(config, "coding-guidelines")}:** choosing and ordering diagnosis codes, and reading the notes in the books.`,
+        `**${topicLabel(config, "evaluation-management")}:** visit types, levels and the notes that support them.`,
+        `**${topicLabel(config, "surgery-anesthesia")}:** global periods, modifiers and anesthesia time.`,
+        `**${topicLabel(config, "compliance-billing")}:** payer rules, supplies, billing and fraud.`,
       ],
     },
     {
       heading: "A 4-week plan",
       paragraphs: [
-        `**Week 1:** Free ${FREE_DIAGNOSTIC_QUESTIONS}-question start, then the coding guidelines. Tab your books the way you plan to use them.`,
-        "**Week 2:** E/M coding. Practise reading a note and finding the supporting detail fast.",
-        "**Week 3:** Surgery and anesthesia, then compliance and billing.",
-        `**Week 4:** Sit the full ${config.questionCount}-question / ${config.durationMinutes}-minute check on fresh draws, then review misses against your books. ${mockAccessLine(config)}. Also considering inpatient coding? See the [CCS-style check](/mock-exams/aapc-ccs-readiness-check).`,
+        `**Week 1:** Take the ${FREE_DIAGNOSTIC_QUESTIONS} free questions. Study the coding guidelines and tab your books.`,
+        "**Week 2:** Work through surgery, one CPT series at a time. It is the largest part of the exam.",
+        "**Week 3:** Cover E/M, anesthesia, radiology, laboratory and medicine. Practise looking up codes against the clock.",
+        `**Week 4:** Code full medical records from your books, and check the rules with a timed test. ${mockAccessLine(config)}. If you want to work in a hospital, look at the [inpatient coding test](/mock-exams/aapc-ccs-readiness-check) too.`,
       ],
     },
   ],
   faqs: [
     {
-      question: "How many questions are on the CPC exam?",
-      answer: "100 questions, in a 4-hour exam.",
+      question: "What score do you need to pass the CPC exam?",
+      answer: "70%. The exam has 100 questions, so you need at least 70 correct answers.",
     },
     {
-      question: "Which books are allowed on the CPC exam?",
-      answer: "CPT (AMA Professional edition only), plus your choice of ICD-10-CM and HCPCS Level II. Print books: one copy each, current year, previous year or a mix. eBooks: current year only. Study guides and other references are prohibited.",
+      question: "How many questions are on the CPC exam?",
+      answer: "100 multiple-choice questions in 4 hours. The last 10 are cases based on medical records.",
+    },
+    {
+      question: "Is the CPC exam open book?",
+      answer: "Yes. You can use the AMA's CPT Professional Edition and any publisher's ICD-10-CM and HCPCS Level II books, in print or as eBooks.",
     },
     {
       question: "Can I take the CPC exam at home?",
-      answer: "Yes. AAPC offers online testing at home with a live remote proctor, or testing at a testing centre. Phones, calculators and smartwatches are prohibited.",
+      answer: "Yes, with a live remote proctor. You need a quiet private room and an external webcam. You can also go to a testing center.",
     },
     {
       question: "How much does the CPC exam cost?",
-      answer: "AAPC lists the exam voucher as starting at $425. Register at least three weeks before the exam date.",
-    },
-    {
-      question: "How do I keep the CPC credential?",
-      answer: "Keep an AAPC annual membership and earn 36 CEUs every two years.",
+      answer: "AAPC charges $425 for one attempt or $499 for two.",
     },
     {
       question: "How long is the UniPrep2Go CPC practice test?",
-      answer: `The free start is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full check is ${config.questionCount} questions in ${config.durationMinutes} minutes, which is shorter than the real exam. Unlimited retakes are on the $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, this exam).`,
+      answer: `The free part is ${FREE_DIAGNOSTIC_QUESTIONS} questions. The full test is ${config.questionCount} questions in ${config.durationMinutes} minutes, shorter than the real exam. The $${EXAM_PASS_PRICE_USD} Exam Pass opens it with unlimited retakes.`,
     },
   ],
   sources: [
     { label: "AAPC — CPC certification", url: "https://www.aapc.com/certifications/cpc", checked: CHECKED },
+    { label: "AAPC — Taking the CPC exam", url: "https://www.aapc.com/certifications/cpc/taking-the-cpc-exam", checked: CHECKED },
+    { label: "AAPC — CPC exam FAQs", url: "https://www.aapc.com/resources/cpc-exam-faqs", checked: CHECKED },
+    { label: "AAPC — How to remove the A from CPC-A", url: "https://www.aapc.com/certifications/cpc-a/how-to-remove-your-a", checked: CHECKED },
     { label: "AAPC — Certification exams", url: "https://www.aapc.com/certifications/exams", checked: CHECKED },
     { label: "AAPC — What to expect on exam day", url: "https://www.aapc.com/certifications/exams/what-to-expect-on-exam-day", checked: CHECKED },
     { label: "AAPC — Approved code books for AAPC exams", url: "https://www.aapc.com/certifications/exams/approved-code-books-for-aapc-exams", checked: CHECKED },

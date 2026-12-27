@@ -14,6 +14,6 @@ describe("freeDiagnosticFaqCopy", () => {
     expect(en.toLowerCase()).not.toContain("topic weight");
     expect(es.toLowerCase()).toContain("primeras");
     expect(es.toLowerCase()).not.toContain("topic weight");
-    expect(freeDiagnosticFirstQuestionsFaqSnippet(config).toLowerCase()).toContain("first 25");
+    expect(freeDiagnosticFirstQuestionsFaqSnippet(config).toLowerCase()).toContain("25 questions from all topics");
   });
 });

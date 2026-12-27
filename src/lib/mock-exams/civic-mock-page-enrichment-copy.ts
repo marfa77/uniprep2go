@@ -82,7 +82,7 @@ const EN: CivicPageEnrichmentCopy = {
   timeShortFree: (freeMin, fullMin) => `${freeMin} min free · ${fullMin} min full`,
   statusLivePrefix: "Live · ",
   freeAccessClause: (freeCount) =>
-    `first ${freeCount} questions free in bank order, unlimited retakes`,
+    `${freeCount} questions free across all topics, unlimited retakes`,
   certifierEyebrow: "Who certifies this exam",
   certifierIndependence: (certifier) =>
     `UniPrep2Go is independent prep — not affiliated with or endorsed by ${certifier}.`,
@@ -108,7 +108,7 @@ const EN: CivicPageEnrichmentCopy = {
   featuredFaqHeading: (shortTitle) => `${shortTitle} — quick answers`,
   jsonLdFreeOfferName: (freeCount) => `Free ${freeCount}-question diagnostic`,
   jsonLdFreeOfferDescription: (freeCount, freeMin) =>
-    `First ${freeCount} questions free in fixed bank order / ${freeMin}-minute diagnostic (unlimited retakes). Topic scores and a short answer preview included.`,
+    `First ${freeCount} questions free across all topics / ${freeMin}-minute diagnostic (unlimited retakes). Topic scores and a short answer preview included.`,
 };
 
 const FR: CivicPageEnrichmentCopy = {

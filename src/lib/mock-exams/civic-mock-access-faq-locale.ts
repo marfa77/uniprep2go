@@ -10,7 +10,7 @@ const FREE_PRACTICE_QUESTION =
   /^(is there|are there|where is|where can i (take|find)|which .+ have|do you have)\b[^?]*\bfree\b([^?]*)\b(practice tests?|mocks?|readiness checks?|diagnostics?)\b/i;
 
 const ALREADY_DISCLOSED =
-  /first \d+ questions free in fixed bank order|first \d+ questions|\d+ questions free in fixed bank order|unlimited retakes on that sample|first (UniPrep2Go )?(timed )?(mock|attempt)\b[^.;]{0,80}\bfree|first mock free|free \d+-question diagnostic|preguntas gratuitas|kostenlos|gratis vragen|domande gratuite|grátis|zdarma|gratis spør|ilmaista|obegränsade/i;
+  /first \d+ questions free across all topics|first \d+ questions|\d+ questions free across all topics|unlimited retakes on that sample|first (UniPrep2Go )?(timed )?(mock|attempt)\b[^.;]{0,80}\bfree|first mock free|free \d+-question diagnostic|preguntas gratuitas|kostenlos|gratis vragen|domande gratuite|grátis|zdarma|gratis spør|ilmaista|obegränsade/i;
 
 function examFromQuestion(match: RegExpMatchArray): string | undefined {
   const name = match[3]
@@ -28,8 +28,8 @@ type AccessTailCopy = {
 const EN: AccessTailCopy = {
   tail: (exam) =>
     exam
-      ? `Every UniPrep2Go practice test, including this ${exam} one, includes the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free in fixed bank order (Exam or Learn mode, no signup) with unlimited retakes on that sample; full-length simulations, readiness score, and complete error explanations use one $${EXAM_PASS_PRICE_USD} Exam Pass (${EXAM_PASS_OFFER}).`
-      : `Every UniPrep2Go practice test ${`includes the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free in fixed bank order (Exam or Learn mode, no signup) with unlimited retakes on that sample; full-length simulations, readiness score, and complete error explanations use one $${EXAM_PASS_PRICE_USD} Exam Pass (${EXAM_PASS_OFFER}).`}`,
+      ? `Every UniPrep2Go practice test, including this ${exam} one, includes the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free across all topics (Exam or Learn mode, no signup) with unlimited retakes on that sample; full-length simulations, readiness score, and complete error explanations use one $${EXAM_PASS_PRICE_USD} Exam Pass (${EXAM_PASS_OFFER}).`
+      : `Every UniPrep2Go practice test ${`includes the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free across all topics (Exam or Learn mode, no signup) with unlimited retakes on that sample; full-length simulations, readiness score, and complete error explanations use one $${EXAM_PASS_PRICE_USD} Exam Pass (${EXAM_PASS_OFFER}).`}`,
   ruleOneAttempt: () =>
     `One. Each live UniPrep2Go exam SKU has one $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, secure card payment on uniprep2go.study).`,
 };

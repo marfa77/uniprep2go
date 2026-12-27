@@ -102,7 +102,7 @@ export function examPassFreePracticeYesWithDiagnostic(
     return `Yes — try a fixed set of ${freeCount} questions across all topics in ${freeMinutes} minutes, with unlimited free retakes, topic scores and a short answer preview. No signup required. ${examPassFullMockRunsLine(config)}`;
   }
   return (
-    `Yes — the first ${freeCount} questions are free on every mock, in fixed bank order: a ${freeMinutes}-minute timed sample with unlimited retakes, topic scores, and a short answer preview. ` +
+    `Yes — the first ${freeCount} questions are free on every mock, taken from all topics: a ${freeMinutes}-minute timed sample with unlimited retakes, topic scores, and a short answer preview. ` +
     `No signup, Exam or Learn mode. ${EXAM_PASS_PRODUCT_NAME} adds the full ${config.questionCount}-question mock, readiness score, and complete error explanations. ${examPassFullMockRunsLine(config)}`
   );
 }
@@ -112,7 +112,7 @@ export function examPassFreePracticeYesFullMock(
 ): string {
   const price = listPriceLabel({ examSlug: config.slug });
   return (
-    `Yes — the first ${config.questionCount} questions are free on this mock in fixed bank order (${config.durationMinutes} minutes) with unlimited retakes, topic scoring, and a short answer preview. ` +
+    `Yes — the first ${config.questionCount} questions are free on this mock, taken from all topics (${config.durationMinutes} minutes) with unlimited retakes, topic scoring, and a short answer preview. ` +
     `Exam or Learn mode, no signup. The ${price} ${EXAM_PASS_PRODUCT_NAME} unlocks readiness score and full error explanations when you need them.`
   );
 }
