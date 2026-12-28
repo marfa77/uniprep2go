@@ -8,6 +8,8 @@ import {
 } from "@/lib/mock-exams/mock-session-server";
 import { createPostmockOfferAfterGrade } from "@/lib/postmock-offer/create-after-grade";
 import { issueCertificateAfterGrade } from "@/lib/certificates/issue-after-grade";
+import { EXAM_PASS_COOKIE, verifyExamPassSession } from "@/lib/exam-pass-token";
+import { recordGroupResult } from "@/lib/groups/group-store";
 import { getBuyerSession } from "@/lib/buyer/get-buyer-session";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 import {
@@ -86,6 +88,17 @@ export async function POST(
       certificate = await issueCertificateAfterGrade({ examSlug: slug, attemptSeed, report: result.report });
     } catch (error) {
       console.error("[mock/grade] certificate failed", error);
+    }
+    try {
+      const passes = verifyExamPassSession(jar.get(EXAM_PASS_COOKIE)?.value)?.entries;
+      await recordGroupResult(passes?.[slug], {
+        examSlug: slug,
+        score: result.report.scorePercent,
+        passed: result.report.scorePercent >= result.report.passThresholdPercent,
+        certificateId: certificate?.id ?? null,
+      });
+    } catch (error) {
+      console.error("[mock/grade] group result failed", error);
     }
   }
 

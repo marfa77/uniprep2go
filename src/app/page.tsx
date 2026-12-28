@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { FunnelTracker } from "@/components/funnel-tracker";
+import { ProductPreview } from "@/components/home/product-preview";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -238,7 +239,8 @@ export default async function HomePage() {
         <section className="border-b border-line bg-paper" id="how-it-works">
           <div className="mx-auto max-w-6xl px-6 py-12 sm:px-10">
             <h2 className="text-3xl text-ink">How we prepare you</h2>
-            <ol className={`mt-6 ${ledgerList}`}>
+            <ProductPreview />
+            <ol className={`mt-10 ${ledgerList}`}>
               {preparationSteps.map((step, index) => (
                 <li className="grid gap-3 py-6 sm:grid-cols-[4rem_1fr]" key={step.title}>
                   <span className="font-serif text-3xl text-navy">{index + 1}</span>
@@ -265,6 +267,9 @@ export default async function HomePage() {
             </p>
             <Link className="mt-6 inline-block font-semibold underline underline-offset-4" href="/certificates">
               Check a certificate number
+            </Link>
+            <Link className="mt-6 ml-0 block font-semibold underline underline-offset-4 sm:ml-8 sm:inline-block" href="/schools-and-employers">
+              Prepare your students or staff
             </Link>
           </div>
         </section>

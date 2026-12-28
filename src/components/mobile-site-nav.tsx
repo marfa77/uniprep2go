@@ -17,6 +17,7 @@ const navLinksEn = [
   { href: "/finance-anki-decks", label: "Finance" },
   { href: "/mock-exams/v/licensing", label: "Securities" },
   { href: "/mock-exams/v/real-estate", label: "State licenses" },
+  { href: "/schools-and-employers", label: "Schools and employers" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
