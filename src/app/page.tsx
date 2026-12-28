@@ -1,3 +1,4 @@
+import { PUBLIC_EXAM_PASS_PRICE_USD } from "@/lib/public-buy-surfaces";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { FunnelTracker } from "@/components/funnel-tracker";
@@ -187,6 +188,7 @@ export default async function HomePage() {
             </p>
             <p className="mt-4 max-w-3xl text-base leading-7 text-[#5f5749]">
               {sitePositioning.certificate}{" "}
+              The full test and the certificate come with the ${PUBLIC_EXAM_PASS_PRICE_USD} Exam Pass.{" "}
               <Link
                 className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
                 href="/certificates/sample/sie-full-mock"
