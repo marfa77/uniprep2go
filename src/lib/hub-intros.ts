@@ -775,7 +775,7 @@ Outline note 45 on /mock-exams/v/building: bookmark USGBC updates so renamed dom
   "/mock-exams": {
     intro: `## Find your exam
 
-Search by the name of the exam or its body, or open a field: [finance](/mock-exams/v/finance), [securities and insurance](/mock-exams/v/licensing), [real estate](/mock-exams/v/real-estate), [allied health](/mock-exams/v/allied-health), [nursing](/mock-exams/v/nursing), [building](/mock-exams/v/building), [trades](/mock-exams/v/trades) and [citizenship](/mock-exams/v/citizenship).
+Search by the name of the exam or its body, or open a field: [finance](/mock-exams/v/finance), [securities and insurance](/mock-exams/v/licensing), [real estate](/mock-exams/v/real-estate), [healthcare](/mock-exams/v/allied-health), [building](/mock-exams/v/building) and [citizenship](/mock-exams/v/citizenship).
 
 ## How to use a practice test
 
