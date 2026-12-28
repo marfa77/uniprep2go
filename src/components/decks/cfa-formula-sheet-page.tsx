@@ -24,9 +24,10 @@ export function MathNote({ text }: { text: string }) {
     .replace(/(?<=[\dA-Za-z)]) x (?=[\dA-Za-z(])/g, " × ");
   const parts: ReactNode[] = [];
   let last = 0;
-  for (const match of plain.matchAll(/([_^])(?:\{([^}]+)\}|\(([^)]+)\)|([A-Za-z0-9]+|[+\-*]))/g)) {
+  for (const match of plain.matchAll(/([_^])(?:\{([^}]+)\}|\(([^)]+)\)|([A-Za-z0-9]+(?:_[A-Za-z0-9]+)?|[+\-*$]))/g)) {
     parts.push(plain.slice(last, match.index));
-    const value = match[2] ?? match[3] ?? match[4];
+    // An index can carry its own: e^r_s.
+    const value = <MathNote text={match[2] ?? match[3] ?? match[4]} />;
     parts.push(match[1] === "_" ? <sub key={match.index}>{value}</sub> : <sup key={match.index}>{value}</sup>);
     last = match.index + match[0].length;
   }

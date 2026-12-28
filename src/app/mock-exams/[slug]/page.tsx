@@ -28,7 +28,6 @@ import {
   MockExamWhatIsSection,
   MockExamWhoForSection,
 } from "@/components/mock-exams/mock-seo-sections";
-import { MockSampleQuestionsSection } from "@/components/mock-exams/mock-sample-questions";
 import { MockMissCohortPanel } from "@/components/mock-exams/mock-miss-cohort";
 import { ReportLayoutPreview } from "@/components/mock-exams/report-layout-preview";
 import { MockStartCountNote } from "@/components/mock-exams/mock-start-count";
@@ -92,7 +91,7 @@ import {
   getCivicExamFactsChrome,
   localizeCivicExamFactsProfile,
 } from "@/lib/mock-exams/civic-exam-facts-locale";
-import { pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-questions";
+import { MockSampleQuestionsSection, SAMPLE_COUNT, pickMockSampleQuestions } from "@/components/mock-exams/mock-sample-questions";
 import { getPinnedSampleQuestionIds } from "@/lib/mock-exams/sample-pins";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 import { loadLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
@@ -321,7 +320,7 @@ export default async function MockExamPage({
     runnable && questions.length > 0
       ? pickMockSampleQuestions(
           questions,
-          5,
+          SAMPLE_COUNT,
           config.slug,
           isFrExamenCiviqueMockSlug(config.slug)
             ? FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS
@@ -769,12 +768,7 @@ export default async function MockExamPage({
                   ? civicEnrichment.sampleSectionLead(
                       civicExplainer?.practiceTestLabel ?? config.shortTitle,
                     )
-                  : config.slug === "sie-quick-diagnostic"
-                    ? "These sample items mirror FINRA SIE domains. Correct answers and explanations unlock inside the 25-question diagnostic session."
-                    : config.slug === "cfa-level-1-readiness-check" ||
-                        config.slug === "cfa-level-2-readiness-check"
-                      ? "Three worked items from this bank. The rest of the answer key unlocks inside the timed session."
-                      : "Try a few before you start. You will see the answers in the practice test."
+                  : "Choose your answer, then open the explanation."
             }
             pinnedQuestionIds={
               isFrExamenCiviqueMockSlug(config.slug)
@@ -782,12 +776,7 @@ export default async function MockExamPage({
                 : getPinnedSampleQuestionIds(config.slug)
             }
             questions={sampleQuestions}
-            workedCount={
-              config.slug === "cfa-level-1-readiness-check" ||
-              config.slug === "cfa-level-2-readiness-check"
-                ? 3
-                : 0
-            }
+            workedCount={civicPageLocale ? 0 : SAMPLE_COUNT}
           />
           </div>
         ) : null}
