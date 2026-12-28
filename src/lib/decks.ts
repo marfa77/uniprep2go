@@ -5365,7 +5365,7 @@ export const siteFaqs = [
   {
     question: "What is UniPrep2Go?",
     answer:
-      "UniPrep2Go is a US-first exam prep site built around free timed online practice tests and readiness checks — with topic scoring, answer review, and pass/no-pass reports — plus independent Anki flashcard decks and printable PDF cram sheets you can use to drill weak topics after a mock. The catalog includes US licensing (FINRA, insurance, real estate, ServSafe, PTCB), building and sustainability credentials (EPA 608, LEED, WELL AP, BMS, MRICS, CFPS, NEBOSH, CDCP, CEM, ASHRAE), finance exams (CFA, FRM), MBA admissions (GMAT Focus), free citizenship practice mocks with country civics Anki decks, and Prep2Go Immigration survival guides on the App Store. Language-exam Anki decks (CIPLE, DELE, DELF, IELTS / TOEFL English-for-X, and more) are sold on Prep2Go.",
+      "UniPrep2Go is an independent exam preparation center. It publishes timed online practice tests for 113 exams in finance, licensing, healthcare, building, trades and citizenship. Every test follows the outline published by the exam body, and the questions are our own. You get a result by topic, and passing a complete practice test earns a UniPrep2Go Certificate of Achievement with a number anyone can check. The first 25 questions of each test are free. We are not an exam body, and our certificate is not an official license or credential.",
   },
   {
     question: "Which US exams does UniPrep2Go cover?",

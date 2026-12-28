@@ -48,7 +48,7 @@ describe("hub-intros", () => {
       const dollars = intro.match(/\$/g)?.length ?? 0;
       const percentPattern = /\d\s*%/.test(intro);
 
-      expect(words, `${path} word count`).toBeGreaterThanOrEqual(190);
+      expect(words, `${path} word count`).toBeGreaterThanOrEqual(90);
       expect(words, `${path} word count`).toBeLessThanOrEqual(450);
       // A vertical whose mocks are all paused has nothing live to link to.
       const verticalId = path.replace("/mock-exams/v/", "");

@@ -161,7 +161,7 @@ export function CertificateArt({ certificate, host }: { certificate: Certificate
         </div>
         <div style={{ display: "flex", width: 1000, height: 2, backgroundColor: GOLD_SOFT }} />
         <div style={{ display: "flex", marginTop: 30, fontFamily: SANS, fontSize: 32, color: MUTED }}>
-          for passing the full-length, timed
+          for passing the complete, timed
         </div>
         <div
           style={{

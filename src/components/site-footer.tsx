@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { CookieSettingsFooterLink } from "@/components/cookie-settings-panel";
 import { FooterCredit } from "@/components/footer-credit";
-import { PUBLIC_DECK_PRICE_USD } from "@/lib/public-buy-surfaces";
 import { legalLinks, siteConfig } from "@/lib/site";
 import { siteCheckoutProvidersFooterLine } from "@/lib/payments-client-checkout";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
@@ -55,7 +54,7 @@ export function SiteFooter({
               Practice tests
             </Link>
             <Link className="hover:text-ink" href="/decks/cfa-level-1-anki-deck">
-              CFA Level 1 deck · ${PUBLIC_DECK_PRICE_USD}
+              CFA Level 1 deck
             </Link>
             <Link className="hover:text-ink" href="/decks">
               Decks
@@ -124,21 +123,14 @@ export function SiteFooter({
               </p>
             ) : (
               <p>
-                Need something not in the catalog?{" "}
+                Employers and schools can{" "}
                 <Link
                   className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
-                  href="/contact#custom-decks"
+                  href="/certificates"
                 >
-                  We build custom Anki decks on request
-                </Link>
-                . Authors with a strong exam deck can also{" "}
-                <Link
-                  className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
-                  href="/sell-anki-deck"
-                >
-                  partner with us
+                  check a UniPrep2Go certificate
                 </Link>{" "}
-                and keep 70% of net sales.
+                by its number.
               </p>
             )}
           </div>
