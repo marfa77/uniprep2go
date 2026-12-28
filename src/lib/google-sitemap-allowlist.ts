@@ -33,6 +33,8 @@ export const GOOGLE_SITEMAP_SUPPORT_PATHS = [
   { path: "/about", priority: 0.82 },
   { path: "/certificates", priority: 0.8 },
   { path: "/schools-and-employers", priority: 0.7 },
+  { path: "/cfa-level-1-formula-sheet", priority: 0.9 },
+  { path: "/cfa-level-2-formula-sheet", priority: 0.9 },
   { path: "/how-to-import-cfa-anki-deck", priority: 0.7 },
   { path: "/cfa-level-1-anki-deck-vs-curriculum", priority: 0.7 },
 ] as const;
@@ -70,7 +72,7 @@ export const LAYER_B_MOCK_SLUGS = [
 export const LAYER_B_BLOG_SLUGS = ["life-in-the-uk-test-why-one-in-three-fail"] as const;
 
 /** Stable hub lastmod — do not stamp every deploy. Bump only when hub copy ships. */
-export const GOOGLE_SITEMAP_HUB_LASTMOD = "2026-12-19";
+export const GOOGLE_SITEMAP_HUB_LASTMOD = "2026-12-28";
 
 /** Support / intent lastmod when page has no content date field. */
 export const GOOGLE_SITEMAP_SUPPORT_LASTMOD = "2026-08-27";

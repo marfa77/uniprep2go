@@ -252,6 +252,21 @@ export default async function FinanceAnkiDecksPage() {
           </div>
         </section>
 
+        <section className="mt-12 max-w-3xl">
+          <h2 className="text-2xl font-semibold tracking-tight">Free CFA formula sheets</h2>
+          <p className="mt-3 text-base leading-8 text-[#4f493e]">
+            Key formulas by topic for{" "}
+            <Link className="font-medium text-navy underline underline-offset-4" href="/cfa-level-1-formula-sheet">
+              CFA Level 1
+            </Link>{" "}
+            and{" "}
+            <Link className="font-medium text-navy underline underline-offset-4" href="/cfa-level-2-formula-sheet">
+              CFA Level 2
+            </Link>
+            .
+          </p>
+        </section>
+
         <section className="mt-12 max-w-3xl" id="faq">
           <h2 className="text-2xl font-semibold tracking-tight">Finance deck FAQ</h2>
           <dl className="mt-6 space-y-5">

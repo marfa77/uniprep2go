@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { FunnelTracker } from "@/components/funnel-tracker";
 import { OfficialSourceTrustStrip } from "@/components/official-source-trust";
+import { CfaFormulaSheetLink } from "@/components/decks/cfa-formula-sheet-link";
 import { DeckExamFactsSection } from "@/components/decks/deck-exam-facts-section";
 import { DeckExamVersionBlock } from "@/components/decks/deck-exam-version-block";
 import { MockExamClientLoader } from "@/components/mock-exams/mock-exam-client-loader";
@@ -936,6 +937,7 @@ export default async function MockExamPage({
           </div>
         </CollapsibleDetails>
 
+        <CfaFormulaSheetLink slug={config.slug} />
         <MockRelatedExamsSection config={clientConfig} enrichment={civicEnrichment ?? undefined} />
         {civicEnrichment ? null : (
           <RelatedExamGuidesSection

@@ -33,6 +33,7 @@ import { DeckPurchaseCountNote } from "@/components/decks/deck-purchase-count";
 import { ReportLayoutPreview } from "@/components/mock-exams/report-layout-preview";
 import { CertificateLandingSection } from "@/components/certificates/certificate-landing-section";
 import { DeckWaitlistCta } from "@/components/decks/deck-waitlist-cta";
+import { CfaFormulaSheetLink } from "@/components/decks/cfa-formula-sheet-link";
 import { CfaLevel2FormulaPreviewSection } from "@/components/decks/cfa-level-2-formula-preview-section";
 import { RelatedExamGuidesSection } from "@/components/blog/related-exam-guides";
 import { CollapsibleDetails } from "@/components/ui/collapsible-details";
@@ -660,6 +661,8 @@ export default async function DeckPage({
           </section>
         ) : null}
 
+        <CfaFormulaSheetLink slug={deck.slug} />
+
         {deck.topicCoverage.length > 0 ? (
           <section className="mt-12" id="repair">
             <div id="topic-matrix">
@@ -673,8 +676,8 @@ export default async function DeckPage({
               {repairTopicIds.length > 0 ? (
                 <p className="mt-3 text-sm leading-7 text-[#4f493e]">
                   {isFlandersMoDeckSlug(deck.slug)
-                    ? "Highlighted rows match weak topics from your readiness-check repair plan — prioritize those themes in browser study or the included .apkg."
-                    : "Highlighted rows match weak topics from your readiness-check repair plan — prioritize those tags in Anki after import."}
+                    ? "Highlighted rows match weak topics from your practice test report. Start with those themes in browser study or the included .apkg."
+                    : "Highlighted rows match weak topics from your practice test report. Start with those tags in Anki after import."}
                 </p>
               ) : null}
               <div className="mt-4 overflow-x-auto rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70">

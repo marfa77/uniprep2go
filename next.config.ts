@@ -15,12 +15,12 @@ const LEGACY_PASS_PACK_REDIRECTS = [
   },
   {
     source: "/decks/cfa-level-1-formula-reference-2026",
-    destination: "/decks/cfa-level-1-anki-deck",
+    destination: "/cfa-level-1-formula-sheet",
     permanent: true,
   },
   {
     source: "/decks/cfa-level-2-formula-reference-2026",
-    destination: "/decks/cfa-level-2-anki-deck",
+    destination: "/cfa-level-2-formula-sheet",
     permanent: true,
   },
   {
@@ -30,7 +30,7 @@ const LEGACY_PASS_PACK_REDIRECTS = [
   },
   {
     source: "/decks/ptcb-study-guide-2026",
-    destination: "/decks/ptcb-pharmacy-technician-anki-deck",
+    destination: "/mock-exams/ptcb-pharmacy-technician-mock",
     permanent: true,
   },
 ] as const;
