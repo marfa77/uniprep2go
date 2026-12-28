@@ -87,7 +87,7 @@ function buildSheet(
 
 export const cfaFormulaSheets: Record<1 | 2, FormulaSheet> = {
   1: buildSheet(1, level1 as Reference, LEVEL_1_TOPICS, (count) =>
-    `These ${count} formulas cover the calculations you will meet most often at Level 1, from time value of money to duration and CAPM. Each one says when to use it and which mistake costs the point.`),
+    `These ${count} formulas cover the core Level 1 calculations, from time value of money to duration and CAPM. Each one says when to use it and which mistake costs the point.`),
   2: buildSheet(2, level2 as Reference, LEVEL_2_TOPICS, (count) =>
     `These ${count} formulas are the ones to know before you open a Level 2 item set, from FCFF and residual income to OAS and swaps. Each one says when to use it and which mistake costs the point.`),
 };
