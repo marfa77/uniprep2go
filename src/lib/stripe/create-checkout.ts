@@ -3,6 +3,7 @@ import { getStripe } from "./client";
 import {
   STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE,
   stripePriceIdForKind,
+  stripePublishableKey,
   stripeUnitAmountCents,
   type StripeCheckoutKind,
 } from "./config";
@@ -122,8 +123,10 @@ export function buildStripeCheckoutSessionParams(input: {
   checkoutOrigin: string;
   attribution?: AttributionFields & { visitorId?: string };
   postmockOfferToken?: string;
+  embedded?: boolean;
 }): Stripe.Checkout.SessionCreateParams {
   const origin = input.checkoutOrigin.replace(/\/$/, "");
+  const completeUrl = `${origin}/checkout/complete?session_id={CHECKOUT_SESSION_ID}`;
   const cancelPath = normalizeCheckoutReturnPath(input.returnPath);
   const metadata: Record<string, string> = {
     kind: input.kind,
@@ -170,8 +173,10 @@ export function buildStripeCheckoutSessionParams(input: {
   return {
     mode: "payment",
     line_items: lineItems,
-    success_url: `${origin}/checkout/complete?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}${cancelPath}`,
+    // "embedded" is the name of this mode in our pinned API version.
+    ...(input.embedded
+      ? { ui_mode: "embedded" as const, return_url: completeUrl }
+      : { success_url: completeUrl, cancel_url: `${origin}${cancelPath}` }),
     allow_promotion_codes: input.kind !== "exam_pass" || !postmockInlinePrice,
     customer_email: input.customerEmail,
     metadata,
@@ -202,6 +207,8 @@ export async function createStripeCheckoutSession(input: {
   checkoutOrigin: string;
   attribution?: AttributionFields & { visitorId?: string };
   postmockOfferToken?: string;
+  /** Pay in a window over our page. Needs a publishable key. */
+  embedded?: boolean;
 }): Promise<Stripe.Checkout.Session> {
   const returnPath = normalizeCheckoutReturnPath(input.returnPath);
   const params = buildStripeCheckoutSessionParams({ ...input, returnPath });
@@ -222,6 +229,19 @@ export async function createStripeCheckoutSession(input: {
       console.warn("[stripe/checkout] idempotency conflict — retrying without idempotency key");
       return createSessionOnce(params);
     }
+    if (input.embedded) {
+      console.error("[stripe/checkout] embedded session failed, using the hosted page", error);
+      return createStripeCheckoutSession({ ...input, embedded: false });
+    }
     throw error;
   }
+}
+
+/** The part of a session the browser needs to open it. Null when Stripe returned neither way in. */
+export function checkoutStartPayload(session: Stripe.Checkout.Session) {
+  const publishableKey = stripePublishableKey();
+  if (session.client_secret && publishableKey) {
+    return { clientSecret: session.client_secret, publishableKey, sessionId: session.id };
+  }
+  return session.url ? { url: session.url, sessionId: session.id } : null;
 }

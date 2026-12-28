@@ -39,6 +39,14 @@ export function stripeSecretKey(): string | null {
   return key || null;
 }
 
+/** Turns on the checkout window over the page. Without it buyers go to Stripe's own page. */
+export function stripePublishableKey(): string | null {
+  const key = process.env.STRIPE_PUBLISHABLE_KEY?.trim();
+  const mode = key?.match(/^pk_(live|test)_/)?.[1];
+  // A test key next to a live secret (or the reverse) would open a broken window.
+  return key && mode && stripeSecretKey()?.includes(`_${mode}_`) ? key : null;
+}
+
 export function stripeWebhookSecret(): string | null {
   const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
   return secret || null;

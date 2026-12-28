@@ -8,7 +8,7 @@ import {
   stripeExamPassLineItemName,
 } from "./create-checkout";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
-import { STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE } from "./config";
+import { STRIPE_INLINE_PRICE_PRODUCT_TAX_CODE, stripePublishableKey } from "./config";
 
 vi.mock("./client", () => ({
   getStripe: () => ({
@@ -180,5 +180,30 @@ describe("normalizeCheckoutReturnPath", () => {
         gclid: "gclid-xyz",
       }),
     });
+  });
+});
+
+describe("checkout window over the page", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const input = { kind: "exam_pass" as const, examSlug: "cfa-level-1-readiness-check", returnPath: "/", checkoutOrigin: "https://uniprep2go.study" };
+
+  it("uses return_url instead of the success and cancel addresses", () => {
+    const params = buildStripeCheckoutSessionParams({ ...input, embedded: true });
+    expect(params.ui_mode).toBe("embedded");
+    expect(params.return_url).toBe("https://uniprep2go.study/checkout/complete?session_id={CHECKOUT_SESSION_ID}");
+    expect(params).not.toHaveProperty("success_url");
+    expect(params).not.toHaveProperty("cancel_url");
+    expect(buildStripeCheckoutSessionParams(input)).not.toHaveProperty("ui_mode");
+  });
+
+  it("accepts only a publishable key of the same mode as the secret key", () => {
+    vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_x");
+    expect(stripePublishableKey()).toBeNull();
+    vi.stubEnv("STRIPE_PUBLISHABLE_KEY", "pk_test_x");
+    expect(stripePublishableKey()).toBeNull();
+    vi.stubEnv("STRIPE_PUBLISHABLE_KEY", "sk_live_x");
+    expect(stripePublishableKey()).toBeNull();
+    vi.stubEnv("STRIPE_PUBLISHABLE_KEY", "pk_live_x");
+    expect(stripePublishableKey()).toBe("pk_live_x");
   });
 });

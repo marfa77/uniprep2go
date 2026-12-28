@@ -15,7 +15,8 @@ export async function POST(
   { params }: { params: Promise<{ token: string }> },
 ) {
   const { token } = await params;
-  const body = parsePostmockOfferBody(await request.json().catch(() => ({})));
+  const raw = (await request.json().catch(() => ({}))) as { embedded?: unknown };
+  const body = parsePostmockOfferBody(raw);
   const result = await startPostmockOfferCheckout({
     request,
     token,
@@ -24,11 +25,12 @@ export async function POST(
     accessMode: body.accessMode,
     email: body.email,
     attribution: body.attribution,
+    embedded: raw?.embedded === true,
   });
   if (!result.ok) {
     return stripeApiJson({ ok: false, message: result.message }, { status: result.status });
   }
-  const json = stripeApiJson({ ok: true, url: result.url, sessionId: result.sessionId });
+  const json = stripeApiJson(result);
   try {
     json.headers.append(
       "Set-Cookie",

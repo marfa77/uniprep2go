@@ -91,9 +91,8 @@ describe("MockQuestionReviewSection", () => {
     vi.spyOn(clarityMock, "trackClarityMockFunnelEvent").mockImplementation(() => undefined);
     const checkout = vi
       .spyOn(postmockClient, "postPostmockOfferCheckout")
-      .mockResolvedValue("https://pay.stripe.test/session");
-    const assign = vi.fn();
-    vi.stubGlobal("location", { assign, search: "", href: "https://uniprep2go.study/" });
+      .mockResolvedValue("closed");
+    vi.stubGlobal("location", { search: "", href: "https://uniprep2go.study/" });
 
     const container = document.createElement("div");
     document.body.appendChild(container);
@@ -130,6 +129,5 @@ describe("MockQuestionReviewSection", () => {
       unlock!.click();
     });
     expect(checkout).toHaveBeenCalledWith("tok", { attemptSeed: undefined });
-    expect(assign).toHaveBeenCalledWith("https://pay.stripe.test/session");
   });
 });

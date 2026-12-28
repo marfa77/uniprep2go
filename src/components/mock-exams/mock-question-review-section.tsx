@@ -14,6 +14,8 @@ import {
   pickPreviewUnlockedQuestionIds,
 } from "@/lib/mock-exams/question-review-gate";
 import type { ActivePostmockOffer } from "@/lib/postmock-offer/client";
+import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-href-client";
+import { postStripeCheckoutAndRedirect } from "@/lib/stripe/start-checkout-client";
 import { postPostmockOfferCheckout } from "@/lib/postmock-offer/client";
 import { isActivePostmockOffer } from "@/lib/postmock-offer/results-exam-pass-cta";
 import { trackClarityMockFunnelEvent } from "@/lib/clarity-mock";
@@ -175,8 +177,7 @@ export function MockQuestionReviewSection({
         source: `postmock_offer:${mockSlug}:results:review_unlock:checkout`,
       });
       try {
-        const url = await postPostmockOfferCheckout(activePostmockOffer.token, { attemptSeed });
-        window.location.assign(url);
+        await postPostmockOfferCheckout(activePostmockOffer.token, { attemptSeed });
       } catch (cause) {
         console.error("[mock-question-review] postmock checkout failed", cause);
       }
@@ -191,7 +192,14 @@ export function MockQuestionReviewSection({
         source: `mock_result:${mockSlug}:review_unlock:exam_pass`,
         destinationUrl: mockPassCheckoutUrl,
       });
-      window.location.assign(mockPassCheckoutUrl);
+      if (isInternalStripeCheckoutHref(mockPassCheckoutUrl)) {
+        // Opening this address directly only leads back to the exam page.
+        await postStripeCheckoutAndRedirect(mockPassCheckoutUrl).catch((cause) =>
+          console.error("[mock-question-review] checkout failed", cause),
+        );
+      } else {
+        window.location.assign(mockPassCheckoutUrl);
+      }
       return;
     }
 

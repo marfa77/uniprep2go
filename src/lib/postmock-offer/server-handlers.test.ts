@@ -15,7 +15,8 @@ vi.mock("@/lib/payments-provider", () => ({
   isStripePayments: () => true,
 }));
 
-vi.mock("@/lib/stripe/config", () => ({
+vi.mock("@/lib/stripe/config", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/stripe/config")>()),
   isStripeConfigured: () => true,
   stripePublicSiteUrl: () => "https://uniprep2go.study",
 }));
@@ -27,7 +28,8 @@ vi.mock("@/lib/postmock-offer/config", () => ({
 
 const createSession = vi.fn(async () => ({ id: "cs_test", url: "https://checkout.stripe.test/x" }));
 
-vi.mock("@/lib/stripe/create-checkout", () => ({
+vi.mock("@/lib/stripe/create-checkout", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/stripe/create-checkout")>()),
   createStripeCheckoutSession: (...args: unknown[]) => createSession(...args),
 }));
 
