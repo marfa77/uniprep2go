@@ -1,5 +1,5 @@
 import { attributionForStripeCheckoutBody } from "@/lib/attribution-client";
-import { waitForBeginCheckoutConversion } from "@/lib/gtag";
+import { openStripeCheckout, type CheckoutStart } from "@/lib/stripe/embedded-checkout-client";
 import type { PostmockOfferClientPayload } from "./create-after-grade";
 
 export type ActivePostmockOffer = PostmockOfferClientPayload & {
@@ -9,7 +9,7 @@ export type ActivePostmockOffer = PostmockOfferClientPayload & {
 export async function postPostmockOfferCheckout(
   token: string,
   input: { attemptSeed?: string; reclaim?: boolean },
-): Promise<string> {
+): Promise<"closed" | "redirected"> {
   const body: Record<string, unknown> = {
     ...attributionForStripeCheckoutBody(),
   };
@@ -20,18 +20,19 @@ export async function postPostmockOfferCheckout(
     body.visitorId = getOrCreateVisitorId();
     if (input.attemptSeed) body.attemptSeed = input.attemptSeed;
   }
-  const response = await fetch(`/api/postmock-offer/${encodeURIComponent(token)}/checkout`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    credentials: "same-origin",
+  return openStripeCheckout(async (embedded) => {
+    const response = await fetch(`/api/postmock-offer/${encodeURIComponent(token)}/checkout`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...body, embedded }),
+      credentials: "same-origin",
+    });
+    const data = (await response.json().catch(() => ({}))) as CheckoutStart & { message?: string };
+    if (!response.ok || !(data.url || data.clientSecret)) {
+      throw new Error(data.message ?? "Could not start checkout.");
+    }
+    return data;
   });
-  const data = (await response.json().catch(() => ({}))) as { ok?: boolean; url?: string; message?: string };
-  if (!response.ok || !data.url) {
-    throw new Error(data.message ?? "Could not start checkout.");
-  }
-  await waitForBeginCheckoutConversion();
-  return data.url;
 }
 
 export async function postPostmockOfferEmail(

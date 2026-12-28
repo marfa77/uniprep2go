@@ -20,7 +20,8 @@ vi.mock("@/lib/stripe/config", async (importOriginal) => {
   };
 });
 
-vi.mock("@/lib/stripe/create-checkout", () => ({
+vi.mock("@/lib/stripe/create-checkout", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/stripe/create-checkout")>()),
   createStripeCheckoutSession: (...args: unknown[]) => createStripeCheckoutSession(...args),
 }));
 
@@ -131,5 +132,29 @@ describe("POST /api/stripe/checkout", () => {
     expect(response.status).toBe(400);
     expect(data.ok).toBe(false);
     expect(createStripeCheckoutSession).not.toHaveBeenCalled();
+  });
+});
+describe("checkout window", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const ask = async () =>
+    (await POST(
+      new Request("https://uniprep2go.study/api/stripe/checkout", {
+        method: "POST",
+        body: JSON.stringify({ kind: "exam_pass", examSlug: "series-7-readiness-check", embedded: true }),
+      }),
+    ).then((response) => response.json())) as Record<string, unknown>;
+
+  it("stays on Stripe's page until a publishable key is set", async () => {
+    createStripeCheckoutSession.mockClear();
+    expect(await ask()).toMatchObject({ ok: true, url: expect.stringContaining("checkout.stripe.test") });
+    expect(createStripeCheckoutSession).toHaveBeenCalledWith(expect.objectContaining({ embedded: false }));
+  });
+
+  it("returns the client secret once the key is set", async () => {
+    vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_x");
+    vi.stubEnv("STRIPE_PUBLISHABLE_KEY", "pk_test_x");
+    createStripeCheckoutSession.mockResolvedValueOnce({ id: "cs_1", url: null, client_secret: "cs_1_secret" } as never);
+    expect(await ask()).toEqual({ ok: true, clientSecret: "cs_1_secret", publishableKey: "pk_test_x", sessionId: "cs_1" });
+    expect(createStripeCheckoutSession).toHaveBeenLastCalledWith(expect.objectContaining({ embedded: true }));
   });
 });

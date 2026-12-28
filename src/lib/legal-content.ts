@@ -279,7 +279,7 @@ export const cookieSections = sections([
       "Microsoft Clarity (analytics, always on): session recording from clarity.ms. Its cookies are set only when analytics cookies are allowed. Project ID: zoszna91ic.",
       "uniprep2go_consent_region (cookie, strictly necessary): remembers whether your visit is in a region where analytics cookies stay off by default (refreshed daily from network location).",
       "First-party analytics events (first-party metrics, always on): page views, section views, and checkout click events sent to /api/events without third-party cookies.",
-      "{checkoutProvider} checkout pages (third-party): may set their own cookies or storage when you leave our site to purchase a product.",
+      "{checkoutProvider} checkout (third-party): may set its own cookies or storage when you press a buy button. It opens over our page or on its own page.",
     ],
   },
   {

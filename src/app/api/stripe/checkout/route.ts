@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import { isStripePayments } from "@/lib/payments-provider";
 import { applyStripeApiRobotsHeaders, stripeApiJson } from "@/lib/stripe/api-robots";
 import { resolveRequestOrigin } from "@/lib/stripe/checkout-origin";
-import { isStripeConfigured } from "@/lib/stripe/config";
+import { isStripeConfigured, stripePublishableKey } from "@/lib/stripe/config";
 import { storefrontDeckSlug } from "@/lib/exam-pass-materials";
 import { pickAttributionPayload } from "@/lib/attribution-fields";
-import { createStripeCheckoutSession } from "@/lib/stripe/create-checkout";
+import { checkoutStartPayload, createStripeCheckoutSession } from "@/lib/stripe/create-checkout";
 import { parseCheckoutKind } from "@/lib/stripe/fulfillment";
 import {
   resolveExamSkuFromDeckSlug,
@@ -63,6 +63,7 @@ export async function POST(request: Request) {
     utmTerm?: unknown;
     utmContent?: unknown;
     gclid?: unknown;
+    embedded?: unknown;
   };
   let kind = parseCheckoutKind(body.kind);
   if (!kind) return badRequest("Missing or invalid checkout kind.");
@@ -121,12 +122,14 @@ export async function POST(request: Request) {
       customerEmail,
       checkoutOrigin,
       attribution: { ...attribution, visitorId },
+      embedded: body.embedded === true && stripePublishableKey() !== null,
     });
-    if (!session.url) {
+    const start = checkoutStartPayload(session);
+    if (!start) {
       return stripeApiJson({ ok: false, message: "Stripe did not return a checkout URL." }, { status: 502 });
     }
 
-    const json = stripeApiJson({ ok: true, url: session.url, sessionId: session.id });
+    const json = stripeApiJson({ ok: true, ...start });
     try {
       json.headers.append(
         "Set-Cookie",

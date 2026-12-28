@@ -1,8 +1,8 @@
 import { isValidBuyerEmail, normalizeBuyerEmail } from "@/lib/buyer/normalize-email";
 import { pickAttributionPayload, type AttributionFields } from "@/lib/attribution-fields";
 import { resolveRequestOrigin } from "@/lib/stripe/checkout-origin";
-import { createStripeCheckoutSession } from "@/lib/stripe/create-checkout";
-import { isStripeConfigured } from "@/lib/stripe/config";
+import { checkoutStartPayload, createStripeCheckoutSession } from "@/lib/stripe/create-checkout";
+import { isStripeConfigured, stripePublishableKey } from "@/lib/stripe/config";
 import { isStripePayments } from "@/lib/payments-provider";
 import {
   assertPostmockOfferAccess,
@@ -35,6 +35,7 @@ export async function startPostmockOfferCheckout(input: {
   accessMode?: PostmockOfferAccessMode;
   email?: string;
   attribution?: AttributionFields & { visitorId?: string };
+  embedded?: boolean;
 }) {
   if (!isStripePayments() || !isStripeConfigured() || !isPostmockOfferConfigured()) {
     return { ok: false as const, status: 503, message: "Checkout is not available." };
@@ -65,11 +66,13 @@ export async function startPostmockOfferCheckout(input: {
       checkoutOrigin,
       attribution: input.attribution,
       postmockOfferToken: record.token,
+      embedded: input.embedded === true && stripePublishableKey() !== null,
     });
-    if (!session.url) {
+    const start = checkoutStartPayload(session);
+    if (!start) {
       return { ok: false as const, status: 502, message: "Stripe did not return a checkout URL." };
     }
-    return { ok: true as const, url: session.url, sessionId: session.id };
+    return { ok: true as const, ...start };
   } catch (error) {
     console.error("[postmock-offer/checkout] failed", error);
     return { ok: false as const, status: 500, message: "Could not start checkout." };

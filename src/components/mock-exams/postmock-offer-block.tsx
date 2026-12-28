@@ -130,11 +130,11 @@ export function PostMockOfferBlock({
     setCheckoutBusy(true);
     setCheckoutError(null);
     try {
-      const url = await postPostmockOfferCheckout(offer.token, {
+      const result = await postPostmockOfferCheckout(offer.token, {
         attemptSeed,
         reclaim: placement === "reclaim",
       });
-      window.location.assign(url);
+      if (result === "closed") setCheckoutBusy(false);
     } catch (cause) {
       console.error("[postmock-offer] checkout failed", cause);
       setCheckoutBusy(false);

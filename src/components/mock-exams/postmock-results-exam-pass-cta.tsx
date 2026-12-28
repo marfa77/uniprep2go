@@ -54,8 +54,8 @@ export function PostmockResultsExamPassCheckoutButton({
         trackClarityMockFunnelEvent("offer_click");
         setBusy(true);
         void postPostmockOfferCheckout(offer.token, { attemptSeed })
-          .then((url) => {
-            window.location.assign(url);
+          .then((result) => {
+            if (result === "closed") setBusy(false);
           })
           .catch((cause) => {
             console.error("[postmock-offer] results exam pass checkout failed", cause);
