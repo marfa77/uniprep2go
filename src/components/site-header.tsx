@@ -77,7 +77,7 @@ export async function SiteHeader({
         >
           {siteConfig.name}
         </Link>
-        <div className="hidden items-center gap-4 sm:flex sm:gap-6">
+        <div className="hidden items-center gap-4 lg:flex lg:gap-6">
           {headerLinks.map((link) => (
             <Link className={btnLinkNav} href={link.href} key={link.href}>
               {link.label}

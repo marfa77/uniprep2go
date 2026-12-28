@@ -105,7 +105,7 @@ export function MobileSiteNav({
   }, [open]);
 
   return (
-    <div className={compact ? "relative" : "relative sm:hidden"}>
+    <div className={compact ? "relative" : "relative lg:hidden"}>
       <button
         ref={buttonRef}
         aria-controls={menuId}
