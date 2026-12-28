@@ -13,8 +13,8 @@ const headerLinksEn = [
   { href: "/mock-exams", label: "Practice tests" },
   { href: "/decks", label: "Decks" },
   { href: "/certificates", label: "Certificates" },
+  { href: "/schools-and-employers", label: "Schools and employers" },
   { href: "/blog", label: "Blog" },
-  { href: "/faq", label: "Questions" },
 ] as const;
 
 export type SiteHeaderCta = {

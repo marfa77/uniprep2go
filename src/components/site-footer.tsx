@@ -130,7 +130,14 @@ export function SiteFooter({
                 >
                   check a UniPrep2Go certificate
                 </Link>{" "}
-                by its number.
+                by its number.{" "}
+                <Link
+                  className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
+                  href="/schools-and-employers"
+                >
+                  Prepare a group with us
+                </Link>
+                .
               </p>
             )}
           </div>
