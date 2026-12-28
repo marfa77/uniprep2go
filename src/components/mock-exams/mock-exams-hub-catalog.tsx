@@ -173,7 +173,7 @@ export function MockExamsHubCatalog({
 
       {!hasQuery && filteredFeatured.length > 0 ? (
         <section className="mt-10">
-          <h2 className="text-sm uppercase tracking-[0.14em] text-muted">Catalog ledger · {filteredFeatured.length} exams</h2>
+          <h2 className="text-sm uppercase tracking-[0.14em] text-muted">Featured exams</h2>
           <div className={`mt-4 ${ledgerList}`}>
             {filteredFeatured.map((mock) => (
               <div className="grid gap-3 py-4 sm:grid-cols-[1fr_1.4fr_auto] sm:items-center" key={mock.slug}>
