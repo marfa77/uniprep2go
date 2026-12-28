@@ -469,7 +469,7 @@ export const wave4ExamExplainers: Record<string, NicheExamExplainer> = {
     administeredBy: "NHA",
     officialFormat: "100 scored multiple-choice items plus 20 unscored pretest items, 2 hours 10 minutes, scaled score 200–500, pass 390. Scored weights: dispensing process 43, role and general duties 15, laws 15, medication safety and quality assurance 14, drugs and drug therapy 13. UniPrep2Go draws 60 questions in 75 minutes on those weights. The 70% mark is ours, not the scaled 390.",
     whoFor: "Pharmacy technician trainees who prefer or are directed to the NHA ExCPT certification pathway rather than or in addition to other national technician exams. Always verify current candidate bulletins, fees, and testing vendor details before you register.",
-    howToPrepare: "Spend the most time on the dispensing process, which is 43 of the 100 scored items, then laws, role and general duties, safety, and drug therapy. Take the free 25-question start on this page, then the 60-question check, and join the planned Anki waitlist. Confirm the current test plan on nhanow.com before you register.",
+    howToPrepare: "Spend the most time on the dispensing process, which is 43 of the 100 scored items, then laws, role and general duties, safety, and drug therapy. Take the free 25-question start on this page, then the 60-question check. Confirm the current test plan on nhanow.com before you register.",
     topicBlurbs: [
       { id: "role", label: "Role and general duties", blurb: "Technician versus pharmacist tasks, inventory, storage, recalls, and references. 15 of 100 scored items." },
       { id: "law", label: "Laws", blurb: "HIPAA, OBRA '90, PPPA, DSCSA, and controlled substances. 15 of 100 scored items." },

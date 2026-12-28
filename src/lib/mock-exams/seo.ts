@@ -1079,7 +1079,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "CDL General Knowledge Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed FMCSA-handbook-topic diagnostic across vehicle systems & inspection, safe driving & space management, cargo securement & weight, and emergencies/hours/rules — 60 questions in 75 minutes drawn from a 120-item bank, then the planned 120-card Anki waitlist. Typical state General Knowledge sittings are ~50 questions / 80% (40 correct); this check is a longer diagnostic (free 25-question version) — not a DMV form, not the skills/road test, and not endorsement knowledge tests (Air Brakes, Combination, HazMat, etc.). There is no Anki deck for this exam.",
+      "A timed FMCSA-handbook-topic diagnostic across vehicle systems & inspection, safe driving & space management, cargo securement & weight, and emergencies/hours/rules — 60 questions in 75 minutes drawn from a 120-item bank. Typical state General Knowledge sittings are ~50 questions / 80% (40 correct); this check is a longer diagnostic (free 25-question version) — not a DMV form, not the skills/road test, and not endorsement knowledge tests (Air Brakes, Combination, HazMat, etc.). There is no Anki deck for this exam.",
     audience:
       "CLP / Class A–B applicants who want a free timed General Knowledge baseline before studying their state CDL manual and booking the DMV knowledge test.",
     practiceTestLabel: "CDL General Knowledge practice test",

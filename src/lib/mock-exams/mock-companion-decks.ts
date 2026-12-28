@@ -16,7 +16,7 @@ const MOCK_COMPANION_DECKS: Partial<Record<string, MockCompanionDeckLink[]>> = {
       deckSlug: "dutch-a2-inburgering-anki-deck",
       role: "language",
       eyebrow: "Taalpilaar · NT2 A2",
-      title: "Dutch A2 Inburgering Anki — language pillar",
+      title: "Dutch A2 Inburgering Anki — Dutch language",
       body:
         "Flanders inburgering requires Dutch (NT2 A2) separately from MO civics. The Dutch A2 Inburgering deck on Prep2Go builds the vocabulary pillar — not maatschappelijke oriëntatie content.",
       ctaLabel: "Get the Dutch A2 deck on Prep2Go",

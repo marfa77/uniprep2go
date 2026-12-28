@@ -3888,7 +3888,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       { domain: "Ethics & professionalism", weight: "State outline — varies" },
     ],
     whats_changed: [
-      "OpenExamPrep and similar sites publish large multi-state free banks — useful for volume; UniPrep is a single no-signup timed diagnostic + planned Anki.",
+      "OpenExamPrep and similar sites publish large free question banks for many states. UniPrep2Go gives you one timed test with a score by topic, and no signup.",
       "Armed pathways almost always require live-fire qualification separate from any written practice test.",
       "Unarmed guard-card / Class D-style credentials are usually prerequisites — do not treat this mock as the unarmed exam.",
     ],

@@ -775,19 +775,19 @@ export const HIGH_INTENT_MOCK_BLOCKS: HighIntentMockBlock[] = [
     query: "NHA CMAA practice test free",
     mockSlug: "nha-cmaa-readiness-check",
     disambiguation:
-      "Official NHA CMAA: 110 scored + 25 pretest / 2 hours 15 minutes / scaled pass 390 — UniPrep2Go check is a shorter 60Q / 50 min diagnostic (free 25-question version); planned 120-card Anki waitlist. CMAA ≠ CCMA and ≠ CBCS. Not NHA material.",
+      "Official NHA CMAA: 110 scored + 25 pretest / 2 hours 15 minutes / scaled pass 390 — UniPrep2Go check is a shorter 60Q / 50 min diagnostic (free 25-question version). CMAA ≠ CCMA and ≠ CBCS. Not NHA material.",
   },
   {
     query: "NHA CBCS practice test free",
     mockSlug: "nha-cbcs-readiness-check",
     disambiguation:
-      "Official NHA CBCS: 100 scored + 25 pretest / 3 hours / scaled pass 390 — UniPrep2Go check is a shorter 60Q / 75 min diagnostic (free 25-question version); planned 120-card Anki waitlist for repair. CBCS ≠ AAPC CPC and ≠ NHA CCMA. Not NHA material.",
+      "Official NHA CBCS: 100 scored + 25 pretest / 3 hours / scaled pass 390 — UniPrep2Go check is a shorter 60Q / 75 min diagnostic (free 25-question version). CBCS ≠ AAPC CPC and ≠ NHA CCMA. Not NHA material.",
   },
   {
     query: "cosmetology practice test free",
     mockSlug: "cosmetology-state-readiness-check",
     disambiguation:
-      "NIC Cosmetology Theory CIB: 110 items (100 scored) / 90 minutes (some states 120) — UniPrep2Go check is a shorter 60Q / 75 min diagnostic (free 25-question version); planned 60-card Anki waitlist. Theory only — practical is separate. Pass cuts are state-specific. Not NIC/PSI material.",
+      "NIC Cosmetology Theory CIB: 110 items (100 scored) / 90 minutes (some states 120) — UniPrep2Go check is a shorter 60Q / 75 min diagnostic (free 25-question version). Theory only — practical is separate. Pass cuts are state-specific. Not NIC/PSI material.",
   },
   {
     query: "NREMT paramedic practice test free",
