@@ -88,9 +88,14 @@ export function PracticeResults({
 
       <div className="flex flex-col px-5 pt-6 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
         <section aria-labelledby="mock-results-heading">
-          <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted uppercase">
+          <button
+            className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted uppercase underline decoration-line underline-offset-4 transition-colors hover:text-navy hover:decoration-navy disabled:opacity-50"
+            disabled={startBusy}
+            onClick={onRetake}
+            type="button"
+          >
             Free practice{singleTopic ? ` · ${singleTopic}` : ""}
-          </p>
+          </button>
           <h1
             className="mt-1.5 font-serif! text-[28px]! leading-[1.18]! font-bold! tracking-tight!"
             id="mock-results-heading"

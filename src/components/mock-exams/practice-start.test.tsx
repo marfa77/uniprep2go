@@ -36,4 +36,17 @@ describe("PracticeStart button", () => {
     const button = render({}).match(/<button type="button"[^>]*>/)?.[0] ?? "";
     expect(button).not.toContain("disabled=\"\"");
   });
+
+  it("lists exam pass materials inside See what’s included for CRCST", () => {
+    const html = render({
+      config: getMockExamConfig("crcst-readiness-check")!,
+      practice: { title: "CRCST", headline: "Free CRCST Practice Test", hasDeck: true },
+      checkoutUrl: "/api/stripe/checkout?kind=exam_pass&examSlug=crcst-readiness-check",
+    });
+    expect(html).toContain("See what’s included →");
+    expect(html).toContain("Preview question bank");
+    expect(html).toContain("/mock-exams/crcst-readiness-check/cards");
+    expect(html).toContain("View study materials");
+    expect(html).toContain("/decks/crcst-anki-deck");
+  });
 });
