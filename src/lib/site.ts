@@ -1,14 +1,18 @@
 /** Approved public homepage positioning (Dec 2026). Exam/country counts are editorial, not live catalog tallies. */
 export const sitePositioning = {
   homeTitle: "UniPrep2Go | The Independent Standard for Exam Preparation",
+  eyebrow: "Independent exam preparation center",
   h1: "The independent standard for exam preparation",
+  /** The first 155 characters are also the search description. */
   lead:
-    "UniPrep2Go prepares candidates for 113 exams for 77 countries: finance, licensing, healthcare, citizenship and professional certification. Full-length timed practice, a result scored by topic, and a UniPrep2Go Certificate of Achievement for every passed full practice test.",
+    "UniPrep2Go is an independent exam preparation center. We prepare candidates for 113 exams with timed practice tests and results by topic. Pass the complete practice test and we issue a UniPrep2Go Certificate of Achievement that anyone can check.",
   independence:
-    "We answer to the candidate, not to an exam body. That independence is our strength. It lets us write original questions, follow the published exam outline, and state the result plainly.",
+    "We answer to the candidate, not to an exam body. That independence lets us write original questions, follow the published exam outline and state the result plainly.",
   certificate:
-    "Pass the full-length timed practice test. Receive a UniPrep2Go Certificate of Achievement, with your name, your score, the date and a certificate number that can be checked.",
+    "Pass a complete timed practice test and receive a UniPrep2Go Certificate of Achievement with your name, your score, the date and a number that anyone can check.",
   scaleLine: "113 exams for 77 countries. One independent standard.",
+  /** Sum of docs/mock-bank-qa/sku-status.json, rounded down. */
+  questionCountLabel: "19,000+",
   catalogExamCount: 113,
   catalogCountryCount: 77,
 } as const;
@@ -61,7 +65,7 @@ export const siteConfig = {
   legalLastUpdated: "2026-12-27",
   footerDisclaimer: {
     independence:
-      "UniPrep2Go is an independent publisher. We answer to the candidate, not to an exam body. Our timed practice and study materials are for personal exam preparation only — not official exam materials, licenses, or credentials.",
+      "UniPrep2Go is an independent exam preparation center. We answer to the candidate, not to an exam body. Our timed practice and study materials are for personal exam preparation only — not official exam materials, licenses, or credentials.",
     trademarks:
       "CFA® and Chartered Financial Analyst® are trademarks owned by CFA Institute. Other exam, credential, and program names on this site belong to their respective owners. No exam body or government authority — including CFA Institute, FINRA, GARP, IB, CAPLE, or immigration agencies — endorses, promotes, sponsors, or warrants our products.",
   },

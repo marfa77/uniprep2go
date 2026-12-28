@@ -82,10 +82,10 @@ describe("deck catalog", () => {
   });
 
   it("positions the catalog as US-first while keeping language decks for long-tail SEO", () => {
-    expect(siteFaqs[0].answer).toContain("US-first");
+    expect(siteFaqs[0].answer).toContain("independent exam preparation center");
     expect(siteFaqs[1].answer).toContain("FINRA SIE");
     expect(siteFaqs[1].answer).toContain("California real estate");
-    expect(siteFaqs[0].answer).toContain("free timed online practice tests");
+    expect(siteFaqs[0].answer).toContain("not an official license or credential");
     expect(siteFaqs.some((faq) => faq.question.includes("custom deck"))).toBe(true);
     expect(
       siteFaqs.some((faq) =>

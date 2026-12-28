@@ -773,33 +773,17 @@ Outline note 45 on /mock-exams/v/building: bookmark USGBC updates so renamed dom
     ]
   },
   "/mock-exams": {
-    intro: `## Entire practice catalog
+    intro: `## Find your exam
 
-This index lists every timed readiness check UniPrep2Go publishes, grouped by career vertical. FINRA, NASAA, CFA Institute, NCSBN, FMCSA, USCIS, and dozens of other official bodies define the real exams; our mocks mirror public outline language for independent study.
+Search by the name of the exam or its body, or open a field: [finance](/mock-exams/v/finance), [securities and insurance](/mock-exams/v/licensing), [real estate](/mock-exams/v/real-estate), [healthcare](/mock-exams/v/allied-health), [building](/mock-exams/v/building) and [citizenship](/mock-exams/v/citizenship).
 
-## Browse by career path
+## How to use a practice test
 
-Securities candidates jump to the [licensing hub](/mock-exams/v/licensing). Nurses start the [nursing hub](/mock-exams/v/nursing). Commercial drivers open the [transport hub](/mock-exams/v/transport). Sustainability staff browse the [building hub](/mock-exams/v/building). Finance charter paths live under the [finance hub](/mock-exams/v/finance).
+Take the free questions first. The result shows which topics are weak. Study those, then sit the complete timed test, which comes with the $25 Exam Pass. Leave a few days between attempts, so that you test what you know and not what you remember from yesterday.
 
-## Deck pairing
+## Check the official rules
 
-Every mock page links to a flashcard product when one exists. Start on the hub that matches your credential, run a diagnostic, then visit the [deck catalog](/decks) for spaced repetition.
-
-## Study discipline
-
-Catalog searches should end in one focused vertical per week to avoid outline overload.
-
-## Mocks, decks, retakes
-
-The practice catalog path on /mock-exams is a menu, not a marathon: sit one timed mock, export the topic report, and open linked decks. Candidates who retry after reports usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go uses one **$25 Exam Pass (lifetime, per exam)** — full mocks, on-site flips, and the Anki deck when the SKU includes one. Verify each certifier fee tables, ID documents, and scheduling windows referenced on /mock-exams before you pay an official vendor.
-
-## Handbooks stay primary
-
-Use this catalog to shortlist mocks, then open each official certifier bulletin before travel or fees. Hub copy cannot track nightly vendor policy edits across every profession listed here.
-
-
-
-Bookmark each certifier’s updates page so renamed domains on your study calendar do not collide with blackout dates.`,
+Every test page names the exam body and links to its site. Fees, dates and ID rules change, so read them there before you book.`,
     faqs: [
       {
         question: "How do I find the right practice test?",

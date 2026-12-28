@@ -19,10 +19,9 @@ import { featuredMockHubSlugs, getVerticalSummaries } from "@/lib/mock-exams/hub
 import { buildMockExamItemListJsonLd } from "@/lib/mock-exams/llm";
 import { buildMockSearchIndex } from "@/lib/mock-exams/search-index";
 import { buildMockExamHubFaqs, buildMockSeoTitle } from "@/lib/mock-exams/seo";
-import { mockFreeAccessNotice } from "@/lib/mock-exams/pricing";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { getPublicMockCatalogCount } from "@/lib/catalog-stats";
-import { fitMetaDescription, finalize, leafPageTitle, shouldIndexMockExam } from "@/lib/seo";
+import { fitMetaDescription, finalize, leafPageTitle } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { getCatalogDeckBySlug, getDeckBySlug } from "@/lib/decks";
 
@@ -168,8 +167,9 @@ export default function MockExamsIndexPage() {
       >
         <h1 className="text-5xl tracking-tight text-ink">Practice tests</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">
-          25 questions of every mock are free, taken from all topics, with unlimited retakes. Full mocks, readiness score, and complete error explanations are one $25 Exam Pass, lifetime.
-          The first nine question-bank cards are free; Exam Pass unlocks the rest of that exam&apos;s bank on-site and the Anki deck when the SKU includes one.
+          Timed practice tests in finance, licensing, healthcare, building, trades and citizenship. Each one
+          follows the outline published by the exam body. Start with 25 free questions from all topics. The
+          complete test, full explanations and a certificate when you pass come with the $25 Exam Pass for that exam.{" "}
           Start with the{" "}
           <Link className="font-medium text-navy underline-offset-4 hover:underline" href="/mock-exams/cfa-level-1-readiness-check">
             CFA Level 1 practice test
@@ -178,10 +178,9 @@ export default function MockExamsIndexPage() {
           <Link className="font-medium text-navy underline-offset-4 hover:underline" href="/mock-exams/cfa-level-2-readiness-check">
             CFA Level 2 practice exam
           </Link>
-          . {indexedCount} timed practice tests on this index. {mockFreeAccessNotice}
+          .
         </p>
         <OfficialSourceTrustStrip className="mt-6 max-w-3xl" />
-        <HubAboutIntro introMarkdown={hubIntro.intro} />
 
         <Suspense
           fallback={
@@ -194,6 +193,8 @@ export default function MockExamsIndexPage() {
             verticals={verticals}
           />
         </Suspense>
+
+        <HubAboutIntro introMarkdown={hubIntro.intro} />
 
         <MockExamsFamilyIndex />
 

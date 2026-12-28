@@ -9,6 +9,7 @@ import {
   certificateImagePath, certificatePath, formatCertificateDate, parseCertificateId,
 } from "@/lib/certificates/certificate";
 import { readCertificate } from "@/lib/certificates/certificate-store";
+import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { absoluteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
@@ -40,6 +41,7 @@ export default async function CertificatePage({ params }: Props) {
   const certificate = await loadCertificate((await params).id);
   if (!certificate) notFound();
   const { id, name, examTitle, examSlug, score, correct, total, issuedAt } = certificate;
+  const exam = getMockExamConfig(examSlug);
   const fileLink = "font-semibold text-navy underline underline-offset-4";
 
   return (
@@ -77,9 +79,25 @@ export default async function CertificatePage({ params }: Props) {
           </>
         )}
         <p className="mt-3 max-w-2xl text-base leading-7 text-[#4f493e]">
-          It covers our own online practice test, taken without a proctor. The name was typed in by the holder and we
-          did not check it. It is not an official exam result, license or credential, and the exam body did not issue it.
+          This is a UniPrep2Go practice test, taken online without a proctor. The name is the one the holder gave us.
+          It is not an official exam result, license or credential, and the exam body did not issue it.
         </p>
+        {exam ? (
+          <section className="mt-10 max-w-2xl">
+            <h2 className="text-2xl font-semibold tracking-tight">What the test covers</h2>
+            <p className="mt-3 text-base leading-7 text-[#4f493e]">
+              {exam.questionCount} questions in {exam.durationMinutes} minutes. The pass mark is {exam.passRule.passPercent}%.
+            </p>
+            <ul className="mt-4 divide-y divide-line border-y border-line">
+              {exam.topics.map((topic) => (
+                <li className="flex justify-between gap-6 py-3" key={topic.id}>
+                  <span>{topic.label}</span>
+                  {topic.weightPercent ? <span className="shrink-0 text-muted">{topic.weightPercent}%</span> : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         <p className="mt-6">
           <Link className={fileLink} href={`/mock-exams/${examSlug}`}>Try this practice test free</Link>
         </p>

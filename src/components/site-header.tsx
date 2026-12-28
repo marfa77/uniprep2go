@@ -12,6 +12,7 @@ import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
 const headerLinksEn = [
   { href: "/mock-exams", label: "Practice tests" },
   { href: "/decks", label: "Decks" },
+  { href: "/certificates", label: "Certificates" },
   { href: "/blog", label: "Blog" },
   { href: "/faq", label: "Questions" },
 ] as const;
@@ -76,7 +77,7 @@ export async function SiteHeader({
         >
           {siteConfig.name}
         </Link>
-        <div className="hidden items-center gap-4 sm:flex sm:gap-6">
+        <div className="hidden items-center gap-4 lg:flex lg:gap-6">
           {headerLinks.map((link) => (
             <Link className={btnLinkNav} href={link.href} key={link.href}>
               {link.label}

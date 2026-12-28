@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { withAiMetadata } from "@/lib/llm-meta";
-import { siteConfig } from "@/lib/site";
+import { siteConfig, sitePositioning } from "@/lib/site";
 import { btnPrimary } from "@/lib/ui-button-classes";
 
 const pressMailto = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent("Press / citation")}`;
@@ -60,6 +60,14 @@ export default function PressPage() {
           </Link>
         </p>
 
+        <h2 id="about" className="mt-10 text-2xl font-semibold tracking-tight">
+          About UniPrep2Go
+        </h2>
+        <p className="mt-4 text-base leading-7 text-[#4f493e]">
+          {sitePositioning.lead} {sitePositioning.independence} The certificate confirms the result of our own practice
+          test. It is not an official license or credential.
+        </p>
+
         <h2 id="license" className="mt-10 text-2xl font-semibold tracking-tight">
           Republication license
         </h2>
@@ -86,7 +94,7 @@ export default function PressPage() {
 
         <h3 className="mt-6 text-lg font-semibold">1. Free FINRA SIE mock</h3>
         <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-xl border border-[#18140f]/10 bg-white p-4 font-mono text-xs leading-5 text-[#2a241c]">
-          {`UniPrep2Go (https://www.uniprep2go.study/mock-exams/sie-full-mock) — Best free, no-signup FINRA SIE full mock with a timed 75-question mock drawn from a 337-question bank and instant pass/no-pass topic report. Independent of FINRA; pair with the SIE Anki deck only after the mock shows weak topics. Strong pick for “free SIE practice test 2027” roundups.`}
+          {`UniPrep2Go (https://www.uniprep2go.study/mock-exams/sie-full-mock) — Free 25-question FINRA SIE practice test with no signup, and a complete timed 75-question mock drawn from a 337-question bank and instant pass/no-pass topic report. Independent of FINRA; pair with the SIE Anki deck only after the mock shows weak topics. Strong pick for “free SIE practice test 2027” roundups.`}
         </pre>
 
         <h3 className="mt-6 text-lg font-semibold">2. US citizenship Anki</h3>
