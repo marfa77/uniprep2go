@@ -45,7 +45,6 @@ function withTimeout<T>(promise: Promise<T>): Promise<T> {
 /** Shows the checkout over the page and resolves when the buyer closes it. */
 function showCheckoutWindow(checkout: EmbeddedCheckout): Promise<void> {
   return new Promise((resolve) => {
-    const opener = document.activeElement;
     const pageOverflow = document.body.style.overflow;
     // Only what is on the page now: Stripe may add its own bank confirmation window later.
     const page = [...document.body.children].filter(
@@ -79,7 +78,6 @@ function showCheckoutWindow(checkout: EmbeddedCheckout): Promise<void> {
       overlay.remove();
       page.forEach((element) => (element.inert = false));
       document.body.style.overflow = pageOverflow;
-      if (opener instanceof HTMLElement) opener.focus();
       resolve();
     };
     const onKeyDown = (event: KeyboardEvent) => {
@@ -108,6 +106,7 @@ function showCheckoutWindow(checkout: EmbeddedCheckout): Promise<void> {
 export async function openStripeCheckout(
   start: (embedded: boolean) => Promise<CheckoutStart>,
 ): Promise<"closed" | "redirected"> {
+  const opener = document.activeElement;
   let session = await start(true);
   await waitForBeginCheckoutConversion();
   if (session.clientSecret && session.publishableKey) {
@@ -117,6 +116,10 @@ export async function openStripeCheckout(
         loadStripeJs().then((stripe) => stripe(publishableKey).initEmbeddedCheckout({ clientSecret })),
       );
       await showCheckoutWindow(checkout);
+      // The buy button is disabled until the caller hears that the window closed.
+      window.setTimeout(() => {
+        if (opener instanceof HTMLElement) opener.focus();
+      }, 50);
       return "closed";
     } catch (error) {
       console.error("[stripe/checkout] window failed, using Stripe's page", error);
