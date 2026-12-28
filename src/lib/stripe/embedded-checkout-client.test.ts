@@ -7,11 +7,12 @@ vi.mock("@/lib/gtag", () => ({ waitForBeginCheckoutConversion: async () => {} })
 const HOSTED = { url: "https://checkout.stripe.test/pay" };
 const EMBEDDED = { clientSecret: "cs_secret", publishableKey: "pk_test_1" };
 const destroy = vi.fn();
+const mount = vi.fn();
 const assign = vi.fn();
 const start = vi.fn(async (embedded: boolean) => (embedded ? EMBEDDED : HOSTED));
 
 /** Plays the network: calls onload or onerror for the Stripe.js tag. */
-function serveStripeJs(result: "loads" | "blocked", init = async () => ({ mount: vi.fn(), destroy })) {
+function serveStripeJs(result: "loads" | "blocked", init = async () => ({ mount, destroy })) {
   vi.spyOn(document.head, "append").mockImplementation((node) => {
     const script = node as HTMLScriptElement;
     queueMicrotask(() => {
@@ -30,7 +31,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
-  [destroy, assign, start].forEach((mock) => mock.mockClear());
+  [destroy, mount, assign, start].forEach((mock) => mock.mockClear());
 });
 
 it("goes to Stripe's page when the server gives no client secret", async () => {
@@ -43,7 +44,25 @@ it("falls back to Stripe's page when Stripe.js is blocked", async () => {
   expect(await openStripeCheckout(start)).toBe("redirected");
   expect(start.mock.calls).toEqual([[true], [false]]);
   expect(assign).toHaveBeenCalledWith(HOSTED.url);
+  window.dispatchEvent(new Event("pagehide"));
   expect(document.querySelector('[role="dialog"]')).toBeNull();
+});
+
+it("shows a loading window at once, and closing it early cancels", async () => {
+  let answer = (_: typeof HOSTED) => {};
+  const result = openStripeCheckout(() => new Promise((resolve) => (answer = resolve)));
+  expect(document.querySelector('[role="status"]')!.textContent).toBe("Loading secure payment…");
+  document.querySelector<HTMLButtonElement>('[role="dialog"] button')!.click();
+  expect(document.querySelector('[role="dialog"]')).toBeNull();
+  answer(HOSTED);
+  expect(await result).toBe("closed");
+  expect(assign).not.toHaveBeenCalled();
+});
+
+it("closes the window and reports the error when checkout cannot start", async () => {
+  await expect(openStripeCheckout(async () => Promise.reject(new Error("down")))).rejects.toThrow("down");
+  expect(document.querySelector('[role="dialog"]')).toBeNull();
+  expect(document.querySelector("main")!.inert).toBe(false);
 });
 
 it("opens over the page, and closing gives the page back", async () => {
@@ -53,7 +72,7 @@ it("opens over the page, and closing gives the page back", async () => {
   const result = openStripeCheckout(start);
   buy.disabled = true;
   buy.blur();
-  await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).not.toBeNull());
+  await vi.waitFor(() => expect(mount).toHaveBeenCalledOnce());
   expect(document.querySelector("main")!.inert).toBe(true);
   document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
   expect(await result).toBe("closed");

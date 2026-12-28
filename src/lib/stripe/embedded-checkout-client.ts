@@ -11,6 +11,7 @@ type StripeJs = (key: string) => {
 // Must match the API version in ./client.ts.
 const STRIPE_JS_URL = "https://js.stripe.com/basil/stripe.js";
 const LOAD_TIMEOUT_MS = 10_000;
+const LOADING_NOTE_MAX_MS = 8_000;
 
 let stripeJs: Promise<StripeJs> | null = null;
 
@@ -42,61 +43,87 @@ function withTimeout<T>(promise: Promise<T>): Promise<T> {
   });
 }
 
-/** Shows the checkout over the page and resolves when the buyer closes it. */
-function showCheckoutWindow(checkout: EmbeddedCheckout): Promise<void> {
-  return new Promise((resolve) => {
-    const pageOverflow = document.body.style.overflow;
-    // Only what is on the page now: Stripe may add its own bank confirmation window later.
-    const page = [...document.body.children].filter(
-      (element): element is HTMLElement => element instanceof HTMLElement && !element.inert,
-    );
+/** Opens an empty checkout window over the page at once, so the buyer sees that the click worked. */
+function openCheckoutWindow() {
+  const pageOverflow = document.body.style.overflow;
+  // Only what is on the page now: Stripe may add its own bank confirmation window later.
+  const page = [...document.body.children].filter(
+    (element): element is HTMLElement => element instanceof HTMLElement && !element.inert,
+  );
+  let checkout: EmbeddedCheckout | null = null;
+  let isOpen = true;
+  let reportClosed = () => {};
+  const closed = new Promise<void>((resolve) => (reportClosed = resolve));
 
-    const overlay = document.createElement("div");
-    overlay.className = "fixed inset-0 z-[100] overflow-y-auto bg-[#18140f]/60 sm:px-4 sm:py-8";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-label", "Checkout");
+  const overlay = document.createElement("div");
+  overlay.className = "fixed inset-0 z-[100] overflow-y-auto bg-[#18140f]/60 sm:px-4 sm:py-8";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "Checkout");
+  const panel = document.createElement("div");
+  panel.className = "relative mx-auto min-h-full w-full max-w-[1000px] bg-white pb-6 sm:min-h-0 sm:rounded-[8px]";
+  const bar = document.createElement("div");
+  bar.className = "sticky top-0 z-10 flex justify-end bg-white p-2 sm:rounded-[8px]";
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.textContent = "Close";
+  closeButton.className =
+    "min-h-11 rounded-[6px] px-4 font-semibold text-navy hover:bg-[#f3efe5] focus-visible:outline-2 focus-visible:outline-navy";
+  const loading = document.createElement("p");
+  loading.className = "pointer-events-none absolute inset-x-0 top-40 px-6 text-center text-lg text-muted";
+  loading.setAttribute("role", "status");
+  loading.textContent = "Loading secure payment…";
+  const mount = document.createElement("div");
+  mount.className = "min-h-[420px]";
+  bar.append(closeButton);
+  panel.append(bar, mount, loading);
+  overlay.append(panel);
 
-    const panel = document.createElement("div");
-    panel.className = "mx-auto min-h-full w-full max-w-[1000px] bg-white pb-6 sm:min-h-0 sm:rounded-[8px]";
-    const bar = document.createElement("div");
-    bar.className = "sticky top-0 z-10 flex justify-end bg-white p-2 sm:rounded-[8px]";
-    const close = document.createElement("button");
-    close.type = "button";
-    close.textContent = "Close";
-    close.className =
-      "min-h-11 rounded-[6px] px-4 font-semibold text-navy hover:bg-[#f3efe5] focus-visible:outline-2 focus-visible:outline-navy";
-    const mount = document.createElement("div");
-    mount.className = "min-h-[420px]";
-    bar.append(close);
-    panel.append(bar, mount);
-    overlay.append(panel);
+  const close = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    document.removeEventListener("keydown", onKeyDown);
+    checkout?.destroy();
+    overlay.remove();
+    page.forEach((element) => (element.inert = false));
+    document.body.style.overflow = pageOverflow;
+    reportClosed();
+  };
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Escape") close();
+  };
 
-    const finish = () => {
-      document.removeEventListener("keydown", onKeyDown);
-      checkout.destroy();
-      overlay.remove();
-      page.forEach((element) => (element.inert = false));
-      document.body.style.overflow = pageOverflow;
-      resolve();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") finish();
-    };
+  document.body.append(overlay);
+  page.forEach((element) => (element.inert = true));
+  document.body.style.overflow = "hidden";
+  closeButton.addEventListener("click", close);
+  document.addEventListener("keydown", onKeyDown);
+  closeButton.focus();
 
-    document.body.append(overlay);
-    try {
-      checkout.mount(mount);
-    } catch (error) {
-      overlay.remove();
-      throw error;
-    }
-    page.forEach((element) => (element.inert = true));
-    document.body.style.overflow = "hidden";
-    close.addEventListener("click", finish);
-    document.addEventListener("keydown", onKeyDown);
-    close.focus();
-  });
+  return {
+    close,
+    closed,
+    isOpen: () => isOpen,
+    show(ready: EmbeddedCheckout) {
+      checkout = ready;
+      ready.mount(mount);
+      // Stripe does not say when the form is drawn. Its frame starts at a fixed height and changes
+      // it once the form is in.
+      const hideLoading = () => {
+        observer.disconnect();
+        window.clearTimeout(timer);
+        loading.remove();
+      };
+      let firstHeight = 0;
+      const observer = new ResizeObserver(() => {
+        const height = mount.querySelector("iframe")?.offsetHeight ?? 0;
+        if (firstHeight && height !== firstHeight) hideLoading();
+        else firstHeight = height;
+      });
+      observer.observe(mount);
+      const timer = window.setTimeout(hideLoading, LOADING_NOTE_MAX_MS);
+    },
+  };
 }
 
 /**
@@ -107,26 +134,45 @@ export async function openStripeCheckout(
   start: (embedded: boolean) => Promise<CheckoutStart>,
 ): Promise<"closed" | "redirected"> {
   const opener = document.activeElement;
-  let session = await start(true);
-  await waitForBeginCheckoutConversion();
-  if (session.clientSecret && session.publishableKey) {
-    const { clientSecret, publishableKey } = session;
-    try {
-      const checkout = await withTimeout(
-        loadStripeJs().then((stripe) => stripe(publishableKey).initEmbeddedCheckout({ clientSecret })),
-      );
-      await showCheckoutWindow(checkout);
-      // The buy button is disabled until the caller hears that the window closed.
-      window.setTimeout(() => {
-        if (opener instanceof HTMLElement) opener.focus();
-      }, 50);
-      return "closed";
-    } catch (error) {
-      console.error("[stripe/checkout] window failed, using Stripe's page", error);
-      session = await start(false);
+  const view = openCheckoutWindow();
+  const returnFocus = () =>
+    // The buy button is disabled until the caller hears that the window closed.
+    window.setTimeout(() => {
+      if (opener instanceof HTMLElement) opener.focus();
+    }, 50);
+
+  try {
+    let session = await start(true);
+    await waitForBeginCheckoutConversion();
+    if (view.isOpen() && session.clientSecret && session.publishableKey) {
+      const { clientSecret, publishableKey } = session;
+      try {
+        const checkout = await withTimeout(
+          loadStripeJs().then((stripe) => stripe(publishableKey).initEmbeddedCheckout({ clientSecret })),
+        );
+        if (view.isOpen()) view.show(checkout);
+        else checkout.destroy();
+        await view.closed;
+      } catch (error) {
+        console.error("[stripe/checkout] window failed, using Stripe's page", error);
+        if (view.isOpen()) session = await start(false);
+      }
     }
+    if (!view.isOpen()) {
+      returnFocus();
+      return "closed";
+    }
+    if (!session.url) throw new Error("Could not start checkout.");
+    window.location.assign(session.url);
+    // Going back from Stripe's page can restore this one as it was left.
+    window.addEventListener("pagehide", view.close, { once: true });
+    return "redirected";
+  } catch (error) {
+    const wasOpen = view.isOpen();
+    view.close();
+    returnFocus();
+    // The buyer already closed the window, so there is nothing to report.
+    if (!wasOpen) return "closed";
+    throw error;
   }
-  if (!session.url) throw new Error("Could not start checkout.");
-  window.location.assign(session.url);
-  return "redirected";
 }
