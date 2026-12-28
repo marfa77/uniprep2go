@@ -403,7 +403,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
     heading: "Free CDCP practice options compared",
     checkedDate: "2026-11-07",
     lead:
-      "The official EXIN EPI CDCP exam is a fixed 40-question / 60-minute / 68% closed-book paper at the end of accredited EPI training — not a public infinite bank. Free third-party pages mostly offer untimed MCQ lists or large flashcard dumps. UniPrep2Go matches official length in the timed mock (25 free, then 40 in 60 minutes with topic scores) and pairs it with a 250-card ownable Anki deck from the same bank — independent prep, not EXIN or EPI material.",
+      "The official EXIN EPI CDCP exam is a fixed 40-question / 60-minute / 68% closed-book paper at the end of accredited EPI training — not a public infinite bank. Free third-party pages mostly offer untimed MCQ lists or large flashcard sets. UniPrep2Go matches official length in the timed mock (25 free, then 40 in 60 minutes with topic scores) and pairs it with a 250-card Anki deck from the same bank — independent prep, not EXIN or EPI material.",
     rows: [
       {
         name: "UniPrep2Go CDCP readiness check + Anki",
@@ -430,7 +430,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
       {
         name: "OpenExamPrep — EXIN CDCP practice",
         href: "https://open-exam-prep.com/practice/exin-cdcp",
-        format: "Page claims 100+ question bank + interactive quiz; cites 40Q/60m/68% official spec",
+        format: "The site lists 100+ questions and an interactive quiz, and gives the official format as 40 questions, 60 minutes, 68%",
         access: "Free start (page copy, checked 2026-11-07)",
         notes: "Independent — not EXIN-endorsed; confirm whether timed mode matches 40Q.",
       },
@@ -455,7 +455,7 @@ const TABLES: Record<string, PracticeOptionsCompared> = {
     heading: "Free kansalaisuuskoe practice options compared",
     checkedDate: "2026-11-07",
     lead:
-      "Finland’s official University of Helsinki learning package is still rolling out on migri.fi — third-party Finnish drills already compete on length and per-theme feedback. UniPrep2Go pairs a longer timed diagnostic (25 questions free with no signup, then 60 questions in 45 minutes from a 220-question bank with theme scores) with a 120-card Finnish Anki deck (in the $25 Exam Pass) — honest vs the Act’s valtaosa pass rule and provisional ~20–40 official MCQs.",
+      "Finland’s official University of Helsinki learning package is still rolling out on migri.fi — third-party Finnish drills already compete on length and per-theme feedback. UniPrep2Go pairs a longer timed diagnostic (25 questions free with no signup, then 60 questions in 45 minutes from a 220-question bank with theme scores) with a 120-card Finnish Anki deck (in the $25 Exam Pass) and explains the Act’s valtaosa pass rule and provisional ~20–40 official MCQs.",
     rows: [
       {
         name: "UniPrep2Go kansalaisuuskoe readiness check",

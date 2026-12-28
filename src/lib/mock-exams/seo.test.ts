@@ -88,7 +88,7 @@ describe("mock exam SEO", () => {
     expect(buildMockSeoTitle(rd!)).toContain("RD Exam Practice Test");
     expect(buildMockSeoDescription(rd!)).toContain("120 timed questions");
     expect(buildMockSeoDescription(rd!)).not.toContain("60 timed questions");
-    expect(buildMockSeoDescription(rd!)).toContain("Exam Pass $25");
+    expect(buildMockSeoDescription(rd!)).toMatch(/Exam Pass \$25|\$25 Exam Pass/);
   });
 
   it("matches meta snippet year to the title year token for 2027 mocks", () => {

@@ -27,6 +27,8 @@ beforeEach(() => {
   document.body.innerHTML = "<main><button>Buy</button></main>";
   vi.stubGlobal("location", { assign });
   vi.spyOn(console, "error").mockImplementation(() => {});
+  // Never reach the real network: tests that need Stripe.js serve it themselves.
+  serveStripeJs("blocked");
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -82,4 +84,15 @@ it("opens over the page, and closing gives the page back", async () => {
   expect(document.querySelector("main")!.inert).toBe(false);
   await vi.waitFor(() => expect(document.activeElement).toBe(buy));
   expect(assign).not.toHaveBeenCalled();
+});
+
+it("fetches Stripe.js before the server has answered", async () => {
+  vi.resetModules();
+  const fresh = await import("./embedded-checkout-client");
+  serveStripeJs("loads");
+  let answer = (_: typeof HOSTED) => {};
+  const result = fresh.openStripeCheckout(() => new Promise((resolve) => (answer = resolve)));
+  expect(document.head.append).toHaveBeenCalledOnce();
+  answer(HOSTED);
+  expect(await result).toBe("redirected");
 });

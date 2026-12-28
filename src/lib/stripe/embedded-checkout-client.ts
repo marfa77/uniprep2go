@@ -142,8 +142,11 @@ export async function openStripeCheckout(
     }, 50);
 
   try {
+    // Fetch Stripe.js while the server creates the session: each takes a second or more.
+    // A failure is handled below, where the loader is asked again.
+    void loadStripeJs().catch(() => {});
     let session = await start(true);
-    await waitForBeginCheckoutConversion();
+    const conversionSent = waitForBeginCheckoutConversion();
     if (view.isOpen() && session.clientSecret && session.publishableKey) {
       const { clientSecret, publishableKey } = session;
       try {
@@ -163,6 +166,8 @@ export async function openStripeCheckout(
       return "closed";
     }
     if (!session.url) throw new Error("Could not start checkout.");
+    // Only leaving the page could cut the conversion ping short.
+    await conversionSent;
     window.location.assign(session.url);
     // Going back from Stripe's page can restore this one as it was left.
     window.addEventListener("pagehide", view.close, { once: true });

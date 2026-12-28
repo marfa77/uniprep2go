@@ -179,9 +179,9 @@ export default async function FinanceAnkiDecksPage() {
           <h2 className="text-2xl font-semibold tracking-tight">How finance prep works here</h2>
           <p className="mt-4 text-base leading-8 text-[#4f493e]">
             Start with the free timed mock linked to your exam. The report shows which outline
-            domains failed. Buy the matching Anki deck only when you want daily repair on those gaps —
-            not as a substitute for official curriculum readings or vendor question banks. Formula
-            reference PDFs (where listed) are printable recall layers beside Anki, not full courses.
+            domains need work. The matching Anki deck helps you study them a little every day. It does not
+            replace the official curriculum. Where we list a formula PDF, it is a printable reference,
+            not a course.
           </p>
         </section>
 
@@ -189,7 +189,7 @@ export default async function FinanceAnkiDecksPage() {
           <section className="mt-10" id="sample-flashcards">
             <h2 className="text-2xl font-semibold tracking-tight">Sample finance flashcards</h2>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-[#5f5749]">
-              Real cards from the shipped decks — same text buyers get in the .apkg file.
+              Real cards, exactly as they appear in the deck you download.
             </p>
             <div className="mt-6 space-y-6">
               {samplePreviews.flatMap((deck) =>

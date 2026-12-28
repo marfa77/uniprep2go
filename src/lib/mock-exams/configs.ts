@@ -213,7 +213,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       "Each attempt draws 60 questions on the 2027 CFA Level I topic weights read on cfainstitute.org on 23 November 2026: Ethical and Professional Standards 7 (10–15%), Quantitative Methods 8 (11–14%), Economics 5 (6–9%), Financial Statement Analysis 7 (11–14%), Corporate Finance 4 (6–9%), Equities 7 (11–14%), Fixed Income 7 (11–14%), Derivatives and Risk Management 4 (6–9%), Alternative Investments 5 (6–9%), Portfolio Construction 6 (8–12%). The 300-item bank is distributed across those ten topics (Ethics 50, Quantitative Methods 25, Economics 25, Financial Statement Analysis 35, Corporate Finance 20, Equities 35, Fixed Income 35, Derivatives and Risk Management 20, Alternative Investments 25, and Portfolio Construction 30), so retakes are not the same 60 stems shuffled. Official exam: 180 three-option multiple-choice questions in two 135-minute sessions (4.5 hours); CFA Institute sets the minimum passing score (MPS) after each administration and does not publish a fixed percentage. Our items use four options at the same 90-second pace. UniPrep2Go readiness target: 70%. Not a full CFA Institute mock exam.",
     disclaimer: financeDisclaimer("CFA Institute"),
     description:
-      "A 60-question CFA Level 1 readiness diagnostic (free 25-question start) with weighted topic scoring, answer review, and a linked Anki deck repair plan for weak topics.",
+      "A 60-question CFA Level 1 readiness diagnostic (free 25-question start) with weighted topic scoring, answer review, and a study plan for weak topics.",
     examBody: "CFA Institute",
     lastUpdated: "2026-11-23",
   },
@@ -321,7 +321,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       "Original UniPrep2Go questions for the FRM Part 1 readiness check: a 300-item bank across the four Part 1 areas, mostly calculation and scenario questions with a teaching note on every wrong answer. Most were written for the mock; the rest are converted from worked examples in the 444-card FRM Part 1 Anki deck. Each attempt draws 50 in the topic mix, so retakes see new questions.",
     disclaimer: financeDisclaimer("GARP"),
     description:
-      "FRM Part 1 readiness diagnostic. The free start is 25 questions. The full check is 50 questions drawn from a 300-question bank, with weighted topic scoring, answer review, and a linked Anki deck repair plan for weak topics.",
+      "FRM Part 1 readiness diagnostic. The free start is 25 questions. The full check is 50 questions drawn from a 300-question bank, with weighted topic scoring, answer review, and a study plan for weak topics.",
     examBody: "GARP",
     lastUpdated: "2026-11-19",
   },
@@ -354,7 +354,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
       "Each attempt draws 60 questions weighted like FINRA's Series 7 outline (4 Seeks Business / 6 Opens Accounts / 42 Investment Recommendations / 8 Customer Instructions) from a 250-question bank of original scenario and calculation items, so Exam Pass retakes see new questions. Every wrong answer has a teaching note. Official Series 7 Top-Off: 130 questions (125 scored + 5 unscored pretest), 3 hours 45 minutes, passing score 72 on FINRA's equated scale, FINRA fee $395. UniPrep2Go readiness target: 72%. Not a full official FINRA practice exam.",
     disclaimer: financeDisclaimer("FINRA"),
     description:
-      "A 60-question Series 7 readiness diagnostic (free 25-question version) drawn from a 250-question bank: options, muni, margin, tax and Reg BI scenarios weighted by FINRA job function, with answer review and a linked Anki deck repair plan.",
+      "A 60-question Series 7 readiness diagnostic (free 25-question version) drawn from a 250-question bank: options, muni, margin, tax and Reg BI scenarios weighted by FINRA job function, with answer review and a study plan for weak topics.",
     examBody: "FINRA",
     lastUpdated: "2026-11-19",
   },

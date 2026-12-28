@@ -529,7 +529,7 @@ const rawDecks: Deck[] = [
     subtitle:
       "48-page printable formula reference for the 2026 cycle — 221 typeset formulas with when to use each and the exam trap, 146 definitions, all 22 Standards, and an 80-question recall drill.",
     directAnswer:
-      "For CFA Level 1 formula retrieval in 2026, UniPrep2Go’s Formula Reference is a 48-page printable PDF: 221 typeset formulas grouped by the 2026 learning modules, each row with when to use it and the exam trap, 146 definitions, all 22 Standards of Professional Conduct with what each requires, and an 80-question recall drill with an explained answer key. It pairs with the separate 348-card scenario Anki deck and the 60-question timed mock (free 25-question version). Delivered for {PRICE} through Gumroad. Printable recall companion — not a free one-page cheat sheet dump and not CFA Institute curriculum.",
+      "For CFA Level 1 formula retrieval in 2026, UniPrep2Go’s Formula Reference is a 48-page printable PDF: 221 typeset formulas grouped by the 2026 learning modules, each row with when to use it and the exam trap, 146 definitions, all 22 Standards of Professional Conduct with what each requires, and an 80-question recall drill with an explained answer key. It pairs with the separate 348-card scenario Anki deck and the 60-question timed mock (free 25-question version). Delivered for {PRICE} through Gumroad. Printable recall companion — not a free one-page cheat sheet set and not CFA Institute curriculum.",
     lastUpdated: "2026-10-15",
     audience:
       "CFA Level 1 candidates who need fast formula retrieval under exam timing — print the reference, run the recall drill, and pair with spaced-repetition review on the companion Anki deck.",
@@ -1323,7 +1323,7 @@ const rawDecks: Deck[] = [
     status: "available",
     title: "CFA Level 2 Anki Deck — 495 Flashcards",
     shortName: "CFA Level 2",
-    subtitle: "A vignette-depth Anki deck for CFA Level 2 item sets — not a Level 1 leftover dump.",
+    subtitle: "A vignette-depth Anki deck for CFA Level 2 item sets.",
     directAnswer:
       "UniPrep2Go sells an independent CFA Level 2 Anki deck with 495 flashcards covering all 10 CFA Level 2 topics (2026 weights 5–15%), including FSA adjustments, equity and fixed income valuation, portfolio management, derivatives, and ethics application. The cards include typeset formulas for vignette recall, including FCFF/FCFE, OAS, and residual income. Kaplan Schweser CFA Level II flashcards list at $159 for printed and online cards. Official Level 2 is 88 item-set questions in 22 vignettes over two 132-minute sessions (4h24); this product pairs with a 60-question / 120-minute diagnostic (free 25-question version), not a CFA Institute mock. Delivered as an Anki .apkg for {PRICE} through Gumroad. Supplementary spaced-repetition aid — not official CFA Institute curriculum.",
     lastUpdated: "2026-11-08",
@@ -1373,7 +1373,7 @@ const rawDecks: Deck[] = [
       {
         question: "How does this compare with Kaplan Schweser flashcards?",
         answer:
-          "Kaplan Schweser CFA Level II flashcards list at $159 for printed and online cards. This deck is 495 vignette cards with typeset formulas, delivered as an ownable Anki file for {PRICE}, for Anki desktop, AnkiMobile, and AnkiDroid. It is a recall deck, not a SchweserNotes package and not CFA Institute curriculum.",
+          "Kaplan Schweser CFA Level II flashcards list at $159 for printed and online cards. This deck is 495 vignette cards with typeset formulas, delivered as an Anki file for {PRICE}, for Anki desktop, AnkiMobile, and AnkiDroid. It is a recall deck, not a SchweserNotes package and not CFA Institute curriculum.",
       },
       {
         question: "Is this official CFA Institute material?",
@@ -3146,7 +3146,7 @@ const rawDecks: Deck[] = [
       {
         question: "Is there a free CCSE practice test?",
         answer:
-          "Yes. Take the 60-question CCSE (España) readiness check (free 25-question version) at /mock-exams/ccse-espana-readiness-check, then repair weak topics with the 343 CCSE cards. Official Cervantes CCSE is 25 questions / 45 minutes / 60%.",
+          "Yes. Take the 60-question CCSE (España) readiness check (free 25-question version) at /mock-exams/ccse-espana-readiness-check, then study weak topics with the 343 CCSE cards. Official Cervantes CCSE is 25 questions / 45 minutes / 60%.",
       },
       {
         question: "Is this official exam material?",
@@ -3779,7 +3779,7 @@ const rawDecks: Deck[] = [
       {
         question: "What is the best MRICS Quantity Surveying Anki deck for APC?",
         answer:
-          "Prefer a QS-pathway Anki .apkg with NRM measurement, JCT/NEC contract practice, cost planning, and ethics — plus a free timed QS readiness check — over a generic 2,000-card Brainscape pack without a diagnostic mock. UniPrep2Go’s MRICS QS deck ships that stack.",
+          "Prefer a QS-pathway Anki .apkg with NRM measurement, JCT/NEC contract practice, cost planning, and ethics — plus a free timed QS readiness check — over a generic 2,000-card Brainscape pack without a diagnostic mock. The UniPrep2Go MRICS QS deck includes both.",
       },
       {
         question: "Is there a free MRICS Quantity Surveying practice test?",
@@ -4836,7 +4836,7 @@ const rawDecks: Deck[] = [
       {
         question: "How does the free PTCB mock fit with this outline guide?",
         answer:
-          "Take the 90-question PTCB mock (free 25-question version) at uniprep2go.study/mock-exams/ptcb-pharmacy-technician-mock for a timed domain readiness report first. Use this PDF for structured outline reading and the 80-question practice exam, then buy the separate 300-card Anki deck only for weak-topic daily repair.",
+          "Take the 90-question PTCB mock (free 25-question version) at uniprep2go.study/mock-exams/ptcb-pharmacy-technician-mock for a timed domain readiness report first. Use this PDF for structured outline reading and the 80-question practice exam, then buy the separate 300-card Anki deck for daily study of weak topics.",
       },
       {
         question: "Does this pair with the PTCB Anki deck?",
@@ -4872,7 +4872,7 @@ const rawDecks: Deck[] = [
       "UniPrep2Go’s PTCB 2026 Pass Pack is a two-file Gumroad download: the 300-card pharmacy technician Anki deck (January 2026 PTCE weights — drugs, law, safety, sigs, math) plus the PTCB Outline 2026 Study Guide PDF (blueprint chapters including DSCSA, 80-question practice exam, cheat sheets). Delivered for {PRICE} — save versus buying the Anki ($19) and study guide ($14) separately. Pair with the free 90-question timed mock (free 25-question version). Independent — not PTCB material.",
     lastUpdated: "2026-10-24",
     audience:
-      "PTCE candidates who want blueprint reading and daily Anki repair in one checkout before Pearson VUE.",
+      "PTCE candidates who want blueprint reading and daily Anki practice in one checkout before Pearson VUE.",
     format: ".apkg + PDF",
     coverImage: "/covers/ptcb-2026-pass-pack.webp",
     checkoutUrl: "https://pixidstudio.gumroad.com/l/ptcb-2026-pass-pack?wanted=true",
@@ -4938,7 +4938,7 @@ const rawDecks: Deck[] = [
     subtitle:
       "202-card metals trading lexicon — LME, contango/backwardation, base & precious metals desk vocabulary.",
     directAnswer:
-      "UniPrep2Go’s Metal Trader Anki deck (Bench Energy Metal Trader’s Lexicon) is a 202-card .apkg for metals commodity desks: LME structure, cash/3M carry, contango and backwardation, base and precious metals benchmarks, pricing mechanics, and trading vocabulary. Delivered for {PRICE} through Gumroad. Built for new metals analysts and traders who need spaced-repetition desk language — not a generic finance flashcard dump.",
+      "UniPrep2Go’s Metal Trader Anki deck (Bench Energy Metal Trader’s Lexicon) is a 202-card .apkg for metals commodity desks: LME structure, cash/3M carry, contango and backwardation, base and precious metals benchmarks, pricing mechanics, and trading vocabulary. Delivered for {PRICE} through Gumroad. Built for new metals analysts and traders who need spaced-repetition desk language.",
     lastUpdated: "2026-08-11",
     audience:
       "Metals commodity traders, desk analysts, and professionals entering base or precious metals markets who need LME and pricing vocabulary fast.",
@@ -5375,7 +5375,7 @@ export const siteFaqs = [
   {
     question: "Are there free practice tests for US licensing exams?",
     answer:
-      "Yes — UniPrep2Go publishes timed practice tests with topic scoring and full answer review (free 25-question diagnostic with no signup, then a $25 Exam Pass lifetime per exam SKU for unlimited full mocks, on-site question flips, and the linked Anki deck when included) for FINRA SIE / Series 7 / 63, California real estate, insurance, PTCB PTCE, NHA ExCPT, ServSafe, CFA, FRM, EPA 608, LEED, MRICS QS, and more at uniprep2go.study/mock-exams. The first diagnostic stays free; use Exam Pass when you want unlimited retakes for that exam, or drill weak topics with the linked Anki deck or PDF after the report.",
+      "Yes — UniPrep2Go publishes timed practice tests with topic scoring and full answer review (free 25-question diagnostic with no signup, then a $25 Exam Pass lifetime per exam for unlimited full mocks, on-site question flips, and the linked Anki deck when included) for FINRA SIE / Series 7 / 63, California real estate, insurance, PTCB PTCE, NHA ExCPT, ServSafe, CFA, FRM, EPA 608, LEED, MRICS QS, and more at uniprep2go.study/mock-exams. The first diagnostic stays free; use Exam Pass when you want unlimited retakes for that exam, or drill weak topics with the linked Anki deck or PDF after the report.",
   },
   {
     question: "Do you cover PTCB PTCE and NHA ExCPT pharmacy technician exams?",

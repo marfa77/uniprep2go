@@ -887,7 +887,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     examKey: "citizenship-naturalization-bundle",
     pageHeading: "Citizenship & Naturalization Civics Bundle — Facts & Prep",
     intro:
-      "UniPrep2Go’s Citizenship & Naturalization Anki Bundle packages six country civics decks (Germany, France, UK, Canada, Australia, United States) for spaced-repetition repair after free readiness checks. This page summarizes how the bundle maps to official pathways — not official government exam material.",
+      "UniPrep2Go’s Citizenship & Naturalization Anki Bundle packages six country civics decks (Germany, France, UK, Canada, Australia, United States) for spaced-repetition study after free readiness checks. This page summarizes how the bundle maps to official pathways — not official government exam material.",
     exam_facts: {
       exam_name: "Multi-country citizenship civics prep (bundle)",
       administered_by:
@@ -912,7 +912,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       { domain: "United States — USCIS civics", weight: "1 of 6 decks" },
     ],
     high_yield_facts: [
-      "Take the free country readiness check first — the Anki bundle is for daily repair of weak civics domains.",
+      "Take the free country readiness check first — the Anki bundle is for daily study of weak civics domains.",
       "Language certificates (DELF, Goethe, IELTS, etc.) are separate products from civics Anki.",
       "Swiss Staatskunde is a separate Swiss Citizenship Anki Bundle (DE/FR/IT), not part of the six-country pack.",
       "Always verify current official handbooks and pass rules on the government site for your destination country.",
@@ -1471,7 +1471,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Does UniPrep2Go sell a Digital SAT Anki deck?",
-        a: "Yes. The Digital SAT Anki Deck is a live $11 uniprep2go.study checkout .apkg with 160 unique cards (88 Reading and Writing + 72 Math) from the same validated bank as the 49-question / 70-minute readiness check (free 25-question version). It is not a waitlist product. Bluebook remains the official adaptive full-length practice.",
+        a: "Yes. The Digital SAT Anki Deck has 160 unique cards (88 Reading and Writing + 72 Math) from the same validated bank as the 49-question / 70-minute readiness check (free 25-question version). Bluebook remains the official adaptive full-length practice.",
       },
     ],
     trademark_note:
@@ -3141,7 +3141,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "Belgium has no single nationwide citizenship MCQ in force today — Flanders uses MO + Dutch within inburgering; a federal civic test remains proposed only.",
       "MO is course-based under AgII rules: you typically cannot skip straight to a public free MCQ bank — the standaardtest follows course completion.",
       "MO test score counts for 60% of the MO component; teacher process evaluation counts for 40% (attendance, participation, core skills).",
-      "Dutch A2 evidence (NT2) is a separate inburgering pillar — Netherlands Inburgering KNM decks do not substitute for Flanders MO civics.",
+      "Dutch A2 evidence (NT2) is a separate requirement — Netherlands Inburgering KNM decks do not substitute for Flanders MO civics.",
       "Official standaardtest MO is 41 digital MCQ in max 120 minutes (11 sokkelvragen). UniPrep2Go’s 60-question Dutch diagnostic (free 25-question version; 45 min / 70%) is independent theme practice — not AgII items and not the official form.",
     ],
     candidate_qa: [
@@ -3203,7 +3203,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "Migri organises the test; the University of Helsinki writes the learning material and questions, published around the turn of 2026–2027, with the first sittings expected around March 2027.",
       "Test language is Finnish or Swedish — not English. Digital multiple-choice, taken on site in seven planned locations (capital region, Tampere, Turku, Oulu, Vaasa, Kuopio, Rovaniemi).",
       "Exemptions: Finnish/Swedish matriculation exam, a higher-education degree completed in Finland in Finnish or Swedish, or very weighty reasons.",
-      "UniPrep2Go offers a 60-question / 45-minute / 70% Finnish diagnostic (free 25-question version) drawn from a 120-question unique bank (30 per theme), plus a 120-card Anki .apkg for spaced recall on the linked deck page.",
+      "UniPrep2Go offers a 60-question / 45-minute / 70% Finnish diagnostic (free 25-question version) drawn from a 120-question bank (30 per theme), plus a 120-card Anki .apkg on the linked deck page.",
     ],
     candidate_qa: [
       {
@@ -3648,7 +3648,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s CBCS readiness check the official NHA exam?",
-        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent diagnostic. The matching Anki deck is planned (waitlist) — not a live live deck SKU yet. Not NHA material.",
+        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent diagnostic. There is no Anki deck for this exam. Not NHA material.",
       },
     ],
     trademark_note:
@@ -3706,7 +3706,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "NHA exams in the candidate handbook use a 200–500 scale with a passing scaled score of 390.",
       "Communication/professionalism and patient encounter are the heaviest domains (21 scored each); billing is only 11 — do not treat CMAA as a coding exam.",
       "CMAA is front-office admin — not NHA CCMA, not CBCS, and not AAPC CPC.",
-      "UniPrep2Go’s check is a 60-question / 50-minute diagnostic (free 25-question version); the matching Anki deck is planned (waitlist), not a live live deck SKU.",
+      "UniPrep2Go’s check is a 60-question / 50-minute diagnostic (free 25-question version). There is no Anki deck for this exam.",
     ],
     candidate_qa: [
       {
@@ -3723,7 +3723,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s CMAA readiness check the official NHA exam?",
-        a: "No. The 60-question / 50-minute check (free 25-question version) is an independent diagnostic. The matching Anki deck is planned (waitlist). Not NHA material.",
+        a: "No. The 60-question / 50-minute check (free 25-question version) is an independent diagnostic. There is no Anki deck for this exam. Not NHA material.",
       },
     ],
     trademark_note:
@@ -3789,7 +3789,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s cosmetology readiness check the official NIC exam?",
-        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent diagnostic. The matching Anki deck is planned (waitlist). Not NIC, PSI, or state-board material.",
+        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent diagnostic. There is no Anki deck for this exam. Not NIC, PSI, or state-board material.",
       },
     ],
     trademark_note:
@@ -3837,7 +3837,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "UniPrep2Go’s check is a longer 60-question / 75-minute diagnostic drawn from a 120-item bank (free 25-question version) with four topic buckets — not a DMV form.",
       "General Knowledge is not the skills/road test (vehicle inspection, basic controls, road).",
       "Class A applicants usually also need Combination Vehicles knowledge; air-brake vehicles need the Air Brakes knowledge test.",
-      "Study your state’s official CDL manual first — free third-party banks (CristCDL, US Permit Prep, state DMV practice) win on volume; UniPrep wins on a no-signup timed diagnostic plus a planned 120-card Anki waitlist, not a live download.",
+      "Study your state’s official CDL manual first — free question banks such as CristCDL and US Permit Prep have more questions; this one is timed, needs no signup and scores you by topic.",
     ],
     candidate_qa: [
       {
@@ -3846,7 +3846,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s CDL readiness check the official DMV exam?",
-        a: "No. The 60-question / 75-minute check is drawn from a 120-item bank (free 25-question version). The matching Anki deck is planned at 120 cards and is not a live download. Not a state DMV or FMCSA exam.",
+        a: "No. The 60-question / 75-minute check is drawn from a 120-item bank (free 25-question version). There is no Anki deck for this exam. Not a state DMV or FMCSA exam.",
       },
       {
         q: "Does this include the skills test or HazMat?",
@@ -3895,7 +3895,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "No single national armed-security MCQ — confirm your state’s hours, written cut score, and range rules.",
       "UniPrep2Go’s check is a 60-question / 75-minute written diagnostic (free 25-question version) — not a board exam and not range qualification.",
-      "≠ Unarmed security officer / guard-card-only pathway (separate UniPrep mock exists).",
+      "Not the same as Unarmed security officer / guard-card-only pathway (separate UniPrep mock exists).",
       "Firearms training hours and FOID/CCW-style prerequisites are state-specific.",
     ],
     candidate_qa: [
@@ -3905,7 +3905,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s armed security check the official exam?",
-        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent written diagnostic. The matching Anki deck is planned (waitlist). Not a state board exam.",
+        a: "No. The 60-question / 75-minute check (free 25-question version) is an independent written diagnostic. There is no Anki deck for this exam. Not a state board exam.",
       },
       {
         q: "Does this include the firearms range test?",
@@ -3955,7 +3955,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "Official AVA: typically 100 questions / 150 minutes / 75% / $100 — verify at VetMedTeam enrollment.",
       "Eligibility: graduate of a NAVTA-approved VA program + program code + exam mentor.",
       "UniPrep2Go’s check is a shorter 60-question / 75-minute diagnostic (free 25-question version) — not a full-length AVA form.",
-      "≠ VTNE / veterinary technician credential.",
+      "Not the same as VTNE / veterinary technician credential.",
     ],
     candidate_qa: [
       {
@@ -4024,7 +4024,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "Errors in a signed note are corrected by a dated, timed, attributed addendum — never by deleting text or backdating a late entry.",
       "Never document a review of systems or exam element that was not actually performed, and edit template defaults to match the encounter.",
       "Many scribe jobs require no certification at all — check the posting before paying for an exam.",
-      "≠ NHA CCMA / CMA (AAMA).",
+      "Not the same as NHA CCMA / CMA (AAMA).",
     ],
     candidate_qa: [
       {
@@ -4033,7 +4033,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep2Go’s medical scribe check the official exam?",
-        a: "No. The 60-question / 75-minute / 70% check (free 25-question version) is an independent multiple-choice diagnostic with topic scoring, drawn from a 120 unique bank. The matching Anki deck is Exam Pass $25 (lifetime) · 120 cards on uniprep2go.study. Not AHDPG, ACMSS, or employer material.",
+        a: "No. The 60-question / 75-minute / 70% check (free 25-question version) is an independent multiple-choice diagnostic with topic scoring, drawn from a bank of 120 questions. The matching Anki deck has 120 cards and is included in the $25 Exam Pass. Not AHDPG, ACMSS, or employer material.",
       },
       {
         q: "Is a scribe exam the same as CCMA or CMA?",
@@ -4100,7 +4100,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s BLS check an official AHA course?",
-        a: "No. The 60-question diagnostic (free 25-question version) is independent practice. The matching Anki deck is planned (waitlist). Passing this page does not issue a BLS Provider card.",
+        a: "No. The 60-question diagnostic (free 25-question version) is independent practice. There is no Anki deck for this exam. Passing this page does not issue a BLS Provider card.",
       },
       {
         q: "What changed for infant CPR in 2025?",
@@ -4114,7 +4114,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     examKey: "safe-mlo",
     pageHeading: "SAFE MLO Exam — Facts, NMLS Outline & Prep",
     intro:
-      "The SAFE Mortgage Loan Originator National Test with Uniform State Test content is the NMLS national exam for residential MLOs. Official sittings are 120 items (115 scored + 5 pretest) in 190 minutes with a 75% passing score under the SAFE Act. UniPrep2Go’s check is a 120-question / 120-minute / 70% readiness diagnostic (free 25-question version) from a 240 unique bank, paired with a live Exam Pass $25 (lifetime) · 240-card Anki. Independent prep — not NMLS exam material.",
+      "The SAFE Mortgage Loan Originator National Test with Uniform State Test content is the NMLS national exam for residential MLOs. Official sittings are 120 items (115 scored + 5 pretest) in 190 minutes with a 75% passing score under the SAFE Act. UniPrep2Go’s check is a 120-question / 120-minute / 70% readiness diagnostic (free 25-question version) from a bank of 240 questions. The $25 Exam Pass adds a 240-card Anki deck. Independent prep — not NMLS exam material.",
     exam_facts: {
       exam_name: "SAFE Mortgage Loan Originator National Test with Uniform State Test Content",
       administered_by: "NMLS / CSBS (Prometric delivery)",
@@ -4149,7 +4149,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "Linked Anki is live at Exam Pass $25 (lifetime) · 240 unique cards from the same bank (Exam Pass retakes are not a 120-stem shuffle).",
     ],
     high_yield_facts: [
-      "Official national: 120 items / 190 min / 75%; UniPrep check: 120Q / 120m / 70% from a 240 unique bank (free 25-question version).",
+      "Official national: 120 items / 190 min / 75%; UniPrep check: 120Q / 120m / 70% from a bank of 240 questions (free 25-question version).",
       "TRID: Loan Estimate within 3 business days of application; Closing Disclosure generally 3 business days before consummation.",
       "RESPA §8 prohibits kickbacks and unearned fees for settlement-service referrals.",
       "ATR/QM rules require documenting ability to repay — QM is a compliance path, not an ATR exemption.",
@@ -4161,7 +4161,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s SAFE MLO check the official NMLS exam?",
-        a: "No. It is an independent diagnostic. The matching Anki deck is a live Exam Pass $25 (lifetime) · 240-card .apkg on uniprep2go.study. Not NMLS material.",
+        a: "No. It is an independent diagnostic. The matching Anki deck is a 240-card Anki file, included in the $25 Exam Pass. Not NMLS material.",
       },
     ],
     trademark_note:
@@ -4171,7 +4171,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     examKey: "abo-ncle-noce",
     pageHeading: "ABO Optician (NOCE) Exam — Facts & Prep",
     intro:
-      "The ABO-NCLE National Opticianry Competency Exam (NOCE / ABO Basic) certifies spectacle-dispensing opticians. Official sittings are typically 125 multiple-choice questions in 2 hours (about 100 scored + pretest) with a criterion-referenced Modified Angoff pass — ABO-NCLE does not publish a percent cut. UniPrep2Go’s check is a 60-question / 75-minute / 70% diagnostic (free 25-question version) from a 220 unique bank, paired with a live Exam Pass $25 (lifetime) · 220-card Anki. Spectacle NOCE only — not NCLE contacts and not optometry. Independent prep — not ABO-NCLE material.",
+      "The ABO-NCLE National Opticianry Competency Exam (NOCE / ABO Basic) certifies spectacle-dispensing opticians. Official sittings are typically 125 multiple-choice questions in 2 hours (about 100 scored + pretest) with a criterion-referenced Modified Angoff pass — ABO-NCLE does not publish a percent cut. UniPrep2Go’s check is a 60-question / 75-minute / 70% diagnostic (free 25-question version) from a bank of 220 questions. The $25 Exam Pass adds a 220-card Anki deck. Spectacle NOCE only — not NCLE contacts and not optometry. Independent prep — not ABO-NCLE material.",
     exam_facts: {
       exam_name: "National Opticianry Competency Examination (NOCE / ABO Basic)",
       administered_by: "ABO-NCLE (Prometric delivery)",
@@ -4200,7 +4200,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "Linked Anki is live at Exam Pass $25 (lifetime) · 220 unique cards from the same bank as the timed 60Q diagnostic (free 25-question version).",
     ],
     high_yield_facts: [
-      "Official NOCE ≈ 125Q / 2h, criterion-referenced pass; UniPrep check is 60Q / 75m / 70% (free 25-question version) from a 220 unique bank + Exam Pass $25 (lifetime) · 220 Anki.",
+      "Official NOCE ≈ 125Q / 2h, criterion-referenced pass; UniPrep check is 60Q / 75m / 70% (free 25-question version) from a bank of 220 questions, with a 220-card Anki deck in the $25 Exam Pass.",
       "Index of refraction governs how much light slows/bends; Abbe number tracks dispersion.",
       "Vertex distance changes effective power for higher prescriptions.",
     ],
@@ -4255,7 +4255,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "UniPrep Anki is live at Exam Pass $25 (lifetime) · 120 unique cards paired with a 60Q timed diagnostic (free 25-question version) from the same 120 bank.",
     ],
     high_yield_facts: [
-      "Official SPI ≈ 110 Q / 2 h / scaled 555; UniPrep’s check is 60 Q / 75 min / 70% from a 120 unique bank (free 25-question version).",
+      "Official SPI ≈ 110 Q / 2 h / scaled 555; UniPrep’s check is 60 Q / 75 min / 70% from a bank of 120 questions (free 25-question version).",
       "Propagation speed c = fλ; acoustic impedance Z = density × speed.",
       "Spatial pulse length = n × λ; axial resolution ≈ SPL/2.",
       "Doppler shift fd = 2 v f0 cosθ / c; shift ≈ 0 at 90°.",
@@ -4264,11 +4264,11 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     candidate_qa: [
       {
         q: "How many questions are on the ARDMS SPI exam?",
-        a: "About 110 multiple-choice questions in 2 hours. The scaled passing score is 555 on a 300–700 scale. UniPrep’s check is a shorter 60-question / 75-minute diagnostic (free 25-question version) drawn from a 120 unique bank.",
+        a: "About 110 multiple-choice questions in 2 hours. The scaled passing score is 555 on a 300–700 scale. UniPrep’s check is a shorter 60-question / 75-minute diagnostic (free 25-question version) drawn from a bank of 120 questions.",
       },
       {
         q: "Is UniPrep’s SPI check the official ARDMS exam?",
-        a: "No. The 60-question check (free 25-question version) is independent text/physics practice. The matching Anki deck is a live Exam Pass $25 (lifetime) · 120-card .apkg on uniprep2go.study. Not ARDMS/Inteleos material.",
+        a: "No. The 60-question check (free 25-question version) is independent text/physics practice. The matching Anki deck is a 120-card Anki file, included in the $25 Exam Pass. Not ARDMS/Inteleos material.",
       },
       {
         q: "Does SPI include ABD or OB image items?",
@@ -4337,7 +4337,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s MLT check the official ASCP exam?",
-        a: "No. The 60-question check (free 25-question version) is independent practice. The matching Anki deck is planned (waitlist). Not ASCP BOC material.",
+        a: "No. The 60-question check (free 25-question version) is independent practice. There is no Anki deck for this exam. Not ASCP BOC material.",
       },
       {
         q: "Is MLT the same as MLS?",
@@ -4405,7 +4405,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s MLS check the official ASCP exam?",
-        a: "No. The 60-question check (free 25-question version) is independent practice. The matching Anki deck is planned (waitlist). Not ASCP BOC material.",
+        a: "No. The 60-question check (free 25-question version) is independent practice. There is no Anki deck for this exam. Not ASCP BOC material.",
       },
       {
         q: "Is MLS the same as MLT?",
@@ -4460,7 +4460,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s Bachelors check the official ASWB exam?",
-        a: "No. Independent 60-question practice. Matching Anki is planned (waitlist). Not ASWB material.",
+        a: "No. Independent 60-question practice. There is no Anki deck for this exam. Not ASWB material.",
       },
       {
         q: "Is ASWB Bachelors the same as Clinical / LCSW?",
@@ -4513,7 +4513,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s Clinical check the official ASWB exam?",
-        a: "No. Independent 60-question practice. Matching Anki is planned (waitlist). Not ASWB material.",
+        a: "No. Independent 60-question practice. There is no Anki deck for this exam. Not ASWB material.",
       },
       {
         q: "Is ASWB Clinical the same as Bachelors / LSW?",
@@ -4559,7 +4559,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Official NIC Barber Styling theory (2026 CIB): 110 items (100 scored) / 90 min. UniPrep: 60Q / 75 min / 70%.",
       "Practical/skills exam is separate. California and some states use a different written form.",
-      "≠ NIC Cosmetology Theory (separate NIC theory form).",
+      "Not the same as NIC Cosmetology Theory (separate NIC theory form).",
     ],
     candidate_qa: [
       {
@@ -4568,7 +4568,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s Barber check the official NIC exam?",
-        a: "No. Independent theory practice. Matching Anki is planned. Not NIC or state-board material. Practical exam is separate.",
+        a: "No. Independent theory practice. There is no Anki deck for this exam. Not NIC or state-board material. Practical exam is separate.",
       },
     ],
     trademark_note:
@@ -4609,7 +4609,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Typical MACE: 60Q / 2h. UniPrep: 60Q / 75 min / 70%.",
       "Medication aides work under nurse supervision — do not independently change doses or start IVs.",
-      "≠ NNAAP CNA (70Q / 2h written + skills) and ≠ LPN/RN.",
+      "Not the same as NNAAP CNA (70Q / 2h written + skills) or LPN/RN.",
     ],
     candidate_qa: [
       {
@@ -4618,7 +4618,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s Medication Aide check the official MACE?",
-        a: "No. Independent practice. Matching Anki is planned. Not NCSBN/Credentia/state-board material.",
+        a: "No. Independent practice. There is no Anki deck for this exam. Not NCSBN/Credentia/state-board material.",
       },
     ],
     trademark_note:
@@ -4654,7 +4654,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Official NIC Nail Technology Theory: 110 (100 scored) / 90 min.",
       "UniPrep: 60Q / 75 min / 70% diagnostic. Practical separate.",
-      "≠ Cosmetology Theory and ≠ Barber Theory.",
+      "Not the same as Cosmetology Theory or Barber Theory.",
     ],
     candidate_qa: [
       {
@@ -4663,7 +4663,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s Nail Technician check the official NIC exam?",
-        a: "No. Independent practice. Matching Anki is planned. Not NIC or state-board material. Not Cosmetology or Barber Theory.",
+        a: "No. Independent practice. There is no Anki deck for this exam. Not NIC or state-board material. Not Cosmetology or Barber Theory.",
       },
     ],
     trademark_note:
@@ -4673,7 +4673,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     examKey: "nsca-cpt",
     pageHeading: "NSCA-CPT Exam — Facts & Prep",
     intro:
-      "The NSCA Certified Personal Trainer (NSCA-CPT) exam is 155 questions (140 scored + 15 pretest) in 3 hours with a scaled pass of 70, including 25–35 video/image items. Domain weights: client consultation/assessment 23%, program planning 29%, program execution 36%, safety/legal 12%. UniPrep’s check is 60 questions in 75 minutes, drawn from a 120-item text bank (free 25-question version). The linked deck is planned, not a live download. Independent prep — not NSCA exam material. Not CSCS (two papers) and not NASM/ACE/ACSM CPT.",
+      "The NSCA Certified Personal Trainer (NSCA-CPT) exam is 155 questions (140 scored + 15 pretest) in 3 hours with a scaled pass of 70, including 25–35 video/image items. Domain weights: client consultation/assessment 23%, program planning 29%, program execution 36%, safety/legal 12%. UniPrep’s check is 60 questions in 75 minutes, drawn from a 120-item text bank (free 25-question version). There is no Anki deck for this exam. Independent prep — not NSCA exam material. Not CSCS (two papers) and not NASM/ACE/ACSM CPT.",
     exam_facts: {
       exam_name: "NSCA Certified Personal Trainer (NSCA-CPT®)",
       administered_by: "National Strength and Conditioning Association (NSCA)",
@@ -4695,17 +4695,17 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     whats_changed: [
       "NSCA-CPT is one 3-hour paper with video items — CSCS is two separately scored papers.",
-      "UniPrep mock is 60Q / 75 min text-only, drawn from a 120-item bank — no video items. The Anki file is planned, not a live download.",
+      "UniPrep mock is 60Q / 75 min text-only, drawn from a 120-item bank — no video items. There is no Anki deck for this exam.",
     ],
     high_yield_facts: [
       "Official NSCA-CPT: 155Q / 3h / scaled 70.",
-      "UniPrep: 60Q / 75 min / 70% diagnostic from a 120-item text bank. Deck is planned.",
-      "≠ CSCS and ≠ NASM/ACE/ACSM CPT.",
+      "UniPrep: 60Q / 75 min / 70% diagnostic from a 120-item text bank. There is no Anki deck for this exam.",
+      "Not the same as CSCS or NASM/ACE/ACSM CPT.",
     ],
     candidate_qa: [
       {
         q: "How many questions are on the NSCA-CPT exam?",
-        a: "155 questions (140 scored + 15 pretest) in 3 hours, including 25–35 video/image items. Scaled pass is 70. UniPrep’s check is 60 questions in 75 minutes, drawn from a 120-item bank (free 25-question version), with no video items. The linked deck is planned.",
+        a: "155 questions (140 scored + 15 pretest) in 3 hours, including 25–35 video/image items. Scaled pass is 70. UniPrep’s check is 60 questions in 75 minutes, drawn from a 120-item bank (free 25-question version), with no video items. There is no Anki deck for this exam.",
       },
       {
         q: "Is NSCA-CPT the same as CSCS?",
@@ -4744,7 +4744,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Official PHR: 90 scored + 25 pretest / 2h / scaled 500.",
       "UniPrep: 60Q / 75 min / 70% diagnostic.",
-      "≠ SPHR and ≠ SHRM-CP.",
+      "Not the same as SPHR or SHRM-CP.",
     ],
     candidate_qa: [
       {
@@ -4787,7 +4787,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "No national PT aide exam. UniPrep: 60Q / 75 min / 70%.",
       "Work under PT/PTA direction. Do not evaluate or progress the plan.",
-      "≠ NPTE and ≠ PTA.",
+      "Not the same as NPTE or PTA.",
     ],
     candidate_qa: [
       {
@@ -4796,7 +4796,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is this the NPTE or PTA exam?",
-        a: "No. The NPTE is for PT and PTA licensure. This check is aide-scope only. Matching Anki is planned.",
+        a: "No. The NPTE is for PT and PTA licensure. This check is aide-scope only. There is no Anki deck for this exam.",
       },
     ],
     trademark_note:
@@ -4833,7 +4833,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Official Core: three tests (56/85, 40 SR+2 essays/100, 56/90).",
       "UniPrep: 60Q / 75 min combined SR diagnostic.",
-      "≠ Praxis Special Education 5355 and ≠ Elementary 5001.",
+      "Not the same as Praxis Special Education 5355 or Elementary 5001.",
     ],
     candidate_qa: [
       {
@@ -4842,7 +4842,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s Praxis Core check the official ETS exam?",
-        a: "No. Independent practice. Matching Anki is planned. Not ETS material. Not Special Education 5355.",
+        a: "No. Independent practice. There is no Anki deck for this exam. Not ETS material. Not Special Education 5355.",
       },
     ],
     trademark_note:
@@ -4876,7 +4876,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "Typical 5355: 120Q / 2h. UniPrep: 60Q / 75 min / 70%.",
-      "≠ Praxis Core academic-skills tests.",
+      "Not the same as Praxis Core academic-skills tests.",
     ],
     candidate_qa: [
       {
@@ -4885,7 +4885,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is this Praxis Core?",
-        a: "No. Praxis Core is 5713/5723/5733 academic skills. This check is special-education content. Matching Anki is planned.",
+        a: "No. Praxis Core is 5713/5723/5733 academic skills. This check is special-education content. There is no Anki deck for this exam.",
       },
     ],
     trademark_note:
@@ -4917,7 +4917,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "PN L1 is a coaching cert. UniPrep: 60Q / 75 min / 70%.",
-      "≠ RDN and ≠ CPT.",
+      "Not the same as RDN or CPT.",
     ],
     candidate_qa: [
       {
@@ -4926,7 +4926,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is UniPrep’s PN L1 check the official Precision Nutrition exam?",
-        a: "No. Independent practice. Matching Anki is planned. Not Precision Nutrition material.",
+        a: "No. Independent practice. There is no Anki deck for this exam. Not Precision Nutrition material.",
       },
     ],
     trademark_note:
@@ -4958,7 +4958,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "State-specific. UniPrep: 60Q / 75 min / 70% unarmed diagnostic.",
-      "≠ armed security / firearms qualification.",
+      "Not the same as armed security / firearms qualification.",
     ],
     candidate_qa: [
       {
@@ -4967,7 +4967,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is this the armed guard exam?",
-        a: "No. This check is unarmed. Firearm qualification is separate. Matching Anki is planned.",
+        a: "No. This check is unarmed. Firearm qualification is separate. There is no Anki deck for this exam.",
       },
     ],
     trademark_note:
@@ -4999,7 +4999,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "No national form. WPI Class I is often 100 scored questions in 3 hours. UniPrep: 60Q / 75 min from a 120-item bank.",
-      "≠ water treatment operator (drinking water).",
+      "Not the same as water treatment operator (drinking water).",
     ],
     candidate_qa: [
       {
@@ -5008,7 +5008,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is this the drinking-water treatment exam?",
-        a: "No. This check is wastewater. Water treatment operator 1 is a separate UniPrep mock. Matching Anki is planned and is not a live download.",
+        a: "No. This check is wastewater. Water treatment operator 1 is a separate UniPrep mock. There is no Anki deck for this exam.",
       },
     ],
     trademark_note:
@@ -5018,7 +5018,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     examKey: "electrical-journeyman",
     pageHeading: "Electrical Journeyman — Facts & Prep",
     intro:
-      "Journeyman electrician licensing exams are state- or locality-specific (NEC cycle year, open-book rules, and vendor differ). There is no single national Q-count. UniPrep’s check is a 60-question / 75-minute diagnostic drawn from a 120-item bank (free 25-question version). The matching Anki deck is planned at 120 cards and is not a live download. Independent prep — not a license. Not a master electrician exam.",
+      "Journeyman electrician licensing exams are state- or locality-specific (NEC cycle year, open-book rules, and vendor differ). There is no single national Q-count. UniPrep’s check is a 60-question / 75-minute diagnostic drawn from a 120-item bank (free 25-question version). There is no Anki deck for this exam. Independent prep — not a license. Not a master electrician exam.",
     exam_facts: {
       exam_name: "Journeyman electrician written exam (state / local)",
       administered_by: "State or local electrical boards (often PSI / Prometric)",
@@ -5040,7 +5040,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "State-specific NEC exam. UniPrep: 60Q / 75 min / 70%, drawn from a 120-item bank.",
-      "≠ master electrician / contractor license.",
+      "Not the same as master electrician / contractor license.",
     ],
     candidate_qa: [
       {
@@ -5049,7 +5049,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is this the master electrician exam?",
-        a: "No. This check is journeyman-level. The matching Anki deck is planned at 120 cards and is not a live download. Independent prep — not NFPA or board material.",
+        a: "No. This check is journeyman-level. There is no Anki deck for this exam. Independent prep — not NFPA or board material.",
       },
     ],
     trademark_note:
@@ -5081,12 +5081,12 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "UniPrep: 60Q / 75 min / 70% Core-style diagnostic.",
-      "≠ NATE specialty (A/C, heat pump, gas furnace).",
+      "Not the same as NATE specialty (A/C, heat pump, gas furnace).",
     ],
     candidate_qa: [
       {
         q: "Is UniPrep’s NATE Core check the official NATE exam?",
-        a: "No. Independent practice. Matching Anki is planned. Not NATE material. Not a specialty exam.",
+        a: "No. Independent practice. There is no Anki deck for this exam. Not NATE material. Not a specialty exam.",
       },
       {
         q: "Is this EPA 608?",
@@ -5122,7 +5122,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "State-specific plumbing code exam. UniPrep: 60Q / 75 min / 70%.",
-      "≠ master plumber license.",
+      "Not the same as master plumber license.",
     ],
     candidate_qa: [
       {
@@ -5131,7 +5131,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       },
       {
         q: "Is this the master plumber exam?",
-        a: "No. This check is journeyman-level. Matching Anki is planned.",
+        a: "No. This check is journeyman-level. There is no Anki deck for this exam.",
       },
     ],
     trademark_note:

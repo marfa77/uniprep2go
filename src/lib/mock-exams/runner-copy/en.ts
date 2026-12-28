@@ -14,7 +14,7 @@ export const EN: MockRunnerCopy = {
   reviewEyebrow: "Exam · review",
   reviewTitle: "Your results are ready",
   reviewLead: (seeResultsLabel) =>
-    `Tap ${seeResultsLabel} for your topic scores and repair plan. Unanswered items count as incorrect — you can finish early anytime.`,
+    `Tap ${seeResultsLabel} for your topic scores and study plan. Unanswered items count as incorrect — you can finish early anytime.`,
   reviewProgress: (answered, total, elapsed) => `${answered} of ${total} answered · ${elapsed} elapsed`,
   timeUp: "Time is up — open your readiness report below.",
   jumpToQuestion: "Jump to a question (optional)",

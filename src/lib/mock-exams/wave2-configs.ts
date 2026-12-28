@@ -29,7 +29,7 @@ export const wave2MockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "Mapped to NHA CBCS themes (coding, claims, compliance, revenue cycle). Official CBCS is 100 scored + 25 pretest / 3 hours / scaled 390 — this check is a shorter diagnostic. Not an NHA certification exam.",
     description:
-      "60-question NHA CBCS readiness check (free 25-question version) for medical billing and coding specialist candidates — then join the planned Anki waitlist for spaced repair.",
+      "60-question NHA CBCS readiness check (free 25-question version) for medical billing and coding specialist candidates.",
     examBody: "NHA",
     questionSourceNote: "Original UniPrep2Go bank: 120 unique scenario items, 60 drawn per attempt across coding, claims, compliance and revenue cycle (expanded and reviewed 2026-10-15).",
     lastUpdated: "2026-10-15",
@@ -114,7 +114,7 @@ export const wave2MockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "NIC Cosmetology Theory themes (scientific concepts, hair, skin/nails). Official NIC form is typically 110 items (100 scored) / 90 minutes — this check is a shorter diagnostic. State CIBs and pass scores vary. Not a PSI/NIC exam.",
     description:
-      "60-question cosmetology theory readiness check (free 25-question version) (NIC-style) — then join the planned Anki waitlist for spaced repair.",
+      "60-question cosmetology theory readiness check (free 25-question version) (NIC-style).",
     examBody: "NIC / PSI / state board",
     questionSourceNote: "Original UniPrep2Go local bank (Wave 2).",
     lastUpdated: "2026-09-07",
@@ -187,7 +187,7 @@ export const wave2MockExamConfigs: MockExamConfig[] = [
       { id: "security-rules", label: "Security awareness & rules" },
     ]),
     officialSourceNote:
-      "The H endorsement is a knowledge test plus a TSA threat assessment. It is not a CDL by itself. Table 1 materials are placarded at any amount; Table 2 at 1,001 lb. A required railroad stop is 15 to 50 feet before the nearest rail. This UniPrep2Go check is 60 questions / 75 minutes from a 120-item bank. Not FMCSA or TSA material. The Anki deck is planned, not a live download.",
+      "The H endorsement is a knowledge test plus a TSA threat assessment. It is not a CDL by itself. Table 1 materials are placarded at any amount; Table 2 at 1,001 lb. A required railroad stop is 15 to 50 feet before the nearest rail. This UniPrep2Go check is 60 questions / 75 minutes from a 120-item bank. Not FMCSA or TSA material. There is no Anki deck for this exam.",
     description:
       "60-question / 75-minute CDL HazMat check (free first 25) from a 120-item bank. The H endorsement is a knowledge test plus TSA screening.",
     lastUpdated: "2026-10-29",
@@ -244,7 +244,7 @@ export const wave2MockExamConfigs: MockExamConfig[] = [
       { id: "nutrition-biz", label: "Nutrition, behavior & business" },
     ]),
     officialSourceNote:
-      "ISSA CPT knowledge themes. This UniPrep2Go check is 60 questions / 75 minutes from a 120-item bank. No official question count is stated here. The Anki deck is planned, not a live download. Not an ISSA exam.",
+      "ISSA CPT knowledge themes. This UniPrep2Go check is 60 questions / 75 minutes from a 120-item bank. No official question count is stated here. There is no Anki deck for this exam. Not an ISSA exam.",
     description:
       "60-question / 75-minute ISSA CPT check (free first 25) from a 120-item bank. Knowledge practice, not an ISSA exam.",
     lastUpdated: "2026-10-29",

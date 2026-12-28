@@ -23,7 +23,7 @@ export const denmarkIndfoedsretsproevenPost: BlogPostDraft = {
     mockLabel: "Take the free Denmark Indfødsretsprøven readiness check",
     deckLabel: "Get the Indfødsretsprøven Anki deck",
     summary:
-      "Take the free Denmark Indfødsretsprøven readiness check for official-material themes, society and values-style practice with instant scoring. Then repair weak topics with the Indfødsretsprøven Anki deck, and drill language with the Danish Prøve i Dansk deck on Prep2Go. Register with a test provider at least 5 weeks before the test date.",
+      "Take the free Denmark Indfødsretsprøven readiness check for official-material themes, society and values-style practice with instant scoring. Then study weak topics with the Indfødsretsprøven Anki deck, and drill language with the Danish Prøve i Dansk deck on Prep2Go. Register with a test provider at least 5 weeks before the test date.",
     extraLinks: [
       {
         href: "https://www.prep2go.study/shop/deck/danish-prove-i-dansk-anki-deck",

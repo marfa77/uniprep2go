@@ -590,7 +590,7 @@ export default async function DeckPage({
               {deck.format === "PDF" ? "PDF previews" : "Sample cards"}
             </h2>
             {deck.format === "PDF" ? null : (
-              <p className="mt-2 text-sm text-muted">{deck.sampleCards.length} of the shipped cards.</p>
+              <p className="mt-2 text-sm text-muted">{deck.sampleCards.length} cards from this deck.</p>
             )}
             {deck.format === "PDF" ? (
               <p className="mt-2 max-w-2xl text-sm leading-7 text-[#5f5749]">

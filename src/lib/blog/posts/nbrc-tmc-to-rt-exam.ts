@@ -122,7 +122,7 @@ export const nbrcTmcToRtExamPost: BlogPostDraft = {
               body: "The NBRC offers a free RT practice exam on the same software, and Self-Assessment Examinations sold through PSI's online store.",
             },
             {
-              title: "Repair weak clinical areas",
+              title: "Study weak clinical areas",
               body: "The [NBRC readiness check](/mock-exams/nbrc-tmc-readiness-check) follows the TMC outline areas that overlap the RT Breadth of Knowledge portion. It is not an RT Examination simulation, but it shows which areas to drill in the [NBRC Anki deck](/decks/nbrc-tmc-anki-deck).",
             },
           ],

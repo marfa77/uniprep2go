@@ -41,7 +41,7 @@ const EN: CivicExamFactsChrome = {
   domainColumn: "Domain",
   weightColumn: "Official weight",
   sessionColumn: "Questions on this check",
-  highYieldHeading: "High-yield facts (commonly tested)",
+  highYieldHeading: "Key facts for the exam",
   whatChangedHeading: "What changed in the current exam cycle",
   verifyFooterPrefix: "Verify current exam fees, scheduling, and administrative details at",
   verifyFooterSuffix: "Independent study aid — not official exam material.",

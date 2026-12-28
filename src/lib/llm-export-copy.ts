@@ -20,7 +20,7 @@ export function llmExamPassPriceLabel(): string {
 export function llmPaidMockAccessBullets(): string {
   return [
     `Free 25-question diagnostic: one attempt per live exam SKU, Exam or Learn mode, no signup (per browser).`,
-    `Full-length mocks, on-site question flips, and the linked Anki deck when this exam ships one: ${EXAM_PASS_OFFER} via Stripe checkout on uniprep2go.study.`,
+    `Full-length mocks, on-site question flips, and the linked Anki deck where the exam has one: ${EXAM_PASS_OFFER} via Stripe checkout on uniprep2go.study.`,
     EXAM_PASS_SCOPE_LINE,
     `Every attempt ends with the full topic report and answer review (never paywalled).`,
   ].join(" ");

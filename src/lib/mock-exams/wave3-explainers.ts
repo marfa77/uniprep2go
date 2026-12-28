@@ -310,7 +310,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
     whoFor:
       "CNAs completing medication-aide training for LTC — not LPNs/RNs and not CNA-only NNAAP candidates.",
     howToPrepare:
-      "Run this free timed check for a topic report, then repair weak rights/routes/safety/docs with the planned Anki waitlist and your state MACE/handbook. Skills/competency, if required, is separate.",
+      "Run this free timed check for a topic report, then study weak rights/routes/safety/docs with the planned Anki waitlist and your state MACE/handbook. Skills/competency, if required, is separate.",
     examFaqs: [
       {
         question: "How many questions are on the medication aide exam?",
@@ -320,7 +320,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official Medication Aide / MACE exam?",
         answer:
-          "No. Independent UniPrep2Go practice — not NCSBN, Credentia, or a state board exam. Matching Anki is planned (waitlist).",
+          "No. Independent UniPrep2Go practice — not NCSBN, Credentia, or a state board exam. There is no Anki deck for this exam.",
       },
       {
         question: "Can a medication aide start IVs or change doses?",
@@ -341,7 +341,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
     whoFor:
       "Trainees and working HHAs preparing state competency or agency orientation quizzes; CNA→HHA transition candidates who need home-care framing (client home, care plan, reporting). Not a substitute for supervised skills practice.",
     howToPrepare:
-      "Study your state/agency handbook for ADLs, infection control, body mechanics, vital-sign reporting thresholds, abuse reporting, and HIPAA. Practice skills in lab/clinical. Take this free timed diagnostic to find weak domains, then drill the linked Home Health Aide Anki waitlist when the .apkg ships.",
+      "Study your state/agency handbook for ADLs, infection control, body mechanics, vital-sign reporting thresholds, abuse reporting, and HIPAA. Practice skills in lab/clinical. Take this free timed diagnostic to find weak domains.",
     topicBlurbs: [
       {
         id: "adls",
@@ -393,7 +393,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is there a Home Health Aide Anki deck?",
         answer:
-          "A Home Health Aide Anki deck is planned on UniPrep2Go (waitlist). Use this free readiness check now to benchmark weak topics.",
+          "There is no Anki deck for this exam. Use this free readiness check now to benchmark weak topics.",
       },
     ],
     keywords: [
@@ -448,7 +448,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
     whoFor:
       "MLT students and working technicians sitting national MLT(ASCP) — not MLS candidates and not phlebotomy-only PBT.",
     howToPrepare:
-      "Run this 60-question timed check (free 25-question version) for a topic report, then repair missed benches with the planned 120-card Anki waitlist and the official BOC content guideline. Add a full-length CAT-style bank before exam day.",
+      "Run this 60-question timed check (free 25-question version) for a topic report, then study missed benches with the planned 120-card Anki waitlist and the official BOC content guideline. Add a full-length CAT-style bank before exam day.",
     examFaqs: [
       {
         question: "How many questions are on the ASCP MLT exam?",
@@ -458,7 +458,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official ASCP MLT exam?",
         answer:
-          "No. This UniPrep2Go readiness check is independent practice — not official exam material from the ASCP Board of Certification. The matching Anki deck is planned (waitlist).",
+          "No. This UniPrep2Go readiness check is independent practice — not official exam material from the ASCP Board of Certification. There is no Anki deck for this exam.",
       },
       {
         question: "Is MLT the same as MLS?",
@@ -562,7 +562,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this the NPTE or PTA exam?",
         answer:
-          "No. The NPTE is for PT and PTA licensure. This check is aide-scope only. The matching Anki deck is planned, not a live product.",
+          "No. The NPTE is for PT and PTA licensure. This check is aide-scope only. There is no Anki deck for this exam.",
       },
       {
         question: "Is this an official Physical Therapy Aide exam?",
@@ -593,7 +593,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official ASPT Phlebotomy exam?",
         answer:
-          "No. This UniPrep2Go readiness check is independent practice — not official exam material from ASPT. The matching Anki deck is planned, not a live product.",
+          "No. This UniPrep2Go readiness check is independent practice — not official exam material from ASPT. The 120-card Anki deck is included in the $25 Exam Pass.",
       },
     ],
     keywords: ["aspt practice test", "phlebotomy technician practice test", "aspt phlebotomy practice exam"],
@@ -676,7 +676,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official NSCA-CPT exam?",
         answer:
-          "No. This UniPrep2Go readiness check is independent practice — not official exam material from NSCA. The matching Anki deck is planned, not a live product.",
+          "No. This UniPrep2Go readiness check is independent practice — not official exam material from NSCA. There is no Anki deck for this exam.",
       },
     ],
     keywords: ["nsca-cpt practice test", "nsca personal trainer practice test", "nsca-cpt practice exam"],
@@ -701,7 +701,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official Precision Nutrition L1 exam?",
         answer:
-          "No. This UniPrep2Go readiness check is independent practice — not official exam material from Precision Nutrition. The matching Anki deck is planned.",
+          "No. This UniPrep2Go readiness check is independent practice — not official exam material from Precision Nutrition. There is no Anki deck for this exam.",
       },
     ],
     keywords: ["precision nutrition practice test", "pn level 1 practice test", "precision nutrition l1 practice exam"],
@@ -757,7 +757,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official Nail Technician exam?",
         answer:
-          "No. This UniPrep2Go readiness check is independent practice — not NIC or state-board material. The matching Anki deck is planned, not a live product.",
+          "No. This UniPrep2Go readiness check is independent practice — not NIC or state-board material. There is no Anki deck for this exam.",
       },
     ],
     keywords: ["nail tech exam practice test", "manicurist license practice test", "nail technician practice exam"],
@@ -772,7 +772,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
     whoFor:
       "Barber students sitting a NIC-style written exam — not cosmetology theory (typically 110 items) and not the practical.",
     howToPrepare:
-      "Run this 60-question timed check (free 25-question version), then repair infection-control, cutting/shaving, chemistry, and law misses. Add your state law packet and a practical kit drill before exam day.",
+      "Run this 60-question timed check (free 25-question version), then study the infection-control, cutting/shaving, chemistry, and law misses. Add your state law packet and a practical kit drill before exam day.",
     examFaqs: [
       {
         question: "How many questions are on the NIC Barber theory exam?",
@@ -782,7 +782,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official Barber exam?",
         answer:
-          "No. Independent UniPrep2Go theory practice — not NIC or state-board material. Matching Anki is planned. Practical exam is separate.",
+          "No. Independent UniPrep2Go theory practice — not NIC or state-board material. There is no Anki deck for this exam. Practical exam is separate.",
       },
     ],
     keywords: ["barber exam practice test", "barber license practice test", "nic barber theory practice", "barber practice exam"],
@@ -797,7 +797,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
     whoFor:
       "BSW graduates sitting LSW/LBSW-style licensure — not LCSW Clinical candidates.",
     howToPrepare:
-      "Run this free timed generalist check, then repair HBSE, assessment, intervention, and ethics misses. Use the free ASWB Examination Guidebook and, if registered, ASWB’s paid official practice test for 4-hour stamina.",
+      "Run this free timed generalist check, then study the HBSE, assessment, intervention, and ethics misses. Use the free ASWB Examination Guidebook and, if registered, ASWB’s paid official practice test for 4-hour stamina.",
     examFaqs: [
       {
         question: "How many questions are on the ASWB Bachelors exam?",
@@ -807,7 +807,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official ASWB Bachelors exam?",
         answer:
-          "No. Independent UniPrep2Go practice — not ASWB material. Matching Anki is planned (waitlist).",
+          "No. Independent UniPrep2Go practice — not ASWB material. There is no Anki deck for this exam.",
       },
       {
         question: "Is ASWB Bachelors the same as Clinical / LCSW?",
@@ -827,7 +827,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
     whoFor:
       "MSW graduates with required clinical hours sitting LCSW — not Bachelors/LSW candidates.",
     howToPrepare:
-      "Run this free timed LCSW-level check, then repair weak domains. Pair with DSM-5-TR judgment, EBP matching, and the ASWB Guidebook. Official ASWB practice test is paid and for registered candidates.",
+      "Run this free timed LCSW-level check, then study weak domains. Pair with DSM-5-TR judgment, EBP matching, and the ASWB Guidebook. Official ASWB practice test is paid and for registered candidates.",
     examFaqs: [
       {
         question: "How many questions are on the ASWB Clinical exam?",
@@ -837,7 +837,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official ASWB Clinical exam?",
         answer:
-          "No. Independent UniPrep2Go practice — not ASWB material. Matching Anki is planned (waitlist).",
+          "No. Independent UniPrep2Go practice — not ASWB material. There is no Anki deck for this exam.",
       },
       {
         question: "Is ASWB Clinical the same as Bachelors / LSW?",
@@ -884,7 +884,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official PHR exam?",
         answer:
-          "No. This UniPrep2Go readiness check is independent practice — not official exam material from HRCI. The matching Anki deck is planned, not a live product.",
+          "No. This UniPrep2Go readiness check is independent practice — not official exam material from HRCI. There is no Anki deck for this exam.",
       },
     ],
     keywords: ["phr practice test", "hrci phr practice test", "phr practice exam"],
@@ -924,7 +924,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official Six Sigma Green Belt exam?",
         answer:
-          "No. This is a 60-question / 75-minute readiness check drawn from a 120-item bank. It is not the ASQ CSSGB sitting and not the IASSC Green Belt sitting. The matching Anki deck is planned and is not a live download.",
+          "No. This is a 60-question / 75-minute readiness check drawn from a 120-item bank. It is not the ASQ CSSGB sitting and not the IASSC Green Belt sitting. The 120-card Anki deck is included in the $25 Exam Pass.",
       },
     ],
     keywords: ["six sigma green belt practice test", "cssgb practice test", "six sigma green belt practice exam"],
@@ -1028,7 +1028,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this Praxis Special Education?",
         answer:
-          "No. Special Education (often 5355) is a different content exam. This check is Core academic skills. The matching Anki deck is planned.",
+          "No. Special Education (often 5355) is a different content exam. This check is Core academic skills. There is no Anki deck for this exam.",
       },
       {
         question: "Is this an official Praxis Core exam?",
@@ -1080,7 +1080,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this the armed guard exam?",
         answer:
-          "No. This check is unarmed only. Range qualification is separate. The matching Anki deck is planned.",
+          "No. This check is unarmed only. Range qualification is separate. There is no Anki deck for this exam.",
       },
       {
         question: "Is this an official Unarmed Security Officer exam?",
@@ -1136,7 +1136,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       },
       {
         question: "Is this an official forklift exam?",
-        answer: "No. This is a 60-question / 75-minute UniPrep2Go check from a 120-item bank. The Anki deck is planned and is not a live download.",
+        answer: "No. This is a 60-question / 75-minute UniPrep2Go check from a 120-item bank. There is no Anki deck for this exam.",
       },
     ],
     keywords: ["forklift certification practice test", "pit operator practice test", "forklift operator practice exam"],
@@ -1268,7 +1268,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official Wastewater Operator Level 1 exam?",
         answer:
-          "No. This UniPrep2Go readiness check is independent practice. It is not a state licensing exam and it is not the drinking-water treatment exam. The matching Anki deck is planned, not a live download.",
+          "No. This UniPrep2Go readiness check is independent practice. It is not a state licensing exam and it is not the drinking-water treatment exam. There is no Anki deck for this exam.",
       },
     ],
     keywords: ["wastewater operator practice test", "ww operator exam practice test", "wastewater operator level 1 practice exam"],
@@ -1306,7 +1306,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official Funeral Service Arts exam?",
         answer:
-          "No. This UniPrep2Go readiness check is independent practice, not a Conference exam. It does not include the Sciences section. The matching Anki deck is planned, not a live download.",
+          "No. This UniPrep2Go readiness check is independent practice, not a Conference exam. It does not include the Sciences section. There is no Anki deck for this exam.",
       },
     ],
     keywords: ["nbe arts practice test", "funeral director exam practice test", "funeral service arts practice exam"],

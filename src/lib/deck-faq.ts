@@ -63,7 +63,7 @@ function buildExamFaqs(deck: Deck): DeckFaq[] {
     const mockUrl = absoluteUrl(`/mock-exams/${mock.slug}`);
     faqs.push({
       question: `Is there a free ${deck.shortName} practice test?`,
-      answer: `Yes — ${buildMockSeoTitle(mock)} at ${mockUrl}. The ${deck.shortName} mock has ${mock.questionCount} timed questions, topic scoring, and a remediation plan tied to this deck.`,
+      answer: `Yes — ${buildMockSeoTitle(mock)} at ${mockUrl}. The ${deck.shortName} mock has ${mock.questionCount} timed questions, topic scoring, and a study plan that uses this deck.`,
     });
   } else if (deck.slug === "ptcb-study-guide-2026") {
     faqs.push({

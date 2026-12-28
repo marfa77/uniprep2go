@@ -56,13 +56,9 @@ Unsponsored candidates usually open the [SIE full mock](/mock-exams/sie-full-moc
 
 Stack flashcards from the [SIE Anki deck](/decks/sie-exam-anki-deck) when fundamentals still miss after a Series session. Charter-track colleagues may parallel the [finance credential hub](/mock-exams/v/finance).
 
-## Study discipline
-
-Silence notifications during Series timers so suitability judgment mirrors proctored pacing. Compliance officers sometimes ask which outlines you used; keep FINRA URLs in browser history for those conversations.
-
 ## Mocks, decks, retakes
 
-The licensing hub path on /mock-exams/v/licensing is a menu, not a marathon: sit one timed mock, export the topic report, and import the SIE Anki deck. Candidates who miss options disclosure twice usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; licensing hub flashcards still checkout separately on uniprep2go.study. Verify FINRA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/licensing before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -87,13 +83,9 @@ Portfolio hires lean on [CFA Level 1 practice test](/mock-exams/cfa-level-1-read
 
 Licensing colleagues cross-reference the [FINRA practice hub](/mock-exams/v/licensing). Purchasable flashcards live on [finance Anki decks](/finance-anki-decks).
 
-## Study discipline
-
-Charter and admissions exams punish fatigue; schedule CFA or GMAT mocks when mental math peaks. Split sessions if outlines span multiple textbooks.
-
 ## Mocks, decks, retakes
 
-The finance hub path on /mock-exams/v/finance is a menu, not a marathon: sit one timed mock, export the topic report, and import the Level I deck. Candidates who fail ethics bands twice usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; finance hub flashcards still checkout separately on uniprep2go.study. Verify CFA Institute fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/finance before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -112,13 +104,9 @@ California filers start [California real estate practice](/mock-exams/california
 
 Compare securities licensing via the [FINRA hub](/mock-exams/v/licensing). Import flashcards from the [deck catalog](/decks) once diagnostics expose weak statute bands.
 
-## Study discipline
-
-Mortgage math belongs on scratch paper with the same calculator your state bulletin allows. Practice with that setup so pacing survives long item sets.
-
 ## Mocks, decks, retakes
 
-The real estate hub path on /mock-exams/v/real-estate is a menu, not a marathon: sit one timed mock, export the topic report, and import the state deck. Candidates who miss license-law items usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; real estate hub flashcards still checkout separately on uniprep2go.study. Verify state commission fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/real-estate before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -137,13 +125,9 @@ New applicants run [CDL general knowledge readiness](/mock-exams/cdl-general-kno
 
 Yard operators sometimes add [forklift operator readiness](/mock-exams/forklift-operator-readiness-check) from the [trades practice hub](/mock-exams/v/trades).
 
-## Study discipline
-
-Read endorsement charts aloud once a week; auditory review helps when yard shifts limit screen time. Pair knowledge mocks with behind-the-wheel journaling.
-
 ## Mocks, decks, retakes
 
-The CDL hub path on /mock-exams/v/transport is a menu, not a marathon: sit one timed mock, export the topic report, and drill endorsement cards manually. Candidates who fail air-brake stems usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; CDL hub flashcards still checkout separately on uniprep2go.study. Verify FMCSA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/transport before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -166,13 +150,9 @@ Pharmacy counters open [PTCB pharmacy technician mock](/mock-exams/ptcb-pharmacy
 
 Ultrasound trainees may cross-link [ARDMS SPI readiness](/mock-exams/ardms-spi-readiness-check). Optical retail staff review [ABO optician readiness](/mock-exams/abo-optician-readiness-check).
 
-## Study discipline
-
-Clinical shifts shorten study blocks; run high-value mocks after work when memory is fresh. Label flashcards by procedure cluster from the official outline.
-
 ## Mocks, decks, retakes
 
-The allied-health hub path on /mock-exams/v/allied-health is a menu, not a marathon: sit one timed mock, export the topic report, and import the CCMA deck. Candidates who miss clinical safety usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; allied-health hub flashcards still checkout separately on uniprep2go.study. Verify NHA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/allied-health before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -201,13 +181,9 @@ First responders begin [NREMT EMR readiness](/mock-exams/nremt-emr-readiness-che
 
 BLS renewal candidates may also open [AHA BLS provider readiness](/mock-exams/aha-bls-provider-readiness-check) on the [CPR hub](/mock-exams/v/cpr).
 
-## Study discipline
-
-Rotate cardio and trauma mocks to mirror NREMT cluster rotation. Hydrate before long paramedic sessions.
-
 ## Mocks, decks, retakes
 
-The EMS hub path on /mock-exams/v/ems is a menu, not a marathon: sit one timed mock, export the topic report, and study airway flashcards. Candidates who miss cardiology clusters usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; EMS hub flashcards still checkout separately on uniprep2go.study. Verify NREMT fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/ems before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -232,13 +208,9 @@ Healthcare students run [AHA BLS provider readiness](/mock-exams/aha-bls-provide
 
 Cards still require in-person manikin testing through an authorized Training Center; knowledge mocks never replace skills verification.
 
-## Study discipline
-
-Sit BLS mocks sitting upright as if at a computer kiosk, not lying in bed. Schedule manikin skills soon after a strong score.
-
 ## Mocks, decks, retakes
 
-The CPR hub path on /mock-exams/v/cpr is a menu, not a marathon: sit one timed mock, export the topic report, and rehearse megacode steps. Candidates who miss AED prompts usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; CPR hub flashcards still checkout separately on uniprep2go.study. Verify AHA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/cpr before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -255,7 +227,7 @@ Outline note 6 on /mock-exams/v/cpr: bookmark AHA updates so renamed domains on 
 
 National Council of State Boards of Nursing develops NCLEX-RN and NCLEX-PN exam plans delivered through Pearson VUE. State-approved nurse aide programs feed NNAAP CNA exams administered through regional vendors.
 
-## Ladder-specific mocks
+## Tests by licence level
 
 Nurse aide students open NNAAP CNA readiness. Practical nurses use NCLEX-PN readiness. Registered nurses bench [NCLEX-RN readiness](/mock-exams/nclex-rn-readiness-check) when listed for their filing state.
 
@@ -263,13 +235,9 @@ Nurse aide students open NNAAP CNA readiness. Practical nurses use NCLEX-PN read
 
 Medication aide candidates may review [medication aide readiness](/mock-exams/medication-aide-readiness-check). Home health aides use [home health aide readiness](/mock-exams/home-health-aide-readiness-check).
 
-## Study discipline
-
-Alternate pharmacology and safety mocks weekly so PN and RN sittings stay balanced.
-
 ## Mocks, decks, retakes
 
-The nursing hub path on /mock-exams/v/nursing is a menu, not a marathon: sit one timed mock, export the topic report, and import PN or RN decks. Candidates who miss pharmacology usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; nursing hub flashcards still checkout separately on uniprep2go.study. Verify NCSBN fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/nursing before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -294,13 +262,9 @@ Outpatient coders bench [AAPC CPC readiness](/mock-exams/aapc-cpc-readiness-chec
 
 Assistants stacking dual roles sometimes open NHA CCMA readiness on the [allied-health hub](/mock-exams/v/allied-health).
 
-## Study discipline
-
-Code guideline mocks deserve a quiet desk with printed tab markers just like audit week.
-
 ## Mocks, decks, retakes
 
-The coding hub path on /mock-exams/v/health-admin is a menu, not a marathon: sit one timed mock, export the topic report, and tab ICD guidelines. Candidates who miss E/M logic usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; coding hub flashcards still checkout separately on uniprep2go.study. Verify AAPC fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/health-admin before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -325,13 +289,9 @@ Massage students run [MBLEx readiness](/mock-exams/mblex-readiness-check) before
 
 Personal trainers sometimes add [ACE CPT readiness](/mock-exams/ace-cpt-readiness-check) listed under [fitness practice tests](/mock-exams/v/fitness).
 
-## Study discipline
-
-Anatomy mocks benefit from palpation practice between sessions.
-
 ## Mocks, decks, retakes
 
-The bodywork hub path on /mock-exams/v/bodywork is a menu, not a marathon: sit one timed mock, export the topic report, and revisit anatomy decks. Candidates who miss kinesiology usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; bodywork hub flashcards still checkout separately on uniprep2go.study. Verify FSMTB fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/bodywork before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -358,13 +318,9 @@ Full-service salon candidates run cosmetology state readiness. Skin care studios
 
 Therapeutic massage applicants may instead need [MBLEx readiness](/mock-exams/mblex-readiness-check) on the [bodywork hub](/mock-exams/v/bodywork).
 
-## Study discipline
-
-Sanitation drills should follow salon mock days while scent and workflow cues are fresh.
-
 ## Mocks, decks, retakes
 
-The beauty hub path on /mock-exams/v/beauty is a menu, not a marathon: sit one timed mock, export the topic report, and review sanitation flashcards. Candidates who miss chemical safety usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; beauty hub flashcards still checkout separately on uniprep2go.study. Verify state board fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/beauty before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -389,13 +345,9 @@ Gym hires commonly open [NASM CPT readiness](/mock-exams/nasm-cpt-readiness-chec
 
 Coaches advising macros sometimes cross-link Precision Nutrition L1 readiness beside [nutrition hub](/mock-exams/v/nutrition) dietetics paths.
 
-## Study discipline
-
-Program design mocks pair well with video review of your own client sessions.
-
 ## Mocks, decks, retakes
 
-The fitness hub path on /mock-exams/v/fitness is a menu, not a marathon: sit one timed mock, export the topic report, and import CPT cards. Candidates who miss program design usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; fitness hub flashcards still checkout separately on uniprep2go.study. Verify NASM fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/fitness before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -420,13 +372,9 @@ Assistants bench [DANB ICE readiness](/mock-exams/danb-ice-readiness-check) and 
 
 Surgical support staff may add [CRCST readiness](/mock-exams/crcst-readiness-check) from the [surgical hub](/mock-exams/v/surgical).
 
-## Study discipline
-
-Infection control mocks deserve the same PPE mindset you use in clinic.
-
 ## Mocks, decks, retakes
 
-The dental hub path on /mock-exams/v/dental is a menu, not a marathon: sit one timed mock, export the topic report, and drill infection control. Candidates who miss ICE stems usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; dental hub flashcards still checkout separately on uniprep2go.study. Verify DANB fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/dental before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -453,13 +401,9 @@ Scrub tech candidates use NBSTSA CST readiness. Sterile processing techs run [CR
 
 Dental assistants reviewing chairside asepsis may open [DANB ICE readiness](/mock-exams/danb-ice-readiness-check) on the [dental hub](/mock-exams/v/dental).
 
-## Study discipline
-
-Sterile technique flashcards should be reviewed beside tray photos from your hospital.
-
 ## Mocks, decks, retakes
 
-The surgical hub path on /mock-exams/v/surgical is a menu, not a marathon: sit one timed mock, export the topic report, and review sterile technique. Candidates who miss tray setup usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; surgical hub flashcards still checkout separately on uniprep2go.study. Verify NBSTSA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/surgical before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -486,13 +430,9 @@ Ultrasound students almost always begin [ARDMS SPI readiness](/mock-exams/ardms-
 
 When SPI physics fails repeatedly, import the [ARDMS SPI Anki deck](/decks/ardms-spi-anki-deck) linked from the mock page.
 
-## Study discipline
-
-Sketch transducer diagrams after SPI mocks to cement beam geometry.
-
 ## Mocks, decks, retakes
 
-The imaging hub path on /mock-exams/v/imaging is a menu, not a marathon: sit one timed mock, export the topic report, and import SPI decks. Candidates who miss transducer physics usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; imaging hub flashcards still checkout separately on uniprep2go.study. Verify ARDMS fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/imaging before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -519,13 +459,9 @@ Medical laboratory scientists run [ASCP MLS readiness](/mock-exams/ascp-mls-read
 
 Dual-role staff may open [NHA CPCT readiness](/mock-exams/nha-cpct-readiness-check) for patient care technician themes.
 
-## Study discipline
-
-Bank specimen mocks deserve bench cleanup rituals before each retake.
-
 ## Mocks, decks, retakes
 
-The laboratory hub path on /mock-exams/v/lab is a menu, not a marathon: sit one timed mock, export the topic report, and repeat hematology cards. Candidates who miss banked specimens usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; laboratory hub flashcards still checkout separately on uniprep2go.study. Verify ASCP fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/lab before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -552,13 +488,9 @@ Interns nearing CDR eligibility bench [RD exam readiness](/mock-exams/rd-exam-re
 
 Import the [RD exam Anki deck](/decks/rd-exam-anki-deck) when clinical calculations remain weak after two timed passes.
 
-## Study discipline
-
-Clinical calculation mocks work best with kitchen scale drills nearby.
-
 ## Mocks, decks, retakes
 
-The nutrition hub path on /mock-exams/v/nutrition is a menu, not a marathon: sit one timed mock, export the topic report, and import RD decks. Candidates who miss clinical calculations usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; nutrition hub flashcards still checkout separately on uniprep2go.study. Verify CDR fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/nutrition before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -585,13 +517,9 @@ BSW graduates run ASWB Bachelors readiness. MSW licensees use ASWB Masters readi
 
 School social workers may cross-link Praxis special education readiness on the [education hub](/mock-exams/v/education).
 
-## Study discipline
-
-Ethics scenarios deserve reflection journaling after each timed run.
-
 ## Mocks, decks, retakes
 
-The social-work hub path on /mock-exams/v/social-work is a menu, not a marathon: sit one timed mock, export the topic report, and review ethics scenarios. Candidates who miss treatment planning usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; social-work hub flashcards still checkout separately on uniprep2go.study. Verify ASWB fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/social-work before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -618,13 +546,9 @@ Teacher candidates open Praxis Core readiness before content specialties such as
 
 School counselors comparing ASWB paths may browse the [social work hub](/mock-exams/v/social-work).
 
-## Study discipline
-
-Praxis math mocks need the calculator policy your state bulletin lists.
-
 ## Mocks, decks, retakes
 
-The education hub path on /mock-exams/v/education is a menu, not a marathon: sit one timed mock, export the topic report, and drill Praxis math. Candidates who miss reading clusters usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; education hub flashcards still checkout separately on uniprep2go.study. Verify ETS fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/education before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -651,13 +575,9 @@ Electricians bench [electrical journeyman readiness](/mock-exams/electrical-jour
 
 Distribution centers add [forklift operator readiness](/mock-exams/forklift-operator-readiness-check). Applicators review [pest control applicator readiness](/mock-exams/pest-control-applicator-readiness-check).
 
-## Study discipline
-
-Electrical mocks benefit from code tabs pre-flagged like exam day.
-
 ## Mocks, decks, retakes
 
-The trades hub path on /mock-exams/v/trades is a menu, not a marathon: sit one timed mock, export the topic report, and tab NEC articles. Candidates who miss load math usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; trades hub flashcards still checkout separately on uniprep2go.study. Verify state board fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/trades before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -682,13 +602,9 @@ Veterinary assistants open [veterinary assistant readiness](/mock-exams/veterina
 
 Surgical support hires may cross-link NBSTSA CST readiness on the [surgical hub](/mock-exams/v/surgical).
 
-## Study discipline
-
-Pharmacology mocks should follow clinic caseload review.
-
 ## Mocks, decks, retakes
 
-The veterinary hub path on /mock-exams/v/veterinary is a menu, not a marathon: sit one timed mock, export the topic report, and review pharmacology. Candidates who miss anesthesia usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; veterinary hub flashcards still checkout separately on uniprep2go.study. Verify AVMA fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/veterinary before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -715,13 +631,9 @@ U.S. residents begin [U.S. citizenship readiness](/mock-exams/us-citizenship-rea
 
 Pair civics mocks with matching decks such as the [U.S. citizenship Anki deck](/decks/us-citizenship-anki-deck) or browse every pathway on the [deck catalog](/decks).
 
-## Study discipline
-
-Civics mocks deserve the same spoken practice you use for interviews.
-
 ## Mocks, decks, retakes
 
-The citizenship hub path on /mock-exams/v/citizenship is a menu, not a marathon: sit one timed mock, export the topic report, and import civics decks. Candidates who miss history items usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; citizenship hub flashcards still checkout separately on uniprep2go.study. Verify USCIS fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/citizenship before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -750,13 +662,9 @@ HVAC techs handling refrigerants start [EPA 608 readiness](/mock-exams/epa-608-r
 
 Import building flashcards from [building certification Anki decks](/building-certification-anki-decks) once diagnostics show persistent weak domains.
 
-## Study discipline
-
-LEED mocks benefit from handbook tabs for each credit category.
-
 ## Mocks, decks, retakes
 
-The building hub path on /mock-exams/v/building is a menu, not a marathon: sit one timed mock, export the topic report, and import LEED decks. Candidates who miss credits usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; building hub flashcards still checkout separately on uniprep2go.study. Verify USGBC fee tables, ID documents, and scheduling windows referenced on /mock-exams/v/building before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -820,13 +728,9 @@ Run the free mock on the matching exam page, read the topic report, then buy the
 
 Most citizenship decks ship in the language of the official handbook. See [language certification decks](/language-certification-decks) for the smaller language-exam subset.
 
-## Study discipline
-
-Import one deck per study block so spaced repetition stays manageable.
-
 ## Mocks, decks, retakes
 
-The deck catalog path on /decks is a menu, not a marathon: sit one timed mock, export the topic report, and purchase deck catalog purchases. Candidates who retry mocks after imports usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go uses one **$25 Exam Pass (lifetime, per exam)** — full mocks, on-site flips, and the linked Anki deck when included. Verify each certifier fee tables, ID documents, and scheduling windows referenced on /decks before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -842,7 +746,7 @@ order confirmations and Anki sync logs prove purchases, but certifiers never acc
       },
       {
         question: "Are sample cards on product pages real?",
-        answer: "Yes. Screenshots come from the shipped apkg or PDF listed on uniprep2go.study and on each deck page.",
+        answer: "Yes. Screenshots come from the actual apkg or PDF listed on uniprep2go.study and on each deck page.",
       },
       {
         question: "Can I use decks without Anki?",
@@ -867,13 +771,9 @@ Mocks remain free for the first attempt; unlimited timed retakes follow the work
 
 Non-finance credentials live on the main [deck catalog](/decks) and [licensing practice hub](/mock-exams/v/licensing).
 
-## Study discipline
-
-Finance deck imports deserve custom study groups per credential to avoid mixing Series outlines.
-
 ## Mocks, decks, retakes
 
-The finance deck index path on /finance-anki-decks is a menu, not a marathon: sit one timed mock, export the topic report, and sync Series decks. Candidates who retry securities mocks usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; finance deck index flashcards still checkout separately on uniprep2go.study. Verify FINRA fee tables, ID documents, and scheduling windows referenced on /finance-anki-decks before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -914,13 +814,9 @@ Import flashcards for domains the mock highlights, then schedule another timed a
 
 Browse every building mock from the [building certification hub](/mock-exams/v/building).
 
-## Study discipline
-
-Building deck reviews should respect refrigerant safety breaks between EPA sessions.
-
 ## Mocks, decks, retakes
 
-The building deck index path on /building-certification-anki-decks is a menu, not a marathon: sit one timed mock, export the topic report, and sync LEED decks. Candidates who retry EPA mocks usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; building deck index flashcards still checkout separately on uniprep2go.study. Verify EPA fee tables, ID documents, and scheduling windows referenced on /building-certification-anki-decks before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -932,7 +828,7 @@ Outline note 47 on /building-certification-anki-decks: bookmark EPA updates so r
     faqs: [
       {
         question: "Should I buy LEED or EPA 608 flashcards first?",
-        answer: "Refrigerant-handling techs should repair EPA 608 gaps before investing in LEED literacy decks.",
+        answer: "Refrigerant-handling techs should pass EPA 608 before they start on LEED.",
       },
       {
         question: "Do building decks include math?",
@@ -945,7 +841,7 @@ Outline note 47 on /building-certification-anki-decks: bookmark EPA updates so r
     ]
   },
   "/language-certification-decks": {
-    intro: `## Honest language scope
+    intro: `## Which language decks we offer
 
 UniPrep2Go sells a focused set of language-learning decks—not a full DELF, DELE, or CELI catalog. Offerings include printable French primers and Portuguese survival vocabulary alongside citizenship decks whose civics language matches each naturalization handbook.
 
@@ -961,13 +857,9 @@ When a language pathway also has a timed civics exam, run that country mock firs
 
 Full finance and licensing flashcards remain on the [deck catalog](/decks).
 
-## Study discipline
-
-Language deck audio drills deserve quiet headphones and spoken repetition.
-
 ## Mocks, decks, retakes
 
-The language deck index path on /language-certification-decks is a menu, not a marathon: sit one timed mock, export the topic report, and study survival cards. Candidates who retry civics mocks usually wait a few days so spaced repetition can land before the next clocked attempt. When free diagnostics are finished, continued timed practice on UniPrep2Go requires **UniPrep Exam Pass $25 (lifetime), unlimited mocks**; language deck index flashcards still checkout separately on uniprep2go.study. Verify immigration office fee tables, ID documents, and scheduling windows referenced on /language-certification-decks before you pay an official vendor.
+Start with the free 25-question test for your exam. The **$25 Exam Pass (lifetime, per exam)** opens the full timed tests with unlimited retakes, every explanation, and the Anki deck where the exam has one. Check fees, ID rules and test dates with the official exam provider before you book.
 
 ## Handbooks stay primary
 
@@ -975,7 +867,7 @@ DELF Prim classroom pacing differs from USCIS civics pacing; match the handbook 
     faqs: [
       {
         question: "Does UniPrep cover every European language exam?",
-        answer: "No. This hub lists the small language SKU set we actively maintain. Citizenship civics for many countries lives under citizenship decks instead.",
+        answer: "No. We offer a small set of language decks, listed here. Citizenship civics for many countries lives under citizenship decks instead.",
       },
       {
         question: "Should I buy DELF Prim or a citizenship deck?",
@@ -987,7 +879,7 @@ DELF Prim classroom pacing differs from USCIS civics pacing; match the handbook 
       },
       {
         question: "Can I pair these with English exam decks?",
-        answer: "English for speakers decks live in the main catalog under language categories; this hub stays limited to the language-exam SKUs named above.",
+        answer: "English for speakers decks live in the main catalog under language categories; this page lists only the language decks named above.",
       }
     ]
   }

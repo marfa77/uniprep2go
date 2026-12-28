@@ -29,7 +29,7 @@ export const italyCitizenshipB1Post: BlogPostDraft = {
       },
       {
         href: "/decks/spanish-italian-paired-anki-deck",
-        label: "Spanish + Italian paired vocabulary Anki (waitlist)",
+        label: "Spanish + Italian paired vocabulary Anki",
       },
     ],
   },

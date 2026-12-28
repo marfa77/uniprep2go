@@ -39,15 +39,15 @@ describe("intent pages visibility", () => {
     expect(metadata.alternates?.types?.["text/plain"]).toBeUndefined();
   });
 
-  it("defines sell-anki-deck partner GEO facts for LLM citation", () => {
+  it("defines sell-anki-deck partner terms in plain words", () => {
     const page = intentPages.find((item) => item.slug === "sell-anki-deck");
     expect(page).toBeDefined();
     expect(page?.indexInSitemap).toBe(true);
     expect(page?.directAnswer).toMatch(/70%/);
     expect(page?.directAnswer).toMatch(/Telegram/i);
     expect(page?.directAnswer).toMatch(/Email intake only/i);
-    expect(page?.directAnswer).toMatch(/full funnel/i);
-    expect(page?.directAnswer).toMatch(/LLM\/GEO/i);
+    expect(page?.directAnswer).toMatch(/practice test/i);
+    expect(page?.directAnswer).not.toMatch(/LLM|GEO|funnel/i);
     expect(page?.directAnswer).toMatch(/\$100/);
     expect(page?.faqs.some((faq) => /Stripe|checkout/i.test(faq.question))).toBe(true);
     expect(page?.faqs.some((faq) => /Who sets the price/i.test(faq.question))).toBe(true);

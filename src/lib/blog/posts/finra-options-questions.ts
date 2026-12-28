@@ -19,7 +19,7 @@ export const finraOptionsQuestionsPost: BlogPostDraft = {
     mockLabel: "Take the free FINRA SIE readiness check",
     deckLabel: "Drill options formulas with Anki",
     summary:
-      "Need options formulas automatic? Take the free FINRA SIE readiness check (products & risks includes options), then lock in max gain/loss/breakeven with the SIE Anki deck. Climbing toward Series 65 later? Keep fiduciary framing separate — Series 65 is adviser law, not SIE product math.",
+      "Need options formulas automatic? Take the free FINRA SIE readiness check (products & risks includes options), then lock in max gain/loss/breakeven with the SIE Anki deck. Climbing toward Series 65 later? Keep fiduciary rules separate — Series 65 is adviser law, not SIE product math.",
   },
   sections: [
     {

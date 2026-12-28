@@ -21,7 +21,7 @@ const DEFAULT_COMMUNITY: DeckPositioningAlternative = {
   cards: "1,000–3,000",
   tradeoffs: [
     "Unknown accuracy and mixed exam cycles in one download",
-    "Card dumps not weighted to official topic tables",
+    "Cards not weighted to the official topics",
     "No linked practice test to show what to drill next",
   ],
 };
@@ -30,9 +30,9 @@ const DEFAULT_MEGA: DeckPositioningAlternative = {
   type: "Budget mega-packs",
   cards: "1,000+",
   tradeoffs: [
-    "Volume over signal — daily review time balloons",
+    "Too many cards to review each day",
     "Weak alignment to exam topic weights",
-    "No validation gate before cards ship",
+    "No one checks the cards before release",
   ],
 };
 

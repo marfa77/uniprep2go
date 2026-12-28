@@ -489,12 +489,12 @@ function reportAfterFaqAnswer(locale: MockRunnerUiLocale, deckIsBuyable: boolean
   if (deckIsBuyable) {
     return (
       paidByLocale[locale] ??
-      "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a repair plan that links to the paid Anki deck on uniprep2go.study for weak-topic drilling."
+      "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a study plan that links to the Anki deck."
     );
   }
   return (
     waitByLocale[locale] ??
-    "Your report shows verdict, topic diagnosis, pacing notes, full review, and repair plan toward the Anki deck waitlist."
+    "Your report shows verdict, topic diagnosis, pacing notes, full review, and a study plan."
   );
 }
 

@@ -16,7 +16,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Citizenship applicants who need B1 Czech plus reálie; learners who confuse permanent-residence A2 language with the citizenship realities exam; and anyone who wants a harder timed diagnostic before paying for an official sitting. Not legal advice and not the official NPI exam.",
     howToPrepare:
-      "1) Confirm whether you need reálie (citizenship) or only language (often A2 for permanent residence). 2) Study the official NPI 300-question pool — one live item per topic. 3) Drill institutions (Parliament 200/81, President, Czech POINT, Úřad práce, emergency numbers, Schengen, koruna not euro). 4) Take this readiness check: 60 questions (free 25-question start) drawn from a 300-question bank, then repair weak areas. 5) Sit an NPI-style 30-question timed set before booking. Drill weak reálie topics with the live Czech Citizenship Anki deck; use Czech CCE Anki for language.",
+      "1) Confirm whether you need reálie (citizenship) or only language (often A2 for permanent residence). 2) Study the official NPI 300-question pool — one live item per topic. 3) Drill institutions (Parliament 200/81, President, Czech POINT, Úřad práce, emergency numbers, Schengen, koruna not euro). 4) Take this readiness check: 60 questions (free 25-question start) drawn from a 300-question bank, then study weak areas. 5) Sit an NPI-style 30-question timed set before booking. Drill weak reálie topics with the live Czech Citizenship Anki deck; use Czech CCE Anki for language.",
     topicBlurbs: [
       {
         id: "state-rights",
@@ -101,7 +101,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Residency-route applicants who need PaF B1 now and want civic fluency if a test obywatelski appears; people comparing Poland’s language-first path with Czech reálie or other EU civics exams; and learners who confuse Karta Polaka interviews with naturalisation. Not a substitute for official legal advice or PaF registration.",
     howToPrepare:
-      "Scenario A (apply under current rules): prioritise PaF B1 — cases, aspect, formal writing, timed mocks, speaking. Scenario B (future-proof): raise language toward B2 argumentation, learn Constitution 1997 and key state institutions in simplified Polish, follow Sejm/presidential news, practice answering “Why Poland?” aloud, and use this readiness check — 60 questions drawn from a 300-question bank (free 25-question version) — to find weak civics domains. Repair weak civics topics with the live 170-card Polish Citizenship Anki deck; use the Polish Certyfikat Anki deck for language.",
+      "Scenario A (apply under current rules): prioritise PaF B1 — cases, aspect, formal writing, timed mocks, speaking. Scenario B (future-proof): raise language toward B2 argumentation, learn Constitution 1997 and key state institutions in simplified Polish, follow Sejm/presidential news, practice answering “Why Poland?” aloud, and use this readiness check — 60 questions drawn from a 300-question bank (free 25-question version) — to find weak civics domains. Study weak civics topics with the live 170-card Polish Citizenship Anki deck; use the Polish Certyfikat Anki deck for language.",
     topicBlurbs: [
       {
         id: "state-rights",
@@ -157,7 +157,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
       {
         question: "How do I prepare for Polish citizenship under current 2026 rules?",
         answer:
-          "Confirm residence path with your voivodeship, book PaF B1 (not A2 if the passport is the goal), gather income/housing/security documents, and use language Anki plus speaking/writing drills. Use this readiness check for civic themes; then repair weak civic topics with the live Polish Citizenship Anki deck.",
+          "Confirm residence path with your voivodeship, book PaF B1 (not A2 if the passport is the goal), gather income/housing/security documents, and use language Anki plus speaking/writing drills. Use this readiness check for civic themes; then study weak civic topics with the live Polish Citizenship Anki deck.",
       },
       {
         question: "Who administers Polish naturalisation today?",
@@ -186,7 +186,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Naturalisation applicants who must sit Indfødsretsprøven; residents who confuse language proof with the citizenship knowledge test; and anyone who wants a harder timed diagnostic before paying the official fee. Not legal advice and not the official Danish exam.",
     howToPrepare:
-      "1) Confirm you need Indfødsretsprøven (not only Danish language evidence). 2) Study official sample sets and the dual values gate — passing overall is not enough if values fail. 3) Drill Folketing, monarchy vs government, welfare institutions, holidays, and geography/EU. 4) Take this readiness check — 60 questions drawn from a 206-question bank (free 25-question version) — for topic scoring, then repair weak areas. 5) Sit a 45-question timed set matching official timing before booking. Repair weak topics with the live 191-card Denmark Indfødsretsprøven Anki deck.",
+      "1) Confirm you need Indfødsretsprøven (not only Danish language evidence). 2) Study official sample sets and the dual values gate — passing overall is not enough if values fail. 3) Drill Folketing, monarchy vs government, welfare institutions, holidays, and geography/EU. 4) Take this readiness check — 60 questions drawn from a 206-question bank (free 25-question version) — for topic scoring, then study weak areas. 5) Sit a 45-question timed set matching official timing before booking. Study weak topics with the live 191-card Denmark Indfødsretsprøven Anki deck.",
     topicBlurbs: [
       {
         id: "constitution-democracy",
@@ -270,7 +270,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Applicants watching Sweden’s proposed citizenship knowledge test; permanent residents who want civic literacy while language/residence remain the live bottlenecks; and learners comparing Nordic civics exams. Not legal advice and not an official exam sitting.",
     howToPrepare:
-      "1) Verify whether Medborgarskapsprov is actually required for your application date — proposed rules can change. 2) Keep language and residence documentation current under today’s pathway. 3) Build literacy on Riksdag, government, rights, history, EU/Nordic context, and public services in Swedish. 4) Use this check — 60 questions drawn from a 203-question bank (free 25-question version) — to find weak domains. 5) When an official sample bank appears, switch drills to that format. Repair weak topics with the live 170-card Sweden Medborgarskapsprov Anki deck.",
+      "1) Verify whether Medborgarskapsprov is actually required for your application date — proposed rules can change. 2) Keep language and residence documentation current under today’s pathway. 3) Build literacy on Riksdag, government, rights, history, EU/Nordic context, and public services in Swedish. 4) Use this check — 60 questions drawn from a 203-question bank (free 25-question version) — to find weak domains. 5) When an official sample bank appears, switch drills to that format. Study weak topics with the live 170-card Sweden Medborgarskapsprov Anki deck.",
     topicBlurbs: [
       {
         id: "state-democracy",
@@ -354,7 +354,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Applicants who must sit Statsborgerprøven; residents who confuse Norwegian language tests with the citizenship knowledge exam; and anyone wanting a longer timed diagnostic before booking. Not legal advice and not the official HK-dir exam.",
     howToPrepare:
-      "1) Confirm you need Statsborgerprøven for your UDI pathway. 2) Study official sample items and the 32-scored / 75% rule. 3) Drill Storting, government, rights, history, EEA/Schengen context, and public services. 4) Take this readiness check: 60 questions (free 25-question start) drawn from a 179-question bank, then repair weak domains. 5) Sit a 36-question / 60-minute timed set before exam day. Repair weak topics with the live 170-card Norway Statsborgerprøven Anki deck.",
+      "1) Confirm you need Statsborgerprøven for your UDI pathway. 2) Study official sample items and the 32-scored / 75% rule. 3) Drill Storting, government, rights, history, EEA/Schengen context, and public services. 4) Take this readiness check: 60 questions (free 25-question start) drawn from a 179-question bank, then study weak domains. 5) Sit a 36-question / 60-minute timed set before exam day. Study weak topics with the live 170-card Norway Statsborgerprøven Anki deck.",
     topicBlurbs: [
       {
         id: "state-democracy",
@@ -516,7 +516,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Applicants filing Finnish citizenship from March 2027 onward who cannot rely on a Finnish/Swedish matriculation or degree exemption; residents who want Finnish-language civic literacy while waiting for Migri’s official bank; and learners comparing Nordic citizenship tests. Not legal advice and not the official Migri exam.",
     howToPrepare:
-      "1) Check whether your application date falls under the 1 March 2027 rule and whether a degree/matriculation exemption applies. 2) Watch migri.fi for the University of Helsinki learning package — study that first when it publishes. 3) Build literacy on Eduskunta, government, rights, equality, history, EU membership (1995), and everyday services (Kela, police, municipal employment services). 4) Take this 60-question Finnish readiness check (free 25-question version) and repair weak domains. 5) Drill misses in the linked 120-card Finnish Anki deck. 6) When official samples appear, prioritise Migri’s published items.",
+      "1) Check whether your application date falls under the 1 March 2027 rule and whether a degree/matriculation exemption applies. 2) Watch migri.fi for the University of Helsinki learning package — study that first when it publishes. 3) Build literacy on Eduskunta, government, rights, equality, history, EU membership (1995), and everyday services (Kela, police, municipal employment services). 4) Take this 60-question Finnish readiness check (free 25-question version) and study weak domains. 5) Drill misses in the linked 120-card Finnish Anki deck. 6) When official samples appear, prioritise Migri’s published items.",
     topicBlurbs: [
       {
         id: "state-democracy",
@@ -773,7 +773,7 @@ export const citizenshipExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Nationality applicants watching Portugal’s new civic knowledge requirement; CIPLE A2 candidates who want parallel civics literacy; and learners comparing Portugal with Spain’s CCSE. Not legal advice and not an official exam sitting.",
     howToPrepare:
-      "1) Verify whether the civic test is required for your application date and which exemptions apply. 2) Keep CIPLE A2 (or qualifying Portuguese schooling) on track — language is still a live bottleneck for many. 3) Study the five civic themes: state/rights, nationality/participation, history/geography/EU, society/services. 4) Use this 60-question check (free 25-question version), drawn from a 220-question bank, to find weak domains. 5) Switch to the official bank the day Justiça publishes it. Repair weak topics with the live 220-card Portugal Nacionalidade Anki deck.",
+      "1) Verify whether the civic test is required for your application date and which exemptions apply. 2) Keep CIPLE A2 (or qualifying Portuguese schooling) on track — language is still a live bottleneck for many. 3) Study the five civic themes: state/rights, nationality/participation, history/geography/EU, society/services. 4) Use this 60-question check (free 25-question version), drawn from a 220-question bank, to find weak domains. 5) Switch to the official bank the day Justiça publishes it. Study weak topics with the live 220-card Portugal Nacionalidade Anki deck.",
     topicBlurbs: [
       {
         id: "state-rights",
