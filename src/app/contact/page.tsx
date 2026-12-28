@@ -18,7 +18,7 @@ export const metadata: Metadata = withAiMetadata(
     },
   },
   {
-    aiDescription: `${contactDescription} Partner stack: founder QC, free timed mock from your deck, SEO/GEO publish, Stripe checkout on uniprep2go.study, 70% author share after fees.`,
+    aiDescription: `${contactDescription} For deck authors: quality review, a free practice test built from your deck, publication and checkout, 70% author share after fees.`,
     aiCategory: "support;partner-decks;contact",
     path: "/contact",
   },

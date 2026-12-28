@@ -3895,7 +3895,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "No single national armed-security MCQ — confirm your state’s hours, written cut score, and range rules.",
       "UniPrep2Go’s check is a 60-question / 75-minute written diagnostic (free 25-question version) — not a board exam and not range qualification.",
-      "≠ Unarmed security officer / guard-card-only pathway (separate UniPrep mock exists).",
+      "Not the same as Unarmed security officer / guard-card-only pathway (separate UniPrep mock exists).",
       "Firearms training hours and FOID/CCW-style prerequisites are state-specific.",
     ],
     candidate_qa: [
@@ -3955,7 +3955,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "Official AVA: typically 100 questions / 150 minutes / 75% / $100 — verify at VetMedTeam enrollment.",
       "Eligibility: graduate of a NAVTA-approved VA program + program code + exam mentor.",
       "UniPrep2Go’s check is a shorter 60-question / 75-minute diagnostic (free 25-question version) — not a full-length AVA form.",
-      "≠ VTNE / veterinary technician credential.",
+      "Not the same as VTNE / veterinary technician credential.",
     ],
     candidate_qa: [
       {
@@ -4024,7 +4024,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
       "Errors in a signed note are corrected by a dated, timed, attributed addendum — never by deleting text or backdating a late entry.",
       "Never document a review of systems or exam element that was not actually performed, and edit template defaults to match the encounter.",
       "Many scribe jobs require no certification at all — check the posting before paying for an exam.",
-      "≠ NHA CCMA / CMA (AAMA).",
+      "Not the same as NHA CCMA / CMA (AAMA).",
     ],
     candidate_qa: [
       {
@@ -4559,7 +4559,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Official NIC Barber Styling theory (2026 CIB): 110 items (100 scored) / 90 min. UniPrep: 60Q / 75 min / 70%.",
       "Practical/skills exam is separate. California and some states use a different written form.",
-      "≠ NIC Cosmetology Theory (separate NIC theory form).",
+      "Not the same as NIC Cosmetology Theory (separate NIC theory form).",
     ],
     candidate_qa: [
       {
@@ -4609,7 +4609,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Typical MACE: 60Q / 2h. UniPrep: 60Q / 75 min / 70%.",
       "Medication aides work under nurse supervision — do not independently change doses or start IVs.",
-      "≠ NNAAP CNA (70Q / 2h written + skills) and ≠ LPN/RN.",
+      "Not the same as NNAAP CNA (70Q / 2h written + skills) or LPN/RN.",
     ],
     candidate_qa: [
       {
@@ -4654,7 +4654,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Official NIC Nail Technology Theory: 110 (100 scored) / 90 min.",
       "UniPrep: 60Q / 75 min / 70% diagnostic. Practical separate.",
-      "≠ Cosmetology Theory and ≠ Barber Theory.",
+      "Not the same as Cosmetology Theory or Barber Theory.",
     ],
     candidate_qa: [
       {
@@ -4700,7 +4700,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Official NSCA-CPT: 155Q / 3h / scaled 70.",
       "UniPrep: 60Q / 75 min / 70% diagnostic from a 120-item text bank. There is no Anki deck for this exam.",
-      "≠ CSCS and ≠ NASM/ACE/ACSM CPT.",
+      "Not the same as CSCS or NASM/ACE/ACSM CPT.",
     ],
     candidate_qa: [
       {
@@ -4744,7 +4744,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Official PHR: 90 scored + 25 pretest / 2h / scaled 500.",
       "UniPrep: 60Q / 75 min / 70% diagnostic.",
-      "≠ SPHR and ≠ SHRM-CP.",
+      "Not the same as SPHR or SHRM-CP.",
     ],
     candidate_qa: [
       {
@@ -4787,7 +4787,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "No national PT aide exam. UniPrep: 60Q / 75 min / 70%.",
       "Work under PT/PTA direction. Do not evaluate or progress the plan.",
-      "≠ NPTE and ≠ PTA.",
+      "Not the same as NPTE or PTA.",
     ],
     candidate_qa: [
       {
@@ -4833,7 +4833,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     high_yield_facts: [
       "Official Core: three tests (56/85, 40 SR+2 essays/100, 56/90).",
       "UniPrep: 60Q / 75 min combined SR diagnostic.",
-      "≠ Praxis Special Education 5355 and ≠ Elementary 5001.",
+      "Not the same as Praxis Special Education 5355 or Elementary 5001.",
     ],
     candidate_qa: [
       {
@@ -4876,7 +4876,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "Typical 5355: 120Q / 2h. UniPrep: 60Q / 75 min / 70%.",
-      "≠ Praxis Core academic-skills tests.",
+      "Not the same as Praxis Core academic-skills tests.",
     ],
     candidate_qa: [
       {
@@ -4917,7 +4917,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "PN L1 is a coaching cert. UniPrep: 60Q / 75 min / 70%.",
-      "≠ RDN and ≠ CPT.",
+      "Not the same as RDN or CPT.",
     ],
     candidate_qa: [
       {
@@ -4958,7 +4958,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "State-specific. UniPrep: 60Q / 75 min / 70% unarmed diagnostic.",
-      "≠ armed security / firearms qualification.",
+      "Not the same as armed security / firearms qualification.",
     ],
     candidate_qa: [
       {
@@ -4999,7 +4999,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "No national form. WPI Class I is often 100 scored questions in 3 hours. UniPrep: 60Q / 75 min from a 120-item bank.",
-      "≠ water treatment operator (drinking water).",
+      "Not the same as water treatment operator (drinking water).",
     ],
     candidate_qa: [
       {
@@ -5040,7 +5040,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "State-specific NEC exam. UniPrep: 60Q / 75 min / 70%, drawn from a 120-item bank.",
-      "≠ master electrician / contractor license.",
+      "Not the same as master electrician / contractor license.",
     ],
     candidate_qa: [
       {
@@ -5081,7 +5081,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "UniPrep: 60Q / 75 min / 70% Core-style diagnostic.",
-      "≠ NATE specialty (A/C, heat pump, gas furnace).",
+      "Not the same as NATE specialty (A/C, heat pump, gas furnace).",
     ],
     candidate_qa: [
       {
@@ -5122,7 +5122,7 @@ const examProfiles: Record<string, ExamFactsProfile> = {
     ],
     high_yield_facts: [
       "State-specific plumbing code exam. UniPrep: 60Q / 75 min / 70%.",
-      "≠ master plumber license.",
+      "Not the same as master plumber license.",
     ],
     candidate_qa: [
       {
