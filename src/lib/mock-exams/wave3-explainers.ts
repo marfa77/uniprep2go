@@ -593,7 +593,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official ASPT Phlebotomy exam?",
         answer:
-          "No. This UniPrep2Go readiness check is independent practice — not official exam material from ASPT. There is no Anki deck for this exam.",
+          "No. This UniPrep2Go readiness check is independent practice — not official exam material from ASPT. The 120-card Anki deck is included in the $25 Exam Pass.",
       },
     ],
     keywords: ["aspt practice test", "phlebotomy technician practice test", "aspt phlebotomy practice exam"],
@@ -924,7 +924,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
       {
         question: "Is this an official Six Sigma Green Belt exam?",
         answer:
-          "No. This is a 60-question / 75-minute readiness check drawn from a 120-item bank. It is not the ASQ CSSGB sitting and not the IASSC Green Belt sitting. There is no Anki deck for this exam.",
+          "No. This is a 60-question / 75-minute readiness check drawn from a 120-item bank. It is not the ASQ CSSGB sitting and not the IASSC Green Belt sitting. The 120-card Anki deck is included in the $25 Exam Pass.",
       },
     ],
     keywords: ["six sigma green belt practice test", "cssgb practice test", "six sigma green belt practice exam"],

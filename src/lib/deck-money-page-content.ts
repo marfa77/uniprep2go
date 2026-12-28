@@ -57,7 +57,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "luxembourg-vivre-ensemble-anki-deck":
     "239 French + 239 English Vivre ensemble cards in subdecks for the 3 official exam modules, each with a key-point explanation — facts checked against the 2023 Constitution. $16 one-time for both languages, plus a 40-question, 60-minute exam simulation (free 25-question version). Not Sproochentest.",
   "aspt-phlebotomy-anki-deck":
-    "Planned 120-card ASPT phlebotomy Anki (venipuncture, order of draw, safety, processing). Take the 60-question diagnostic (free 25-question version) now. ASPT does not publish an item count. ASPT is not NHA CPT and not ASCP PBT. The deck is not a live download.",
+    "120 Anki cards for the ASPT phlebotomy exam: venipuncture, order of draw, safety and processing. Included in the $25 Exam Pass with full practice tests. ASPT does not publish an item count. ASPT is not NHA CPT and not ASCP PBT.",
   "cscs-nsca-anki-deck":
     "Exam Pass $25 (lifetime) · 250 NSCA CSCS cards (exercise science, nutrition, program design, organization) from the same 250-question bank as the 60-question diagnostic (free 25-question version). Official CSCS is two papers; scaled 70 on each is not 70 percent correct. CSCS is not a personal-trainer CPT exam.",
   "rd-exam-anki-deck":
@@ -954,7 +954,7 @@ IRS SEE registration, official study materials, or the three-part SEE delivered 
 
   "aspt-phlebotomy-anki-deck": `### What this page is
 
-A planned 120-card ASPT phlebotomy Anki (venipuncture, order of draw & tubes, safety/infection, processing & QA) paired with a **live 60-question / 75-minute** readiness check drawn from a 300-item bank (free 25-question version). The deck is **not a live Stripe checkout on uniprep2go.study SKU** yet — do not treat this page as a buyable .apkg.
+120 cards on venipuncture, order of draw and tubes, safety and infection control, processing and quality. The $25 Exam Pass includes them together with the **60-question, 75-minute** practice test, drawn from a bank of 300 questions.
 
 ### ASPT vs NHA vs ASCP
 
@@ -962,7 +962,7 @@ A planned 120-card ASPT phlebotomy Anki (venipuncture, order of draw & tubes, sa
 
 ### Plan with the free mock
 
-Start with the [free ASPT phlebotomy readiness check](/mock-exams/aspt-phlebotomy-readiness-check). Use the topic report (venipuncture, tubes, safety, processing) to decide whether you also need the NHA CPT mock. Join the waitlist when the Anki ships.
+Start with the [free ASPT phlebotomy readiness check](/mock-exams/aspt-phlebotomy-readiness-check). Use the topic report (venipuncture, tubes, safety, processing) to decide whether you also need the NHA CPT mock.
 
 ### What this does not replace
 
@@ -1357,7 +1357,7 @@ Candidates treat a 60Q free check as the full NIC form, skip infection-control u
 
 ### What this does not replace
 
-Your state Candidate Information Bulletin, school hours, or the practical exam. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not NIC/PSI material.`,
+Your state Candidate Information Bulletin, school hours, or the practical exam. There is no Anki deck for this exam yet. Independent prep — not NIC/PSI material.`,
 
   "cdl-general-knowledge-anki-deck": `### What is inside
 
@@ -1375,7 +1375,7 @@ Candidates treat a 60Q check (free 25-question version) as the official 50Q form
 
 ### What this does not replace
 
-Your state CDL manual, ELDT theory/behind-the-wheel requirements, or DMV scheduling. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not FMCSA or state DMV material.`,
+Your state CDL manual, ELDT theory/behind-the-wheel requirements, or DMV scheduling. There is no Anki deck for this exam yet. Independent prep — not FMCSA or state DMV material.`,
 
   "armed-security-officer-anki-deck": `### What is inside
 
@@ -1393,7 +1393,7 @@ Candidates treat a 60Q check (free 25-question version) as their state board for
 
 ### What this does not replace
 
-Your state board bulletin, instructor-led firearms hours, or range qualification. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not FDACS/BSIS/DPS material.`,
+Your state board bulletin, instructor-led firearms hours, or range qualification. There is no Anki deck for this exam yet. Independent prep — not FDACS/BSIS/DPS material.`,
 
   "veterinary-assistant-anki-deck": `### What is inside
 
@@ -2140,7 +2140,7 @@ Candidates invent a national fixed Q-count/pass score, skip Part D comparison pr
 
 ### What this does not replace
 
-State SHIP training, OCCT scheduling, or your program’s certificate. Anki is planned on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not SHIP TA Center material.`,
+State SHIP training, OCCT scheduling, or your program’s certificate. There is no Anki deck for this exam yet. Independent prep — not SHIP TA Center material.`,
 
   "finland-kansalaisuuskoe-anki-deck": `### What is inside
 
@@ -2190,7 +2190,7 @@ Candidates still use two-finger infant compressions, skip back blows on adult FB
 
 ### What this does not replace
 
-An AHA Training Center course, skills testing, or a Provider card. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not AHA material.`,
+An AHA Training Center course, skills testing, or a Provider card. There is no Anki deck for this exam yet. Independent prep — not AHA material.`,
 
   "ardms-spi-anki-deck": `### What this page is
 
@@ -2232,7 +2232,7 @@ Candidates treat a 60Q free check as the 100-item CAT, confuse MLS with MLT, or 
 
 ### What this does not replace
 
-ASCP BOC registration, Pearson VUE scheduling, or a full-length CAT bank. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not ASCP BOC material.`,
+ASCP BOC registration, Pearson VUE scheduling, or a full-length CAT bank. There is no Anki deck for this exam yet. Independent prep — not ASCP BOC material.`,
 
   "ascp-mlt-anki-deck": `### What is inside
 
@@ -2250,7 +2250,7 @@ Candidates treat a 60Q free check as the 100-item CAT, confuse MLT with MLS, or 
 
 ### What this does not replace
 
-ASCP BOC registration, Pearson VUE scheduling, or a full-length CAT bank. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not ASCP BOC material.`,
+ASCP BOC registration, Pearson VUE scheduling, or a full-length CAT bank. There is no Anki deck for this exam yet. Independent prep — not ASCP BOC material.`,
 
   "aswb-bachelors-anki-deck": `### What is inside
 
@@ -2554,7 +2554,7 @@ Candidates confuse CBCS with AAPC CPC, treat a 60Q free check as the 125-item NH
 
 ### What this does not replace
 
-NHA registration, Candidate Handbook policies (including coding-manual rules for your sitting), or NHA’s paid practice tests. Anki is **planned** on UniPrep — not a live Stripe checkout on uniprep2go.study SKU yet. Independent prep — not NHA material.`,
+NHA registration, Candidate Handbook policies (including coding-manual rules for your sitting), or NHA’s paid practice tests. There is no Anki deck for this exam yet. Independent prep — not NHA material.`,
 
   "frm-part-1-anki-deck": `### What is inside
 

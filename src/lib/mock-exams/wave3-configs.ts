@@ -543,7 +543,7 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
       { id: "processing", label: "Processing & QA" }
     ]),
     officialSourceNote:
-      "ASPT (aspt.org, checked 2026-11-02) does not publish a question count or a passing score. Posted sittings are 2-hour in-person blocks and 3-hour online blocks; that is the calendar window, not an item count. A certification lapsed more than 3 years has to be retaken. ASPT is not NHA CPT and not ASCP PBT. This check is 60 questions / 75 minutes from a 300-item bank. There is no Anki deck for this exam.",
+      "ASPT (aspt.org, checked 2026-11-02) does not publish a question count or a passing score. Posted sittings are 2-hour in-person blocks and 3-hour online blocks; that is the calendar window, not an item count. A certification lapsed more than 3 years has to be retaken. ASPT is not NHA CPT and not ASCP PBT. This check is 60 questions / 75 minutes from a 300-item bank. The 120-card Anki deck is included in the $25 Exam Pass.",
     description:
       "60-question / 75-minute ASPT phlebotomy readiness check (free first 25) from a 300-item bank. ASPT does not publish an item count. Not NHA CPT and not ASCP PBT.",
     examBody: "ASPT",

@@ -625,19 +625,19 @@ export const HIGH_INTENT_MOCK_BLOCKS: HighIntentMockBlock[] = [
     query: "SHIP Medicare counseling practice test free",
     mockSlug: "medicare-counseling-readiness-check",
     disambiguation:
-      "SHIP counselor exams are scheduled by state programs (often via SHIP TA Center OCCT) — there is no public national item count or pass score. UniPrep2Go 60-question timed check (free 25-question version) is an independent Medicare-counseling diagnostic, not a state SHIP certificate. Anki deck is planned, not a planned SKU.",
+      "SHIP counselor exams are scheduled by state programs (often via SHIP TA Center OCCT) — there is no public national item count or pass score. UniPrep2Go 60-question timed check (free 25-question version) is an independent Medicare-counseling diagnostic, not a state SHIP certificate. There is no Anki deck for this exam.",
   },
   {
     query: "ASPT phlebotomy practice test free",
     mockSlug: "aspt-phlebotomy-readiness-check",
     disambiguation:
-      "ASPT (American Society of Phlebotomy Technicians) is not NHA CPT and not ASCP PBT. ASPT does not publish a question count or a passing score. UniPrep2Go is a 60-question / 75-minute check from a 300-item bank (free 25-question version), not official ASPT material. The 120-card Anki deck is planned, not a planned SKU.",
+      "ASPT (American Society of Phlebotomy Technicians) is not NHA CPT and not ASCP PBT. ASPT does not publish a question count or a passing score. UniPrep2Go is a 60-question / 75-minute check from a 300-item bank (free 25-question version), not official ASPT material. The 120-card Anki deck is included in the $25 Exam Pass.",
   },
   {
     query: "medical scribe practice test free",
     mockSlug: "medical-scribe-readiness-check",
     disambiguation:
-      "Medical scribe competency paths vary (employer / ACMSS-style / AHDPG MSCE ~100Q / 75 min / 80%). Free UniPrep2Go check is a shorter 60Q / 75 min / 70% diagnostic — not a full MSCE form and not NHA CCMA or CMA (AAMA). Anki deck is planned, not a planned SKU.",
+      "Medical scribe competency paths vary (employer / ACMSS-style / AHDPG MSCE ~100Q / 75 min / 80%). Free UniPrep2Go check is a shorter 60Q / 75 min / 70% diagnostic — not a full MSCE form and not NHA CCMA or CMA (AAMA). There is no Anki deck for this exam.",
   },
   {
     query: "NHA CPCT practice test free",
@@ -745,7 +745,7 @@ export const HIGH_INTENT_MOCK_BLOCKS: HighIntentMockBlock[] = [
     query: "wastewater operator practice test free",
     mockSlug: "wastewater-operator-1-readiness-check",
     disambiguation:
-      "Wastewater operator exams are state-specific. WPI (formerly ABC) Class I is often 100 scored questions in 3 hours; confirm with the state. UniPrep2Go check is 60Q / 75 min from a 120-item bank (free 25-question version). Anki planned, not a live download. ≠ drinking-water treatment.",
+      "Wastewater operator exams are state-specific. WPI (formerly ABC) Class I is often 100 scored questions in 3 hours; confirm with the state. UniPrep2Go check is 60Q / 75 min from a 120-item bank (free 25-question version). There is no Anki deck for this exam. ≠ drinking-water treatment.",
   },
   {
     query: "journeyman electrician practice test free",
@@ -769,7 +769,7 @@ export const HIGH_INTENT_MOCK_BLOCKS: HighIntentMockBlock[] = [
     query: "NHA ExCPT practice test free",
     mockSlug: "pharmacy-technician-excpt-readiness-check",
     disambiguation:
-      "Official NHA ExCPT: 100 scored + 20 pretest / 2 hours 10 minutes / scaled pass 390 on a 200–500 scale. 2023 scored weights: dispensing process 43, role 15, laws 15, safety 14, drugs 13. UniPrep2Go draws 60 questions in 75 minutes on those weights from a 128-item bank (free 25-question version). The 70% mark is ours, not scaled 390. ExCPT ≠ PTCB PTCE. Anki is planned, not a live download. Not NHA material.",
+      "Official NHA ExCPT: 100 scored + 20 pretest / 2 hours 10 minutes / scaled pass 390 on a 200–500 scale. 2023 scored weights: dispensing process 43, role 15, laws 15, safety 14, drugs 13. UniPrep2Go draws 60 questions in 75 minutes on those weights from a 128-item bank (free 25-question version). The 70% mark is ours, not scaled 390. ExCPT ≠ PTCB PTCE. There is no Anki deck for this exam. Not NHA material.",
   },
   {
     query: "NHA CMAA practice test free",
