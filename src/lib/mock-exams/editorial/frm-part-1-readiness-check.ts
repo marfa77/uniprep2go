@@ -6,7 +6,7 @@ const CHECKED = "23 Nov 2026";
 export const frmPart1Editorial: MockEditorialBundle = {
   slug: "frm-part-1-readiness-check",
   metaDescriptionOverride:
-    "Free FRM Part I practice test: 25-question start, 50Q timed mock, topic scoring. GARP runs 100 MCQs in 4 hours at Pearson VUE — independent prep, not GARP material.",
+    "Free FRM Part 1 practice test: 25 questions, no signup, then 50 in 120 minutes with topic scores. Official exam: 100 questions in 4 hours.",
   howToPrepare:
     "Take the free 25 questions on this page first. Then work through GARP's four Part I topics, weakest one first. Between practice tests, keep your formulas fresh with the FRM Part 1 Anki deck, and save GARP's official practice exams for the week before your window.",
   sections: [

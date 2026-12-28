@@ -308,7 +308,7 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
       "60-question / 60-minute CRCST readiness check (free 25-question version) drawn from a 120-item bank. HSPA does not publish a numeric cut score.",
     examBody: "HSPA (IAHCSMM)",
     questionSourceNote:
-      "Original UniPrep2Go bank: 120 questions (30 per topic), expanded 2026-11-14; each timed attempt draws 60. Deck is planned, not a live download.",
+      "Original UniPrep2Go bank: 120 questions (30 per topic), expanded 2026-11-14; each timed attempt draws 60.",
     lastUpdated: "2026-11-14",
   }),
   readinessConfig({

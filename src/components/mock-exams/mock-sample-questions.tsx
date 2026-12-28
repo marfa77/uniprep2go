@@ -4,7 +4,8 @@ import { isFormulaTable, FormulaContent } from "@/lib/mock-exams/formula-content
 import { pickSellingSamples } from "@/lib/sample-pick";
 import { TypesetFormula } from "./typeset-formula";
 
-const SAMPLE_COUNT = 5;
+/** Matches the hand-picked sets in sample-pins.ts. */
+export const SAMPLE_COUNT = 5;
 
 type MockSampleQuestionsSectionProps = {
   config: MockExamConfig;
@@ -79,8 +80,8 @@ export function pickMockSampleQuestions(
 }
 
 /**
- * Server-rendered sample MCQs for Google/LLM extraction — not the interactive runner.
- * Shows prompt + options; correct answers stay in the timed session.
+ * Server-rendered sample questions, not the interactive runner. The first `workedCount` open to
+ * the answer and its explanation.
  */
 export function MockSampleQuestionsSection({
   config,
@@ -136,7 +137,10 @@ export function MockSampleQuestionsSection({
               ))}
             </ul>
             {index < workedCount ? (
-              <div className="mt-3 text-sm leading-6 text-[#18140f]">
+              <details className="mt-3 text-sm leading-6 text-[#18140f]">
+                <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-navy underline underline-offset-4">
+                  Show the answer
+                </summary>
                 {question.formula && !formulaBelongsOnFront(question) ? (
                   isFormulaTable(question.formula) ? (
                     <FormulaContent text={question.formula} />
@@ -155,7 +159,7 @@ export function MockSampleQuestionsSection({
                   </span>{" "}
                   {question.explanation}
                 </p>
-              </div>
+              </details>
             ) : null}
           </li>
         ))}
