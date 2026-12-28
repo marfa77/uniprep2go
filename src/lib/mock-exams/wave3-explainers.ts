@@ -310,7 +310,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
     whoFor:
       "CNAs completing medication-aide training for LTC — not LPNs/RNs and not CNA-only NNAAP candidates.",
     howToPrepare:
-      "Run this free timed check for a topic report, then study weak rights/routes/safety/docs with the planned Anki waitlist and your state MACE/handbook. Skills/competency, if required, is separate.",
+      "Run this free timed check for a topic report, then study weak rights/routes/safety/docs with your state MACE/handbook. Skills/competency, if required, is separate.",
     examFaqs: [
       {
         question: "How many questions are on the medication aide exam?",
@@ -448,7 +448,7 @@ export const wave3ExamExplainers: Record<string, Wave3Explainer> = {
     whoFor:
       "MLT students and working technicians sitting national MLT(ASCP) — not MLS candidates and not phlebotomy-only PBT.",
     howToPrepare:
-      "Run this 60-question timed check (free 25-question version) for a topic report, then study missed benches with the planned 120-card Anki waitlist and the official BOC content guideline. Add a full-length CAT-style bank before exam day.",
+      "Run this 60-question timed check (free 25-question version) for a topic report, then study missed benches with the official BOC content guideline. Add a full-length CAT-style bank before exam day.",
     examFaqs: [
       {
         question: "How many questions are on the ASCP MLT exam?",

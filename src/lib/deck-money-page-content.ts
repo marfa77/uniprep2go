@@ -498,7 +498,7 @@ export const positioningOverrides: Partial<
       "Independent prep — not a state SHIP certificate",
     ],
     summaryProse:
-      "State SHIP offices own certification. UniPrep’s 60-question diagnostic (free 25-question version; and planned Anki) is independent practice for Medicare counseling themes — not OCCT and not a national exam form.",
+      "State SHIP offices own certification. UniPrep’s 60-question diagnostic (free 25-question version) is independent practice for Medicare counseling themes — not OCCT and not a national exam form.",
   },
   "czech-citizenship-anki-deck": {
     ourEdge: [
@@ -1008,7 +1008,7 @@ Exam Pass unlocks 300 Dutch maatschappelijke oriëntatie civics flashcards you s
 
 Coverage: 300 unique Dutch prompts with explanations, not a one-word capital/language trivia list. Please note: the official AgII standaardtest MO is 41 digital MCQ in max 120 minutes (11 sokkelvragen) after a ~60-hour course; the combined MO result is test 60% + process 40%. This pack is theme drill in the browser (plus optional .apkg) — not that form and not AgII items.
 
-Price and ownership: Exam Pass $25 (lifetime) once on uniprep2go.study. NT2 Dutch lexicon for the language pillar is a separate Prep2Go deck — do not confuse language vocab with MO civics.
+Price and ownership: Exam Pass $25 (lifetime) once on uniprep2go.study. Dutch vocabulary (NT2) is a separate Prep2Go deck; this one covers the MO civics test.
 
 ### Plan with the free Flanders MO mock
 
@@ -1962,7 +1962,7 @@ Official GMAC practice exams, tutoring, or registration. Independent prep — no
 
   "sat-anki-deck": `### What is inside
 
-**160 unique** flashcards — **88 Reading and Writing** (information and ideas, craft and structure, expression of ideas, Standard English conventions) and **72 Math** (algebra, advanced math, problem-solving and data analysis, geometry and trigonometry) — from the same validated bank as the free Digital SAT readiness check. Instant **Exam Pass $25 (lifetime)** Stripe checkout on uniprep2go.study .apkg. This is live, not a planned waitlist SKU.
+**160 unique** flashcards — **88 Reading and Writing** (information and ideas, craft and structure, expression of ideas, Standard English conventions) and **72 Math** (algebra, advanced math, problem-solving and data analysis, geometry and trigonometry) — from the same validated bank as the free Digital SAT readiness check. Instant **Exam Pass $25 (lifetime)** Stripe checkout on uniprep2go.study .apkg.
 
 ### Plan with the free SAT mock
 
@@ -2112,7 +2112,7 @@ ETS registration, the free Study Companion PDF, or paid ETS interactive practice
 
   "series-63-anki-deck": `### What is inside
 
-Series 63 flashcards for NASAA Uniform Securities Act themes: broker-dealer and agent registration, unethical business practices, communications with the public, and investment adviser basics. Built for state-law repair after SIE / [Series 7 flashcards](/decks/series-7-anki-deck) — same themes as the free timed readiness check.
+Series 63 flashcards for NASAA Uniform Securities Act themes: broker-dealer and agent registration, unethical business practices, communications with the public, and investment adviser basics. Best used after SIE / [Series 7 flashcards](/decks/series-7-anki-deck) — same themes as the free timed readiness check.
 
 ### Plan with the free Series 63 mock
 

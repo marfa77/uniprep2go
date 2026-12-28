@@ -615,7 +615,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Nurses, medics, students, and allied health staff booking an AHA BLS Provider course who want a 2025-aligned cognitive baseline before skills testing — not Heartsaver/lay-rescuer CPR and not ACLS.",
     howToPrepare:
-      "Read current AHA BLS Provider materials for 2025 science, then take this free timed UniPrep2Go check once. Drill weak topics (infant technique, FBAO cycles, ratios, closed-loop communication) on the planned Anki waitlist. Skills still require an authorized training center.",
+      "Read current AHA BLS Provider materials for 2025 science, then take this free timed UniPrep2Go check once. Drill weak topics (infant technique, FBAO cycles, ratios, closed-loop communication). Skills still require an authorized training center.",
     examFaqs: [
       {
         question: "What is AHA BLS Provider?",
@@ -1003,7 +1003,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "Is this an official HSPA CRCST exam?",
         answer:
-          "No. UniPrep2Go is an independent 60-question, 60-minute diagnostic drawn from a 120-item bank. The 70% readiness target is ours. It is not HSPA or IAHCSMM material, and the linked deck is planned rather than a live download.",
+          "No. UniPrep2Go is an independent 60-question, 60-minute diagnostic drawn from a 120-item bank. The 70% readiness target is ours. It is not HSPA or IAHCSMM material.",
       },
     ],
     keywords: ["crcst practice test", "sterile processing practice test", "iahcsmm practice exam"],
