@@ -51,13 +51,16 @@ it("opens over the page, and closing gives the page back", async () => {
   const buy = document.querySelector("button")!;
   buy.focus();
   const result = openStripeCheckout(start);
+  buy.disabled = true;
+  buy.blur();
   await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).not.toBeNull());
   expect(document.querySelector("main")!.inert).toBe(true);
   document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
   expect(await result).toBe("closed");
+  buy.disabled = false;
   expect(destroy).toHaveBeenCalledOnce();
   expect(document.querySelector('[role="dialog"]')).toBeNull();
   expect(document.querySelector("main")!.inert).toBe(false);
-  expect(document.activeElement).toBe(buy);
+  await vi.waitFor(() => expect(document.activeElement).toBe(buy));
   expect(assign).not.toHaveBeenCalled();
 });
