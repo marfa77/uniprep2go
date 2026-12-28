@@ -42,7 +42,7 @@ export const siteConfig = {
   partnerDeckInquiry: {
     title: "Sell your Anki deck on UniPrep",
     summary:
-      "Bring any Anki deck that clears quality review — UniPrep handles the rest: we build a free timed mock from your bank, publish deck + mock with SEO and LLM/GEO citation pages, sell via Stripe checkout on uniprep2go.study at a price we agree with you, ping sales and funnel stats to your Telegram, and pay 70% of net (after payment processing fees) monthly bank-to-bank once your accrued share hits $100.",
+      "We publish Anki decks by independent authors. If your deck passes our review, we build a free timed practice test from it, publish both and sell the deck at a price we agree with you. You receive 70% of net after payment processing fees, paid monthly by bank transfer once your share reaches $100.",
     instructions:
       "Email support@uniprep2go.study with topic/exam, card count, sample cards or a private .apkg, proof of rights, payout country, Telegram for stats, and your price ask. Any subject is welcome if quality passes; you do not build the mock — we do. No upload portal or author web dashboard — email intake only.",
     mailtoSubject: "Partner Anki deck submission",

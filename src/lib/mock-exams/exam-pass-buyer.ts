@@ -55,14 +55,14 @@ export const EXAM_PASS_TELEGRAM_FLASHCARDS_LINE =
   "Telegram flashcards are included for this exam (study inside @uniprep2go_bot after checkout).";
 
 export const EXAM_PASS_ACCESS_RULE =
-  `Each live UniPrep2Go exam SKU has one $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, secure card payment on uniprep2go.study). ` +
-  "It unlocks unlimited full-length mocks and readiness checks for that exam, on-site flip mode for its question bank, and a downloadable Anki deck when the SKU ships one.";
+  `Each UniPrep2Go exam has one $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, secure card payment on uniprep2go.study). ` +
+  "It unlocks unlimited full-length mocks and readiness checks for that exam, on-site flip mode for its question bank, and a downloadable Anki deck where the exam has one.";
 
 export function examPassAccessRuleFor(input?: { examSlug?: string }): string {
   const price = listPriceLabel({ examSlug: input?.examSlug });
   return (
-    `Each live UniPrep2Go exam SKU has one ${price} Exam Pass (lifetime, secure card payment on uniprep2go.study). ` +
-    "It unlocks unlimited full-length mocks and readiness checks for that exam, on-site flip mode for its question bank, and a downloadable Anki deck when the SKU ships one."
+    `Each UniPrep2Go exam has one ${price} Exam Pass (lifetime, secure card payment on uniprep2go.study). ` +
+    "It unlocks unlimited full-length mocks and readiness checks for that exam, on-site flip mode for its question bank, and a downloadable Anki deck where the exam has one."
   );
 }
 
@@ -76,7 +76,7 @@ export function examPassFullMockRunsLine(
   const price = listPriceLabel({ examSlug: config.slug });
   return (
     `The full ${config.questionCount}-question / ${config.durationMinutes}-minute mock for this exam runs on the ` +
-    `${price} ${EXAM_PASS_PRODUCT_NAME} (${offer}; unlimited retakes for this exam, on-site question flips, and the Anki deck when this SKU includes one).`
+    `${price} ${EXAM_PASS_PRODUCT_NAME} (${offer}; unlimited retakes for this exam, on-site question flips, and the Anki deck where the exam has one).`
   );
 }
 

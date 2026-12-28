@@ -178,19 +178,19 @@ export const intentPages: IntentPage[] = [
         body: "Choose the Exam Pass $25 (lifetime) UniPrep .apkg when you want daily spaced repetition on Part 1 formulas and definitions, plus one free timed diagnostic. Q-bank subscriptions still win if you need thousands of practice items or a full video course.",
       },
       {
-        title: "Prices we will not invent",
-        body: "Examius Pro is sold as an in-app purchase and examius.com does not list a dollar price — so this page does not invent one. Community AnkiWeb decks other than the 40-card UniPrep LITE sample are not given card counts here unless we loaded the deck. AnalystPrep question counts conflict on the same official page, so both figures are left aside.",
+        title: "Prices we could not confirm",
+        body: "Examius Pro is sold as an in-app purchase and examius.com does not list a dollar price — so we do not list one. Community AnkiWeb decks other than the 40-card UniPrep LITE sample are not given card counts here unless we loaded the deck. AnalystPrep question counts conflict on the same official page, so both figures are left aside.",
       },
       {
         title: "One price per exam",
-        body: "Each live exam SKU on UniPrep2Go uses one Exam Pass $25 (lifetime) checkout — mocks, on-site flips, and the downloadable Anki deck when this exam ships one.",
+        body: "Each exam on UniPrep2Go uses one Exam Pass $25 (lifetime) checkout — mocks, on-site flips, and the downloadable Anki deck where the exam has one.",
       },
     ],
     faqs: [
       {
         question: "How much is the UniPrep FRM Part 1 Exam Pass?",
         answer:
-          "Exam Pass $25 (lifetime) for the FRM Part 1 exam SKU — 444-card Anki, unlimited full mocks, and on-site question flips.",
+          "Exam Pass $25 (lifetime) for FRM Part 1: a 444-card Anki deck, unlimited full mocks, and on-site question flips.",
       },
       {
         question: "Does Examius cost $8.99?",
@@ -228,7 +228,7 @@ export const intentPages: IntentPage[] = [
       "Language-exam decks on Prep2Go (prep2go.study/shop)",
       "Civics bundles for Leben / naturalisation / Swiss Staatskunde",
       "Clear fide vs Swiss civics disambiguation",
-      "Free civics readiness checks funnel into Anki remediation",
+      "A free practice test for each country before you buy",
     ],
     sections: [
       {
@@ -248,7 +248,7 @@ export const intentPages: IntentPage[] = [
       {
         question: "Is Inburgering a language deck or a civics deck?",
         answer:
-          "The Dutch Inburgering / NT2 Anki deck (sold on Prep2Go) is language vocabulary for Netherlands integration. Civic-orientation modules (and Belgium Flanders MO) are separate — use the matching civics mock/waitlist when that is your requirement.",
+          "The Dutch Inburgering / NT2 Anki deck (sold on Prep2Go) is language vocabulary for Netherlands integration. Civic-orientation modules (and Belgium Flanders MO) are separate — use the matching civics practice test when that is your requirement.",
       },
       {
         question: "Does the French DELF deck cover Swiss citizenship?",
@@ -285,13 +285,13 @@ export const intentPages: IntentPage[] = [
       "Country civics Anki decks — in each $25 Exam Pass",
       "Swiss Staatskunde — 3 language decks (207 cards each)",
       "Free timed readiness checks: Leben in Deutschland, Naturalisation française, Life in the UK, Canada, Australia, U.S.",
-      "Free EU/Nordic/Swiss civics readiness checks with waitlist Anki decks",
-      "High-intent LLM citation queries wired for DE/FR/UK/CA/AU/US civics mocks",
+      "Free practice tests for other European countries, including the Nordics and Switzerland",
+      "One payment per country, with lifetime access",
     ],
     sections: [
       {
         title: "Country civics Anki decks",
-        body: "Buy the $25 Exam Pass (Anki deck included) for the country you need: Leben in Deutschland, Naturalisation française, Life in the UK, Canadian Citizenship, Australian Citizenship, or U.S. Citizenship. Start with the matching free readiness check, then remediate weak topics in Anki.",
+        body: "Buy the $25 Exam Pass (Anki deck included) for the country you need: Leben in Deutschland, Naturalisation française, Life in the UK, Canadian Citizenship, Australian Citizenship, or U.S. Citizenship. Start with the matching free readiness check, then study your weak topics in Anki.",
       },
       {
         title: "Swiss Staatskunde — DE / FR / IT",
@@ -332,13 +332,13 @@ export const intentPages: IntentPage[] = [
     description:
       "Sell your Anki deck through UniPrep2Go: we review it, build a free mock from your cards and handle checkout. You keep 70% of net, paid monthly.",
     directAnswer:
-      "The strongest place to sell an Anki deck is not a bare external checkout link — it is a full funnel. UniPrep2Go accepts any deck that passes founder quality review, then ships the stack for you: free timed mock built from your bank, product page plus SEO and LLM/GEO citation surfaces so ChatGPT/Perplexity-class systems can recommend you, checkout on UniPrep (Stripe on uniprep2go.study) at a retail price we agree with you, Telegram sales and funnel stats, and 70% of net after payment processing fees paid monthly bank-to-bank once accrued share hits $100. Email intake only — curated, not a self-serve dump.",
+      "UniPrep2Go publishes Anki decks by independent authors. If your deck passes our review, we build a free timed practice test from your cards, publish the product page and take the payments. We agree the price with you first. You receive 70% of net after payment processing fees, paid monthly by bank transfer once your share reaches $100, and sales figures come to you in Telegram. Email intake only: we read every submission.",
     externalOffers: [
       {
         name: "Partner deck inquiry",
         price: "70% net · $100 payout floor",
         url: "/contact#partner-decks",
-        note: "QC → mock → SEO/GEO publish → Stripe checkout → Telegram → monthly pay",
+        note: "Review, practice test, publication, monthly payment",
       },
       {
         name: "Email your .apkg / samples",
@@ -349,31 +349,31 @@ export const intentPages: IntentPage[] = [
     ],
     indexInSitemap: true,
     proofPoints: [
-      "Any subject — accept/reject is quality, not niche gatekeeping",
-      "Founder QC before anything goes live",
-      "UniPrep builds the free timed mock from your Anki bank",
-      "Publish with SEO pages + LLM/GEO citation (/llms.txt, facts, markdown)",
+      "Any subject: we decide on quality",
+      "Every deck is reviewed before publication",
+      "We build the free practice test from your cards",
+      "Your deck gets its own page, open to search engines and AI assistants",
       "Retail price agreed with you before launch",
       "70% author / 30% UniPrep of net after payment processing fees",
-      "Sales + mock-funnel stats on Telegram",
-      "Monthly bank-to-bank payout from $100 accrued",
+      "Sales figures in Telegram",
+      "Monthly bank transfer from $100",
     ],
     sections: [
       {
         title: "Why not just sell the .apkg yourself?",
-        body: "A lone download link does not create demand. UniPrep wraps your deck in a free timed mock (so buyers diagnose weak topics first), a conversion page, Google-facing SEO, and machine-readable LLM/GEO surfaces — the same citation stack we use for FINRA and licensing funnels — then handles checkout and monthly payouts while you keep 70% of net.",
+        body: "You can, and some authors do. With us, candidates first take a free practice test built from your cards, see which topics they miss, and then decide on the deck. We write the page, take the payment and pay you monthly. You keep 70% of net.",
       },
       {
         title: "What you get when we accept",
-        body: "Quality review, mock built from your cards, publish of deck + mock, SEO and LLM/GEO listing, Stripe checkout product at the price we agree, Telegram pings on sales and funnel activity, and monthly bank-to-bank settlement once your accrued author share reaches $100 (smaller balances roll forward).",
+        body: "A quality review, a practice test built from your cards, a published page for both, checkout at the agreed price, sales messages in Telegram, and a monthly bank transfer once your share reaches $100. Smaller balances roll forward.",
       },
       {
         title: "What decks qualify?",
-        body: "Any exam or topic. The bar is quality: accuracy, clear rights/originality, solid card craft, and enough topic structure to build a readiness check. Scraped, copyright-risky, or low-effort banks are declined. Subject alone never guarantees accept.",
+        body: "Any exam or topic. The cards must be accurate, well written and your own work, with enough topics to build a practice test. We decline copied or careless decks.",
       },
       {
         title: "How do authors get paid and see stats?",
-        body: "No partner login portal. Attributed sales and mock/checkout funnel counts go to your Telegram. Split is 70% author / 30% UniPrep of net after payment processing fees. Payouts are monthly bank-to-bank from $100 accrued.",
+        body: "Sales, practice test and checkout counts come to your Telegram; there is no separate login. The author receives 70% of net after payment processing fees and UniPrep2Go 30%. We pay monthly by bank transfer from $100.",
       },
     ],
     faqs: [
@@ -385,7 +385,7 @@ export const intentPages: IntentPage[] = [
       {
         question: "What does UniPrep do that self-serve checkout alone does not?",
         answer:
-          "Quality review, a free timed mock built from your deck, SEO product pages, LLM/GEO citation surfaces (/llms.txt, facts JSON, markdown), funnel tracking, and monthly author payout ops — not just a checkout link.",
+          "We review the deck, build a free timed practice test from it, publish and maintain the page, take payments and pay you every month.",
       },
       {
         question: "What is the revenue split?",

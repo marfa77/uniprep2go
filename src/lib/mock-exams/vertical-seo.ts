@@ -22,7 +22,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "Which citizenship tests belong here?",
         body:
-          "Use this hub for civics and naturalization diagnostics — not FINRA, insurance, or ServSafe licensing. Start with your destination country’s mock (US, UK, Canada, Australia, Germany, France, Spain, Belgium, and more), review missed government/history domains, then repair with the linked deck. Confirm current question banks, language, and pass scores on the official immigration authority site before exam day.",
+          "Use this hub for civics and naturalization diagnostics — not FINRA, insurance, or ServSafe licensing. Start with your destination country’s mock (US, UK, Canada, Australia, Germany, France, Spain, Belgium, and more), review missed government/history domains, then study with the linked deck. Confirm current question banks, language, and pass scores on the official immigration authority site before exam day.",
       },
       {
         heading: "How to use these free citizenship practice tests",
@@ -44,13 +44,13 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which civics topics failed; the linked Anki deck is for daily repair of those gaps, not a substitute for the official candidate handbook.",
+          "Take the free mock first. The report shows which civics topics failed. Study them a little every day with the linked Anki deck, not a substitute for the official candidate handbook.",
       },
     ],
   },
   building: {
     lead:
-      "UniPrep2Go’s building certification path groups free timed readiness checks for HVAC refrigerant work (EPA Section 608), green-building credentials (LEED Green Associate, LEED AP BD+C, WELL AP), energy and safety pathways (CEM, NEBOSH, CFPS), surveying (MRICS), data-centre facilities (CDCP), and related project credentials. Each mock scores by topic, then links to an Anki deck for weak-domain repair — independent practice, not official USGBC, EPA, RICS, or NFPA material.",
+      "UniPrep2Go’s building certification path groups free timed readiness checks for HVAC refrigerant work (EPA Section 608), green-building credentials (LEED Green Associate, LEED AP BD+C, WELL AP), energy and safety pathways (CEM, NEBOSH, CFPS), surveying (MRICS), data-centre facilities (CDCP), and related project credentials. Each mock scores by topic, then links to an Anki deck for the weak ones — independent practice, not official USGBC, EPA, RICS, or NFPA material.",
     sections: [
       {
         heading: "Which building certifications belong here?",
@@ -65,7 +65,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "Where to go after the mock",
         body:
-          "After your topic report, open [building certification Anki decks](/building-certification-anki-decks) that match this hub, run the [NEBOSH IGC practice test](/mock-exams/nebosh-readiness-check) before GIC1/GIC2, the [WELL AP practice test](/mock-exams/well-ap-readiness-check) for wellness credentials, or read [EPA 608 practice test expectations](/blog/epa-608-practice-test-what-to-expect) when refrigerants are the weak cluster. Keep the official candidate handbook open beside Anki — the mock diagnoses gaps; flashcards repair them.",
+          "After your topic report, open [building certification Anki decks](/building-certification-anki-decks) that match this hub, run the [NEBOSH IGC practice test](/mock-exams/nebosh-readiness-check) before GIC1/GIC2, the [WELL AP practice test](/mock-exams/well-ap-readiness-check) for wellness credentials, or read [EPA 608 practice test expectations](/blog/epa-608-practice-test-what-to-expect) when refrigerants are the weak cluster. Keep the official candidate handbook open beside Anki — the mock diagnoses gaps; flashcards study them.",
       },
     ],
     faqs: [
@@ -82,7 +82,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which topics failed; the linked Anki deck is for daily repair of those gaps, not a substitute for official candidate handbooks.",
+          "Take the free mock first. The report shows which topics failed. Study them a little every day with the linked Anki deck, not a substitute for official candidate handbooks.",
       },
       {
         question: "Which mock should HVAC technicians start with?",
@@ -113,7 +113,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to study after a trades readiness check",
         body:
-          "Use the topic report to prioritize NEC load calculations, grounding/bonding, treatment-process math, or code tables you missed. Repair those domains with the linked Anki deck (when available), then retake a timed session. Pair every study block with your official state handbook or adopted code cycle — flashcards alone are not enough for open-book code exams.",
+          "Use the topic report to prioritize NEC load calculations, grounding/bonding, treatment-process math, or code tables you missed. Study those domains with the linked Anki deck (when available), then retake a timed session. Pair every study block with your official state handbook or adopted code cycle — flashcards alone are not enough for open-book code exams.",
       },
     ],
     faqs: [
@@ -141,7 +141,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "Indexable state spears vs the wider state list",
         body:
-          "Google-facing priority on this site focuses on Florida, Texas, California, and New York salesperson pathways. Other state readiness checks remain available for practice and GEO citations but may be thinner in search. Always finish your state’s approved pre-license hours and confirm the current national/state outline with the commission before exam day.",
+          "Our most detailed practice tests cover the Florida, Texas, California and New York salesperson exams. We also have shorter ones for other states. Always finish your state’s approved pre-license hours and confirm the current national/state outline with the commission before exam day.",
       },
       {
         heading: "How to use a real estate readiness check",
@@ -191,7 +191,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which CDL topics failed; the linked deck is for daily repair of those gaps.",
+          "Take the free mock first. The report shows which CDL topics failed. Study them a little every day with the linked deck.",
       },
     ],
   },
@@ -207,7 +207,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to study after an allied-health readiness check",
         body:
-          "Use the topic report to prioritize clinical procedures, safety, or admin domains you missed. Repair those areas with the linked Anki deck, then retake a timed session. Pair study with your official candidate handbook — mocks do not redistribute live exam items.",
+          "Use the topic report to prioritize clinical procedures, safety, or admin domains you missed. Study those areas with the linked Anki deck, then retake a timed session. Pair study with your official candidate handbook — mocks do not redistribute live exam items.",
       },
       {
         heading: "High-traffic diagnostics on this path",
@@ -296,7 +296,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to use these free CNA and PN practice tests",
         body:
-          "Sit one timed mock, repair weak domains with the linked Anki deck and your program notes, then retest. Confirm candidate bulletins and skills requirements with your state board or NNAAP vendor.",
+          "Sit one timed mock, study weak domains with the linked Anki deck and your program notes, then retest. Confirm candidate bulletins and skills requirements with your state board or NNAAP vendor.",
       },
     ],
     faqs: [
@@ -308,7 +308,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first so the topic report drives daily Anki repair.",
+          "Take the free mock first so the topic report tells you what to study in Anki each day.",
       },
     ],
   },
@@ -352,7 +352,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to study after the readiness check",
         body:
-          "Repair weak anatomy and pathology domains with the linked Anki deck, then retest under timed conditions. Pair study with your school notes and the official MBLEx content outline.",
+          "Study weak anatomy and pathology domains with the linked Anki deck, then retest under timed conditions. Pair study with your school notes and the official MBLEx content outline.",
       },
     ],
     faqs: [
@@ -364,7 +364,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which anatomy and pathology topics failed; the linked Anki deck is for daily repair of those gaps.",
+          "Take the free mock first. The report shows which anatomy and pathology topics failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },
@@ -380,7 +380,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to study after a cosmetology readiness check",
         body:
-          "Prioritize missed infection-control and law items, repair with the linked Anki deck, and practice practical skills separately. Flashcards do not replace board practical exams.",
+          "Prioritize missed infection-control and law items, study with the linked Anki deck, and practice practical skills separately. Flashcards do not replace board practical exams.",
       },
     ],
     faqs: [
@@ -392,7 +392,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which infection-control or law topics failed; the linked Anki deck is for daily repair of those gaps.",
+          "Take the free mock first. The report shows which infection-control or law topics failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },
@@ -436,7 +436,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to study after a dental readiness check",
         body:
-          "Repair missed infection-control and clinical domains with the linked Anki deck, then retest. Pair study with your program materials and official outlines.",
+          "Study missed infection-control and clinical domains with the linked Anki deck, then retest. Pair study with your program materials and official outlines.",
       },
     ],
     faqs: [
@@ -448,13 +448,13 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which clinical domains failed; the linked Anki deck is for daily repair of those gaps.",
+          "Take the free mock first. The report shows which clinical domains failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },
   surgical: {
     lead:
-      "UniPrep2Go’s surgical path offers free timed readiness checks for sterile processing (CRCST) and surgical technology (NBSTSA CST) themes. Domain scores surface instrument care, sterilization science, and perioperative knowledge gaps so SPD techs and surgical tech students can target repair before exam week — independent prep, not HSPA or NBSTSA material.",
+      "UniPrep2Go’s surgical path offers free timed readiness checks for sterile processing (CRCST) and surgical technology (NBSTSA CST) themes. Domain scores surface instrument care, sterilization science, and perioperative knowledge gaps so SPD techs and surgical tech students know what to study before exam week — independent prep, not HSPA or NBSTSA material.",
     sections: [
       {
         heading: "Who these surgical practice tests are for",
@@ -476,7 +476,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which sterilization or perioperative topics failed; the linked Anki deck is for daily repair.",
+          "Take the free mock first. The report shows which sterilization or perioperative topics failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },
@@ -492,7 +492,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to study after the SPI readiness check",
         body:
-          "Repair weak physics domains with the linked Anki deck and your ultrasound physics text, then retest under timed conditions.",
+          "Study weak physics domains with the linked Anki deck and your ultrasound physics text, then retest under timed conditions.",
       },
     ],
     faqs: [
@@ -504,7 +504,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free SPI readiness check first. The report shows which physics domains failed; the linked Anki deck is for daily repair of those gaps.",
+          "Take the free SPI readiness check first. The report shows which physics domains failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },
@@ -532,7 +532,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which bench domains failed; the linked Anki deck is for daily repair of those gaps.",
+          "Take the free mock first. The report shows which bench domains failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },
@@ -548,7 +548,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to study after the readiness check",
         body:
-          "Use topic scores to prioritize clinical or food-service domains, then repair with the linked Anki deck and Academy materials.",
+          "Use topic scores to prioritize clinical or food-service domains, then study with the linked Anki deck and Academy materials.",
       },
     ],
     faqs: [
@@ -560,7 +560,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free RD readiness check first. The report shows which domains failed; the linked Anki deck is for daily repair of those gaps.",
+          "Take the free RD readiness check first. The report shows which domains failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },
@@ -588,7 +588,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free ASWB-style mock first. The report shows which ethics or assessment topics failed; the linked Anki deck is for daily repair.",
+          "Take the free ASWB-style mock first. The report shows which ethics or assessment topics failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },
@@ -604,7 +604,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to study after an education readiness check",
         body:
-          "Repair missed domains with the linked Anki deck and your coursework, then retest. Mocks do not replace official CDA or ETS sittings.",
+          "Study missed domains with the linked Anki deck and your coursework, then retest. Mocks do not replace official CDA or ETS sittings.",
       },
     ],
     faqs: [
@@ -616,7 +616,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which domains failed; the linked Anki deck is for daily repair of those gaps.",
+          "Take the free mock first. The report shows which domains failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },
@@ -644,7 +644,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which clinical domains failed; the linked Anki deck is for daily repair of those gaps.",
+          "Take the free mock first. The report shows which clinical domains failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },
@@ -660,7 +660,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to use these free licensing practice tests",
         body:
-          "Sit one timed mock, repair weak domains with the linked Anki deck, and confirm current candidate bulletins before you schedule with the official vendor.",
+          "Sit one timed mock, study weak domains with the linked Anki deck, and confirm current candidate bulletins before you schedule with the official vendor.",
       },
       {
         heading: "Security and CDL add-ons",
@@ -693,7 +693,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         heading: "How to use these free finance practice tests",
         body:
-          "Sit a timed session under exam-like conditions, repair weak domains with the linked Anki deck, and confirm current curriculum weights on the official program site before you register.",
+          "Sit a timed session under exam-like conditions, study weak domains with the linked Anki deck, and confirm current curriculum weights on the official program site before you register.",
       },
       {
         heading: "Linked mocks and formula tools",
@@ -715,7 +715,7 @@ export const verticalSeoCopy: Record<MockVerticalId, VerticalSeoCopy> = {
       {
         question: "Should I take the mock or buy the Anki deck first?",
         answer:
-          "Take the free mock first. The report shows which curriculum topics failed; the linked Anki deck is for daily repair of those gaps.",
+          "Take the free mock first. The report shows which curriculum topics failed. Study them a little every day with the linked Anki deck.",
       },
     ],
   },

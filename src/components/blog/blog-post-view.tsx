@@ -449,7 +449,7 @@ export async function BlogPostView({ post }: Readonly<{ post: BlogPost }>) {
 
         {related.length > 0 ? (
           <section className="mt-10">
-            <h2 className="text-2xl font-semibold tracking-tight">Related guides in this cluster</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">Related guides</h2>
             <ul className="mt-4 space-y-3">
               {related.map((item) => (
                 <li key={item.slug}>

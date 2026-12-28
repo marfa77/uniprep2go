@@ -9,7 +9,7 @@ const body = (slug: string) => {
 describe("WP-B 9 — LEED GA free resources, Anki shelf life, exam-prep tools", () => {
   it("LEED GA: USGBC facts only; 2027 titleTag", () => {
     const p = getBlogPostBySlug("can-you-pass-leed-ga-free-resources-only")!;
-    expect(p.titleTag).toBe("Can You Pass LEED GA with Free Resources Only? Honest 2027 Breakdown");
+    expect(p.titleTag).toBe("Can You Pass LEED GA with Free Resources Only? 2027 Breakdown");
     const b = body(p.slug);
     expect(b).toContain("170 out of 200");
     expect(b).not.toMatch(/\$300|Reddit|veterans take the exam free/);

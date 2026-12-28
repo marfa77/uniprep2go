@@ -157,7 +157,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     // CTR pattern: Prep2Go (exam + concrete need + year) + PixID (specific offer in blue link)
     title: "SIE Practice Test Free 2027 | 25Q Free, 75Q Timed",
     description:
-      "SIE practice test online — free 25-question diagnostic, no signup; full mock: 75 timed questions, 105 minutes, 70% pass target, instant pass/no-pass report and full answer review. FINRA-topic-weighted. Then repair weak domains with the Exam Pass $25 (lifetime) · 300-card SIE Anki deck. Independent — not official FINRA material.",
+      "SIE practice test online — free 25-question diagnostic, no signup; full mock: 75 timed questions, 105 minutes, 70% pass target, instant pass/no-pass report and full answer review. FINRA-topic-weighted. Then study weak domains with the 300-card SIE Anki deck (included in the $25 Exam Pass). Independent — not official FINRA material.",
     keywords: [
       "free sie practice test",
       "sie practice test",
@@ -189,7 +189,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "servsafe-manager-mock": {
     title: "ServSafe Manager Practice Test 2027 | 25Q Free, 90Q Mock",
     description:
-      "ServSafe Manager practice test — free 25-question diagnostic, no signup; full mock: 90 timed questions, 120 minutes, official pass 70% (56/80 scored) · 75% UniPrep2Go readiness target, food-safety topic scoring — then repair with the linked 300-card Anki deck. Official form is 90Q (80 scored + 10 pilot) / 2 hours. Independent — not NRA/ServSafe material.",
+      "ServSafe Manager practice test — free 25-question diagnostic, no signup; full mock: 90 timed questions, 120 minutes, official pass 70% (56/80 scored) · 75% UniPrep2Go readiness target, food-safety topic scoring — then study with the linked 300-card Anki deck. Official form is 90Q (80 scored + 10 pilot) / 2 hours. Independent — not NRA/ServSafe material.",
     keywords: [
       "servsafe manager practice test",
       "servsafe manager mock exam",
@@ -272,7 +272,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "series-7-readiness-check": {
     title: "Series 7 Practice Test Free 2027 | 60Q, 25Q Free",
     description:
-      "Series 7 practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions across FINRA job-function weights, 90 minutes, 72% UniPrep2Go readiness target, topic scoring — then repair with Series 7 flashcards (Exam Pass $25 (lifetime) · 300-card Anki). Official Top-Off is 130 questions (125 scored + 5 pretest) / 3h45 / passing score 72 / FINRA fee $395; this check is shorter. Independent — not FINRA material.",
+      "Series 7 practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions across FINRA job-function weights, 90 minutes, 72% UniPrep2Go readiness target, topic scoring — then study with Series 7 flashcards (300-card Anki, included in the $25 Exam Pass). Official Top-Off is 130 questions (125 scored + 5 pretest) / 3h45 / passing score 72 / FINRA fee $395; this check is shorter. Independent — not FINRA material.",
     keywords: [
       "series 7 practice test",
       "free series 7 practice test",
@@ -283,7 +283,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Series 7 Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A Series 7 practice test starts with 25 FINRA-style questions free, no signup, then 60 timed questions across seeking business, opening accounts, recommendations and suitability, and obtaining customer instructions. Official FINRA Series 7 Top-Off is 130 questions (125 scored + 5 pretest) in 3 hours 45 minutes with passing score 72 (verify on finra.org). Repair weak job functions with [Series 7 flashcards](/decks/series-7-anki-deck), then stack [Series 63](/mock-exams/series-63-readiness-check) for state law or [SIE](/mock-exams/sie-full-mock) if you have not passed it yet.",
+      "A Series 7 practice test starts with 25 FINRA-style questions free, no signup, then 60 timed questions across seeking business, opening accounts, recommendations and suitability, and obtaining customer instructions. Official FINRA Series 7 Top-Off is 130 questions (125 scored + 5 pretest) in 3 hours 45 minutes with passing score 72 (verify on finra.org). Study weak job functions with [Series 7 flashcards](/decks/series-7-anki-deck), then stack [Series 63](/mock-exams/series-63-readiness-check) for state law or [SIE](/mock-exams/sie-full-mock) if you have not passed it yet.",
     examFaqs: [
       {
         question: "Is there a free Series 7 practice test?",
@@ -352,7 +352,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Free Texas Real Estate Practice Test",
     intro:
-      "A Texas TREC sales agent diagnostic covering TRELA/TREC license law, contracts & agency, finance/closing math, and property practice. Official Pearson VUE sitting is dual national + Texas-law portions; use this 60-question timed mock to prioritize Anki repair before exam day.",
+      "A Texas TREC sales agent diagnostic covering TRELA/TREC license law, contracts & agency, finance/closing math, and property practice. Official Pearson VUE sitting is dual national + Texas-law portions; use this 60-question timed mock to choose what to study in Anki before exam day.",
     audience:
       "Texas sales agent candidates who finished TREC qualifying education and want a free timed baseline before the official dual-portion exam.",
     practiceTestLabel: "Texas real estate practice test",
@@ -387,7 +387,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Free Series 65 Practice Test",
     intro:
-      "A Series 65 practice test begins with **25 questions free, no signup**, then up to **120 timed questions in 120 minutes** across economics, products, recommendations, and laws & ethics (drawn from a 240-item bank). NASAA’s official exam is **130 scored questions (plus pretest) in 180 minutes — candidates need 92 correct on the scored portion** (verify on nasaa.org). Repair gaps in the [Series 65 Anki deck](/decks/series-65-anki-deck); if you still need broker-dealer registration, compare [Series 63](/mock-exams/series-63-readiness-check).",
+      "A Series 65 practice test begins with **25 questions free, no signup**, then up to **120 timed questions in 120 minutes** across economics, products, recommendations, and laws & ethics (drawn from a 240-item bank). NASAA’s official exam is **130 scored questions (plus pretest) in 180 minutes — candidates need 92 correct on the scored portion** (verify on nasaa.org). Study gaps in the [Series 65 Anki deck](/decks/series-65-anki-deck); if you still need broker-dealer registration, compare [Series 63](/mock-exams/series-63-readiness-check).",
     audience:
       "Investment adviser representative candidates preparing for the NASAA Series 65 who want a free timed baseline before a full-length Q-bank.",
     practiceTestLabel: "Series 65 practice test",
@@ -478,7 +478,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "FRM Part 1 Practice Questions — 25 Free, 50Q Full Mock",
     intro:
-      "An FRM Part 1 practice test on this page answers “how ready am I before GARP?” with 25 questions free, no signup, then 50 timed questions across foundations, quant, markets/products, and valuation/risk models. GARP’s official Part 1 is **100 equally weighted multiple-choice questions in 4 hours**; GARP does not publish a fixed percent pass (verify at garp.org/frm/program-exams, checked 19 Nov 2026). Repair weak topics in the [Exam Pass $25 (lifetime) FRM Part 1 Anki deck](/decks/frm-part-1-anki-deck), compare pathways in [CFA vs FRM](/blog/cfa-level-1-vs-frm-part-1-which-to-choose), or cross-train [CFA Level 1](/mock-exams/cfa-level-1-readiness-check) ethics and quant if you are deciding between exams.",
+      "An FRM Part 1 practice test on this page answers “how ready am I before GARP?” with 25 questions free, no signup, then 50 timed questions across foundations, quant, markets/products, and valuation/risk models. GARP’s official Part 1 is **100 equally weighted multiple-choice questions in 4 hours**; GARP does not publish a fixed percent pass (verify at garp.org/frm/program-exams, checked 19 Nov 2026). Study weak topics in the [Exam Pass $25 (lifetime) FRM Part 1 Anki deck](/decks/frm-part-1-anki-deck), compare pathways in [CFA vs FRM](/blog/cfa-level-1-vs-frm-part-1-which-to-choose), or cross-train [CFA Level 1](/mock-exams/cfa-level-1-readiness-check) ethics and quant if you are deciding between exams.",
     officialFormat:
       "Official (GARP, verify at garp.org): 100 MCQ / 4 hours / four topics at 20%–30% weights. UniPrep: 25Q free diagnostic, 50Q / 120 min / 70% readiness target.",
     audience: "FRM Part 1 candidates who want a timed baseline before committing to a full mock provider.",
@@ -602,7 +602,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "sat-readiness-check": {
     title: "Free Digital SAT Practice Test | 49-Question Mock",
     description:
-      "Digital SAT practice: free 25-question diagnostic, full mock 49 timed questions across Reading and Writing and Math, 70 minutes, both section axes required. Live Exam Pass $25 (lifetime) · 160 unique Anki .apkg on uniprep2go.study — not waitlist. Independent SAT prep — not College Board material.",
+      "Digital SAT practice: free 25-question diagnostic, full mock 49 timed questions across Reading and Writing and Math, 70 minutes, both section axes required. Live Exam Pass $25 (lifetime) · 160 unique Anki .apkg on uniprep2go.study. Independent SAT prep — not College Board material.",
     keywords: [
       "digital sat practice test",
       "sat mock exam",
@@ -633,7 +633,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "PMP Domain Readiness Check (51 Questions; Free 25-Question Version)",
     intro:
-      "A timed 51-question PMP diagnostic scored on the three 2026 PMI Exam Content Outline domains — People 33% (17Q), Process 41% (21Q), Business Environment 26% (13Q). All three must clear 70% for a readiness pass. Official PMP is 180 questions (170 scored + 10 pretest) in 240 minutes with ~40% predictive and ~60% agile/hybrid items and no published percentage cut. After the report, drill the weak domain in the Exam Pass $25 (lifetime) · 346-card Anki deck before a full-length simulator.",
+      "A timed 51-question PMP diagnostic scored on the three 2026 PMI Exam Content Outline domains — People 33% (17Q), Process 41% (21Q), Business Environment 26% (13Q). All three must clear 70% for a readiness pass. Official PMP is 180 questions (170 scored + 10 pretest) in 240 minutes with ~40% predictive and ~60% agile/hybrid items and no published percentage cut. After the report, drill the weak domain in the 346-card Anki deck (included in the $25 Exam Pass) before a full-length simulator.",
     audience:
       "Project managers and aspirants preparing for the PMI PMP certification who want a domain-weighted baseline before a full-length mock or paid study course.",
     practiceTestLabel: "PMP practice test",
@@ -653,7 +653,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Free GRE General Readiness Check",
     intro:
-      "A timed GRE General diagnostic scored on the two official ETS MCQ axes — Verbal Reasoning and Quantitative Reasoning (130–170 each). Both sections must clear the readiness bar for a pass. Official shorter GRE (~1 hour 58 minutes) is 27 Verbal + 27 Quant plus Analytical Writing; this check is a 30-question baseline (free 25-question version; Writing not included), not an adaptive PowerPrep form. Live 350-card Anki (175V/175Q) for daily repair after the report.",
+      "A timed GRE General diagnostic scored on the two official ETS MCQ axes — Verbal Reasoning and Quantitative Reasoning (130–170 each). Both sections must clear the readiness bar for a pass. Official shorter GRE (~1 hour 58 minutes) is 27 Verbal + 27 Quant plus Analytical Writing; this check is a 30-question baseline (free 25-question version; Writing not included), not an adaptive PowerPrep form. Live 350-card Anki (175V/175Q) for daily study after the report.",
     audience:
       "Graduate and business school applicants who want a baseline timed diagnostic before official ETS PowerPrep or tutoring.",
     practiceTestLabel: "GRE practice test",
@@ -680,7 +680,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "bms-bas-readiness-check": {
     title: "Free BMS Practice Test | 60-Question BAS Mock",
     description:
-      "BMS / BAS practice: free 25-question diagnostic, full mock 60 timed questions across BACnet, HVAC sequences, alarms/trends, and commissioning — then repair with the Exam Pass $25 (lifetime) · 120-card BMS Anki deck. No single federal BMS license. Independent — not Tridium material.",
+      "BMS / BAS practice: free 25-question diagnostic, full mock 60 timed questions across BACnet, HVAC sequences, alarms/trends, and commissioning — then study with the 120-card BMS Anki deck (included in the $25 Exam Pass). No single federal BMS license. Independent — not Tridium material.",
     keywords: [
       "bms practice test",
       "building automation practice exam",
@@ -700,7 +700,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "nha-cpct-readiness-check": {
     title: "Free NHA CPCT/A Practice Test | 120-Question PCT Mock",
     description:
-      "NHA CPCT/A practice: free 25-question diagnostic, full mock 120 timed questions / 120 minutes with topic scoring from a 240-item bank — then repair with the Exam Pass $25 (lifetime) · 240-card Anki deck. Official exam is 100+20 / 2h / scaled 390. Not CCMA / NHA CPT / ASPT. Independent — not NHA material.",
+      "NHA CPCT/A practice: free 25-question diagnostic, full mock 120 timed questions / 120 minutes with topic scoring from a 240-item bank — then study with the 240-card Anki deck (included in the $25 Exam Pass). Official exam is 100+20 / 2h / scaled 390. Not CCMA / NHA CPT / ASPT. Independent — not NHA material.",
     keywords: [
       "free nha cpct practice test",
       "nha cpct practice test",
@@ -730,7 +730,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "AHA BLS Provider Cognitive Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "Use this page as a BLS provider test warm-up: a timed 60-question / 45-minute cognitive diagnostic for AHA BLS Provider — adult CPR/AED, child & infant CPR, choking & opioid emergency, and team dynamics. Official HeartCode BLS cognitive is about 25 open-resource questions with an 84% pass plus in-person skills; this check is longer and cognitive-only. 2025 science: infant compressions are heel of 1 hand or 2 thumbs, not two fingers; severe adult/child FBAO uses 5 back blows then 5 abdominal thrusts. Planned 120-card Anki waitlist. Not Heartsaver and not an AHA course card.",
+      "Use this page as a BLS provider test warm-up: a timed 60-question / 45-minute cognitive diagnostic for AHA BLS Provider — adult CPR/AED, child & infant CPR, choking & opioid emergency, and team dynamics. Official HeartCode BLS cognitive is about 25 open-resource questions with an 84% pass plus in-person skills; this check is longer and cognitive-only. 2025 science: infant compressions are heel of 1 hand or 2 thumbs, not two fingers; severe adult/child FBAO uses 5 back blows then 5 abdominal thrusts. Not Heartsaver and not an AHA course card.",
     audience:
       "Healthcare students and clinicians booking BLS Provider who want a 2025-aligned cognitive baseline before skills — not lay Heartsaver CPR and not ACLS.",
     practiceTestLabel: "AHA BLS practice test",
@@ -775,7 +775,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "ASCP MLS Practice Test — 60 Lab Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 90-minute diagnostic for ASCP BOC MLS — blood bank, chemistry, hematology, and microbiology/immunology. Official MLS(ASCP) is 100 computer-adaptive questions in 2 hours 30 minutes with a scaled pass of 400. This check is shorter and linear (not CAT). Urinalysis, immunology, and lab operations appear inside those four benches. Planned 120-card Anki waitlist. Not MLT technician.",
+      "A timed 60-question / 90-minute diagnostic for ASCP BOC MLS — blood bank, chemistry, hematology, and microbiology/immunology. Official MLS(ASCP) is 100 computer-adaptive questions in 2 hours 30 minutes with a scaled pass of 400. This check is shorter and linear (not CAT). Urinalysis, immunology, and lab operations appear inside those four benches. Not MLT technician.",
     audience:
       "MLS students and working scientists booking national MLS(ASCP) — not MLT technician candidates and not phlebotomy-only PBT.",
     practiceTestLabel: "ASCP MLS practice test",
@@ -812,7 +812,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "ASWB Bachelors Practice Test — 60 Generalist Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute diagnostic for ASWB Bachelors (LSW/LBSW-style) — human development, assessment, intervention, and ethics. Official sitting from 3 August 2026 is 122 questions (110 scored) in 4 hours. This check is shorter. Planned 60-card Anki waitlist. Not Clinical/LCSW and not Masters.",
+      "A timed 60-question / 75-minute diagnostic for ASWB Bachelors (LSW/LBSW-style) — human development, assessment, intervention, and ethics. Official sitting from 3 August 2026 is 122 questions (110 scored) in 4 hours. This check is shorter. Not Clinical/LCSW and not Masters.",
     audience:
       "BSW graduates sitting LSW/LBSW-style licensure — not LCSW Clinical candidates.",
     practiceTestLabel: "ASWB Bachelors practice test",
@@ -830,7 +830,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "ASWB Clinical Practice Test — 60 LCSW Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute diagnostic for ASWB Clinical (LCSW) — clinical assessment, diagnosis concepts, psychotherapy, and ethics. Official sitting from 3 August 2026 is 122 questions (110 scored) in 4 hours. This check is shorter. Planned 60-card Anki waitlist. Not Bachelors/LSW.",
+      "A timed 60-question / 75-minute diagnostic for ASWB Clinical (LCSW) — clinical assessment, diagnosis concepts, psychotherapy, and ethics. Official sitting from 3 August 2026 is 122 questions (110 scored) in 4 hours. This check is shorter. Not Bachelors/LSW.",
     audience:
       "MSW graduates with required clinical hours sitting LCSW — not Bachelors/LSW candidates.",
     practiceTestLabel: "ASWB Clinical practice test",
@@ -848,7 +848,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Barber Practice Test — 60 Theory Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute theory diagnostic for NIC-style barber licensing — infection control, cutting/shaving, chemical services, and board-law themes. Official NIC National Barber Styling Theory (2026 CIB) is 110 items (100 scored) in 90 minutes. This unofficial check uses fewer items and a shorter clock; it is not the practical. Planned 120-card Anki waitlist. Not NIC Cosmetology Theory.",
+      "A timed 60-question / 75-minute theory diagnostic for NIC-style barber licensing — infection control, cutting/shaving, chemical services, and board-law themes. Official NIC National Barber Styling Theory (2026 CIB) is 110 items (100 scored) in 90 minutes. This unofficial check uses fewer items and a shorter clock; it is not the practical. Not NIC Cosmetology Theory.",
     audience:
       "Barber students sitting a NIC-style written exam — not cosmetology theory and not the skills sitting.",
     practiceTestLabel: "Barber practice test",
@@ -866,7 +866,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Medication Aide Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute diagnostic for state medication-aide / MACE themes — six rights, routes, safety, and documentation. Typical NCSBN MACE is 60 questions in 2 hours where a state uses it. This check uses the same item count on a shorter clock. Planned 120-card Anki waitlist. Not RN/LPN and not NNAAP CNA.",
+      "A timed 60-question / 75-minute diagnostic for state medication-aide / MACE themes — six rights, routes, safety, and documentation. Typical NCSBN MACE is 60 questions in 2 hours where a state uses it. This check uses the same item count on a shorter clock. Not RN/LPN and not NNAAP CNA.",
     audience:
       "CNAs completing medication-aide training for long-term care — not LPNs/RNs and not CNA-only candidates.",
     practiceTestLabel: "Medication Aide practice test",
@@ -885,7 +885,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Home Health Aide (HHA) Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute HHA diagnostic — 15 questions each on personal care, home safety and infection control, observation and reporting, and ethics, drawn from a 120-item bank so retakes differ. Questions follow the subjects a registered nurse must evaluate under 42 CFR 484.80 (75-hour training, at least 16 hours supervised practical). There is no national question count or pass score; your agency or training program sets them, and the hands-on skills are checked in person. Planned Home Health Aide Anki deck on the waitlist.",
+      "A timed 60-question / 75-minute HHA diagnostic — 15 questions each on personal care, home safety and infection control, observation and reporting, and ethics, drawn from a 120-item bank so retakes differ. Questions follow the subjects a registered nurse must evaluate under 42 CFR 484.80 (75-hour training, at least 16 hours supervised practical). There is no national question count or pass score; your agency or training program sets them, and the hands-on skills are checked in person.",
     audience:
       "Home health aide trainees and new aides at Medicare-certified home health agencies preparing for the competency evaluation — not the CNA nurse aide exam and not a medication aide test.",
     practiceTestLabel: "Home Health Aide practice test",
@@ -903,7 +903,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Nail Technician Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute theory diagnostic for NIC-style nail technician / manicurist licensing — infection control, anatomy, services, and chemistry. Official NIC Nail Technology Theory is 110 items (100 scored) in 90 minutes. This check is shorter. Practical is separate. Planned 60-card Anki waitlist. Not Cosmetology Theory and not Barber Theory.",
+      "A timed 60-question / 75-minute theory diagnostic for NIC-style nail technician / manicurist licensing — infection control, anatomy, services, and chemistry. Official NIC Nail Technology Theory is 110 items (100 scored) in 90 minutes. This check is shorter. Practical is separate. Not Cosmetology Theory and not Barber Theory.",
     audience:
       "Nail-tech students sitting a NIC-style written exam — not Cosmetology Theory and not the practical sitting.",
     practiceTestLabel: "Nail Technician practice test",
@@ -920,7 +920,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "NSCA-CPT Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute text diagnostic for NSCA-CPT, drawn from a 120-item bank — assessment, program design, technique, and safety. Official NSCA-CPT is 155 questions (140 scored + 15 pretest) in 3 hours with a scaled pass of 70, including 25–35 video/image items. This check has no video. Planned 120-card Anki, not a live download. Not CSCS and not NASM/ACE/ACSM CPT.",
+      "A timed 60-question / 75-minute text diagnostic for NSCA-CPT, drawn from a 120-item bank — assessment, program design, technique, and safety. Official NSCA-CPT is 155 questions (140 scored + 15 pretest) in 3 hours with a scaled pass of 70, including 25–35 video/image items. This check has no video. Not CSCS and not NASM/ACE/ACSM CPT.",
     audience:
       "Personal-trainer candidates sitting NSCA-CPT — not CSCS strength coaches and not NASM/ACE/ACSM CPT candidates.",
     practiceTestLabel: "NSCA-CPT practice test",
@@ -937,7 +937,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "PHR Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute diagnostic for HRCI PHR — talent, employee relations, compensation/benefits, and compliance. Official PHR is 90 scored + 25 pretest in 2 hours with a scaled pass of 500. This check is shorter. Planned 60-card Anki waitlist. Not SPHR and not SHRM-CP.",
+      "A timed 60-question / 75-minute diagnostic for HRCI PHR — talent, employee relations, compensation/benefits, and compliance. Official PHR is 90 scored + 25 pretest in 2 hours with a scaled pass of 500. This check is shorter. Not SPHR and not SHRM-CP.",
     audience:
       "HR generalists sitting PHR — not SPHR strategy candidates and not SHRM-CP candidates.",
     practiceTestLabel: "PHR practice test",
@@ -954,7 +954,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Physical Therapy Aide Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute knowledge diagnostic for physical therapy aide / PT tech scope — modalities assist, transfers, anatomy, and ethics. There is no single national PT aide exam. Aides work under a PT or PTA. Planned 60-card Anki waitlist. Not the NPTE and not a PTA exam.",
+      "A timed 60-question / 75-minute knowledge diagnostic for physical therapy aide / PT tech scope — modalities assist, transfers, anatomy, and ethics. There is no single national PT aide exam. Aides work under a PT or PTA. Not the NPTE and not a PTA exam.",
     audience:
       "Clinic aides and rehab techs learning aide-scope safety — not PT/PTA licensure candidates.",
     practiceTestLabel: "Physical Therapy Aide practice test",
@@ -971,7 +971,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Praxis Core Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute selected-response diagnostic across Praxis Core reading, writing, math, and strategy. Official Core is three separate ETS tests (Reading 5713 56Q/85 min, Writing 5723 40 SR + 2 essays/100 min, Math 5733 56Q/90 min). This check is combined SR only — no essays. Planned 60-card Anki waitlist. Not Special Education 5355.",
+      "A timed 60-question / 75-minute selected-response diagnostic across Praxis Core reading, writing, math, and strategy. Official Core is three separate ETS tests (Reading 5713 56Q/85 min, Writing 5723 40 SR + 2 essays/100 min, Math 5733 56Q/90 min). This check is combined SR only — no essays. Not Special Education 5355.",
     audience:
       "Teacher-prep candidates sitting Praxis Core — not Special Education 5355 and not Elementary 5001.",
     practiceTestLabel: "Praxis Core practice test",
@@ -988,7 +988,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Praxis Special Education Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute diagnostic for Praxis Special Education themes — development, IEP planning, assessment, and IDEA/504 foundations. Typical Core Knowledge and Applications (5355) is 120 selected-response questions in 2 hours. Confirm your state code. Planned 60-card Anki waitlist. Not Praxis Core.",
+      "A timed 60-question / 75-minute diagnostic for Praxis Special Education themes — development, IEP planning, assessment, and IDEA/504 foundations. Typical Core Knowledge and Applications (5355) is 120 selected-response questions in 2 hours. Confirm your state code. Not Praxis Core.",
     audience:
       "Special-education teacher candidates — not Praxis Core academic-skills candidates.",
     practiceTestLabel: "Praxis Special Education practice test",
@@ -1005,7 +1005,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Precision Nutrition L1 Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute diagnostic for Precision Nutrition Level 1 coaching — client-centered change, nutrition science, habits, and scope. PN L1 is not an RDN license and not a CPT exam. Planned 60-card Anki waitlist.",
+      "A timed 60-question / 75-minute diagnostic for Precision Nutrition Level 1 coaching — client-centered change, nutrition science, habits, and scope. PN L1 is not an RDN license and not a CPT exam.",
     audience:
       "Coaches in the PN L1 pathway — not RDNs and not personal-trainer CPT candidates.",
     practiceTestLabel: "Precision Nutrition L1 practice test",
@@ -1022,7 +1022,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Unarmed Security Officer Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed 60-question / 75-minute unarmed knowledge diagnostic — law/liability, patrol, emergencies, and report writing. Licensing is state-specific. Planned 60-card Anki waitlist. Not an armed/firearms qualification.",
+      "A timed 60-question / 75-minute unarmed knowledge diagnostic — law/liability, patrol, emergencies, and report writing. Licensing is state-specific. Not an armed/firearms qualification.",
     audience:
       "Unarmed guard-card candidates — not armed/range qualification candidates.",
     practiceTestLabel: "Unarmed Security Officer practice test",
@@ -1030,7 +1030,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "nha-cbcs-readiness-check": {
     title: "Free NHA CBCS Practice Test 2027 | 60-Question Billing & Coding Mock",
     description:
-      "NHA CBCS practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness target, topic scoring — then waitlist for the planned 120-card Anki. Official CBCS is 100 scored + 25 pretest / 3 hours / scaled 390. Independent — not NHA material. Not AAPC CPC.",
+      "NHA CBCS practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness target, topic scoring. Official CBCS is 100 scored + 25 pretest / 3 hours / scaled 390. Independent — not NHA material. Not AAPC CPC.",
     keywords: [
       "nha cbcs practice test",
       "free nha cbcs practice test",
@@ -1041,7 +1041,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "NHA CBCS Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed NHA Certified Billing and Coding Specialist diagnostic across coding guidelines, claims/reimbursement, compliance/HIPAA, and revenue-cycle themes — then join the planned 120-card Anki waitlist for spaced repair. Official CBCS test plan: 100 scored + 25 pretest (125 total) / 3 hours / scaled pass 390. This check is a shorter 60Q / 75 min diagnostic (free 25-question version) — not a full-length NHA form and not AAPC CPC.",
+      "A timed NHA Certified Billing and Coding Specialist diagnostic across coding guidelines, claims/reimbursement, compliance/HIPAA, and revenue-cycle themes. Official CBCS test plan: 100 scored + 25 pretest (125 total) / 3 hours / scaled pass 390. This check is a shorter 60Q / 75 min diagnostic (free 25-question version) — not a full-length NHA form and not AAPC CPC.",
     audience:
       "Medical billing and coding students and revenue-cycle staff preparing for NHA CBCS who want a timed baseline before NHA’s paid practice tests or official study guide.",
     practiceTestLabel: "NHA CBCS practice test",
@@ -1049,7 +1049,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "cosmetology-state-readiness-check": {
     title: "Free Cosmetology Practice Test 2027 | 60Q NIC Theory Mock",
     description:
-      "Cosmetology state-board practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness target — then waitlist for the planned 60-card Anki. NIC Cosmetology Theory is typically 110 items (100 scored) / 90 minutes; state CIBs vary. Independent — not NIC/PSI material.",
+      "Cosmetology state-board practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness target. NIC Cosmetology Theory is typically 110 items (100 scored) / 90 minutes; state CIBs vary. Independent — not NIC/PSI material.",
     keywords: [
       "cosmetology practice test",
       "free cosmetology practice test",
@@ -1060,7 +1060,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Cosmetology Theory Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed NIC-style cosmetology theory diagnostic across scientific concepts & safety, hair care & services, skin & nails, and salon/infection-control themes — then join the planned 60-card Anki waitlist. Official NIC Cosmetology Theory CIB: 110 items (100 scored + 10 pretest) / 90 minutes (some states 120 minutes); pass cuts are state-specific (~70–75% common). This free check is a shorter diagnostic — not a full 110Q form and not the practical exam.",
+      "A timed NIC-style cosmetology theory diagnostic across scientific concepts & safety, hair care & services, skin & nails, and salon/infection-control themes. Official NIC Cosmetology Theory CIB: 110 items (100 scored + 10 pretest) / 90 minutes (some states 120 minutes); pass cuts are state-specific (~70–75% common). This free check is a shorter diagnostic — not a full 110Q form and not the practical exam.",
     audience:
       "Cosmetology students and recent graduates preparing for the written state-board / NIC theory exam who want a timed baseline before a full-length Q-bank.",
     practiceTestLabel: "Cosmetology practice test",
@@ -1068,7 +1068,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "cdl-general-knowledge-readiness-check": {
     title: "Free CDL General Knowledge Practice Test 2027 | 60Q Mock",
     description:
-      "CDL General Knowledge practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, drawn from a 120-item bank, 70% readiness target, topic scoring — then waitlist for the planned 120-card Anki. Most state GK forms are ~50Q / 80%; this is a longer diagnostic. Independent — not a DMV/FMCSA exam.",
+      "CDL General Knowledge practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, drawn from a 120-item bank, 70% readiness target, topic scoring. Most state GK forms are ~50Q / 80%; this is a longer diagnostic. Independent — not a DMV/FMCSA exam.",
     keywords: [
       "cdl general knowledge practice test",
       "free cdl practice test",
@@ -1079,7 +1079,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "CDL General Knowledge Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed FMCSA-handbook-topic diagnostic across vehicle systems & inspection, safe driving & space management, cargo securement & weight, and emergencies/hours/rules — 60 questions in 75 minutes drawn from a 120-item bank, then the planned 120-card Anki waitlist. Typical state General Knowledge sittings are ~50 questions / 80% (40 correct); this check is a longer diagnostic (free 25-question version) — not a DMV form, not the skills/road test, and not endorsement knowledge tests (Air Brakes, Combination, HazMat, etc.). The Anki deck is planned, not a live download.",
+      "A timed FMCSA-handbook-topic diagnostic across vehicle systems & inspection, safe driving & space management, cargo securement & weight, and emergencies/hours/rules — 60 questions in 75 minutes drawn from a 120-item bank, then the planned 120-card Anki waitlist. Typical state General Knowledge sittings are ~50 questions / 80% (40 correct); this check is a longer diagnostic (free 25-question version) — not a DMV form, not the skills/road test, and not endorsement knowledge tests (Air Brakes, Combination, HazMat, etc.). There is no Anki deck for this exam.",
     audience:
       "CLP / Class A–B applicants who want a free timed General Knowledge baseline before studying their state CDL manual and booking the DMV knowledge test.",
     practiceTestLabel: "CDL General Knowledge practice test",
@@ -1087,7 +1087,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "armed-security-officer-readiness-check": {
     title: "Free Armed Security Practice Test 2027 | 60Q Written Mock",
     description:
-      "Armed security officer practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness target — then waitlist for the planned 120-card Anki. State-specific (≠ unarmed card; range qualification separate). Independent — not a state board exam.",
+      "Armed security officer practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness target. State-specific (≠ unarmed card; range qualification separate). Independent — not a state board exam.",
     keywords: [
       "armed security practice test",
       "free armed security guard exam",
@@ -1097,7 +1097,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Armed Security Officer Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed written diagnostic across use of force & law, weapons safety, patrol & emergencies, and ethics — then join the planned 120-card Anki waitlist. Armed licensing is state-specific (e.g. FL Class G, TX Level III); most pathways need unarmed credentials first plus separate firearms training and range qualification. This free check is a shorter written diagnostic only — not a live-fire test and not OpenExamPrep’s multi-state volume banks.",
+      "A timed written diagnostic across use of force & law, weapons safety, patrol & emergencies, and ethics. Armed licensing is state-specific (e.g. FL Class G, TX Level III); most pathways need unarmed credentials first plus separate firearms training and range qualification. This free check is a shorter written diagnostic only — not a live-fire test.",
     audience:
       "Security professionals upgrading to armed posts who want a free timed written baseline before state-required firearms training and board exams.",
     practiceTestLabel: "Armed security practice test",
@@ -1105,7 +1105,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "veterinary-assistant-readiness-check": {
     title: "Free Veterinary Assistant Practice Test 2027 | 60Q AVA Mock",
     description:
-      "Veterinary assistant / AVA-style practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness target, from a 300-item bank — then the Exam Pass $25 (lifetime) · 220-card Anki. Official NAVTA AVA is typically 100Q / 150 min / 75%. Independent — not NAVTA material. Not VTNE.",
+      "Veterinary assistant / AVA-style practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions, 75 minutes, 70% readiness target, from a 300-item bank — then the 220-card Anki (included in the $25 Exam Pass). Official NAVTA AVA is typically 100Q / 150 min / 75%. Independent — not NAVTA material. Not VTNE.",
     keywords: [
       "veterinary assistant practice test",
       "navta ava practice test",
@@ -1115,7 +1115,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Veterinary Assistant Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed AVA-style diagnostic across animal restraint, nursing assist, hospital procedures, and safety/zoonosis, drawn from a 300-item bank — then the Exam Pass $25 (lifetime) · 220-card Anki. Official NAVTA AVA via VetMedTeam is typically 100 questions / 150 minutes / 75% (confirm current fee on VetMedTeam) for graduates of a NAVTA-approved program. This free check is a shorter diagnostic — not a full-length AVA form and not the VTNE technician exam.",
+      "A timed AVA-style diagnostic across animal restraint, nursing assist, hospital procedures, and safety/zoonosis, drawn from a 300-item bank — then the 220-card Anki (included in the $25 Exam Pass). Official NAVTA AVA via VetMedTeam is typically 100 questions / 150 minutes / 75% (confirm current fee on VetMedTeam) for graduates of a NAVTA-approved program. This free check is a shorter diagnostic — not a full-length AVA form and not the VTNE technician exam.",
     audience:
       "Veterinary assistant students and graduates preparing for NAVTA AVA-style themes who want a free timed baseline before VetMedTeam’s official exam.",
     practiceTestLabel: "Veterinary assistant practice test",
@@ -1123,7 +1123,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "medical-scribe-readiness-check": {
     title: "Free Medical Scribe Practice Test 2027 | 60Q Timed Mock",
     description:
-      "Medical scribe practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions from a 120 unique bank, 75 minutes, 70% readiness target across documentation, terminology, EHR workflow, and HIPAA — then drill weak topics in the Exam Pass $25 (lifetime) · 120-card Anki. AHDPG MSCE is 100Q / 75 min / 80%. Independent — not AHDPG or ACMSS material. Not CCMA or CMA.",
+      "Medical scribe practice test — free 25-question diagnostic, no signup; full mock: 60 timed questions from a bank of 120 questions, 75 minutes, 70% readiness target across documentation, terminology, EHR workflow, and HIPAA — then drill weak topics in the 120-card Anki (included in the $25 Exam Pass). AHDPG MSCE is 100Q / 75 min / 80%. Independent — not AHDPG or ACMSS material. Not CCMA or CMA.",
     keywords: [
       "medical scribe practice test",
       "free medical scribe practice test",
@@ -1133,7 +1133,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Medical Scribe Practice Test — 60 Questions (Free 25-Question Version)",
     intro:
-      "A timed scribe diagnostic across clinical documentation (SOAP, HPI, ROS, scribe scope), medical terminology and chart abbreviations, EHR workflow (problem list, allergies, medication reconciliation, templates), and HIPAA privacy — then drill weak topics in the linked Exam Pass $25 (lifetime) · 120-card Anki. AHDPG’s Medical Scribe Certification Exam (MSCE) is 100 questions / 1 hour 15 minutes / 80% (confirm current fee on AHDPG) and mixes fill-in-the-blank items. This free check is a shorter multiple-choice diagnostic from a 120 unique bank — not an MSCE form, and not the NHA CCMA or CMA (AAMA) clinical-assistant exam.",
+      "A timed scribe diagnostic across clinical documentation (SOAP, HPI, ROS, scribe scope), medical terminology and chart abbreviations, EHR workflow (problem list, allergies, medication reconciliation, templates), and HIPAA privacy — then drill weak topics in the linked Exam Pass $25 (lifetime) · 120-card Anki. AHDPG’s Medical Scribe Certification Exam (MSCE) is 100 questions / 1 hour 15 minutes / 80% (confirm current fee on AHDPG) and mixes fill-in-the-blank items. This free check is a shorter multiple-choice diagnostic from a bank of 120 questions — not an MSCE form, and not the NHA CCMA or CMA (AAMA) clinical-assistant exam.",
     audience:
       "New and aspiring medical scribes — including employer-trained hires and candidates heading for AHDPG AMSP/CMSP or ACMSS-style certification — who want a free timed baseline on documentation and HIPAA.",
     practiceTestLabel: "Medical scribe practice test",
@@ -1141,7 +1141,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "leed-green-associate-readiness-check": {
     title: "Free LEED Green Associate Practice Test | 60-Question v5 Readiness Check",
     description:
-      "Free LEED GA (v5) practice: 60 timed questions / 75 minutes from a 220-item bank, weighted to the GBCI blueprint, 70% diagnostic — then repair with the Exam Pass $25 (lifetime) · 220-card LEED GA Anki deck. Official GBCI exam is 100Q / 2h / scaled 170. Independent — not USGBC material.",
+      "Free LEED GA (v5) practice: 60 timed questions / 75 minutes from a 220-item bank, weighted to the GBCI blueprint, 70% diagnostic — then study with the 220-card LEED GA Anki deck (included in the $25 Exam Pass). Official GBCI exam is 100Q / 2h / scaled 170. Independent — not USGBC material.",
     keywords: [
       "leed green associate practice test",
       "leed ga exam questions",
@@ -1152,7 +1152,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Free LEED Green Associate Readiness Check",
     intro:
-      "A timed 60-question LEED GA diagnostic (75 minutes, 70% readiness target) drawn from a 220-item bank written to the LEED v5 test specifications and weighted like the GBCI blueprint — then drill weak domains in the linked Exam Pass $25 (lifetime) · 220-card Anki deck. Official LEED GA is 100 questions / 2 hours / scaled 170 (125–200), based on LEED v5 since 2026. Not a free 700-question lead-gen bank.",
+      "A timed 60-question LEED GA diagnostic (75 minutes, 70% readiness target) drawn from a 220-item bank written to the LEED v5 test specifications and weighted like the GBCI blueprint — then drill weak domains in the linked Exam Pass $25 (lifetime) · 220-card Anki deck. Official LEED GA is 100 questions / 2 hours / scaled 170 (125–200), based on LEED v5 since 2026.",
     audience:
       "Architects, engineers, sustainability consultants, and students entering green building who want a baseline before USGBC exam registration.",
     practiceTestLabel: "LEED Green Associate practice test",
@@ -1243,7 +1243,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "cem-readiness-check": {
     title: "Free CEM Practice Test | 50-Question Certified Energy Manager Readiness Check",
     description:
-      "Free Certified Energy Manager practice — free 25-question diagnostic, no signup; full mock: 50 timed questions, 50 minutes, 70% readiness target, five BoK-group scores — then repair with the Exam Pass $25 (lifetime) · 250-card Anki deck. Official AEE CEM is 130Q / 4h / open book / scaled 700. Not AEE’s paid 65Q self-eval. Independent — not AEE material.",
+      "Free Certified Energy Manager practice — free 25-question diagnostic, no signup; full mock: 50 timed questions, 50 minutes, 70% readiness target, five BoK-group scores — then study with the 250-card Anki deck (included in the $25 Exam Pass). Official AEE CEM is 130Q / 4h / open book / scaled 700. Not AEE’s paid 65Q self-eval. Independent — not AEE material.",
     keywords: [
       "cem practice test",
       "certified energy manager exam",
@@ -1262,7 +1262,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "ashrae-certifications-readiness-check": {
     title: "Free ASHRAE Certification Practice Test | 50-Question Readiness Check",
     description:
-      "ASHRAE certification practice: free 25-question diagnostic, full mock 50 timed questions across BEMP/BEAP/BCxP/CHD–HBDP–HFDP/OPMP — then repair with the Exam Pass $25 (lifetime) · 250-card Anki deck. Official forms mostly 115Q / 2.5h. Independent — not ASHRAE material.",
+      "ASHRAE certification practice: free 25-question diagnostic, full mock 50 timed questions across BEMP/BEAP/BCxP/CHD–HBDP–HFDP/OPMP — then study with the 250-card Anki deck (included in the $25 Exam Pass). Official forms mostly 115Q / 2.5h. Independent — not ASHRAE material.",
     keywords: [
       "ashrae certification practice test",
       "bemp exam prep",
@@ -1275,7 +1275,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Free ASHRAE Certifications Readiness Check",
     intro:
-      "A timed readiness diagnostic sampled across ASHRAE's ANSI-accredited personnel certifications — energy modeling, assessment, commissioning, HVAC design, healthcare facility design, and operations management. Prefer this free timed mock + Exam Pass $25 (lifetime) ownable Anki over mega free Q-banks when you need topic scoring; keep ASHRAE's official paid 30-question practice exam and credential-specific pass points (e.g. BEMP 69/100, BCxP 83/120) as the source of truth.",
+      "A timed readiness diagnostic sampled across ASHRAE's ANSI-accredited personnel certifications — energy modeling, assessment, commissioning, HVAC design, healthcare facility design, and operations management. Prefer this free timed mock + Exam Pass $25 (lifetime) Anki over mega free Q-banks when you need topic scoring; keep ASHRAE's official paid 30-question practice exam and credential-specific pass points (e.g. BEMP 69/100, BCxP 83/120) as the source of truth.",
     audience:
       "HVAC engineers, energy modelers, commissioning providers, facility managers, and designers preparing for ASHRAE BCxP, BEMP, BEAP, CHD, HBDP, HFDP, or OPMP exams.",
     practiceTestLabel: "ASHRAE certification practice test",
@@ -1303,7 +1303,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "rd-exam-readiness-check": {
     title: "Free RD Exam Practice Test 2026 | 120 Questions Online",
     description:
-      "Free RD / RDN practice test — free 25-question diagnostic, no signup; full mock: 120 timed questions, 120 minutes, 70% readiness target, four CDR domain scores. Official exam is CAT 125–145 items / 3 hours / scaled 25. Then repair with the Exam Pass $25 (lifetime) · 240-card Anki deck. Independent — not CDR material.",
+      "Free RD / RDN practice test — free 25-question diagnostic, no signup; full mock: 120 timed questions, 120 minutes, 70% readiness target, four CDR domain scores. Official exam is CAT 125–145 items / 3 hours / scaled 25. Then study with the 240-card Anki deck (included in the $25 Exam Pass). Independent — not CDR material.",
     keywords: [
       "rd exam practice test",
       "rdn practice exam",
@@ -1322,7 +1322,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "acsm-cpt-readiness-check": {
     title: "Free ACSM CPT Practice Test 2027 | 60Q Timed Mock",
     description:
-      "ACSM CPT practice test: free 25-question diagnostic, full mock 60 timed questions / 75 min from a 120-item bank, topic scores, answer review — then the Exam Pass $25 (lifetime) · 120-card Anki deck. Official ACSM-CPT: 135 items / 150 min / scaled 550. Not ACSM material.",
+      "ACSM CPT practice test: free 25-question diagnostic, full mock 60 timed questions / 75 min from a 120-item bank, topic scores, answer review — then the 120-card Anki deck (included in the $25 Exam Pass). Official ACSM-CPT: 135 items / 150 min / scaled 550. Not ACSM material.",
     keywords: [
       "acsm cpt practice test",
       "acsm personal trainer practice exam",
@@ -1418,7 +1418,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "mrics-readiness-check": {
     title: "Free MRICS Practice Questions | 50-Question APC Readiness Check",
     description:
-      "MRICS/APC practice: free 25-question diagnostic, full mock 50 timed questions / 100 minutes / 70% diagnostic across mandatory competencies, ethics, and interview themes — then repair with the Exam Pass $25 (lifetime) · 250+ MRICS Anki .apkg. Official APC is written submission + 60-min interview (not MCQ). Prefer ownable Anki over Brainscape subscription packs. Independent — not RICS material.",
+      "MRICS/APC practice: free 25-question diagnostic, full mock 50 timed questions / 100 minutes / 70% diagnostic across mandatory competencies, ethics, and interview themes — then study with the Exam Pass $25 (lifetime) · 250+ MRICS Anki .apkg. Official APC is written submission + 60-min interview (not MCQ). Prefer Anki over Brainscape subscription packs. Independent — not RICS material.",
     keywords: [
       "mrics practice questions",
       "rics apc exam prep",
@@ -1470,7 +1470,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "CFA Level 2 Practice Exam",
     intro:
-      "This CFA Level 2 practice exam starts free: 25 vignette questions, no signup, then 60 vignette questions in 120 minutes across all 10 topics, with topic scores. The official Level II exam is **88 item-set questions in 22 vignettes** across two 132-minute sessions (**4 hours 24 minutes total**; CFA Institute sets MPS after each sitting — cfainstitute.org). Repair weak item sets with the [Level 2 Anki deck](/decks/cfa-level-2-anki-deck) on Exam Pass $25 (lifetime). After Level 1, confirm you passed before booking — [Level 1 practice test](/mock-exams/cfa-level-1-readiness-check). Not CFA Institute material.",
+      "This CFA Level 2 practice exam starts free: 25 vignette questions, no signup, then 60 vignette questions in 120 minutes across all 10 topics, with topic scores. The official Level II exam is **88 item-set questions in 22 vignettes** across two 132-minute sessions (**4 hours 24 minutes total**; CFA Institute sets MPS after each sitting — cfainstitute.org). Study weak item sets with the [Level 2 Anki deck](/decks/cfa-level-2-anki-deck) on Exam Pass $25 (lifetime). After Level 1, confirm you passed before booking — [Level 1 practice test](/mock-exams/cfa-level-1-readiness-check). Not CFA Institute material.",
     examFaqs: [
       {
         question: "Is there a free CFA Level 2 practice exam?",
@@ -1550,7 +1550,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     keywords: ["Life in the UK practice test", "LITUK free test", "British citizenship test practice", "life in the uk anki"],
     headline: "Free Life in the UK Readiness Check",
     intro:
-      "Timed Life in the UK diagnostic — then repair weak handbook topics with the Citizenship Anki Bundle. Format note: official test is 24 questions / 45 minutes / 18/24; this check is 60 / 45 / 75% to find weak handbook topics.",
+      "Timed Life in the UK diagnostic — then study weak handbook topics with the Citizenship Anki Bundle. Format note: official test is 24 questions / 45 minutes / 18/24; this check is 60 / 45 / 75% to find weak handbook topics.",
     audience:
       "Applicants preparing settlement or British citizenship via the Life in the UK test.",
     practiceTestLabel: "Life in the UK practice test",
@@ -1582,7 +1582,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
   "ccse-espana-readiness-check": {
     title: "Free CCSE Practice Test (España) | 60 Questions",
     description:
-      "CCSE España practice: free 25-question diagnostic, then 60 timed questions drawn from a 299-question bank (45 min, 60%). Official Cervantes CCSE is 25 items / 45 min / 15/25. Then repair with the 343-card CCSE Anki deck and the free Cervantes manual.",
+      "CCSE España practice: free 25-question diagnostic, then 60 timed questions drawn from a 299-question bank (45 min, 60%). Official Cervantes CCSE is 25 items / 45 min / 15/25. Then study with the 343-card CCSE Anki deck and the free Cervantes manual.",
     keywords: [
       "CCSE practice test",
       "prueba CCSE gratis",
@@ -1664,7 +1664,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Free Czech Citizenship / Reálie Readiness Check",
     intro:
-      "Each attempt draws 60 questions in 45 minutes from a 300-question bank, with a 70% target, then repair weak topics with the live 169-card Anki deck. Official zkouška z reálií is 30 questions / 30 minutes / 60% from the NPI databank. Permanent residence usually needs language (A2), not reálie.",
+      "Each attempt draws 60 questions in 45 minutes from a 300-question bank, with a 70% target, then study weak topics with the live 169-card Anki deck. Official zkouška z reálií is 30 questions / 30 minutes / 60% from the NPI databank. Permanent residence usually needs language (A2), not reálie.",
     audience:
       "Citizenship applicants preparing zkouška z českých reálií (plus B1 language) — not a substitute for the official NPI 30-question sitting.",
     practiceTestLabel: "Czech reálie / citizenship practice test",
@@ -1742,7 +1742,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     keywords: ["maatschappelijke oriëntatie", "Flanders MO", "inburgering Vlaanderen"],
     headline: "Belgium Flanders MO Readiness Check (60 Questions; Free 25-Question Version)",
     intro:
-      "Timed Dutch-language Flanders maatschappelijke oriëntatie diagnostic drawn from 300 unique items across institutions, history/EU, rights, and daily life. Honesty: no nationwide Belgian citizenship MCQ like BAMF/LITUK — official AgII standaardtest is 41 digital MCQ / 120 minutes after the ~60-hour course (test 60% + process 40%). Use this page for MO themes; confirm AgII/commune rules for your file.",
+      "Timed Dutch-language Flanders maatschappelijke oriëntatie diagnostic drawn from 300 unique items across institutions, history/EU, rights, and daily life. Please note: no nationwide Belgian citizenship MCQ like BAMF/LITUK — official AgII standaardtest is 41 digital MCQ / 120 minutes after the ~60-hour course (test 60% + process 40%). Use this page for MO themes; confirm AgII/commune rules for your file.",
     audience:
       "Applicants preparing Flanders social orientation / integration civics themes.",
     practiceTestLabel: "Flanders MO practice test",
@@ -1763,7 +1763,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     keywords: ["citoyenneté Wallonie", "parcours d'intégration", "Belgium Wallonia citizenship"],
     headline: "Free Belgium Wallonie Citoyenneté Readiness Check",
     intro:
-      "Timed French-language Wallonia citoyenneté diagnostic: 60 questions drawn from a 166-question bank. Honesty note: Wallonia has no civics MCQ. The free parcours (pages read 22 Nov 2026) includes at least 60 hours of citizenship training and at least 400 hours of French unless a placement test shows A2. wallonie.be, updated 23 July 2026, says 18 months from the residence-permit order, extendable. The CRI site also shows 36 months on its diagram, so confirm the deadline with the CRI.",
+      "Timed French-language Wallonia citoyenneté diagnostic: 60 questions drawn from a 166-question bank. Please note: Wallonia has no civics MCQ. The free parcours (pages read 22 Nov 2026) includes at least 60 hours of citizenship training and at least 400 hours of French unless a placement test shows A2. wallonie.be, updated 23 July 2026, says 18 months from the residence-permit order, extendable. The CRI site also shows 36 months on its diagram, so confirm the deadline with the CRI.",
     audience:
       "Applicants preparing Wallonia integration / citoyenneté themes (not a substitute for DELF/TCF A2).",
     practiceTestLabel: "Wallonie citoyenneté practice test",
@@ -2138,10 +2138,10 @@ export function buildMockExamFaqs(config: MockExamConfig) {
     {
       question: "What does the report show after the mock?",
       answer: deckIsBuyable
-        ? "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a repair plan that links to the paid Anki deck on uniprep2go.study for weak-topic drilling."
+        ? "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a study plan that links to the Anki deck."
         : isDroppedDeckSlug(config.linkedDeckSlug)
-          ? "Your report shows a pass/no-pass verdict, topic diagnosis, pacing notes, and a repair plan for your weak topics. The free run includes a short answer preview; the Exam Pass opens every explanation."
-          : "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a repair plan that links to the Anki deck waitlist for spaced-repetition practice when the .apkg ships.",
+          ? "Your report shows a pass/no-pass verdict, topic diagnosis, pacing notes, and a study plan for your weak topics. The free run includes a short answer preview; the Exam Pass opens every explanation."
+          : "Your report shows a pass/no-pass verdict with explanation, topic diagnosis, pacing notes, full question review with explanations, and a study plan for your weak topics.",
     },
     {
       question: "Where do the questions come from?",
@@ -2226,7 +2226,7 @@ export function buildMockExamHubFaqs(indexedCount: number, totalCount: number) {
     {
       question: "What happens after the mock report?",
       answer:
-        "Your report flags weak topics and links to the matching Anki deck or PDF for spaced-repetition repair. Buy the deck only when you want daily drilling on gaps the mock surfaced.",
+        "Your report flags weak topics and links to the matching Anki deck or PDF for spaced-repetition study. Buy the deck only when you want daily drilling on gaps the mock surfaced.",
     },
     {
       question: "Are these official exam materials?",

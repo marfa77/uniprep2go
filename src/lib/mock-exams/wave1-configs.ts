@@ -303,7 +303,7 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
       { id: "storage-distribution", label: "Storage, distribution & quality" },
     ]),
     officialSourceNote:
-      "HSPA CRCST (2026 handbook; content outline revised November 2023): 125 scored multiple-choice questions plus 25 unscored pretest items, 3 hours, fee $140. The pass score is criterion-referenced and HSPA does not publish a number. Full certification also requires 400 hours of hands-on work. This UniPrep2Go check is 60 questions / 60 minutes, drawn from a 120-item bank, with a 70% readiness target that is ours. The four topics are a study split, not the seven outline sections. The linked deck is planned, not a live download. Not HSPA or IAHCSMM material.",
+      "HSPA CRCST (2026 handbook; content outline revised November 2023): 125 scored multiple-choice questions plus 25 unscored pretest items, 3 hours, fee $140. The pass score is criterion-referenced and HSPA does not publish a number. Full certification also requires 400 hours of hands-on work. This UniPrep2Go check is 60 questions / 60 minutes, drawn from a 120-item bank, with a 70% readiness target that is ours. The four topics are a study split, not the seven outline sections. There is no Anki deck for this exam. Not HSPA or IAHCSMM material.",
     description:
       "60-question / 60-minute CRCST readiness check (free 25-question version) drawn from a 120-item bank. HSPA does not publish a numeric cut score.",
     examBody: "HSPA (IAHCSMM)",
@@ -347,9 +347,9 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
       { id: "artifacts-safety", label: "Artifacts, quality & safety" },
     ]),
     officialSourceNote:
-      "Text/physics readiness check aligned to ARDMS SPI themes (no image-interpretation items). Official SPI is about 110 multiple-choice questions / 2 hours / scaled pass 555 on 300–700 (Inteleos) — this check is a shorter 60Q / 75 min diagnostic from a 120 unique bank. Not an ARDMS exam.",
+      "Text/physics readiness check aligned to ARDMS SPI themes (no image-interpretation items). Official SPI is about 110 multiple-choice questions / 2 hours / scaled pass 555 on 300–700 (Inteleos) — this check is a shorter 60Q / 75 min diagnostic from a bank of 120 questions. Not an ARDMS exam.",
     description:
-      "60-question ARDMS SPI readiness check (free 25-question version) focused on ultrasound physics and instrumentation concepts, drawn from a 120 unique bank.",
+      "60-question ARDMS SPI readiness check (free 25-question version) focused on ultrasound physics and instrumentation concepts, drawn from a bank of 120 questions.",
     examBody: "ARDMS",
     questionSourceNote:
       "Original UniPrep2Go local bank for SPI physics topics. Expanded to 120 unique 2026-10-07 for Exam Pass retakes; Anki Live Exam Pass $25 (lifetime)/120.",

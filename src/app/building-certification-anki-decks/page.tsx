@@ -99,7 +99,7 @@ export default async function BuildingCertificationHubPage() {
     {
       question: "Should I buy the Anki deck before the mock?",
       answer:
-        "Take the free mock first. The score report shows which domains failed; the linked Anki deck is for daily spaced-repetition repair of those gaps.",
+        "Take the free mock first. The score report shows which domains failed. Study them a little every day with the linked Anki deck.",
     },
     {
       question: "Where do I start if I work in HVAC vs green building?",

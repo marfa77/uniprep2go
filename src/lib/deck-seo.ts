@@ -504,7 +504,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "RD / RDN Exam Prep — 240 CDR Domain Flashcards",
     studyLabel: "RD exam Anki flashcards",
     description:
-      "RDN Anki deck: 240 cards across CDR Principles, Nutrition Care, Management, and Foodservice — with explanations and a 120-question RD readiness check (free 25-question version) drawn from the same bank. Ownable .apkg for dietetic candidates after ACEND practice. Independent — not CDR material.",
+      "RDN Anki deck: 240 cards across CDR Principles, Nutrition Care, Management, and Foodservice — with explanations and a 120-question RD readiness check (free 25-question version) drawn from the same bank. Anki deck for dietetic candidates after ACEND practice. Independent — not CDR material.",
     keywords: [
       "rd exam anki",
       "rdn flashcards",
@@ -513,7 +513,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "rd exam practice",
     ],
     intro:
-      "Dietetic candidates use CDR-domain Anki after a free timed RD readiness check to repair weak nutrition-care and foodservice rows before Pearson VUE.",
+      "Dietetic candidates use CDR-domain Anki after a free timed RD readiness check to study weak nutrition-care and foodservice rows before Pearson VUE.",
   },
 
   "enrolled-agent-anki-deck": {
@@ -521,7 +521,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "IRS Enrolled Agent (SEE) Prep — 240 Flashcards",
     studyLabel: "Enrolled Agent Anki flashcards",
     description:
-      "Enrolled Agent Anki: 240 cards for IRS SEE themes — Individuals, Businesses, Representation, Practices — plus a 120-question EA readiness check (free 25-question version) with topic scoring from the same bank. Ownable .apkg before your PSI sitting. Independent — not IRS material.",
+      "Enrolled Agent Anki: 240 cards for IRS SEE themes — Individuals, Businesses, Representation, Practices — plus a 120-question EA readiness check (free 25-question version) with topic scoring from the same bank. Anki deck before your PSI sitting. Independent — not IRS material.",
     keywords: [
       "enrolled agent anki",
       "ea exam flashcards",
@@ -566,7 +566,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Belgium Flanders MO — 300 Dutch Civics Flashcards",
     studyLabel: "Flanders MO Anki",
     description:
-      "Flanders maatschappelijke oriëntatie Anki: 300 Dutch cards with a teaching line on every card, AgII pathway honesty (official standaardtest 41Q / 120 min), plus a 60-question Dutch diagnostic (free 25-question version) from a 300-question bank. Exam Pass $25 lifetime for this exam includes the deck, mocks, and on-site flips — not NT2 language vocab, not AgII material.",
+      "Flanders maatschappelijke oriëntatie Anki: 300 Dutch cards with a teaching line on every card, notes on the AgII test (41 questions, 120 minutes), plus a 60-question Dutch diagnostic (free 25-question version) from a 300-question bank. Exam Pass $25 lifetime for this exam includes the deck, mocks, and on-site flips — not NT2 language vocab, not AgII material.",
     keywords: [
       "flanders mo anki",
       "maatschappelijke orientatie flashcards",
@@ -727,7 +727,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "czech naturalisation deck",
     ],
     intro:
-      "Reálie Anki deck in the $25 Exam Pass. Each sitting draws 60 questions from a 300-question bank (free 25-question start). Then use the official NPI model test and repair weak topics with spaced repetition.",
+      "Reálie Anki deck in the $25 Exam Pass. Each sitting draws 60 questions from a 300-question bank (free 25-question start). Then use the official NPI model test and study weak topics with spaced repetition.",
   },
   "polish-citizenship-anki-deck": {
     title: "Polish Citizenship Anki Deck | Proposed Wiedza o Polsce",
@@ -818,7 +818,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "cfa level 2 practice test",
     ],
     intro:
-      "One-page L2 cheat sheets skip item-set timing. Print the 51-page tables (every formula with when to use it and the exam trap), run the 80-question recall drill, then take the 60-question CFA Level 2 mock (free 25-question version) and repair misses in the 495-card Anki deck. Official exam: 88 questions in 22 vignettes over 4 hours 24 minutes.",
+      "One-page L2 cheat sheets skip item-set timing. Print the 51-page tables (every formula with when to use it and the exam trap), run the 80-question recall drill, then take the 60-question CFA Level 2 mock (free 25-question version) and study what you missed in the 495-card Anki deck. Official exam: 88 questions in 22 vignettes over 4 hours 24 minutes.",
   },
   "cfa-level-1-formula-reference-2026": {
     title: "Best CFA L1 Formula Sheet 2026 | 221 Formulas + Drill",
@@ -841,7 +841,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Best FRM Part 1 Anki — 444 Cards + Free Timed Mock",
     studyLabel: "FRM Part 1 exam prep",
     description:
-      "Best independent FRM Part 1 Anki: ownable 444-card .apkg (VaR, ES, Greeks, credit), Exam Pass $25 (lifetime). The free start is 25 questions. The full timed mock is 50 questions. Cheaper than AnalystPrep/Bionic Turtle 12-month packages when you want spaced repetition plus one diagnostic. Not GARP material.",
+      "Best independent FRM Part 1 Anki: 444-card .apkg (VaR, ES, Greeks, credit), Exam Pass $25 (lifetime). The free start is 25 questions. The full timed mock is 50 questions. Cheaper than AnalystPrep/Bionic Turtle 12-month packages when you want spaced repetition plus one diagnostic. Not GARP material.",
     keywords: [
       "best frm part 1 anki deck",
       "frm part 1 anki deck",
@@ -851,14 +851,14 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "frm formula deck",
     ],
     intro:
-      "Monthly FRM Q-bank subscriptions help for volume practice. If you want an ownable Anki .apkg plus a free timed diagnostic before you pay for more mocks, start here — then drill only the weak Part 1 pillars.",
+      "Monthly FRM Q-bank subscriptions help for volume practice. If you want an Anki .apkg plus a free timed diagnostic before you pay for more mocks, start here — then drill only the weak Part 1 pillars.",
   },
   "sie-exam-anki-deck": {
     title: "SIE Anki Deck 2027 | 300 Cards + 75Q Mock (25Q Free)",
     headline: "2027 SIE Exam Prep — 300 Flashcards + 75Q Mock (25Q Free)",
     studyLabel: "FINRA SIE exam prep",
     description:
-      "SIE exam prep: 300 Anki flashcards + 75-question timed mock (free 25-question version; or 25Q diagnostic). Topic-weighted to FINRA blueprint. Ownable .apkg — independent study aid, not official FINRA material.",
+      "SIE exam prep: 300 Anki flashcards + 75-question timed mock (free 25-question version; or 25Q diagnostic). Topic-weighted to FINRA blueprint. Anki deck — independent study aid, not official FINRA material.",
     keywords: [
       "sie exam prep",
       "sie exam study guide free",
@@ -901,7 +901,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "uniform securities act flashcards",
     ],
     intro:
-      "Searching Series 63 flashcards after SIE or Series 7? Take the free 25-question diagnostic first, then drill only the weak NASAA topics in this 250-card Anki before the 60-scored-question state sit — not a Series 7 Top-Off dump.",
+      "Searching Series 63 flashcards after SIE or Series 7? Take the free 25-question diagnostic first, then drill only the weak NASAA topics in this 250-card Anki before the 60-scored-question state sit.",
   },
   "series-65-anki-deck": {
     title: "Series 65 Prep 2027 | 240 Cards + 120Q Mock (25Q Free)",
@@ -926,7 +926,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "food safety manager study guide",
     ],
     intro:
-      "Food-service managers need TCS temperature and HACCP recall under the clock — use the 90-question timed mock (free 25-question version), then drill weak domains in the Exam Pass $25 (lifetime) · 300-card Anki (PDF guide sold separately).",
+      "Food-service managers need TCS temperature and HACCP recall under the clock — use the 90-question timed mock (free 25-question version), then drill weak domains in the 300-card Anki deck, included in the $25 Exam Pass (PDF guide sold separately).",
   },
   "ptcb-2026-pass-pack": {
     title: "PTCB 2026 Exam Pass — 300 Anki + Outline Study Guide PDF",
@@ -1066,7 +1066,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "gmat diagnostic test",
     ],
     intro:
-      "MBA applicants drill the current GMAT on Anki (SuperScore live since Aug 2026), then validate weak sections with the free timed readiness check. Bank rewritten October 2026 — not a 10th Edition or padded 400-card dump.",
+      "MBA applicants drill the current GMAT on Anki (SuperScore live since Aug 2026), then validate weak sections with the free timed readiness check. Bank rewritten October 2026.",
     audience:
       "MBA and business master's applicants using spaced repetition alongside official GMAC materials.",
   },
@@ -1104,7 +1104,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "hvac epa 608 study",
     ],
     intro:
-      "Looking for an EPA 608 Anki deck? Drill Core and Types I–III with 200 spaced-repetition cards, then validate with the free timed readiness check before you book an approved proctor — not a Quizlet dump and not EPA exam material.",
+      "Looking for an EPA 608 Anki deck? Drill Core and Types I–III with 200 spaced-repetition cards, then validate with the free timed readiness check before you book an approved proctor — not a Quizlet set and not EPA exam material.",
   },
 
   "bms-building-automation-anki-deck": {
@@ -1160,7 +1160,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "MRICS / APC Prep — 250 Anki Cards + Free Mock",
     studyLabel: "MRICS APC interview and competency prep",
     description:
-      "Best independent MRICS APC Anki: Exam Pass $25 (lifetime) · 250 cards for mandatory competencies, ethics, Level 2/3 advice, and interview structure — plus a 50-question timed diagnostic (free 25-question version). Ownable .apkg vs Brainscape packs. Official APC is written evidence + 60-min interview, not MCQ. QS NRM/JCT depth is a separate SKU.",
+      "Best independent MRICS APC Anki: Exam Pass $25 (lifetime) · 250 cards for mandatory competencies, ethics, Level 2/3 advice, and interview structure — plus a 50-question timed diagnostic (free 25-question version). Anki deck vs Brainscape packs. Official APC is written evidence + 60-min interview, not MCQ. The QS pathway (NRM, JCT) has its own deck.",
     keywords: [
       "best mrics anki deck",
       "rics apc anki",
@@ -1170,14 +1170,14 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "free mrics practice questions",
     ],
     intro:
-      "APC candidates need ethics and Level 3 advice under interview pressure. Use a free timed diagnostic plus an ownable Anki .apkg for spaced mandatory/ethics recall — not a Brainscape subscription dump. For QS measurement and contracts, use the separate MRICS QS deck.",
+      "APC candidates need ethics and Level 3 advice under interview pressure. Use a free timed diagnostic plus an Anki .apkg for spaced mandatory/ethics recall. For QS measurement and contracts, use the separate MRICS QS deck.",
   },
   "mrics-quantity-surveying-anki-deck": {
     title: "Best MRICS QS Anki Deck | APC Cards + Free Mock",
     headline: "MRICS Quantity Surveying APC Prep — Anki Cards + Free Mock",
     studyLabel: "MRICS Quantity Surveying APC prep",
     description:
-      "Best independent MRICS Quantity Surveying Anki deck for RICS APC: focused cards on NRM measurement, JCT/NEC contracts, cost planning, procurement, and ethics — plus a 50-question QS readiness check (free 25-question version). Ownable .apkg, not a Brainscape subscription dump.",
+      "Best independent MRICS Quantity Surveying Anki deck for RICS APC: focused cards on NRM measurement, JCT/NEC contracts, cost planning, procurement, and ethics — plus a 50-question QS readiness check (free 25-question version). Anki deck, not a Brainscape subscription set.",
     keywords: [
       "best mrics qs anki deck",
       "mrics quantity surveying anki",
@@ -1204,7 +1204,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "free gre practice questions",
     ],
     intro:
-      "Graduate applicants who want a free timed Verbal+Quant baseline before PowerPrep — then an ownable 350-card .apkg for section repair. Free AnkiWeb vocab megas still win on word count; UniPrep is the diagnostic + V+Q deck path.",
+      "Graduate applicants who want a free timed Verbal+Quant baseline before PowerPrep — then a 350-card Anki deck for section repair. Free AnkiWeb vocab megas still win on word count; UniPrep is the diagnostic + V+Q deck path.",
   },
   "nha-cbcs-anki-deck": {
     title: "NHA CBCS Anki | Planned 120 Cards + Free Mock",
@@ -1262,7 +1262,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Armed Security Officer Prep — Planned Cards + 60Q Test (25Q Free)",
     studyLabel: "armed security officer exam prep",
     description:
-      "Planned armed security Anki for use-of-force, weapons safety, patrol, and ethics — plus a 60-question timed written practice test (free 25-question version). State-specific licensing; ≠ unarmed card; range qualification separate. Independent — not a state board exam.",
+      "Planned armed security Anki for use-of-force, weapons safety, patrol, and ethics — plus a 60-question timed written practice test (free 25-question version). State-specific licensing; not unarmed card; range qualification separate. Independent — not a state board exam.",
     keywords: [
       "armed security anki",
       "armed guard flashcards",
@@ -1294,7 +1294,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Medical Scribe Exam Prep — 120 Flashcards + Free Mock",
     studyLabel: "medical scribe documentation and HIPAA exam prep",
     description:
-      "Medical scribe Anki: 120 cards on SOAP/HPI documentation, terminology, EHR workflow, and HIPAA — plus a 60-question timed practice test (free 25-question version) from a 120 unique bank. AHDPG MSCE is ~100Q / 75 min / 80%. Not CCMA or CMA. Independent — not AHDPG or ACMSS material.",
+      "Medical scribe Anki: 120 cards on SOAP/HPI documentation, terminology, EHR workflow, and HIPAA — plus a 60-question timed practice test (free 25-question version) from a bank of 120 questions. AHDPG MSCE is ~100Q / 75 min / 80%. Not CCMA or CMA. Independent — not AHDPG or ACMSS material.",
     keywords: [
       "medical scribe anki",
       "medical scribe flashcards",
@@ -1310,7 +1310,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "ARDMS SPI Exam Prep — 120 Flashcards + Free Mock",
     studyLabel: "ARDMS SPI ultrasound physics exam prep",
     description:
-      "ARDMS SPI Anki: 120 cards on ultrasound physics, transducers/beam, Doppler, and artifacts/safety — plus a 60-question timed practice test (free 25-question version) from a 120 unique bank. Official SPI is ~110Q / 2h / scaled 555. Text/physics only — not ABD/OB. Independent — not ARDMS material.",
+      "ARDMS SPI Anki: 120 cards on ultrasound physics, transducers/beam, Doppler, and artifacts/safety — plus a 60-question timed practice test (free 25-question version) from a bank of 120 questions. Official SPI is ~110Q / 2h / scaled 555. Text/physics only — not ABD/OB. Independent — not ARDMS material.",
     keywords: [
       "ardms spi anki",
       "spi flashcards",
@@ -1326,7 +1326,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Best Metal Trader Anki — 202 LME & Metals Desk Cards",
     studyLabel: "metals trading desk vocabulary",
     description:
-      "Best metals desk Anki: 202 LME flashcards for cash/3M carry, contango/backwardation, base and precious benchmarks — not a 2,000-card CFA dump. For new metals analysts; bundle with oil/coal in the Commodity Trader Pack.",
+      "Best metals desk Anki: 202 LME flashcards for cash/3M carry, contango/backwardation, base and precious benchmarks. For new metals analysts; bundle with oil/coal in the Commodity Trader Pack.",
     keywords: [
       "best metal trader anki deck",
       "lme flashcards",

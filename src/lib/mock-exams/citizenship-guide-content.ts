@@ -66,7 +66,7 @@ const GUIDE_CONTENT: Record<CitizenshipGuidePilotSlug, CitizenshipGuideContent> 
       {
         title: "Treating a 60Q diagnostic pass as a guaranteed 18/24",
         detail:
-          "This mock is longer and uses independent items. Passing here means topic repair — finish with a strict 24-question / 45-minute set at 75% before you pay the £50 sitting fee.",
+          "This mock is longer and uses independent items. Study the topics you missed, then finish with a strict 24-question / 45-minute set at 75% before you pay the £50 sitting fee.",
       },
       {
         title: "Confusing settlement and citizenship routes",

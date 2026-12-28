@@ -43,7 +43,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Candidates who passed Level 1 and need a timed Level 2 topic baseline; career switchers reviewing FSA/equity/fixed income under pressure; and learners pairing mocks with the CFA Level 2 Anki deck for spaced repetition of formulas and judgment frames.",
     howToPrepare:
-      "1) Re-read Ethics and FSA early — they still swing band scores. 2) Drill equity and fixed-income valuation until you can apply a vignette without hunting formulas. 3) Take this 60-question / 120-minute check (free 25-question version) for topic diagnosis. 4) Repair weak domains with the linked CFA Level 2 Anki deck daily. 5) Move to full item-set mocks only after your readiness check clears weak pillars.",
+      "1) Re-read Ethics and FSA early — they still swing band scores. 2) Drill equity and fixed-income valuation until you can apply a vignette without hunting formulas. 3) Take this 60-question / 120-minute check (free 25-question version) for topic diagnosis. 4) Study weak domains with the linked CFA Level 2 Anki deck daily. 5) Move to full item-set mocks only after your readiness check clears weak pillars.",
     topicBlurbs: [
       {
         id: "ethics",
@@ -106,7 +106,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "What score should I aim for on this readiness check?",
         answer:
-          "Treat 70%+ with no catastrophic weak pillar as a readiness pass signal. Borderline scores mean repair Anki rows in Ethics, FSA, equity, or fixed income before another full block.",
+          "Treat 70%+ with no very weak topic as a sign that you are ready. If your score is borderline, go back to Ethics, FSA, equity, or fixed income before another full block.",
       },
       {
         question: "Which topics matter most on CFA Level 2?",
@@ -137,9 +137,9 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     officialFormat:
       "Official Series 65: 130 scored questions + 10 pretest / 180 minutes / 92 correct to pass (verify live NASAA bulletin). UniPrep2Go mock: free 25-question diagnostic, full mock 120 questions, 120 minutes, topic scoring — diagnostic only.",
     whoFor:
-      "RIA / IAR candidates preparing Series 65; career switchers from Series 7 who need adviser-law depth; and learners pairing the free mock with Anki for daily domain repair.",
+      "RIA / IAR candidates preparing Series 65; career switchers from Series 7 who need adviser-law depth; and learners pairing the free mock with Anki for daily domain practice.",
     howToPrepare:
-      "1) Map NASAA topic weights and drill ethics/laws early. 2) Practice suitability and fiduciary framing — not just product definitions. 3) Take this 120-question timed check (free 25-question version). 4) Repair weak domains with Anki daily. 5) Move to full-length Q-banks only after your readiness report stabilizes.",
+      "1) Map NASAA topic weights and drill ethics/laws early. 2) Practice suitability and fiduciary framing — not just product definitions. 3) Take this 120-question timed check (free 25-question version). 4) Study weak domains with Anki daily. 5) Move to full-length Q-banks only after your readiness report stabilizes.",
     topicBlurbs: [
       {
         id: "economics",
@@ -251,7 +251,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "Is this an official HazMat endorsement exam?",
         answer:
-          "No. This is a 60-question / 75-minute UniPrep2Go check from a 120-item bank. The Anki deck is planned and is not a live download.",
+          "No. This is a 60-question / 75-minute UniPrep2Go check from a 120-item bank. There is no Anki deck for this exam.",
       },
     ],
     keywords: ["cdl hazmat practice test", "hazmat endorsement practice test", "cdl h endorsement"],
@@ -313,7 +313,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Phlebotomy students finishing approved training programs, medical assistants adding a dedicated blood-draw credential, and career changers targeting entry-level hospital or outpatient lab phlebotomy roles who need a timed diagnostic before the official NHA sitting.",
     howToPrepare:
-      "Study circulatory anatomy, order of draw, additive tubes, specimen rejection criteria, and OSHA/bloodborne-pathogen safety from your program materials and the published NHA CPT outline. Drill patient-ID and labeling scenarios daily. Take this free UniPrep2Go timed readiness check once under quiet conditions, then repair weak domains with the linked Anki deck before exam day. Confirm eligibility and testing rules on NHA’s official site — this page is independent practice, not an NHA exam.",
+      "Study circulatory anatomy, order of draw, additive tubes, specimen rejection criteria, and OSHA/bloodborne-pathogen safety from your program materials and the published NHA CPT outline. Drill patient-ID and labeling scenarios daily. Take this free UniPrep2Go timed readiness check once under quiet conditions, then study weak domains with the linked Anki deck before exam day. Confirm eligibility and testing rules on NHA’s official site — this page is independent practice, not an NHA exam.",
     topicBlurbs: [
       {
         id: "circulatory-anatomy",
@@ -391,7 +391,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "PCT students and working aides who need a free timed baseline before NHA/PSI or remote proctoring — not candidates looking for CCMA, NHA CPT phlebotomy, CNA-only, or ASPT exams. Always verify eligibility and the current test plan before you register.",
     howToPrepare:
-      "Download the current NHA CPCT/A test plan, drill Patient Care first (43% of scored items), then sit this 120-question / 120-minute check (free 25-question version) from the 240-item bank. Use the topic report to queue weak ADLs, infection, or phlebotomy/EKG rows. Keep NHA’s paid official practice test and any skills-lab practice separate. Repair misses with the 240-card Anki .apkg.",
+      "Download the current NHA CPCT/A test plan, drill Patient Care first (43% of scored items), then sit this 120-question / 120-minute check (free 25-question version) from the 240-item bank. Use the topic report to queue weak ADLs, infection, or phlebotomy/EKG rows. Keep NHA’s paid official practice test and any skills-lab practice separate. Study what you missed with the 240-card Anki deck.",
     examFaqs: [
       {
         question: "What is the NHA CPCT certification?",
@@ -467,7 +467,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Medical billing students, revenue-cycle juniors, and front-office staff moving into coding/claims who need a free timed CBCS baseline — not candidates sitting AAPC CPC, AHIMA CCS, NHA CCMA, or CMAA. Confirm employer preference and NHA eligibility before you register.",
     howToPrepare:
-      "Download the current NHA CBCS test plan, drill coding guidelines and claims denial patterns first, then sit this 60-question / 75-minute check (free 25-question version). Use the domain report to queue weak eligibility, coding, or reimbursement rows. Keep NHA’s official practice test separate. Repair misses with spaced Anki if you use a linked deck.",
+      "Download the current NHA CBCS test plan, drill coding guidelines and claims denial patterns first, then sit this 60-question / 75-minute check (free 25-question version). Use the domain report to queue weak eligibility, coding, or reimbursement rows. Keep NHA’s official practice test separate.",
     examFaqs: [
       {
         question: "What is the NHA CBCS exam?",
@@ -725,7 +725,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "How should I prepare for the Florida real estate exam?",
         answer:
-          "Finish pre-license hours, drill Florida license-law flashcards and math sets daily, then take a timed mock. Use the UniPrep2Go topic report to prioritize Anki repair before you schedule the vendor exam.",
+          "Finish pre-license hours, drill Florida license-law flashcards and math sets daily, then take a timed mock. Use the UniPrep2Go topic report to choose what to study in Anki before you schedule the vendor exam.",
       },
       {
         question: "Is there a free Florida real estate practice test?",
@@ -751,7 +751,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Texas sales agent candidates who completed TREC-approved qualifying education, plus experienced agents refreshing before a retake. Also useful for out-of-state licensees facing Texas education or exam requirements when reciprocity does not fully waive testing.",
     howToPrepare:
-      "Study the TREC candidate information bulletin, Texas contract forms themes, agency disclosure timing, and daily math sets. Take this free UniPrep2Go timed Texas readiness check under quiet conditions, then repair weak TRELA/TREC domains with the linked Anki deck. Confirm scheduling and identification rules on Pearson VUE — this page is independent practice only.",
+      "Study the TREC candidate information bulletin, Texas contract forms themes, agency disclosure timing, and daily math sets. Take this free UniPrep2Go timed Texas readiness check under quiet conditions, then study weak TRELA/TREC domains with the linked Anki deck. Confirm scheduling and identification rules on Pearson VUE — this page is independent practice only.",
     topicBlurbs: [
       {
         id: "license-law",
@@ -871,7 +871,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "How should I prepare for the New York real estate exam?",
         answer:
-          "Finish qualifying education, drill license-law and math flashcards, take a timed mock, then repair weak topics before scheduling the vendor exam.",
+          "Finish qualifying education, drill license-law and math flashcards, take a timed mock, then study weak topics before scheduling the vendor exam.",
       },
       {
         question: "Is there a free New York real estate practice test?",
@@ -984,11 +984,11 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       "The Certified Registered Central Service Technician (CRCST) credential from HSPA (formerly IAHCSMM) certifies sterile processing technicians who clean, assemble, sterilize, and store surgical instruments. The computer exam is 150 multiple-choice questions: 125 scored and 25 unscored pretest items, in 3 hours. The fee is $140. Full CRCST also requires 400 hours of hands-on experience. HSPA does not publish a numeric cut score.",
     administeredBy: "Healthcare Sterile Processing Association (HSPA), delivered at Prometric",
     officialFormat:
-      "150 multiple-choice questions on screen (125 scored + 25 unscored pretest), 3 hours. Fee $140 for the initial exam and for a retake. The pass decision is criterion-referenced; no numeric cut is published. Full certification requires 400 hours of hands-on experience. UniPrep2Go draws 60 questions in 60 minutes from a 120-item bank. The 70% readiness target is ours. The linked deck is planned, not a live download.",
+      "150 multiple-choice questions on screen (125 scored + 25 unscored pretest), 3 hours. Fee $140 for the initial exam and for a retake. The pass decision is criterion-referenced; no numeric cut is published. Full certification requires 400 hours of hands-on experience. UniPrep2Go draws 60 questions in 60 minutes from a 120-item bank. The 70% readiness target is ours. There is no Anki deck for this exam.",
     whoFor:
       "Sterile processing technicians preparing for the HSPA CRCST exam, including candidates logging the 400 hands-on hours.",
     howToPrepare:
-      "Follow device instructions for use, then take the free UniPrep2Go CRCST readiness check and review the weak topic. The linked Anki deck is planned and is not a download yet.",
+      "Follow device instructions for use, then take the free UniPrep2Go CRCST readiness check and review the weak topic. There is no Anki deck for this exam.",
     examFaqs: [
       {
         question: "What is the CRCST exam format?",
@@ -1042,7 +1042,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "How many questions is the official SPI exam?",
         answer:
-          "About 110 multiple-choice questions in 2 hours with a scaled passing score of 555 (300–700). This free UniPrep check is a shorter 60-question / 75-minute diagnostic from a 120 unique bank.",
+          "About 110 multiple-choice questions in 2 hours with a scaled passing score of 555 (300–700). This free UniPrep check is a shorter 60-question / 75-minute diagnostic from a bank of 120 questions.",
       },
       {
         question: "Does this mock include image interpretation?",
@@ -1130,7 +1130,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "Is this an official ISSA exam?",
         answer:
-          "No. This is a 60-question / 75-minute UniPrep2Go check from a 120-item bank. The Anki deck is planned and is not a live download.",
+          "No. This is a 60-question / 75-minute UniPrep2Go check from a 120-item bank. There is no Anki deck for this exam.",
       },
     ],
     keywords: ["issa cpt practice test", "issa practice exam"],
@@ -1145,7 +1145,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Aspiring personal trainers finishing ACE CPT coursework, career changers targeting gym or independent-training roles, and NASM/ISSA candidates who want an ACE-flavored diagnostic on screening, FITT-VP programming, cueing, and ethics before they sit the official exam.",
     howToPrepare:
-      "Study ACE’s current CPT manual domains: client interviews and assessments, program design and progression, instruction and spotting, and professional conduct. Drill PAR-Q+/risk screening, SMART goals, FITT-VP, regressions, and scope-of-practice scenarios. Take this 60-question UniPrep2Go timed check (free 25-question version) once under quiet conditions, then repair weak topics with the 300-card ACE CPT Anki deck. Verify eligibility, exam length, and fees on ACE’s official site — this page is independent prep, not an ACE product.",
+      "Study ACE’s current CPT manual domains: client interviews and assessments, program design and progression, instruction and spotting, and professional conduct. Drill PAR-Q+/risk screening, SMART goals, FITT-VP, regressions, and scope-of-practice scenarios. Take this 60-question UniPrep2Go timed check (free 25-question version) once under quiet conditions, then study weak topics with the 300-card ACE CPT Anki deck. Verify eligibility, exam length, and fees on ACE’s official site — this page is independent prep, not an ACE product.",
     topicBlurbs: [
       {
         id: "client-interview",
@@ -1312,7 +1312,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "MLS students and working scientists booking national MLS(ASCP) — not MLT technician candidates and not phlebotomy-only PBT.",
     howToPrepare:
-      "Take this 60-question timed check (free 25-question version) for a topic report, then use the BOC MLS content guideline and a full-length CAT-style bank for stamina. The matching Anki deck is planned but not available yet.",
+      "Take this 60-question timed check (free 25-question version) for a topic report, then use the BOC MLS content guideline and a full-length CAT-style bank for stamina. There is no Anki deck for this exam.",
     examFaqs: [
       {
         question: "How many questions are on the ASCP MLS exam?",
@@ -1337,7 +1337,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Dietetic interns and candidates who have finished (or are finishing) ACEND-accredited education and supervised practice and need a timed domain diagnostic before scheduling the official CDR exam.",
     howToPrepare:
-      "Drill all four CDR domains — do not skip foodservice or management. Take this 120-question UniPrep2Go readiness check (free 25-question version) for a topic report, then repair weak areas with the linked RD Anki deck while you keep official handbook timing practice separate.",
+      "Drill all four CDR domains — do not skip foodservice or management. Take this 120-question UniPrep2Go readiness check (free 25-question version) for a topic report, then study weak areas with the linked RD Anki deck while you keep official handbook timing practice separate.",
     topicBlurbs: [
       { id: "principles", label: "Principles of dietetics", blurb: "Food/nutrition sciences, education/communication, and research applications (~21%)." },
       { id: "nutrition-care", label: "Nutrition care", blurb: "Screening, PES diagnosis, intervention, and monitoring/evaluation for individuals and groups (~45%)." },
@@ -1409,7 +1409,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "How should I prepare for EPA 608?",
         answer:
-          "Study section by section, memorize critical pressures and recovery rules, take a timed diagnostic, then repair weak types with flashcards before the proctored sitting.",
+          "Study section by section, memorize critical pressures and recovery rules, take a timed diagnostic, then study weak types with flashcards before the proctored sitting.",
       },
       {
         question: "Is there a free EPA 608 practice test?",
@@ -1435,7 +1435,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Architects, engineers, sustainability staff, students, and project team members who need a baseline LEED credential before project roles or LEED AP specialty exams.",
     howToPrepare:
-      "Study the LEED GA candidate handbook credit categories, drill vocabulary and process questions, take this free UniPrep2Go timed LEED GA readiness check, then repair weak categories with the linked Anki deck before GBCI exam day.",
+      "Study the LEED GA candidate handbook credit categories, drill vocabulary and process questions, take this free UniPrep2Go timed LEED GA readiness check, then study weak categories with the linked Anki deck before GBCI exam day.",
     topicBlurbs: [
       {
         id: "integrative-process",
@@ -1512,7 +1512,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "LEED GA holders on design and construction teams — architects, engineers, consultants, and sustainability managers preparing for AP-level BD+C project responsibilities.",
     howToPrepare:
-      "Study the LEED AP BD+C candidate handbook, practice credit scenarios (not just definitions), take this free UniPrep2Go timed readiness check, then repair weak credit categories with the linked Anki deck before GBCI registration.",
+      "Study the LEED AP BD+C candidate handbook, practice credit scenarios (not just definitions), take this free UniPrep2Go timed readiness check, then study weak credit categories with the linked Anki deck before GBCI registration.",
     topicBlurbs: [
       {
         id: "process-location",
@@ -1589,7 +1589,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Safety officers, supervisors, and career changers preparing for NEBOSH IGC through an accredited Learning Partner who want a timed MCQ diagnostic on management systems and hazard control before GIC1/GIC2.",
     howToPrepare:
-      "Study with your Learning Partner materials and the official GIC learner guide, practice risk-assessment narratives for GIC2, take this free UniPrep2Go timed readiness check for topic scoring, then repair weak domains with the linked Anki deck. Do not treat MCQ banks as a substitute for the open-book GIC1 scenario paper.",
+      "Study with your Learning Partner materials and the official GIC learner guide, practice risk-assessment narratives for GIC2, take this free UniPrep2Go timed readiness check for topic scoring, then study weak domains with the linked Anki deck. Do not treat MCQ banks as a substitute for the open-book GIC1 scenario paper.",
     topicBlurbs: [
       {
         id: "hsm-systems-culture",
@@ -1641,7 +1641,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "How should I prepare for NEBOSH?",
         answer:
-          "Follow your accredited course, practice structured risk assessments, take timed diagnostics, and repair weak topics with spaced repetition.",
+          "Follow your accredited course, practice structured risk assessments, take timed diagnostics, and study weak topics with spaced repetition.",
       },
       {
         question: "Is there a free NEBOSH practice test?",
@@ -1666,7 +1666,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Fire protection engineers, AHJ staff, facility risk managers, and safety professionals preparing for the CFPS credential who need a timed domain diagnostic before the official sitting.",
     howToPrepare:
-      "Study the CFPS exam guide domains, practice scenario judgment across detection and suppression systems, take this free UniPrep2Go timed readiness check, then repair weak NFPA-aligned topics with the linked Anki deck.",
+      "Study the CFPS exam guide domains, practice scenario judgment across detection and suppression systems, take this free UniPrep2Go timed readiness check, then study weak NFPA-aligned topics with the linked Anki deck.",
     topicBlurbs: [
       { id: "fire-suppression", label: "Fire suppression", blurb: "Water-based and special-hazard suppression concepts." },
       {
@@ -1721,7 +1721,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "How should I prepare for CFPS?",
         answer:
-          "Use the NFPA exam guide, drill scenario questions by domain, take a timed mock, then repair weak areas with spaced repetition.",
+          "Use the NFPA exam guide, drill scenario questions by domain, take a timed mock, then study weak areas with spaced repetition.",
       },
       {
         question: "Is there a free CFPS practice test?",
@@ -1746,7 +1746,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "Surveyors and quantity-surveying candidates on RICS APC pathways who need timed practice on ethics, mandatory competencies, and technical application before final assessment.",
     howToPrepare:
-      "Map your pathway competencies, draft Level 2/3 examples, take this free UniPrep2Go timed MRICS readiness check for judgment gaps, then repair weak competency themes with the linked Anki deck while you refine written APC evidence. QS specialists should also use the separate MRICS QS mock/deck for NRM and contracts.",
+      "Map your pathway competencies, draft Level 2/3 examples, take this free UniPrep2Go timed MRICS readiness check for judgment gaps, then study weak competency themes with the linked Anki deck while you refine written APC evidence. QS specialists should also use the separate MRICS QS mock/deck for NRM and contracts.",
     topicBlurbs: [
       {
         id: "mandatory-competencies",
@@ -1823,7 +1823,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
     whoFor:
       "California salesperson candidates who completed required pre-license education and need a timed diagnostic before the official DRE exam.",
     howToPrepare:
-      "Study the DRE salesperson outline domains, drill disclosure and agency scenarios, take this free UniPrep2Go timed California readiness check, then repair weak domains with the linked Anki deck.",
+      "Study the DRE salesperson outline domains, drill disclosure and agency scenarios, take this free UniPrep2Go timed California readiness check, then study weak domains with the linked Anki deck.",
     topicBlurbs: [
       { id: "ca-practice", label: "Practice & disclosures", blurb: "California practice standards and disclosure timing." },
       { id: "ca-agency", label: "Agency", blurb: "Fiduciary duties and agency relationships under California rules." },
@@ -1857,7 +1857,7 @@ export const nicheExamExplainers: Partial<Record<string, NicheExamExplainer>> = 
       {
         question: "How should I prepare for the California real estate exam?",
         answer:
-          "Finish required courses, drill disclosure and math-heavy domains, take a timed mock, then repair weak topics before scheduling DRE.",
+          "Finish required courses, drill disclosure and math-heavy domains, take a timed mock, then study weak topics before scheduling DRE.",
       },
       {
         question: "Is there a free California real estate practice test?",

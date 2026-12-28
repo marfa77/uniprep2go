@@ -90,11 +90,11 @@ export default function ContactPage() {
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-[#5f5749]">
             <li>
-              Full launch stack: founder QC → free timed mock built from your deck → publish with SEO
-              + LLM/GEO citation pages → Stripe checkout on uniprep2go.study.
+              We review the deck, build a free timed practice test from it, publish both and take the
+              payments.
             </li>
             <li>
-              Any subject if quality clears QC. Retail price agreed with you before launch; you keep{" "}
+              Any subject, if the quality is there. Price agreed with you before launch; you keep{" "}
               {siteConfig.partnerDeckInquiry.authorSharePercent}% of net (UniPrep{" "}
               {siteConfig.partnerDeckInquiry.uniSharePercent}%) after payment processing fees.
             </li>

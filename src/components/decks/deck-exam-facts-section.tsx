@@ -128,7 +128,7 @@ export function DeckExamFactsSection({
       {profile.high_yield_facts.length > 0 ? (
         <div className="mt-8">
           <h3 className="text-lg font-semibold tracking-tight">
-            {fieldChrome?.highYieldHeading ?? "High-yield facts (commonly tested)"}
+            {fieldChrome?.highYieldHeading ?? "Key facts for the exam"}
           </h3>
           <ul className="mt-4 space-y-2 text-sm leading-7 text-[#4f493e]">
             {profile.high_yield_facts.map((line) => (

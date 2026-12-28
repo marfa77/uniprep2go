@@ -21,7 +21,7 @@ export const EN: MockLandingCopy = {
   examBrief: [
     "Timed diagnostic — match real exam pacing",
     "No answers shown until you submit",
-    "Full topic report + repair plan at the end",
+    "Full topic report and study plan at the end",
   ],
   learnBrief: [
     "Untimed — focus on understanding each item",

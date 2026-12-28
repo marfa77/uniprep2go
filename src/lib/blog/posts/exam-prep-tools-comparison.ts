@@ -164,7 +164,7 @@ export const examPrepToolsComparisonPost: BlogPostDraft = {
             "Platform",
             "Free",
             "Diagnostic",
-            "Targeted repair",
+            "Study plan for weak topics",
             "Spaced repetition",
             "Large Q-bank",
             "Aggregate learner data",

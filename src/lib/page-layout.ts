@@ -20,5 +20,5 @@ export function shouldShowDeckPracticeMockSection(deckSlug: string) {
 }
 
 export function deckMoreAboutHint(deck: Deck) {
-  return `Study tips, positioning, and how this ${deck.format === "PDF" ? "PDF" : "deck"} compares`;
+  return `Study tips and how this ${deck.format === "PDF" ? "PDF" : "deck"} compares`;
 }

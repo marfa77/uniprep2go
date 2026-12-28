@@ -53,7 +53,7 @@ function buildFeaturedCards() {
         deckHref: linkedDeck ? `/decks/${linkedDeck.slug}` : undefined,
         deckLabel: linkedDeck
           ? linkedDeck.status === "planned"
-            ? `${linkedDeck.shortName} deck (waitlist)`
+            ? `${linkedDeck.shortName} deck `
             : `${linkedDeck.shortName} Anki deck`
           : undefined,
         ctaLabel: mockCtaLabel(mock.status),

@@ -476,7 +476,7 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
       { id: "compliance", label: "Privacy & compliance" }
     ]),
     officialSourceNote:
-      "Mapped to medical scribe documentation, terminology, EHR workflow, and HIPAA competencies. Independent UniPrep2Go readiness check — 60Q / 75 min / 70% from a 120 unique bank, not the AHDPG MSCE (~100Q / 75 min / 80%) and not an NHA CCMA or CMA clinical-assistant exam.",
+      "Mapped to medical scribe documentation, terminology, EHR workflow, and HIPAA competencies. Independent UniPrep2Go readiness check — 60Q / 75 min / 70% from a bank of 120 questions, not the AHDPG MSCE (~100Q / 75 min / 80%) and not an NHA CCMA or CMA clinical-assistant exam.",
     description: "60-question Medical Scribe readiness check (free 25-question version) with topic scoring.",
     examBody: "Employer / training-program scribe competencies (AHDPG MSCE, ACMSS-style paths)",
     questionSourceNote:
@@ -543,7 +543,7 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
       { id: "processing", label: "Processing & QA" }
     ]),
     officialSourceNote:
-      "ASPT (aspt.org, checked 2026-11-02) does not publish a question count or a passing score. Posted sittings are 2-hour in-person blocks and 3-hour online blocks; that is the calendar window, not an item count. A certification lapsed more than 3 years has to be retaken. ASPT is not NHA CPT and not ASCP PBT. This check is 60 questions / 75 minutes from a 300-item bank. The matching Anki deck is planned and is not a live download.",
+      "ASPT (aspt.org, checked 2026-11-02) does not publish a question count or a passing score. Posted sittings are 2-hour in-person blocks and 3-hour online blocks; that is the calendar window, not an item count. A certification lapsed more than 3 years has to be retaken. ASPT is not NHA CPT and not ASCP PBT. This check is 60 questions / 75 minutes from a 300-item bank. There is no Anki deck for this exam.",
     description:
       "60-question / 75-minute ASPT phlebotomy readiness check (free first 25) from a 300-item bank. ASPT does not publish an item count. Not NHA CPT and not ASCP PBT.",
     examBody: "ASPT",
@@ -1066,7 +1066,7 @@ export const wave3MockExamConfigs: MockExamConfig[] = [
       { id: "pedestrians", label: "Pedestrians & loads" }
     ]),
     officialSourceNote:
-      "OSHA 29 CFR 1910.178 covers powered industrial trucks. There is no national scored exam and no official pass percent. This UniPrep2Go check is 60 questions / 75 minutes from a 120-item bank. Employer certification is separate. Not OSHA material. The Anki deck is planned, not a live download.",
+      "OSHA 29 CFR 1910.178 covers powered industrial trucks. There is no national scored exam and no official pass percent. This UniPrep2Go check is 60 questions / 75 minutes from a 120-item bank. Employer certification is separate. Not OSHA material. There is no Anki deck for this exam.",
     description:
       "60-question / 75-minute forklift check (free first 25) from a 120-item bank. OSHA 1910.178 has no national scored exam.",
     lastUpdated: "2026-10-29",

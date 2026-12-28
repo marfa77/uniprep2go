@@ -31,7 +31,7 @@ const EN: AccessTailCopy = {
       ? `Every UniPrep2Go practice test, including this ${exam} one, includes the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free across all topics (Exam or Learn mode, no signup) with unlimited retakes on that sample; full-length simulations, readiness score, and complete error explanations use one $${EXAM_PASS_PRICE_USD} Exam Pass (${EXAM_PASS_OFFER}).`
       : `Every UniPrep2Go practice test ${`includes the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free across all topics (Exam or Learn mode, no signup) with unlimited retakes on that sample; full-length simulations, readiness score, and complete error explanations use one $${EXAM_PASS_PRICE_USD} Exam Pass (${EXAM_PASS_OFFER}).`}`,
   ruleOneAttempt: () =>
-    `One. Each live UniPrep2Go exam SKU has one $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, secure card payment on uniprep2go.study).`,
+    `One. Each UniPrep2Go exam has one $${EXAM_PASS_PRICE_USD} Exam Pass (lifetime, secure card payment on uniprep2go.study).`,
 };
 
 const TABLE: Partial<Record<MockRunnerUiLocale, AccessTailCopy>> = {

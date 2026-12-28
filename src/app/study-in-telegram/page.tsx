@@ -88,7 +88,7 @@ const faqs = [
   },
   {
     question: "What can I study for free?",
-    answer: `Every loaded deck offers a preview: ${PREVIEW_CARDS_PER_TOPIC} cards per topic. Exam Pass (${EXAM_PASS_CHECKOUT_BUTTON}) unlocks all cards for that exam in Telegram, on-site mocks, and the .apkg download when the SKU includes a deck.`,
+    answer: `Every loaded deck offers a preview: ${PREVIEW_CARDS_PER_TOPIC} cards per topic. Exam Pass (${EXAM_PASS_CHECKOUT_BUTTON}) unlocks all cards for that exam in Telegram, on-site mocks, and the .apkg download where the exam has a deck.`,
   },
   {
     question: "What happens when I swipe left?",

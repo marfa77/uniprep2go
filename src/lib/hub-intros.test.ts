@@ -62,7 +62,8 @@ describe("hub-intros", () => {
       expect(intro, `${path} legacy mock pass`).not.toMatch(/Mock Pass/i);
       expect(intro, `${path} outline junk`).not.toMatch(/Outline note \d+/);
 
-      const sentences = hubIntroSentences(intro);
+      // Every hub states the same Exam Pass terms, so that section may repeat.
+      const sentences = hubIntroSentences(intro.replace(/## Mocks, decks, retakes\n\n[^\n]*/, ""));
       for (const sentence of sentences) {
         const norm = sentence.toLowerCase();
         expect(globalSentences, `duplicate across hubs: ${sentence.slice(0, 50)}`).not.toContain(norm);

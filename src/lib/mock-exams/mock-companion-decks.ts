@@ -27,7 +27,7 @@ const MOCK_COMPANION_DECKS: Partial<Record<string, MockCompanionDeckLink[]>> = {
       eyebrow: "MO civics · spaced repetition",
       title: "Belgium Flanders MO Anki — 300 civics cards",
       body:
-        "300 Dutch civics cards on the same MO themes (institutions, history/EU, rights, daily life), written as recall cards rather than copies of the mock. Ownable .apkg for daily drill after your topic report.",
+        "300 Dutch civics cards on the same MO themes (institutions, history/EU, rights, daily life), written as recall cards rather than copies of the mock. Anki deck for daily drill after your topic report.",
       ctaLabel: "Open MO Anki deck — $19",
     },
   ],

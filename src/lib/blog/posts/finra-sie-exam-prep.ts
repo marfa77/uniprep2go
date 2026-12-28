@@ -157,7 +157,7 @@ export const finraSieExamPrepPost: BlogPostDraft = {
               body: "These are lower-weight but high-confidence sections. Learn the market participants, the role of the SEC/FINRA/MSRB, and the basics of offerings.",
             },
             {
-              title: "Week 4: Full Mocks and Weak-Topic Repair",
+              title: "Week 4: Full Mocks and Weak Topics",
               body: "Take three full timed mocks under exam conditions. No phone, no notes, kitchen timer. Review every wrong answer. If you miss an options question, do 20 more options questions. Do not move on until you are scoring 80%+ consistently.",
             },
           ],

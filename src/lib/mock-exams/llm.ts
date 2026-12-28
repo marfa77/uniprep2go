@@ -131,7 +131,7 @@ export function buildMockExamFacts(config: MockExamConfig) {
       "weighted topic diagnosis",
       "pacing analysis",
       "full answer review",
-      "linked Anki deck repair plan for no-pass or borderline results",
+      "study plan for weak topics for no-pass or borderline results",
     ],
     question_source:
       config.questionSourceNote ??

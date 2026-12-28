@@ -3,7 +3,7 @@ import type { BlogPostDraft } from "../types";
 export const leedGaFreeResourcesPost: BlogPostDraft = {
   slug: "can-you-pass-leed-ga-free-resources-only",
   title: "Can You Pass the LEED GA Exam with Free Resources Only?",
-  titleTag: "Can You Pass LEED GA with Free Resources Only? Honest 2027 Breakdown",
+  titleTag: "Can You Pass LEED GA with Free Resources Only? 2027 Breakdown",
   metaDescription:
     "USGBC gives away the handbook and sample questions. Third-party sites offer free practice tests. Here is what is actually enough to pass LEED v5 — and where free hits a wall.",
   publishedAt: "2026-07-28",

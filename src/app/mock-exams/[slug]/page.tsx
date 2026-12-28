@@ -696,7 +696,7 @@ export default async function MockExamPage({
         {config.slug === "frm-part-1-readiness-check" ? (
           <p className="mt-3 max-w-3xl text-base leading-7 text-[#4f493e]">
             This FRM Level 1 mock test (GARP names it Part 1) starts free with 25 questions,
-            then a 50-question timed check. Repair gaps with the{" "}
+            then a 50-question timed check. Study gaps with the{" "}
             <Link
               className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
               href="/decks/frm-part-1-anki-deck"

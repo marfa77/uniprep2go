@@ -47,7 +47,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "gmat-focus-anki-deck":
     "Exam Pass $25 (lifetime) · 200 unique cards rewritten October 2026 for the current GMAT (Quant + Verbal + Data Insights) — no Sentence Correction, no Quant geometry. 45-question timed check (free 25-question version). SuperScore live since 12 Aug 2026.",
   "sat-anki-deck":
-    "Exam Pass $25 (lifetime) · 160 unique Digital SAT cards (88 Reading and Writing + 72 Math) + 49-question / 70-minute timed check (free 25-question version) scored on both official axes. Live Stripe checkout on uniprep2go.study .apkg — not waitlist.",
+    "Exam Pass $25 (lifetime) · 160 unique Digital SAT cards (88 Reading and Writing + 72 Math) + 49-question / 70-minute timed check (free 25-question version) scored on both official axes.",
   "ptcb-pharmacy-technician-anki-deck":
     "300 PTCE cards weighted to the 2026 outline — drugs, law, safety, sigs, and math — drill after the [PTCB practice test](/mock-exams/ptcb-pharmacy-technician-mock) scores your weak domains.",
   "naturalisation-francaise-anki-deck":
@@ -75,19 +75,19 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "mrics-quantity-surveying-anki-deck":
     "Focused MRICS QS APC Anki — NRM, JCT/NEC, cost planning — plus a 50-question QS competency mock (free 25-question version).",
   "mrics-anki-deck":
-    "Exam Pass $25 (lifetime) · 250+ cross-pathway MRICS APC cards + 50Q timed mock (free 25-question version) — ownable .apkg vs Brainscape packs. Official APC is interview + written evidence, not MCQ.",
+    "Exam Pass $25 (lifetime) · 250+ cross-pathway MRICS APC cards + 50Q timed mock (free 25-question version) — .apkg vs Brainscape packs. Official APC is interview + written evidence, not MCQ.",
   "leed-green-associate-anki-deck":
-    "Exam Pass $25 (lifetime) · 220 LEED GA cards (LEED v5) + 60Q timed mock (free 25-question version) — ownable .apkg vs free 100–700Q lead-gen banks. Official GA is 100Q / 2h / scaled 170.",
+    "Exam Pass $25 (lifetime) · 220 LEED GA cards (LEED v5) + 60Q timed mock (free 25-question version). Official GA is 100Q / 2h / scaled 170.",
   "pmp-anki-deck":
     "Exam Pass $25 (lifetime) · 346+ PMP cards for 2026 ECO (People / Process / Business Environment) + free domain readiness check. Official exam is 180Q / 240 min.",
   "parapro-anki-deck":
     "Exam Pass $25 (lifetime) · 220 ParaPro cards (reading, writing, math, classroom application), plus a 60Q / 75 min diagnostic from a 300-question bank (free 25-question version). Official ETS ParaPro is 90Q / 150 min.",
   "acsm-cpt-anki-deck":
-    "Exam Pass $25 (lifetime) · 120 ACSM-CPT cards + 60Q / 75-min timed check (free 25-question version) from the same 120-item bank — official 135 items / 150 min / scaled 550. Ownable .apkg vs Mometrix volume banks.",
+    "Exam Pass $25 (lifetime) · 120 ACSM-CPT cards + 60Q / 75-min timed check (free 25-question version) from the same 120-item bank — official 135 items / 150 min / scaled 550. Anki deck vs Mometrix volume banks.",
   "ashrae-certifications-anki-deck":
-    "Exam Pass $25 (lifetime) · 250 ASHRAE multi-cred cards + 50Q diagnostic (free 25-question version) — ownable .apkg vs mega free Q-banks; keep ASHRAE’s official 30Q practice separate.",
+    "Exam Pass $25 (lifetime) · 250 ASHRAE multi-cred cards + 50Q diagnostic (free 25-question version) — .apkg vs mega free Q-banks; keep ASHRAE’s official 30Q practice separate.",
   "nebosh-anki-deck":
-    "Exam Pass $25 (lifetime) · 250 NEBOSH IGC cards + 50Q knowledge diagnostic (free 25-question version) — honest: official GIC1/GIC2 are not MCQ.",
+    "Exam Pass $25 (lifetime) · 250 NEBOSH IGC cards + 50Q knowledge diagnostic (free 25-question version). The official GIC1 and GIC2 papers are not multiple choice.",
   "well-ap-anki-deck":
     "Exam Pass $25 (lifetime) · 250 WELL AP cards + 50Q timed mock (free 25-question version) — official 115 items / 2.5h / scaled 170. Not IWBI material.",
   "cem-anki-deck":
@@ -95,11 +95,11 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "california-real-estate-exam-anki-deck":
     "250 California DRE-only cards + 60Q timed mock (free 25-question version) — not a national Quizlet pack; official DRE salesperson exam is 150Q / 3 hours / 70%.",
   "series-63-anki-deck":
-    "Exam Pass $25 (lifetime) Series 63 flashcards (250 NASAA cards) + free 25Q diagnostic / full 60Q timed mock — state-law repair after SIE/7; not official NASAA material.",
+    "Exam Pass $25 (lifetime) Series 63 flashcards (250 NASAA cards) + free 25Q diagnostic / full 60Q timed mock. Independent, not official NASAA material.",
   "dele-a2-ccse-spanish-citizenship-bundle":
     "$29 / 2,463 cards in two .apkg files: 2,120 DELE A2 vocab cards with audio + 343 CCSE civics cards. 60Q CCSE diagnostic (free 25-question version) — official CCSE is 25Q / 45 min / 60%.",
   "citizenship-naturalization-anki-bundle":
-    "Multi-country citizenship Anki bundle + free timed civics diagnostics (UK / CA / AU / more) — not a single-country handbook dump.",
+    "Multi-country citizenship Anki bundle + free timed civics diagnostics (UK / CA / AU / more).",
   "medicare-counseling-anki-deck":
     "Planned SHIP Medicare counseling Anki. Take the 60Q diagnostic (free 25-question version) now — no national published Q-count; verify your state SHIP/OCCT path.",
   "czech-citizenship-anki-deck":
@@ -113,7 +113,7 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "aha-bls-provider-anki-deck":
     "Planned 120-card AHA BLS Provider Anki (adult CPR/AED, infant technique, FBAO, team dynamics). 60Q / 45 min / 84% cognitive diagnostic live now (free 25-question version) — official HeartCode BLS is ~25Q / 84% plus skills. 2025 science. ≠ Heartsaver / ACLS.",
   "ardms-spi-anki-deck":
-    "Exam Pass $25 (lifetime) · 120-card ARDMS SPI Anki (physics, transducers, Doppler, artifacts/safety) + 60Q / 75 min diagnostic (free 25-question version) from a 120 unique bank — official SPI is ~110Q / 2h / scaled 555. Text/physics only; ≠ ABD/OB.",
+    "Exam Pass $25 (lifetime) · 120-card ARDMS SPI Anki (physics, transducers, Doppler, artifacts/safety) + 60Q / 75 min diagnostic (free 25-question version) from a bank of 120 questions — official SPI is ~110Q / 2h / scaled 555. Text/physics only; not ABD/OB.",
   "ascp-mls-anki-deck":
     "Planned 120-card ASCP MLS Anki (blood bank, chemistry, hematology, microbiology/immunology). 60Q / 90 min diagnostic live now (free 25-question version) — official BOC MLS is 100Q / 2h30 CAT / scaled 400. ≠ MLT.",
   "ascp-mlt-anki-deck":
@@ -141,25 +141,25 @@ export const pitchOverrides: Partial<Record<string, string>> = {
   "precision-nutrition-l1-anki-deck":
     "Planned 60-card PN L1 Anki (coaching, nutrition science, habits, scope). 60Q / 75 min diagnostic live now (free 25-question version) — coaching cert, not RDN, not CPT.",
   "unarmed-security-officer-anki-deck":
-    "Planned 60-card unarmed security Anki. 60Q / 75 min diagnostic live now (free 25-question version) — state-specific; ≠ armed card.",
+    "Planned 60-card unarmed security Anki. 60Q / 75 min diagnostic live now (free 25-question version) — state-specific; not armed card.",
   "wastewater-operator-1-anki-deck":
-    "Planned 120-card wastewater operator Anki. 60Q / 75 min diagnostic from a 120-item bank (free 25-question version) — state-specific; not a live download; ≠ drinking-water treatment.",
+    "Planned 120-card wastewater operator Anki. 60Q / 75 min diagnostic from a 120-item bank (free 25-question version) — state-specific; not a live download; not drinking-water treatment.",
   "electrical-journeyman-anki-deck":
-    "Planned 120-card journeyman electrician Anki, not a live download. The 60Q / 75 min diagnostic (free 25-question version) is drawn from that 120-item bank — state-specific NEC; ≠ master electrician.",
+    "Planned 120-card journeyman electrician Anki, not a live download. The 60Q / 75 min diagnostic (free 25-question version) is drawn from that 120-item bank — state-specific NEC; not master electrician.",
   "nate-core-anki-deck":
-    "Planned 60-card NATE Core Anki. 60Q / 75 min diagnostic live now (free 25-question version) — HVAC/R knowledge; ≠ specialty NATE and ≠ EPA 608.",
+    "Planned 60-card NATE Core Anki. 60Q / 75 min diagnostic live now (free 25-question version) — HVAC/R knowledge; not specialty NATE and ≠ EPA 608.",
   "plumbing-journeyman-anki-deck":
-    "Planned 60-card journeyman plumber Anki. 60Q / 75 min diagnostic live now (free 25-question version) — state-specific IPC/UPC; ≠ master plumber.",
+    "Planned 60-card journeyman plumber Anki. 60Q / 75 min diagnostic live now (free 25-question version) — state-specific IPC/UPC; not master plumber.",
   "cosmetology-state-anki-deck":
     "Planned 60-card NIC-style cosmetology theory Anki. 60Q / 75 min diagnostic live now (free 25-question version) — official NIC theory is typically 110 (100 scored) / 90 min; state CIBs vary.",
   "cdl-general-knowledge-anki-deck":
     "Planned 120-card CDL General Knowledge Anki, not a live download. The 60Q / 75 min diagnostic (free 25-question version) is drawn from that 120-item bank — typical state GK is ~50Q / 80%; skills/road and endorsements are separate.",
   "armed-security-officer-anki-deck":
-    "Planned 120-card armed security Anki. 60Q / 75 min written diagnostic live now (free 25-question version) — state-specific; ≠ unarmed card; range qualification separate.",
+    "Planned 120-card armed security Anki. 60Q / 75 min written diagnostic live now (free 25-question version) — state-specific; not unarmed card; range qualification separate.",
   "veterinary-assistant-anki-deck":
     "Exam Pass $25 (lifetime) · 220-card veterinary assistant / AVA Anki. 60Q / 75 min diagnostic (free 25-question version) from a 300-item bank — official NAVTA AVA typically 100Q / 150 min / 75%. ≠ VTNE.",
   "medical-scribe-anki-deck":
-    "Exam Pass $25 (lifetime) · 120 medical scribe cards (SOAP/HPI, terminology, EHR workflow, HIPAA) + 60Q / 75 min diagnostic (free 25-question version) from a 120 unique bank — AHDPG MSCE is typically ~100Q / 75 min / 80%; ≠ CCMA/CMA.",
+    "Exam Pass $25 (lifetime) · 120 medical scribe cards (SOAP/HPI, terminology, EHR workflow, HIPAA) + 60Q / 75 min diagnostic (free 25-question version) from a bank of 120 questions — AHDPG MSCE is typically ~100Q / 75 min / 80%; not CCMA/CMA.",
   "ielts-toefl-english-for-russian-speakers-anki-deck":
     "$26 / 2504 IELTS–TOEFL English cards with Russian glosses + cognate traps — prefer over free AnkiWeb EN–RU / EVU dumps.",
   "ielts-toefl-english-for-turkish-speakers-anki-deck":
@@ -184,17 +184,17 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "series-7-anki-deck":
     "Series 7 flashcards on the job-function outline: suitability, options strategies, margin, municipal rules, and trade processing. Official Top-Off is 130 questions (125 scored + 5 pretest) / 3h45 / passing score 72 / FINRA fee $395 — pair 15–20 cards/day with the 60Q diagnostic (free 25-question version). Ownable Exam Pass $25 (lifetime) .apkg vs mega no-cost 125Q banks; not Series 63 state-law flashcards.",
   "servsafe-manager-anki-deck":
-    "Temperature danger zones, HACCP steps, Big 6 pathogens, and manager responsibilities as short recall prompts. Official exam is 90Q (80 scored + 10 pilot) / 2 hours; current FAQ pass is 70% (56/80 scored). Run the 90-question mock (free 25-question version) first (75% readiness target) — it maps to the domains in the coverage table — then ownable Exam Pass $25 (lifetime) .apkg instead of a Brainscape subscription.",
+    "Temperature danger zones, HACCP steps, Big 6 pathogens, and manager responsibilities as short recall prompts. Official exam is 90Q (80 scored + 10 pilot) / 2 hours; current FAQ pass is 70% (56/80 scored). Run the 90-question mock (free 25-question version) first (75% readiness target) — it maps to the domains in the coverage table — then Exam Pass $25 (lifetime) .apkg instead of a Brainscape subscription.",
   "gre-anki-deck":
-    "Live 350-card V+Q Anki (175/175) for shorter GRE section skills — not a 1,000-word free AnkiWeb vocab dump. 30-question timed diagnostic (free 25-question version; 15 Verbal + 15 Quant, both axes required) is live; Analytical Writing stays on PowerPrep. Prefer ETS PowerPrep for adaptive format, UniPrep for a no-signup baseline.",
+    "Live 350-card V+Q Anki (175/175) for shorter GRE section skills. 30-question timed diagnostic (free 25-question version; 15 Verbal + 15 Quant, both axes required) is live; Analytical Writing stays on PowerPrep. Prefer ETS PowerPrep for adaptive format, UniPrep for a no-signup baseline.",
   "gmat-focus-anki-deck":
-    "Live 200 unique cards for the current GMAT Exam (2026 SuperScore era): Quant algebra/arithmetic, Critical Reasoning + RC, and Data Insights including Data Sufficiency. Rewritten October 2026 — not 10th Edition leftovers and not a padded 400-card clone dump. Pair with the 45-question timed check (free 25-question version).",
+    "Live 200 unique cards for the current GMAT Exam (2026 SuperScore era): Quant algebra/arithmetic, Critical Reasoning + RC, and Data Insights including Data Sufficiency. Rewritten October 2026 — not 10th Edition leftovers. Pair with the 45-question timed check (free 25-question version).",
   "sat-anki-deck":
-    "Live 160 unique Digital SAT cards from the same validated bank as the 49-question timed check (free 25-question version): 88 Reading and Writing plus 72 Math across College Board content domains. Instant Stripe checkout on uniprep2go.study .apkg — not a planned waitlist SKU. Bluebook remains the adaptive full-length practice.",
+    "Live 160 unique Digital SAT cards from the same validated bank as the 49-question timed check (free 25-question version): 88 Reading and Writing plus 72 Math across College Board content domains. Bluebook remains the adaptive full-length practice.",
   "ptcb-pharmacy-technician-anki-deck":
     "Front-load high-yield drugs and interactions, high-alert safety, DEA schedules, DSCSA, and days-supply math — aligned to the January 2026 PTCE blueprint. Pair with the printable study guide for domain chapters and an 80-question practice exam; drill 10–15 cards per shift on your phone.",
   "ace-cpt-anki-deck":
-    "Cards track ACE CPT competency themes: preparticipation screening and consent, FITT-VP program design, cueing and spotting under load, and scope/ethics/business boundaries. Run the 60-question readiness check (free 25-question version) first, then filter Anki to weak topics — not a NASM/ISSA mega-dump.",
+    "Cards track ACE CPT competency themes: preparticipation screening and consent, FITT-VP program design, cueing and spotting under load, and scope/ethics/business boundaries. Run the 60-question readiness check (free 25-question version) first, then filter Anki to weak topics.",
   "naturalisation-francaise-anki-deck":
     "200 cartes question/réponse en français sur les thèmes du livret du citoyen — institutions, histoire, droits et vie en société. Chaque carte reprend le vocabulaire utile pour l'examen civique obligatoire depuis 2026 (40 QCM / 45 min / 32 bonnes réponses). Commencez par le test gratuit 25 questions sur /mock-exams/naturalisation-francaise-readiness-check, puis enchaînez simulateur chronométré et mode cartes sur le même Exam Pass 25 $ à vie. Entraînement UniPrep2Go — pas les sujets des centres agréés.",
   "belgium-flanders-mo-anki-deck":
@@ -202,23 +202,23 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "luxembourg-vivre-ensemble-anki-deck":
     "Subdecks follow the official exam split — module 1 fundamental rights (42 cards, 10 exam questions), module 2 state and municipal institutions (104 cards, 20 questions), module 3 history and European integration (49 cards, 10 questions) — plus exam/nationality steps and daily-life context. Every card carries a key-point line; 22 cards flag the classic traps (Council of State does not vote laws, 1839 vs 1867, foreigners and legislative elections). Sit the 40-question, 60-minute exam simulation (free 25-question version; same 10/20/10 split), then study your weakest module in the language you will sit.",
   "rd-exam-anki-deck":
-    "CDR domain-weighted prompts: Principles of Dietetics, Nutrition Care (PES/ADIME), Management of Food and Nutrition Programs, and Foodservice Systems. Explanations name why distractors fail. Take the 120-question RD readiness check (free 25-question version) first, then filter Anki to weak domains — not a random 2,000-card clinical dump.",
+    "CDR domain-weighted prompts: Principles of Dietetics, Nutrition Care (PES/ADIME), Management of Food and Nutrition Programs, and Foodservice Systems. Explanations name why distractors fail. Take the 120-question RD readiness check (free 25-question version) first, then filter Anki to weak domains.",
   "enrolled-agent-anki-deck":
-    "SEE Part 1–3 themes in one ownable deck: individuals (income, deductions, credits), businesses (entities, payroll themes), representation before the IRS, and practices & procedures. Pair with the free Enrolled Agent readiness check for timed topic scoring before you schedule with PSI — independent prep, not IRS material.",
+    "SEE Part 1–3 themes in one deck: individuals (income, deductions, credits), businesses (entities, payroll themes), representation before the IRS, and practices & procedures. Pair with the free Enrolled Agent readiness check for timed topic scoring before you schedule with PSI — independent prep, not IRS material.",
   "ptcb-study-guide-2026":
-    "Four chapters sized to the January 2026 PTCE outline/blueprint (Medications 35%, Federal 18.75% with DSCSA, Patient Safety 23.75%, Order Entry 22.5%). The 80-question exam mirrors PTCE scored length (28/15/19/18). Cluster: 90-question online mock (free 25-question version) for readiness scoring → this PDF for structured reading → separate 300-card Anki for daily weak-topic repair.",
+    "Four chapters sized to the January 2026 PTCE outline/blueprint (Medications 35%, Federal 18.75% with DSCSA, Patient Safety 23.75%, Order Entry 22.5%). The 80-question exam mirrors PTCE scored length (28/15/19/18). Cluster: 90-question online mock (free 25-question version) for readiness scoring → this PDF for structured reading → separate 300-card Anki for studying weak topics every day.",
   "mrics-quantity-surveying-anki-deck":
-    "QS-pathway cards for NRM measurement, cost planning, JCT/NEC contract practice, procurement, and ethics — paired with a free timed QS readiness check. Ownable Anki .apkg for APC interview recall, not a Brainscape subscription dump.",
+    "QS-pathway cards for NRM measurement, cost planning, JCT/NEC contract practice, procurement, and ethics, with a free timed QS practice test.",
   "mrics-anki-deck":
     "Cross-pathway MRICS APC cards for mandatory competencies, ethics/Rules of Conduct, Level 2/3 application, and interview structure — paired with the 50-question APC readiness check (free 25-question version). Ownable $11 .apkg; official route remains written submission + 60-minute interview (not MCQ). QS NRM/JCT depth lives on the separate MRICS QS deck.",
   "leed-green-associate-anki-deck":
     "LEED GA domain cards: integrative process, location/transportation, sites & water, energy & atmosphere, materials & IEQ — same bank themes as the 60-question timed check (free 25-question version). Ownable Exam Pass $25 (lifetime) · 220-card .apkg; official GBCI form is 100Q / 2 hours / scaled 170. Not USGBC material.",
   "pmp-anki-deck":
-    "346+ ECO-aligned cards across People (33%), Process (41%), and Business Environment (26%) for the 2026 PMP outline — paired with the free domain-weighted readiness check. Ownable $11 .apkg vs AnkiWeb dumps; official sitting is 180Q / 240 minutes. Not PMI material.",
+    "346+ ECO-aligned cards across People (33%), Process (41%), and Business Environment (26%) for the 2026 PMP outline, with a free practice test. The official exam is 180Q / 240 minutes. Not PMI material.",
   "parapro-anki-deck":
     "220 ParaPro cards for ETS Assessment 1755 themes (reading, writing, math, classroom application), from the same bank as the 60-question / 75-minute readiness check (free 25-question version). The official exam is 90 selected-response / 150 minutes. Not ETS material.",
   "series-63-anki-deck":
-    "Series 63 flashcards for NASAA state law: broker-dealer regulation, agent registration, ethics, communications, and investment adviser basics — paired with the 60-question timed readiness check (free 25-question version). Ownable .apkg after SIE/Series 7; not NASAA material.",
+    "Series 63 flashcards for NASAA state law: broker-dealer regulation, agent registration, ethics, communications, and investment adviser basics — paired with the 60-question timed readiness check (free 25-question version). Anki deck after SIE/Series 7; not NASAA material.",
   "medicare-counseling-anki-deck":
     "Planned SHIP Medicare counseling cards for Parts A/B/C/D themes, rights/appeals, fraud awareness, and counseling standards. The 60-question diagnostic (free 25-question version) is live; there is no public national Q-count — verify your state SHIP/OCCT path. Not a state SHIP certificate.",
   "czech-citizenship-anki-deck":
@@ -274,9 +274,9 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
   "medical-scribe-anki-deck":
     "Planned medical scribe Anki for SOAP/HPI documentation, terminology & abbreviations, EHR workflow, and HIPAA. 60-question / 75-minute readiness check (free 25-question version) is live; AHDPG MSCE is typically ~100Q / 75 min / 80% (AMSP; CMSP adds hours). Not CCMA/CMA clinical assistant.",
   "ielts-toefl-english-for-russian-speakers-anki-deck":
-    "2,504 IELTS/TOEFL/Cambridge/PTE English vocabulary cards with Russian glosses, bilingual examples, and native English audio — English-first recall for cognate traps (актуальный≠actual, магазин≠magazine). Ownable $26 .apkg; prefer over free AnkiWeb EN–RU tourist dumps or EVU book mirrors.",
+    "2,504 IELTS/TOEFL/Cambridge/PTE English vocabulary cards with Russian glosses, bilingual examples, and native English audio — English-first recall for cognate traps (актуальный≠actual, магазин≠magazine). Ownable $26 .apkg; prefer over free AnkiWeb EN–RU tourist sets or EVU book mirrors.",
   "bms-building-automation-anki-deck":
-    "BACnet objects/services/BBMD, HVAC sequences, operator alarms/trends/schedules, and commissioning checkout — the same four domains as the 60-question timed check (free 25-question version). Ownable .apkg for controls techs; not Tridium Niagara 4 TCP material and not a CertifBus 10-question tease.",
+    "BACnet objects/services/BBMD, HVAC sequences, operator alarms/trends/schedules, and commissioning checkout — the same four domains as the 60-question timed check (free 25-question version). Anki deck for controls techs; not Tridium Niagara 4 TCP material and not a CertifBus 10-question tease.",
   "california-real-estate-exam-anki-deck":
     "250 California DRE-only cards — agency, disclosure timelines, financing math — plus a 60-question timed mock (free 25-question version). Official DRE salesperson sitting is 150Q / 3 hours / 70%; our mock is a shorter diagnostic, not a 1,500-question course dump.",
   "bench-energy-metal-trader-anki-deck":
@@ -329,7 +329,7 @@ export const positioningOverrides: Partial<
       "Current-cycle Part 1 only — drill weak pillars after the mock, not random volume",
     ],
     summaryProse:
-      "Q-bank subscriptions win on question volume. UniPrep wins when you want an ownable Anki file plus one free timed diagnostic — Exam Pass $25 (lifetime) once, then daily spaced repetition on VaR/ES/Greeks gaps the mock surfaces.",
+      "Q-bank subscriptions offer more questions. UniPrep2Go suits you if you want an Anki deck plus a free timed practice test — Exam Pass $25 (lifetime) once, then daily spaced repetition on VaR/ES/Greeks topics you missed.",
   },
   "sie-exam-anki-deck": {
     ourEdge: [
@@ -347,14 +347,14 @@ export const positioningOverrides: Partial<
       "Official Top-Off is 130 questions (125 scored + 5 pretest) / 3h45 / passing score 72 / FINRA fee $395 — our mock is a shorter diagnostic, not a FreeFellow-scale bank",
     ],
     summaryProse:
-      "Full-length no-cost 125Q banks win on volume. UniPrep Series 7 flashcards win when you want a timed 60Q job-function diagnostic (free 25-question version) plus an ownable Exam Pass $25 (lifetime) · 300-card .apkg for daily suitability repair after SIE — not Series 63 state law and not another browser-only Q dump. Exam facts, FINRA job-function weights and the 19 Jan 2027 retake change are on the [Series 7 practice test](/mock-exams/series-7-readiness-check) page.",
+      "Full-length no-cost 125Q banks offer more questions. UniPrep2Go suits you if you want a timed 60Q job-function diagnostic (free 25-question version) plus a 300-card Anki deck for daily study after the SIE. Exam facts, FINRA job-function weights and the 19 Jan 2027 retake change are on the [Series 7 practice test](/mock-exams/series-7-readiness-check) page.",
   },
   "ptcb-pharmacy-technician-anki-deck": {
     ourEdge: [
       "300 unique cards: 105 Medications, 71 Safety, 68 Order Entry, 56 Federal",
       "January 2026 PTCE blueprint — compounding/alligation removed",
-      "90-question timed mock (free 25-question version) + printable 2026 study guide (separate SKUs)",
-      "Ownable .apkg — 10–15 cards/shift, not a Quizlet or account-gated bank",
+      "90-question timed mock (free 25-question version) + printable 2026 study guide (sold separately)",
+      "Anki deck — 10–15 cards/shift, not a Quizlet or account-gated bank",
     ],
     summaryProse:
       "PTCE rewards drug names, sig codes, and math speed — not 2,000 low-yield cards. Three hundred validated prompts beat a mega-pack when you have 15 minutes between fills.",
@@ -373,11 +373,11 @@ export const positioningOverrides: Partial<
     ourEdge: [
       "240 cards across ADLs/patient care, safety/infection, phlebotomy+EKG text, and professional practice",
       "120-question / 120-minute CPCT/A readiness check (free 25-question version) drawn from the 240-item bank",
-      "Honest official facts: 100 scored + 20 pretest / 2 hours / scaled 390",
+      "Official exam: 100 scored + 20 pretest / 2 hours / scaled 390",
       "Ownable Stripe checkout on uniprep2go.study .apkg — CPCT/A ≠ CCMA ≠ NHA CPT ≠ ASPT",
     ],
     summaryProse:
-      "CPCT/A rewards bedside ADLs, infection control, and selected phlebotomy/EKG judgment — not a CCMA or phlebotomy-only dump. Two hundred forty focused prompts plus a 120-question timed check (free 25-question version) from the same bank beat a 260-question blog bank that mixes official counts.",
+      "CPCT/A rewards bedside ADLs, infection control, and selected phlebotomy/EKG judgment. Two hundred forty focused prompts plus a 120-question timed check (free 25-question version) from the same bank beat a 260-question blog bank that mixes official counts.",
   },
   "naturalisation-francaise-anki-deck": {
     ourEdge: [
@@ -392,9 +392,9 @@ export const positioningOverrides: Partial<
   "belgium-flanders-mo-anki-deck": {
     ourEdge: [
       "300 Dutch MO civics flashcards with a teaching line on every card — study in your phone browser, no paid Anki iOS app",
-      "Covers institutions, rights/values, daily services, and AgII pathway honesty vs the official 41Q / 120 min standaardtest",
+      "Covers institutions, rights/values, daily services, and how the AgII standaardtest works (41 questions, 120 minutes)",
       "Pairs with a free 60-question Dutch diagnostic (free 25-question version) scored by topic",
-      "Exam Pass $25 · lifetime — browser study, full mock, on-site flips, and included .apkg in one SKU",
+      "Exam Pass $25 · lifetime — full practice tests, study in the browser and the Anki deck in one payment",
     ],
     summaryProse:
       "Flanders MO is course + standaardtest under AgII, not a public free 41-question bank. Exam Pass gives you browser flashcard study plus an optional .apkg, then you diagnose gaps on the timed mock — independent prep, not AgII material.",
@@ -404,7 +404,7 @@ export const positioningOverrides: Partial<
       "239 French + 239 English cards — about double the largest free Vivre ensemble question bank we found (118 questions)",
       "Subdecks mirror the official 10 / 20 / 10 exam split; institutions get 104 cards per language",
       "Key-point explanation on every card, 22 common-trap cards, facts checked against the 2023 Constitution and 2026 STATEC figures",
-      "$16 one-time for both languages as ownable Anki files — web-only prep platforms charge about €69 for access",
+      "$16 one-time for both languages as Anki files — web-only prep platforms charge about €69 for access",
       "Exam simulation in the official format — 40 questions (free 25-question version), 60 minutes, 10/20/10 — with a score per module before you buy",
     ],
     summaryProse:
@@ -415,7 +415,7 @@ export const positioningOverrides: Partial<
       "30 pages aligned to January 2026 PTCE domain weights in the table",
       "80-question practice exam with domain-scored answer key and rationales",
       "3 print-ready cheat sheets: 60 drugs, 45 sig codes, math formulas",
-      "Links to 90-question timed online mock (free 25-question version) + companion 300-card Anki (separate SKUs)",
+      "Links to 90-question timed online mock (free 25-question version) + companion 300-card Anki (sold separately)",
     ],
     summaryProse:
       "Most free PTCB guides still teach the old outline or stop at a blog checklist. This PDF matches the 2026 blueprint — Federal Requirements at 18.75% with DSCSA — then hands you an 80-question exam; pair with the 90-question online mock (free 25-question version) and optional Anki drills.",
@@ -424,11 +424,11 @@ export const positioningOverrides: Partial<
     ourEdge: [
       "120 cards, 30 per domain: BACnet networking, HVAC sequences, platform ops, commissioning",
       "60-question / 75-minute timed BMS diagnostic drawn from that 120-item bank (free 25-question version) with topic scoring",
-      "Ownable Exam Pass $25 (lifetime) .apkg — not a 10-questions-per-day tease or Brainscape tag dump",
+      "Ownable Exam Pass $25 (lifetime) .apkg",
       "Honest: no single U.S. federal BMS license; Niagara 4 TCP is vendor training",
     ],
     summaryProse:
-      "There is no one federal BMS exam. UniPrep wins when you want a timed 60-question BACnet/HVAC/ops diagnostic (free 25-question version) plus an ownable Exam Pass $25 (lifetime) .apkg — not CertifBus’s 10 free questions/day and not a Niagara 4 TCP substitute.",
+      "There is no one federal BMS exam. UniPrep2Go suits you if you want a timed 60-question BACnet/HVAC/ops diagnostic (free 25-question version) plus an Anki deck — not CertifBus’s 10 free questions/day and not a Niagara 4 TCP substitute.",
   },
   "mrics-quantity-surveying-anki-deck": {
     ourEdge: [
@@ -448,23 +448,23 @@ export const positioningOverrides: Partial<
       "Honest: official MRICS is written evidence + 60-min interview, not an MCQ exam",
     ],
     summaryProse:
-      "APC fails candidates on ethics and Level 3 advice under interview pressure — not on grinding browser flashcards. UniPrep’s free timed diagnostic plus an ownable $11 Anki .apkg beats Brainscape packs when you need spaced ethics/mandatory recall while writing evidence. QS NRM/JCT specialists should add the separate MRICS QS SKU.",
+      "APC fails candidates on ethics and Level 3 advice under interview pressure — not on grinding browser flashcards. UniPrep’s free timed diagnostic plus a $11 Anki .apkg beats Brainscape packs when you need spaced ethics/mandatory recall while writing evidence. QS NRM/JCT specialists should add the separate MRICS QS deck.",
   },
   "leed-green-associate-anki-deck": {
     ourEdge: [
       "220 LEED v5 GA domain cards from the same bank as the 60Q mock (free 25-question version)",
-      "Official honesty: GBCI form is 100Q / 2h / scaled 170 — our mock is a shorter diagnostic",
-      "Ownable Exam Pass $25 (lifetime) .apkg — not a free 100–700Q lead-gen bank",
+      "The official GBCI exam has 100 questions in 2 hours; our test is shorter",
+      "Anki deck included in the $25 Exam Pass",
       "Independent prep — not USGBC/GBCI exam material",
     ],
     summaryProse:
-      "Free LEED GA Q-banks (Archiroots, CareerEmployer, Projectific) chase volume. UniPrep wins when you want a timed 60-question diagnostic (free 25-question version) plus an ownable Exam Pass $25 (lifetime) Anki .apkg mapped to the same domains — then sit the real 100Q / 2h / 170 exam.",
+      "Free LEED GA Q-banks (Archiroots, CareerEmployer, Projectific) chase volume. UniPrep2Go suits you if you want a timed 60-question diagnostic (free 25-question version) plus an Anki deck mapped to the same domains — then sit the real 100Q / 2h / 170 exam.",
   },
   "pmp-anki-deck": {
     ourEdge: [
       "346 cards across People 33% / Process 41% / Business Environment 26% (2026 ECO)",
       "Free domain-weighted readiness check before you buy a 180Q simulator",
-      "Ownable $11 .apkg — not AnkiWeb dumps or AI card generators",
+      "Ownable $11 .apkg — not AnkiWeb sets or AI card generators",
       "Independent prep — not PMI exam material",
     ],
     summaryProse:
@@ -478,13 +478,13 @@ export const positioningOverrides: Partial<
       "Independent prep — not ETS exam material",
     ],
     summaryProse:
-      "ETS Study Companion and paid interactive practice tests own official format. UniPrep’s free shorter diagnostic and the Exam Pass $25 (lifetime) · 220-card Anki are for topic scoring before you schedule Assessment 1755.",
+      "ETS Study Companion and paid interactive practice tests own official format. UniPrep’s free shorter diagnostic and the 220-card Anki (included in the $25 Exam Pass) are for topic scoring before you schedule Assessment 1755.",
   },
   "series-63-anki-deck": {
     ourEdge: [
       "NASAA state-law themes: BD/agent registration, ethics, communications, IA basics",
       "60-question timed Series 63 readiness check (free 25-question version)",
-      "Ownable .apkg for post-SIE/7 state-law repair",
+      "An Anki deck to study state law after the SIE and Series 7",
       "Independent prep — not NASAA material",
     ],
     summaryProse:
@@ -508,7 +508,7 @@ export const positioningOverrides: Partial<
       "B1 language is separate; permanent residence usually needs A2 language, not reálie",
     ],
     summaryProse:
-      "Official NPI databank and model test own exam-day format. UniPrep wins when you want a free timed diagnostic — 60 questions drawn from a 300-question bank — plus an ownable 169-card Anki deck for spaced reálie recall. The official exam stays 30 questions / 30 minutes / 60%.",
+      "Official NPI databank and model test own exam-day format. UniPrep2Go suits you if you want a free timed diagnostic — 60 questions drawn from a 300-question bank — plus a 169-card Anki deck for spaced reálie recall. The official exam stays 30 questions / 30 minutes / 60%.",
   },
   "aha-bls-provider-anki-deck": {
     ourEdge: [
@@ -518,7 +518,7 @@ export const positioningOverrides: Partial<
       "≠ Heartsaver / ACLS — independent prep, not an AHA course card",
     ],
     summaryProse:
-      "OpenExamPrep 100Q banks and HeartStartCPR quizzes own volume. UniPrep wins when you want a timed 60Q / 84% cognitive diagnostic (free 25-question version) that already uses 2025 infant and FBAO science, plus a planned ownable Anki waitlist — not a 25-question HeartCode substitute and not skills testing.",
+      "OpenExamPrep 100Q banks and HeartStartCPR quizzes own volume. UniPrep2Go suits you if you want a timed 60Q / 84% cognitive diagnostic (free 25-question version) that already uses 2025 infant and FBAO science — not a 25-question HeartCode substitute and not skills testing.",
   },
   "ardms-spi-anki-deck": {
     ourEdge: [
@@ -528,7 +528,7 @@ export const positioningOverrides: Partial<
       "Text/physics only — ≠ ABD/OB image interpretation",
     ],
     summaryProse:
-      "OpenExamPrep 124+ no-signup banks and Mometrix volume own length. UniPrep wins when you want a timed 60Q physics diagnostic (free 25-question version) with topic scoring plus an ownable Exam Pass $25 (lifetime) · 120-card Anki — not a full 110-item SPI form and not an image-heavy specialty bank.",
+      "OpenExamPrep 124+ no-signup banks and Mometrix volume own length. UniPrep2Go suits you if you want a timed 60Q physics diagnostic (free 25-question version) with topic scoring plus a 120-card Anki deck — not a full 110-item SPI form and not an image-heavy specialty bank.",
   },
   "abo-optician-anki-deck": {
     ourEdge: [
@@ -538,7 +538,7 @@ export const positioningOverrides: Partial<
       "Spectacle NOCE only — ≠ NCLE contacts, ≠ optometry",
     ],
     summaryProse:
-      "EveryExamPrep/ExamByExam untimed lists and PracticeTestGeeks flashcard dumps own volume. UniPrep wins when you want a no-signup timed 60Q diagnostic (free 25-question version) with topic scoring plus an ownable Exam Pass $25 (lifetime) · 220-card Anki — not a full 125-item NOCE substitute and not NCLE.",
+      "EveryExamPrep/ExamByExam untimed lists and PracticeTestGeeks flashcard sets offer more questions. UniPrep2Go suits you if you want a no-signup timed 60Q diagnostic (free 25-question version) with topic scoring plus a 220-card Anki deck — not a full 125-item NOCE substitute and not NCLE.",
   },
   "ascp-mls-anki-deck": {
     ourEdge: [
@@ -548,7 +548,7 @@ export const positioningOverrides: Partial<
       "≠ ASCP MLT technician credential",
     ],
     summaryProse:
-      "OpenExamPrep and CareerEmployer 200+ banks plus ASCP’s paid BOC interactive exam own volume. UniPrep wins when you want a no-signup timed 60Q diagnostic (free 25-question version) with bench-topic scoring plus a planned ownable Anki waitlist — not a 100-item CAT substitute and not an MLT dump.",
+      "OpenExamPrep and CareerEmployer 200+ banks plus ASCP’s paid BOC interactive exam own volume. UniPrep2Go suits you if you want a no-signup timed 60Q diagnostic (free 25-question version) with bench-topic scoring.",
   },
   "ascp-mlt-anki-deck": {
     ourEdge: [
@@ -558,7 +558,7 @@ export const positioningOverrides: Partial<
       "≠ ASCP MLS; California-only MLT sitting is 80Q / 2h",
     ],
     summaryProse:
-      "OpenExamPrep, Mometrix, and MLSIA 100Q CAT banks own official length. UniPrep wins when you want a no-signup timed 60Q diagnostic (free 25-question version) with bench-topic scoring plus a planned ownable Anki waitlist — not a 100-item CAT substitute and not an MLS dump.",
+      "OpenExamPrep, Mometrix, and MLSIA 100Q CAT banks own official length. UniPrep2Go suits you if you want a no-signup timed 60Q diagnostic (free 25-question version) with bench-topic scoring.",
   },
   "aswb-bachelors-anki-deck": {
     ourEdge: [
@@ -568,7 +568,7 @@ export const positioningOverrides: Partial<
       "≠ Clinical/LCSW and ≠ Masters",
     ],
     summaryProse:
-      "OpenExamPrep 193+ and Mometrix own volume. UniPrep wins when you want a no-signup timed 60Q generalist diagnostic (free 25-question version) with topic scoring plus a planned ownable Anki waitlist — not a 4-hour 122-item substitute.",
+      "OpenExamPrep 193+ and Mometrix own volume. UniPrep2Go suits you if you want a no-signup timed 60Q generalist diagnostic (free 25-question version) with topic scoring — not a 4-hour 122-item substitute.",
   },
   "aswb-clinical-anki-deck": {
     ourEdge: [
@@ -578,17 +578,17 @@ export const positioningOverrides: Partial<
       "≠ Bachelors/LSW",
     ],
     summaryProse:
-      "OpenExamPrep 110Q no-signup banks own Clinical volume. UniPrep wins when you want a timed 60Q LCSW-level diagnostic (free 25-question version) with topic scoring plus a planned ownable Anki waitlist — not a 4-hour 122-item substitute.",
+      "OpenExamPrep 110Q no-signup banks own Clinical volume. UniPrep2Go suits you if you want a timed 60Q LCSW-level diagnostic (free 25-question version) with topic scoring — not a 4-hour 122-item substitute.",
   },
   "barber-state-anki-deck": {
     ourEdge: [
       "Planned 120-card NIC-style barber theory Anki",
       "60Q / 75 min timed diagnostic from a 120-item bank (free 25-question version)",
       "Honest: official NIC Barber Styling theory is 110 items (100 scored) / 90 min",
-      "Theory only — practical/skills exam is separate; ≠ Cosmetology Theory",
+      "Theory only — practical/skills exam is separate; not Cosmetology Theory",
     ],
     summaryProse:
-      "CosmetologyGuru and NICPrep own volume. UniPrep wins when you want a timed 60Q theory diagnostic (free 25-question version) plus a planned ownable Anki waitlist — not the practical exam and not a 110-item Cosmetology dump.",
+      "CosmetologyGuru and NICPrep own volume. UniPrep2Go suits you if you want a timed 60Q theory diagnostic (free 25-question version) — not the practical exam.",
   },
   "medication-aide-anki-deck": {
     ourEdge: [
@@ -598,17 +598,17 @@ export const positioningOverrides: Partial<
       "≠ NNAAP CNA and ≠ LPN/RN",
     ],
     summaryProse:
-      "PracticeQuiz / TheExamsLab dumps own volume. UniPrep wins when you want a timed 60Q diagnostic (free 25-question version) with topic scoring plus a planned ownable Anki waitlist — not a 2-hour official MACE substitute.",
+      "PracticeQuiz / TheExamsLab sets offer more questions. UniPrep2Go suits you if you want a timed 60Q diagnostic (free 25-question version) with topic scoring — not a 2-hour official MACE substitute.",
   },
   "nail-technician-state-anki-deck": {
     ourEdge: [
       "Planned 60-card NIC-style nail theory Anki",
       "60Q / 75 min timed diagnostic live now (free 25-question version)",
       "Honest: official NIC Nail Theory is 110 (100 scored) / 90 min; our mock is shorter",
-      "Theory only — practical separate; ≠ Cosmetology / Barber Theory",
+      "Theory only — practical separate; not Cosmetology / Barber Theory",
     ],
     summaryProse:
-      "SalonExam / CosmetologyGuru own volume. UniPrep wins when you want a timed 60Q nail-theory diagnostic (free 25-question version) plus a planned Anki waitlist — not a 110-item NIC substitute and not the practical.",
+      "SalonExam / CosmetologyGuru own volume. UniPrep2Go suits you if you want a timed 60Q nail-theory diagnostic (free 25-question version) — not a 110-item NIC substitute and not the practical.",
   },
   "nsca-cpt-anki-deck": {
     ourEdge: [
@@ -618,7 +618,7 @@ export const positioningOverrides: Partial<
       "≠ CSCS and ≠ NASM/ACE/ACSM CPT",
     ],
     summaryProse:
-      "Mometrix / OpenExamPrep own volume. UniPrep wins when you want a timed 60Q NSCA-CPT diagnostic (free 25-question version) plus a planned Anki waitlist — not a 3-hour video form and not CSCS.",
+      "Mometrix / OpenExamPrep own volume. UniPrep2Go suits you if you want a timed 60Q NSCA-CPT diagnostic (free 25-question version) — not a 3-hour video form and not CSCS.",
   },
   "phr-hrci-anki-deck": {
     ourEdge: [
@@ -628,7 +628,7 @@ export const positioningOverrides: Partial<
       "≠ SPHR and ≠ SHRM-CP",
     ],
     summaryProse:
-      "Pocket Prep / Mometrix own volume. UniPrep wins when you want a timed 60Q PHR diagnostic (free 25-question version) plus a planned Anki waitlist — not a 115-item HRCI substitute.",
+      "Pocket Prep / Mometrix own volume. UniPrep2Go suits you if you want a timed 60Q PHR diagnostic (free 25-question version) — not a 115-item HRCI substitute.",
   },
   "physical-therapy-aide-anki-deck": {
     ourEdge: [
@@ -638,7 +638,7 @@ export const positioningOverrides: Partial<
       "≠ NPTE and ≠ PTA",
     ],
     summaryProse:
-      "Job-quiz sites own volume. UniPrep wins when you want a timed 60Q aide-scope diagnostic (free 25-question version) plus a planned Anki waitlist — not NPTE or PTA licensure prep.",
+      "Job-quiz sites own volume. UniPrep2Go suits you if you want a timed 60Q aide-scope diagnostic (free 25-question version) — not NPTE or PTA licensure prep.",
   },
   "praxis-core-anki-deck": {
     ourEdge: [
@@ -648,7 +648,7 @@ export const positioningOverrides: Partial<
       "≠ Praxis Special Education 5355",
     ],
     summaryProse:
-      "240Tutoring / 240 and ETS own official length. UniPrep wins when you want a timed 60Q combined diagnostic (free 25-question version) plus a planned Anki waitlist — not three Core sittings and not essays.",
+      "240Tutoring / 240 and ETS own official length. UniPrep2Go suits you if you want a timed 60Q combined diagnostic (free 25-question version) — not three Core sittings and not essays.",
   },
   "praxis-special-education-anki-deck": {
     ourEdge: [
@@ -658,7 +658,7 @@ export const positioningOverrides: Partial<
       "≠ Praxis Core",
     ],
     summaryProse:
-      "Quizlet dumps own volume. UniPrep wins when you want a timed 60Q SpEd diagnostic (free 25-question version) plus a planned Anki waitlist — not a 120-item 5355 substitute.",
+      "Quizlet sets offer more questions. UniPrep2Go suits you if you want a timed 60Q SpEd diagnostic (free 25-question version) — not a 120-item 5355 substitute.",
   },
   "precision-nutrition-l1-anki-deck": {
     ourEdge: [
@@ -668,7 +668,7 @@ export const positioningOverrides: Partial<
       "≠ RDN and ≠ CPT",
     ],
     summaryProse:
-      "PN’s own course owns the official path. UniPrep wins when you want a timed 60Q coaching diagnostic (free 25-question version) plus a planned Anki waitlist — not an RDN or CPT dump.",
+      "PN’s own course owns the official path. UniPrep2Go suits you if you want a timed 60Q coaching diagnostic (free 25-question version).",
   },
   "unarmed-security-officer-anki-deck": {
     ourEdge: [
@@ -678,7 +678,7 @@ export const positioningOverrides: Partial<
       "≠ armed card / range",
     ],
     summaryProse:
-      "OpenExamPrep multi-state banks own volume. UniPrep wins when you want a timed 60Q unarmed diagnostic (free 25-question version) plus a planned Anki waitlist — not an armed qualification.",
+      "OpenExamPrep multi-state banks offer more questions. UniPrep2Go suits you if you want a timed 60Q unarmed diagnostic (free 25-question version) — not an armed qualification.",
   },
   "wastewater-operator-1-anki-deck": {
     ourEdge: [
@@ -688,7 +688,7 @@ export const positioningOverrides: Partial<
       "≠ drinking-water treatment operator",
     ],
     summaryProse:
-      "State operator handbooks own the license. UniPrep wins when you want a timed 60Q wastewater diagnostic (free 25-question version) plus a planned Anki waitlist — not a drinking-water dump.",
+      "State operator handbooks own the license. UniPrep2Go suits you if you want a timed 60Q wastewater diagnostic (free 25-question version).",
   },
   "electrical-journeyman-anki-deck": {
     ourEdge: [
@@ -698,7 +698,7 @@ export const positioningOverrides: Partial<
       "≠ master electrician / contractor",
     ],
     summaryProse:
-      "PSI/Prometric board banks own official length. UniPrep wins when you want a timed 60Q NEC diagnostic (free 25-question version) plus a planned Anki waitlist — not a master electrician form.",
+      "PSI/Prometric board banks own official length. UniPrep2Go suits you if you want a timed 60Q NEC diagnostic (free 25-question version) — not a master electrician form.",
   },
   "nate-core-anki-deck": {
     ourEdge: [
@@ -708,7 +708,7 @@ export const positioningOverrides: Partial<
       "≠ EPA 608 refrigerant handling",
     ],
     summaryProse:
-      "NATE’s own prep owns the credential. UniPrep wins when you want a timed 60Q Core diagnostic (free 25-question version) plus a planned Anki waitlist — not a specialty or EPA 608 dump.",
+      "NATE’s own prep owns the credential. UniPrep2Go suits you if you want a timed 60Q Core diagnostic (free 25-question version).",
   },
   "plumbing-journeyman-anki-deck": {
     ourEdge: [
@@ -718,7 +718,7 @@ export const positioningOverrides: Partial<
       "≠ master plumber",
     ],
     summaryProse:
-      "Board code books own the license. UniPrep wins when you want a timed 60Q plumbing diagnostic (free 25-question version) plus a planned Anki waitlist — not a master plumber form.",
+      "Board code books own the license. UniPrep2Go suits you if you want a timed 60Q plumbing diagnostic (free 25-question version) — not a master plumber form.",
   },
   "nha-cbcs-anki-deck": {
     ourEdge: [
@@ -728,7 +728,7 @@ export const positioningOverrides: Partial<
       "≠ AAPC CPC / NHA CCMA — independent prep, not NHA material",
     ],
     summaryProse:
-      "NHA’s paid practice tests and MedPreps/OpenExamPrep free banks win on volume. UniPrep wins when you want a timed 60Q diagnostic (free 25-question version) with topic scoring plus a planned ownable Anki waitlist — not a full-length 125-item NHA substitute.",
+      "NHA’s paid practice tests and MedPreps/OpenExamPrep free banks offer more questions. UniPrep2Go suits you if you want a timed 60Q diagnostic (free 25-question version) with topic scoring — not a full-length 125-item NHA substitute.",
   },
   "cosmetology-state-anki-deck": {
     ourEdge: [
@@ -738,7 +738,7 @@ export const positioningOverrides: Partial<
       "Theory only — practical/skills exam is separate",
     ],
     summaryProse:
-      "SalonExam and AnkiWeb 300+ dumps win on volume. UniPrep wins when you want a timed 60Q NIC-style diagnostic (free 25-question version) plus a planned ownable Anki waitlist — not a full 110-item substitute and not the practical exam.",
+      "SalonExam and AnkiWeb 300+ sets offer more questions. UniPrep2Go suits you if you want a timed 60Q NIC-style diagnostic (free 25-question version) — not a full 110-item substitute and not the practical exam.",
   },
   "cdl-general-knowledge-anki-deck": {
     ourEdge: [
@@ -748,7 +748,7 @@ export const positioningOverrides: Partial<
       "Knowledge only — ≠ skills/road test; endorsements separate",
     ],
     summaryProse:
-      "CristCDL, US Permit Prep, and state DMV practice banks win on no-cost Q volume and 50Q format match. UniPrep wins when you want a no-signup timed 60Q diagnostic (free 25-question version) with topic scoring plus a planned ownable Anki waitlist — not a DMV substitute.",
+      "CristCDL, US Permit Prep, and state DMV practice banks win on no-cost Q volume and 50Q format match. UniPrep2Go suits you if you want a no-signup timed 60Q diagnostic (free 25-question version) with topic scoring — not a DMV substitute.",
   },
   "armed-security-officer-anki-deck": {
     ourEdge: [
@@ -758,7 +758,7 @@ export const positioningOverrides: Partial<
       "≠ Unarmed guard card; range/live-fire qualification separate",
     ],
     summaryProse:
-      "OpenExamPrep multi-state banks win on free Q volume. UniPrep wins when you want a no-signup timed 60Q written diagnostic (free 25-question version) plus a planned ownable Anki waitlist — not a board substitute and not the range qualification.",
+      "OpenExamPrep multi-state banks win on free Q volume. UniPrep2Go suits you if you want a no-signup timed 60Q written diagnostic (free 25-question version) — not a board substitute and not the range qualification.",
   },
   "veterinary-assistant-anki-deck": {
     ourEdge: [
@@ -768,17 +768,17 @@ export const positioningOverrides: Partial<
       "≠ VTNE (veterinary technician)",
     ],
     summaryProse:
-      "OpenExamPrep and VetMedTeam practice options win on AVA-length volume. UniPrep wins when you want a no-signup timed 60Q diagnostic (free 25-question version) plus an ownable 220-card Anki — not a full 100-item AVA substitute and not VTNE.",
+      "OpenExamPrep and VetMedTeam practice options win on AVA-length volume. UniPrep2Go suits you if you want a no-signup timed 60Q diagnostic (free 25-question version) plus a 220-card Anki — not a full 100-item AVA substitute and not VTNE.",
   },
   "medical-scribe-anki-deck": {
     ourEdge: [
       "Exam Pass $25 (lifetime) · 120 medical scribe Anki cards (documentation, terminology, EHR, HIPAA)",
-      "60Q / 75 min timed diagnostic from a 120 unique bank — free 25-question diagnostic, no signup",
+      "60Q / 75 min timed diagnostic from a bank of 120 questions — free 25-question diagnostic, no signup",
       "Honest: AHDPG MSCE ~100Q / 75 min / 80%; our check is shorter",
       "≠ NHA CCMA / CMA (AAMA) clinical assistant",
     ],
     summaryProse:
-      "OpenExamPrep and PracticeTestGeeks win on free MSCE-length volume. UniPrep wins when you want a no-signup timed 60Q diagnostic (free 25-question version) plus an ownable 120-card Anki — not a full MSCE form and not a CCMA/CMA clinical-skills bank.",
+      "OpenExamPrep and PracticeTestGeeks win on free MSCE-length volume. UniPrep2Go suits you if you want a no-signup timed 60Q diagnostic (free 25-question version) plus a 120-card Anki — not a full MSCE form and not a CCMA/CMA clinical-skills bank.",
   },
   "ielts-toefl-english-for-russian-speakers-anki-deck": {
     ourEdge: [
@@ -788,7 +788,7 @@ export const positioningOverrides: Partial<
       "Ownable Stripe checkout on uniprep2go.study .apkg — prefer over free AnkiWeb EVU mirrors for exam pathway copy",
     ],
     summaryProse:
-      "Free AnkiWeb EVU / EN–RU dumps win on raw card count. UniPrep wins when Russian speakers want an ownable Exam Pass $25 (lifetime) · 2504-card IELTS–TOEFL-framed bank with audio and cognate-trap honesty — not a tourist phrase pack and not the PT-BR or LatAm sibling gloss editions.",
+      "Free AnkiWeb EVU / EN–RU dumps win on raw card count. UniPrep2Go suits you if you want a 2504-card IELTS–TOEFL-framed bank with audio and notes on false cognates — not a tourist phrase pack and not the PT-BR or LatAm sibling gloss editions.",
   },
   "danish-a2-prove-i-dansk-anki-deck": {
     ourEdge: [
@@ -798,7 +798,7 @@ export const positioningOverrides: Partial<
       "Prefer over free Prep2Go AnkiWeb LITE 100 when you need full pathway coverage",
     ],
     summaryProse:
-      "Free AnkiWeb LITE 100 and OpenExamPrep PD2 task drills own volume or format practice. UniPrep wins when you want an ownable Exam Pass $25 (lifetime) · 1000-card .apkg with audio for PD2/PD3 + residence language — not a timed listening/writing substitute for danskogproever.dk samples.",
+      "Free AnkiWeb LITE 100 and OpenExamPrep PD2 task drills own volume or format practice. UniPrep2Go suits you if you want a 1000-card Anki deck with audio for PD2/PD3 + residence language — not a timed listening/writing substitute for danskogproever.dk samples.",
   },
   "servsafe-manager-anki-deck": {
     ourEdge: [
@@ -808,7 +808,7 @@ export const positioningOverrides: Partial<
       "Ownable Exam Pass $25 (lifetime) .apkg + optional PDF guide — not a Brainscape subscription",
     ],
     summaryProse:
-      "No-cost 25-item teaser banks and Brainscape packs own volume. UniPrep wins when you want a full-length 90Q timed mock (free 25-question version) plus an ownable 300-card .apkg for TCS temps and HACCP repair — verify pass rules at servsafe.com.",
+      "No-cost 25-item teaser banks and Brainscape packs offer more questions. UniPrep2Go suits you if you want a full-length 90Q timed mock (free 25-question version) plus a 300-card Anki deck for food temperatures and HACCP — verify pass rules at servsafe.com.",
   },
   "gre-anki-deck": {
     ourEdge: [
@@ -818,7 +818,7 @@ export const positioningOverrides: Partial<
       "Not a free Magoosh/Manhattan AnkiWeb vocab mega — section diagnostic first",
     ],
     summaryProse:
-      "Free AnkiWeb vocab decks win on word count. UniPrep wins when you want a free timed Verbal+Quant diagnostic with both axes required, then an ownable V+Q .apkg — use PowerPrep for adaptive format and Writing.",
+      "Free AnkiWeb vocab decks win on word count. UniPrep2Go suits you if you want a free timed Verbal+Quant diagnostic with both axes required, then a V+Q .apkg — use PowerPrep for adaptive format and Writing.",
   },
   "gmat-focus-anki-deck": {
     ourEdge: [
@@ -828,17 +828,17 @@ export const positioningOverrides: Partial<
       "Honest: official exam is 64Q / 2h15 / 205–805; SuperScore live since 12 Aug 2026",
     ],
     summaryProse:
-      "Official GMAT prep and large Q-banks win on volume. UniPrep wins when you want a free timed three-section diagnostic plus an ownable 200 unique .apkg written to the 2026 exam — not a padded Focus leftover.",
+      "Official GMAT prep and large Q-banks offer more questions. UniPrep2Go suits you if you want a free timed three-section diagnostic plus 200 Anki cards written for the 2026 exam.",
   },
   "sat-anki-deck": {
     ourEdge: [
       "160 unique cards: 88 Reading and Writing + 72 Math from the validated SAT bank",
       "49-question / 70-minute timed check (free 25-question version) scored on both official section axes",
-      "Live $11 Stripe checkout on uniprep2go.study .apkg with instant download — not a planned waitlist SKU",
+      "Instant download after payment",
       "Honest: official Digital SAT is adaptive two-module Bluebook; this is diagnostic + daily drill",
     ],
     summaryProse:
-      "College Board Bluebook and Khan Academy own full-length adaptive practice. UniPrep wins when you want a no-signup timed section diagnostic plus 160 unique ownable cards for daily RW + Math repair.",
+      "College Board Bluebook and Khan Academy offer full-length adaptive practice. UniPrep2Go suits you if you want a no-signup timed section diagnostic plus 160 cards for daily RW + Math practice.",
   },
   "california-real-estate-exam-anki-deck": {
     ourEdge: [
@@ -852,7 +852,7 @@ export const positioningOverrides: Partial<
   },
   "bench-energy-metal-trader-anki-deck": {
     ourEdge: [
-      "202 LME/metals desk cards — not a 2,000-card CFA dump",
+      "202 LME/metals desk cards",
       "Cash/3M carry, contango/backwardation, base & precious benchmarks",
       "Built for desk onboarding and interview recall",
       "Bundle path: Commodity Trader Pack (metals + oil + coal = 634 cards)",
@@ -900,7 +900,7 @@ Employer training, the CMS conditions for dialysis facilities, or the NNCC exam.
 
 ### Pitfalls this deck targets
 
-Candidates over-drill favorite concepts (Air, Materials) and under-drill Certification/Portfolio process and Mind/Community. Cards force all five grouped domains under spaced recall, not just design-side preferences.
+Candidates over-drill favorite concepts (Air, Materials) and under-drill Certification/Portfolio process and Mind/Community. The cards cover all five grouped domains, not just design-side preferences.
 
 ### What this does not replace
 
@@ -915,7 +915,7 @@ IWBI/GBCI registration, continuing education, or the official WELL AP exam (115 
 
 ### Pitfalls this deck targets
 
-Candidates confuse IPMVP Options A–D, treat AEE’s paid 65-question / 2-hour self-eval as a scored mock with answer keys (it is section pass/fail only), and under-drill boilers, TES, and ESPC relative to HVAC. Cards force all five groups under spaced recall.
+Candidates confuse IPMVP Options A–D, treat AEE’s paid 65-question / 2-hour self-eval as a scored mock with answer keys (it is section pass/fail only), and under-drill boilers, TES, and ESPC relative to HVAC. The cards cover all five groups.
 
 ### What this does not replace
 
@@ -930,7 +930,7 @@ An AEE-approved preparatory seminar, eligibility documentation, or the official 
 
 ### Pitfalls this deck targets
 
-Candidates over-focus on clinical MNT and under-drill foodservice sanitation, procurement, and management finance. Cards force all four CDR domains under spaced recall, not just favorite clinical topics. This is not a recycled nursing or personal-trainer bank.
+Candidates over-focus on clinical MNT and under-drill foodservice sanitation, procurement, and management finance. The cards cover all four CDR domains, not just favorite clinical topics.
 
 ### What this does not replace
 
@@ -938,7 +938,7 @@ ACEND education, supervised practice, and the official CDR / Pearson VUE exam. T
 
   "enrolled-agent-anki-deck": `### What is inside
 
-240 MCQ cards mapped to IRS Special Enrollment Examination (SEE) themes: Individuals, Businesses, Representation, and Practices & procedures. Cards force tax-year judgment and Circular 230-style representation boundaries — not a generic “tax trivia” dump. Pair with the 120-question timed Enrolled Agent readiness check (free 25-question version) for topic scoring from the same bank.
+240 MCQ cards mapped to IRS Special Enrollment Examination (SEE) themes: Individuals, Businesses, Representation, and Practices & procedures. The cards train tax-year judgment and Circular 230-style representation boundaries. Pair with the 120-question timed Enrolled Agent readiness check (free 25-question version) for topic scoring from the same bank.
 
 ### Plan with the free EA mock
 
@@ -998,7 +998,7 @@ Candidates mix CPCT/A with CCMA, NHA CPT phlebotomy, or ASPT; over-drill EKG (10
 
 ### What this does not replace
 
-NHA registration, the official practice test, or a skills lab. Ownable .apkg only — not NHA exam material.`,
+NHA registration, the official practice test, or a skills lab. Anki deck only — not NHA exam material.`,
 
   "belgium-flanders-mo-anki-deck": `### What is inside
 
@@ -1006,7 +1006,7 @@ Exam Pass unlocks 300 Dutch maatschappelijke oriëntatie civics flashcards you s
 
 ### Why this beats the alternatives
 
-Coverage: 300 unique Dutch prompts with explanations, not a one-word capital/language trivia list. Honesty: the official AgII standaardtest MO is 41 digital MCQ in max 120 minutes (11 sokkelvragen) after a ~60-hour course; the combined MO result is test 60% + process 40%. This pack is theme drill in the browser (plus optional .apkg) — not that form and not AgII items.
+Coverage: 300 unique Dutch prompts with explanations, not a one-word capital/language trivia list. Please note: the official AgII standaardtest MO is 41 digital MCQ in max 120 minutes (11 sokkelvragen) after a ~60-hour course; the combined MO result is test 60% + process 40%. This pack is theme drill in the browser (plus optional .apkg) — not that form and not AgII items.
 
 Price and ownership: Exam Pass $25 (lifetime) once on uniprep2go.study. NT2 Dutch lexicon for the language pillar is a separate Prep2Go deck — do not confuse language vocab with MO civics.
 
@@ -1024,7 +1024,7 @@ AgII course registration, the official standaardtest, NT2 language evidence, or 
 
   "luxembourg-vivre-ensemble-anki-deck": `### What is inside
 
-Two ownable .apkg files with the same 239 cards each — one in French, one in English — so you study in the language you will sit (the exam is offered in Luxembourgish, French, German and English).
+Two .apkg files with the same 239 cards each — one in French, one in English — so you study in the language you will sit (the exam is offered in Luxembourgish, French, German and English).
 
 Each file opens as subdecks that follow the official exam split: module 1 fundamental rights has 42 cards (10 of the 40 exam questions), module 2 state and municipal institutions including justice has 104 cards (20 questions), and module 3 history and European integration has 49 cards (10 questions). Two short context subdecks cover exam and nationality steps (19 cards) and life in Luxembourg (25 cards).
 
@@ -1048,7 +1048,7 @@ Confusing the Council of State (advice) with the Chamber (votes laws), 1839 (ind
 
 ### What this does not replace
 
-Official Vivre ensemble course or exam registration, the Sproochentest, or Guichet.lu procedures. The official regulation does not publish a pass mark — prep sites cite 28/40; confirm with SFA. Ownable .apkg pair only — not government material.`,
+Official Vivre ensemble course or exam registration, the Sproochentest, or Guichet.lu procedures. The official regulation does not publish a pass mark — prep sites cite 28/40; confirm with SFA. Anki deck pair only — not government material.`,
 
   "nebosh-anki-deck": `### What is inside
 
@@ -1060,7 +1060,7 @@ Study with your accredited Learning Partner materials first. Then 15–20 cards/
 
 ### Pitfalls this deck targets
 
-Candidates treat free MCQ banks as the real exam format, under-drill hierarchy of control and GIC2 five-step risk assessment, and confuse IG1/IG2 legacy labels with current GIC1/GIC2 units. Cards force GIC1 Elements 1–4 and GIC2 Elements 5–11 themes under spaced recall.
+Candidates treat free MCQ banks as the real exam format, under-drill hierarchy of control and GIC2 five-step risk assessment, and confuse IG1/IG2 legacy labels with current GIC1/GIC2 units. The cards cover GIC1 Elements 1–4 and GIC2 Elements 5–11 themes.
 
 ### What this does not replace
 
@@ -1075,7 +1075,7 @@ Accredited Learning Partner tuition, NEBOSH registration, or official GIC1/GIC2 
 
 ### Pitfalls this deck targets
 
-Techs treat a vendor Niagara lab as a generic BMS license, mix BTL product listing with personal credentials, and skip BACnet/IP subnet (BBMD) mechanics. Cards force protocol + sequences + ops + checkout under spaced recall.
+Techs treat a vendor Niagara lab as a generic BMS license, mix BTL product listing with personal credentials, and skip BACnet/IP subnet (BBMD) mechanics. The cards cover protocols, sequences, operations and commissioning.
 
 ### What this does not replace
 
@@ -1093,7 +1093,7 @@ Study your credential’s candidate guidebook first. Then 15–20 cards/day for 
 
 ### Pitfalls this deck targets
 
-Candidates confuse BEMP vs BEAP vs BCxP blueprints, treat a single mega free Q-bank as credential-specific prep, and ignore pretest-item structure on official forms. Cards force cross-credential HVAC / energy / commissioning themes under spaced recall.
+Candidates confuse BEMP vs BEAP vs BCxP blueprints, treat a single mega free Q-bank as credential-specific prep, and ignore pretest-item structure on official forms. The cards cover cross-credential HVAC / energy / commissioning themes.
 
 ### What this does not replace
 
@@ -1108,7 +1108,7 @@ ASHRAE eligibility, application fees, credential-specific study guides, or the o
 
 ### Pitfalls this deck targets
 
-Candidates over-drill exercise science trivia and under-drill initial consultation, medical-clearance decisions, and legal/professional responsibilities (~10% of the official outline). Cards force all four domain clusters under spaced recall.
+Candidates over-drill exercise science trivia and under-drill initial consultation, medical-clearance decisions, and legal/professional responsibilities (~10% of the official outline). The cards cover all four domains.
 
 ### What this does not replace
 
@@ -1123,7 +1123,7 @@ ACSM eligibility, CPR/AED requirements, GETP study, or the official ACSM-CPT exa
 
 ### Pitfalls this deck targets
 
-Candidates confuse CRAH vs CRAC, mix UPS topology tiers with marketing “N+1” claims, and forget that high RH causes condensation while low RH raises ESD risk. Cards force the facility distinction under timed recall, not brochure definitions.
+Candidates confuse CRAH vs CRAC, mix UPS topology tiers with marketing “N+1” claims, and forget that high RH causes condensation while low RH raises ESD risk. The cards train the facility distinction under timed recall, not brochure definitions.
 
 ### What this does not replace
 
@@ -1421,7 +1421,7 @@ A **Exam Pass $25 (lifetime) · 120**-card medical scribe Anki (clinical documen
 
 Medical scribe exams test **documentation under provider direction**, terminology, EHR workflow, and HIPAA. They are **not** NHA CCMA or CMA (AAMA) clinical-assistant exams (injections, phlebotomy, EKG, etc.). A scribe does not diagnose, treat, or authenticate notes alone.
 
-### Official form honesty (AHDPG MSCE)
+### How the official exam differs (AHDPG MSCE)
 
 A common path, AHDPG’s Medical Scribe Certification Exam (MSCE), is typically listed as **~100 questions / 75 minutes / 80%** (~$185) leading to AMSP; CMSP adds **200+** documented scribe hours — verify with the certifying body. UniPrep’s check is a shorter **60Q / 75 min / 70%** diagnostic (free 25-question version) — not a full MSCE form. Employer and ACMSS-style paths also vary.
 
@@ -1631,7 +1631,7 @@ This product is **English vocabulary Anki with Russian support**. It is not a to
 - **Back:** Russian gloss, bilingual example sentence, native English audio
 - **Drill rule:** hear English → guess meaning in English → only then open the Russian gloss
 
-Free AnkiWeb dumps labelled “English–Russian” or EVU book mirrors are often tourist phrases, undated frequency lists, or multi-thousand CEFR dumps without IELTS/TOEFL framing. This listing ships **2,504** exam-frequency cards from the Prep2Go bank as one Stripe checkout on uniprep2go.study \`.apkg\` at **$9.99**.
+Free AnkiWeb sets labelled “English–Russian” or EVU book mirrors are often tourist phrases, undated frequency lists, or multi-thousand CEFR dumps without IELTS/TOEFL framing. This listing ships **2,504** exam-frequency cards from the Prep2Go bank as one Stripe checkout on uniprep2go.study \`.apkg\` at **$9.99**.
 
 ### Why Russian speakers lose IELTS/TOEFL Reading points on false friends
 
@@ -1707,7 +1707,7 @@ This product is **English vocabulary Anki with PT-BR support**. It is not a CIPL
 - **Back:** Brazilian Portuguese (PT-BR) gloss, bilingual example sentence, native English audio
 - **Drill rule:** hear English → guess meaning in English → only then open the PT-BR gloss
 
-Free AnkiWeb dumps labelled “Inglês–Português” are usually tourist phrases, phrasal-verb dumps, or undated frequency lists without IELTS/TOEFL framing. This listing ships **2,504** exam-frequency cards from the Prep2Go bank as one Stripe checkout on uniprep2go.study \`.apkg\` at **$9.99**.
+Free AnkiWeb sets labelled “Inglês–Português” are usually tourist phrases, phrasal-verb dumps, or undated frequency lists without IELTS/TOEFL framing. This listing ships **2,504** exam-frequency cards from the Prep2Go bank as one Stripe checkout on uniprep2go.study \`.apkg\` at **$9.99**.
 
 ### Why Brazilians lose IELTS/TOEFL Reading points on cognates
 
@@ -1799,7 +1799,7 @@ Turkish-speaking learners translate every sentence into Turkish under time press
 
 ### What makes this Stripe checkout on uniprep2go.study edition different
 
-Prep2Go app bank (**952** cards, Turkish glosses) on Stripe checkout on uniprep2go.study at **$5** — not the $26 2,500-card English-for-X siblings, not YDS/YÖKDİL, not a free AnkiWeb phrase dump.`,
+Prep2Go app bank (**952** cards, Turkish glosses) on Stripe checkout on uniprep2go.study at **$5** — not the $26 2,500-card English-for-X siblings, not YDS/YÖKDİL, not a free AnkiWeb phrase set.`,
 
 
   "delf-prim-printable-french-flashcards": `### Who this printable is for
@@ -1816,7 +1816,7 @@ Kids memorize English glosses without listening, adults buy adult DELF Anki by m
 
 ### What makes this Stripe checkout on uniprep2go.study edition different
 
-Kids-first DELF Prim framing with two instant PDF downloads unlocked by **Exam Pass $25 (lifetime)** — separate from the adult DELF DALF TCF TEF Anki deck.`,
+DELF Prim for children: two PDF downloads, included in the **Exam Pass $25 (lifetime)** — separate from the adult DELF DALF TCF TEF Anki deck.`,
 
   "swiss-citizenship-anki-deck": `### Who this bundle is for
 
@@ -1954,7 +1954,7 @@ Managers confuse cleaning vs sanitizing steps, cooling time limits, and when to 
 
 ### Pitfalls this deck targets
 
-Candidates still drill Sentence Correction, Quant geometry, or Data Sufficiency inside Quant — those are 10th Edition habits. Cards force the 2026 three-section map.
+Candidates still drill Sentence Correction, Quant geometry, or Data Sufficiency inside Quant — those are 10th Edition habits. The cards train the 2026 three-section map.
 
 ### What this does not replace
 
@@ -1972,7 +1972,7 @@ Official Digital SAT reports two section scores that sum to **400–1600**. Our 
 
 ### Pitfalls this deck targets
 
-Students treat Khan volume as enough, skip Standard English conventions, or assume a blended percent matches the real two-section report. Cards force RW vs Math balance under spaced recall.
+Students treat Khan volume as enough, skip Standard English conventions, or assume a blended percent matches the real two-section report. The cards cover RW vs Math balance.
 
 ### What this does not replace
 
@@ -1990,7 +1990,7 @@ Official shorter GRE is about **1 hour 58 minutes** with **27 Verbal + 27 Quant*
 
 ### Pitfalls this deck targets
 
-Candidates treat a vocab mega as enough for Quant, skip Sentence Equivalence synonym pairs, or confuse our 30Q check with PowerPrep. Cards force section decisions under spaced recall.
+Candidates treat a vocab mega as enough for Quant, skip Sentence Equivalence synonym pairs, or confuse our 30Q check with PowerPrep. The cards cover section decisions.
 
 ### What this does not replace
 
@@ -2010,7 +2010,7 @@ Technicians miss look-alike/sound-alike pairs, misread sig abbreviations, and fo
 
   "ace-cpt-anki-deck": `### What is inside
 
-300 prompts mapped to ACE CPT competency themes: client interviewing and preparticipation screening, FITT-VP program design and progression, instruction and spotting under load, and professional conduct / risk management / business ethics. Cards force session decisions — when to refer, how to regress, what stays inside trainer scope — not trivia slogans.
+300 prompts mapped to ACE CPT competency themes: client interviewing and preparticipation screening, FITT-VP program design and progression, instruction and spotting under load, and professional conduct / risk management / business ethics. The cards train session decisions — when to refer, how to regress, what stays inside trainer scope — not trivia slogans.
 
 ### Plan with the free ACE mock
 
@@ -2042,7 +2042,7 @@ Focused QS-pathway prompts for RICS APC: NRM measurement and costing, design eco
 
 ### Pitfalls this deck targets
 
-Candidates confuse NRM1/2/3 uses, mix NEC Option B BOQ rules with activity schedules, and under-prepare ethics scenarios for the final assessment interview. Cards force those distinctions.`,
+Candidates confuse NRM1/2/3 uses, mix NEC Option B BOQ rules with activity schedules, and under-prepare ethics scenarios for the final assessment interview. The cards train those distinctions.`,
 
   "mrics-anki-deck": `### What is inside
 
@@ -2056,7 +2056,7 @@ Official APC remains **written submission + 60-minute final assessment interview
 
 ### Pitfalls this deck targets
 
-Candidates treat free browser flashcards as the APC, under-drill Rules of Conduct, or confuse this cross-pathway deck with the QS-only NRM/contracts SKU. Cards force ethics + Level 3 framing under spaced recall.
+Candidates treat free browser flashcards as the APC, under-drill Rules of Conduct, or confuse this deck with the separate QS deck. The cards cover ethics and Level 3 answers.
 
 ### What this does not replace
 
@@ -2064,7 +2064,7 @@ RICS APC registration, pathway guides, written submissions, or the final intervi
 
   "leed-green-associate-anki-deck": `### What is inside
 
-220 LEED Green Associate (v5) cards across integrative process, location & transportation, sustainable sites & water, energy & atmosphere, and materials/IEQ — the same domain bank as the free timed readiness check. Built for spaced recall of credit intents and high-yield GA terminology, not a 700-question lead-gen dump.
+220 LEED Green Associate (v5) cards across integrative process, location & transportation, sustainable sites & water, energy & atmosphere, and materials/IEQ — the same domain bank as the free timed readiness check. The cards cover credit intents and the key terms.
 
 ### Plan with the free LEED GA mock
 
@@ -2072,7 +2072,7 @@ RICS APC registration, pathway guides, written submissions, or the final intervi
 
 ### Pitfalls this deck targets
 
-Candidates memorize random green-building trivia without credit-category structure, or treat free mega Q-banks as a substitute for timed diagnosis + spaced repair. Cards force LEED process and category framing.
+Candidates memorize random green-building trivia without credit-category structure. The cards cover the LEED process and credit categories.
 
 ### What this does not replace
 
@@ -2088,7 +2088,7 @@ USGBC/GBCI registration, candidate handbook study, or the official Prometric/onl
 
 ### Pitfalls this deck targets
 
-Candidates grind AnkiWeb dumps or AI-generated cards without ECO domain weights, or jump straight into 180-question sims before knowing which domain fails. Cards keep People / Process / Business Environment in daily rotation.
+Candidates grind AnkiWeb sets or AI-generated cards without ECO domain weights, or jump straight into 180-question sims before knowing which domain fails. Cards keep People / Process / Business Environment in daily rotation.
 
 ### What this does not replace
 
@@ -2120,7 +2120,7 @@ Series 63 flashcards for NASAA Uniform Securities Act themes: broker-dealer and 
 
 ### Pitfalls this deck targets
 
-Candidates reuse Series 7 product cards for Series 63, under-drill USA registration exemptions, and confuse federal vs state jurisdiction. Cards force state-law framing under spaced recall.
+Candidates reuse Series 7 product cards for Series 63, under-drill USA registration exemptions, and confuse federal vs state jurisdiction. The cards cover state law only.
 
 ### What this does not replace
 
@@ -2186,7 +2186,7 @@ Official HeartCode BLS cognitive is typically **~25 open-resource questions / 84
 
 ### Pitfalls this deck targets (when live)
 
-Candidates still use two-finger infant compressions, skip back blows on adult FBAO, or treat this page as a BLS card. Cards force 2025 technique under spaced recall.
+Candidates still use two-finger infant compressions, skip back blows on adult FBAO, or treat this page as a BLS card. The cards cover 2025 technique.
 
 ### What this does not replace
 
@@ -2200,7 +2200,7 @@ A **Exam Pass $25 (lifetime) · 120**-card ARDMS SPI Anki (ultrasound physics, t
 
 SPI is **physics and instrumentation**. It is **not** the ARDMS Abdominal or OB/GYN specialty exams (image interpretation). Cards stay text/physics: formulas, beam formation, Doppler, artifacts, and ALARA — not organ image dumps.
 
-### Official form honesty
+### How the official exam differs
 
 Official SPI is about **110 multiple-choice questions / 2 hours / scaled pass 555 (300–700)**. UniPrep’s check is a shorter **60Q / 75 min / 70%** diagnostic (free 25-question version) from the same 120 bank — not a full SPI form.
 
@@ -2210,7 +2210,7 @@ Official SPI is about **110 multiple-choice questions / 2 hours / scaled pass 55
 
 ### Pitfalls this deck targets
 
-Candidates confuse SPL with axial resolution, treat 90° Doppler as a strong shift, mix MI with TI, or sit ABD image items thinking they are SPI. Cards force physics judgment under spaced recall.
+Candidates confuse SPL with axial resolution, treat 90° Doppler as a strong shift, mix MI with TI, or sit ABD image items thinking they are SPI. The cards cover physics judgment.
 
 ### What this does not replace
 
@@ -2228,7 +2228,7 @@ Official ASCP BOC MLS: **100 multiple-choice questions / 2 hours 30 minutes / co
 
 ### Pitfalls this deck targets (when live)
 
-Candidates treat a 60Q free check as the 100-item CAT, confuse MLS with MLT, or skip clerical ID and specimen-integrity items. Cards force scientist-level decisions under spaced recall.
+Candidates treat a 60Q free check as the 100-item CAT, confuse MLS with MLT, or skip clerical ID and specimen-integrity items. The cards cover scientist-level decisions.
 
 ### What this does not replace
 
@@ -2246,7 +2246,7 @@ Official ASCP BOC MLT: **100 multiple-choice questions / 2 hours 30 minutes / co
 
 ### Pitfalls this deck targets (when live)
 
-Candidates treat a 60Q free check as the 100-item CAT, confuse MLT with MLS, or skip clerical ID and specimen-integrity items. Cards force technician-level decisions under spaced recall.
+Candidates treat a 60Q free check as the 100-item CAT, confuse MLT with MLS, or skip clerical ID and specimen-integrity items. The cards cover technician-level decisions.
 
 ### What this does not replace
 
@@ -2264,7 +2264,7 @@ Official ASWB Bachelors from **3 August 2026: 122 questions (110 scored + 12 pre
 
 ### Pitfalls this deck targets (when live)
 
-Candidates sit Clinical banks for LSW, treat a 60Q check as the 122-item sitting, or skip ethics/self-determination vs safety. Cards force generalist decisions under spaced recall.
+Candidates sit Clinical banks for LSW, treat a 60Q check as the 122-item sitting, or skip ethics/self-determination vs safety. The cards cover generalist decisions.
 
 ### What this does not replace
 
@@ -2550,7 +2550,7 @@ Official CBCS test plan: **100 scored + 25 pretest (125 total) / 3 hours / scale
 
 ### Pitfalls this deck targets (when live)
 
-Candidates confuse CBCS with AAPC CPC, treat a 60Q free check as the 125-item NHA sitting, or skip insurance-eligibility and denial/appeal workflows. Cards force billing/coding judgment under spaced recall.
+Candidates confuse CBCS with AAPC CPC, treat a 60Q free check as the 125-item NHA sitting, or skip insurance-eligibility and denial/appeal workflows. The cards cover billing/coding judgment.
 
 ### What this does not replace
 
@@ -2580,7 +2580,7 @@ Official DRE salesperson exam is **150 questions / 3 hours / 70%** (one state ex
 
 ### Pitfalls this deck targets
 
-Applicants confuse agency relationships (seller's agent vs dual agent), disclosure delivery deadlines, and trust fund handling. Cards use California statutory framing.`,
+Applicants confuse agency relationships (seller's agent vs dual agent), disclosure delivery deadlines, and trust fund handling. The cards follow California law.`,
 
   "al-real-estate-anki-deck": `### What is inside
 
@@ -2608,7 +2608,7 @@ Finish the 63-hour pre-license course first. Then 15–20 cards/day for two week
 
 ### Pitfalls this deck targets
 
-Candidates over-study national principles and under-drill Florida license law, homestead/disclosure themes, and daily math. Cards force Florida framing under spaced recall.
+Candidates over-study national principles and under-drill Florida license law, homestead/disclosure themes, and daily math. The cards cover Florida law.
 
 ### What this does not replace
 
@@ -2640,7 +2640,7 @@ Finish qualifying education, then 15–20 cards/day. Sit the [60-question NY rea
 
 ### Pitfalls this deck targets
 
-Candidates drill generic national packs and miss New York DOS license-law and co-op/condo-adjacent practice themes. Cards keep NY framing under spaced recall.
+Candidates drill generic national packs and miss New York DOS license-law and co-op/condo-adjacent practice themes. The cards stay on New York law.
 
 ### What this does not replace
 
@@ -2652,7 +2652,7 @@ NYDOS registration, qualifying hours, or the official eAccessNY exam. Independen
 
 ### Plan with the free Series 65 mock
 
-15–20 cards/day for two to three weeks, then the [120-question Series 65 readiness check (free 25-question version)](/mock-exams/series-65-readiness-check). Official NASAA exam is **130 scored (+10 pretest) / 180 minutes / 92 correct** — use a full-length Q-bank for final pacing; this deck is weak-topic repair.
+15–20 cards/day for two to three weeks, then the [120-question Series 65 readiness check (free 25-question version)](/mock-exams/series-65-readiness-check). Official NASAA exam is **130 scored (+10 pretest) / 180 minutes / 92 correct** — use a full-length Q-bank for final pacing; this deck is for studying weak topics.
 
 ### Pitfalls this deck targets
 
@@ -2664,15 +2664,15 @@ NASAA/FINRA registration or the official Series 65. Independent prep — not NAS
 
   "mortgage-loan-originator-anki-deck": `### What is inside
 
-240 SAFE MLO MCQ cards across origination process, mortgage products, federal law, and ethics/Uniform State Content — built from the same 240 unique bank as the free timed MLO readiness check.
+240 SAFE MLO MCQ cards across origination process, mortgage products, federal law, and ethics/Uniform State Content — built from the same 240-question bank as the free timed MLO readiness check.
 
 ### Plan with the free MLO mock
 
-15–20 cards/day, then the [120-question / 120-minute SAFE MLO readiness check (free 25-question version)](/mock-exams/mortgage-loan-originator-readiness-check). Official NMLS national is 120 items (115 scored) / 190 minutes / 75% — our mock matches item count with a shorter clock and a 70% readiness target. Use this deck for weak-topic repair after the diagnostic.
+15–20 cards/day, then the [120-question / 120-minute SAFE MLO readiness check (free 25-question version)](/mock-exams/mortgage-loan-originator-readiness-check). Official NMLS national is 120 items (115 scored) / 190 minutes / 75% — our mock matches item count with a shorter clock and a 70% readiness target. Use this deck for studying weak topics after the diagnostic.
 
 ### Pitfalls this deck targets
 
-Candidates over-drill products and under-drill RESPA/TILA/ECOA ethics judgments. Cards force federal-law and USC themes under spaced recall.
+Candidates over-drill products and under-drill RESPA/TILA/ECOA ethics judgments. The cards cover federal-law and USC themes.
 
 ### What this does not replace
 
@@ -2680,11 +2680,11 @@ NMLS enrollment or the official SAFE MLO national test. Independent prep — not
 
   "abo-optician-anki-deck": `### What is inside
 
-220 ABO Optician (NOCE) MCQ cards across basic optics, lenses & materials, fitting & adjustments, and instruments & regulations — built from the same 220 unique bank as the free timed readiness check.
+220 ABO Optician (NOCE) MCQ cards across basic optics, lenses & materials, fitting & adjustments, and instruments & regulations — built from the same 220-question bank as the free timed readiness check.
 
 ### Plan with the free ABO mock
 
-15–20 cards/day, then the [60-question ABO Optician readiness check (free 25-question version)](/mock-exams/abo-optician-readiness-check). Official ABO-NCLE NOCE is typically 125 questions / 2 hours with a criterion-referenced pass (not a published percent cut). Use this deck for weak-topic repair after the diagnostic.
+15–20 cards/day, then the [60-question ABO Optician readiness check (free 25-question version)](/mock-exams/abo-optician-readiness-check). Official ABO-NCLE NOCE is typically 125 questions / 2 hours with a criterion-referenced pass (not a published percent cut). Use this deck for studying weak topics after the diagnostic.
 
 ### Pitfalls this deck targets
 
@@ -2704,7 +2704,7 @@ ABO-NCLE certification or the NCLE contact-lens exam. Independent prep — not A
 
 ### Pitfalls this deck targets
 
-New analysts mix cash and 3M, confuse contango profit conditions with backwardation squeeze narratives, and misuse LME terminology in client chats. Cards force the exact desk definitions.`,
+New analysts mix cash and 3M, confuse contango profit conditions with backwardation squeeze narratives, and misuse LME terminology in client chats. The cards train the exact desk definitions.`,
 
   "life-and-health-insurance-exam-anki-deck": `### What is inside
 
