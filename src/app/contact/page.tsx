@@ -37,9 +37,46 @@ export default function ContactPage() {
         <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">Contact</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight">Get in touch</h1>
         <p className="mt-4 text-base leading-7 text-[#4f493e]">
-          Use the channels below for product questions, partner Anki deck submissions, custom deck
-          requests, website issues, privacy requests, or legal notices.
+          Write to us about a purchase, a practice test, a certificate or a group. We read every email.
         </p>
+
+        <div className="mt-8 rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70 p-6">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7a6e5a]">Email</p>
+          <a
+            className="mt-3 inline-block text-2xl font-semibold tracking-tight underline decoration-[#18140f]/20 underline-offset-4"
+            href={`mailto:${siteConfig.contactEmail}`}
+          >
+            {siteConfig.contactEmail}
+          </a>
+          <p className="mt-4 text-sm leading-6 text-[#5f5749]">
+            Purchases are completed on {siteConfig.checkoutProviders}. For download access or
+            receipts, use your checkout email. You can request a refund within 14 days of purchase if the
+            deck has not been downloaded and no full (paid) test has been started.
+          </p>
+        </div>
+
+        <div className="mt-8 rounded-3xl border border-[#1f3a5f]/20 bg-[#fffaf0] p-6" id="schools-and-employers">
+          <h2 className="text-2xl">Schools and employers</h2>
+          <p className="mt-3 text-base leading-7 text-[#4f493e]">
+            Prepare a group for its exam. Your learners join with one link, and you see their results and certificates.
+          </p>
+          <Link className={`mt-5 ${btnPrimary}`} href="/schools-and-employers">
+            See how groups work
+          </Link>
+        </div>
+
+        <div className="mt-10 space-y-10">
+          {contactSections.map((section) => (
+            <section key={section.id} id={section.id}>
+              <h2 className="text-2xl font-semibold tracking-tight">{section.title}</h2>
+              <div className="mt-4 space-y-4 text-base leading-7 text-[#4f493e]">
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
 
         <div
           className="mt-8 rounded-3xl border border-[#1f3a5f]/20 bg-[#fffaf0] p-6"
@@ -93,34 +130,6 @@ export default function ContactPage() {
           <a className={`mt-5 ${btnSecondary}`} href={customDeckMailtoUrl()}>
             Request a custom deck
           </a>
-        </div>
-
-        <div className="mt-8 rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70 p-6">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7a6e5a]">Email</p>
-          <a
-            className="mt-3 inline-block text-2xl font-semibold tracking-tight underline decoration-[#18140f]/20 underline-offset-4"
-            href={`mailto:${siteConfig.contactEmail}`}
-          >
-            {siteConfig.contactEmail}
-          </a>
-          <p className="mt-4 text-sm leading-6 text-[#5f5749]">
-            Purchases are completed on {siteConfig.checkoutProviders}. For download access or
-            receipts, use your checkout email. You can request a refund within 14 days of purchase if the
-            deck has not been downloaded and no full (paid) test has been started.
-          </p>
-        </div>
-
-        <div className="mt-10 space-y-10">
-          {contactSections.map((section) => (
-            <section key={section.id} id={section.id}>
-              <h2 className="text-2xl font-semibold tracking-tight">{section.title}</h2>
-              <div className="mt-4 space-y-4 text-base leading-7 text-[#4f493e]">
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </section>
-          ))}
         </div>
 
         <div className="mt-10 flex flex-wrap gap-4 text-sm font-medium">
