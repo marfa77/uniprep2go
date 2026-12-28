@@ -779,7 +779,7 @@ Search by the name of the exam or its body, or open a field: [finance](/mock-exa
 
 ## How to use a practice test
 
-Take the free questions first. The result shows which topics are weak. Study those, then sit the complete timed test. Leave a few days between attempts, so that you test what you know and not what you remember from yesterday.
+Take the free questions first. The result shows which topics are weak. Study those, then sit the complete timed test, which comes with the $25 Exam Pass. Leave a few days between attempts, so that you test what you know and not what you remember from yesterday.
 
 ## Check the official rules
 
