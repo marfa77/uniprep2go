@@ -41,6 +41,8 @@ export type DeckHeroPracticeMock = {
 };
 
 type DeckHeroBuyBlockProps = {
+  /** Same name as the Product markup, which must be readable on the page. */
+  productName?: string;
   deck: DeckHeroBuyDeck;
   checkoutCtaLabel: string;
   checkoutPath: string;
@@ -66,6 +68,7 @@ export function DeckHeroBuyBlock({
   secondaryLink,
   hasDeck = true,
   priceLabel,
+  productName,
 }: DeckHeroBuyBlockProps) {
   const active = examAccess ? examPassAccessLabel(examAccess) : null;
   const liveMock = practiceMock?.status === "live" ? practiceMock : undefined;
@@ -84,6 +87,9 @@ export function DeckHeroBuyBlock({
 
   return (
     <section aria-label={`Buy ${deck.shortName}`} className="mt-6" id="deck-hero-cta">
+      {productName ? (
+        <p className="mb-1 text-base font-medium text-[#18140f]">{productName}</p>
+      ) : null}
       {shownPrice ? (
         <p className="text-2xl font-semibold tracking-tight text-[#18140f]" data-hero-price="">
           {shownPrice}

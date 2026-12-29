@@ -915,19 +915,18 @@ describe("llm visibility", () => {
 
     expect(graph.map((node) => node["@type"])).toEqual([
       "WebPage",
-      "Quiz",
+      "LearningResource",
       "FAQPage",
       "BreadcrumbList",
     ]);
     expect(graph.some((node) => node["@type"] === "Course")).toBe(false);
     expect(buildMockSeoDescription(config!)).toContain("then 60 in 90 minutes");
     expect(breadcrumb).toMatchObject({
-      itemListElement: expect.arrayContaining([
-        expect.objectContaining({ position: 1, name: "Home" }),
-        expect.objectContaining({ position: 2, name: "US exam practice tests" }),
-        expect.objectContaining({ position: 3, name: "Finance credentials" }),
-        expect.objectContaining({ position: 4, name: "CFA Level 1 Readiness Check" }),
-      ]),
+      itemListElement: [
+        { position: 1, name: "Practice tests" },
+        { position: 2, name: "Finance credentials" },
+        { position: 3, name: config!.shortTitle },
+      ],
     });
   });
 

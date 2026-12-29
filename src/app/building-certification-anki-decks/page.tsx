@@ -18,6 +18,7 @@ import { buildSocialMetadata } from "@/lib/social-metadata";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { HubAboutIntro } from "@/components/hubs/hub-about-section";
 import { mergeHubFaqs } from "@/components/hubs/hub-about-section";
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
 import { buildHubBreadcrumbJsonLd } from "@/lib/hub-breadcrumb-jsonld";
 import { getHubIntro } from "@/lib/hub-intros";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
@@ -156,6 +157,7 @@ export default async function BuildingCertificationHubPage() {
         id="main-content"
         tabIndex={-1}
       >
+        <BreadcrumbTrail className="mb-6 text-sm text-[#5f5749]" list={buildHubBreadcrumbJsonLd("/building-certification-anki-decks")} pageUrl={absoluteUrl("/building-certification-anki-decks")} />
         <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">
           Building certification hub
         </p>

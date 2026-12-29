@@ -17,6 +17,7 @@ import { MOCK_VERTICALS } from "@/lib/mock-exams/taxonomy";
 import type { MockVerticalId } from "@/lib/mock-exams/types";
 import { HubAboutIntro } from "@/components/hubs/hub-about-section";
 import { mergeHubFaqs } from "@/components/hubs/hub-about-section";
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
 import { buildHubBreadcrumbJsonLd } from "@/lib/hub-breadcrumb-jsonld";
 import { getHubIntro, mockVerticalHubPath, type HubPath } from "@/lib/hub-intros";
 import { getVerticalSeoCopy } from "@/lib/mock-exams/vertical-seo";
@@ -184,15 +185,7 @@ export default async function MockVerticalPage({ params, searchParams }: PagePro
       <SiteHeader />
 
       <article className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 lg:px-12">
-        <nav className="text-sm text-[#5f5749]">
-          <Link className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline" href="/mock-exams">
-            Free mocks
-          </Link>
-          <span aria-hidden className="mx-2">
-            /
-          </span>
-          <span>{vertical.label}</span>
-        </nav>
+        <BreadcrumbTrail list={buildHubBreadcrumbJsonLd(hubPath)} pageUrl={absoluteUrl(hubPath)} />
 
         <div className="mt-6 overflow-hidden rounded-3xl border border-[#18140f]/10">
           <div className="relative h-40 w-full sm:h-48">

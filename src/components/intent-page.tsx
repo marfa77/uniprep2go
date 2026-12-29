@@ -1,3 +1,5 @@
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
+import { buildBreadcrumbList } from "@/lib/breadcrumbs";
 import Link from "next/link";
 import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
 import { SiteFooter } from "@/components/site-footer";
@@ -42,6 +44,10 @@ export async function IntentPageView({ page }: Readonly<{ page: IntentPage }>) {
     return null;
   }
 
+  const breadcrumb = buildBreadcrumbList(`/${page.slug}`, [
+    { name: "Home", path: "/" },
+    { name: page.title, path: `/${page.slug}` },
+  ]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -58,7 +64,7 @@ export async function IntentPageView({ page }: Readonly<{ page: IntentPage }>) {
             url: absoluteUrl(`/decks/${deck.slug}`),
           })),
           ...offers.map((offer) => ({
-            "@type": "Offer",
+            "@type": "Thing",
             name: offer.name,
             description: offer.note,
             url: resolveOfferHref(offer.url).startsWith("http")
@@ -73,27 +79,10 @@ export async function IntentPageView({ page }: Readonly<{ page: IntentPage }>) {
         mainEntity: page.faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          acceptedAnswer: { "@type": "Answer", text: fillIntentCopy(faq.answer, page.slug) },
         })),
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${siteConfig.url}/${page.slug}#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: siteConfig.url,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: page.title,
-            item: absoluteUrl(`/${page.slug}`),
-          },
-        ],
-      },
+      breadcrumb,
     ],
   };
 
@@ -112,6 +101,7 @@ export async function IntentPageView({ page }: Readonly<{ page: IntentPage }>) {
         id="main-content"
         tabIndex={-1}
       >
+        <BreadcrumbTrail className="mb-6 text-sm text-[#5f5749]" list={breadcrumb} pageUrl={absoluteUrl(`/${page.slug}`)} />
         <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#1f3a5f]">
           {page.eyebrow}
         </p>

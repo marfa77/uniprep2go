@@ -11,6 +11,7 @@ import { withAiMetadata } from "@/lib/llm-meta";
 import { finalize, leafPageTitle } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { HubAboutIntro } from "@/components/hubs/hub-about-section";
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
 import { buildHubBreadcrumbJsonLd } from "@/lib/hub-breadcrumb-jsonld";
 import { getHubIntro } from "@/lib/hub-intros";
 import { buildCatalogItemListJsonLd } from "@/lib/product-jsonld";
@@ -91,6 +92,7 @@ export default async function DecksHubPage() {
         id="main-content"
         tabIndex={-1}
       >
+        <BreadcrumbTrail className="mb-6 text-sm text-[#5f5749]" list={buildHubBreadcrumbJsonLd("/decks")} pageUrl={absoluteUrl("/decks")} />
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Catalog · all decks and references</p>
         <h1 className="mt-3 text-5xl tracking-tight text-ink">Decks</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">

@@ -65,7 +65,7 @@ describe("civic mock page enrichment", () => {
     const webpage = graph.find((node) => node["@type"] === "WebPage") as {
       name: string;
     };
-    const quiz = graph.find((node) => node["@type"] === "Quiz") as {
+    const quiz = graph.find((node) => node["@type"] === "LearningResource") as {
       offers?: Array<{ name: string; price: number }>;
     };
     expect(webpage.name).toBe(config.title);
@@ -83,7 +83,7 @@ describe("civic mock page enrichment", () => {
     const enrichment = getCivicPageEnrichmentCopy(locale);
     const html = renderToStaticMarkup(
       <div>
-        <MockExamBreadcrumb config={config} enrichment={enrichment} />
+        <MockExamBreadcrumb config={config} />
         <MockExamSnapshot config={config} enrichment={enrichment} />
       </div>,
     );

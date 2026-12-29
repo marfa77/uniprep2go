@@ -1,6 +1,8 @@
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import Link from "next/link";
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
+import { buildBreadcrumbList } from "@/lib/breadcrumbs";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -37,20 +39,18 @@ export function MathNote({ text }: { text: string }) {
 
 export function CfaFormulaSheetPage({ sheet }: { sheet: FormulaSheet }) {
   const other = cfaFormulaSheets[sheet.level === 1 ? 2 : 1];
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-      { "@type": "ListItem", position: 2, name: "Finance", item: absoluteUrl("/finance-anki-decks") },
-      { "@type": "ListItem", position: 3, name: sheet.heading, item: absoluteUrl(sheet.path) },
-    ],
-  };
+  const breadcrumb = buildBreadcrumbList(sheet.path, [
+    { name: "Home", path: "/" },
+    { name: "Finance", path: "/finance-anki-decks" },
+    { name: sheet.heading, path: sheet.path },
+  ]);
+  const jsonLd = { "@context": "https://schema.org", ...breadcrumb };
   return (
     <div className="min-h-screen bg-paper text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
       <main className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10 sm:py-14" id="main-content" tabIndex={-1}>
+        <BreadcrumbTrail className="mb-6 text-sm text-muted" list={breadcrumb} pageUrl={absoluteUrl(sheet.path)} />
         <h1 className="text-4xl text-balance sm:text-5xl">{sheet.heading}</h1>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">{sheet.intro}</p>
         <p className="mt-3 max-w-2xl leading-7 text-muted">

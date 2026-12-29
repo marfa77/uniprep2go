@@ -14,7 +14,6 @@ import { withAiMetadata } from "@/lib/llm-meta";
 import { getHomeCatalogCounts } from "@/lib/catalog-stats";
 import { buildHomeMetadata } from "@/lib/seo";
 import { getPricedDecks, getPricedDecksByCategory } from "@/lib/checkout-pricing";
-import { siteFaqs } from "@/lib/decks";
 import { buildCatalogItemListJsonLd, buildSiteOrganizationJsonLd } from "@/lib/product-jsonld";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { buildFeaturedMockItemListJsonLd } from "@/lib/mock-exams/llm";
@@ -143,6 +142,7 @@ export default async function HomePage() {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
         name: siteConfig.name,
+        alternateName: new URL(siteConfig.url).hostname,
         url: siteConfig.url,
         description: siteConfig.description,
         publisher: {
@@ -152,17 +152,6 @@ export default async function HomePage() {
       buildSiteOrganizationJsonLd(),
       buildCatalogItemListJsonLd(homeCatalogDecks),
       buildFeaturedMockItemListJsonLd([...featuredMockSlugs]),
-      {
-        "@type": "FAQPage",
-        mainEntity: siteFaqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      },
     ],
   });
 

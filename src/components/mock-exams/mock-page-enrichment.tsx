@@ -5,6 +5,9 @@ import {
   hasShortFreeDiagnostic,
 } from "@/lib/mock-exams/free-diagnostic";
 import Link from "next/link";
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
+import { buildMockBreadcrumbList } from "@/lib/mock-exams/mock-breadcrumb";
+import { absoluteUrl } from "@/lib/site";
 import type { ReactNode } from "react";
 import {
   getExamFamilyForMock,
@@ -20,7 +23,6 @@ import type { CivicPageEnrichmentCopy } from "@/lib/mock-exams/civic-mock-page-e
 import { civicRelatedLinkLabelForViewer } from "@/lib/mock-exams/civic-related-link-labels";
 import { civicMockPageUiLocale } from "@/lib/mock-exams/civic-mock-ui-slugs";
 import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
-import { civicRelatedExamLinkLabel } from "@/lib/mock-exams/civic-mock-landing-surface";
 import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { civicDisplayExamBody } from "@/lib/mock-exams/civic-mock-display-labels";
@@ -49,59 +51,14 @@ function ExternalLink({
 }
 
 /** Breadcrumb + path context for internal linking / crawl depth. */
-export function MockExamBreadcrumb({
-  config,
-  verticalLabelOverride,
-  enrichment,
-  chromeLocale,
-}: {
-  config: MockExamConfig;
-  verticalLabelOverride?: string;
-  enrichment?: CivicPageEnrichmentCopy;
-  /** Localized breadcrumb aria (civic mock pages). */
-  chromeLocale?: MockRunnerUiLocale | null;
-}) {
-  const vertical = getVerticalDefinition(config.verticalId);
-  const verticalLabel =
-    verticalLabelOverride ?? enrichment?.breadcrumbVertical ?? vertical?.label;
-  const breadcrumbAria =
-    chromeLocale && chromeLocale !== "en"
-      ? getCivicSiteNavCopy(chromeLocale).breadcrumbAriaLabel
-      : "Breadcrumb";
-  const currentTitle =
-    chromeLocale && chromeLocale !== "en"
-      ? (civicRelatedExamLinkLabel(config.slug) ?? config.shortTitle)
-      : config.shortTitle;
+export function MockExamBreadcrumb({ config }: { config: MockExamConfig }) {
+  const locale = civicMockPageUiLocale(config.slug);
   return (
-    <nav aria-label={breadcrumbAria} className="text-sm text-[#5f5749]">
-      <Link className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline" href="/mock-exams">
-        {enrichment?.breadcrumbHub ?? "Free mocks"}
-      </Link>
-      <span aria-hidden className="mx-2">
-        /
-      </span>
-      {verticalLabel && isMockVerticalHubRoutable(config.verticalId) ? (
-        <>
-          <Link
-            className="font-medium text-[#1f3a5f] underline-offset-4 hover:underline"
-            href={mockVerticalHubHref(config.verticalId)}
-          >
-            {verticalLabel}
-          </Link>
-          <span aria-hidden className="mx-2">
-            /
-          </span>
-        </>
-      ) : verticalLabel ? (
-        <>
-          <span>{verticalLabel}</span>
-          <span aria-hidden className="mx-2">
-            /
-          </span>
-        </>
-      ) : null}
-      <span className="text-[#18140f]">{currentTitle}</span>
-    </nav>
+    <BreadcrumbTrail
+      label={locale && locale !== "en" ? getCivicSiteNavCopy(locale).breadcrumbAriaLabel : undefined}
+      list={buildMockBreadcrumbList(config)}
+      pageUrl={absoluteUrl(`/mock-exams/${config.slug}`)}
+    />
   );
 }
 

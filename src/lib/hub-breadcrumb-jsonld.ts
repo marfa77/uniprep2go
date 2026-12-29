@@ -1,99 +1,68 @@
 import type { HubPath } from "./hub-intros";
-import { mockVerticalHubPath } from "./hub-intros";
 import { isMockVerticalHubRoutable, mockVerticalHubHref } from "./mock-vertical-hub";
-import { mockExamHubBreadcrumbLabel } from "./mock-exams/llm";
+import { PRACTICE_TESTS_CRUMB } from "./mock-exams/mock-breadcrumb";
 import { getVerticalDefinition } from "./mock-exams/taxonomy";
 import type { MockVerticalId } from "./mock-exams/types";
-import { absoluteUrl, siteConfig } from "./site";
+import { buildBreadcrumbList, type BreadcrumbList, type Crumb } from "./breadcrumbs";
 
-export type BreadcrumbListJsonLd = {
-  "@type": "BreadcrumbList";
-  "@id": string;
-  itemListElement: Array<{
-    "@type": "ListItem";
-    position: number;
-    name: string;
-    item: string;
-  }>;
-};
+const HOME: Crumb = { name: "Home", path: "/" };
 
-function listItem(position: number, name: string, path: string) {
-  return {
-    "@type": "ListItem" as const,
-    position,
-    name,
-    item: absoluteUrl(path),
-  };
-}
-
-function breadcrumbForPage(pagePath: string, elements: ReturnType<typeof listItem>[]): BreadcrumbListJsonLd {
-  return {
-    "@type": "BreadcrumbList",
-    "@id": `${absoluteUrl(pagePath)}#breadcrumb`,
-    itemListElement: elements,
-  };
-}
-
-export function buildHomeBreadcrumbItem() {
-  return listItem(1, "Home", "/");
-}
-
-export function buildMockExamsIndexBreadcrumbJsonLd(): BreadcrumbListJsonLd {
+export function buildMockExamsIndexBreadcrumbJsonLd(): BreadcrumbList {
   const path = "/mock-exams";
-  return breadcrumbForPage(path, [
-    buildHomeBreadcrumbItem(),
-    listItem(2, mockExamHubBreadcrumbLabel(), path),
+  return buildBreadcrumbList(path, [
+    HOME,
+    { name: PRACTICE_TESTS_CRUMB, path: path },
   ]);
 }
 
-export function buildMockVerticalHubBreadcrumbJsonLd(verticalId: MockVerticalId): BreadcrumbListJsonLd {
+export function buildMockVerticalHubBreadcrumbJsonLd(verticalId: MockVerticalId): BreadcrumbList {
   const vertical = getVerticalDefinition(verticalId);
   const hubPath = mockVerticalHubHref(verticalId);
-  return breadcrumbForPage(hubPath, [
-    buildHomeBreadcrumbItem(),
-    listItem(2, mockExamHubBreadcrumbLabel(), "/mock-exams"),
+  return buildBreadcrumbList(hubPath, [
+    HOME,
+    { name: PRACTICE_TESTS_CRUMB, path: "/mock-exams" },
     ...(isMockVerticalHubRoutable(verticalId)
-      ? [listItem(3, vertical?.label ?? verticalId, hubPath)]
+      ? [{ name: vertical?.label ?? verticalId, path: hubPath }]
       : []),
   ]);
 }
 
-export function buildDecksIndexBreadcrumbJsonLd(): BreadcrumbListJsonLd {
+export function buildDecksIndexBreadcrumbJsonLd(): BreadcrumbList {
   const path = "/decks";
-  return breadcrumbForPage(path, [
-    buildHomeBreadcrumbItem(),
-    listItem(2, "Anki decks", path),
+  return buildBreadcrumbList(path, [
+    HOME,
+    { name: "Anki decks", path: path },
   ]);
 }
 
-export function buildFinanceDecksHubBreadcrumbJsonLd(): BreadcrumbListJsonLd {
+export function buildFinanceDecksHubBreadcrumbJsonLd(): BreadcrumbList {
   const path = "/finance-anki-decks";
-  return breadcrumbForPage(path, [
-    buildHomeBreadcrumbItem(),
-    listItem(2, "Anki decks", "/decks"),
-    listItem(3, "Finance Anki decks", path),
+  return buildBreadcrumbList(path, [
+    HOME,
+    { name: "Anki decks", path: "/decks" },
+    { name: "Finance Anki decks", path: path },
   ]);
 }
 
-export function buildBuildingDecksHubBreadcrumbJsonLd(): BreadcrumbListJsonLd {
+export function buildBuildingDecksHubBreadcrumbJsonLd(): BreadcrumbList {
   const path = "/building-certification-anki-decks";
-  return breadcrumbForPage(path, [
-    buildHomeBreadcrumbItem(),
-    listItem(2, "Anki decks", "/decks"),
-    listItem(3, "Building certification Anki decks", path),
+  return buildBreadcrumbList(path, [
+    HOME,
+    { name: "Anki decks", path: "/decks" },
+    { name: "Building certification Anki decks", path: path },
   ]);
 }
 
-export function buildLanguageDecksHubBreadcrumbJsonLd(): BreadcrumbListJsonLd {
+export function buildLanguageDecksHubBreadcrumbJsonLd(): BreadcrumbList {
   const path = "/language-certification-decks";
-  return breadcrumbForPage(path, [
-    buildHomeBreadcrumbItem(),
-    listItem(2, "Anki decks", "/decks"),
-    listItem(3, "Language certification decks", path),
+  return buildBreadcrumbList(path, [
+    HOME,
+    { name: "Anki decks", path: "/decks" },
+    { name: "Language certification decks", path: path },
   ]);
 }
 
-export function buildHubBreadcrumbJsonLd(hubPath: HubPath): BreadcrumbListJsonLd {
+export function buildHubBreadcrumbJsonLd(hubPath: HubPath): BreadcrumbList {
   if (hubPath === "/mock-exams") {
     return buildMockExamsIndexBreadcrumbJsonLd();
   }
