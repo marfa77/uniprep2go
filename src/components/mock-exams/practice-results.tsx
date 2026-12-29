@@ -30,6 +30,26 @@ type PracticeResultsProps = {
 const checkoutClass =
   "mt-6 flex h-[52px] w-full items-center justify-center rounded-[6px] bg-navy text-[15px] font-semibold text-white transition-opacity hover:opacity-95 active:opacity-90 focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f5ed] disabled:opacity-50";
 
+function TopicScores({ topics, className }: { topics: MockReport["topicResults"]; className: string }) {
+  return (
+    <ul className={`space-y-3 text-sm leading-snug ${className}`}>
+      {topics.map((topic) => (
+        <li key={topic.topicId}>
+          <div className="flex items-baseline justify-between gap-4">
+            <span>{topic.label}</span>
+            <span className="font-mono whitespace-nowrap">
+              {topic.correct} of {topic.total}
+            </span>
+          </div>
+          <div aria-hidden className="mt-1.5 h-1 overflow-hidden rounded-full bg-line">
+            <div className="h-full rounded-full bg-navy" style={{ width: `${(topic.correct / topic.total) * 100}%` }} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function PracticeResults({
   config,
   title,
@@ -53,6 +73,11 @@ export function PracticeResults({
     : topics.length > 0 && topics.length < config.topics.length
       ? `${topics.length} of ${config.topics.length} topics`
       : "This sample only";
+
+  const weakestFirst = [...topics].sort((a, b) => a.correct / a.total - b.correct / b.total);
+  // Four rows keep the offer close to the first screen; longer lists fold.
+  const shownTopics = weakestFirst.length <= 4 ? weakestFirst : weakestFirst.slice(0, 3);
+  const foldedTopics = weakestFirst.slice(shownTopics.length);
 
   // Free reports retain the question rows but redact locked explanations.
   const available = questionReview.filter((item) => item.explanation.trim() && item.prompt.trim());
@@ -115,6 +140,23 @@ export function PracticeResults({
             {scope}. This is not a pass prediction.
           </p>
         </section>
+
+        {topics.length > 1 ? (
+          <section aria-labelledby="topics-heading" className="mt-6">
+            <h2 className="text-[15px]! leading-snug! font-semibold!" id="topics-heading">
+              {correctCount === totalCount ? "Your topics" : "Your topics, weakest first"}
+            </h2>
+            <TopicScores className="mt-3" topics={shownTopics} />
+            {foldedTopics.length > 0 ? (
+              <details className="mt-3 text-sm">
+                <summary className="cursor-pointer font-medium text-navy">
+                  {foldedTopics.length} more topics
+                </summary>
+                <TopicScores className="mt-3" topics={foldedTopics} />
+              </details>
+            ) : null}
+          </section>
+        ) : null}
 
         {preview ? (
           <details className="group mt-5 rounded-[6px] border border-line bg-white p-4">
@@ -205,18 +247,6 @@ export function PracticeResults({
             </button>
             {startError ? <p className="mt-2 text-sm text-[#7a2e2e]" role="alert">{startError}</p> : null}
           </div>
-          {topics.length > 1 && (
-            <details className="mt-4 text-sm text-muted">
-              <summary className="cursor-pointer text-center">Topic scores for this sample</summary>
-              <ul className="mt-2 space-y-1">
-                {topics.map(topic => (
-                  <li className="flex justify-between gap-2" key={topic.topicId}>
-                    {topic.label}<span className="whitespace-nowrap">{topic.correct} / {topic.total}</span>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
         </section>
       </div>
     </div>

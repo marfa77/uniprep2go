@@ -78,6 +78,18 @@ describe("PracticeResults", () => {
     ));
   }
 
+  it("puts topic scores above the offer, weakest first, and folds long lists", () => {
+    const ids = config.topics.slice(0, 5).map((topic) => topic.id);
+    // Two questions per topic; the later the topic, the fewer correct.
+    render({ report: makeReport(["A", "A", "A", "A", "A", "B", "A", "B", "B", "B"], ids.flatMap((id) => [id, id])) });
+    const text = container.textContent!;
+    expect(text.indexOf("Your topics, weakest first")).toBeLessThan(text.indexOf("Practice all 10 topics"));
+    const rows = [...container.querySelectorAll("li")].map((row) => row.textContent!).filter((row) => / of 2$/.test(row));
+    expect(rows).toHaveLength(5);
+    expect(rows[0]).toBe(`${config.topics[4].label}0 of 2`);
+    expect(text).toContain("2 more topics");
+  });
+
   it("shows the sample score, one available mistake and only this exam's benefits", () => {
     render();
     const heading = container.querySelector("#mock-results-heading");
