@@ -3,7 +3,6 @@ import { categoryLabels, type DeckCategory } from "./decks";
 import { buildMergedDeckFaqs } from "./deck-faq";
 import {
   deckHasExamPassSurface,
-  examPassDeckCheckoutUrl,
   examPassDeckJsonLdDescription,
   examPassDeckJsonLdProductName,
 } from "./exam-pass-deck-surface";
@@ -12,7 +11,7 @@ import { absoluteUrl, siteConfig } from "./site";
 const EDUCATION_QA_DISALLOWED_SCRIPTS =
   /[\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/;
 
-function stripMarkupForSchema(text: string): string {
+export function stripMarkupForSchema(text: string): string {
   return text
     .replace(/<[^>]+>/g, " ")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
@@ -83,7 +82,7 @@ export function buildDeckEducationQuizJsonLd(deck: AvailableDeck) {
 
 type ProductOfferInput = Pick<
   AvailableDeck,
-  "checkoutUrl" | "checkoutSeller" | "price" | "pricePending"
+  "slug" | "checkoutSeller" | "price" | "pricePending"
 >;
 
 export function getProductImages(deck: Pick<AvailableDeck, "sampleCards" | "coverImage">) {
@@ -109,7 +108,8 @@ export function buildProductOffer(deck: ProductOfferInput) {
 
   return {
     "@type": "Offer" as const,
-    url: deck.checkoutUrl,
+    // The page, not the checkout address: robots.txt keeps crawlers out of /api/stripe.
+    url: absoluteUrl(`/decks/${deck.slug}`),
     availability: "https://schema.org/InStock",
     price: deck.price.amount,
     priceCurrency: deck.price.currency,
@@ -124,6 +124,7 @@ export function buildProductOffer(deck: ProductOfferInput) {
         value: 0,
         currency: deck.price.currency,
       },
+      shippingDestination: { "@type": "DefinedRegion" as const, addressCountry: "US" },
       deliveryTime: {
         "@type": "ShippingDeliveryTime" as const,
         handlingTime: {
@@ -143,7 +144,10 @@ export function buildProductOffer(deck: ProductOfferInput) {
     hasMerchantReturnPolicy: {
       "@type": "MerchantReturnPolicy" as const,
       applicableCountry: "US",
-      returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+      // Same promise as the refund section of /terms.
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: 14,
+      returnFees: "https://schema.org/FreeReturn",
       merchantReturnLink: absoluteUrl("/terms"),
     },
   };
@@ -151,20 +155,13 @@ export function buildProductOffer(deck: ProductOfferInput) {
 
 export function buildProductJsonLd(deck: AvailableDeck) {
   const examPass = deckHasExamPassSurface(deck.slug);
-  const offerInput: ProductOfferInput = examPass
-    ? {
-        ...deck,
-        checkoutUrl: examPassDeckCheckoutUrl(deck.slug) ?? deck.checkoutUrl,
-      }
-    : deck;
-  const offer = buildProductOffer(offerInput);
+  const offer = buildProductOffer(deck);
   const image = getProductImages(deck);
 
   if (!offer || image.length === 0) {
     return null;
   }
 
-  const today = new Date().toISOString().slice(0, 10);
   const productName = examPass ? examPassDeckJsonLdProductName(deck) : deck.title;
   const productDescription = examPass ? examPassDeckJsonLdDescription(deck) : deck.directAnswer;
 
@@ -177,9 +174,8 @@ export function buildProductJsonLd(deck: AvailableDeck) {
     image,
     brand: {
       "@type": "Brand" as const,
-      name: deck.checkoutSeller,
+      name: deck.checkoutSeller === "Prep2Go" ? "Prep2Go" : siteConfig.name,
     },
-    dateModified: today,
     offers: offer,
   };
 }
@@ -202,7 +198,7 @@ export function buildDeckPageJsonLd(deck: AvailableDeck) {
           ? examPassDeckJsonLdDescription(deck)
           : deck.directAnswer,
         url: deckUrl,
-        dateModified: product?.dateModified,
+        dateModified: deck.lastUpdated,
         isPartOf: {
           "@id": `${siteConfig.url}/#website`,
         },
@@ -280,16 +276,13 @@ export function buildSiteOrganizationJsonLd() {
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     url: siteConfig.url,
+    logo: absoluteUrl("/brand/uniprep2go-logo.png"),
     description: siteConfig.primaryPositioning,
     publishingPrinciples: `${siteConfig.url}/about`,
     contactPoint: {
       "@type": "ContactPoint" as const,
       email: siteConfig.contactEmail,
       contactType: "customer support",
-    },
-    areaServed: {
-      "@type": "Country" as const,
-      name: siteConfig.primaryMarket,
     },
     knowsAbout: siteConfig.primaryUseCases,
     sameAs: ["https://www.threads.com/@uniprep2go"],

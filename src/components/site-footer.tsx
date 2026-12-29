@@ -7,6 +7,22 @@ import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types
 import { getCivicFooterCopy } from "@/lib/mock-exams/civic-mock-footer-copy";
 import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 
+/** Every page links here, so keep it to pages people search for. */
+const footerLinks = [
+  { href: "/mock-exams", label: "Practice tests" },
+  { href: "/mock-exams/cfa-level-1-readiness-check", label: "CFA Level 1 practice test" },
+  { href: "/mock-exams/cfa-level-2-readiness-check", label: "CFA Level 2 practice exam" },
+  { href: "/mock-exams/frm-part-1-readiness-check", label: "FRM Part 1 practice test" },
+  { href: "/mock-exams/sie-full-mock", label: "SIE practice test" },
+  { href: "/cfa-level-1-formula-sheet", label: "CFA Level 1 formula sheet" },
+  { href: "/cfa-level-2-formula-sheet", label: "CFA Level 2 formula sheet" },
+  { href: "/decks", label: "Decks" },
+  { href: "/anki-starter-kit", label: "Anki starter kit" },
+  { href: "/study-in-telegram", label: "Study in Telegram" },
+  { href: "/faq", label: "Questions" },
+  { href: "/login", label: "Sign in" },
+] as const;
+
 export function SiteFooter({
   chromeLocale,
 }: {
@@ -47,42 +63,11 @@ export function SiteFooter({
           </>
         ) : (
           <>
-            <Link className="hover:text-ink" href="/mock-exams/cfa-level-1-readiness-check">
-              CFA Level 1 practice test
-            </Link>
-            <Link className="hover:text-ink" href="/mock-exams">
-              Practice tests
-            </Link>
-            <Link className="hover:text-ink" href="/decks/cfa-level-1-anki-deck">
-              CFA Level 1 deck
-            </Link>
-            <Link className="hover:text-ink" href="/decks">
-              Decks
-            </Link>
-            <Link className="hover:text-ink" href="/study-in-telegram">
-              Study in Telegram
-            </Link>
-            <Link className="hover:text-ink" href="/anki-starter-kit">
-              Anki starter kit
-            </Link>
-            <Link className="hover:text-ink" href="/how-to-import-cfa-anki-deck">
-              Import CFA Anki deck
-            </Link>
-            <Link className="hover:text-ink" href="/best-frm-part-1-anki-deck">
-              Best FRM Part 1 Anki deck
-            </Link>
-            <Link className="hover:text-ink" href="/faq">
-              Questions
-            </Link>
-            <Link className="hover:text-ink" href="/login">
-              Sign in
-            </Link>
-            <Link className="hover:text-ink" href="/privacy">
-              Privacy
-            </Link>
-            <Link className="hover:text-ink" href="/terms">
-              Terms
-            </Link>
+            {footerLinks.map((link) => (
+              <Link className="hover:text-ink" href={link.href} key={link.href}>
+                {link.label}
+              </Link>
+            ))}
           </>
         )}
         <CookieSettingsFooterLink

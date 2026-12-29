@@ -309,7 +309,6 @@ export default async function MockExamPage({
   const bankLoad = await loadLiveQuestionBank(slug);
   const questions = bankLoad.ok ? bankLoad.questions : [];
   const runnable = bankLoad.ok && hasServeableMockBank(slug, questions);
-  const jsonLd = buildMockExamPageJsonLd(config);
   const seoCopy = buildMockSeoPageCopy(config);
   const displayHeadline = civicLandingDisplayHeadline(config.slug, seoCopy.headline);
   const displayEyebrow = civicLandingEyebrow(config.slug, mockEyebrow(config));
@@ -328,6 +327,7 @@ export default async function MockExamPage({
         )
       : [];
   const showSampleQuestions = sampleQuestions.length > 0;
+  const jsonLd = buildMockExamPageJsonLd(config, civicPageLocale ? [] : sampleQuestions);
   const linkedDeckCatalog = getCatalogDeckBySlug(config.linkedDeckSlug);
   const examFactsProfile = getExamFactsProfileForDeck(config.linkedDeckSlug);
   const official = civicPageLocale

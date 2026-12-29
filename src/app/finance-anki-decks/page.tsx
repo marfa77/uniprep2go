@@ -253,7 +253,7 @@ export default async function FinanceAnkiDecksPage() {
         </section>
 
         <section className="mt-12 max-w-3xl">
-          <h2 className="text-2xl font-semibold tracking-tight">Free CFA formula sheets</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">Formula sheets and guides</h2>
           <p className="mt-3 text-base leading-8 text-[#4f493e]">
             Key formulas by topic for{" "}
             <Link className="font-medium text-navy underline underline-offset-4" href="/cfa-level-1-formula-sheet">
@@ -262,6 +262,13 @@ export default async function FinanceAnkiDecksPage() {
             and{" "}
             <Link className="font-medium text-navy underline underline-offset-4" href="/cfa-level-2-formula-sheet">
               CFA Level 2
+            </Link>
+            .
+          </p>
+          <p className="mt-3 text-base leading-8 text-[#4f493e]">
+            Preparing for FRM? Read{" "}
+            <Link className="font-medium text-navy underline underline-offset-4" href="/best-frm-part-1-anki-deck">
+              how to choose an FRM Part 1 deck
             </Link>
             .
           </p>

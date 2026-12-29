@@ -2,7 +2,6 @@
  * Buyer-facing copy when a deck is sold via Exam Pass (live linked mock), not as a standalone file SKU.
  */
 import type { CatalogAvailableDeck } from "@/lib/decks";
-import { formatDeckContentLabel } from "@/lib/decks";
 import type { PricedDeck } from "@/lib/checkout-pricing";
 import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
 import { examPassPdfSlug } from "@/lib/exam-pass-materials";
@@ -50,17 +49,16 @@ export function examPassDeckJsonLdProductName(deck: Pick<DeckCopyDeck, "shortNam
 }
 
 export function examPassDeckJsonLdDescription(deck: DeckCopyDeck): string {
-  const content = formatDeckContentLabel(deck as CatalogAvailableDeck);
   const sku = deckExamSku(deck.slug);
   if (sku && !sku.mockSlug) {
     return (
-      `${EXAM_PASS_OFFER} for ${deck.shortName}: downloadable ${content} (${deck.facts.cards}). ` +
+      `${EXAM_PASS_OFFER} for ${deck.shortName}: downloadable Anki deck (${deck.facts.cards} cards). ` +
       `One-time $${EXAM_PASS_PRICE_USD} lifetime access on uniprep2go.study. Not official exam material.`
     );
   }
   return (
     `${EXAM_PASS_OFFER} for ${deck.shortName}: unlimited full-length mocks and readiness checks for this exam, ` +
-    `on-site flip mode for its question bank, and the downloadable ${content} (${deck.facts.cards} cards). ` +
+    `on-site flip mode for its question bank, and the downloadable Anki deck (${deck.facts.cards} cards). ` +
     `${EXAM_PASS_SCOPE_LINE}. Not official exam material.`
   );
 }
