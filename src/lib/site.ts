@@ -26,9 +26,9 @@ export const siteConfig = {
   primaryUseCases: [
     "FINRA SIE, Series 7, and Series 63 exam prep",
     "US insurance and California real estate licensing exam prep",
-    "CFA Level 1 / FRM Part 1 Anki + timed mocks (first free) + formula sheets",
-    "Other US licensing and specialty exam practice tests (also on this site)",
-    "Language decks and EU citizenship prep live on Prep2Go; UniPrep keeps timed mocks indexed (free 25-question diagnostic)",
+    "CFA and FRM exam prep: practice tests, Anki decks and formula sheets",
+    "US licensing, healthcare and trade certification practice tests",
+    "Citizenship test practice",
   ],
   contactEmail: "support@uniprep2go.study",
   customDeckInquiry: {

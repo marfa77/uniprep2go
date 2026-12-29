@@ -35,15 +35,16 @@ describe("product json-ld", () => {
       "@type": "Offer",
       price: 13.5,
       priceCurrency: "USD",
-      url: pricedDeck.checkoutUrl,
+      url: `https://uniprep2go.study/decks/${pricedDeck.slug}`,
     });
     expect(offer?.shippingDetails?.shippingRate).toMatchObject({
       value: 0,
       currency: "USD",
     });
-    expect(offer?.hasMerchantReturnPolicy?.returnPolicyCategory).toBe(
-      "https://schema.org/MerchantReturnNotPermitted",
-    );
+    expect(offer?.hasMerchantReturnPolicy).toMatchObject({
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: 14,
+    });
   });
 
   it("omits product schema when price is pending", () => {
@@ -87,7 +88,7 @@ describe("product json-ld", () => {
     const breadcrumb = graph.find((node) => node["@type"] === "BreadcrumbList");
 
     expect(product).toMatchObject({
-      brand: { "@type": "Brand", name: "PixID Studio" },
+      brand: { "@type": "Brand", name: "UniPrep2Go" },
       image: [
         "https://uniprep2go.study/samples/cfa-level-1-anki-deck-sample-1.webp",
         "https://uniprep2go.study/samples/cfa-level-1-anki-deck-sample-2.webp",
@@ -161,10 +162,7 @@ describe("product json-ld", () => {
         "@type": "ContactPoint",
         email: "support@uniprep2go.study",
       },
-      areaServed: {
-        "@type": "Country",
-        name: "United States",
-      },
+      logo: "https://uniprep2go.study/brand/uniprep2go-logo.png",
       knowsAbout: expect.arrayContaining([
         "FINRA SIE, Series 7, and Series 63 exam prep",
       ]),
@@ -176,4 +174,22 @@ describe("product json-ld", () => {
       },
     });
   });
+});
+
+it("marks up sample answers only when the page shows them", async () => {
+  const { buildMockExamPageJsonLd } = await import("./mock-exams/llm");
+  const { getMockExamConfig } = await import("./mock-exams/configs");
+  const { getQuestionBank } = await import("./mock-exams/question-bank");
+  const config = getMockExamConfig("frm-part-1-readiness-check")!;
+  const quiz = (samples: ReturnType<typeof getQuestionBank>) =>
+    buildMockExamPageJsonLd(config, samples)["@graph"].find((node) => node["@type"] === "Quiz") as { hasPart?: unknown[] };
+  expect(quiz([]).hasPart).toBeUndefined();
+  const [question] = getQuestionBank(config.slug);
+  const correct = question.options.find((option) => option.id === question.correctOptionId)!.text;
+  expect(quiz([question]).hasPart).toEqual([
+    expect.objectContaining({
+      eduQuestionType: "Flashcard",
+      acceptedAnswer: { "@type": "Answer", text: expect.stringContaining(correct.slice(0, 20)) },
+    }),
+  ]);
 });

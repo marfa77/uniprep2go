@@ -8,7 +8,7 @@ import {
   buildMockSeoPageCopy,
   getMockSeoProfile,
 } from "./seo";
-import type { MockAccessMode, MockExamConfig } from "./types";
+import type { MockAccessMode, MockExamConfig, MockQuestion } from "./types";
 import { freeSessionFacts, freeVersionLine } from "./free-diagnostic";
 import { curatedCivicJsonLdFreeOffer, hasCuratedPreview } from "./free-preview";
 import { getMockOfficialResources } from "./official-resources";
@@ -34,6 +34,7 @@ import { isMockVerticalHubRoutable, mockVerticalHubHref } from "../mock-vertical
 import { civicMockPageUiLocale } from "./civic-mock-ui-slugs";
 import { getCivicPageEnrichmentCopy } from "./civic-mock-page-enrichment-copy";
 import { buildCivicMockExamFaqs, civicJsonLdExamPassOfferDescription } from "./civic-mock-faq";
+import { stripMarkupForSchema } from "@/lib/product-jsonld";
 import { examPassCheckoutLabelForLocale } from "./mock-result-copy";
 import {
   buildExamFactsMarkdownSection,
@@ -315,7 +316,8 @@ export function buildFeaturedMockItemListJsonLd(slugs: string[]) {
   };
 }
 
-export function buildMockExamPageJsonLd(config: MockExamConfig) {
+/** `workedSamples`: the sample questions whose answers the page shows. Google asks that marked-up answers be visible. */
+export function buildMockExamPageJsonLd(config: MockExamConfig, workedSamples: MockQuestion[] = []) {
   if (isFrExamenCiviqueMockSlug(config.slug)) {
     return buildFrExamenCiviqueMockPageJsonLd(config);
   }
@@ -412,6 +414,26 @@ export function buildMockExamPageJsonLd(config: MockExamConfig) {
         about: certifierOrg,
         isAccessibleForFree: config.accessMode === "free_demand_test",
         offers: mockOffers,
+        ...(workedSamples.length > 0
+          ? {
+              hasPart: workedSamples.map((question) => ({
+                "@type": "Question" as const,
+                eduQuestionType: "Flashcard",
+                text: stripMarkupForSchema(question.prompt),
+                acceptedAnswer: {
+                  "@type": "Answer" as const,
+                  text: stripMarkupForSchema(
+                    [
+                      question.options.find((option) => option.id === question.correctOptionId)?.text,
+                      question.explanation,
+                    ]
+                      .filter(Boolean)
+                      .join(" — "),
+                  ),
+                },
+              })),
+            }
+          : {}),
       },
       {
         "@type": "FAQPage",
