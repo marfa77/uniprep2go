@@ -34,7 +34,7 @@ import { isMockVerticalHubRoutable, mockVerticalHubHref } from "../mock-vertical
 import { civicMockPageUiLocale } from "./civic-mock-ui-slugs";
 import { getCivicPageEnrichmentCopy } from "./civic-mock-page-enrichment-copy";
 import { buildCivicMockExamFaqs, civicJsonLdExamPassOfferDescription } from "./civic-mock-faq";
-import { stripMarkupForSchema } from "@/lib/product-jsonld";
+import { quizEducationalAlignment, stripMarkupForSchema } from "@/lib/product-jsonld";
 import { examPassCheckoutLabelForLocale } from "./mock-result-copy";
 import {
   buildExamFactsMarkdownSection,
@@ -416,6 +416,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig, workedSamples: M
         offers: mockOffers,
         ...(workedSamples.length > 0
           ? {
+              educationalAlignment: quizEducationalAlignment(vertical?.label ?? config.title),
               hasPart: workedSamples.map((question) => ({
                 "@type": "Question" as const,
                 eduQuestionType: "Flashcard",
