@@ -186,6 +186,9 @@ it("marks up sample answers only when the page shows them", async () => {
   expect(quiz([]).hasPart).toBeUndefined();
   const [question] = getQuestionBank(config.slug);
   const correct = question.options.find((option) => option.id === question.correctOptionId)!.text;
+  expect(quiz([question])).toMatchObject({
+    educationalAlignment: [{ alignmentType: "educationalSubject" }, { alignmentType: "educationalLevel" }],
+  });
   expect(quiz([question]).hasPart).toEqual([
     expect.objectContaining({
       eduQuestionType: "Flashcard",

@@ -49,6 +49,16 @@ export function isDeckEducationQaEligible(
   );
 }
 
+const QUIZ_LEVEL = "Exam preparation";
+
+/** Subject and level of a quiz, in the form Google's Education Q&A docs ask for. */
+export function quizEducationalAlignment(subject: string) {
+  return [
+    { "@type": "AlignmentObject" as const, alignmentType: "educationalSubject", targetName: subject },
+    { "@type": "AlignmentObject" as const, alignmentType: "educationalLevel", targetName: QUIZ_LEVEL },
+  ];
+}
+
 export function buildDeckEducationQuizJsonLd(deck: AvailableDeck) {
   if (!isDeckEducationQaEligible(deck)) {
     return null;
@@ -76,6 +86,8 @@ export function buildDeckEducationQuizJsonLd(deck: AvailableDeck) {
     name: `${deck.shortName} sample flashcards`,
     url: `${deckUrl}#sample-cards`,
     educationalLevel: "Professional certification prep",
+    about: { "@type": "Thing" as const, name: deck.shortName },
+    educationalAlignment: quizEducationalAlignment(categoryLabels[deck.category as DeckCategory]),
     hasPart,
   };
 }
