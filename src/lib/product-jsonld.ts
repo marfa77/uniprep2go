@@ -7,6 +7,7 @@ import {
   deckHasExamPassSurface,
   examPassDeckJsonLdProductName,
 } from "./exam-pass-deck-surface";
+import { buildDeckSeoHeadline } from "./deck-seo";
 import { inlineMarkdownToText } from "./inline-markdown-text";
 import { absoluteUrl, siteConfig } from "./site";
 
@@ -177,7 +178,7 @@ export function buildProductJsonLd(deck: AvailableDeck) {
     return null;
   }
 
-  const productName = examPass ? examPassDeckJsonLdProductName(deck) : deck.title;
+  const productName = examPass ? examPassDeckJsonLdProductName(deck) : buildDeckSeoHeadline(deck);
   // The pitch under the page headline, word for word.
   const productDescription = inlineMarkdownToText(getDeckShortPitch(deck));
 
@@ -211,7 +212,7 @@ export function buildDeckPageJsonLd(deck: AvailableDeck) {
       {
         "@type": "WebPage" as const,
         "@id": `${deckUrl}#webpage`,
-        name: deckHasExamPassSurface(deck.slug) ? examPassDeckJsonLdProductName(deck) : deck.title,
+        name: deckHasExamPassSurface(deck.slug) ? examPassDeckJsonLdProductName(deck) : buildDeckSeoHeadline(deck),
         description: pitch,
         url: deckUrl,
         dateModified: deck.lastUpdated,

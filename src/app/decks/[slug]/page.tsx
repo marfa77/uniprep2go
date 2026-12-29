@@ -444,11 +444,10 @@ export default async function DeckPage({
                 hasDeck={examSkuHasDeck}
                 priceLabel={priceLabel}
                 productName={
-                  isFrExamenCiviqueDeckSlug(deck.slug)
-                    ? undefined // The French page's headline is the product name.
-                    : deckHasExamPassSurface(deck.slug)
-                      ? examPassDeckJsonLdProductName(deck)
-                      : deck.title
+                  // Elsewhere the page headline is the product name.
+                  deckHasExamPassSurface(deck.slug) && !isFrExamenCiviqueDeckSlug(deck.slug)
+                    ? examPassDeckJsonLdProductName(deck)
+                    : undefined
                 }
               />
             ) : (
