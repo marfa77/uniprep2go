@@ -183,3 +183,55 @@ export function aggregateCampaignFunnels(events: FunnelEvent[]): CampaignFunnelC
 
   return [...map.values()].sort((a, b) => b.mockLandingView - a.mockLandingView);
 }
+
+export const PAGE_FUNNEL_STEPS = [
+  { key: "started", label: "Started", names: ["mock_started"] },
+  { key: "completed", label: "Finished", names: ["mock_completed"] },
+  { key: "result", label: "Saw result", names: ["mock_result_view"] },
+  {
+    key: "payClick",
+    label: "Pay click",
+    names: ["checkout_click", "mock_pass_checkout_click", "bank_pass_checkout_click", "postmock_offer_checkout_started"],
+  },
+  { key: "formShown", label: "Payment form", names: ["checkout_form_shown"] },
+  { key: "closed", label: "Closed it", names: ["checkout_window_closed"] },
+  { key: "failed", label: "Failed", names: ["checkout_failed"] },
+  { key: "purchase", label: "Bought", names: ["purchase"] },
+] as const satisfies ReadonlyArray<{ key: string; label: string; names: readonly FunnelEvent["name"][] }>;
+
+export type PageFunnelRow = { page: string } & Record<(typeof PAGE_FUNNEL_STEPS)[number]["key"], number>;
+
+/** People, not clicks: each visitor counts once per step on a page. The first row is the whole site. */
+export function aggregatePageFunnels(events: FunnelEvent[]): PageFunnelRow[] {
+  const pages = new Map<string, Map<string, Set<string>>>();
+  const add = (page: string, step: string, person: string) => {
+    const steps = pages.get(page) ?? new Map<string, Set<string>>();
+    pages.set(page, steps);
+    steps.set(step, (steps.get(step) ?? new Set()).add(person));
+  };
+
+  for (const event of events) {
+    const step = PAGE_FUNNEL_STEPS.find(({ names }) => (names as readonly string[]).includes(event.name));
+    if (!step) continue;
+    const person = event.visitorId?.trim() || event.eventId;
+    const page = event.path?.split(/[?#]/)[0].replace(/\/$/, "") || "/";
+    add("All pages", step.key, person);
+    add(page, step.key, person);
+  }
+
+  return [...pages]
+    .map(([page, steps]) => ({
+      page,
+      ...(Object.fromEntries(PAGE_FUNNEL_STEPS.map(({ key }) => [key, steps.get(key)?.size ?? 0])) as Omit<
+        PageFunnelRow,
+        "page"
+      >),
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.page === "All pages") - Number(a.page === "All pages") ||
+        b.purchase - a.purchase ||
+        b.payClick - a.payClick ||
+        b.started - a.started,
+    );
+}
