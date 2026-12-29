@@ -142,7 +142,7 @@ describe("civic localized FAQs", () => {
     const config = getMockExamConfig("polish-citizenship-readiness-check")!;
     const locale = civicMockPageUiLocale(config.slug)!;
     const graph = buildMockExamPageJsonLd(config)["@graph"];
-    const quiz = graph.find((n) => n["@type"] === "Quiz") as {
+    const quiz = graph.find((n) => n["@type"] === "LearningResource") as {
       offers?: Array<{ price: number; description?: string }>;
     };
     const freeOffer = quiz.offers?.find((o) => o.price === 0);

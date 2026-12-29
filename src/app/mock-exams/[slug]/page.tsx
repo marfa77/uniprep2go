@@ -130,7 +130,6 @@ import {
   FR_EXAMEN_CIVIQUE_DECK_SLUG,
   FR_EXAMEN_CIVIQUE_HEADER_CTA,
   FR_EXAMEN_CIVIQUE_HERO_LINE,
-  FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL,
   FR_EXAMEN_CIVIQUE_MOCK_EYEBROW,
   FR_EXAMEN_CIVIQUE_SAMPLE_QUESTION_IDS,
   FR_EXAMEN_CIVIQUE_SAMPLE_SECTION_HEADING,
@@ -531,16 +530,7 @@ export default async function MockExamPage({
         {/* On phones the first screen is short, so the breadcrumb and
             eyebrow give way there to keep the free start button visible above it. */}
         <div className={practice ? undefined : "max-sm:hidden"}>
-          <MockExamBreadcrumb
-            chromeLocale={civicPageLocale}
-            config={clientConfig}
-            enrichment={civicEnrichment ?? undefined}
-            verticalLabelOverride={
-              isFrExamenCiviqueMockSlug(config.slug)
-                ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
-                : undefined
-            }
-          />
+          <MockExamBreadcrumb config={clientConfig} />
         </div>
 
         <p className={`${practice ? "" : "max-sm:hidden "}mt-5 text-sm tracking-normal text-[#1f3a5f] sm:text-base`}>

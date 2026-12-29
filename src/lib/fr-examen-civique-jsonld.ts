@@ -1,18 +1,18 @@
 import type { AvailableDeck } from "@/lib/decks";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
-import { buildMockExamFaqs } from "@/lib/mock-exams/seo";
+import { buildCivicMockExamFaqs } from "@/lib/mock-exams/civic-mock-faq";
 import { getMockOfficialResources } from "@/lib/mock-exams/official-resources";
 import { getVerticalDefinition } from "@/lib/mock-exams/taxonomy";
-import { freeSessionFacts, freeVersionLine } from "@/lib/mock-exams/free-diagnostic";
-import { mockExamHubBreadcrumbLabel } from "@/lib/mock-exams/llm";
+import { freeSessionFacts } from "@/lib/mock-exams/free-diagnostic";
+import { buildMockBreadcrumbList } from "@/lib/mock-exams/mock-breadcrumb";
+import { inlineMarkdownToText } from "@/lib/inline-markdown-text";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
 import {
   EXAM_PASS_PRICE_USD,
   EXAM_PASS_PRODUCT_NAME,
 } from "@/lib/mock-exams/exam-pass-buyer";
-import { examPassPublicCheckoutUrl } from "@/lib/payments-client-checkout";
 import { buildDeckPageJsonLd } from "@/lib/product-jsonld";
-import { buildMergedDeckFaqs } from "@/lib/deck-faq";
+import { visibleDeckFaqs } from "@/lib/deck-faq";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { buildMockSeoDescription } from "@/lib/mock-exams/seo";
 import {
@@ -22,13 +22,13 @@ import { FR_EXAMEN_CIVIQUE_DECK_SEO } from "@/lib/fr-examen-civique-deck-surface
 import { FR_EXAMEN_CIVIQUE_SEO } from "@/lib/fr-examen-civique-mock-surface";
 
 export function buildFrExamenCiviqueMockPageJsonLd(config: MockExamConfig) {
-  const faqs = buildMockExamFaqs(config);
+  // The builder the page itself uses.
+  const faqs = buildCivicMockExamFaqs(config, "fr");
   const pageUrl = absoluteUrl(`/mock-exams/${config.slug}`);
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   const seoDescription = buildMockSeoDescription(config);
   const official = getMockOfficialResources(config);
   const vertical = getVerticalDefinition(config.verticalId);
-  const verticalUrl = absoluteUrl(`/mock-exams/v/${config.verticalId}`);
   const clusterImage = absoluteUrl(
     `/images/mock-clusters/${vertical?.imageType ?? config.verticalId}.webp`,
   );
@@ -60,7 +60,7 @@ export function buildFrExamenCiviqueMockPageJsonLd(config: MockExamConfig) {
                   price: EXAM_PASS_PRICE_USD,
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock",
-                  url: examPassPublicCheckoutUrl(config.slug) ?? pageUrl,
+                  url: pageUrl,
                 },
               ]
             : []),
@@ -88,14 +88,13 @@ export function buildFrExamenCiviqueMockPageJsonLd(config: MockExamConfig) {
         significantLink: official.sources.map((source) => source.url),
       },
       {
-        "@type": "Quiz",
+        "@type": "LearningResource",
         "@id": `${pageUrl}#quiz`,
         name: FR_EXAMEN_CIVIQUE_SEO.headline,
         description: seoDescription,
         url: pageUrl,
         inLanguage: "fr-FR",
         educationalLevel: "Préparation examen civique",
-        numberOfQuestions: config.questionCount,
         timeRequired: `PT${freeDurationMinutes}M`,
         about: certifierOrg,
         isAccessibleForFree: config.accessMode === "free_demand_test",
@@ -110,48 +109,18 @@ export function buildFrExamenCiviqueMockPageJsonLd(config: MockExamConfig) {
           name: faq.question,
           acceptedAnswer: {
             "@type": "Answer",
-            text: faq.answer,
+            text: inlineMarkdownToText(faq.answer),
           },
         })),
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Accueil",
-            item: siteConfig.url,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: mockExamHubBreadcrumbLabel(),
-            item: absoluteUrl("/mock-exams"),
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: vertical?.label ?? config.verticalId,
-            item: verticalUrl,
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            name: FR_EXAMEN_CIVIQUE_SEO.headline,
-            item: pageUrl,
-          },
-        ],
-      },
+      buildMockBreadcrumbList(config),
     ],
   };
 }
 
 export function buildFrExamenCiviqueDeckPageJsonLd(deck: AvailableDeck) {
   const base = buildDeckPageJsonLd(deck);
-  const deckUrl = absoluteUrl(`/decks/${deck.slug}`);
-  const faqs = buildMergedDeckFaqs(deck);
+  const faqs = visibleDeckFaqs(deck);
 
   const graph = base["@graph"].map((node) => {
     if (node["@type"] === "WebPage") {
@@ -173,23 +142,8 @@ export function buildFrExamenCiviqueDeckPageJsonLd(deck: AvailableDeck) {
         })),
       };
     }
-    if (node["@type"] === "Product" && typeof node.description === "string") {
-      return {
-        ...node,
-        name: FR_EXAMEN_CIVIQUE_DECK_SEO.headline,
-        description: FR_EXAMEN_CIVIQUE_DECK_SEO.description.replace(
-          /\bStripe\b/gi,
-          "paiement sécurisé",
-        ),
-      };
-    }
-    if (node["@type"] === "BreadcrumbList" && Array.isArray(node.itemListElement)) {
-      return {
-        ...node,
-        itemListElement: node.itemListElement.map((item, index) =>
-          index === 0 ? { ...item, name: "Accueil" } : item,
-        ),
-      };
+    if (node["@type"] === "Product") {
+      return { ...node, name: FR_EXAMEN_CIVIQUE_DECK_SEO.headline };
     }
     return node;
   });

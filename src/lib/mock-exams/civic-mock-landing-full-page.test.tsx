@@ -357,11 +357,7 @@ async function renderFullCivicLandingHtml(slug: string): Promise<string> {
   const bodyHtml = renderToStaticMarkup(
     <div>
       <a href="#main-content">{navCopy.skipToContent}</a>
-      <MockExamBreadcrumb
-        chromeLocale={locale}
-        config={clientConfig}
-        enrichment={enrichment}
-      />
+      <MockExamBreadcrumb config={clientConfig} />
       <p>{civicLandingEyebrow(slug, config.examBody)}</p>
       <h1>{headline}</h1>
       <p>{heroLead}</p>

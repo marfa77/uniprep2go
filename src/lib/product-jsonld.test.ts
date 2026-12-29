@@ -182,14 +182,15 @@ it("marks up sample answers only when the page shows them", async () => {
   const { getQuestionBank } = await import("./mock-exams/question-bank");
   const config = getMockExamConfig("frm-part-1-readiness-check")!;
   const quiz = (samples: ReturnType<typeof getQuestionBank>) =>
-    buildMockExamPageJsonLd(config, samples)["@graph"].find((node) => node["@type"] === "Quiz") as { hasPart?: unknown[] };
-  expect(quiz([]).hasPart).toBeUndefined();
+    buildMockExamPageJsonLd(config, samples)["@graph"].find((node) => node["@type"] === "Quiz");
+  // Google requires marked-up questions in a Quiz, so without samples there is none.
+  expect(quiz([])).toBeUndefined();
   const [question] = getQuestionBank(config.slug);
   const correct = question.options.find((option) => option.id === question.correctOptionId)!.text;
   expect(quiz([question])).toMatchObject({
     educationalAlignment: [{ alignmentType: "educationalSubject" }, { alignmentType: "educationalLevel" }],
   });
-  expect(quiz([question]).hasPart).toEqual([
+  expect((quiz([question]) as { hasPart?: unknown[] }).hasPart).toEqual([
     expect.objectContaining({
       eduQuestionType: "Flashcard",
       acceptedAnswer: { "@type": "Answer", text: expect.stringContaining(correct.slice(0, 20)) },

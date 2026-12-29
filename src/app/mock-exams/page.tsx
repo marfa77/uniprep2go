@@ -5,6 +5,7 @@ import { HubAboutIntro } from "@/components/hubs/hub-about-section";
 import { mergeHubFaqs } from "@/components/hubs/hub-about-section";
 import { MockExamsFamilyIndex } from "@/components/mock-exams/mock-exams-family-index";
 import { MockExamsHubCatalog } from "@/components/mock-exams/mock-exams-hub-catalog";
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
 import { buildHubBreadcrumbJsonLd } from "@/lib/hub-breadcrumb-jsonld";
 import { getHubIntro } from "@/lib/hub-intros";
 import { OfficialSourceTrustStrip } from "@/components/official-source-trust";
@@ -165,6 +166,7 @@ export default function MockExamsIndexPage() {
         id="main-content"
         tabIndex={-1}
       >
+        <BreadcrumbTrail className="mb-6 text-sm text-[#5f5749]" list={buildHubBreadcrumbJsonLd("/mock-exams")} pageUrl={absoluteUrl("/mock-exams")} />
         <h1 className="text-5xl tracking-tight text-ink">Practice tests</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">
           Timed practice tests in finance, licensing, healthcare, building, trades and citizenship. Each one

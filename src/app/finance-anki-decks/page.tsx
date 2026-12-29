@@ -14,6 +14,7 @@ import { fitMetaDescription, finalize, leafPageTitle, shouldIndexMockExam } from
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { HubAboutIntro } from "@/components/hubs/hub-about-section";
 import { mergeHubFaqs } from "@/components/hubs/hub-about-section";
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
 import { buildHubBreadcrumbJsonLd } from "@/lib/hub-breadcrumb-jsonld";
 import { getHubIntro } from "@/lib/hub-intros";
 import { buildCatalogItemListJsonLd } from "@/lib/product-jsonld";
@@ -158,6 +159,7 @@ export default async function FinanceAnkiDecksPage() {
         id="main-content"
         tabIndex={-1}
       >
+        <BreadcrumbTrail className="mb-6 text-sm text-[#5f5749]" list={buildHubBreadcrumbJsonLd("/finance-anki-decks")} pageUrl={absoluteUrl("/finance-anki-decks")} />
         <h1 className="text-5xl tracking-tight text-ink">Finance</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">
           CFA, FRM, and FINRA securities prep — each exam has a timed mock and a deck. The first mock attempt is

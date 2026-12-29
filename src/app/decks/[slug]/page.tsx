@@ -3,6 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FunnelTracker } from "@/components/funnel-tracker";
 import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
+import { buildDeckBreadcrumbList } from "@/lib/deck-breadcrumb";
+import { deckHasExamPassSurface, examPassDeckJsonLdProductName } from "@/lib/exam-pass-deck-surface";
+import { absoluteUrl } from "@/lib/site";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -117,7 +121,6 @@ import {
 import {
   FR_EXAMEN_CIVIQUE_HEADER_CTA,
   FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL,
-  FR_EXAMEN_CIVIQUE_MOCK_SLUG,
   FR_EXAMEN_CIVIQUE_EXAM_CYCLE,
   FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE,
   isFrExamenCiviqueDeckSlug,
@@ -403,36 +406,11 @@ export default async function DeckPage({
               ? FLANDERS_MO_INTEGRATION_LABEL
               : categoryLabels[deck.category]}
         </p>
-        <nav aria-label="Breadcrumb" className="mt-3 text-sm text-[#5f5749]">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li>
-              <Link className="hover:text-[#18140f] hover:underline" href="/">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link
-                className="hover:text-[#18140f] hover:underline"
-                href={
-                  isFrExamenCiviqueDeckSlug(deck.slug)
-                    ? `/mock-exams/${FR_EXAMEN_CIVIQUE_MOCK_SLUG}`
-                    : isFlandersMoDeckSlug(deck.slug)
-                      ? "/mock-exams/v/citizenship"
-                      : `/decks#catalog-${deck.category}`
-                }
-              >
-                {isFrExamenCiviqueDeckSlug(deck.slug)
-                  ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
-                  : isFlandersMoDeckSlug(deck.slug)
-                    ? FLANDERS_MO_INTEGRATION_LABEL
-                    : categoryLabels[deck.category]}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-[#18140f]">{deck.shortName}</li>
-          </ol>
-        </nav>
+        <BreadcrumbTrail
+          className="mt-3 text-sm text-[#5f5749]"
+          list={buildDeckBreadcrumbList(deck)}
+          pageUrl={absoluteUrl(`/decks/${deck.slug}`)}
+        />
         <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
           {buildDeckSeoHeadline(deck)}
         </h1>
@@ -465,6 +443,12 @@ export default async function DeckPage({
                 secondaryLink={practiceMock ? undefined : secondaryCta}
                 hasDeck={examSkuHasDeck}
                 priceLabel={priceLabel}
+                productName={
+                  // Elsewhere the page headline is the product name.
+                  deckHasExamPassSurface(deck.slug) && !isFrExamenCiviqueDeckSlug(deck.slug)
+                    ? examPassDeckJsonLdProductName(deck)
+                    : undefined
+                }
               />
             ) : (
               <>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { TrackedCheckoutLink } from "@/components/funnel-tracked-checkout-link";
 import { BlogClusterMoneyLinks } from "@/components/blog/blog-cluster-money-links";
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -20,6 +21,9 @@ import {
 import { MOCK_ACCESS_SHORT } from "@/lib/mock-exams/mock-pass-buyer";
 import { getRetiredLanguageDeckRedirect } from "@/lib/retired-language-decks";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import { buildBreadcrumbList } from "@/lib/breadcrumbs";
+import { inlineMarkdownToText } from "@/lib/inline-markdown-text";
+import { schemaDateTime } from "@/lib/schema-date";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 import { btnPrimary, btnSecondary, btnQuiet } from "@/lib/ui-button-classes";
 
@@ -305,16 +309,22 @@ export async function BlogPostView({ post }: Readonly<{ post: BlogPost }>) {
   const related = getRelatedBlogPosts(post);
   const deck = (await getPricedDeckBySlug(post.deckSlug)) ?? null;
   const introBuyLeadIn = deck?.checkoutUrl ? post.cta.introBuyLeadIn : undefined;
+  const shownDate = post.contentUpdated ?? post.publishedAt;
+  // The trail ends at the section: the headline right below it already names the page.
+  const breadcrumb = buildBreadcrumbList(`/blog/${post.slug}`, [
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/blog" },
+  ]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Article", "BlogPosting"],
+        "@type": "BlogPosting",
         "@id": `${pageUrl}#article`,
         headline: post.title,
         description: post.metaDescription,
-        datePublished: post.publishedAt,
-        dateModified: post.contentUpdated ?? post.publishedAt,
+        datePublished: schemaDateTime(post.publishedAt),
+        dateModified: schemaDateTime(shownDate),
         author: {
           "@type": "Organization",
           name: siteConfig.name,
@@ -336,33 +346,10 @@ export async function BlogPostView({ post }: Readonly<{ post: BlogPost }>) {
         mainEntity: post.faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          acceptedAnswer: { "@type": "Answer", text: inlineMarkdownToText(faq.answer) },
         })),
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: siteConfig.url,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Blog",
-            item: absoluteUrl("/blog"),
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: post.title,
-            item: pageUrl,
-          },
-        ],
-      },
+      breadcrumb,
     ],
   };
 
@@ -379,27 +366,18 @@ export async function BlogPostView({ post }: Readonly<{ post: BlogPost }>) {
         id="main-content"
         tabIndex={-1}
       >
-        <p className="text-sm text-muted">
-          <Link className="hover:text-ink" href="/">
-            Home
-          </Link>
-          <span aria-hidden> / </span>
-          <Link className="hover:text-ink" href="/blog">
-            Guides
-          </Link>
-        </p>
+        <BreadcrumbTrail className="text-sm text-muted" list={breadcrumb} pageUrl={pageUrl} />
         <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-navy">Guide</p>
         <h1 className="mt-3 text-4xl tracking-tight text-balance sm:text-5xl">{post.title}</h1>
-        {post.contentUpdated ? (
-          <p className="mt-2 text-sm text-[#5f5749]">
-            Updated{" "}
-            {new Date(`${post.contentUpdated}T12:00:00Z`).toLocaleDateString("en-GB", {
-              day: "numeric",
-              month: "short",
-              year: "numeric",
-            })}
-          </p>
-        ) : null}
+        <p className="mt-2 text-sm text-[#5f5749]">
+          {post.contentUpdated ? "Updated" : "Published"}{" "}
+          {new Date(schemaDateTime(shownDate)).toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            timeZone: "UTC",
+          })}
+        </p>
         <p className="mt-6 text-lg leading-8 text-[#4f493e]">
           <RichText text={post.intro} />
         </p>

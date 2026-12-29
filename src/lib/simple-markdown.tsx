@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { INLINE_MARK } from "./inline-markdown-text";
 import { resolveInternalHrefForIndexableSurface } from "./internal-redirects";
 
 /**
@@ -7,9 +8,6 @@ import { resolveInternalHrefForIndexableSurface } from "./internal-redirects";
  * Supports: **bold**, *italic*, [label](url), numbered lists, bullet lists, paragraphs.
  * Headings (###) are handled by the caller (section splitter).
  */
-
-const INLINE_MARK =
-  /\*\*([^*]+)\*\*|\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)|(?<!\*)\*([^*\n]+)\*(?!\*)/g;
 
 export function renderInlineMarkdown(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];

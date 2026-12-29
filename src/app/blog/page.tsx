@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
 import { SiteFooter } from "@/components/site-footer";
 import { ledgerList } from "@/lib/ui-button-classes";
 import { SiteHeader } from "@/components/site-header";
 import { getListedBlogPosts } from "@/lib/blog";
+import { buildBreadcrumbList } from "@/lib/breadcrumbs";
+import { schemaDateTime } from "@/lib/schema-date";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { finalize, leafPageTitle } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -44,6 +47,10 @@ export const metadata: Metadata = withAiMetadata(
 export default function BlogIndexPage() {
   const posts = getListedBlogPosts();
   const pageUrl = absoluteUrl("/blog");
+  const breadcrumb = buildBreadcrumbList("/blog", [
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/blog" },
+  ]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -63,29 +70,12 @@ export default function BlogIndexPage() {
           "@type": "BlogPosting",
           headline: post.title,
           description: post.metaDescription,
-          datePublished: post.publishedAt,
+          datePublished: schemaDateTime(post.publishedAt),
           url: absoluteUrl(`/blog/${post.slug}`),
           image: absoluteUrl(post.hero.src),
         })),
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: siteConfig.url,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Blog",
-            item: pageUrl,
-          },
-        ],
-      },
+      breadcrumb,
     ],
   };
 
@@ -98,6 +88,7 @@ export default function BlogIndexPage() {
       <SiteHeader />
 
       <div className="mx-auto w-full max-w-3xl px-6 py-10 sm:px-10 lg:px-12" id="main-content">
+        <BreadcrumbTrail className="mb-6 text-sm text-muted" list={breadcrumb} pageUrl={pageUrl} />
         <h1 className="text-5xl tracking-tight text-ink">Guides</h1>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
           Exam format, pass rules, and which product to use. One guide per question.

@@ -142,6 +142,17 @@ export function buildMergedDeckFaqs(deck: Deck): DeckFaq[] {
   return withMockAccessDisclosure(dedupeFaqHeadings(merged).slice(0, 8));
 }
 
+/** Merged FAQs with the answers as the page prints them: exam questions come from the exam-facts block, as written. */
+export function visibleDeckFaqs(deck: Deck): DeckFaq[] {
+  const shown = new Map(
+    (getExamFactsProfileForDeck(deck.slug)?.candidate_qa ?? []).map((item) => [item.q.trim().toLowerCase(), item.a]),
+  );
+  return buildMergedDeckFaqs(deck).map((faq) => ({
+    question: faq.question,
+    answer: shown.get(faq.question.trim().toLowerCase()) ?? faq.answer,
+  }));
+}
+
 /** Plain text export for boilerplate CI (visible page copy only). */
 export function collectDeckPageVisibleText(deck: Deck): string {
   const positioning = getDeckPositioning(deck);

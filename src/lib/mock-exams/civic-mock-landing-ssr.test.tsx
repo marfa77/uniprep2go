@@ -172,7 +172,7 @@ describe("civic mock landing hero SSR", () => {
       const scrubbed = deepScrubBuyerPayload(getMockExamConfig(slug)!);
       const landingHtml = renderToStaticMarkup(
         <div>
-          <MockExamBreadcrumb config={scrubbed} enrichment={enrichment} />
+          <MockExamBreadcrumb config={scrubbed} />
           <MockExamSnapshot config={scrubbed} enrichment={enrichment} />
         </div>,
       );

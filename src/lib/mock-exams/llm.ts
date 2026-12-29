@@ -1,3 +1,5 @@
+import { inlineMarkdownToText } from "@/lib/inline-markdown-text";
+import { buildMockBreadcrumbList } from "./mock-breadcrumb";
 import { isDroppedDeckSlug } from "../dropped-decks";
 import { getCatalogDeckBySlug, getDeckBySlug } from "../decks";
 import { getAllMockExams, getMockExamConfig } from "./configs";
@@ -30,7 +32,7 @@ import {
 } from "@/lib/payments-client-checkout";
 import { publicDeckCheckoutBySlug } from "@/lib/public-buy-surfaces";
 import { absoluteUrl, siteConfig } from "../site";
-import { isMockVerticalHubRoutable, mockVerticalHubHref } from "../mock-vertical-hub";
+import { mockVerticalHubHref } from "../mock-vertical-hub";
 import { civicMockPageUiLocale } from "./civic-mock-ui-slugs";
 import { getCivicPageEnrichmentCopy } from "./civic-mock-page-enrichment-copy";
 import { buildCivicMockExamFaqs, civicJsonLdExamPassOfferDescription } from "./civic-mock-faq";
@@ -44,10 +46,6 @@ import { isFrExamenCiviqueMockSlug } from "@/lib/fr-examen-civique-purchase-path
 import { buildFrExamenCiviqueMockPageJsonLd } from "@/lib/fr-examen-civique-jsonld";
 
 export { buildMockExamFaqs } from "./seo";
-
-export function mockExamHubBreadcrumbLabel() {
-  return "US exam practice tests";
-}
 
 /** Public access_mode for GEO/LLM — never expose internal demand-test naming. */
 export function publicMockAccessMode(accessMode: MockAccessMode): string {
@@ -363,7 +361,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig, workedSamples: M
                   price: EXAM_PASS_PRICE_USD,
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock",
-                  url: examPassPublicCheckoutUrl(config.slug) ?? pageUrl,
+                  url: pageUrl,
                 },
               ]
             : []),
@@ -371,8 +369,6 @@ export function buildMockExamPageJsonLd(config: MockExamConfig, workedSamples: M
   const seoDescription = buildMockSeoDescription(config);
   const official = getMockOfficialResources(config);
   const vertical = getVerticalDefinition(config.verticalId);
-  const verticalHubPath = mockVerticalHubHref(config.verticalId);
-  const verticalUrl = absoluteUrl(verticalHubPath);
   const clusterImage = absoluteUrl(
     `/images/mock-clusters/${vertical?.imageType ?? config.verticalId}.webp`,
   );
@@ -403,15 +399,15 @@ export function buildMockExamPageJsonLd(config: MockExamConfig, workedSamples: M
         significantLink: official.sources.map((source) => source.url),
       },
       {
-        "@type": "Quiz",
+        // Google requires marked-up questions in a Quiz. Without visible answers this is a LearningResource.
+        "@type": workedSamples.length > 0 ? "Quiz" : "LearningResource",
         "@id": `${pageUrl}#quiz`,
         name: config.title,
         description: seoDescription,
         url: pageUrl,
         educationalLevel: "Professional certification prep",
-        numberOfQuestions: config.questionCount,
         timeRequired: `PT${freeDurationMinutes}M`,
-        about: certifierOrg,
+        about: { "@type": "Thing", name: config.shortTitle },
         isAccessibleForFree: config.accessMode === "free_demand_test",
         offers: mockOffers,
         ...(workedSamples.length > 0
@@ -444,44 +440,11 @@ export function buildMockExamPageJsonLd(config: MockExamConfig, workedSamples: M
           name: faq.question,
           acceptedAnswer: {
             "@type": "Answer",
-            text: faq.answer,
+            text: inlineMarkdownToText(faq.answer),
           },
         })),
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: siteConfig.url,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: mockExamHubBreadcrumbLabel(),
-            item: absoluteUrl("/mock-exams"),
-          },
-          ...(isMockVerticalHubRoutable(config.verticalId)
-            ? [
-                {
-                  "@type": "ListItem" as const,
-                  position: 3,
-                  name: vertical?.label ?? config.verticalId,
-                  item: verticalUrl,
-                },
-              ]
-            : []),
-          {
-            "@type": "ListItem",
-            position: isMockVerticalHubRoutable(config.verticalId) ? 4 : 3,
-            name: config.title,
-            item: pageUrl,
-          },
-        ],
-      },
+      buildMockBreadcrumbList(config),
     ],
   });
 }

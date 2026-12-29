@@ -1,11 +1,14 @@
 import type { AvailableDeck } from "./decks";
 import { categoryLabels, type DeckCategory } from "./decks";
-import { buildMergedDeckFaqs } from "./deck-faq";
+import { buildDeckBreadcrumbList } from "./deck-breadcrumb";
+import { visibleDeckFaqs } from "./deck-faq";
+import { getDeckShortPitch } from "./deck-page-copy";
 import {
   deckHasExamPassSurface,
-  examPassDeckJsonLdDescription,
   examPassDeckJsonLdProductName,
 } from "./exam-pass-deck-surface";
+import { buildDeckSeoHeadline } from "./deck-seo";
+import { inlineMarkdownToText } from "./inline-markdown-text";
 import { absoluteUrl, siteConfig } from "./site";
 
 const EDUCATION_QA_DISALLOWED_SCRIPTS =
@@ -123,6 +126,7 @@ export function buildProductOffer(deck: ProductOfferInput) {
     // The page, not the checkout address: robots.txt keeps crawlers out of /api/stripe.
     url: absoluteUrl(`/decks/${deck.slug}`),
     availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
     price: deck.price.amount,
     priceCurrency: deck.price.currency,
     seller: {
@@ -174,8 +178,9 @@ export function buildProductJsonLd(deck: AvailableDeck) {
     return null;
   }
 
-  const productName = examPass ? examPassDeckJsonLdProductName(deck) : deck.title;
-  const productDescription = examPass ? examPassDeckJsonLdDescription(deck) : deck.directAnswer;
+  const productName = examPass ? examPassDeckJsonLdProductName(deck) : buildDeckSeoHeadline(deck);
+  // The pitch under the page headline, word for word.
+  const productDescription = inlineMarkdownToText(getDeckShortPitch(deck));
 
   return {
     "@type": "Product" as const,
@@ -184,6 +189,7 @@ export function buildProductJsonLd(deck: AvailableDeck) {
     description: productDescription,
     url: absoluteUrl(`/decks/${deck.slug}`),
     image,
+    sku: deck.slug,
     brand: {
       "@type": "Brand" as const,
       name: deck.checkoutSeller === "Prep2Go" ? "Prep2Go" : siteConfig.name,
@@ -195,7 +201,8 @@ export function buildProductJsonLd(deck: AvailableDeck) {
 export function buildDeckPageJsonLd(deck: AvailableDeck) {
   const product = buildProductJsonLd(deck);
   const deckUrl = absoluteUrl(`/decks/${deck.slug}`);
-  const mergedFaqs = buildMergedDeckFaqs(deck);
+  const mergedFaqs = visibleDeckFaqs(deck);
+  const pitch = inlineMarkdownToText(getDeckShortPitch(deck));
 
   const educationQuiz = buildDeckEducationQuizJsonLd(deck);
 
@@ -205,10 +212,8 @@ export function buildDeckPageJsonLd(deck: AvailableDeck) {
       {
         "@type": "WebPage" as const,
         "@id": `${deckUrl}#webpage`,
-        name: deckHasExamPassSurface(deck.slug) ? examPassDeckJsonLdProductName(deck) : deck.title,
-        description: deckHasExamPassSurface(deck.slug)
-          ? examPassDeckJsonLdDescription(deck)
-          : deck.directAnswer,
+        name: deckHasExamPassSurface(deck.slug) ? examPassDeckJsonLdProductName(deck) : buildDeckSeoHeadline(deck),
+        description: pitch,
         url: deckUrl,
         dateModified: deck.lastUpdated,
         isPartOf: {
@@ -238,30 +243,7 @@ export function buildDeckPageJsonLd(deck: AvailableDeck) {
         })),
       },
       ...(educationQuiz ? [educationQuiz] : []),
-      {
-        "@type": "BreadcrumbList" as const,
-        "@id": `${deckUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem" as const,
-            position: 1,
-            name: "Home",
-            item: siteConfig.url,
-          },
-          {
-            "@type": "ListItem" as const,
-            position: 2,
-            name: categoryLabels[deck.category as DeckCategory],
-            item: `${siteConfig.url}/#catalog`,
-          },
-          {
-            "@type": "ListItem" as const,
-            position: 3,
-            name: deck.shortName,
-            item: deckUrl,
-          },
-        ],
-      },
+      buildDeckBreadcrumbList(deck),
     ],
   };
 }
