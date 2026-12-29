@@ -132,7 +132,6 @@ export default async function MockVerticalPage({ params, searchParams }: PagePro
         description: seo.lead,
         url: pageUrl,
         isPartOf: { "@id": `${siteConfig.url}/#website` },
-        numberOfItems: mocks.length,
       },
       {
         "@type": "ItemList",
