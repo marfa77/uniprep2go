@@ -1,3 +1,4 @@
+import { trackFunnelEvent } from "@/components/funnel-tracker";
 import { waitForBeginCheckoutConversion } from "@/lib/gtag";
 
 /** What the server returns: a client secret for the window, or the address of Stripe's own page. */
@@ -12,6 +13,15 @@ type StripeJs = (key: string) => {
 const STRIPE_JS_URL = "https://js.stripe.com/basil/stripe.js";
 const LOAD_TIMEOUT_MS = 10_000;
 const LOADING_NOTE_MAX_MS = 8_000;
+
+/** The page path on the event says which exam it was. Counting must never get in the way of a payment. */
+function trackStep(name: "checkout_form_shown" | "checkout_window_closed" | "checkout_failed", detail: string) {
+  try {
+    trackFunnelEvent({ name, deckSlug: "unknown-product", source: `checkout:${detail}` });
+  } catch (error) {
+    console.error("[stripe/checkout] step not counted", error);
+  }
+}
 
 let stripeJs: Promise<StripeJs> | null = null;
 
@@ -135,6 +145,7 @@ export async function openStripeCheckout(
 ): Promise<"closed" | "redirected"> {
   const opener = document.activeElement;
   const view = openCheckoutWindow();
+  let formShown = false;
   const returnFocus = () =>
     // The buy button is disabled until the caller hears that the window closed.
     window.setTimeout(() => {
@@ -153,8 +164,11 @@ export async function openStripeCheckout(
         const checkout = await withTimeout(
           loadStripeJs().then((stripe) => stripe(publishableKey).initEmbeddedCheckout({ clientSecret })),
         );
-        if (view.isOpen()) view.show(checkout);
-        else checkout.destroy();
+        if (view.isOpen()) {
+          view.show(checkout);
+          formShown = true;
+          trackStep("checkout_form_shown", "window");
+        } else checkout.destroy();
         await view.closed;
       } catch (error) {
         console.error("[stripe/checkout] window failed, using Stripe's page", error);
@@ -162,12 +176,14 @@ export async function openStripeCheckout(
       }
     }
     if (!view.isOpen()) {
+      trackStep("checkout_window_closed", formShown ? "after_form" : "while_loading");
       returnFocus();
       return "closed";
     }
     if (!session.url) throw new Error("Could not start checkout.");
     // Only leaving the page could cut the conversion ping short.
     await conversionSent;
+    trackStep("checkout_form_shown", "stripe_page");
     window.location.assign(session.url);
     // Going back from Stripe's page can restore this one as it was left.
     window.addEventListener("pagehide", view.close, { once: true });
@@ -177,7 +193,11 @@ export async function openStripeCheckout(
     view.close();
     returnFocus();
     // The buyer already closed the window, so there is nothing to report.
-    if (!wasOpen) return "closed";
+    if (!wasOpen) {
+      trackStep("checkout_window_closed", "while_loading");
+      return "closed";
+    }
+    trackStep("checkout_failed", "not_started");
     throw error;
   }
 }

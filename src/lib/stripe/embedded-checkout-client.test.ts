@@ -4,6 +4,11 @@ import { openStripeCheckout } from "./embedded-checkout-client";
 
 vi.mock("@/lib/gtag", () => ({ waitForBeginCheckoutConversion: async () => {} }));
 
+const track = vi.hoisted(() => vi.fn());
+vi.mock("@/components/funnel-tracker", () => ({ trackFunnelEvent: track }));
+/** What was counted, as "event source". */
+const steps = () => track.mock.calls.map(([event]) => `${event.name} ${event.source}`);
+
 const HOSTED = { url: "https://checkout.stripe.test/pay" };
 const EMBEDDED = { clientSecret: "cs_secret", publishableKey: "pk_test_1" };
 const destroy = vi.fn();
@@ -33,10 +38,20 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
-  [destroy, mount, assign, start].forEach((mock) => mock.mockClear());
+  [destroy, mount, assign, start, track].forEach((mock) => mock.mockReset());
+  start.mockImplementation(async (embedded: boolean) => (embedded ? EMBEDDED : HOSTED));
 });
 
 it("goes to Stripe's page when the server gives no client secret", async () => {
+  expect(await openStripeCheckout(async () => HOSTED)).toBe("redirected");
+  expect(assign).toHaveBeenCalledWith(HOSTED.url);
+  expect(steps()).toEqual(["checkout_form_shown checkout:stripe_page"]);
+});
+
+it("still takes the payment when counting breaks", async () => {
+  track.mockImplementation(() => {
+    throw new Error("storage blocked");
+  });
   expect(await openStripeCheckout(async () => HOSTED)).toBe("redirected");
   expect(assign).toHaveBeenCalledWith(HOSTED.url);
 });
@@ -59,12 +74,14 @@ it("shows a loading window at once, and closing it early cancels", async () => {
   answer(HOSTED);
   expect(await result).toBe("closed");
   expect(assign).not.toHaveBeenCalled();
+  expect(steps()).toEqual(["checkout_window_closed checkout:while_loading"]);
 });
 
 it("closes the window and reports the error when checkout cannot start", async () => {
   await expect(openStripeCheckout(async () => Promise.reject(new Error("down")))).rejects.toThrow("down");
   expect(document.querySelector('[role="dialog"]')).toBeNull();
   expect(document.querySelector("main")!.inert).toBe(false);
+  expect(steps()).toEqual(["checkout_failed checkout:not_started"]);
 });
 
 it("opens over the page, and closing gives the page back", async () => {
@@ -79,6 +96,7 @@ it("opens over the page, and closing gives the page back", async () => {
   document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
   expect(await result).toBe("closed");
   buy.disabled = false;
+  expect(steps()).toEqual(["checkout_form_shown checkout:window", "checkout_window_closed checkout:after_form"]);
   expect(destroy).toHaveBeenCalledOnce();
   expect(document.querySelector('[role="dialog"]')).toBeNull();
   expect(document.querySelector("main")!.inert).toBe(false);

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createFunnelEvent } from "./analytics";
 import {
   aggregateCampaignFunnels,
+  aggregatePageFunnels,
   appendFunnelEventLog,
   parseFunnelEventLogEntry,
   queryFunnelEventLog,
@@ -96,4 +97,23 @@ describe("funnel event log", () => {
       mockStarted: 1,
     });
   });
+});
+
+it("counts each visitor once per step, by page and for the whole site", () => {
+  const event = (name: Parameters<typeof createFunnelEvent>[0]["name"], visitorId: string, path: string) =>
+    createFunnelEvent({ name, deckSlug: "x", visitorId, path });
+  const rows = aggregatePageFunnels([
+    event("page_view", "a", "/mock-exams/sie"),
+    event("mock_started", "a", "/mock-exams/sie"),
+    event("mock_started", "a", "/mock-exams/sie"),
+    event("mock_started", "b", "/mock-exams/sie"),
+    event("mock_completed", "a", "/mock-exams/sie"),
+    event("mock_started", "a", "/mock-exams/frm"),
+    event("mock_pass_checkout_click", "a", "/mock-exams/sie"),
+    event("checkout_form_shown", "a", "/mock-exams/sie"),
+    event("purchase", "a", "/mock-exams/sie?paid=1"),
+  ]);
+  expect(rows.map((row) => row.page)).toEqual(["All pages", "/mock-exams/sie", "/mock-exams/frm"]);
+  expect(rows[0]).toMatchObject({ started: 2, completed: 1, purchase: 1 });
+  expect(rows[1]).toMatchObject({ started: 2, completed: 1, payClick: 1, formShown: 1, closed: 0, purchase: 1 });
 });

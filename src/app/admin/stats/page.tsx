@@ -16,7 +16,7 @@ import {
   splitProductKeys,
   type RangeId,
 } from "@/lib/admin-stats-shared";
-import { aggregateCampaignFunnels, queryFunnelEventLog } from "@/lib/funnel-event-log";
+import { PAGE_FUNNEL_STEPS, aggregateCampaignFunnels, aggregatePageFunnels, queryFunnelEventLog } from "@/lib/funnel-event-log";
 import { windowPredatesTracking, windowDates } from "@/lib/funnel-daily";
 import { catalogAvailableDecks } from "@/lib/decks";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
@@ -106,6 +106,7 @@ export default async function AdminStatsPage({
     getRedemptions(),
     queryFunnelEventLog({ from: campaignFrom, to: campaignTo }),
   ]);
+  const pageFunnel = aggregatePageFunnels(campaignEvents).slice(0, 26);
   const campaignFunnel = aggregateCampaignFunnels(campaignEvents).slice(0, 12);
 
   const windowNote = (dates: string[]) =>
@@ -150,6 +151,46 @@ export default async function AdminStatsPage({
         Storage: {stats.storage} · Updated {stats.updatedAt}
       </p>
       <StatsDashboard ranges={ranges} payments={payments} lifetimeAvailable={stats.lifetimeAvailable} />
+      <section className="mt-10">
+        <h2 className="text-lg font-semibold">From test to purchase (last 30 days)</h2>
+        <p className="mt-1 text-sm text-muted">
+          People, not clicks. Payment form, closed and failed are counted from 29 December 2026.
+        </p>
+        <div className="mt-3 overflow-x-auto border border-line bg-white">
+          <table className="min-w-full text-left text-sm">
+            <thead className="border-b border-line bg-paper">
+              <tr>
+                <th className="px-3 py-2 font-semibold">Page</th>
+                {PAGE_FUNNEL_STEPS.map((step) => (
+                  <th className="px-3 py-2 font-semibold" key={step.key}>
+                    {step.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {pageFunnel.length === 0 ? (
+                <tr>
+                  <td className="px-3 py-3 text-muted" colSpan={PAGE_FUNNEL_STEPS.length + 1}>
+                    No events in this window yet.
+                  </td>
+                </tr>
+              ) : (
+                pageFunnel.map((row) => (
+                  <tr className="border-t border-line" key={row.page}>
+                    <td className="px-3 py-2 font-mono text-xs">{row.page}</td>
+                    {PAGE_FUNNEL_STEPS.map((step) => (
+                      <td className="px-3 py-2" key={step.key}>
+                        {row[step.key]}
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
       <section className="mt-10">
         <h2 className="text-lg font-semibold">Campaign funnel (last 30 days)</h2>
         <p className="mt-1 text-sm text-muted">

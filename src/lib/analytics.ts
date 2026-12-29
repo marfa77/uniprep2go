@@ -38,6 +38,9 @@ export const funnelEventNames = [
   "bank_paywall_view",
   "bank_pass_checkout_click",
   "bank_pass_redeem_success",
+  "checkout_form_shown",
+  "checkout_window_closed",
+  "checkout_failed",
   "purchase",
 ] as const;
 
