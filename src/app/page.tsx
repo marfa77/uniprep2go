@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { FunnelTracker } from "@/components/funnel-tracker";
+import { HomeResumeFreePractice } from "@/components/home/home-resume-free-practice";
 import { ProductPreview } from "@/components/home/product-preview";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -172,6 +173,7 @@ export default async function HomePage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-12 sm:px-10 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
             <div>
               <p className="font-semibold text-navy">{sitePositioning.eyebrow}</p>
+              <HomeResumeFreePractice />
               <h1 className="mt-3 text-4xl text-balance text-ink sm:text-5xl">{sitePositioning.h1}</h1>
               <p className="mt-5 max-w-xl text-lg leading-8 text-[#4f493e]">
                 We prepare candidates for {sitePositioning.catalogExamCount} exams. Pass a complete practice test and we
