@@ -49,6 +49,7 @@ type MockResultUpsellProps = {
   attemptSeed?: string;
   bankCarousel?: { href: string; unlocked: boolean; topicLine?: string } | null;
   fullQuestionCount?: number;
+  questionBankSize?: number;
   deckCardCount?: number;
   includesAnkiDeck?: boolean;
   uiLocale?: MockRunnerUiLocale;
@@ -75,6 +76,7 @@ export function MockResultUpsell({
   attemptSeed,
   bankCarousel = null,
   fullQuestionCount,
+  questionBankSize,
   deckCardCount,
   includesAnkiDeck = true,
   uiLocale = "en",
@@ -158,6 +160,7 @@ export function MockResultUpsell({
       <div className="mt-6 space-y-4">
         {renderMockCta(primaryBtn)}
         <ExamPassWhatsInside
+          bankSize={questionBankSize}
           cardCount={deckCardCount}
           deckSlug={deckSlug}
           includesAnkiDeck={includesAnkiDeck}

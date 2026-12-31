@@ -38,6 +38,7 @@ export type DeckHeroPracticeMock = {
   status: string;
   questionCount: number;
   freeQuestionCount?: number;
+  bankSize?: number;
 };
 
 type DeckHeroBuyBlockProps = {
@@ -97,6 +98,7 @@ export function DeckHeroBuyBlock({
       ) : null}
       {isExamPass ? (
         <ExamPassWhatsInside
+          bankSize={liveMock?.bankSize}
           cardCount={hasDeck ? cardCount : undefined}
           className="mt-3"
           deckSlug={deck.slug}

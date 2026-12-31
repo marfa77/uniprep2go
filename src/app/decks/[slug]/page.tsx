@@ -40,6 +40,7 @@ import { DeckWaitlistCta } from "@/components/decks/deck-waitlist-cta";
 import { CfaFormulaSheetLink } from "@/components/decks/cfa-formula-sheet-link";
 import { CfaLevel2FormulaPreviewSection } from "@/components/decks/cfa-level-2-formula-preview-section";
 import { RelatedExamGuidesSection } from "@/components/blog/related-exam-guides";
+import { loadLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
 import { CollapsibleDetails } from "@/components/ui/collapsible-details";
 import { btnPrimary, btnSecondary } from "@/lib/ui-button-classes";
 import {
@@ -231,6 +232,14 @@ export default async function DeckPage({
       )
     : "Notify me when Anki launches";
   const practiceMock = getDeckPracticeMock(deck.slug);
+  const practiceMockBankLoad =
+    practiceMock?.status === "live"
+      ? await loadLiveQuestionBank(practiceMock.slug)
+      : null;
+  const practiceMockBankSize =
+    practiceMockBankLoad?.ok === true
+      ? practiceMockBankLoad.questions.length
+      : undefined;
   const standaloneExamSku = resolveExamSkuFromDeckSlug(deck.slug);
   const examAccessSnap =
     practiceMock
@@ -437,6 +446,7 @@ export default async function DeckPage({
                         status: practiceMock.status,
                         questionCount: practiceMock.questionCount,
                         freeQuestionCount: practiceMock.freeQuestionCount,
+                        bankSize: practiceMockBankSize,
                       }
                     : undefined
                 }
