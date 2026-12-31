@@ -27,7 +27,7 @@ import { DeckPositioningSection } from "@/components/decks/deck-positioning-sect
 import { DeckPassPackUpgradeSection } from "@/components/decks/deck-pass-pack-upgrade-section";
 import { isLegacyStorefrontDeckSlug } from "@/lib/storefront-catalog";
 import { DeckHowItWorks } from "@/components/decks/deck-how-it-works";
-import { DeckSampleCard } from "@/components/decks/deck-sample-card";
+import { DeckSampleCardsSection } from "@/components/decks/deck-sample-cards-section";
 import { DeckFinalCta } from "@/components/decks/deck-final-cta";
 import { DeckRelatedDecks } from "@/components/decks/deck-related-decks";
 import { DeckSeoSections } from "@/components/decks/deck-seo-sections";
@@ -570,43 +570,7 @@ export default async function DeckPage({
         {availableDeck ? <DeckApkgPendingNotice deck={availableDeck} /> : null}
 
         {deck.sampleCards.length > 0 ? (
-          <section id="sample-cards" className="mt-12">
-            <h2 className="text-2xl tracking-tight">
-              {deck.format === "PDF" ? "PDF previews" : "Sample cards"}
-            </h2>
-            {deck.format === "PDF" ? null : (
-              <p className="mt-2 text-sm text-muted">{deck.sampleCards.length} cards from this deck.</p>
-            )}
-            {deck.format === "PDF" ? (
-              <p className="mt-2 max-w-2xl text-sm leading-7 text-[#5f5749]">
-                Real excerpts from the PDF so you can judge layout and depth before checkout.
-              </p>
-            ) : null}
-            <div className="mt-5 space-y-6">
-              {deck.sampleCards.slice(0, 1).map((card) => (
-                <DeckSampleCard
-                  card={card}
-                  format={deck.format}
-                  key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
-                />
-              ))}
-            </div>
-            {deck.sampleCards.length > 1 ? (
-              <CollapsibleDetails
-                summary={`Show ${deck.sampleCards.length - 1} more ${deck.format === "PDF" ? "PDF previews" : "sample cards"}`}
-              >
-                <div className="space-y-6">
-                  {deck.sampleCards.slice(1).map((card) => (
-                    <DeckSampleCard
-                      card={card}
-                      format={deck.format}
-                      key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
-                    />
-                  ))}
-                </div>
-              </CollapsibleDetails>
-            ) : null}
-          </section>
+          <DeckSampleCardsSection format={deck.format} sampleCards={deck.sampleCards} />
         ) : null}
 
         {deckCheckoutPath && practiceMock?.status === "live" ? <CertificateLandingSection config={practiceMock} /> : null}

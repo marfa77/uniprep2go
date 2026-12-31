@@ -1,11 +1,13 @@
 import Image from "next/image";
 import type { Deck } from "@/lib/decks";
+import { DeckSampleImageLink } from "./deck-sample-lightbox";
 
 type SampleCard = Deck["sampleCards"][number];
 
 type DeckSampleCardProps = {
   card: SampleCard;
   format: Deck["format"];
+  lightboxIndex?: number;
 };
 
 function AudioLine({ label, src }: { label?: string; src: string }) {
@@ -26,7 +28,7 @@ function AudioLine({ label, src }: { label?: string; src: string }) {
  * render at up to 380px wide — the smallest width where card text stays readable — and open full size
  * on click. Front/back text sits beside the screenshot on desktop.
  */
-export function DeckSampleCard({ card, format }: DeckSampleCardProps) {
+export function DeckSampleCard({ card, format, lightboxIndex }: DeckSampleCardProps) {
   if (format === "PDF") {
     return (
       <article className="overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]">
@@ -58,22 +60,13 @@ export function DeckSampleCard({ card, format }: DeckSampleCardProps) {
     >
       {card.imageUrl ? (
         <div className="flex items-start justify-center bg-[#f6efe8] p-3 sm:p-4">
-          <a
-            aria-label={`Open sample card full size: ${card.question}`}
-            className="block w-full max-w-[380px]"
+          <DeckSampleImageLink
+            alt={`Sample Anki card: ${card.question}`}
+            ariaLabel={`Open sample card full size: ${card.question}`}
             href={card.imageUrl}
-            rel="noopener"
-            target="_blank"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element -- static webp captures, sized by CSS */}
-            <img
-              alt={`Sample Anki card: ${card.question}`}
-              className="h-auto w-full rounded-xl"
-              decoding="async"
-              loading="lazy"
-              src={card.imageUrl}
-            />
-          </a>
+            lightboxIndex={lightboxIndex}
+            src={card.imageUrl}
+          />
         </div>
       ) : (
         <div className="flex min-h-48 items-center justify-center bg-gradient-to-br from-[#f4dccf] via-[#fff8f0] to-[#f6efe8] px-6 py-10 text-center">
