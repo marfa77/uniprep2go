@@ -94,7 +94,7 @@ import {
   buildDeckHeroExamPassDeliveryLine,
 } from "@/lib/deck-hero-delivery-line";
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
-import { publicDeckCheckoutPath } from "@/lib/public-buy-surfaces";
+import { publicDeckCheckoutPath, scrubExamPassBuyerSurface } from "@/lib/public-buy-surfaces";
 import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 import {
@@ -173,6 +173,9 @@ export async function generateMetadata({
   const flandersDeck = isFlandersMoDeckSlug(deck.slug);
   const deckHreflangLocale = frDeck ? "fr-FR" : flandersDeck ? "nl-BE" : null;
   const frLocaleMeta = frDeck ? getDeckSeoProfile(deck).localeMeta?.["fr-FR"] : null;
+  const frSocialDescription = frLocaleMeta?.description
+    ? scrubExamPassBuyerSurface(frLocaleMeta.description, { deckSlug: deck.slug })
+  : undefined;
 
   return withAiMetadata(
     finalize({
@@ -188,7 +191,7 @@ export async function generateMetadata({
       },
       ...buildSocialMetadata({
         title: frLocaleMeta?.title ?? seoTitle,
-        description: frLocaleMeta?.description ?? description,
+        description: frSocialDescription ?? description,
         path: `/decks/${deck.slug}`,
         image,
         imageAlt: frDeck ? "Aperçu deck examen civique" : `${deck.shortName} exam prep preview`,

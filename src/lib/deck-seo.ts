@@ -21,6 +21,12 @@ import {
 } from "./exam-pass-deck-surface";
 import { scrubExamPassBuyerSurface } from "./public-buy-surfaces";
 import { absoluteUrl, siteConfig } from "./site";
+import { civicExamPassListPriceLabel } from "@/lib/mock-exams/civic-exam-pass-price-label";
+import { FR_EXAMEN_CIVIQUE_MOCK_SLUG } from "./fr-examen-civique-purchase-path";
+import { FLANDERS_MO_MOCK_SLUG } from "./flanders-mo-purchase-path";
+
+const FR_CIVIC_EXAM_PASS_PRICE = civicExamPassListPriceLabel(FR_EXAMEN_CIVIQUE_MOCK_SLUG, "fr");
+const FLANDERS_MO_EXAM_PASS_PRICE_EN = civicExamPassListPriceLabel(FLANDERS_MO_MOCK_SLUG, "en");
 
 /** Available or planned catalog deck — SEO helpers only need shared BaseDeck fields. */
 type SeoDeck = CatalogAvailableDeck | Deck;
@@ -538,7 +544,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Examen civique — deck Anki 200 cartes",
     studyLabel: "cartes Anki examen civique",
     description:
-      "Deck Anki examen civique : 200 cartes en français, test gratuit 25 questions, simulateur 40 QCM / 45 min sur le même Exam Pass 25 $ à vie (mocks, cartes sur le site, .apkg). Entraînement indépendant — non officiel.",
+      `Deck Anki examen civique : 200 cartes en français, test gratuit 25 questions, simulateur 40 QCM / 45 min sur le même Exam Pass ${FR_CIVIC_EXAM_PASS_PRICE} à vie (mocks, cartes sur le site, .apkg). Entraînement indépendant — non officiel.`,
     keywords: [
       "examen civique anki",
       "flashcards naturalisation",
@@ -554,7 +560,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
       "fr-FR": {
         title: "Examen civique Anki — 200 cartes + test gratuit 40 Q",
         description:
-          "Deck Anki 200 cartes, 25 questions gratuites, simulateur 40 QCM / 45 min — Exam Pass 25 $ à vie pour cet examen. Non officiel.",
+          `Deck Anki 200 cartes, 25 questions gratuites, simulateur 40 QCM / 45 min — Exam Pass ${FR_CIVIC_EXAM_PASS_PRICE} à vie pour cet examen. Non officiel.`,
         intro:
           "Cartes en français alignées sur les thèmes du livret du citoyen, plus mocks et mode cartes sur uniprep2go.study.",
       },
@@ -566,7 +572,7 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
     headline: "Belgium Flanders MO — 300 Dutch Civics Flashcards",
     studyLabel: "Flanders MO Anki",
     description:
-      "Flanders maatschappelijke oriëntatie Anki: 300 Dutch cards with a teaching line on every card, notes on the AgII test (41 questions, 120 minutes), plus a 60-question Dutch diagnostic (free 25-question version) from a 300-question bank. Exam Pass $25 lifetime for this exam includes the deck, mocks, and on-site flips — not NT2 language vocab, not AgII material.",
+      `Flanders maatschappelijke oriëntatie Anki: 300 Dutch cards with a teaching line on every card, notes on the AgII test (41 questions, 120 minutes), plus a 60-question Dutch diagnostic (free 25-question version) from a 300-question bank. Exam Pass ${FLANDERS_MO_EXAM_PASS_PRICE_EN} lifetime for this exam includes the deck, mocks, and on-site flips — not NT2 language vocab, not AgII material.`,
     keywords: [
       "flanders mo anki",
       "maatschappelijke orientatie flashcards",
