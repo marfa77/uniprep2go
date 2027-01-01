@@ -7,10 +7,8 @@ import { freeSessionFacts } from "@/lib/mock-exams/free-diagnostic";
 import { buildMockBreadcrumbList } from "@/lib/mock-exams/mock-breadcrumb";
 import { inlineMarkdownToText } from "@/lib/inline-markdown-text";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
-import {
-  EXAM_PASS_PRICE_USD,
-  EXAM_PASS_PRODUCT_NAME,
-} from "@/lib/mock-exams/exam-pass-buyer";
+import { EXAM_PASS_PRODUCT_NAME } from "@/lib/mock-exams/exam-pass-buyer";
+import { examPassJsonLdPrice } from "@/lib/exam-pass-checkout-pricing";
 import { buildDeckPageJsonLd } from "@/lib/product-jsonld";
 import { visibleDeckFaqs } from "@/lib/deck-faq";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -38,6 +36,7 @@ export function buildFrExamenCiviqueMockPageJsonLd(config: MockExamConfig) {
     ...(official.verifyAtUrl ? { url: official.verifyAtUrl, sameAs: official.verifyAtUrl } : {}),
   };
 
+  const examPassOffer = examPassJsonLdPrice({ examSlug: config.slug });
   const mockOffers =
     config.status === "coming_soon"
       ? undefined
@@ -47,7 +46,7 @@ export function buildFrExamenCiviqueMockPageJsonLd(config: MockExamConfig) {
             name: `Diagnostic gratuit — ${freeQuestionCount} questions`,
             description: `Diagnostic gratuit — ${freeQuestionCount} questions (environ ${freeDurationMinutes} minutes), une tentative sans compte ; simulateur ${config.questionCount} questions sur Exam Pass. Rapport par thème inclus.`,
             price: 0,
-            priceCurrency: "USD",
+            priceCurrency: examPassOffer.priceCurrency,
             availability: "https://schema.org/InStock",
             url: pageUrl,
           },
@@ -57,8 +56,8 @@ export function buildFrExamenCiviqueMockPageJsonLd(config: MockExamConfig) {
                   "@type": "Offer",
                   name: `${EXAM_PASS_PRODUCT_NAME} — cet examen`,
                   description: `${FR_EXAMEN_CIVIQUE_WHATS_INSIDE.priceHeadline} : simulateur ${config.questionCount} questions, retakes illimités, cartes sur le site, deck Anki. Paiement sécurisé sur uniprep2go.study.`,
-                  price: EXAM_PASS_PRICE_USD,
-                  priceCurrency: "USD",
+                  price: examPassOffer.price,
+                  priceCurrency: examPassOffer.priceCurrency,
                   availability: "https://schema.org/InStock",
                   url: pageUrl,
                 },

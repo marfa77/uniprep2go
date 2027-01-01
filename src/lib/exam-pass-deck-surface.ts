@@ -7,11 +7,12 @@ import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
 import { examPassPdfSlug } from "@/lib/exam-pass-materials";
 import type { ExamSku } from "@/lib/exam-sku";
 import {
-  EXAM_PASS_OFFER,
-  EXAM_PASS_PRICE_USD,
+  examPassOfferFor,
   EXAM_PASS_PRODUCT_NAME,
   EXAM_PASS_SCOPE_LINE,
 } from "@/lib/mock-exams/exam-pass-buyer";
+import { formatExamPassListPriceWithTaxHint } from "@/lib/exam-pass-checkout-pricing";
+import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { publicExamPassCheckoutUrl } from "@/lib/public-buy-surfaces";
 import { scrubExamPassBuyerSurface } from "@/lib/public-buy-surfaces";
 
@@ -32,16 +33,31 @@ function deckExamSku(deckSlug: string): ExamSku | null {
   return resolveExamSkuFromDeckSlug(deckSlug);
 }
 
+function examPassListPriceForDeck(deckSlug: string): string {
+  const sku = deckExamSku(deckSlug);
+  if (!sku) return "$25";
+  return formatExamPassListPriceWithTaxHint({
+    examSlug: sku.examSlug,
+    deckSlug,
+    locale: mockRunnerUiLocale(sku.examSlug),
+  });
+}
+
+function examPassLifetimeLineForDeck(deckSlug: string): string {
+  return `Exam Pass ${examPassListPriceForDeck(deckSlug)} lifetime for this exam`;
+}
+
 /** Meta description lead — not a standalone one-time .apkg price. */
 export function examPassDeckSnippetLead(deck: Pick<DeckCopyDeck, "slug" | "format">): string {
   const format =
     deck.format === "PDF" ? "PDF" : deck.format.startsWith(".") ? deck.format : ".apkg";
   const sku = deckExamSku(deck.slug);
+  const price = examPassListPriceForDeck(deck.slug);
   // Short on purpose: a long lead crowds the deck's own description out of the 155-char meta.
   if (sku && !sku.mockSlug) {
-    return `Exam Pass $${EXAM_PASS_PRICE_USD} lifetime (includes this ${format}) —`;
+    return `Exam Pass ${price} lifetime (includes this ${format}) —`;
   }
-  return `Exam Pass $${EXAM_PASS_PRICE_USD} lifetime (full mocks + this ${format}) —`;
+  return `Exam Pass ${price} lifetime (full mocks + this ${format}) —`;
 }
 
 export function examPassDeckJsonLdProductName(deck: Pick<DeckCopyDeck, "shortName">): string {
@@ -50,14 +66,15 @@ export function examPassDeckJsonLdProductName(deck: Pick<DeckCopyDeck, "shortNam
 
 export function examPassDeckJsonLdDescription(deck: DeckCopyDeck): string {
   const sku = deckExamSku(deck.slug);
+  const offer = examPassOfferFor({ examSlug: sku?.examSlug, deckSlug: deck.slug });
   if (sku && !sku.mockSlug) {
     return (
-      `${EXAM_PASS_OFFER} for ${deck.shortName}: downloadable Anki deck (${deck.facts.cards} cards). ` +
-      `One-time $${EXAM_PASS_PRICE_USD} lifetime access on uniprep2go.study. Not official exam material.`
+      `${offer} for ${deck.shortName}: downloadable Anki deck (${deck.facts.cards} cards). ` +
+      `One-time ${examPassListPriceForDeck(deck.slug)} lifetime access on uniprep2go.study. Not official exam material.`
     );
   }
   return (
-    `${EXAM_PASS_OFFER} for ${deck.shortName}: unlimited full-length mocks and readiness checks for this exam, ` +
+    `${offer} for ${deck.shortName}: unlimited full-length mocks and readiness checks for this exam, ` +
     `on-site flip mode for its question bank, and the downloadable Anki deck (${deck.facts.cards} cards). ` +
     `${EXAM_PASS_SCOPE_LINE}. Not official exam material.`
   );
@@ -70,11 +87,13 @@ export function examPassDeckFactsProductName(deck: Pick<DeckCopyDeck, "shortName
 /** Rewrite standalone deck/APKG purchase phrasing into Exam Pass framing. */
 export function scrubStandaloneDeckProductFraming(text: string, deckSlug?: string): string {
   if (!text?.trim()) return text;
-  const p = String(EXAM_PASS_PRICE_USD);
   let out = scrubExamPassBuyerSurface(text);
 
-  const passLine = `Exam Pass $${p} lifetime for this exam`;
-  const passIncludesAnki = `Exam Pass $${p} for this exam (includes the Anki deck, full mocks, and on-site flips)`;
+  const priceLabel = deckSlug ? examPassListPriceForDeck(deckSlug) : "$25";
+  const passLine = deckSlug ? examPassLifetimeLineForDeck(deckSlug) : "Exam Pass $25 lifetime for this exam";
+  const passIncludesAnki = deckSlug
+    ? `Exam Pass ${priceLabel} for this exam (includes the Anki deck, full mocks, and on-site flips)`
+    : "Exam Pass $25 for this exam (includes the Anki deck, full mocks, and on-site flips)";
 
   out = out.replace(
     /\$25\s+one-time(?:\s+ownable)?(?:\s+\.apkg)?/gi,
@@ -89,7 +108,7 @@ export function scrubStandaloneDeckProductFraming(text: string, deckSlug?: strin
   out = out.replace(/\bone-time ownable \.apkg\b/gi, "included in the Exam Pass for this exam");
   out = out.replace(
     /\b(?:Delivered|Sold|Download)(?:ed)?\s+for\s+\$\d+(?:\.\d{2})?\s+through\s+Gumroad\b/gi,
-    `Unlocked with the $${p} Exam Pass (secure checkout)`,
+    `Unlocked with the ${priceLabel} Exam Pass (secure checkout)`,
   );
   out = out.replace(
     /\bvia\s+(?:Stripe\s+checkout|Exam Pass checkout)\s+on\s+uniprep2go\.study(?:\s+on\s+uniprep2go\.study)?\b/gi,
@@ -99,19 +118,19 @@ export function scrubStandaloneDeckProductFraming(text: string, deckSlug?: strin
   out = out.replace(/\bInstant \.apkg download after Stripe checkout\b/gi, "Instant .apkg download after secure checkout");
   out = out.replace(
     /unlock the full (\d+-question )?timed readiness check via Mock Pass/gi,
-    `unlock the full $1timed readiness check on the $${p} Exam Pass for this exam`,
+    `unlock the full $1timed readiness check on the ${priceLabel} Exam Pass for this exam`,
   );
-  out = out.replace(/\bvia Mock Pass\b/gi, `on the $${p} Exam Pass for this exam`);
+  out = out.replace(/\bvia Mock Pass\b/gi, `on the ${priceLabel} Exam Pass for this exam`);
   out = out.replace(/\blifetime \.apkg\b/gi, "lifetime Exam Pass (includes the .apkg when this exam ships one)");
   out = out.replace(
     /\b(\d[\d,]*(?:-card)?[^($\n]{0,40})\(\$(?:19|23|25)\)/gi,
-    `$1(Exam Pass $${p})`,
+    `$1(Exam Pass ${priceLabel})`,
   );
 
   if (deckSlug && deckHasExamPassSurface(deckSlug)) {
     out = out.replace(
-      new RegExp(`\\$${p}\\s+one-time`, "gi"),
-      `Exam Pass $${p} lifetime for this exam`,
+      /\$25\s+one-time/gi,
+      passLine,
     );
   }
 

@@ -40,7 +40,7 @@ export const FLANDERS_MO_HERO_PASS_LINE = buildFlandersMoHeroPassLine({
 });
 
 export const FLANDERS_MO_CHECKOUT_CURRENCY_NOTE =
-  "Pay in EUR at checkout (Bancontact or card). Prices are tax-inclusive.";
+  "Pay in EUR at checkout (card). Prices are tax-inclusive.";
 
 export const FLANDERS_MO_UNOFFICIAL_NOTE =
   "Unofficial practice — not affiliated with Agentschap Integratie & Inburgering (AgII).";

@@ -74,7 +74,7 @@ export const FR_EXAMEN_CIVIQUE_WHATS_INSIDE = {
   flips: "Mode cartes sur le site pour la banque de cet examen",
   anki: (cards: number) => `Deck Anki .apkg (${cards.toLocaleString("fr-FR")} cartes)`,
   refund:
-    "Paiement unique, accès à vie pour cet examen. Remboursement sous 7 jours si vous n'avez pas lancé de session complète.",
+    "Paiement unique, accès à vie pour cet examen. Remboursement possible dans les 14 jours suivant l'achat si vous n'avez pas téléchargé le paquet Anki et n'avez pas commencé de simulation complète (payante).",
 } as const;
 
 export const FR_EXAMEN_CIVIQUE_DECK_DELIVERY_LINE = `Exam Pass ${frExamenCiviqueExamPassPrice()} à vie · simulateur complet + cartes sur le site + deck .apkg 200 cartes`;

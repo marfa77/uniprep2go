@@ -44,6 +44,7 @@ import {
 } from "../exam-facts";
 import { isFrExamenCiviqueMockSlug } from "@/lib/fr-examen-civique-purchase-path";
 import { buildFrExamenCiviqueMockPageJsonLd } from "@/lib/fr-examen-civique-jsonld";
+import { examPassJsonLdPrice } from "@/lib/exam-pass-checkout-pricing";
 
 export { buildMockExamFaqs } from "./seo";
 
@@ -327,6 +328,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig, workedSamples: M
       : buildMockExamFaqs(config);
   const pageUrl = absoluteUrl(`/mock-exams/${config.slug}`);
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
+  const examPassOffer = examPassJsonLdPrice({ examSlug: config.slug });
   const mockOffers =
     config.status === "coming_soon"
       ? undefined
@@ -342,7 +344,7 @@ export function buildMockExamPageJsonLd(config: MockExamConfig, workedSamples: M
                 : civicEnrichment?.jsonLdFreeOfferDescription(freeQuestionCount, freeDurationMinutes) ??
                   `${freeVersionLine(config).replace(/^free/, "Free")}. Topic scores and a short answer preview included, Exam or Learn mode.`,
             price: 0,
-            priceCurrency: "USD",
+            priceCurrency: examPassOffer.priceCurrency,
             availability: "https://schema.org/InStock",
             url: pageUrl,
           },
@@ -358,8 +360,8 @@ export function buildMockExamPageJsonLd(config: MockExamConfig, workedSamples: M
                     : scrubExamPassBuyerSurface(
                         `${EXAM_PASS_SCOPE_LINE} Stripe checkout on uniprep2go.study.`,
                       ),
-                  price: EXAM_PASS_PRICE_USD,
-                  priceCurrency: "USD",
+                  price: examPassOffer.price,
+                  priceCurrency: examPassOffer.priceCurrency,
                   availability: "https://schema.org/InStock",
                   url: pageUrl,
                 },
