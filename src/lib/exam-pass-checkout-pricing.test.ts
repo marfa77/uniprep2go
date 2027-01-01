@@ -10,17 +10,11 @@ import {
 } from "./exam-pass-checkout-pricing";
 
 describe("examPassChargesInEuro", () => {
-  it("charges naturalisation française and Belgium Flanders civic mocks in USD on Stripe", () => {
+  it("charges France and Belgium Flanders civic mocks in EUR", () => {
     expect(examPassChargesInEuro({ examSlug: "naturalisation-francaise-readiness-check" })).toBe(
-      false,
-    );
-    expect(examPassChargesInEuro({ examSlug: "belgium-flanders-mo-readiness-check" })).toBe(false);
-  });
-
-  it("keeps Belgium Wallonie civic mocks in EUR", () => {
-    expect(examPassChargesInEuro({ examSlug: "belgium-wallonie-citoyennete-readiness-check" })).toBe(
       true,
     );
+    expect(examPassChargesInEuro({ examSlug: "belgium-flanders-mo-readiness-check" })).toBe(true);
   });
 
   it("keeps US CFA mocks in USD", () => {
@@ -31,7 +25,7 @@ describe("examPassChargesInEuro", () => {
 describe("resolveExamPassCheckoutPricing", () => {
   it("uses EUR list and postmock minor units for eurozone exams", () => {
     const pricing = resolveExamPassCheckoutPricing({
-      examSlug: "ccse-espana-readiness-check",
+      examSlug: "naturalisation-francaise-readiness-check",
     });
     expect(pricing.currency).toBe("eur");
     expect(pricing.unitAmountCents).toBe(EXAM_PASS_LIST_MINOR_UNITS);

@@ -10,6 +10,8 @@ export const EXAM_PASS_POSTMOCK_MAJOR = EXAM_PASS_POSTMOCK_MINOR_UNITS / 100;
 
 /** Eurozone EU civic / European exams sold in EUR TTC on Stripe (not USD + FX). */
 export const EUROZONE_EXAM_PASS_EXAM_SLUGS = new Set([
+  "naturalisation-francaise-readiness-check",
+  "belgium-flanders-mo-readiness-check",
   "belgium-wallonie-citoyennete-readiness-check",
   "ccse-espana-readiness-check",
   "leben-in-deutschland-readiness-check",
@@ -106,11 +108,34 @@ export function formatExamPassPostmockPriceDisplay(input?: {
   return examPassChargesInEuro(input) ? euroDisplay(major) : usdDisplay(major);
 }
 
-/** Short tax hint for FR/NL civic copy when prices are EUR TTC. */
+/** Short tax hint for FR/NL/EN civic copy when prices are EUR TTC. */
 export function examPassTaxInclusiveHint(locale: MockRunnerUiLocale): string | null {
   if (locale === "fr") return "TTC";
   if (locale === "nl") return "incl. btw";
+  if (locale === "en") return "incl. VAT";
   return null;
+}
+
+export type ExamPassSchemaCurrency = "USD" | "EUR";
+
+/** Schema.org Offer price fields — same currency Stripe charges for Exam Pass. */
+export function examPassJsonLdPrice(input?: { examSlug?: string; deckSlug?: string }): {
+  price: number;
+  priceCurrency: ExamPassSchemaCurrency;
+} {
+  const inEuro = examPassChargesInEuro(input);
+  return {
+    price: EXAM_PASS_LIST_MAJOR,
+    priceCurrency: inEuro ? "EUR" : "USD",
+  };
+}
+
+export function examPassDeckPriceRecord(input?: {
+  examSlug?: string;
+  deckSlug?: string;
+}): { amount: number; currency: ExamPassSchemaCurrency } {
+  const { price, priceCurrency } = examPassJsonLdPrice(input);
+  return { amount: price, currency: priceCurrency };
 }
 
 export function formatExamPassListPriceWithTaxHint(input: {

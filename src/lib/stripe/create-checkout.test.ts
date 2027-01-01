@@ -36,7 +36,7 @@ describe("buildStripeCheckoutSessionParams", () => {
     else process.env.STRIPE_PRICE_DECK = priorDeckPrice;
   });
 
-  it("uses inline USD price_data for Belgium Flanders Exam Pass", () => {
+  it("uses inline EUR price_data TTC for Belgium Flanders Exam Pass", () => {
     delete process.env.STRIPE_PRICE_EXAM_PASS;
     const params = buildStripeCheckoutSessionParams({
       kind: "exam_pass",
@@ -48,7 +48,7 @@ describe("buildStripeCheckoutSessionParams", () => {
     const item = params.line_items?.[0];
     expect(item).toBeDefined();
     expect(item!.price).toBeUndefined();
-    expect(item!.price_data?.currency).toBe("usd");
+    expect(item!.price_data?.currency).toBe("eur");
     expect(item!.price_data?.unit_amount).toBe(2500);
     expect(item!.price_data?.tax_behavior).toBe("inclusive");
     expect(item!.price_data?.unit_amount).toBe(EXAM_PASS_PRICE_USD * 100);
@@ -147,26 +147,13 @@ describe("normalizeCheckoutReturnPath", () => {
   it("charges 19 € TTC inline for eurozone postmock offers", () => {
     const params = buildStripeCheckoutSessionParams({
       kind: "exam_pass",
-      examSlug: "belgium-wallonie-citoyennete-readiness-check",
-      returnPath: "/mock-exams/belgium-wallonie-citoyennete-readiness-check",
-      checkoutOrigin: "https://uniprep2go.study",
-      postmockOfferToken: "offer_token_be_wa",
-    });
-    const item = params.line_items?.[0];
-    expect(item!.price_data?.currency).toBe("eur");
-    expect(item!.price_data?.unit_amount).toBe(1900);
-  });
-
-  it("charges $19 USD inline for naturalisation française postmock offers", () => {
-    const params = buildStripeCheckoutSessionParams({
-      kind: "exam_pass",
       examSlug: "naturalisation-francaise-readiness-check",
       returnPath: "/mock-exams/naturalisation-francaise-readiness-check",
       checkoutOrigin: "https://uniprep2go.study",
       postmockOfferToken: "offer_token_fr",
     });
     const item = params.line_items?.[0];
-    expect(item!.price_data?.currency).toBe("usd");
+    expect(item!.price_data?.currency).toBe("eur");
     expect(item!.price_data?.unit_amount).toBe(1900);
   });
 

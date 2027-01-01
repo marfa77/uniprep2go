@@ -39,7 +39,8 @@ export const FLANDERS_MO_HERO_PASS_LINE = buildFlandersMoHeroPassLine({
   deckCardCount: 300,
 });
 
-export const FLANDERS_MO_CHECKOUT_CURRENCY_NOTE = "Pay by card at checkout.";
+export const FLANDERS_MO_CHECKOUT_CURRENCY_NOTE =
+  "Pay in EUR at checkout (card). Prices are tax-inclusive.";
 
 export const FLANDERS_MO_UNOFFICIAL_NOTE =
   "Unofficial practice — not affiliated with Agentschap Integratie & Inburgering (AgII).";
@@ -62,7 +63,7 @@ export const FLANDERS_MO_DECK_EXAM_CYCLE = "Flemish inburgering — MO (course +
 export const FLANDERS_MO_DECK_DELIVERY_LINE = `Exam Pass ${flandersMoExamPassPrice()} · lifetime · study 300 Dutch flashcards in your phone browser (no paid Anki iOS app) + .apkg download + full timed mock`;
 
 export const FLANDERS_MO_DECK_FACTS_DELIVERY =
-  "Browser flashcards + .apkg download on uniprep2go.study after Exam Pass checkout ($25 USD)";
+  "Browser flashcards + .apkg download on uniprep2go.study after Exam Pass checkout (EUR TTC)";
 
 export const FLANDERS_MO_DECK_POST_SAMPLES_LINE =
   "Exam Pass unlocks all 300 browser flashcards on your phone, the full Dutch mock, on-site question flips, and the optional Anki .apkg file — no paid AnkiMobile app required.";

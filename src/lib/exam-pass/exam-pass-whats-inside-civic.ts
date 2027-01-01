@@ -174,7 +174,7 @@ export function getCivicExamPassWhatsInsideCopy(
   examSlug?: string,
 ): CivicWhatsInsideCopy {
   const base = localeCopyOrEn(locale, TABLE, EN);
-  if (!examSlug || !examPassChargesInEuro({ examSlug }) || locale === "fr") {
+  if (!examSlug || !examPassChargesInEuro({ examSlug })) {
     return base;
   }
   const price = civicExamPassListPriceLabel(examSlug, locale);

@@ -28,6 +28,12 @@ import { scrubLegacyBuyCopy } from "./public-buy-surfaces";
 import { resolveDeckCheckoutUrl } from "./stripe/checkout-url";
 import { applyExamPassDeckBuyerCopy } from "./exam-pass-deck-surface";
 import { resolveExamSkuFromDeckSlug } from "./exam-sku";
+import {
+  examPassDeckPriceRecord,
+  formatExamPassListPriceDisplay,
+  formatExamPassListPriceWithTaxHint,
+} from "./exam-pass-checkout-pricing";
+import { mockRunnerUiLocale } from "./mock-exams/runner-ui-locale";
 import { PUBLIC_EXAM_PASS_PRICE_USD } from "./public-buy-surfaces";
 import { isPrep2GoAppDeckSlug, PREP2GO_APP_STORE_MONTHLY_PRICE } from "./prep2go-app-decks";
 import { getRedisClient } from "./redis";
@@ -214,7 +220,18 @@ export function resolveDeckPriceLabel(
   if (deck.checkoutProvider === "App Store") {
     return `From $${PREP2GO_APP_STORE_MONTHLY_PRICE}/mo`;
   }
+  const examSku = resolveExamSkuFromDeckSlug(deck.slug);
+  if (examSku) {
+    return formatExamPassListPriceWithTaxHint({
+      examSlug: examSku.examSlug,
+      deckSlug: deck.slug,
+      locale: mockRunnerUiLocale(examSku.examSlug),
+    });
+  }
   if (deck.price && !deck.pricePending && deck.price.amount > 0) {
+    if (deck.price.currency === "EUR") {
+      return formatExamPassListPriceDisplay({ deckSlug: deck.slug });
+    }
     return formatCheckoutPrice(deck.price.amount);
   }
   const formatKey = deck.format === "PDF" ? "PDF" : "apkg";
@@ -234,6 +251,10 @@ export function formatDeckPriceLabel(
 
   if (deck.pricePending || deck.price.amount <= 0) {
     return PENDING_PRICE_LABEL;
+  }
+
+  if (deck.price.currency === "EUR") {
+    return formatExamPassListPriceDisplay({ deckSlug: deck.slug });
   }
 
   return `$${deck.price.amount} ${deck.price.currency}`;
@@ -566,11 +587,24 @@ export function resolveDeckPriceForRender(deck: CatalogAvailableDeck): PricedDec
   // Overwriting only price.amount later leaves the legacy file price in the copy.
   const stripeFile = deck.status === "available" &&
     deck.checkoutProvider !== "App Store" && deck.checkoutProvider !== "Lemon Squeezy";
-  if (stripeFile && (resolveExamSkuFromDeckSlug(deck.slug) || isStripePayments())) {
-    const label = formatCheckoutPrice(PUBLIC_EXAM_PASS_PRICE_USD);
+  const examSku = resolveExamSkuFromDeckSlug(deck.slug);
+  if (stripeFile && (examSku || isStripePayments())) {
+    const examSlug = examSku?.examSlug;
+    const locale = examSlug ? mockRunnerUiLocale(examSlug) : "en";
+    const label = examSlug
+      ? formatExamPassListPriceWithTaxHint({
+          examSlug,
+          deckSlug: deck.slug,
+          locale,
+        })
+      : formatCheckoutPrice(PUBLIC_EXAM_PASS_PRICE_USD);
+    const price = examSku
+      ? examPassDeckPriceRecord({ examSlug: examSku.examSlug, deckSlug: deck.slug })
+      : { amount: PUBLIC_EXAM_PASS_PRICE_USD, currency: "USD" as const };
+    const directAnswerLabel = price.currency === "EUR" ? label : `${label} USD`;
     return withStripeCheckoutIfEnabled({
-      ...fillDeckCopyPrices(deck, label, `${label} USD`),
-      price: { amount: PUBLIC_EXAM_PASS_PRICE_USD, currency: "USD" },
+      ...fillDeckCopyPrices(deck, label, directAnswerLabel),
+      price,
       pricePending: false,
     });
   }
