@@ -10,8 +10,6 @@ export const EXAM_PASS_POSTMOCK_MAJOR = EXAM_PASS_POSTMOCK_MINOR_UNITS / 100;
 
 /** Eurozone EU civic / European exams sold in EUR TTC on Stripe (not USD + FX). */
 export const EUROZONE_EXAM_PASS_EXAM_SLUGS = new Set([
-  "naturalisation-francaise-readiness-check",
-  "belgium-flanders-mo-readiness-check",
   "belgium-wallonie-citoyennete-readiness-check",
   "ccse-espana-readiness-check",
   "leben-in-deutschland-readiness-check",

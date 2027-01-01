@@ -183,10 +183,12 @@ describe("civic mock landing hero SSR", () => {
 
     expect(examPassCheckoutLabelForLocale(locale!, slug)).toMatch(/25/);
     if (slug === "belgium-flanders-mo-readiness-check") {
-      expect(examPassCheckoutLabelForLocale(locale!, slug)).toContain("25 € incl. btw");
+      expect(examPassCheckoutLabelForLocale(locale!, slug)).toContain("$25");
+      expect(examPassCheckoutLabelForLocale(locale!, slug)).not.toContain("€");
     }
     if (slug === "naturalisation-francaise-readiness-check") {
-      expect(examPassCheckoutLabelForLocale("fr", slug)).toContain("25 € TTC");
+      expect(examPassCheckoutLabelForLocale("fr", slug)).toContain("$25");
+      expect(examPassCheckoutLabelForLocale("fr", slug)).not.toContain("€");
     }
 
     const headingMatches = html.match(/Qué incluye|Inhalt|Cosa include|Obsah/gi) ?? [];
