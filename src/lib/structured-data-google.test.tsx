@@ -6,13 +6,15 @@ import { BlogPostView } from "@/components/blog/blog-post-view";
 import { IntentPageView } from "@/components/intent-page";
 import { MockExamBreadcrumb } from "@/components/mock-exams/mock-page-enrichment";
 import { getListedBlogPosts } from "./blog";
-import { applyPriceRecordToDeck } from "./checkout-pricing";
+import { resolveDeckPriceForRender } from "./checkout-pricing";
 import { availableDecks, getCatalogDeckBySlug } from "./decks";
 import { buildFrExamenCiviqueDeckPageJsonLd } from "./fr-examen-civique-jsonld";
 import { isFrExamenCiviqueDeckSlug } from "./fr-examen-civique-purchase-path";
 import { intentPages } from "./intent-pages";
 import { getAllMockExams } from "./mock-exams/configs";
 import { buildMockExamPageJsonLd } from "./mock-exams/llm";
+import { examPassChargesInEuro } from "./exam-pass-checkout-pricing";
+import { getMockSlugForDeckSlug } from "./exam-sku";
 import { buildDeckPageJsonLd } from "./product-jsonld";
 
 // The header reads the sign-in cookie, which exists only inside a request.
@@ -70,7 +72,9 @@ function checkRules(graph: unknown, where: string) {
     }
     if (type === "Offer") {
       expect(node.price, where).toBeTypeOf("number");
-      expect(node.priceCurrency, where).toBe("USD");
+      const examSlug = getMockSlugForDeckSlug(where) ?? where;
+      const expectedCurrency = examPassChargesInEuro({ examSlug }) ? "EUR" : "USD";
+      expect(node.priceCurrency, where).toBe(expectedCurrency);
       expect(String(node.url), `${where}: robots.txt blocks /api/stripe`).not.toContain("/api/");
     }
     if (type === "Product") {
@@ -117,12 +121,7 @@ describe("structured data follows Google's documentation", () => {
     for (const { slug } of availableDecks) {
       const catalogDeck = getCatalogDeckBySlug(slug);
       if (!catalogDeck) continue;
-      const deck = applyPriceRecordToDeck(catalogDeck, {
-        amount: 25,
-        currency: "USD",
-        syncedAt: "2026-06-01T00:00:00.000Z",
-        source: "gumroad",
-      });
+      const deck = resolveDeckPriceForRender(catalogDeck);
       checkRules(isFrExamenCiviqueDeckSlug(slug) ? buildFrExamenCiviqueDeckPageJsonLd(deck) : buildDeckPageJsonLd(deck), slug);
     }
   });

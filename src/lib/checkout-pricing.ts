@@ -29,6 +29,7 @@ import { resolveDeckCheckoutUrl } from "./stripe/checkout-url";
 import { applyExamPassDeckBuyerCopy } from "./exam-pass-deck-surface";
 import { resolveExamSkuFromDeckSlug } from "./exam-sku";
 import {
+  examPassChargesInEuro,
   examPassDeckPriceRecord,
   formatExamPassListPriceDisplay,
   formatExamPassListPriceWithTaxHint,
@@ -221,7 +222,10 @@ export function resolveDeckPriceLabel(
     return `From $${PREP2GO_APP_STORE_MONTHLY_PRICE}/mo`;
   }
   const examSku = resolveExamSkuFromDeckSlug(deck.slug);
-  if (examSku) {
+  if (
+    examSku &&
+    examPassChargesInEuro({ examSlug: examSku.examSlug, deckSlug: deck.slug })
+  ) {
     return formatExamPassListPriceWithTaxHint({
       examSlug: examSku.examSlug,
       deckSlug: deck.slug,
@@ -254,7 +258,7 @@ export function formatDeckPriceLabel(
   }
 
   if (deck.price.currency === "EUR") {
-    return formatExamPassListPriceDisplay({ deckSlug: deck.slug });
+    return `${deck.price.amount} €`;
   }
 
   return `$${deck.price.amount} ${deck.price.currency}`;
