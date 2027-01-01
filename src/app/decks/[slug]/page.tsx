@@ -70,6 +70,13 @@ import {
 } from "@/lib/decks";
 import { withCatalogProductPrices } from "@/lib/catalog-price";
 import { formatCompactUsdAmount, formatDeckPriceLabel, getDeckCheckoutCtaLabel, getPricedDeckBySlug } from "@/lib/checkout-pricing";
+import { examPassChargesInEuro } from "@/lib/exam-pass-checkout-pricing";
+import {
+  eurozonePageChromeLocale,
+  examPassHeroPriceHeadline,
+  publicSiteCheckoutFooterLineForContext,
+  scrubEurozoneExamFactsProfile,
+} from "@/lib/eurozone-exam-pass-page-copy";
 import { headerDeckCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import {
   buildDeckSeoDescription,
@@ -88,7 +95,7 @@ import {
   buildDeckHeroExamPassDeliveryLine,
 } from "@/lib/deck-hero-delivery-line";
 import { deepScrubBuyerPayload } from "@/lib/public-buyer-wire";
-import { publicDeckCheckoutPath } from "@/lib/public-buy-surfaces";
+import { publicDeckCheckoutPath, scrubExamPassBuyerSurface } from "@/lib/public-buy-surfaces";
 import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
 import {
@@ -119,6 +126,7 @@ import {
   isFlandersMoDeckSlug,
 } from "@/lib/flanders-mo-purchase-path";
 import {
+  FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON,
   FR_EXAMEN_CIVIQUE_HEADER_CTA,
   FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL,
   FR_EXAMEN_CIVIQUE_EXAM_CYCLE,
@@ -166,6 +174,9 @@ export async function generateMetadata({
   const flandersDeck = isFlandersMoDeckSlug(deck.slug);
   const deckHreflangLocale = frDeck ? "fr-FR" : flandersDeck ? "nl-BE" : null;
   const frLocaleMeta = frDeck ? getDeckSeoProfile(deck).localeMeta?.["fr-FR"] : null;
+  const frSocialDescription = frLocaleMeta?.description
+    ? scrubExamPassBuyerSurface(frLocaleMeta.description, { deckSlug: deck.slug })
+  : undefined;
 
   return withAiMetadata(
     finalize({
@@ -181,7 +192,7 @@ export async function generateMetadata({
       },
       ...buildSocialMetadata({
         title: frLocaleMeta?.title ?? seoTitle,
-        description: frLocaleMeta?.description ?? description,
+        description: frSocialDescription ?? description,
         path: `/decks/${deck.slug}`,
         image,
         imageAlt: frDeck ? "Aperçu deck examen civique" : `${deck.shortName} exam prep preview`,
@@ -225,11 +236,16 @@ export default async function DeckPage({
   const availableDeck = !isPlanned ? (deck as AvailableDeck) : null;
   const priceLabel = availableDeck ? formatDeckPriceLabel(availableDeck) : "Coming soon";
   const checkoutCtaLabel = availableDeck
-    ? getDeckCheckoutCtaLabel(
-        { ...availableDeck, shortName: getDeckPageCheckoutName(availableDeck) },
-        priceLabel,
-      )
+    ? isFrExamenCiviqueDeckSlug(deck.slug)
+      ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
+      : getDeckCheckoutCtaLabel(
+          { ...availableDeck, shortName: getDeckPageCheckoutName(availableDeck) },
+          priceLabel,
+        )
     : "Notify me when Anki launches";
+  const examPassPriceHeadline = availableDeck
+    ? examPassHeroPriceHeadline({ deckSlug: deck.slug })
+    : undefined;
   const practiceMock = getDeckPracticeMock(deck.slug);
   const standaloneExamSku = resolveExamSkuFromDeckSlug(deck.slug);
   const examAccessSnap =
@@ -256,7 +272,10 @@ export default async function DeckPage({
   const feederDeckSlug = feederDeckSlugForPassPack(deck.slug);
   const pricedFeederDeck =
     !isPlanned && feederDeckSlug ? await getPricedDeckBySlug(feederDeckSlug) : null;
-  const examFactsProfile = getExamFactsProfileForDeck(deck.slug);
+  const examFactsProfileRaw = getExamFactsProfileForDeck(deck.slug);
+  const examFactsProfile = examFactsProfileRaw
+    ? scrubEurozoneExamFactsProfile(examFactsProfileRaw, deck.slug)
+    : null;
   const secondaryCta = practiceMock
     ? {
         href: `/mock-exams/${practiceMock.slug}`,
@@ -311,6 +330,18 @@ export default async function DeckPage({
     dedupedFaqs,
     examFactsProfile ? VISIBLE_FAQ_COUNT_WITH_EXAM : VISIBLE_FAQ_COUNT,
   );
+  const deckChromeLocale =
+    isFrExamenCiviqueDeckSlug(deck.slug)
+      ? ("fr" as const)
+      : isFlandersMoDeckSlug(deck.slug)
+        ? ("nl" as const)
+        : eurozonePageChromeLocale({ deckSlug: deck.slug }) ?? undefined;
+  const deckCheckoutFooterLine =
+    examPassChargesInEuro({ deckSlug: deck.slug }) &&
+    (!deckChromeLocale || deckChromeLocale === "en")
+      ? publicSiteCheckoutFooterLineForContext({ deckSlug: deck.slug })
+      : undefined;
+
   const shortPitch = getDeckShortPitch(deck);
   const deckEditorial = getDeckEditorialBundle(deck.slug);
   const productNoun = formatProductNoun(deck);
@@ -380,7 +411,10 @@ export default async function DeckPage({
             : availableDeck && !availableDeck.pricePending && availableDeck.price.amount > 0
               ? {
                   href: "#deck-hero-cta",
-                  label: headerDeckCtaLabel(formatCompactUsdAmount(availableDeck.price.amount)),
+                  label: headerDeckCtaLabel(
+                    formatCompactUsdAmount(availableDeck.price.amount),
+                    deck.slug,
+                  ),
                 }
               : { href: "#deck-hero-cta", label: "View this deck" }
         }
@@ -424,6 +458,7 @@ export default async function DeckPage({
                 checkoutCtaLabel={checkoutCtaLabel}
                 checkoutPath={resolvedDeckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
                 deliveryLine={deckHeroDeliveryLine}
+                examPassPriceHeadline={examPassPriceHeadline}
                 deck={{
                   slug: availableDeck.slug,
                   shortName: availableDeck.shortName,
@@ -895,7 +930,10 @@ export default async function DeckPage({
         variant={isPlanned ? "planned" : mockFirst ? "mock-first" : "buy"}
       />
 
-      <SiteFooter />
+      <SiteFooter
+        checkoutFooterLine={deckCheckoutFooterLine}
+        chromeLocale={deckChromeLocale}
+      />
     </main>
   );
 }

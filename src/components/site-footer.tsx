@@ -25,9 +25,12 @@ const footerLinks = [
 
 export function SiteFooter({
   chromeLocale,
+  checkoutFooterLine,
 }: {
   /** Localized product/footer chrome on civic mock landings. */
   chromeLocale?: MockRunnerUiLocale | null;
+  /** Overrides the default English Stripe footer line (e.g. eurozone neutral copy). */
+  checkoutFooterLine?: string | null;
 }) {
   const civicFooter =
     chromeLocale && chromeLocale !== "en" ? getCivicFooterCopy(chromeLocale) : null;
@@ -83,8 +86,9 @@ export function SiteFooter({
             <p>
               {civicFooter?.checkoutLine ?? (
                 <>
-                  Checkout and payment processing: {siteCheckoutProvidersFooterLine()} Digital products are
-                  licensed for personal study use only.
+                  Checkout and payment processing:{" "}
+                  {checkoutFooterLine ?? siteCheckoutProvidersFooterLine()} Digital products are licensed for
+                  personal study use only.
                 </>
               )}
             </p>

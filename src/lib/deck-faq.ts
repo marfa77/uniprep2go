@@ -8,6 +8,7 @@ import { getDeckShortPitch, getDeckLongDescription, formatExamFocusedContent } f
 import { getDeckPositioning } from "./deck-positioning";
 import { getDeckUniqueContent } from "./deck-money-page-content";
 import { getExamFactsProfileForDeck } from "./exam-facts";
+import { scrubEurozoneExamFactsProfile } from "./eurozone-exam-pass-page-copy";
 import { withMockAccessDisclosure } from "./mock-exams/mock-access-faq";
 import {
   isFrExamenCiviqueDeckSlug,
@@ -139,13 +140,16 @@ export function buildMergedDeckFaqs(deck: Deck): DeckFaq[] {
     }
   }
 
-  return withMockAccessDisclosure(dedupeFaqHeadings(merged).slice(0, 8));
+  const mockSlug = getDeckPracticeMock(deck.slug)?.slug;
+  return withMockAccessDisclosure(dedupeFaqHeadings(merged).slice(0, 8), mockSlug);
 }
 
 /** Merged FAQs with the answers as the page prints them: exam questions come from the exam-facts block, as written. */
 export function visibleDeckFaqs(deck: Deck): DeckFaq[] {
+  const examFacts = getExamFactsProfileForDeck(deck.slug);
+  const profile = examFacts ? scrubEurozoneExamFactsProfile(examFacts, deck.slug) : null;
   const shown = new Map(
-    (getExamFactsProfileForDeck(deck.slug)?.candidate_qa ?? []).map((item) => [item.q.trim().toLowerCase(), item.a]),
+    (profile?.candidate_qa ?? []).map((item) => [item.q.trim().toLowerCase(), item.a]),
   );
   return buildMergedDeckFaqs(deck).map((faq) => ({
     question: faq.question,

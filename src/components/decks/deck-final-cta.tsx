@@ -45,7 +45,12 @@ export function DeckFinalCta({
             {active}
           </span>
         ) : isExamPass ? (
-          <ExamPassCheckoutCta access={examAccess ?? {}} checkoutPath={checkoutPath} className={btnPrimary} />
+          <ExamPassCheckoutCta
+            access={examAccess ?? {}}
+            checkoutLabel={checkoutCtaLabel}
+            checkoutPath={checkoutPath}
+            className={btnPrimary}
+          />
         ) : (
           <InternalStripeCheckoutCta checkoutPath={checkoutPath} className={btnPrimary}>
             {checkoutCtaLabel}

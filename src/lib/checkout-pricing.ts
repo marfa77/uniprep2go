@@ -291,7 +291,7 @@ export function getDeckCheckoutCtaLabel(
   }
 
   if (deck.checkoutProvider === "Stripe" || deck.checkoutProvider === "Gumroad") {
-    return deckCheckoutButtonLabel(priceLabel);
+    return deckCheckoutButtonLabel(priceLabel, deck.slug);
   }
 
   if (deck.format === "PDF") {

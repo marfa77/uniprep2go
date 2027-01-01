@@ -1,19 +1,34 @@
+import { formatExamPassListPriceWithTaxHint } from "@/lib/exam-pass-checkout-pricing";
+import { mockRunnerUiLocale } from "./runner-ui-locale";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
 import { hasCuratedPreview } from "./free-preview";
-import { EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD, EXAM_PASS_PRODUCT_NAME } from "./exam-pass-buyer";
+import { EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD, EXAM_PASS_PRODUCT_NAME, examPassOfferFor } from "./exam-pass-buyer";
 
-const MOCK_ACCESS_TAIL =
-  `includes the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free across all topics (Exam or Learn mode, no signup) with unlimited retakes on that sample; ` +
-  `full-length mocks, readiness score, and complete error explanations use one $${EXAM_PASS_PRICE_USD} ${EXAM_PASS_PRODUCT_NAME} (${EXAM_PASS_OFFER}).`;
+function mockAccessTail(examSlug?: string): string {
+  const offer = examPassOfferFor(examSlug ? { examSlug } : undefined);
+  const priceLabel = examSlug
+    ? formatExamPassListPriceWithTaxHint({
+        examSlug,
+        locale: mockRunnerUiLocale(examSlug),
+      })
+    : `$${EXAM_PASS_PRICE_USD}`;
+  return (
+    `includes the first ${FREE_DIAGNOSTIC_QUESTIONS} questions free across all topics (Exam or Learn mode, no signup) with unlimited retakes on that sample; ` +
+    `full-length mocks, readiness score, and complete error explanations use one ${priceLabel} ${EXAM_PASS_PRODUCT_NAME} (${offer}).`
+  );
+}
 
-export const MOCK_ACCESS_FAQ_SUFFIX = `Every UniPrep2Go mock ${MOCK_ACCESS_TAIL}`;
+export const MOCK_ACCESS_FAQ_SUFFIX = `Every UniPrep2Go mock ${mockAccessTail()}`;
 
 /** Names the exam so the disclosure is not one identical sentence across every deck page. */
-export function mockAccessSuffixFor(exam?: string): string {
+export function mockAccessSuffixFor(exam?: string, examSlug?: string): string {
   const name = exam?.trim();
+  const tail = mockAccessTail(examSlug);
   return name
-    ? `Every UniPrep2Go mock, including this ${name} one, ${MOCK_ACCESS_TAIL}`
-    : MOCK_ACCESS_FAQ_SUFFIX;
+    ? `Every UniPrep2Go mock, including this ${name} one, ${tail}`
+    : examSlug
+      ? `Every UniPrep2Go mock ${tail}`
+      : MOCK_ACCESS_FAQ_SUFFIX;
 }
 
 const FREE_PRACTICE_QUESTION =
@@ -41,7 +56,7 @@ export function withMockAccessDisclosure<T extends { question: string; answer: s
     const joiner = /[.!?)]$/.test(answer) ? " " : ". ";
     const suffix = slug && hasCuratedPreview(slug)
       ? `Free retakes repeat the same ${FREE_DIAGNOSTIC_QUESTIONS} questions across all topics. Exam Pass includes full timed sessions and complete answer explanations.`
-      : mockAccessSuffixFor(examFromQuestion(match));
+      : mockAccessSuffixFor(examFromQuestion(match), slug);
     return { ...faq, answer: `${answer}${joiner}${suffix}` };
   });
 }

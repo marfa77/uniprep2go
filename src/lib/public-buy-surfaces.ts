@@ -1,3 +1,5 @@
+import { examPassChargesInEuro } from "@/lib/exam-pass-checkout-pricing";
+import { scrubEurozoneExamPassUsdLeaks } from "@/lib/eurozone-exam-pass-page-copy";
 import { isCatalogKeyCheckoutUrl, isCatalogKeyEnabled } from "@/lib/catalog-key";
 import { getCatalogDeckBySlug, type CatalogAvailableDeck } from "@/lib/decks";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
@@ -181,8 +183,15 @@ export function scrubLegacyPublicOfferPrices(text: string): string {
 }
 
 /** Price + scope scrub for mock/deck buyer surfaces (FAQs, schema, meta). */
-export function scrubExamPassBuyerSurface(text: string): string {
-  return scrubLegacyBuyCopy(text);
+export function scrubExamPassBuyerSurface(
+  text: string,
+  context?: { examSlug?: string; deckSlug?: string },
+): string {
+  let out = scrubLegacyBuyCopy(text);
+  if (context && examPassChargesInEuro(context)) {
+    out = scrubEurozoneExamPassUsdLeaks(out, context);
+  }
+  return out;
 }
 
 function collapseCheckoutSiteDuplicate(text: string): string {
