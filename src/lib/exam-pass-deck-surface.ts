@@ -14,6 +14,8 @@ import {
 import { formatExamPassListPriceWithTaxHint } from "@/lib/exam-pass-checkout-pricing";
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import { publicExamPassCheckoutUrl } from "@/lib/public-buy-surfaces";
+import { scrubEurozoneExamPassUsdLeaks } from "@/lib/eurozone-exam-pass-page-copy";
+import { examPassChargesInEuro } from "@/lib/exam-pass-checkout-pricing";
 import { scrubExamPassBuyerSurface } from "@/lib/public-buy-surfaces";
 
 type DeckCopyDeck = Pick<
@@ -87,7 +89,7 @@ export function examPassDeckFactsProductName(deck: Pick<DeckCopyDeck, "shortName
 /** Rewrite standalone deck/APKG purchase phrasing into Exam Pass framing. */
 export function scrubStandaloneDeckProductFraming(text: string, deckSlug?: string): string {
   if (!text?.trim()) return text;
-  let out = scrubExamPassBuyerSurface(text);
+  let out = scrubExamPassBuyerSurface(text, deckSlug ? { deckSlug } : undefined);
 
   const priceLabel = deckSlug ? examPassListPriceForDeck(deckSlug) : "$25";
   const passLine = deckSlug ? examPassLifetimeLineForDeck(deckSlug) : "Exam Pass $25 lifetime for this exam";
@@ -134,9 +136,11 @@ export function scrubStandaloneDeckProductFraming(text: string, deckSlug?: strin
     );
   }
 
-  return out
-    .replace(/\bon uniprep2go\.study(?:\s+on uniprep2go\.study)+/gi, "on uniprep2go.study")
-  ;
+  if (deckSlug && examPassChargesInEuro({ deckSlug })) {
+    out = scrubEurozoneExamPassUsdLeaks(out, { deckSlug });
+  }
+
+  return out.replace(/\bon uniprep2go\.study(?:\s+on uniprep2go\.study)+/gi, "on uniprep2go.study");
 }
 
 export function applyExamPassDeckBuyerCopy(deck: PricedDeck): PricedDeck {

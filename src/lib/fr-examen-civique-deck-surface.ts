@@ -1,5 +1,5 @@
 import type { Deck } from "@/lib/decks";
-import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+import { civicExamPassListPriceLabel } from "@/lib/mock-exams/civic-exam-pass-price-label";
 import { getDeckLinkedMock } from "@/lib/deck-seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { buildMockSeoTitle } from "@/lib/mock-exams/seo";
@@ -15,7 +15,7 @@ import {
 
 export const FR_EXAMEN_CIVIQUE_DECK_SEO = {
   title: "Examen civique Anki — 200 cartes + test gratuit 40 Q",
-  description: `Deck Anki examen civique : 200 cartes, test gratuit 25 questions, simulateur 40 QCM / 45 min sur le même Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie. Non officiel.`,
+  description: `Deck Anki examen civique : 200 cartes, test gratuit 25 questions, simulateur 40 QCM / 45 min sur le même Exam Pass ${civicExamPassListPriceLabel(FR_EXAMEN_CIVIQUE_MOCK_SLUG, "fr")} à vie. Non officiel.`,
   headline: "Examen civique — deck Anki 200 cartes",
   intro:
     "Révisez les thèmes du livret du citoyen avec 200 cartes question/réponse en français, puis entraînez-vous sur le simulateur chronométré (40 questions, 45 minutes) et le mode cartes sur le site — un seul Exam Pass à vie pour cet examen.",
@@ -32,7 +32,7 @@ export function buildFrExamenCiviqueDeckFaqs(deck: Pick<Deck, "slug" | "shortNam
   return [
     {
       question: "Qu'est-ce que l'Exam Pass pour l'examen civique ?",
-      answer: `Un seul achat ${EXAM_PASS_PRICE_USD} $ à vie sur ${siteConfig.name} : simulateurs illimités 40 questions / 45 minutes, mode cartes sur le site, et deck Anki ${cardCount} cartes (.apkg) pour cet examen. Pas d'abonnement.`,
+      answer: `Un seul achat ${civicExamPassListPriceLabel(FR_EXAMEN_CIVIQUE_MOCK_SLUG, "fr")} à vie sur ${siteConfig.name} : simulateurs illimités 40 questions / 45 minutes, mode cartes sur le site, et deck Anki ${cardCount} cartes (.apkg) pour cet examen. Pas d'abonnement.`,
     },
     {
       question: "Y a-t-il un test examen civique gratuit ?",

@@ -19,7 +19,10 @@ import {
   FR_EXAMEN_CIVIQUE_UNOFFICIAL_NOTE,
   isFrExamenCiviqueDeckSlug,
 } from "@/lib/fr-examen-civique-purchase-path";
-import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
+import {
+  examPassCheckoutButtonLabelForContext,
+  examPassHeroPriceHeadline,
+} from "@/lib/eurozone-exam-pass-page-copy";
 import { examPassCheckoutLabelForLocale } from "@/lib/mock-exams/mock-result-copy";
 import { freeDiagnosticLinkText, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
 import { formatCompactDeckPurchases } from "@/lib/social-proof";
@@ -82,7 +85,7 @@ export function DeckHeroBuyBlock({
       ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
       : flandersDeck
         ? examPassCheckoutLabelForLocale("nl", FLANDERS_MO_MOCK_SLUG)
-        : `Exam Pass — $${EXAM_PASS_PRICE_USD} · lifetime`
+        : examPassHeroPriceHeadline({ deckSlug: deck.slug })
     : priceLabel;
 
   return (
@@ -121,7 +124,11 @@ export function DeckHeroBuyBlock({
           ) : isExamPass ? (
             <ExamPassCheckoutCta
               access={examAccess ?? {}}
-              checkoutLabel={frenchDeck ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON : undefined}
+              checkoutLabel={
+                frenchDeck
+                  ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
+                  : examPassCheckoutButtonLabelForContext({ deckSlug: deck.slug })
+              }
               checkoutPath={checkoutPath}
               className={btnPrimary}
             />

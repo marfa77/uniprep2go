@@ -1,3 +1,5 @@
+import { examPassChargesInEuro } from "./exam-pass-checkout-pricing";
+import { scrubEurozoneExamPassUsdLeaks } from "./eurozone-exam-pass-page-copy";
 import {
   fillProductPriceMentions,
   resolveDeckPriceLabel,
@@ -11,9 +13,14 @@ import { pitchOverrides, longDescriptionOverrides } from "./deck-money-page-cont
 
 /** Hero one-liner — distinct from audience and longDescription. */
 function fillDeckMarketingCopy(deck: Deck, raw: string): string {
-  if (isCatalogKeyEnabled() && isCatalogKeyStorefrontEnabled())
-    return withCatalogProductPrices(raw, deck.slug);
-  return fillProductPriceMentions(raw, resolveDeckPriceLabel(deck));
+  let out =
+    isCatalogKeyEnabled() && isCatalogKeyStorefrontEnabled()
+      ? withCatalogProductPrices(raw, deck.slug)
+      : fillProductPriceMentions(raw, resolveDeckPriceLabel(deck));
+  if (examPassChargesInEuro({ deckSlug: deck.slug })) {
+    out = scrubEurozoneExamPassUsdLeaks(out, { deckSlug: deck.slug });
+  }
+  return out;
 }
 
 export function getDeckShortPitch(deck: Deck): string {

@@ -1,4 +1,6 @@
+import { examPassChargesInEuro } from "@/lib/exam-pass-checkout-pricing";
 import { mockQuestionPhrase } from "@/lib/mock-exams/free-diagnostic";
+import { scrubEurozoneExamPassUsdLeaks } from "@/lib/eurozone-exam-pass-page-copy";
 import { withCatalogProductPrices } from "./catalog-price";
 import type { Deck } from "./decks";
 import { positioningOverrides } from "./deck-money-page-content";
@@ -86,9 +88,13 @@ export function buildDeckPositioning(
 export function getDeckPositioning(deck: Deck): DeckPositioning {
   const positioning = buildDeckPositioning(deck, positioningOverrides[deck.slug]);
   const fill = (text: string) => withCatalogProductPrices(text, deck.slug);
+  const scrub = (text: string) =>
+    examPassChargesInEuro({ deckSlug: deck.slug })
+      ? scrubEurozoneExamPassUsdLeaks(text, { deckSlug: deck.slug })
+      : text;
   return {
     ...positioning,
-    ourEdge: positioning.ourEdge.map(fill),
-    summaryProse: fill(positioning.summaryProse),
+    ourEdge: positioning.ourEdge.map((edge) => scrub(fill(edge))),
+    summaryProse: scrub(fill(positioning.summaryProse)),
   };
 }

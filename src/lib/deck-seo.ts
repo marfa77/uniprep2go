@@ -1404,7 +1404,9 @@ function withDeckSnippetPrice(deck: SeoDeck, description: string): string {
       out = `${priceLabel} one-time — ${out}`;
     }
   }
-  return scrubExamPassBuyerSurface(withCatalogProductPrices(out, deck.slug));
+  return scrubExamPassBuyerSurface(withCatalogProductPrices(out, deck.slug), {
+    deckSlug: deck.slug,
+  });
 }
 
 export function buildDeckSeoDescription(deck: SeoDeck) {

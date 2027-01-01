@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Deck } from "@/lib/decks";
-import { MOCK_ACCESS_SHORT } from "@/lib/mock-exams/mock-pass-buyer";
+import { getMockSlugForDeckSlug } from "@/lib/exam-sku";
+import { examPassOfferFor } from "@/lib/mock-exams/exam-pass-buyer";
+import { FREE_DIAGNOSTIC_QUESTIONS } from "@/lib/mock-exams/free-diagnostic";
 import { getDeckLongDescription, formatExamFocusedContent } from "@/lib/deck-page-copy";
 import { getDeckLinkedMock, getDeckLinkedMocks } from "@/lib/deck-seo";
 import { getDeckSeoProfile } from "@/lib/deck-seo";
@@ -16,6 +18,13 @@ export function DeckSeoSections({ deck }: DeckSeoSectionsProps) {
   const linkedMocks = getDeckLinkedMocks(deck.slug);
   const linkedMock = linkedMocks[0] ?? getDeckLinkedMock(deck.slug);
   const contentLabel = formatExamFocusedContent(deck);
+  const linkedMockSlug = linkedMock?.slug ?? getMockSlugForDeckSlug(deck.slug) ?? undefined;
+  const mockAccessShort = linkedMockSlug
+    ? `First ${FREE_DIAGNOSTIC_QUESTIONS} questions free · unlimited retakes · ${examPassOfferFor({
+        examSlug: linkedMockSlug,
+        deckSlug: deck.slug,
+      })}`
+    : null;
 
   return (
     <section className="mt-10 rounded-3xl border border-[#18140f]/10 bg-[#fffaf0] p-6 sm:p-8">
@@ -63,7 +72,7 @@ export function DeckSeoSections({ deck }: DeckSeoSectionsProps) {
           className="mt-5 inline-flex text-sm font-semibold text-[#1f3a5f] underline-offset-4 hover:underline"
           href={`/mock-exams/${linkedMock.slug}`}
         >
-          Take the {deck.shortName} practice test first ({MOCK_ACCESS_SHORT})
+          Take the {deck.shortName} practice test first ({mockAccessShort})
         </Link>
       ) : null}
     </section>

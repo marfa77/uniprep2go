@@ -1,18 +1,19 @@
+import { civicExamPassListPriceLabel } from "@/lib/mock-exams/civic-exam-pass-price-label";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
-import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
-import { freeDiagnosticMinutes, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
-import { siteConfig } from "@/lib/site";
 import {
   FR_EXAMEN_CIVIQUE_AUDIENCE_LINE,
   FR_EXAMEN_CIVIQUE_FORMATION_SITE,
+  FR_EXAMEN_CIVIQUE_MOCK_SLUG,
   FR_EXAMEN_CIVIQUE_OFFICIAL_VERIFY,
   FR_EXAMEN_CIVIQUE_RESIDENCE_VERIFY,
 } from "@/lib/fr-examen-civique-purchase-path";
+import { freeDiagnosticMinutes, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
+import { siteConfig } from "@/lib/site";
 
 export const FR_EXAMEN_CIVIQUE_SEO = {
   title: "Examen civique — test gratuit 40 questions | Naturalisation 2026",
   description:
-    "Test d'entraînement examen civique : 25 questions gratuites, puis simulateur 40 QCM / 45 min / 32 bonnes réponses. Deck Anki 200 cartes. Exam Pass 25 $ à vie. Non officiel.",
+    `Test d'entraînement examen civique : 25 questions gratuites, puis simulateur 40 QCM / 45 min / 32 bonnes réponses. Deck Anki 200 cartes. Exam Pass ${civicExamPassListPriceLabel(FR_EXAMEN_CIVIQUE_MOCK_SLUG, "fr")} à vie. Non officiel.`,
   headline: "Examen civique — test d'entraînement gratuit",
   intro:
     "Simulateur aligné sur l'examen civique obligatoire depuis le 1ᵉʳ janvier 2026 : 40 questions à choix multiples, 45 minutes maximum, 32 bonnes réponses pour réussir. Commencez par 25 questions gratuites avec rapport par thème.",
@@ -43,11 +44,11 @@ export function buildFrExamenCiviqueMockFaqs(config: MockExamConfig) {
     },
     {
       question: "Y a-t-il un test examen civique gratuit ?",
-      answer: `Oui. Sur ${pageUrl} : ${freeCount} questions gratuites (environ ${freeMin} minutes) avec rapport par thème, puis simulateur complet ${config.questionCount} questions sur Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie.`,
+      answer: `Oui. Sur ${pageUrl} : ${freeCount} questions gratuites (environ ${freeMin} minutes) avec rapport par thème, puis simulateur complet ${config.questionCount} questions sur Exam Pass ${civicExamPassListPriceLabel(FR_EXAMEN_CIVIQUE_MOCK_SLUG, "fr")} à vie.`,
     },
     {
       question: "Qu'est-ce que l'Exam Pass ?",
-      answer: `Un seul achat ${EXAM_PASS_PRICE_USD} $ à vie pour cet examen : simulateurs illimités ${config.questionCount} questions / ${config.durationMinutes} minutes, mode cartes sur le site, et deck Anki 200 cartes (.apkg) inclus.`,
+      answer: `Un seul achat ${civicExamPassListPriceLabel(FR_EXAMEN_CIVIQUE_MOCK_SLUG, "fr")} à vie pour cet examen : simulateurs illimités ${config.questionCount} questions / ${config.durationMinutes} minutes, mode cartes sur le site, et deck Anki 200 cartes (.apkg) inclus.`,
     },
     {
       question: "Qui doit passer l'examen civique ?",
@@ -59,7 +60,8 @@ export function buildFrExamenCiviqueMockFaqs(config: MockExamConfig) {
 
 export function buildFrExamenCiviqueAnswerBlock(config: MockExamConfig) {
   const freeCount = resolveFreeQuestionCount(config);
-  return `${siteConfig.name} : ${freeCount} questions gratuites (${freeDiagnosticMinutes(config)} min) avec rapport par thème — sans compte. Exam Pass ${EXAM_PASS_PRICE_USD} $ à vie : simulateur ${config.questionCount} questions / ${config.durationMinutes} min, cartes sur le site, deck Anki inclus.`;
+  const priceLabel = civicExamPassListPriceLabel(FR_EXAMEN_CIVIQUE_MOCK_SLUG, "fr");
+  return `${siteConfig.name} : ${freeCount} questions gratuites (${freeDiagnosticMinutes(config)} min) avec rapport par thème — sans compte. Exam Pass ${priceLabel} à vie : simulateur ${config.questionCount} questions / ${config.durationMinutes} min, cartes sur le site, deck Anki inclus.`;
 }
 
 export function buildFrExamenCiviquePageCopy(config: MockExamConfig) {

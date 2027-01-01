@@ -1,3 +1,4 @@
+import { examPassCheckoutButtonLabelForContext } from "@/lib/eurozone-exam-pass-page-copy";
 import { EXAM_PASS_CHECKOUT_BUTTON, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import { examPassCheckoutLabelForLocale } from "./mock-result-copy";
 import { mockRunnerUiLocale } from "./runner-ui-locale";
@@ -15,13 +16,13 @@ export const mockPassCheckoutButtonLabel = examPassCheckoutButtonLabel;
 export const bankPassCheckoutButtonLabel = examPassCheckoutButtonLabel;
 
 /** Primary buy button on money pages (Stripe Exam Pass). */
-export function deckCheckoutButtonLabel(_priceLabel?: string): string {
-  return examPassCheckoutButtonLabel;
+export function deckCheckoutButtonLabel(_priceLabel?: string, deckSlug?: string): string {
+  return examPassCheckoutButtonLabelForContext({ deckSlug });
 }
 
 /** Site chrome / header CTA when price is a compact USD string like $23. */
-export function headerDeckCtaLabel(_compactPrice?: string): string {
-  return examPassCheckoutButtonLabel;
+export function headerDeckCtaLabel(_compactPrice?: string, deckSlug?: string): string {
+  return examPassCheckoutButtonLabelForContext({ deckSlug });
 }
 
 export function formatExamPassPriceLabel(): string {

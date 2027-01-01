@@ -33,6 +33,7 @@ import { ReportLayoutPreview } from "@/components/mock-exams/report-layout-previ
 import { MockStartCountNote } from "@/components/mock-exams/mock-start-count";
 import { MockHeroAccessCta } from "@/components/mock-exams/mock-hero-access-cta";
 import { resolveMockExamCheckoutLinks } from "@/lib/payments-client-checkout";
+import { deepScrubEurozoneExamPassPayload } from "@/lib/eurozone-exam-pass-page-copy";
 import { deepScrubBuyerPayload, toPublicLinkedDeckRef } from "@/lib/public-buyer-wire";
 import { getPublicMissCohort } from "@/lib/mock-exams/miss-cohort-store";
 import {
@@ -258,7 +259,10 @@ export default async function MockExamPage({
   }
 
   const examSkuAccess = await snapshotExamSkuAccess(slug);
-  const mockCheckoutLinks = deepScrubBuyerPayload({
+  const scrubMockBuyerPayload = <T,>(value: T): T =>
+    deepScrubEurozoneExamPassPayload(deepScrubBuyerPayload(value), { examSlug: slug });
+
+  const mockCheckoutLinks = scrubMockBuyerPayload({
     ...resolveMockExamCheckoutLinks(slug),
     skuFullyOwned: examSkuAccess.examPassActive,
   });
@@ -300,8 +304,8 @@ export default async function MockExamPage({
       ? buildCivicHeroPassLine(config.slug, config, civicDeckCardCount)
       : null;
   const civicUnofficial = civicUnofficialNote(config.slug);
-  const accessState = deepScrubBuyerPayload(getMockAccessState(slug));
-  const clientConfig = deepScrubBuyerPayload({
+  const accessState = scrubMockBuyerPayload(getMockAccessState(slug));
+  const clientConfig = scrubMockBuyerPayload({
     ...config,
     ...(civicExplainer?.disclaimer ? { disclaimer: civicExplainer.disclaimer } : {}),
   });
@@ -363,7 +367,7 @@ export default async function MockExamPage({
       : undefined;
   const pricedLinkedDeck = await getPricedDeckBySlug(config.linkedDeckSlug);
   const linkedDeck = toPublicLinkedDeckRef(linkedDeckCatalog);
-  const linkedCheckout: LinkedDeckCheckout | null = deepScrubBuyerPayload(
+  const linkedCheckout: LinkedDeckCheckout | null = scrubMockBuyerPayload(
     pricedLinkedDeck?.checkoutUrl
       ? {
           deckSlug: pricedLinkedDeck.slug,
@@ -484,6 +488,7 @@ export default async function MockExamPage({
           config.slug,
         ),
       ),
+      { examSlug: config.slug },
     );
   }
 
