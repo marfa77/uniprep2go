@@ -1,5 +1,3 @@
-import { examPassChargesInEuro } from "@/lib/exam-pass-checkout-pricing";
-import { examPassHeroPriceHeadline } from "@/lib/eurozone-exam-pass-page-copy";
 import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 import { EXAM_PASS_REFUND_SHORT } from "@/lib/storefront-catalog";
 import { isDeckLoadedInStudyBot } from "@/lib/study/study-bot-manifest";
@@ -50,10 +48,7 @@ export function ExamPassWhatsInside({
     <div className={cx("space-y-2", className)}>
       {showPriceHeadline ? (
         <p className="text-sm font-semibold text-[#18140f]">
-          {civicCopy?.priceHeadline ??
-            (mockSlug && examPassChargesInEuro({ examSlug: mockSlug, deckSlug })
-              ? examPassHeroPriceHeadline({ examSlug: mockSlug, deckSlug })
-              : `Exam Pass — $${EXAM_PASS_PRICE_USD} · lifetime`)}
+          {civicCopy?.priceHeadline ?? `Exam Pass — $${EXAM_PASS_PRICE_USD} · lifetime`}
         </p>
       ) : null}
       <p className="text-xs font-medium uppercase tracking-wide text-[#1f3a5f]">

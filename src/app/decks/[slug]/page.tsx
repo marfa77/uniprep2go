@@ -73,6 +73,7 @@ import { formatCompactUsdAmount, formatDeckPriceLabel, getDeckCheckoutCtaLabel, 
 import { examPassChargesInEuro } from "@/lib/exam-pass-checkout-pricing";
 import {
   eurozonePageChromeLocale,
+  examPassHeroPriceHeadline,
   publicSiteCheckoutFooterLineForContext,
   scrubEurozoneExamFactsProfile,
 } from "@/lib/eurozone-exam-pass-page-copy";
@@ -242,6 +243,9 @@ export default async function DeckPage({
           priceLabel,
         )
     : "Notify me when Anki launches";
+  const examPassPriceHeadline = availableDeck
+    ? examPassHeroPriceHeadline({ deckSlug: deck.slug })
+    : undefined;
   const practiceMock = getDeckPracticeMock(deck.slug);
   const standaloneExamSku = resolveExamSkuFromDeckSlug(deck.slug);
   const examAccessSnap =
@@ -454,6 +458,7 @@ export default async function DeckPage({
                 checkoutCtaLabel={checkoutCtaLabel}
                 checkoutPath={resolvedDeckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
                 deliveryLine={deckHeroDeliveryLine}
+                examPassPriceHeadline={examPassPriceHeadline}
                 deck={{
                   slug: availableDeck.slug,
                   shortName: availableDeck.shortName,

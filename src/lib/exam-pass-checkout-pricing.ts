@@ -38,6 +38,14 @@ export type ExamPassCheckoutPricing = {
   examSlug: string | null;
 };
 
+/** Deck slug → live eurozone mock slug (civic catalog only; safe for client bundles). */
+export function eurozoneMockSlugForDeckSlug(deckSlug: string): string | null {
+  const product = (civicCatalog.products as Record<string, { mockSlug?: string }>)[deckSlug];
+  const mockSlug = product?.mockSlug?.trim();
+  if (!mockSlug || !EUROZONE_EXAM_PASS_EXAM_SLUGS.has(mockSlug)) return null;
+  return mockSlug;
+}
+
 export function examPassChargesInEuro(input?: {
   examSlug?: string;
   deckSlug?: string;

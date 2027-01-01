@@ -1,9 +1,9 @@
 import {
   EUROZONE_EXAM_PASS_EXAM_SLUGS,
+  eurozoneMockSlugForDeckSlug,
   examPassChargesInEuro,
   formatExamPassListPriceWithTaxHint,
 } from "@/lib/exam-pass-checkout-pricing";
-import { getMockSlugForDeckSlug } from "@/lib/exam-sku";
 import {
   EXAM_PASS_CHECKOUT_BUTTON,
   EXAM_PASS_PRICE_USD,
@@ -17,7 +17,6 @@ import { examPassCheckoutLabelForLocale } from "@/lib/mock-exams/mock-result-cop
 import { mockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import type { ExamFactsProfile } from "@/lib/exam-facts";
-import { publicSiteCheckoutFooterLine } from "@/lib/public-buy-surfaces";
 
 export function resolveEurozoneExamSlug(input?: {
   examSlug?: string;
@@ -25,7 +24,7 @@ export function resolveEurozoneExamSlug(input?: {
 }): string | null {
   const examSlug =
     input?.examSlug?.trim() ??
-    (input?.deckSlug ? getMockSlugForDeckSlug(input.deckSlug) : null);
+    (input?.deckSlug ? eurozoneMockSlugForDeckSlug(input.deckSlug) : null);
   if (!examSlug || !EUROZONE_EXAM_PASS_EXAM_SLUGS.has(examSlug)) return null;
   return examSlug;
 }
@@ -74,7 +73,7 @@ export function publicSiteCheckoutFooterLineForContext(input?: {
   if (examPassChargesInEuro(input)) {
     return "Stripe on uniprep2go.study — Exam Pass per exam (lifetime), billed in EUR (tax-inclusive) where applicable";
   }
-  return publicSiteCheckoutFooterLine();
+  return `Stripe on uniprep2go.study — Exam Pass $${EXAM_PASS_PRICE_USD} per exam (lifetime).`;
 }
 
 function eurozonePriceLabels(examSlug: string, deckSlug?: string) {
