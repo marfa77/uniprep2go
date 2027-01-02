@@ -7,19 +7,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Les communes, chacune avec le même poids quelle que soit sa population."
+        "text": "Les communes, chacune avec le même poids quelle que soit sa population"
       },
       {
         "id": "b",
-        "text": "Le peuple suisse (représentation basée sur la population)."
+        "text": "Le peuple suisse (représentation basée sur la population)"
       },
       {
         "id": "c",
-        "text": "Les grands partis, selon la répartition informelle des sièges au Conseil fédéral."
+        "text": "Les grands partis, selon la répartition informelle des sièges au Conseil fédéral"
       },
       {
         "id": "d",
-        "text": "Les cantons (États), ce qui donne un poids important aux petits cantons."
+        "text": "Les cantons (États), ce qui donne un poids important aux petits cantons"
       }
     ],
     "correctOptionId": "d",
@@ -40,19 +40,19 @@
     "options": [
       {
         "id": "a",
-        "text": "À Lausanne, dans les bâtiments du Tribunal fédéral."
+        "text": "À Lausanne, dans les bâtiments du Tribunal fédéral"
       },
       {
         "id": "b",
-        "text": "À Genève, au Palais des Nations."
+        "text": "À Genève, au Palais des Nations"
       },
       {
         "id": "c",
-        "text": "Au Palais fédéral (Bundeshaus) à Berne."
+        "text": "Au Palais fédéral (Bundeshaus) à Berne"
       },
       {
         "id": "d",
-        "text": "À Zurich, au siège de la Banque nationale suisse."
+        "text": "À Zurich, au siège de la Banque nationale suisse"
       }
     ],
     "correctOptionId": "c",
@@ -73,19 +73,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Une association de personnes aux objectifs politiques similaires qui s'organisent pour influencer les élections et la politique."
+        "text": "Une association de personnes aux objectifs politiques similaires qui s'organisent pour influencer les élections et la politique"
       },
       {
         "id": "b",
-        "text": "Un service de l'administration fédérale, dirigé par un conseiller et limité à un seul dossier public."
+        "text": "Un service de l'administration fédérale, dirigé par un conseiller et limité à un seul dossier public"
       },
       {
         "id": "c",
-        "text": "Une des chambres du Parlement, élue pour adopter les lois au nom de l'ensemble des citoyens."
+        "text": "Une des chambres du Parlement, élue pour adopter les lois au nom de l'ensemble des citoyens"
       },
       {
         "id": "d",
-        "text": "Un groupement professionnel qui négocie les conditions de travail sans présenter de candidats aux élections sans délai de recours."
+        "text": "Un groupement professionnel qui négocie les conditions de travail sans présenter de candidats aux élections"
       }
     ],
     "correctOptionId": "a",
@@ -102,31 +102,31 @@
     "id": "naturalisation-suisse-readiness-check-politics-democracy-004",
     "examSlug": "naturalisation-suisse-readiness-check",
     "topicId": "politics-democracy",
-    "prompt": "Quel est le nom français du Conseil national ?",
+    "prompt": "Comment s’appelle en allemand la chambre qui représente le peuple suisse ?",
     "options": [
       {
         "id": "a",
-        "text": "Conseil des États."
+        "text": "Conseil des États"
       },
       {
         "id": "b",
-        "text": "Conseil fédéral."
+        "text": "Conseil fédéral"
       },
       {
         "id": "c",
-        "text": "Nationalrat."
+        "text": "Nationalrat"
       },
       {
         "id": "d",
-        "text": "Conseil national."
+        "text": "Conseil national"
       }
     ],
-    "correctOptionId": "d",
-    "explanation": "En français, la chambre du peuple s'appelle le Conseil national. Nationalrat est le nom allemand et ne sert pas de nom français.",
+    "correctOptionId": "c",
+    "explanation": "En allemand, la chambre qui représente le peuple s'appelle le Nationalrat. « Conseil national » est son nom français, « Conseil des États » est la chambre des cantons et « Conseil fédéral » est le gouvernement.",
     "distractorExplanations": {
-      "a": "Le Conseil des États est l'autre chambre, celle des cantons, et non le nom français du Conseil national.",
-      "b": "Le Conseil fédéral est le gouvernement de sept membres, pas la chambre qui porte ce nom en français.",
-      "c": "Nationalrat est le nom allemand de cette chambre. En français, le nom officiel est Conseil national."
+      "a": "Le Conseil des États est la chambre des cantons; en allemand, il s'appelle Ständerat.",
+      "b": "Le Conseil fédéral est le gouvernement de sept membres, pas la chambre du peuple.",
+      "d": "« Conseil national » est le nom français de cette chambre, pas son nom allemand."
     },
     "difficulty": "medium",
     "sourceNote": "Converted from Prep2Go Immigration app Naturalisation Suisse deck (Q&A → MCQ with related/near-miss distractors)."
@@ -139,19 +139,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Le Conseil fédéral, le Parlement et le Tribunal fédéral."
+        "text": "Le Conseil fédéral, le Parlement et le Tribunal fédéral"
       },
       {
         "id": "b",
-        "text": "La Confédération, les cantons (États) et les communes."
+        "text": "La Confédération, les cantons (États) et les communes"
       },
       {
         "id": "c",
-        "text": "Les villes, les districts et les régions linguistiques."
+        "text": "Les villes, les districts et les régions linguistiques"
       },
       {
         "id": "d",
-        "text": "Le Conseil national, le Conseil des États et les partis."
+        "text": "Le Conseil national, le Conseil des États et les partis"
       }
     ],
     "correctOptionId": "b",
@@ -168,23 +168,23 @@
     "id": "naturalisation-suisse-readiness-check-politics-democracy-006",
     "examSlug": "naturalisation-suisse-readiness-check",
     "topicId": "politics-democracy",
-    "prompt": "Quelle majorité faut-il pour qu'un référendum facultatif aboutisse au scrutin ?",
+    "prompt": "Pour qu’une loi fédérale contestée par référendum facultatif soit rejetée, quelle majorité faut-il ?",
     "options": [
       {
         "id": "a",
-        "text": "La double majorité du peuple et des cantons, exigée pour changer la Constitution."
+        "text": "La double majorité du peuple et des cantons, exigée pour changer la Constitution"
       },
       {
         "id": "b",
-        "text": "La majorité des seuls cantons, même lorsque le peuple vote en sens inverse."
+        "text": "La majorité des seuls cantons, même lorsque le peuple vote en sens inverse"
       },
       {
         "id": "c",
-        "text": "Une majorité populaire contre la loi."
+        "text": "Une majorité populaire contre la loi"
       },
       {
         "id": "d",
-        "text": "Une majorité des deux tiers des membres dans chacune des deux chambres."
+        "text": "Une majorité des deux tiers des membres dans chacune des deux chambres"
       }
     ],
     "correctOptionId": "c",
@@ -205,19 +205,19 @@
     "options": [
       {
         "id": "a",
-        "text": "En 2002."
+        "text": "En 2002"
       },
       {
         "id": "b",
-        "text": "En 1945."
+        "text": "En 1945"
       },
       {
         "id": "c",
-        "text": "En 1815."
+        "text": "En 1815"
       },
       {
         "id": "d",
-        "text": "En 1848."
+        "text": "En 1848"
       }
     ],
     "correctOptionId": "a",
@@ -238,19 +238,19 @@
     "options": [
       {
         "id": "a",
-        "text": "200 (Conseil national seul)."
+        "text": "200 (Conseil national seul)"
       },
       {
         "id": "b",
-        "text": "226 (200 Conseil national + 26 cantons) pour cette année civile seulement."
+        "text": "226 (200 Conseil national + 26 cantons)"
       },
       {
         "id": "c",
-        "text": "292 (200 Conseil national + 46 + 46)."
+        "text": "292 (200 Conseil national + 46 + 46)"
       },
       {
         "id": "d",
-        "text": "246 (200 Conseil national + 46 Conseil des États)."
+        "text": "246 (200 Conseil national + 46 Conseil des États)"
       }
     ],
     "correctOptionId": "d",
@@ -271,19 +271,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Oui : la majorité du Parlement peut classer l'initiative si elle la juge inopportune au seul niveau communal."
+        "text": "Oui : la majorité du Parlement peut classer l'initiative si elle la juge inopportune"
       },
       {
         "id": "b",
-        "text": "Oui, dès que le Conseil fédéral publie une recommandation de vote négative."
+        "text": "Oui, dès que le Conseil fédéral publie une recommandation de vote négative"
       },
       {
         "id": "c",
-        "text": "Non, sauf s'il s'agit d'une révision partielle, que le Parlement peut alors bloquer."
+        "text": "Non, sauf s'il s'agit d'une révision partielle, que le Parlement peut alors bloquer"
       },
       {
         "id": "d",
-        "text": "En principe, une initiative formellement aboutie est soumise au peuple (le Parlement peut recommander oui/non ou un contre-projet)."
+        "text": "En principe, une initiative formellement aboutie est soumise au peuple (le Parlement peut recommander oui/non ou un contre-projet)"
       }
     ],
     "correctOptionId": "d",
@@ -304,19 +304,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Les départements fédéraux, avec un siège pour chaque office de l'administration."
+        "text": "Les départements fédéraux, avec un siège pour chaque office de l'administration"
       },
       {
         "id": "b",
-        "text": "Le peuple suisse (représentation basée sur la population)."
+        "text": "Le peuple suisse (représentation basée sur la population)"
       },
       {
         "id": "c",
-        "text": "Les communes du pays, chacune représentée par un siège attribué d'office."
+        "text": "Les communes du pays, chacune représentée par un siège attribué d'office"
       },
       {
         "id": "d",
-        "text": "Les cantons (États), ce qui donne un poids important aux petits cantons."
+        "text": "Les cantons (États), ce qui donne un poids important aux petits cantons"
       }
     ],
     "correctOptionId": "b",
@@ -337,19 +337,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Lausanne."
+        "text": "Lausanne"
       },
       {
         "id": "b",
-        "text": "Berne."
+        "text": "Berne"
       },
       {
         "id": "c",
-        "text": "Genève."
+        "text": "Genève"
       },
       {
         "id": "d",
-        "text": "Zurich."
+        "text": "Zurich"
       }
     ],
     "correctOptionId": "a",
@@ -370,19 +370,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Parce que le peuple élit directement, tous les quatre ans, les sept membres du Conseil fédéral."
+        "text": "Parce que le peuple élit directement, tous les quatre ans, les sept membres du Conseil fédéral"
       },
       {
         "id": "b",
-        "text": "Parce que les cantons ont cessé de détenir un pouvoir propre depuis la Constitution fédérale de 1848."
+        "text": "Parce que les cantons ont cessé de détenir un pouvoir propre depuis la Constitution fédérale de 1848"
       },
       {
         "id": "c",
-        "text": "Parce que le Tribunal fédéral peut écarter toute loi fédérale qu'il juge contraire à la Constitution."
+        "text": "Parce que le Tribunal fédéral peut écarter toute loi fédérale qu'il juge contraire à la Constitution"
       },
       {
         "id": "d",
-        "text": "Les décisions majeures exigent souvent une légitimité populaire."
+        "text": "Les décisions majeures exigent souvent une légitimité populaire"
       }
     ],
     "correctOptionId": "d",
@@ -403,19 +403,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Présider les séances du Conseil fédéral et représenter la Suisse pour les fonctions cérémonielles et protocolaires — toujours l'un des sept égaux."
+        "text": "Présider les séances du Conseil fédéral et représenter la Suisse pour les fonctions cérémonielles et protocolaires — toujours l'un des sept égaux"
       },
       {
         "id": "b",
-        "text": "Diriger le pays comme un chef de gouvernement dont la voix l'emporte sur celle des six autres conseillers au seul niveau communal."
+        "text": "Diriger le pays comme un chef de gouvernement dont la voix l'emporte sur celle des six autres conseillers"
       },
       {
         "id": "c",
-        "text": "Présider le Conseil national et commander l'armée pendant toute l'année de son mandat présidentiel."
+        "text": "Présider le Conseil national et commander l'armée pendant toute l'année de son mandat présidentiel"
       },
       {
         "id": "d",
-        "text": "Trancher à la place du Tribunal fédéral les recours déposés durant son année de présidence."
+        "text": "Trancher à la place du Tribunal fédéral les recours déposés durant son année de présidence"
       }
     ],
     "correctOptionId": "a",
@@ -436,19 +436,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Le canton, échelon intermédiaire dont la Suisse compte 26 unités."
+        "text": "Le canton, échelon intermédiaire dont la Suisse compte 26 unités"
       },
       {
         "id": "b",
-        "text": "Le district, circonscription administrative interne à certains cantons."
+        "text": "Le district, circonscription administrative interne à certains cantons"
       },
       {
         "id": "c",
-        "text": "La commune ; il y en a environ 2 000 dans tout le pays."
+        "text": "La commune ; il y en a environ 2 000 dans tout le pays"
       },
       {
         "id": "d",
-        "text": "La commune ; il y en a environ 200 dans tout le pays."
+        "text": "La commune ; il y en a environ 200 dans tout le pays"
       }
     ],
     "correctOptionId": "c",
@@ -469,19 +469,19 @@
     "options": [
       {
         "id": "a",
-        "text": "23 cantons, en fusionnant chaque paire d'anciens demi-cantons en un seul sans délai de recours."
+        "text": "23 cantons, en fusionnant chaque paire d'anciens demi-cantons en un seul"
       },
       {
         "id": "b",
-        "text": "20 cantons, en écartant les six anciens demi-cantons du décompte."
+        "text": "20 cantons, en écartant les six anciens demi-cantons du décompte"
       },
       {
         "id": "c",
-        "text": "46 cantons, à raison d'un canton par siège du Conseil des États."
+        "text": "46 cantons, à raison d'un canton par siège du Conseil des États"
       },
       {
         "id": "d",
-        "text": "26 cantons (y compris les six anciens demi-cantons qui ont chacun un siège au Conseil des États)."
+        "text": "26 cantons (y compris les six anciens demi-cantons qui ont chacun un siège au Conseil des États)"
       }
     ],
     "correctOptionId": "d",
@@ -543,7 +543,7 @@
       },
       {
         "id": "c",
-        "text": "La majorité des cantons, sans signatures de citoyens au seul niveau communal."
+        "text": "La majorité des cantons, sans signatures de citoyens"
       },
       {
         "id": "d",
@@ -646,7 +646,7 @@
       },
       {
         "id": "d",
-        "text": "Le Conseil fédéral lui-même, par un vote interne pour cette année civile seulement."
+        "text": "Le Conseil fédéral lui-même, par un vote interne"
       }
     ],
     "correctOptionId": "b",
@@ -762,7 +762,7 @@
     "id": "naturalisation-suisse-readiness-check-politics-democracy-024",
     "examSlug": "naturalisation-suisse-readiness-check",
     "topicId": "politics-democracy",
-    "prompt": "Dans quelle ville le Tribunal fédéral, plus haute juridiction ordinaire, a-t-il son siège ?",
+    "prompt": "Où siège le Tribunal pénal fédéral ?",
     "options": [
       {
         "id": "a",
@@ -770,23 +770,23 @@
       },
       {
         "id": "b",
-        "text": "Zurich"
+        "text": "Genève"
       },
       {
         "id": "c",
-        "text": "Lausanne"
+        "text": "Bellinzone"
       },
       {
         "id": "d",
-        "text": "Genève"
+        "text": "Lausanne"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Le Tribunal fédéral est la plus haute juridiction ordinaire de la Confédération et tient ses audiences à Lausanne.",
+    "explanation": "Le Tribunal pénal fédéral, qui juge en première instance les infractions relevant de la juridiction fédérale, a son siège à Bellinzone, dans le canton du Tessin. Lausanne est le siège du Tribunal fédéral, la plus haute juridiction ordinaire.",
     "distractorExplanations": {
-      "a": "Berne est le siège du Parlement et du gouvernement, pas celui du Tribunal fédéral.",
-      "b": "Zurich abrite d'importantes juridictions, mais pas le Tribunal fédéral comme instance suprême ordinaire.",
-      "d": "Genève a un rôle international, mais le siège du Tribunal fédéral se trouve à Lausanne."
+      "a": "Berne est le siège du Parlement et du gouvernement fédéral, pas celui du Tribunal pénal fédéral.",
+      "b": "Genève abrite de nombreuses organisations internationales, mais pas le Tribunal pénal fédéral.",
+      "d": "Lausanne est le siège du Tribunal fédéral, pas celui du Tribunal pénal fédéral."
     },
     "difficulty": "easy",
     "sourceNote": "French version of the German Swiss bank item with the same number, 2026-11-07."
@@ -803,7 +803,7 @@
       },
       {
         "id": "b",
-        "text": "Siéger au Conseil fédéral à la tête d'un département propre au seul niveau communal."
+        "text": "Siéger au Conseil fédéral à la tête d'un département propre"
       },
       {
         "id": "c",

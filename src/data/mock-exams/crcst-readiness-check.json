@@ -3,7 +3,7 @@
     "id": "crcst-readiness-check-decontamination-001",
     "examSlug": "crcst-readiness-check",
     "topicId": "decontamination",
-    "prompt": "The first and most important step in decontamination is",
+    "prompt": "The first and most important step in decontamination is:",
     "options": [
       {
         "id": "a",
@@ -23,7 +23,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Soil shields microbes from sterilants; cleaning is prerequisite to sterilization.",
+    "explanation": "Organic soil shields microorganisms from disinfectants and sterilants, so cleaning that removes soil and bioburden must come before disinfection or sterilization. Skipping cleaning can leave instruments unsafe even after a full sterilization cycle.",
     "distractorExplanations": {
       "b": "Reverses the sequence: sterilant cannot penetrate soil, so cleaning must come before sterilization, not after it.",
       "c": "HLD soaking is not the first step; organic soil inactivates disinfectants, so manual or mechanical cleaning comes first.",
@@ -69,7 +69,7 @@
     "id": "crcst-readiness-check-decontamination-003",
     "examSlug": "crcst-readiness-check",
     "topicId": "decontamination",
-    "prompt": "Manual cleaning scrubbing should be done",
+    "prompt": "Manual scrubbing during cleaning should be done:",
     "options": [
       {
         "id": "a",
@@ -89,7 +89,7 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Minimize aerosols; select brushes that contact lumens/crevices without damaging devices.",
+    "explanation": "Scrubbing below the water line keeps aerosols and splashes containing blood and debris from reaching the technician's face. Brushes are chosen to reach lumens and crevices without damaging the device.",
     "distractorExplanations": {
       "a": "Brushing above the water line or under running water creates aerosols; scrubbing is done submerged to contain splash.",
       "b": "Abrasive pads and steel wool scratch the passivation layer and promote corrosion; use soft brushes as the IFU directs.",
@@ -102,7 +102,7 @@
     "id": "crcst-readiness-check-decontamination-004",
     "examSlug": "crcst-readiness-check",
     "topicId": "decontamination",
-    "prompt": "Lumened devices require",
+    "prompt": "Lumened devices require:",
     "options": [
       {
         "id": "a",
@@ -135,7 +135,7 @@
     "id": "crcst-readiness-check-decontamination-005",
     "examSlug": "crcst-readiness-check",
     "topicId": "decontamination",
-    "prompt": "Enzymatic detergents are useful because they",
+    "prompt": "Enzymatic detergents are useful because they:",
     "options": [
       {
         "id": "a",
@@ -168,7 +168,7 @@
     "id": "crcst-readiness-check-decontamination-006",
     "examSlug": "crcst-readiness-check",
     "topicId": "decontamination",
-    "prompt": "Gross soil should be removed",
+    "prompt": "Gross soil should be removed:",
     "options": [
       {
         "id": "a",
@@ -188,7 +188,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Point-of-use pretreatment prevents hardened soil and corrosion.",
+    "explanation": "Gross soil is removed as soon as possible at the point of use and instruments are kept moist, because dried blood and tissue harden, become much harder to clean, and can promote corrosion.",
     "distractorExplanations": {
       "a": "Waiting until soil dries makes it harder to remove and promotes corrosion; gross soil is removed at point of use.",
       "c": "Prolonged saline exposure causes pitting and corrosion; keep instruments moist with water-moistened towels or enzymatic spray.",
@@ -221,7 +221,7 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Air flows into decontam so contaminants don't blow into clean prep/sterile areas.",
+    "explanation": "The decontamination area is kept at negative air pressure relative to adjacent clean areas, so air flows into decontamination and airborne contaminants are not carried into the clean prep-and-pack or sterile storage areas.",
     "distractorExplanations": {
       "a": "Reverses the relationship: sterile storage is kept positive so clean air flows out, while decontam is the negative room.",
       "b": "Prep and pack is a clean area kept at positive pressure; negative pressure is used to contain contaminants in decontam.",
@@ -333,31 +333,31 @@
     "id": "crcst-readiness-check-decontamination-011",
     "examSlug": "crcst-readiness-check",
     "topicId": "decontamination",
-    "prompt": "The first step in instrument reprocessing after point-of-use preparation is typically",
+    "prompt": "Which sterilization method is most commonly used for heat- and moisture-tolerant instruments in sterile processing?",
     "options": [
       {
         "id": "a",
-        "text": "Sterilization in a short-cycle IUSS run to make the set safe to handle before cleaning"
+        "text": "Low-level disinfection with a quaternary ammonium solution"
       },
       {
         "id": "b",
-        "text": "Thorough cleaning/decontamination to remove soil before disinfection or sterilization"
+        "text": "Steam sterilization under pressure"
       },
       {
         "id": "c",
-        "text": "Inspection and assembly in prep and pack before the set goes through the washer"
+        "text": "Dry storage in a closed cabinet"
       },
       {
         "id": "d",
-        "text": "Lubricating hinged instruments with water-soluble lubricant before any rinsing"
+        "text": "Ultrasonic cleaning with an enzymatic detergent"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "After point-of-use treatment, the next step is cleaning. Soil left on an instrument blocks disinfection and sterilization. A short sterilization cycle, inspection in prep and pack, or lubricant before a rinse does not remove that soil.",
+    "explanation": "Steam sterilization under pressure (saturated steam) is the most common, economical and reliable method for instruments that tolerate heat and moisture. Items that are heat- or moisture-sensitive need a low-temperature method such as hydrogen peroxide gas plasma or ethylene oxide.",
     "distractorExplanations": {
-      "a": "Sterilizing before cleaning bakes soil on and fails; IUSS still requires full cleaning first.",
-      "c": "Inspection and assembly follow cleaning; sending dirty sets to prep and pack reverses the workflow and contaminates the clean area.",
-      "d": "Lubrication is applied after cleaning, typically in the final rinse or at inspection, not before soil removal."
+      "a": "Low-level disinfection reduces some microorganisms on noncritical surfaces; it does not sterilize instruments.",
+      "c": "Storage protects sterile items but does not sterilize them.",
+      "d": "Ultrasonic cleaning removes soil; it is a cleaning step, not sterilization."
     },
     "difficulty": "easy",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1)."
@@ -366,31 +366,31 @@
     "id": "crcst-readiness-check-decontamination-012",
     "examSlug": "crcst-readiness-check",
     "topicId": "decontamination",
-    "prompt": "Personal protective equipment in decontamination should include",
+    "prompt": "What is the purpose of a biological indicator (BI) in sterilization monitoring?",
     "options": [
       {
         "id": "a",
-        "text": "A cloth cover gown, exam gloves, and a surgical mask without goggles or face shield"
+        "text": "To show that the package was exposed to the sterilant on the outside"
       },
       {
         "id": "b",
-        "text": "Fluid-resistant attire, eye protection, and gloves appropriate to splash/sharps risk"
+        "text": "To test whether the sterilization process killed highly resistant bacterial spores"
       },
       {
         "id": "c",
-        "text": "Sterile surgical gloves and gown, since contact with contaminated instruments is brief"
+        "text": "To clean residual detergent from the instruments"
       },
       {
         "id": "d",
-        "text": "Hair cover, shoe covers and a lab coat, with gloves added just for sharps"
+        "text": "To measure the weight of the instrument set before sterilization"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Decontam PPE protects against bloodborne pathogens and chemical splash.",
+    "explanation": "A biological indicator contains highly resistant bacterial spores, such as Geobacillus stearothermophilus for steam. If the spores are killed, the conditions needed for sterilization were met. BIs are the most reliable monitor and are used at least weekly, preferably daily, and with every implant load.",
     "distractorExplanations": {
-      "a": "Cloth gowns are not fluid-resistant and a mask alone leaves the eyes exposed to splash; decontam requires eye protection.",
-      "c": "Sterile attire protects the patient, not the worker; decontam needs heavy-duty utility gloves and a fluid-resistant gown.",
-      "d": "Gloves are required for any handling of contaminated items, not just sharps, and a lab coat is not fluid-resistant."
+      "a": "External exposure is shown by a chemical indicator tape or label, which does not prove that spores were killed.",
+      "c": "A BI is a monitoring device, not a cleaning agent.",
+      "d": "A BI does not measure weight."
     },
     "difficulty": "medium",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1). · Local QA repair (stems/distractors)"
@@ -399,31 +399,31 @@
     "id": "crcst-readiness-check-decontamination-013",
     "examSlug": "crcst-readiness-check",
     "topicId": "decontamination",
-    "prompt": "Enzymatic detergents are used in cleaning primarily to:",
+    "prompt": "Before packaging, how should hinged instruments such as scissors and hemostats be positioned?",
     "options": [
       {
         "id": "a",
-        "text": "Sterilize the instruments so they can be released for patient use"
+        "text": "Locked on the first ratchet with the tips touching"
       },
       {
         "id": "b",
-        "text": "Break down organic soil such as blood and protein on the device"
+        "text": "Unlocked and held open so the sterilant can reach all surfaces"
       },
       {
         "id": "c",
-        "text": "Replace brushing when the soil on the device is blood or protein"
+        "text": "Tied tightly together with rubber bands"
       },
       {
         "id": "d",
-        "text": "Remain on the instruments through sterilization without a rinse"
+        "text": "Fully closed and locked on the last ratchet to save space"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Enzymatic detergents break down organic soil such as blood and protein so that soil can be rinsed away. They do not sterilize instruments, they do not take the place of the brushing the device IFU requires, and they are rinsed off rather than left on through sterilization.",
+    "explanation": "Hinged instruments are packaged open and unlocked so steam or another sterilant contacts the box lock and all surfaces. Closed or locked instruments can trap air or block sterilant contact, leaving areas unsterilized.",
     "distractorExplanations": {
-      "a": "Enzymatic detergent does not sterilize instruments or make them safe to release for use. It digests organic soil, which then has to be rinsed away.",
-      "c": "Enzymes help loosen blood and protein, but they do not replace brushing. The device IFU still requires mechanical cleaning of hinges, box locks, and lumens.",
-      "d": "Enzymatic detergent is rinsed off after the contact its label describes. Leaving it through sterilization treats a cleaner as a coating and can leave residue on the device."
+      "a": "Even on the first ratchet, a closed joint can prevent sterilant contact.",
+      "c": "Rubber bands hold instruments together and block surfaces from the sterilant.",
+      "d": "A closed, locked instrument can keep the sterilant from reaching the joint and inner surfaces."
     },
     "difficulty": "medium",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1). · Local short-stem expansion"
@@ -432,31 +432,31 @@
     "id": "crcst-readiness-check-decontamination-014",
     "examSlug": "crcst-readiness-check",
     "topicId": "decontamination",
-    "prompt": "Why should lumened instruments be flushed according to IFU during cleaning?",
+    "prompt": "Which condition is best for storing sterile packages?",
     "options": [
       {
         "id": "a",
-        "text": "A clear flush shows the lumen is open, so the channel does not need a brush"
+        "text": "A warm area above the sterilizer where packages dry quickly"
       },
       {
         "id": "b",
-        "text": "Bioburden and debris can remain inside channels if not properly irrigated"
+        "text": "A clean, dry, temperature- and humidity-controlled area, away from sinks and traffic"
       },
       {
         "id": "c",
-        "text": "Flushing with detergent disinfects the channel so sterilization can be shortened"
+        "text": "An open shelf next to the decontamination sink for quick access"
       },
       {
         "id": "d",
-        "text": "Water left in the lumen helps steam penetrate during the sterilization cycle"
+        "text": "A windowsill where sunlight keeps the packages dry"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "A lumen hides soil that a surface wipe never reaches. Flushing and brushing follow the device instructions so the channel is actually clean. A clear flush does not prove the wall is clean, and water left inside is not a help to the sterilizer.",
+    "explanation": "Sterile packages should be stored in a clean, dry area with controlled temperature and humidity, away from sinks, splash, dust and heavy traffic. Moisture, heat and handling can damage packaging and compromise sterility.",
     "distractorExplanations": {
-      "a": "A flush that shows the channel is open does not remove adherent soil. The IFU still requires brushing with the correct-diameter brush as well as flushing.",
-      "c": "Detergent flushing cleans but does not disinfect, and sterilization parameters are set by the IFU, not shortened after flushing.",
-      "d": "Residual water in lumens causes wet packs and can impede sterilant contact; lumens must be dried after irrigation."
+      "a": "Heat above a sterilizer can damage packaging materials and affect seals.",
+      "c": "Sinks create splashes and aerosols that can contaminate packages.",
+      "d": "Sunlight and temperature changes near windows can damage packaging, and dust can settle on packages."
     },
     "difficulty": "hard",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1)."
@@ -465,31 +465,31 @@
     "id": "crcst-readiness-check-decontamination-015",
     "examSlug": "crcst-readiness-check",
     "topicId": "decontamination",
-    "prompt": "Gross soil should be removed at point of use mainly to:",
+    "prompt": "What does a chemical indicator on the outside of a package show?",
     "options": [
       {
         "id": "a",
-        "text": "Start chemical disinfection on the field so the washer cycle can be shortened"
+        "text": "That all microorganisms inside the package were killed"
       },
       {
         "id": "b",
-        "text": "Prevent drying of soil that makes later cleaning more difficult and less effective"
+        "text": "That the package was exposed to the sterilization process, which helps separate processed from unprocessed items"
       },
       {
         "id": "c",
-        "text": "Allow the instruments to be sent directly to prep and pack, bypassing decontamination"
+        "text": "That the package will stay sterile for a fixed number of days"
       },
       {
         "id": "d",
-        "text": "Remove the need for enzymatic cleaning once instruments arrive in decontam"
+        "text": "That the instruments inside were cleaned before packaging"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Gross soil left to dry bonds to the instrument and is harder to remove later. Point-of-use removal, and keeping that soil moist, is done so decontamination works. It does not disinfect the set, and it does not let the set skip decontamination.",
+    "explanation": "An external chemical indicator, such as indicator tape, changes color when exposed to certain sterilization conditions. It shows that the package went through the process and helps tell processed from unprocessed items, but it does not prove sterility. Internal chemical indicators and biological indicators give more information about conditions inside the package.",
     "distractorExplanations": {
-      "a": "Point-of-use treatment does not disinfect the instruments or authorize a shorter washer cycle. It keeps soil from drying so decontamination can remove it.",
-      "c": "Point-of-use treatment does not replace decontamination; every used instrument still goes through full cleaning in decontam.",
-      "d": "Enzymatic or detergent cleaning is still required in decontam; point-of-use wiping removes gross soil only."
+      "a": "Only monitoring that includes biological indicators can confirm that sterilization conditions capable of killing spores were reached.",
+      "c": "Sterility is event-related, not time-related, and the indicator does not set a shelf life.",
+      "d": "A chemical indicator reacts to sterilant exposure, not to cleaning."
     },
     "difficulty": "easy",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1). · Local short-stem expansion"

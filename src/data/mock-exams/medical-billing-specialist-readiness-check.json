@@ -36,7 +36,7 @@
     "id": "medical-billing-specialist-readiness-check-claims-002",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "claims",
-    "prompt": "CMS-1500 form is primarily used to bill",
+    "prompt": "The CMS-1500 form is primarily used to bill:",
     "options": [
       {
         "id": "a",
@@ -56,7 +56,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "CMS-1500 is the professional claim form; UB-04 is institutional.",
+    "explanation": "The CMS-1500 is the claim form used by physicians and other professionals to bill professional and outpatient services; hospitals and other institutions use the UB-04.",
     "distractorExplanations": {
       "a": "Institutional hospital services are billed on the UB-04 (CMS-1450), not the professional CMS-1500.",
       "c": "Dental procedures with CDT codes are billed on the ADA dental claim form, not the CMS-1500.",
@@ -69,7 +69,7 @@
     "id": "medical-billing-specialist-readiness-check-claims-003",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "claims",
-    "prompt": "Place of service (POS) code 11 indicates",
+    "prompt": "Place of service (POS) code 11 indicates:",
     "options": [
       {
         "id": "a",
@@ -102,7 +102,7 @@
     "id": "medical-billing-specialist-readiness-check-claims-004",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "claims",
-    "prompt": "Claim rejection at clearinghouse for invalid subscriber ID should be",
+    "prompt": "Claim rejection at clearinghouse for invalid subscriber ID should be:",
     "options": [
       {
         "id": "a",
@@ -135,7 +135,7 @@
     "id": "medical-billing-specialist-readiness-check-claims-005",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "claims",
-    "prompt": "Coordination of benefits (COB) applies when patient has",
+    "prompt": "Coordination of benefits (COB) applies when patient has:",
     "options": [
       {
         "id": "a",
@@ -155,7 +155,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "COB determines order of payment when multiple payers cover the patient.",
+    "explanation": "Coordination of benefits applies when a patient has more than one payer. It determines which plan is primary and pays first and which is secondary, so the claim is not paid twice.",
     "distractorExplanations": {
       "b": "Deductible and coinsurance are cost sharing within a single plan; COB requires two or more plans covering the patient.",
       "c": "Recovering costs from a liable third party is subrogation, not coordination of benefits between two plans.",
@@ -188,7 +188,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Each payer sets filing limits; late claims deny unless appeal exception applies.",
+    "explanation": "Each payer sets a timely filing limit counted from the date of service. A claim submitted after that deadline is denied unless a valid exception or appeal applies.",
     "distractorExplanations": {
       "a": "A missing authorization number triggers a prior authorization denial, not a timely filing denial.",
       "c": "Matching a previously processed claim triggers a duplicate claim denial, not a timely filing denial.",
@@ -234,7 +234,7 @@
     "id": "medical-billing-specialist-readiness-check-claims-008",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "claims",
-    "prompt": "Electronic remittance advice (ERA/835) provides",
+    "prompt": "Electronic remittance advice (ERA/835) provides:",
     "options": [
       {
         "id": "a",
@@ -366,7 +366,7 @@
     "id": "medical-billing-specialist-readiness-check-claims-012",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "claims",
-    "prompt": "Void/correct claim process typically uses",
+    "prompt": "Void/correct claim process typically uses:",
     "options": [
       {
         "id": "a",
@@ -399,7 +399,7 @@
     "id": "medical-billing-specialist-readiness-check-claims-013",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "claims",
-    "prompt": "Patient statement after insurance payment should show",
+    "prompt": "Patient statement after insurance payment should show:",
     "options": [
       {
         "id": "a",
@@ -465,7 +465,7 @@
     "id": "medical-billing-specialist-readiness-check-claims-015",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "claims",
-    "prompt": "Underbilling same service repeatedly below contracted rate by error should be",
+    "prompt": "Underbilling same service repeatedly below contracted rate by error should be:",
     "options": [
       {
         "id": "a",
@@ -498,7 +498,7 @@
     "id": "medical-billing-specialist-readiness-check-coding-awareness-001",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "coding-awareness",
-    "prompt": "ICD-10-CM codes primarily describe",
+    "prompt": "ICD-10-CM codes primarily describe:",
     "options": [
       {
         "id": "a",
@@ -564,7 +564,7 @@
     "id": "medical-billing-specialist-readiness-check-coding-awareness-003",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "coding-awareness",
-    "prompt": "Modifier 25 indicates",
+    "prompt": "Modifier 25 indicates:",
     "options": [
       {
         "id": "a",
@@ -663,7 +663,7 @@
     "id": "medical-billing-specialist-readiness-check-coding-awareness-006",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "coding-awareness",
-    "prompt": "HCPCS Level II codes often represent",
+    "prompt": "HCPCS Level II codes often represent:",
     "options": [
       {
         "id": "a",
@@ -696,7 +696,7 @@
     "id": "medical-billing-specialist-readiness-check-coding-awareness-007",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "coding-awareness",
-    "prompt": "Laterality in ICD-10 (left/right) should",
+    "prompt": "Laterality in ICD-10 (left/right) should:",
     "options": [
       {
         "id": "a",
@@ -729,7 +729,7 @@
     "id": "medical-billing-specialist-readiness-check-coding-awareness-008",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "coding-awareness",
-    "prompt": "NCCI edits prevent",
+    "prompt": "NCCI edits prevent:",
     "options": [
       {
         "id": "a",
@@ -762,7 +762,7 @@
     "id": "medical-billing-specialist-readiness-check-coding-awareness-009",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "coding-awareness",
-    "prompt": "Principal diagnosis on inpatient claim is",
+    "prompt": "Principal diagnosis on inpatient claim is:",
     "options": [
       {
         "id": "a",
@@ -795,7 +795,7 @@
     "id": "medical-billing-specialist-readiness-check-coding-awareness-010",
     "examSlug": "medical-billing-specialist-readiness-check",
     "topicId": "coding-awareness",
-    "prompt": "Evaluation and management leveling uses (2021+ office/outpatient rules emphasize)",
+    "prompt": "Evaluation and management leveling uses (2021+ office/outpatient rules emphasize):",
     "options": [
       {
         "id": "a",

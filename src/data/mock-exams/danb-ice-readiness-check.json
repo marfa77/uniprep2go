@@ -3,7 +3,7 @@
     "id": "danb-ice-readiness-check-environmental-001",
     "examSlug": "danb-ice-readiness-check",
     "topicId": "environmental",
-    "prompt": "Clinical contact surfaces should be",
+    "prompt": "Clinical contact surfaces should be:",
     "options": [
       {
         "id": "a",
@@ -23,7 +23,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Between-patient surface asepsis prevents cross-infection. Use an EPA-registered hospital disinfectant.",
+    "explanation": "Clinical contact surfaces such as light handles and switches are touched during care and can carry contamination to the next patient. Between patients they are covered with a new barrier and/or cleaned and disinfected with an EPA-registered hospital disinfectant.",
     "distractorExplanations": {
       "b": "Sterilants and high-level disinfectants are not for environmental surfaces, and once-daily treatment misses between-patient turnover.",
       "c": "Clinical contact surfaces are contaminated by spatter and gloved hands even without visible blood; treat them every patient.",
@@ -69,7 +69,7 @@
     "id": "danb-ice-readiness-check-environmental-003",
     "examSlug": "danb-ice-readiness-check",
     "topicId": "environmental",
-    "prompt": "Barriers (plastic covers) on light handles should be",
+    "prompt": "Barriers (plastic covers) on light handles should be:",
     "options": [
       {
         "id": "a",
@@ -89,7 +89,7 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Barriers are single-patient; clean underlying surfaces on contamination/scheduled basis per protocol.",
+    "explanation": "Barriers on light handles are single-use: they are changed between patients. If the surface underneath may have been contaminated, or at the scheduled interval, it is cleaned and disinfected.",
     "distractorExplanations": {
       "a": "Barriers are single-patient items; leaving one in place all day carries contamination from patient to patient.",
       "b": "Barrier film is meant to be discarded after each patient; wiping it does not reliably decontaminate and defeats its purpose.",
@@ -102,7 +102,7 @@
     "id": "danb-ice-readiness-check-environmental-004",
     "examSlug": "danb-ice-readiness-check",
     "topicId": "environmental",
-    "prompt": "Dental unit waterlines should deliver water that",
+    "prompt": "Dental unit waterlines should deliver water that:",
     "options": [
       {
         "id": "a",
@@ -188,7 +188,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Regulated waste definitions are specific—sharps and saturated infectious items; follow local rules. Definitions vary, so follow local regulations.",
+    "explanation": "In dentistry, regulated medical waste includes sharps and items saturated with blood or saliva that would drip if compressed. Ordinary gloves and lightly soiled gauze usually go in the regular trash, but definitions vary by state, so local rules apply.",
     "distractorExplanations": {
       "a": "Lightly soiled gauze is generally ordinary waste; regulated waste is sharps and items that release blood or saliva when compressed.",
       "c": "Used gloves and masks that are not saturated are usually general waste; red-bagging everything inflates cost without a rule basis.",
@@ -201,7 +201,7 @@
     "id": "danb-ice-readiness-check-environmental-007",
     "examSlug": "danb-ice-readiness-check",
     "topicId": "environmental",
-    "prompt": "Extracted teeth with amalgam should be",
+    "prompt": "Extracted teeth with amalgam should be:",
     "options": [
       {
         "id": "a",
@@ -234,7 +234,7 @@
     "id": "danb-ice-readiness-check-environmental-008",
     "examSlug": "danb-ice-readiness-check",
     "topicId": "environmental",
-    "prompt": "Spill cleanup of blood on a clinical surface should include",
+    "prompt": "Spill cleanup of blood on a clinical surface should include:",
     "options": [
       {
         "id": "a",
@@ -287,7 +287,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Spaulding and CDC distinguish disinfection levels from sterilization.",
+    "explanation": "Disinfection reduces the number of pathogens on a surface but does not reliably kill bacterial spores. Sterilization destroys all microbial life, including spores, which is why heat-tolerant instruments that enter tissue are sterilized.",
     "distractorExplanations": {
       "b": "High-level disinfection kills most microbes but not high numbers of bacterial spores at standard contact times; only sterilization does.",
       "c": "Swaps the definitions: disinfection reduces pathogens, while sterilization destroys all microbial life including spores.",
@@ -300,7 +300,7 @@
     "id": "danb-ice-readiness-check-environmental-010",
     "examSlug": "danb-ice-readiness-check",
     "topicId": "environmental",
-    "prompt": "Operatory cleanup between patients should prioritize",
+    "prompt": "Operatory cleanup between patients should prioritize:",
     "options": [
       {
         "id": "a",
@@ -320,7 +320,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Systematic between-patient IPC protects the next patient. Sharps and waste are also managed safely during turnover.",
+    "explanation": "Between patients, operatory cleanup prioritizes removing used barriers and cleaning and disinfecting clinical contact surfaces, so contamination is not carried to the next patient.",
     "distractorExplanations": {
       "a": "Floors and walls are low-risk housekeeping surfaces; between-patient priority is clinical contact surfaces and barriers.",
       "c": "Surfaces must be precleaned and the disinfectant left for its contact time before new barriers go on.",
@@ -333,31 +333,31 @@
     "id": "danb-ice-readiness-check-environmental-011",
     "examSlug": "danb-ice-readiness-check",
     "topicId": "environmental",
-    "prompt": "Clinical contact surfaces that may be contaminated should be",
+    "prompt": "When should dental health care personnel perform hand hygiene?",
     "options": [
       {
         "id": "a",
-        "text": "Disinfected once at day's end if no blood was visible during care"
+        "text": "Only when hands are visibly soiled with blood"
       },
       {
         "id": "b",
-        "text": "Covered with barriers, which are left in place for the full day"
+        "text": "Only at the beginning and end of the workday"
       },
       {
         "id": "c",
-        "text": "Barrier-protected and/or cleaned and disinfected between patients"
+        "text": "Before and after treating each patient, and after removing gloves"
       },
       {
         "id": "d",
-        "text": "Sprayed with disinfectant and covered with a barrier without precleaning"
+        "text": "Only before surgical procedures"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "CDC/OSAP-aligned practice: barriers and/or disinfection between patients. Use an appropriate EPA-registered product.",
+    "explanation": "Hand hygiene is the most important way to prevent the spread of infection. CDC guidance calls for hand hygiene before and after treating each patient, before putting on gloves and after removing them, and whenever hands may be contaminated.",
     "distractorExplanations": {
-      "a": "Spatter and gloved-hand contact contaminate surfaces with every patient, visible blood or not; treat them between patients.",
-      "b": "Barriers are changed between patients; a day-long barrier carries contamination from one patient to the next.",
-      "d": "Precleaning removes organic soil that inactivates disinfectant; spray-and-cover skips both cleaning and contact time."
+      "a": "Hands can carry microorganisms even when they look clean, so visible soil is not the only trigger.",
+      "b": "Hands can pick up microorganisms throughout the day, so twice a day is not enough.",
+      "d": "Hand hygiene is needed for all patient care, not only surgery."
     },
     "difficulty": "easy",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1). · Local QA repair (stems/distractors)"
@@ -399,31 +399,31 @@
     "id": "danb-ice-readiness-check-environmental-013",
     "examSlug": "danb-ice-readiness-check",
     "topicId": "environmental",
-    "prompt": "Dental unit waterlines should be maintained so water quality",
+    "prompt": "How often should mechanical and chemical monitoring of a dental office sterilizer be done, and how often should biological (spore) testing be done?",
     "options": [
       {
         "id": "a",
-        "text": "Meets dental water standards (eg, ≤500 CFU/mL heterotrophic bacteria for non-surgical use)"
+        "text": "Mechanical and chemical monitoring with every load; biological testing at least weekly"
       },
       {
         "id": "b",
-        "text": "Is sterile for every procedure because tap water cannot be used in dental units"
+        "text": "All three types of monitoring only after the sterilizer is repaired"
       },
       {
         "id": "c",
-        "text": "Is acceptable once lines are flushed for 20–30 seconds at the start of each clinic day"
+        "text": "Chemical monitoring only when a load contains implants; biological testing once a year"
       },
       {
         "id": "d",
-        "text": "Is checked by the unit's in-line filter, which removes the need for water testing"
+        "text": "Mechanical monitoring once a year; biological testing with every load"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Waterline biofilms need active management and monitoring. Flushing and waterline treatment protocols maintain that level.",
+    "explanation": "CDC guidance recommends checking the sterilizer's mechanical readings (time, temperature, pressure) and using a chemical indicator inside each package for every load, and performing biological monitoring with a spore test at least weekly. Spore tests are also used for every implant load when possible.",
     "distractorExplanations": {
-      "b": "Sterile water is required only for surgical procedures; nonsurgical care uses water meeting the ≤500 CFU/mL standard.",
-      "c": "Flushing helps but does not eliminate biofilm; CDC still expects waterline treatment and periodic monitoring.",
-      "d": "In-line filters reduce bacteria but can fail or be colonized; monitoring is still needed to confirm water quality."
+      "b": "Monitoring is routine and is not limited to repairs.",
+      "c": "Chemical indicators are used in every package, and spore testing is at least weekly.",
+      "d": "Mechanical monitoring is done for every cycle, and weekly spore testing is the minimum, not per-load."
     },
     "difficulty": "hard",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1). · Local QA repair (stems/distractors)"
@@ -432,7 +432,7 @@
     "id": "danb-ice-readiness-check-environmental-014",
     "examSlug": "danb-ice-readiness-check",
     "topicId": "environmental",
-    "prompt": "Regulated medical waste (e.g., sharps) must be",
+    "prompt": "Regulated medical waste (e.g., sharps) must be:",
     "options": [
       {
         "id": "a",
@@ -452,7 +452,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Sharps and regulated waste have specific containment/disposal rules. Handle and dispose of them per OSHA and state rules.",
+    "explanation": "Sharps and other regulated medical waste must be placed in appropriate puncture-resistant, leak-proof containers labeled with the biohazard symbol, and disposed of according to OSHA and state rules.",
     "distractorExplanations": {
       "a": "Two-handed recapping is prohibited, and red bags are not puncture-resistant enough to contain sharps.",
       "c": "Double bags still tear on needles and blades; sharps require closable, leak-proof, puncture-resistant containers.",
@@ -465,7 +465,7 @@
     "id": "danb-ice-readiness-check-environmental-015",
     "examSlug": "danb-ice-readiness-check",
     "topicId": "environmental",
-    "prompt": "After a blood spill on a counter, you should",
+    "prompt": "After a blood spill on a counter, you should:",
     "options": [
       {
         "id": "a",
@@ -485,7 +485,7 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Blood spills need proper cleaning/disinfection. Follow the office protocol for spills.",
+    "explanation": "A blood spill on a counter is contained, cleaned to remove visible soil, and then disinfected with an appropriate intermediate-level, EPA-registered disinfectant left wet for its labeled contact time.",
     "distractorExplanations": {
       "a": "Reverses the order (clean first, then disinfect) and uses low-level instead of intermediate-level disinfectant for blood.",
       "b": "Sterilants are for semicritical devices, not environmental surfaces; spills need an EPA-registered intermediate-level product.",

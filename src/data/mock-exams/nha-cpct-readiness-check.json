@@ -89,7 +89,7 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Dignity, warmth, and skin protection matter during occupied bedmaking. Follow facility policy on side rails and safety measures.",
+    "explanation": "When making an occupied bed, keep the patient covered for dignity and warmth, keep the side rails up on the far side, and raise the bed to a safe working height. Change the linen one side at a time and follow facility policy on side rails.",
     "distractorExplanations": {
       "a": "Leaving rails down with the bed raised while stepping away creates a fall risk; gather linen first and stay at the bedside.",
       "b": "Clean linen must not touch soiled linen; roll soiled linen inward and keep clean linen separate to avoid cross-contamination.",
@@ -122,7 +122,7 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Accurate I&O informs fluid balance assessment for the care team.",
+    "explanation": "Intake and output documentation records oral and IV fluids, tube feedings, and measurable outputs such as urine, emesis and drainage, so the care team can assess fluid balance.",
     "distractorExplanations": {
       "a": "I&O totals include IV fluids and measurable drainage; leaving them off the I&O sheet makes the fluid balance inaccurate.",
       "b": "Urine is measured with a toilet hat or graduate, not estimated; meal percentages are a nutrition record, not I&O.",
@@ -155,7 +155,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Semi-Fowler's is lower elevation; High-Fowler's near 90°—used for dyspnea/meals.",
+    "explanation": "Fowler's position raises the head of the bed, commonly to 45–60°, to aid breathing, eating and comfort. Semi-Fowler's is a lower elevation (about 30°), and high-Fowler's is close to 90°.",
     "distractorExplanations": {
       "b": "Lying flat on the back with knees flexed is dorsal recumbent/supine positioning, not the head-elevated Fowler's position.",
       "c": "Left side-lying with the upper knee flexed is Sims' position, used for enemas and rectal procedures, not Fowler's.",
@@ -254,7 +254,7 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Relieve pressure; avoid massage over reddened areas; manage moisture.",
+    "explanation": "Pressure injuries are prevented by repositioning on schedule, inspecting the skin, keeping it clean and dry, and managing moisture. Reddened areas should not be massaged.",
     "distractorExplanations": {
       "a": "Massaging reddened bony prominences can deepen tissue damage; reddened areas should be offloaded and reported instead.",
       "b": "Turning is usually at least every 2 hours, and HOB above 30° increases sacral shear; 4 hours and >45° raise injury risk.",
@@ -320,7 +320,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Airway protection is critical during unconscious oral hygiene. Position and suction follow facility protocol.",
+    "explanation": "An unconscious patient cannot protect the airway, so oral care is given with the patient on the side, suction available, and gentle technique to prevent aspiration.",
     "distractorExplanations": {
       "a": "Flat positioning and pouring rinse water into an unconscious patient's mouth risk aspiration; use side-lying and minimal fluid.",
       "c": "Unconscious patients need frequent oral care (often every 2 hours) with minimal fluid; syringe rinses can be aspirated.",
@@ -333,31 +333,31 @@
     "id": "nha-cpct-readiness-check-patient-care-011",
     "examSlug": "nha-cpct-readiness-check",
     "topicId": "patient-care",
-    "prompt": "When measuring a patient's weight, the PCT should:",
+    "prompt": "When collecting a clean-catch midstream urine specimen, what should the PCT instruct the patient to do?",
     "options": [
       {
         "id": "a",
-        "text": "Use whichever scale is closest each day and record the reading in the nurse's notes later"
+        "text": "Collect urine from the toilet bowl after urinating"
       },
       {
         "id": "b",
-        "text": "Weigh the patient after breakfast one day and before breakfast the next to average intake"
+        "text": "Collect the first urine of the stream in the sterile cup"
       },
       {
         "id": "c",
-        "text": "Zero/balance the scale, have the patient wear similar clothing/shoes, and record accurately"
+        "text": "Clean the area, start urinating, then collect the middle part of the stream in the sterile cup"
       },
       {
         "id": "d",
-        "text": "Round each reading to the nearest 5 pounds so trends are easier to compare between shifts"
+        "text": "Collect the specimen in a nonsterile cup and pour it into the sterile cup later"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Accurate weights guide fluid/medication decisions; technique matters. Clothing and footwear follow the facility weighing protocol.",
+    "explanation": "For a clean-catch midstream specimen, the patient cleans the genital area, begins urinating into the toilet, and then collects the middle portion of the stream in the sterile container without touching the inside. This reduces contamination from skin bacteria.",
     "distractorExplanations": {
-      "a": "Serial weights require the same scale each time and prompt charting; switching scales introduces device-to-device error.",
-      "b": "Weights are taken at the same time daily, usually before breakfast after voiding; alternating times distorts fluid trends.",
-      "d": "Rounding to 5 pounds hides clinically important 1–2 pound fluid shifts; record the exact reading in the ordered unit."
+      "a": "Urine from the toilet bowl is contaminated.",
+      "b": "The first part of the stream can carry bacteria from the urethra and skin.",
+      "d": "Pouring from a nonsterile cup contaminates the specimen."
     },
     "difficulty": "easy",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1)."
@@ -386,7 +386,7 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Swallowing difficulty raises aspiration and pneumonia risk—follow thickened liquids/feeding precautions.",
+    "explanation": "Dysphagia is difficulty swallowing, so food or liquid can enter the airway. Patients with dysphagia are at increased risk of aspiration and aspiration pneumonia and need the ordered diet texture and feeding precautions.",
     "distractorExplanations": {
       "a": "Thickened liquids slow swallowing to reduce aspiration; dysphagia patients are more at risk of dehydration than fluid overload.",
       "b": "Urinary retention is not linked to swallowing difficulty; the key danger of dysphagia is food or fluid entering the airway.",
@@ -419,7 +419,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Active two-identifier verification prevents wrong-patient errors.",
+    "explanation": "The safest identification is to ask for two identifiers, such as name and date of birth, and match them to the wristband and the order, rather than relying on the room or bed number.",
     "distractorExplanations": {
       "b": "Leading yes/no questions and door cards are unreliable; ask the patient to state name and DOB and check the wristband.",
       "c": "Room and bed numbers are not patient identifiers because patients move; use two person-specific identifiers like name and DOB.",
@@ -432,31 +432,31 @@
     "id": "nha-cpct-readiness-check-patient-care-014",
     "examSlug": "nha-cpct-readiness-check",
     "topicId": "patient-care",
-    "prompt": "When making an occupied bed, the PCT should:",
+    "prompt": "When helping a patient with a hearing impairment communicate, what should the PCT do?",
     "options": [
       {
         "id": "a",
-        "text": "Keep the bed at its lowest height while working and turn the patient without asking for help"
+        "text": "Cover the mouth while speaking to avoid spreading germs"
       },
       {
         "id": "b",
-        "text": "Maintain side-rail safety, keep the patient covered, and use good body mechanics"
+        "text": "Face the patient, speak clearly at a normal pace, and reduce background noise"
       },
       {
         "id": "c",
-        "text": "Raise both side rails while working so the patient cannot roll in either direction"
+        "text": "Speak very quickly so the conversation is shorter"
       },
       {
         "id": "d",
-        "text": "Shake out the soiled sheets at the bedside to clear crumbs before rolling them up"
+        "text": "Shout loudly from behind the patient"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Occupied bedmaking prioritizes safety, privacy, and ergonomics; get help for dependent patients. Covering the patient protects dignity and warmth.",
+    "explanation": "Patients with hearing loss understand better when they can see the speaker's face and lips, when speech is clear and at a normal pace, and when background noise is reduced. Make sure hearing aids are in place and working if the patient uses them.",
     "distractorExplanations": {
-      "a": "The bed is raised to working height during care to protect your back, then lowered when finished; get help for dependent patients.",
-      "c": "The far rail is up but the working-side rail is lowered while you are there; keeping both up blocks care and can act as a restraint.",
-      "d": "Shaking soiled linen disperses microorganisms into the room; roll soiled linen inward, away from your uniform."
+      "a": "Covering the mouth prevents lip reading.",
+      "c": "Fast speech is harder to follow.",
+      "d": "Shouting distorts speech, and speaking from behind prevents lip reading."
     },
     "difficulty": "medium",
     "sourceNote": "Original UniPrep2Go local bank (Wave 1)."
@@ -551,7 +551,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Good perfusion and skin contact improve SpO2 accuracy; follow device instructions.",
+    "explanation": "Pulse oximetry is most reliable on a clean, warm, dry finger with good perfusion and little or no nail polish, following the manufacturer's and facility's instructions.",
     "distractorExplanations": {
       "b": "Cuff inflation cuts off blood flow and makes SpO2 drop or read erratically; place the probe on the opposite arm.",
       "c": "Artificial and acrylic nails block the light path and cause false readings; remove them or choose another site.",
@@ -609,7 +609,7 @@
       },
       {
         "id": "c",
-        "text": "Intake (fluid intake) while skipping the required PPE step"
+        "text": "Fluid intake, recorded at half the volume of the ice chips"
       },
       {
         "id": "d",

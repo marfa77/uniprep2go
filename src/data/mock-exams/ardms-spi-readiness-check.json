@@ -3,7 +3,7 @@
     "id": "ardms-spi-readiness-check-physics-basics-001",
     "examSlug": "ardms-spi-readiness-check",
     "topicId": "physics-basics",
-    "prompt": "Ultrasound is defined as sound with frequency",
+    "prompt": "Ultrasound is defined as sound with frequency:",
     "options": [
       {
         "id": "a",
@@ -102,7 +102,7 @@
     "id": "ardms-spi-readiness-check-physics-basics-004",
     "examSlug": "ardms-spi-readiness-check",
     "topicId": "physics-basics",
-    "prompt": "Acoustic impedance (Z) equals",
+    "prompt": "Acoustic impedance (Z) equals:",
     "options": [
       {
         "id": "a",
@@ -168,7 +168,7 @@
     "id": "ardms-spi-readiness-check-physics-basics-006",
     "examSlug": "ardms-spi-readiness-check",
     "topicId": "physics-basics",
-    "prompt": "Power is proportional to amplitude",
+    "prompt": "Power is proportional to amplitude:",
     "options": [
       {
         "id": "a",
@@ -320,7 +320,7 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Refraction can laterally displace structures (e.g., edge artifacts/duodenum-type teaching cases); it bends the beam when speed changes across an oblique interface.",
+    "explanation": "Snell's law describes refraction: when an ultrasound beam crosses an oblique interface between tissues with different propagation speeds, it changes direction. Refraction can shift the apparent position of a structure sideways, which is the basis of the edge (refraction) shadow artifact.",
     "distractorExplanations": {
       "a": "Equal angles of incidence and reflection is the law of reflection; Snell's law governs the transmitted (refracted) beam.",
       "c": "Attenuation describes energy loss with depth and frequency; Snell's law describes the change in beam direction.",
@@ -353,7 +353,7 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Acoustic intensity relates to amplitude squared (power/area considerations) for a given medium relationship.",
+    "explanation": "Intensity is power per unit area. Because power is proportional to amplitude squared, intensity is proportional to the square of the amplitude: doubling the amplitude quadruples the intensity.",
     "distractorExplanations": {
       "b": "Intensity scales with the square of amplitude, so doubling amplitude quadruples intensity, not an eightfold rise.",
       "c": "Wavelength affects resolution and attenuation; intensity depends on amplitude squared, not wavelength.",
@@ -399,7 +399,7 @@
     "id": "ardms-spi-readiness-check-physics-basics-013",
     "examSlug": "ardms-spi-readiness-check",
     "topicId": "physics-basics",
-    "prompt": "Pulse repetition frequency (PRF) is",
+    "prompt": "Pulse repetition frequency (PRF) is:",
     "options": [
       {
         "id": "a",
@@ -564,7 +564,7 @@
     "id": "ardms-spi-readiness-check-transducers-beam-003",
     "examSlug": "ardms-spi-readiness-check",
     "topicId": "transducers-beam",
-    "prompt": "Backing/damping material mainly",
+    "prompt": "Backing/damping material mainly:",
     "options": [
       {
         "id": "a",
@@ -696,7 +696,7 @@
     "id": "ardms-spi-readiness-check-transducers-beam-007",
     "examSlug": "ardms-spi-readiness-check",
     "topicId": "transducers-beam",
-    "prompt": "Phased array steering uses",
+    "prompt": "Phased array steering uses:",
     "options": [
       {
         "id": "a",
@@ -795,7 +795,7 @@
     "id": "ardms-spi-readiness-check-transducers-beam-010",
     "examSlug": "ardms-spi-readiness-check",
     "topicId": "transducers-beam",
-    "prompt": "Spatial pulse length equals",
+    "prompt": "Spatial pulse length equals:",
     "options": [
       {
         "id": "a",

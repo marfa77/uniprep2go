@@ -498,31 +498,31 @@
     "id": "bms-bas-readiness-check-bacnet-networking-016",
     "examSlug": "bms-bas-readiness-check",
     "topicId": "bacnet-networking",
-    "prompt": "Who-Is messages from a workstation on one IP subnet never reach the VAV controllers on a second subnet, because the IP router drops broadcasts. The integrator should:",
+    "prompt": "A facilities team wants a record of how a chiller's supply temperature changed every 15 minutes over the past week, stored inside the controller. Which BACnet object keeps that history?",
     "options": [
       {
         "id": "a",
-        "text": "Place a BBMD on each subnet so BACnet broadcasts are forwarded between the two IP broadcast domains."
+        "text": "A Trend Log object, which stores timestamped samples of a monitored property at a set interval or on change of value"
       },
       {
         "id": "b",
-        "text": "Raise the workstation MAC address so the highest address is elected to route traffic between the subnets."
+        "text": "A Notification Class object, which stores the list of recipients that receive alarms"
       },
       {
         "id": "c",
-        "text": "Reuse one device instance on every controller so both subnets answer Who-Is as a single device."
+        "text": "A Calendar object, which stores the list of holidays and exception dates"
       },
       {
         "id": "d",
-        "text": "Move the far subnet off UDP port 47808 so the IP router will begin forwarding those broadcast frames."
+        "text": "A Schedule object, which stores the weekly occupied and unoccupied times for the chiller"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "IP routers do not forward broadcasts, so Who-Is and I-Am stop at the subnet boundary. A BBMD on each subnet forwards those BACnet broadcasts into the other broadcast domain. That is how controllers on different IP subnets discover one another.",
+    "explanation": "A Trend Log object records the value of a referenced property over time, either at a fixed interval or when the value changes, and keeps the samples with timestamps in its buffer. Schedules, notification classes and calendars control operation or alarm delivery, but they do not store historical values.",
     "distractorExplanations": {
-      "b": "Electing a forwarder from the highest MAC is an OSPF designated-router idea. A BBMD is configured to forward BACnet broadcasts; MAC address does not choose it.",
-      "c": "Device instances must stay unique across the internetwork. Sharing one instance hides controllers instead of letting discovery broadcasts cross the subnet boundary.",
-      "d": "BACnet/IP uses UDP port 47808. Changing that port on one subnet splits the conversation and does not cause an IP router to forward broadcasts."
+      "b": "A Notification Class object decides where alarm and event notifications are sent; it does not store temperature history.",
+      "c": "A Calendar object lists exception dates such as holidays; it does not store sampled values.",
+      "d": "A Schedule object defines when equipment runs in occupied or unoccupied mode; it does not record measured values."
     },
     "difficulty": "easy",
     "sourceNote": "Authored by UniPrep2Go (original readiness-check question). · 2026-10-31 expansion"
@@ -531,31 +531,31 @@
     "id": "bms-bas-readiness-check-bacnet-networking-017",
     "examSlug": "bms-bas-readiness-check",
     "topicId": "bacnet-networking",
-    "prompt": "A laptop on a guest VLAN must join the BACnet/IP broadcast domain of the mechanical subnet while remaining on the guest VLAN. The technician should:",
+    "prompt": "A supply fan fails to start after its command is turned on, and the operator workstation shows a new alarm. In BACnet, how does the controller normally deliver that alarm to the workstation?",
     "options": [
       {
         "id": "a",
-        "text": "Assign the laptop MAC address 0 so the guest VLAN treats it as the MS/TP token master."
+        "text": "By sending a Who-Is broadcast that names the failed fan"
       },
       {
         "id": "b",
-        "text": "Register the laptop as a foreign device with the BBMD that serves that broadcast domain."
+        "text": "Through an event notification sent to the recipients listed in the Notification Class object"
       },
       {
         "id": "c",
-        "text": "Set the laptop device instance to 65535 so controllers treat it as the local network."
+        "text": "By resetting its device instance so the workstation rediscovers it"
       },
       {
         "id": "d",
-        "text": "Poll every controller with timed ReadProperty requests instead of joining the broadcast domain."
+        "text": "By writing the alarm text into the fan's present-value property so the next poll overwrites it"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "A foreign device registers with a BBMD to join that BBMD’s broadcast domain. The laptop stays on the guest VLAN, sends its broadcasts through the BBMD, and receives forwarded broadcasts in return. No MAC address or device instance creates that registration.",
+    "explanation": "BACnet alarming uses event enrollment or intrinsic reporting. When an alarm condition occurs, the device sends an event notification to the destinations defined in the referenced Notification Class object, which can include operator workstations. Discovery and property writes are not how alarms are delivered.",
     "distractorExplanations": {
-      "a": "MAC address 0 can be an MS/TP master address. It does not join an IP broadcast domain. Foreign-device registration is a BBMD function, not a token-passing role.",
-      "c": "65535 falls inside the device-instance range 0-4194302, so it can be an instance. It is the broadcast network number, not the local network, and that number lives in a different field. Stamping it on the laptop does not place the workstation into the mechanical subnet broadcast domain.",
-      "d": "Timed ReadProperty polling is the traffic pattern change-of-value reporting avoids. Polling does not register the laptop with the BBMD or let it hear Who-Is broadcasts."
+      "a": "Who-Is is used to discover devices on the network, not to report alarms.",
+      "c": "Changing the device instance would break addressing and is not part of alarm reporting.",
+      "d": "An alarm does not overwrite a present value; the point keeps its real state and the alarm is reported separately as an event notification."
     },
     "difficulty": "medium",
     "sourceNote": "Authored by UniPrep2Go (original readiness-check question). · 2026-10-31 expansion"
@@ -564,31 +564,31 @@
     "id": "bms-bas-readiness-check-bacnet-networking-018",
     "examSlug": "bms-bas-readiness-check",
     "topicId": "bacnet-networking",
-    "prompt": "A supervisory workstation reads the same analog value from dozens of controllers every few seconds with ReadProperty, and the BACnet/IP link is saturated. The better reporting pattern is:",
+    "prompt": "In a BACnet controller, which object type represents a physical sensor input such as a zone temperature, and which represents a physical output such as a valve command?",
     "options": [
       {
         "id": "a",
-        "text": "Shorten the ReadProperty interval so every controller is polled more often than it is now."
+        "text": "Binary Input for the sensor and Binary Output for the valve command"
       },
       {
         "id": "b",
-        "text": "Replace those property reads with a Who-Is broadcast repeated on that same short timer."
+        "text": "Analog Output for the sensor and Analog Input for the valve command"
       },
       {
         "id": "c",
-        "text": "Disable the BBMD so BACnet broadcasts stop crossing between the IP subnets entirely."
+        "text": "Analog Value for the sensor and Analog Input for the valve command"
       },
       {
         "id": "d",
-        "text": "Subscribe for COV so each controller reports the value when it changes, not on a timer."
+        "text": "Analog Input for the sensor and Analog Output for the valve command"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "COV reports a change. The workstation subscribes, and the controller sends an update when the value moves, which is the pattern that replaces ReadProperty on a timer. Who-Is only discovers devices, and disabling the BBMD removes broadcast forwarding rather than slowing the polls.",
+    "explanation": "An Analog Input object represents a physical analog input, such as a temperature sensor wired to the controller. An Analog Output object represents a physical analog output, such as a modulating valve or damper command. Analog Value objects are software values, and binary objects carry on/off states.",
     "distractorExplanations": {
-      "a": "A shorter ReadProperty timer increases polling traffic on an already saturated link. COV exists so the workstation stops asking on a timer and waits for a change.",
-      "b": "Who-Is and I-Am discover devices. They do not deliver an analog value, and repeating Who-Is on a short timer adds broadcast load instead of removing it.",
-      "c": "A BBMD forwards BACnet broadcasts across IP subnets. Turning it off isolates those subnets and does not replace property polling with change reports."
+      "a": "Binary objects carry two-state values such as on/off; a temperature and a modulating valve command are analog values.",
+      "b": "This reverses the roles: the sensor is an input and the valve command is an output.",
+      "c": "An Analog Value is a software point, not a physical sensor, and an Analog Input is not an output."
     },
     "difficulty": "medium",
     "sourceNote": "Authored by UniPrep2Go (original readiness-check question). · 2026-10-31 expansion"
@@ -597,31 +597,31 @@
     "id": "bms-bas-readiness-check-bacnet-networking-019",
     "examSlug": "bms-bas-readiness-check",
     "topicId": "bacnet-networking",
-    "prompt": "A firewall between the BMS server and the field controllers is dropping BACnet/IP traffic. The rule that matches the standard BACnet/IP datalink should allow:",
+    "prompt": "An office air handler must start at 06:00 and stop at 18:00 on weekdays, with a different pattern on holidays. Which BACnet object holds this weekly time program?",
     "options": [
       {
         "id": "a",
-        "text": "UDP port 47808, hexadecimal BAC0, in both directions between the server and the field subnets."
+        "text": "A Schedule object, which stores the weekly schedule and exception schedules for holidays"
       },
       {
         "id": "b",
-        "text": "TCP port 47808, treating BACnet/IP as a connection-oriented session in the style of Modbus TCP."
+        "text": "A Trend Log object, which stores past start and stop times of the air handler"
       },
       {
         "id": "c",
-        "text": "TCP port 502, the Modbus TCP port, on the theory that the two protocols share one socket."
+        "text": "A Loop object, which stores the PID tuning values for the supply temperature"
       },
       {
         "id": "d",
-        "text": "TCP port 443, treating plain BACnet/IP as traffic that is already encapsulated in TLS."
+        "text": "A Device object, which stores the weekly program in its object-list property"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "BACnet/IP uses UDP port 47808, which is hexadecimal 0xBAC0. A firewall that blocks that UDP port stops Who-Is, I-Am, and property services even when the IP route is correct. BACnet/IP is not Modbus TCP and it is not a TLS session.",
+    "explanation": "A Schedule object defines a weekly schedule of times and values, plus exception schedules for special days such as holidays. Other objects reference it to decide when equipment runs. Trend logs record history, and loop objects handle control calculations.",
     "distractorExplanations": {
-      "b": "BACnet/IP rides UDP, not a TCP session. Opening TCP 47808 leaves the real socket, UDP 47808, blocked, so controllers still cannot answer the workstation.",
-      "c": "TCP port 502 belongs to Modbus TCP. BACnet and Modbus are different protocols, and allowing the Modbus port does not pass BACnet/IP on UDP 47808.",
-      "d": "TLS belongs to BACnet/SC, a separate secure IP datalink. Ordinary BACnet/IP is UDP 47808 and is not wrapped in TLS just because a firewall expects TCP 443."
+      "b": "A Trend Log records past values; it does not command future start and stop times.",
+      "c": "A Loop object performs closed-loop control such as PID; it does not hold a weekly time program.",
+      "d": "The Device object describes the device and lists its objects; the weekly program lives in a Schedule object."
     },
     "difficulty": "easy",
     "sourceNote": "Authored by UniPrep2Go (original readiness-check question). · 2026-10-31 expansion"
@@ -630,31 +630,31 @@
     "id": "bms-bas-readiness-check-bacnet-networking-020",
     "examSlug": "bms-bas-readiness-check",
     "topicId": "bacnet-networking",
-    "prompt": "A contractor labeled a two-wire shielded trunk between VAV controllers as BACnet MS/TP, then tried to land that trunk on an Ethernet switch. That trunk is:",
+    "prompt": "An older building uses compressed-air thermostats and actuators that move dampers by air pressure. A new project replaces them with microprocessor controllers running software control loops. What is the older control type called, and what replaces it?",
     "options": [
       {
         "id": "a",
-        "text": "An Ethernet segment that should be patched into the switch on UDP port 47808."
+        "text": "Direct digital control, replaced by pneumatic control"
       },
       {
         "id": "b",
-        "text": "A token-passing RS-485 field bus, and it does not terminate on an Ethernet switch."
+        "text": "Pneumatic control, replaced by direct digital control (DDC)"
       },
       {
         "id": "c",
-        "text": "A BACnet/SC link that already uses TLS, so the switch is what provides the security."
+        "text": "Electric relay control, replaced by analog input scaling"
       },
       {
         "id": "d",
-        "text": "A Modbus TCP session that the switch will route once the baud rate is set to 76800."
+        "text": "Hydraulic control, replaced by BACnet routing"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "MS/TP is token-passing RS-485. Master controllers share a shielded twisted-pair bus and pass a token; they do not use Ethernet framing. Landing that pair on a switch port leaves the controllers off the BACnet/IP network and off a proper MS/TP trunk.",
+    "explanation": "Pneumatic controls use compressed air to sense and actuate. Direct digital control (DDC) uses microprocessor-based controllers that read sensors, run software sequences and command outputs, which gives more precise control, scheduling and integration with the BMS.",
     "distractorExplanations": {
-      "a": "BACnet/IP uses Ethernet and UDP port 47808. MS/TP is the RS-485 token-passing datalink, so the two-wire trunk is not an Ethernet patch into a switch.",
-      "c": "BACnet/SC is a secure IP datalink that uses TLS. It is not a two-wire RS-485 trunk, and an Ethernet switch does not turn MS/TP into BACnet/SC.",
-      "d": "Modbus and BACnet are different protocols. A baud setting does not turn an MS/TP trunk into Modbus TCP, and TCP does not run on that RS-485 pair."
+      "a": "This reverses the history: pneumatic control is the older technology and DDC is the newer one.",
+      "c": "The older system described uses compressed air, so it is pneumatic; input scaling is a software setting, not a control system.",
+      "d": "Compressed-air controls are pneumatic, not hydraulic, and BACnet routing is a networking function, not a control type."
     },
     "difficulty": "easy",
     "sourceNote": "Authored by UniPrep2Go (original readiness-check question). · 2026-10-31 expansion"
@@ -663,31 +663,31 @@
     "id": "bms-bas-readiness-check-bacnet-networking-021",
     "examSlug": "bms-bas-readiness-check",
     "topicId": "bacnet-networking",
-    "prompt": "An integrator set an MS/TP master controller to MAC address 200, and that controller never takes the token. Master MAC addresses on MS/TP are:",
+    "prompt": "On a BACnet MS/TP trunk, how does a master controller know when it is allowed to transmit?",
     "options": [
       {
         "id": "a",
-        "text": "128 through 254, which would put MAC 200 inside the normal master range on that trunk."
+        "text": "It transmits whenever the trunk voltage is above a fixed threshold, without coordination"
       },
       {
         "id": "b",
-        "text": "The same numbers as BACnet/IP ports, so this master should have been set to 47808."
+        "text": "It waits for the IP router to assign it a time slot through DHCP"
       },
       {
         "id": "c",
-        "text": "0 through 127, so MAC 200 cannot participate as a master or take the token."
+        "text": "It may transmit only while it holds the token, which masters pass from one to the next"
       },
       {
         "id": "d",
-        "text": "Chosen from the highest MAC on the wire, so address 200 should have become the router."
+        "text": "It transmits only after receiving a Who-Is request from the workstation"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "MS/TP master MAC addresses run from 0 through 127. Address 200 is outside that master range, so a controller configured as a master at 200 will not take the token. The address is configured on the device; nothing elects it from the highest MAC.",
+    "explanation": "MS/TP stands for Master-Slave/Token-Passing. Master nodes pass a token around the trunk, and a master may send frames only while it holds the token. This prevents collisions on the shared RS-485 wires.",
     "distractorExplanations": {
-      "a": "Addresses 128 through 254 sit outside the master range. A master must use 0 through 127, so MAC 200 was never a valid master address on MS/TP.",
-      "b": "UDP port 47808 is the BACnet/IP socket, not an MS/TP MAC. Master addresses on the RS-485 trunk are the integers from 0 through 127.",
-      "d": "No MS/TP role is elected by the highest MAC. That story comes from an OSPF designated router. A master MAC still has to fall between 0 and 127."
+      "a": "Transmission is coordinated by the token, not by trunk voltage.",
+      "b": "DHCP assigns IP addresses; MS/TP is not an IP network and does not use time slots from a router.",
+      "d": "Who-Is is a discovery request; it does not grant permission to transmit on an MS/TP trunk."
     },
     "difficulty": "medium",
     "sourceNote": "Authored by UniPrep2Go (original readiness-check question). · 2026-10-31 expansion"
@@ -696,31 +696,31 @@
     "id": "bms-bas-readiness-check-bacnet-networking-022",
     "examSlug": "bms-bas-readiness-check",
     "topicId": "bacnet-networking",
-    "prompt": "Two MS/TP trunks must exchange traffic with the BACnet/IP backbone. A colleague says the controller with the highest MAC will become the router by itself. The correct step is:",
+    "prompt": "A BACnet/IP controller must exchange data with a controller on an MS/TP trunk. Which device connects the two different BACnet networks?",
     "options": [
       {
         "id": "a",
-        "text": "Leave both trunks unrouted and let MAC 127 forward broadcasts the way a BBMD does."
+        "text": "A BBMD, which connects MS/TP trunks directly to BACnet/IP without routing"
       },
       {
         "id": "b",
-        "text": "Set every device instance to 0 so network number 0 binds the trunks into one route."
+        "text": "A trend log server, which copies values between the two networks"
       },
       {
         "id": "c",
-        "text": "Move both trunks onto Ethernet and keep calling them MS/TP, since that name means BACnet/IP."
+        "text": "An MS/TP repeater, which changes MS/TP frames into BACnet/IP frames"
       },
       {
         "id": "d",
-        "text": "Configure a BACnet router between the trunks and IP; the highest MAC does not elect one."
+        "text": "A BACnet router, which forwards messages between networks with different network numbers"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "A BACnet router is configured. It connects distinct networks, such as an MS/TP trunk and BACnet/IP. The highest MAC does not elect that router; that election model belongs to an OSPF designated router and is the wrong picture for BACnet.",
+    "explanation": "A BACnet router connects BACnet networks that use different datalinks or network numbers, such as BACnet/IP and MS/TP, and forwards messages between them based on network numbers. A BBMD only forwards BACnet/IP broadcasts between IP subnets; it does not connect MS/TP.",
     "distractorExplanations": {
-      "a": "MAC 127 is only the top of the MS/TP master range. It does not forward broadcasts. A BBMD forwards IP broadcasts, and a configured BACnet router connects different data links.",
-      "b": "Device instance 0 can be a unique instance, and network number 0 means this network. Neither value creates a route from an MS/TP trunk onto the IP backbone.",
-      "c": "MS/TP is token-passing RS-485, not Ethernet. Renaming an Ethernet segment does not route the trunks, and a BACnet router still has to be configured."
+      "a": "A BBMD distributes BACnet/IP broadcasts across IP subnets; it does not route between BACnet/IP and MS/TP.",
+      "b": "A trend log server stores historical data; it does not route messages between networks.",
+      "c": "A repeater regenerates the electrical signal on the same type of network; it does not convert between datalinks."
     },
     "difficulty": "hard",
     "sourceNote": "Authored by UniPrep2Go (original readiness-check question). · 2026-10-31 expansion"
@@ -729,31 +729,31 @@
     "id": "bms-bas-readiness-check-bacnet-networking-023",
     "examSlug": "bms-bas-readiness-check",
     "topicId": "bacnet-networking",
-    "prompt": "A crew standardizing one MS/TP trunk argues that the standard allows a single baud rate. Devices on that trunk may be configured for:",
+    "prompt": "An operator changes the occupied cooling setpoint from the workstation, but the controller later reports the old value again. Which BACnet service does the workstation use to change a setpoint, and what can override it?",
     "options": [
       {
         "id": "a",
-        "text": "Any one shared rate among 9600, 19200, 38400, and 76800, with every device on the trunk matching."
+        "text": "WriteProperty, which can be overridden by a higher-priority command in the priority array"
       },
       {
         "id": "b",
-        "text": "9600 alone, because the faster serial rates are reserved for BACnet/IP running on Ethernet."
+        "text": "ReadProperty, which changes the value when it reads it"
       },
       {
         "id": "c",
-        "text": "76800 alone, because a slower rate cannot pass the token among master MAC addresses."
+        "text": "Who-Has, which asks the controller to replace the setpoint"
       },
       {
         "id": "d",
-        "text": "47808, because the BACnet/IP UDP port number is also the required MS/TP baud rate in bits per second."
+        "text": "ReadRange, which writes a range of setpoints into the trend log"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "MS/TP does not mandate one baud rate. 9600, 19200, 38400, and 76800 all exist. Every device on a given trunk must use the same rate so the token can pass, but any one of those rates is a legitimate trunk setting.",
+    "explanation": "WriteProperty changes the value of a property such as a setpoint. Commandable outputs and setpoints keep a priority array with 16 levels; a command at a higher priority overrides a lower one, and releasing it lets the next lower command take effect. If the old value returns, another application or schedule may be writing at a higher priority.",
     "distractorExplanations": {
-      "b": "9600 is a valid MS/TP rate, and so are 19200, 38400, and 76800. BACnet/IP speed on Ethernet has nothing to do with which serial rate the RS-485 trunk uses.",
-      "c": "76800 is a valid MS/TP rate, not a requirement for passing the token. Masters pass the token at whatever common baud the trunk is set to.",
-      "d": "47808 is the BACnet/IP UDP port, not an MS/TP baud rate. The trunk rate is chosen from the serial rates the devices on that wire share."
+      "b": "ReadProperty only reads a value; it never changes it.",
+      "c": "Who-Has is used to find which device has an object with a given name or identifier.",
+      "d": "ReadRange reads records from a list or log; it does not write setpoints."
     },
     "difficulty": "medium",
     "sourceNote": "Authored by UniPrep2Go (original readiness-check question). · 2026-10-31 expansion"
@@ -762,31 +762,31 @@
     "id": "bms-bas-readiness-check-bacnet-networking-024",
     "examSlug": "bms-bas-readiness-check",
     "topicId": "bacnet-networking",
-    "prompt": "Two air-handler controllers were both left at device instance 100 after a copied download, and the workstation shows only one of them. Device instance numbers must be:",
+    "prompt": "A new controller has never been configured, and the integrator wants every BACnet device on the network to announce its device instance and address. Which request does the integrator broadcast?",
     "options": [
       {
         "id": "a",
-        "text": "Unique inside a single IP subnet, so the same instance may be reused on every floor."
+        "text": "SubscribeCOV, which makes each device report its instance when it changes"
       },
       {
         "id": "b",
-        "text": "Unique across the whole internetwork, and each one must fall between 0 and 4194302."
+        "text": "Who-Is, which devices answer with I-Am giving their device instance and address"
       },
       {
         "id": "c",
-        "text": "Equal to the MS/TP MAC address, so instance 100 is required to match MAC 100."
+        "text": "WriteProperty, which assigns a device instance to every controller"
       },
       {
         "id": "d",
-        "text": "Set to 65535 on every router, because that value broadcasts the device onto all networks."
+        "text": "ReadProperty, which returns the device list stored in the first controller"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "A device instance identifies one device on the entire internetwork, and the legal range is 0 through 4194302. The two air handlers collide at instance 100, so clients cannot tell them apart. The instance is not the MAC address and it is not the broadcast network number.",
+    "explanation": "Who-Is is a broadcast discovery request. Each device that matches answers with I-Am, which contains its device instance, address and vendor information. This lets the integrator find devices and detect duplicate instances.",
     "distractorExplanations": {
-      "a": "Uniqueness is internetwork-wide, not per subnet. Reusing instance 100 on another floor still collides once routing or a BBMD joins those networks.",
-      "c": "An MS/TP MAC is a datalink address from 0 through 127 for a master. The device instance is a separate number and does not have to equal the MAC.",
-      "d": "65535 is the broadcast network number, and that same number can also be a device instance. Stamping it on every router does not broadcast those devices onto all networks. Instances still have to be unique and inside 0 through 4194302."
+      "a": "SubscribeCOV asks for value-change reports from a known object; it is not a discovery service.",
+      "c": "WriteProperty cannot assign instances to devices that have not been discovered, and instance assignment is done in device configuration.",
+      "d": "ReadProperty reads one property from one known device; there is no central device list in a controller."
     },
     "difficulty": "easy",
     "sourceNote": "Authored by UniPrep2Go (original readiness-check question). · 2026-10-31 expansion"
@@ -795,31 +795,31 @@
     "id": "bms-bas-readiness-check-bacnet-networking-025",
     "examSlug": "bms-bas-readiness-check",
     "topicId": "bacnet-networking",
-    "prompt": "A BACnet router port is being numbered for a new MS/TP trunk that other networks must be able to reach. The routed network number on that port should be:",
+    "prompt": "A graphics page shows a room temperature of 22.5 °C, but the text says 'sensor fault' in another point. In BACnet, which property tells the workstation whether a point's value is reliable?",
     "options": [
       {
         "id": "a",
-        "text": "0 on each router port, treating the local-network value as the id other networks route toward."
+        "text": "The Object_Name property, which changes to 'fault' when the sensor fails"
       },
       {
         "id": "b",
-        "text": "65535 on each router port, treating the broadcast network number as the unique id of the trunk."
+        "text": "The Vendor_Identifier property, which reports sensor errors for the manufacturer"
       },
       {
         "id": "c",
-        "text": "Network 0 means this network, 1 through 65534 are routed networks, and 65535 is broadcast."
+        "text": "The Status_Flags and Reliability properties, which indicate fault, out-of-service or overridden conditions"
       },
       {
         "id": "d",
-        "text": "4194303, copied from a device instance that sits one past the top of the instance range."
+        "text": "The Units property, which switches to 'no units' when the sensor fails"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Routed BACnet network numbers run from 1 through 65534. Network 0 means this network, the one the sender is already on, and 65535 is the broadcast network number. A trunk that other networks must reach gets a unique number inside the routed range.",
+    "explanation": "Every BACnet input, output or value object has Status_Flags (in-alarm, fault, overridden, out-of-service) and a Reliability property. A workstation should check these before trusting the Present_Value, because a failed sensor can leave an old or default value displayed.",
     "distractorExplanations": {
-      "a": "Network 0 means this network. It is not a number to assign as the routed id of every port, and other networks cannot use it as that trunk’s address.",
-      "b": "65535 is the broadcast network number. Using it as the trunk id makes the port a broadcast destination instead of one routed network others can address.",
-      "d": "4194303 is outside the device-instance range, which stops at 4194302, and a network number is not a device instance. Routed networks use 1 through 65534."
+      "a": "Object_Name is a label chosen by the integrator; it does not change automatically on a fault.",
+      "b": "Vendor_Identifier identifies the manufacturer of the device and has nothing to do with sensor status.",
+      "d": "Units describes the engineering unit of the value and does not signal a fault."
     },
     "difficulty": "hard",
     "sourceNote": "Authored by UniPrep2Go (original readiness-check question). · 2026-10-31 expansion"

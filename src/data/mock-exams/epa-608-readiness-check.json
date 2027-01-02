@@ -597,31 +597,31 @@
     "id": "epa-608-readiness-check-core-019",
     "examSlug": "epa-608-readiness-check",
     "topicId": "core",
-    "prompt": "What is the primary environmental concern that led to the regulation of CFC and HCFC refrigerants under the Clean Air Act?",
+    "prompt": "What is the difference between refrigerant recovery and refrigerant reclamation?",
     "options": [
       {
         "id": "a",
-        "text": "Global warming potential and greenhouse gas effects"
+        "text": "Recovery destroys refrigerant; reclamation releases it to the atmosphere in controlled amounts"
       },
       {
         "id": "b",
-        "text": "Acid rain production from atmospheric reactions"
+        "text": "Recovery and reclamation are two names for the same process"
       },
       {
         "id": "c",
-        "text": "Ground-level smog formation in urban areas"
+        "text": "Recovery processes refrigerant to AHRI 700 purity; reclamation only removes it from the appliance"
       },
       {
         "id": "d",
-        "text": "Stratospheric ozone layer depletion"
+        "text": "Recovery removes refrigerant and stores it in a cylinder without testing it; reclamation processes it to AHRI 700 purity so it can be resold"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "The Clean Air Act's Section 608 was specifically enacted to address stratospheric ozone depletion caused by chlorofluorocarbons (CFCs) and hydrochlorofluorocarbons (HCFCs). These substances release chlorine atoms in the stratosphere that catalytically destroy ozone molecules, creating the ozone hole.",
+    "explanation": "Recovery means removing refrigerant from an appliance and storing it in an external container without necessarily testing or processing it. Reclamation means processing refrigerant to at least the AHRI 700 purity standard and verifying it by chemical analysis, which is required before recovered refrigerant can be sold to a new owner.",
     "distractorExplanations": {
-      "a": "While some refrigerants do have high global warming potential, the primary driver for CFC/HCFC regulation was ozone depletion, not climate change concerns.",
-      "b": "Acid rain is primarily caused by sulfur dioxide and nitrogen oxides, not by CFC or HCFC refrigerants.",
-      "c": "Ground-level ozone (smog) is a separate issue from stratospheric ozone depletion and is not the main concern addressed by refrigerant regulations."
+      "a": "Neither recovery nor reclamation is meant to release refrigerant; both are intended to prevent releases.",
+      "b": "They are different: reclamation includes purification and testing that recovery does not.",
+      "c": "This reverses the definitions: recovery only removes and stores, while reclamation purifies to AHRI 700."
     },
     "difficulty": "easy",
     "sourceNote": "Authored by UniPrep2Go via OpenRouter with cross-validation (original readiness-check question)."
@@ -696,31 +696,31 @@
     "id": "epa-608-readiness-check-core-022",
     "examSlug": "epa-608-readiness-check",
     "topicId": "core",
-    "prompt": "What is the primary purpose of the technician certification requirements established under Section 608 of the Clean Air Act?",
+    "prompt": "What must a technician do with a disposable refrigerant cylinder after recovering its remaining refrigerant?",
     "options": [
       {
         "id": "a",
-        "text": "To ensure technicians can properly install and commission new HVAC equipment"
+        "text": "Throw it in the trash with the valve open and refrigerant still inside"
       },
       {
         "id": "b",
-        "text": "To make HVAC systems meet DOE minimum energy efficiency standards"
+        "text": "Refill it with recovered refrigerant for later use"
       },
       {
         "id": "c",
-        "text": "To prevent the release of ozone-depleting substances during service and repair"
+        "text": "Evacuate it to the required vacuum, render it useless, and recycle the metal"
       },
       {
         "id": "d",
-        "text": "To license contractors who bid on commercial refrigeration and HVAC projects"
+        "text": "Store it indefinitely in case it can be reused"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Section 608 certification requirements were specifically created to ensure technicians have the knowledge and skills necessary to prevent the venting or release of ozone-depleting refrigerants during service, maintenance, and disposal of refrigeration and air conditioning equipment.",
+    "explanation": "Disposable cylinders are not refillable. Before disposal, the remaining refrigerant must be recovered, the cylinder evacuated to the required vacuum, and then rendered useless, for example by puncturing it, before the metal is recycled.",
     "distractorExplanations": {
-      "a": "Installation skill is covered by trade licensing; Section 608 certification targets refrigerant release during service.",
-      "b": "Efficiency minimums are DOE appliance standards; Section 608 deals with refrigerant emissions, not efficiency.",
-      "d": "Section 608 certifies individual technicians, not contractor businesses, and has nothing to do with bidding."
+      "a": "Refrigerant left in the cylinder would be released, which EPA rules prohibit.",
+      "b": "Disposable cylinders may not be refilled.",
+      "d": "Disposable cylinders must be properly emptied and discarded, not kept for reuse."
     },
     "difficulty": "easy",
     "sourceNote": "Authored by UniPrep2Go via OpenRouter with cross-validation (original readiness-check question)."
