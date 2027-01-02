@@ -37,6 +37,7 @@ import { DeckPurchaseCountNote } from "@/components/decks/deck-purchase-count";
 import { ReportLayoutPreview } from "@/components/mock-exams/report-layout-preview";
 import { CertificateLandingSection } from "@/components/certificates/certificate-landing-section";
 import { DeckWaitlistCta } from "@/components/decks/deck-waitlist-cta";
+import { isGulfPlannedDeckSlug } from "@/lib/gulf-planned-decks";
 import { CfaFormulaSheetLink } from "@/components/decks/cfa-formula-sheet-link";
 import { CfaLevel2FormulaPreviewSection } from "@/components/decks/cfa-level-2-formula-preview-section";
 import { RelatedExamGuidesSection } from "@/components/blog/related-exam-guides";
@@ -239,6 +240,7 @@ export default async function DeckPage({
   const dubaiChrome = isDubaiReraBrokerDeckSlug(deck.slug);
 
   const isPlanned = deck.status === "planned";
+  const showPlannedEmailWaitlist = isPlanned && !isGulfPlannedDeckSlug(deck.slug);
   const availableDeck = !isPlanned ? (deck as AvailableDeck) : null;
   const priceLabel = availableDeck ? formatDeckPriceLabel(availableDeck) : "Coming soon";
   const checkoutCtaLabel = availableDeck
@@ -527,12 +529,14 @@ export default async function DeckPage({
                           Try the {freeMockStartLabel(practiceMock.questionCount)}
                         </Link>
                       ) : null}
-                      <DeckWaitlistCta
-                        compact
-                        deckSlug={deck.slug}
-                        deckTitle={deck.shortName}
-                        mockSlug={practiceMock?.slug}
-                      />
+                      {showPlannedEmailWaitlist ? (
+                        <DeckWaitlistCta
+                          compact
+                          deckSlug={deck.slug}
+                          deckTitle={deck.shortName}
+                          mockSlug={practiceMock?.slug}
+                        />
+                      ) : null}
                     </>
                   ) : mockFirst && practiceMock ? (
                     <>
@@ -619,7 +623,7 @@ export default async function DeckPage({
         ) : null}
 
 
-        {isPlanned ? (
+        {showPlannedEmailWaitlist ? (
           <DeckWaitlistCta
             deckSlug={deck.slug}
             deckTitle={deck.shortName}

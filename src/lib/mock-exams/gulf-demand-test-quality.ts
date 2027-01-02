@@ -11,21 +11,21 @@ const META_STEM =
   /\b(this (mock|practice test|item)|how many questions|syllabus (asks|emphas|states)|the (applicant |exam )?guide (says|states)|what does the guide|according to this guide)\b/i;
 
 const ABSURD_OPTION =
-  /\b(astronaut|store the mixture for reuse|social media alone|100 active client accounts|automatically renews all other)\b/i;
+  /\b(vat registration certificate|maritime insurance law|astronaut|store the mixture for reuse|social media alone|100 active client accounts|automatically renews all other)\b/i;
 
-/** Option text must not carry rationale tails or exam-meta padding. */
 const BANNED_OPTION_PATTERN =
   /(\.\.\.|—\s*.+\b(because|since|as|here|not)\b|\bbecause\b|\bsince the physician ordered\b|for this client in this situation|as the first nursing action here|before other less urgent steps|under current regulatory rules)/i;
 
-/**
- * sourceNote must name a concrete official anchor (section, module, paragraph, table row),
- * not only a topic bucket like "— pharmacology (original practice item)".
- */
 const VAGUE_SOURCE_TAIL =
   /—\s*(original practice item\.?|ADGM\/FSRA|AML\/CFT|market integrity|markets & trading|licensing & firms|UAE regulators? & legal framework)\s*$/i;
 
+const GENERIC_AUTO_SOURCE =
+  /(original practice item aligned to SNLE blueprint|aligned scenario \(original practice item|Part B —|syllabus v4\.2, Section \d+ — aligned|DHA Professional Assessment Manual §4\.1–4\.17)/i;
+
 const SPECIFIC_SOURCE_PATTERN =
-  /(§|section|sec\.|module|part|chapter|ch\.|paragraph|p\.|table|appendix|blueprint|manual|guideline|applicant guide|cb?t guideline|syllabus v4\.2,\s*section|qualifications-led-licensing-regime|https:\/\/(www\.)?(dha|scfhs|cisi|sca)\.)/i;
+  /(element\s+\d+|article\s+\d+|§[\d.]+\s*[\d.-]*|section\s+\d+|publication\s+[\d-]+|rulebook\s+[\d.]+|recommendation\s+\d+|practice bulletin\s+\d+|committee opinion\s+\d+|federal decree|board decision|best practice|bmp\s+\d|ismp|who|cdc|acog|bts|gold|accp|ada|nice|steadi|sbar|mlro|hbig|dka|clabsi|niosh|aha|asa|aap|acr|ashp|dfsa|civil defense|fire safety|module\s+\d|pp\.\s*\d|pages?\s+\d|applicant guide|cb?t guideline|syllabus v4\.2|qualifications-led-licensing|https:\/\/\S+)/i;
+
+const KEY_LETTERS = ["a", "b", "c", "d"] as const;
 
 function tokenizeStem(text: string): Set<string> {
   return new Set(
@@ -94,7 +94,11 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
   const source = String(question.sourceNote ?? "").trim();
   if (!source || source.length < 24) {
     out.push({ questionId: question.id, code: "missing_source", detail: "sourceNote too short" });
-  } else if (VAGUE_SOURCE_TAIL.test(source) || !SPECIFIC_SOURCE_PATTERN.test(source)) {
+  } else if (
+    VAGUE_SOURCE_TAIL.test(source) ||
+    GENERIC_AUTO_SOURCE.test(source) ||
+    !SPECIFIC_SOURCE_PATTERN.test(source)
+  ) {
     out.push({
       questionId: question.id,
       code: "vague_source",
@@ -102,11 +106,97 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
     });
   }
 
+  const correct = question.options.find((o) => o.id === question.correctOptionId);
+  if (correct) {
+    const correctLen = correct.text.trim().length;
+    const maxDistractor = Math.max(
+      ...question.options
+        .filter((o) => o.id !== question.correctOptionId)
+        .map((o) => o.text.trim().length),
+    );
+    if (correctLen > maxDistractor + 18) {
+      out.push({
+        questionId: question.id,
+        code: "correct_longest_option",
+        detail: `correct=${correctLen}, max_distractor=${maxDistractor}`,
+      });
+    }
+  }
+
+  return out;
+}
+
+export function auditGulfDemandTestKeyDistribution(questions: MockQuestion[]): GulfDemandTestViolation[] {
+  const counts = Object.fromEntries(KEY_LETTERS.map((k) => [k, 0])) as Record<string, number>;
+  for (const q of questions) {
+    if (q.correctOptionId in counts) counts[q.correctOptionId] += 1;
+  }
+  const n = questions.length;
+  const maxAllowed = Math.ceil(n * 0.28);
+  const minAllowed = Math.floor(n * 0.12);
+  const out: GulfDemandTestViolation[] = [];
+  for (const letter of KEY_LETTERS) {
+    if (counts[letter] > maxAllowed || counts[letter] < minAllowed) {
+      out.push({
+        questionId: "bank",
+        code: "key_letter_skew",
+        detail: `${letter}=${counts[letter]} (allowed ${minAllowed}-${maxAllowed} at n=${n})`,
+      });
+    }
+  }
+  return out;
+}
+
+export function auditGulfDuplicateSourceNotes(questions: MockQuestion[]): GulfDemandTestViolation[] {
+  const bySource = new Map<string, string[]>();
+  for (const q of questions) {
+    const key = String(q.sourceNote ?? "").trim().toLowerCase();
+    if (!key) continue;
+    const list = bySource.get(key) ?? [];
+    list.push(q.id);
+    bySource.set(key, list);
+  }
+  const out: GulfDemandTestViolation[] = [];
+  for (const [source, ids] of bySource) {
+    if (ids.length >= 2) {
+      out.push({
+        questionId: ids[0],
+        code: "duplicate_source_note",
+        detail: `${ids.length} items share: ${source.slice(0, 100)}`,
+      });
+    }
+  }
+  return out;
+}
+
+export function auditCrossNursingStemOverlap(
+  dha: MockQuestion[],
+  snle: MockQuestion[],
+): GulfDemandTestViolation[] {
+  const out: GulfDemandTestViolation[] = [];
+  const snleStems = snle.map((q) => ({ id: q.id, tokens: tokenizeStem(String(q.prompt ?? "")) }));
+  for (const q of dha) {
+    const tokens = tokenizeStem(String(q.prompt ?? ""));
+    for (const other of snleStems) {
+      const score = jaccard(tokens, other.tokens);
+      if (score >= 0.42) {
+        out.push({
+          questionId: q.id,
+          code: "cross_sku_near_duplicate",
+          detail: `jaccard=${score.toFixed(2)} with SNLE ${other.id}`,
+        });
+      }
+    }
+  }
   return out;
 }
 
 export function auditGulfDemandTestBank(questions: MockQuestion[]): GulfDemandTestViolation[] {
-  const out = questions.flatMap(auditGulfDemandTestQuestion);
+  const out = [
+    ...questions.flatMap(auditGulfDemandTestQuestion),
+    ...auditGulfDemandTestKeyDistribution(questions),
+    ...auditGulfDuplicateSourceNotes(questions),
+  ];
   const stems = questions.map((q) => ({
     id: q.id,
     tokens: tokenizeStem(String(q.prompt ?? "")),

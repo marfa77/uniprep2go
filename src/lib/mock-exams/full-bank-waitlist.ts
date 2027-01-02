@@ -21,6 +21,6 @@ export const FULL_BANK_BUY_INLINE_NOTE =
 export function fullBankWaitlistPricingNote(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
   return (
     `${config.questionCount} original practice questions are free now (${config.durationMinutes}-minute timed mock, unlimited retakes, topic report). ` +
-    "Exam Pass for the full bank is shown for demand testing — checkout is not open yet; the free set stays unlimited."
+    "Exam Pass for the full bank is not available yet; the free sample stays unlimited until checkout opens."
   );
 }

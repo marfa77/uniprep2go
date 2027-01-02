@@ -123,7 +123,7 @@ function defaultProfile(config: MockExamConfig): MockSeoProfile {
 
   const demandSample = isFullBankWaitlistMock(config);
   const fullMockClause = demandSample
-    ? `${config.questionCount} free practice questions now (${config.durationMinutes} min) — full question bank coming; email waitlist on this page.`
+    ? `${config.questionCount} free practice questions now (${config.durationMinutes} min) — a larger timed bank will open on this page when it is ready.`
     : hasShortFreeDiagnostic(config)
       ? `Full mock: ${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% target (${EXAM_PASS_OFFER}).`
       : `${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% target.`;
@@ -144,7 +144,7 @@ function defaultProfile(config: MockExamConfig): MockSeoProfile {
     ].slice(0, 12),
     headline: `Free ${practiceName}`,
     intro: demandSample
-      ? `${config.description} There is no paid mock on this page yet — join the waitlist when you want the full timed bank.`
+      ? `${config.description} The full timed bank is not published yet; the free sample below stays open for practice and retakes.`
       : `${config.description} Use this timed ${type} as a baseline before exam day or before drilling the linked Anki deck — ${hasShortFreeDiagnostic(config) ? `start with the ${freeAccessClause(config)}` : "your first mock is free"}.`,
     audience:
       niche?.whoFor ??

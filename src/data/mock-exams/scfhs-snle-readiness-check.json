@@ -165,171 +165,6 @@
     "sourceNote": "SCFHS classification standard 2024 §5.2 — authorized prescriber order before medication administration."
   },
   {
-    "id": "scfhs-snle-readiness-check-safe-care-001",
-    "examSlug": "scfhs-snle-readiness-check",
-    "topicId": "safe-care",
-    "prompt": "After removing gloves following wound care on a patient with C. difficile, the nurse performs hand hygiene with:",
-    "options": [
-      {
-        "id": "a",
-        "text": "Alcohol-based rub alone despite contact precautions for CDI"
-      },
-      {
-        "id": "b",
-        "text": "Soap and water; spores are poorly removed by alcohol alone"
-      },
-      {
-        "id": "c",
-        "text": "No hand hygiene if gloves appeared intact"
-      },
-      {
-        "id": "d",
-        "text": "Chlorhexidine wipe only on glove surfaces before removal"
-      }
-    ],
-    "correctOptionId": "b",
-    "explanation": "C. difficile spores resist alcohol; CDC recommends soap and water handwashing during outbreaks or after caring for patients with known or suspected CDI.",
-    "distractorExplanations": {
-      "a": "Alcohol alone is insufficient for removing C. difficile spores from hands.",
-      "c": "Hand hygiene is required after glove removal regardless of apparent integrity.",
-      "d": "Wiping gloves does not substitute for proper handwashing after doffing."
-    },
-    "difficulty": "medium",
-    "sourceNote": "CDC 2024 Isolation Precautions — section C. difficile: prefer soap and water hand hygiene (contact precautions)."
-  },
-  {
-    "id": "scfhs-snle-readiness-check-safe-care-002",
-    "examSlug": "scfhs-snle-readiness-check",
-    "topicId": "safe-care",
-    "prompt": "A fire alarm sounds on the medical ward. The nurse's initial response according to RACE is to:",
-    "options": [
-      {
-        "id": "a",
-        "text": "Extinguish large electrical fires alone before alerting others"
-      },
-      {
-        "id": "b",
-        "text": "Close all doors and finish medication passes first"
-      },
-      {
-        "id": "c",
-        "text": "Rescue patients in immediate danger and activate the alarm"
-      },
-      {
-        "id": "d",
-        "text": "Use the elevator to move bedbound patients quickly"
-      }
-    ],
-    "correctOptionId": "c",
-    "explanation": "RACE prioritizes Rescue, Alarm, Contain, and Extinguish. Life rescue and activating the emergency response precede fighting limited fires.",
-    "distractorExplanations": {
-      "a": "Staff should not fight large or electrical fires without training and backup.",
-      "d": "Elevators are not used during fire evacuation.",
-      "b": "Medication tasks yield to life safety during active fire alarms."
-    },
-    "difficulty": "easy",
-    "sourceNote": "Saudi Civil Defense 2022 hospital fire safety manual — RACE/PASS staff response sequence."
-  },
-  {
-    "id": "scfhs-snle-readiness-check-safe-care-003",
-    "examSlug": "scfhs-snle-readiness-check",
-    "topicId": "safe-care",
-    "prompt": "A central line dressing is damp and edges are lifting on day 5. The nurse:",
-    "options": [
-      {
-        "id": "a",
-        "text": "Reinforces edges with tape and monitors weekly"
-      },
-      {
-        "id": "b",
-        "text": "Applies topical antibiotic ointment under the old dressing"
-      },
-      {
-        "id": "c",
-        "text": "Removes the line immediately without provider order"
-      },
-      {
-        "id": "d",
-        "text": "Assesses site and changes dressing using sterile technique per protocol"
-      }
-    ],
-    "correctOptionId": "d",
-    "explanation": "Central line dressings are replaced when loose, soiled, or damp using maximal sterile barrier technique to prevent bloodstream infection.",
-    "distractorExplanations": {
-      "a": "Tape reinforcement leaves a compromised barrier and hides infection signs.",
-      "c": "Line removal requires clinical indication and provider direction unless emergently infected.",
-      "b": "Ointment under dressings is not routine and may promote resistance."
-    },
-    "difficulty": "medium",
-    "sourceNote": "CDC 2022 CLABSI prevention — section replace dressing when damp, loose, or visibly soiled."
-  },
-  {
-    "id": "scfhs-snle-readiness-check-safe-care-004",
-    "examSlug": "scfhs-snle-readiness-check",
-    "topicId": "safe-care",
-    "prompt": "A visitor with influenza-like symptoms wants to see a neutropenic oncology patient. The nurse should:",
-    "options": [
-      {
-        "id": "a",
-        "text": "Postpone in-person visit and offer remote contact per infection policy"
-      },
-      {
-        "id": "b",
-        "text": "Allow brief visitation without masks to support psychosocial needs"
-      },
-      {
-        "id": "c",
-        "text": "Seat the visitor at bedside with windows open only"
-      },
-      {
-        "id": "d",
-        "text": "Require gown but no respiratory protection for the visitor"
-      }
-    ],
-    "correctOptionId": "a",
-    "explanation": "Protective isolation for neutropenic patients restricts ill visitors. Remote communication or deferral until the visitor is well reduces transmission risk.",
-    "distractorExplanations": {
-      "c": "Open windows do not replace restricting symptomatic contacts.",
-      "d": "Gowns alone do not block influenza droplet transmission.",
-      "b": "Unmasked ill visitors pose serious risk to neutropenic patients."
-    },
-    "difficulty": "medium",
-    "sourceNote": "CDC 2023 neutropenic precautions guideline — restrict ill visitors to oncology units."
-  },
-  {
-    "id": "scfhs-snle-readiness-check-safe-care-005",
-    "examSlug": "scfhs-snle-readiness-check",
-    "topicId": "safe-care",
-    "prompt": "Needlestick injury occurs after drawing blood from a patient with unknown HIV status. Immediate nursing action includes:",
-    "options": [
-      {
-        "id": "a",
-        "text": "Squeeze blood from the wound and apply irritant solution"
-      },
-      {
-        "id": "b",
-        "text": "Wash with soap and water and activate occupational health protocol"
-      },
-      {
-        "id": "c",
-        "text": "Ignore if the needle had no visible blood"
-      },
-      {
-        "id": "d",
-        "text": "Complete shift documentation before any reporting"
-      }
-    ],
-    "correctOptionId": "b",
-    "explanation": "Needlestick protocols require immediate washing, reporting, source patient testing when possible, and post-exposure prophylaxis evaluation per Saudi hospital policy.",
-    "distractorExplanations": {
-      "a": "Squeezing or caustic agents worsen tissue injury and are not recommended.",
-      "c": "Unknown status still requires protocol evaluation; visible blood is not required.",
-      "d": "Reporting is time-sensitive for effective prophylaxis windows."
-    },
-    "difficulty": "hard",
-    "sourceNote": "WHO 2022 health worker PEP guideline — first aid after sharps injury, section 2."
-  },
-  {
     "id": "scfhs-snle-readiness-check-adult-health-001",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
@@ -493,6 +328,171 @@
     },
     "difficulty": "hard",
     "sourceNote": "ADA 2024 Standards section — section DKA treatment with IV fluids and insulin infusion protocols."
+  },
+  {
+    "id": "scfhs-snle-readiness-check-adult-health-006",
+    "examSlug": "scfhs-snle-readiness-check",
+    "topicId": "adult-health",
+    "prompt": "After removing gloves following wound care on a patient with C. difficile, the nurse performs hand hygiene with:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Alcohol-based rub alone despite contact precautions for CDI"
+      },
+      {
+        "id": "b",
+        "text": "Soap and water; spores are poorly removed by alcohol alone"
+      },
+      {
+        "id": "c",
+        "text": "No hand hygiene if gloves appeared intact"
+      },
+      {
+        "id": "d",
+        "text": "Chlorhexidine wipe only on glove surfaces before removal"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "C. difficile spores resist alcohol; CDC recommends soap and water handwashing during outbreaks or after caring for patients with known or suspected CDI.",
+    "distractorExplanations": {
+      "a": "Alcohol alone is insufficient for removing C. difficile spores from hands.",
+      "c": "Hand hygiene is required after glove removal regardless of apparent integrity.",
+      "d": "Wiping gloves does not substitute for proper handwashing after doffing."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CDC 2024 Isolation Precautions — section C. difficile: prefer soap and water hand hygiene (contact precautions)."
+  },
+  {
+    "id": "scfhs-snle-readiness-check-adult-health-007",
+    "examSlug": "scfhs-snle-readiness-check",
+    "topicId": "adult-health",
+    "prompt": "A fire alarm sounds on the medical ward. The nurse's initial response according to RACE is to:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Extinguish large electrical fires alone before alerting others"
+      },
+      {
+        "id": "b",
+        "text": "Close all doors and finish medication passes first"
+      },
+      {
+        "id": "c",
+        "text": "Rescue patients in immediate danger and activate the alarm"
+      },
+      {
+        "id": "d",
+        "text": "Use the elevator to move bedbound patients quickly"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "RACE prioritizes Rescue, Alarm, Contain, and Extinguish. Life rescue and activating the emergency response precede fighting limited fires.",
+    "distractorExplanations": {
+      "a": "Staff should not fight large or electrical fires without training and backup.",
+      "d": "Elevators are not used during fire evacuation.",
+      "b": "Medication tasks yield to life safety during active fire alarms."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Saudi Civil Defense 2022 hospital fire safety manual — RACE/PASS staff response sequence."
+  },
+  {
+    "id": "scfhs-snle-readiness-check-adult-health-008",
+    "examSlug": "scfhs-snle-readiness-check",
+    "topicId": "adult-health",
+    "prompt": "A central line dressing is damp and edges are lifting on day 5. The nurse:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reinforces edges with tape and monitors weekly"
+      },
+      {
+        "id": "b",
+        "text": "Applies topical antibiotic ointment under the old dressing"
+      },
+      {
+        "id": "c",
+        "text": "Removes the line immediately without provider order"
+      },
+      {
+        "id": "d",
+        "text": "Assesses site and changes dressing using sterile technique per protocol"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Central line dressings are replaced when loose, soiled, or damp using maximal sterile barrier technique to prevent bloodstream infection.",
+    "distractorExplanations": {
+      "a": "Tape reinforcement leaves a compromised barrier and hides infection signs.",
+      "c": "Line removal requires clinical indication and provider direction unless emergently infected.",
+      "b": "Ointment under dressings is not routine and may promote resistance."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CDC 2022 CLABSI prevention — section replace dressing when damp, loose, or visibly soiled."
+  },
+  {
+    "id": "scfhs-snle-readiness-check-adult-health-009",
+    "examSlug": "scfhs-snle-readiness-check",
+    "topicId": "adult-health",
+    "prompt": "A visitor with influenza-like symptoms wants to see a neutropenic oncology patient. The nurse should:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Postpone in-person visit and offer remote contact per infection policy"
+      },
+      {
+        "id": "b",
+        "text": "Allow brief visitation without masks to support psychosocial needs"
+      },
+      {
+        "id": "c",
+        "text": "Seat the visitor at bedside with windows open only"
+      },
+      {
+        "id": "d",
+        "text": "Require gown but no respiratory protection for the visitor"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Protective isolation for neutropenic patients restricts ill visitors. Remote communication or deferral until the visitor is well reduces transmission risk.",
+    "distractorExplanations": {
+      "c": "Open windows do not replace restricting symptomatic contacts.",
+      "d": "Gowns alone do not block influenza droplet transmission.",
+      "b": "Unmasked ill visitors pose serious risk to neutropenic patients."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CDC 2023 neutropenic precautions guideline — restrict ill visitors to oncology units."
+  },
+  {
+    "id": "scfhs-snle-readiness-check-adult-health-010",
+    "examSlug": "scfhs-snle-readiness-check",
+    "topicId": "adult-health",
+    "prompt": "Needlestick injury occurs after drawing blood from a patient with unknown HIV status. Immediate nursing action includes:",
+    "options": [
+      {
+        "id": "a",
+        "text": "Squeeze blood from the wound and apply irritant solution"
+      },
+      {
+        "id": "b",
+        "text": "Wash with soap and water and activate occupational health protocol"
+      },
+      {
+        "id": "c",
+        "text": "Ignore if the needle had no visible blood"
+      },
+      {
+        "id": "d",
+        "text": "Complete shift documentation before any reporting"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Needlestick protocols require immediate washing, reporting, source patient testing when possible, and post-exposure prophylaxis evaluation per Saudi hospital policy.",
+    "distractorExplanations": {
+      "a": "Squeezing or caustic agents worsen tissue injury and are not recommended.",
+      "c": "Unknown status still requires protocol evaluation; visible blood is not required.",
+      "d": "Reporting is time-sensitive for effective prophylaxis windows."
+    },
+    "difficulty": "hard",
+    "sourceNote": "WHO 2022 health worker PEP guideline — first aid after sharps injury, section 2."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-001",
@@ -660,9 +660,9 @@
     "sourceNote": "WHO 2021 patient safety curriculum, element 3 — section qualified interpreters for clinical education."
   },
   {
-    "id": "scfhs-snle-readiness-check-pharmacology-001",
+    "id": "scfhs-snle-readiness-check-maternal-child-006",
     "examSlug": "scfhs-snle-readiness-check",
-    "topicId": "pharmacology",
+    "topicId": "maternal-child",
     "prompt": "A patient is prescribed iron dextran intramuscular injection. The nurse uses the Z-track technique primarily to:",
     "options": [
       {
@@ -693,9 +693,9 @@
     "sourceNote": "ISMP section 2024 iron dextran administration standard — IM Z-track injection technique."
   },
   {
-    "id": "scfhs-snle-readiness-check-pharmacology-002",
+    "id": "scfhs-snle-readiness-check-maternal-child-007",
     "examSlug": "scfhs-snle-readiness-check",
-    "topicId": "pharmacology",
+    "topicId": "maternal-child",
     "prompt": "A patient on methotrexate weekly for rheumatoid arthritis asks about alcohol. The nurse teaches:",
     "options": [
       {
@@ -726,9 +726,9 @@
     "sourceNote": "ACR 2021 methotrexate guideline — alcohol avoidance and liver monitoring."
   },
   {
-    "id": "scfhs-snle-readiness-check-pharmacology-003",
+    "id": "scfhs-snle-readiness-check-maternal-child-008",
     "examSlug": "scfhs-snle-readiness-check",
-    "topicId": "pharmacology",
+    "topicId": "maternal-child",
     "prompt": "Before giving IV metoclopramide, the nurse reviews the chart for which extrapyramidal risk factor?",
     "options": [
       {
@@ -759,9 +759,9 @@
     "sourceNote": "ISMP section 2016 metoclopramide safety bulletin — extrapyramidal risk in elderly patients."
   },
   {
-    "id": "scfhs-snle-readiness-check-pharmacology-004",
+    "id": "scfhs-snle-readiness-check-management-leadership-001",
     "examSlug": "scfhs-snle-readiness-check",
-    "topicId": "pharmacology",
+    "topicId": "management-leadership",
     "prompt": "A patient receives gentamicin IV. The nurse schedules trough level timing:",
     "options": [
       {
@@ -792,9 +792,9 @@
     "sourceNote": "ASHP 2020 aminoglycoside monitoring guideline — trough level before next scheduled dose."
   },
   {
-    "id": "scfhs-snle-readiness-check-pharmacology-005",
+    "id": "scfhs-snle-readiness-check-management-leadership-002",
     "examSlug": "scfhs-snle-readiness-check",
-    "topicId": "pharmacology",
+    "topicId": "management-leadership",
     "prompt": "A nurse is about to crush an extended-release tablet for a patient with dysphagia. The nurse should:",
     "options": [
       {

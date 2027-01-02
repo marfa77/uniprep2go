@@ -230,7 +230,7 @@ ${
 - Pricing note: ${facts.pricing_note}
 ${
     waitlistSample
-      ? `- Full question bank: not published yet — email waitlist on the landing page`
+      ? `- Full question bank: not published yet — free timed sample on the landing page stays open`
       : `- Exam Pass: $${EXAM_PASS_PRICE_USD} lifetime for this exam — ${examPassPublicCheckoutUrl(config.slug) ?? pageUrl}`
   }
 - Exam body: ${config.examBody}

@@ -22,8 +22,8 @@ Products without a mock and catalog totals: bottom of this file.
 | Status | Mock | Anki | Session / bank | Last work | Issues |
 |---|---|---|---|---|---|
 | rewrite | `us-citizenship-readiness-check` | live | 30 / 128 | 2026-12-06 | FAIL (60 items + bank-level): correct, correct >40% longer than every distractor |
-| rewrite | `dha-registered-nurse-readiness-check` | planned | 25 / 25 | 2027-01-02 | FAIL (3 items + bank-level): correct, correct >40% longer than every distractor; bank 25 for 25Q session |
-| rewrite | `scfhs-snle-readiness-check` | planned | 25 / 25 | 2027-01-02 | FAIL (7 items + bank-level): correct, correct >40% longer than every distractor; bank 25 for 25Q session |
+| rewrite | `dha-registered-nurse-readiness-check` | planned | 25 / 25 | 2027-01-02 | FAIL (0 items + bank-level): correct; bank 25 for 25Q session |
+| rewrite | `scfhs-snle-readiness-check` | planned | 25 / 25 | 2027-01-02 | FAIL (0 items + bank-level): correct; bank 25 for 25Q session |
 | rewrite | `uae-cisi-financial-rules-readiness-check` | planned | 25 / 25 | 2027-01-02 | FAIL (0 items + bank-level): correct; bank 25 for 25Q session |
 | small-bank | `unarmed-security-officer-readiness-check` | planned | 60 / 60 | 2026-12-19 | bank 60 for 60Q session |
 | unreviewed | `sie-quick-diagnostic` | live | 25 / 250 | 2026-11-14 | bank quality not audited: missing git export or audit result |

@@ -26,7 +26,7 @@ export const scfhsSnleEditorial: MockEditorialBundle = {
     {
       heading: "This page today",
       paragraphs: [
-        `${config.questionCount} free questions · ${config.durationMinutes} minutes · topic report. Exam Pass mirrors our live mocks for demand testing; payment is disabled until the full bank ships.`,
+        `${config.questionCount} free questions · ${config.durationMinutes} minutes · topic report. Exam Pass checkout is not live until the full bank ships; the free sample stays open.`,
       ],
     },
     {
@@ -49,7 +49,7 @@ export const scfhsSnleEditorial: MockEditorialBundle = {
     {
       question: "Does this page sell an Anki deck or Exam Pass?",
       answer:
-        "Checkout is not open. You get the free sample plus an Exam Pass button that records demand; no Stripe session runs today.",
+        "Checkout is not open yet. You get the free timed sample on this page; Exam Pass will activate when the full bank is published.",
     },
   ],
   sources: [

@@ -10,7 +10,7 @@ const snleDisclaimer =
 const cisiDisclaimer =
   "Independent UniPrep2Go practice. Not affiliated with The Chartered Institute for Securities & Investment (CISI), the UAE Capital Market Authority (CMA; formerly SCA), or the Dubai Financial Market (DFM). Does not register you for the official CISI exam or award the qualification.";
 
-/** GCC demand-test mocks — 25 free questions, full bank waitlist. */
+/** GCC readiness mocks — 25 free questions; full bank checkout not open yet. */
 export const gulfMockExamConfigs: MockExamConfig[] = [
   gulfDemandTestConfig({
     slug: "dha-registered-nurse-readiness-check",
@@ -75,14 +75,7 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
     topics: [
       {
         id: "nursing-fundamentals",
-        label: "Nursing fundamentals & professional practice",
-        questionCount: 5,
-        weightPercent: 20,
-        targetPercent: 60,
-      },
-      {
-        id: "safe-care",
-        label: "Safe care & infection prevention",
+        label: "Nursing fundamentals (SNLE blueprint)",
         questionCount: 5,
         weightPercent: 20,
         targetPercent: 60,
@@ -90,22 +83,22 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
       {
         id: "adult-health",
         label: "Adult health & medical-surgical nursing",
-        questionCount: 5,
-        weightPercent: 20,
+        questionCount: 10,
+        weightPercent: 40,
         targetPercent: 60,
       },
       {
         id: "maternal-child",
         label: "Maternal-child nursing",
-        questionCount: 5,
-        weightPercent: 20,
+        questionCount: 8,
+        weightPercent: 30,
         targetPercent: 60,
       },
       {
-        id: "pharmacology",
-        label: "Pharmacology & nursing actions",
-        questionCount: 5,
-        weightPercent: 20,
+        id: "management-leadership",
+        label: "Management & leadership",
+        questionCount: 2,
+        weightPercent: 10,
         targetPercent: 60,
       },
     ],
@@ -177,7 +170,7 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
     examBody: "CISI — UAE Financial Rules and Regulations (CMA pathway)",
     disclaimer: cisiDisclaimer,
     questionSourceNote:
-      "Original UniPrep2Go items written from the CISI UAE syllabus and published SCA/DFM/FSRA rules — not official CISI examination material.",
+      "Original UniPrep2Go items written from the CISI UAE syllabus and published CMA/DFM/FSRA rules — not official CISI examination material.",
     lastUpdated: "2027-01-02",
     searchAliases: ["CISI UAE exam", "CMA CISI financial rules", "UAE FRR"],
   }),

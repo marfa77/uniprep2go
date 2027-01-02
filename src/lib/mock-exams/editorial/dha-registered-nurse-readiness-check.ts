@@ -10,7 +10,7 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
   metaDescriptionOverride:
     "Free DHA Registered Nurse practice sample (2027): 25 original questions, 30-minute timed mock with topic scores. Official DHA CBT is 150 MCQ / 3h — independent prep, not DHA or Prometric material.",
   howToPrepare:
-    "Read the DHA CBT guideline and professional assessment manual, then take the free 25-question sample on this page. Exam Pass for the full bank is shown for demand testing but checkout is not open yet. Study infection prevention, UAE scope rules, and high-risk meds with mainstream references — avoid recalled exam dumps.",
+    "Read the DHA CBT guideline and professional assessment manual, then take the free 25-question sample on this page. Study infection prevention, UAE scope rules, and high-risk meds with mainstream references — avoid recalled exam dumps.",
   sections: [
     {
       heading: "What the DHA Registered Nurse assessment is",
@@ -27,7 +27,7 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
     {
       heading: "What this UniPrep2Go page includes today",
       paragraphs: [
-        `You get **${config.questionCount} free practice questions** in **${config.durationMinutes} minutes** with a topic report. This is a demand-test sample while we build a larger bank. The **Exam Pass** button matches our standard mock pages; choosing it records interest only — **checkout is not open** and the free set stays unlimited.`,
+        `You get **${config.questionCount} free practice questions** in **${config.durationMinutes} minutes** with a topic report while a larger bank is in preparation. Exam Pass checkout is not live yet; the free sample stays unlimited.`,
       ],
     },
     {
@@ -55,7 +55,7 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
     {
       question: "Will a larger question bank be sold here?",
       answer:
-        "Not yet. Exam Pass is visible for demand testing but does not start checkout. The expanded bank will open here when it is ready.",
+        "Not yet. Exam Pass checkout opens when the expanded bank is ready. Until then, the free 25-question practice stays available on this page.",
     },
   ],
   sources: [

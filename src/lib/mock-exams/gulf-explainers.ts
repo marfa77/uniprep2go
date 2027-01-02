@@ -12,7 +12,7 @@ export const gulfExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Internationally educated nurses applying for a DHA RN license, nurses relocating to Dubai, and candidates who want a timed sample before paying the official USD 240 attempt.",
     howToPrepare:
-      "Read the DHA CBT guideline and your scope-of-practice references, then take the free 25-question sample on this page. Join the email waitlist for the full bank. Do not rely on recalled “real exam” dumps — DHA and Prometric prohibit reproducing assessment content.",
+      "Read the DHA CBT guideline and your scope-of-practice references, then take the free 25-question sample on this page. Do not rely on recalled “real exam” dumps — DHA and Prometric prohibit reproducing assessment content.",
     examFaqs: [
       {
         question: "How many questions are on the DHA Registered Nurse CBT?",
@@ -48,7 +48,7 @@ export const gulfExamExplainers: Record<string, NicheExamExplainer> = {
     whoFor:
       "Nurses applying for SCFHS classification, Saudi employer-sponsored candidates, and Gulf-qualified nurses comparing SNLE readiness before booking Prometric.",
     howToPrepare:
-      "Download the SNLE applicant guide, use SCFHS official practice if purchased, then run our free 25-question sample. Join the waitlist for the expanded bank. Avoid recalled question dumps — SCFHS prohibits reproducing exam content.",
+      "Download the SNLE applicant guide, use SCFHS official practice if purchased, then run our free 25-question sample on this page (unlimited retakes). Avoid recalled question dumps — SCFHS prohibits reproducing exam content.",
     examFaqs: [
       {
         question: "How long is the SNLE?",
@@ -66,20 +66,20 @@ export const gulfExamExplainers: Record<string, NicheExamExplainer> = {
   "uae-cisi-financial-rules-readiness-check": {
     practiceTestName: "UAE Financial Rules and Regulations Practice Test",
     whatIsExam:
-      "The CISI UAE Financial Rules and Regulations exam tests knowledge of UAE capital-markets regulation. The Securities and Commodities Authority (SCA) qualifications-led licensing table requires this CISI exam for listed licensed functions in the UAE. CISI publishes a syllabus with eight content areas. This UniPrep2Go page is independent — not CISI exam material.",
+      "The CISI UAE Financial Rules and Regulations exam tests knowledge of UAE capital-markets regulation. From 1 January 2026 the UAE Capital Market Authority (CMA) replaced the Securities and Commodities Authority (SCA) as the federal markets regulator; confirm which qualification rules apply to your role on sca.gov.ae / CMA publications. CISI publishes a syllabus with eight content areas. This UniPrep2Go page is independent — not CISI exam material.",
     administeredBy:
-      "The Chartered Institute for Securities & Investment (CISI) with rules set by SCA and UAE regulators. Confirm booking on cisi.org.",
+      "The Chartered Institute for Securities & Investment (CISI) with rules set by the UAE CMA and other UAE regulators. Confirm booking on cisi.org.",
     officialFormat:
       "CISI UAE FRR syllabus v4.2: 100 multiple-choice questions, 2 hours, eight syllabus sections (regulators, licensing, funds, markets, AML/CFT, client protection, trading, DFM). Confirm pass rules with CISI before booking. This sample is 25 original questions in 30 minutes.",
     whoFor:
-      "Compliance officers, dealers, brokers, and back-office staff at SCA-licensed firms in the UAE who must pass CISI UAE FRR for registration.",
+      "Compliance officers, dealers, brokers, and back-office staff at UAE CMA-regulated capital-market firms who must pass CISI UAE FRR for registration.",
     howToPrepare:
-      "Study the CISI syllabus PDF and SCA licensing table, then take the free 25-question sample here. Join the waitlist for the full bank. Do not use leaked CISI papers — write practice from public rules only.",
+      "Study the CISI syllabus PDF and current CMA qualification requirements for your function, then take the free 25-question sample here (unlimited retakes). Do not use leaked CISI papers — write practice from public rules only.",
     examFaqs: [
       {
         question: "Who must pass UAE Financial Rules and Regulations?",
         answer:
-          "SCA’s qualifications-led licensing regime lists CISI UAE Financial Rules and Regulations for registered functions at UAE capital-market firms. Read the table on sca.gov.ae for your job role.",
+          "CMA (formerly SCA) qualification rules list CISI UAE Financial Rules and Regulations for many registered functions at UAE capital-market firms. Read the current CMA publications on sca.gov.ae for your job role.",
       },
       {
         question: "How many questions are on the CISI UAE exam?",
