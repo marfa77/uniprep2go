@@ -139,6 +139,28 @@ describe("question-bank-ops", () => {
     expect(questions).toEqual([]);
   });
 
+  it("serves bundled git bank on Vercel preview when ops is empty", async () => {
+    process.env.VERCEL_ENV = "preview";
+    process.env.PREP2GO_SUPABASE_URL = "https://example.supabase.co";
+    process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY = "test-service-role";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () => JSON.stringify([]),
+      }),
+    );
+
+    const slug = "dubai-rera-broker-readiness-check";
+    const result = await loadLiveQuestionBank(slug);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.questions.length).toBeGreaterThanOrEqual(120);
+    }
+
+    delete process.env.VERCEL_ENV;
+  });
+
   it("returns rpc_error when the live RPC fails", async () => {
     process.env.PREP2GO_SUPABASE_URL = "https://example.supabase.co";
     process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY = "test-service-role";

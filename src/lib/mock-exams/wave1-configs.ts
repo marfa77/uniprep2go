@@ -375,8 +375,8 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
       "60-question Dubai real estate broker readiness check (free 25-question fixed preview) aligned with DLD / RERA licensing themes — drawn from a 265-item curated bank for the Anki deck.",
     examBody: "Dubai Land Department (DLD) / RERA",
     questionSourceNote:
-      "Original UniPrep2Go bank: 265 curated questions; each timed attempt draws 60. Card deck exports the same bank.",
-    lastUpdated: "2026-01-02",
+      "Original UniPrep2Go bank: 296 curated questions; each timed attempt draws 60. Card deck exports the same bank.",
+    lastUpdated: "2027-01-02",
   }),
   readinessConfig({
     slug: "nbstsa-cst-readiness-check",

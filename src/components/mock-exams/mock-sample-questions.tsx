@@ -103,7 +103,12 @@ export function MockSampleQuestionsSection({
   }
 
   return (
-    <section className="mt-10" id="sample-questions" aria-labelledby="sample-questions-heading">
+    <section
+      className="mt-10"
+      id="sample-questions"
+      data-mock-sample
+      aria-labelledby="sample-questions-heading"
+    >
       <h2 id="sample-questions-heading" className="text-2xl font-semibold tracking-tight">
         {heading ?? `Sample ${config.shortTitle} practice questions`}
       </h2>

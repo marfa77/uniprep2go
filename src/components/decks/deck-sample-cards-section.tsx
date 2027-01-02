@@ -22,7 +22,7 @@ export function DeckSampleCardsSection({
 
   return (
     <DeckSampleLightboxProvider slides={lightboxSlides}>
-      <section id="sample-cards" className="mt-12">
+      <section id="sample-cards" className="mt-12" data-deck-sample>
         <h2 className="text-2xl tracking-tight">
           {format === "PDF" ? "PDF previews" : "Sample cards"}
         </h2>
