@@ -44,6 +44,10 @@ import { writeBankWindow, type CachedBankWindow } from "./bank-window-cache";
 import { MockPassKeyForm } from "./mock-pass-key-form";
 import { MockPassPaywallModal } from "./mock-pass-paywall";
 import { FullBankBuyCta } from "./full-bank-buy-cta";
+import {
+  DEMAND_EXAM_PASS_ACTIVE_EVENT,
+  readDemandExamPassActive,
+} from "@/lib/mock-exams/gulf-demand-exam-pass";
 import { MockInterestCta } from "./mock-interest-cta";
 import type { PassPackCheckout } from "./mock-result-upsell";
 import { PostMockOfferBlock } from "./postmock-offer-block";
@@ -337,7 +341,11 @@ export function MockExamClient({
   const [startError, setStartError] = useState<string | null>(null);
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [bankUnlocked, setBankUnlocked] = useState(false);
-  const [examPassUnlocked, setExamPassUnlocked] = useState(Boolean(initialExamPassOwned));
+  const [examPassUnlocked, setExamPassUnlocked] = useState(
+    () =>
+      Boolean(initialExamPassOwned) ||
+      (config.fullBankWaitlist === true && readDemandExamPassActive(config.slug)),
+  );
   const [bankTopicLine, setBankTopicLine] = useState("");
   const [paywallPlacement, setPaywallPlacement] = useState<"landing" | "retake">("landing");
   const [pendingStartMode, setPendingStartMode] = useState<MockSessionMode | null>(null);
@@ -398,10 +406,23 @@ export function MockExamClient({
       });
     }
     setBankUnlocked(snapshot.bankPassUnlocked);
-    setExamPassUnlocked(snapshot.examPassUnlocked);
-  }, [config.slug, paywallEnabled]);
+    setExamPassUnlocked(
+      snapshot.examPassUnlocked ||
+        (config.fullBankWaitlist === true && readDemandExamPassActive(config.slug)),
+    );
+  }, [config.slug, config.fullBankWaitlist, paywallEnabled]);
 
   const examPassAccessUi: ExamPassAccessUi = { examPassActive: examPassUnlocked };
+
+  useEffect(() => {
+    if (config.fullBankWaitlist !== true) return;
+    const syncDemandPass = () => {
+      if (readDemandExamPassActive(config.slug)) setExamPassUnlocked(true);
+    };
+    syncDemandPass();
+    window.addEventListener(DEMAND_EXAM_PASS_ACTIVE_EVENT, syncDemandPass);
+    return () => window.removeEventListener(DEMAND_EXAM_PASS_ACTIVE_EVENT, syncDemandPass);
+  }, [config.fullBankWaitlist, config.slug]);
 
   useEffect(() => {
     trackMockEvent({
@@ -1012,6 +1033,7 @@ export function MockExamClient({
           : undefined,
       passRemaining: startDecision === "paid" ? pass.remaining : 0,
       paywallEnabled: paywallEnabled && startDecision !== "open",
+      demandTestOnly: config.fullBankWaitlist === true,
     });
 
     // One deck, one price on the result screen: every link to the linked deck carries the offer code.
@@ -1091,6 +1113,7 @@ export function MockExamClient({
             startBusy={startBusy}
             uiLocale={resultsLocale}
             upsell={upsell}
+            hideExamPassWhatsInside={config.fullBankWaitlist === true}
             bankCarousel={
               hasQuestionBank
                 ? {
@@ -1132,11 +1155,12 @@ export function MockExamClient({
             sessionWasFree={sessionFree}
             uiLocale={mockRunnerUiLocale(config.slug)}
           />
-          {config.fullBankWaitlist && !hideInterestCta ? (
+          {config.fullBankWaitlist && !hideInterestCta && !examPassUnlocked ? (
             <FullBankBuyCta
               compact
               deckSlug={config.linkedDeckSlug}
               mockSlug={config.slug}
+              onDemandActivated={() => setExamPassUnlocked(true)}
             />
           ) : cta?.interestCaptureEnabled && !hideInterestCta ? (
             <MockInterestCta config={config} cta={cta} report={report} />
@@ -1465,19 +1489,21 @@ export function MockExamClient({
                 </p>
               ) : null}
 
-              {config.fullBankWaitlist ? (
+              {config.fullBankWaitlist && !examPassUnlocked ? (
                 <FullBankBuyCta
                   compact
                   deckSlug={config.linkedDeckSlug}
                   mockSlug={config.slug}
+                  onDemandActivated={() => setExamPassUnlocked(true)}
                 />
               ) : null}
             </div>
-          ) : config.fullBankWaitlist ? (
+          ) : config.fullBankWaitlist && !examPassUnlocked ? (
             <FullBankBuyCta
               compact
               deckSlug={config.linkedDeckSlug}
               mockSlug={config.slug}
+              onDemandActivated={() => setExamPassUnlocked(true)}
             />
           ) : cta?.interestCaptureEnabled ? (
             <MockInterestCta compact config={config} cta={cta} />

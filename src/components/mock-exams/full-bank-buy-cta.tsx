@@ -2,6 +2,10 @@
 
 import { trackMockEvent } from "@/components/mock-exams/mock-analytics";
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
+import {
+  DEMAND_EXAM_PASS_ACTIVE_EVENT,
+  setDemandExamPassActive,
+} from "@/lib/mock-exams/gulf-demand-exam-pass";
 import { btnSecondary, cx } from "@/lib/ui-button-classes";
 
 type FullBankBuyCtaProps = {
@@ -11,6 +15,7 @@ type FullBankBuyCtaProps = {
   sectionId?: string;
   compact?: boolean;
   checkoutLabel?: string;
+  onDemandActivated?: () => void;
 };
 
 /** Demand-test only: visible Exam Pass–style button that records `full_bank_buy_click` — no email, no checkout. */
@@ -21,6 +26,7 @@ export function FullBankBuyCta({
   sectionId = "full-bank-buy",
   compact = false,
   checkoutLabel,
+  onDemandActivated,
 }: FullBankBuyCtaProps) {
   const label = checkoutLabel ?? examPassCheckoutButtonLabelForMock(mockSlug);
 
@@ -31,6 +37,9 @@ export function FullBankBuyCta({
       mockSlug,
       source: `mock:${mockSlug}:full_bank_buy`,
     });
+    setDemandExamPassActive(mockSlug);
+    onDemandActivated?.();
+    window.dispatchEvent(new CustomEvent(DEMAND_EXAM_PASS_ACTIVE_EVENT, { detail: { mockSlug } }));
   }
 
   return (

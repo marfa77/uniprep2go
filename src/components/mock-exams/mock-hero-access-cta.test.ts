@@ -71,4 +71,16 @@ describe("heroAccessActions", () => {
       showWaitlist: false,
     });
   });
+
+  it("hides full-bank buy CTA when demand exam pass is active", () => {
+    expect(
+      heroAccessActions({
+        linkedCheckout: null,
+        linkedDeck: planned,
+        hasQuestionBank: true,
+        fullBankWaitlist: true,
+        demandExamPassActive: true,
+      }).showFullBankBuyCta,
+    ).toBe(false);
+  });
 });

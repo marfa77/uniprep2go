@@ -170,9 +170,9 @@ export function SiteFooter({
 
         <nav
           aria-label={civicAria?.navSisterProducts ?? "Sister PixID products"}
-          className="mt-8 border-t border-[#18140f]/08 pt-4 text-[11px] leading-5 text-[#8a7f6e]"
+          className="mt-8 border-t border-[#18140f]/08 pt-4 text-[11px] leading-5 text-[#5c5549]"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9a8f7c]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5c5549]">
             {civicFooter?.sisterProducts ?? "Sister products"}
           </p>
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">

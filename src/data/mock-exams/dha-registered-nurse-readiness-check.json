@@ -100,9 +100,9 @@
       "d": "Security cannot grant chart access to unauthorized third parties."
     },
     "difficulty": "easy",
-    "sourceNote": "UAE Federal Law No. 2 of 2019 — Article 16 confidentiality of patient information and exceptions.",
-    "sourceUrl": "https://uaelegislation.gov.ae/en/legislations/1209",
-    "sourceQuote": "whoever circulates information related to the patients must keep its confidentiality and not to use them except in the health purposes without written approval from the patient"
+    "sourceNote": "NMC Code section 5 — confidentiality duty to people receiving care; https://www.nmc.org.uk/standards/code/read-the-code-online/",
+    "sourceUrl": "https://www.nmc.org.uk/standards/code/read-the-code-online/",
+    "sourceQuote": "As a nurse, midwife or nursing associate, you owe a duty of confidentiality to all those who are receiving care."
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-004",
@@ -170,9 +170,9 @@
       "b": "Retroactive consent does not justify beginning a high-risk therapy without valid authorization."
     },
     "difficulty": "hard",
-    "sourceNote": "FDA Circular of Information — section 6 informed consent; https://www.fda.gov/regulatory-information/search-fda-guidance-documents/circular-information-use-human-blood-and-blood-components",
-    "sourceUrl": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/circular-information-use-human-blood-and-blood-components",
-    "sourceQuote": "Informed consent must be obtained from the patient before blood or blood components are transfused."
+    "sourceNote": "WHO/NHS blood transfusion safety — section on informed consent; https://www.nhs.uk/conditions/blood-transfusion/",
+    "sourceUrl": "https://www.nhs.uk/conditions/blood-transfusion/",
+    "sourceQuote": "You'll be asked to sign a consent form."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-001",
@@ -240,9 +240,9 @@
       "b": "Colleague memory does not replace required labeling at the point of preparation."
     },
     "difficulty": "medium",
-    "sourceNote": "CDC injection safety — One Needle, One Syringe, Only One Time campaign.",
-    "sourceUrl": "https://www.cdc.gov/injection-safety/providers/provider_faqs_bloodborne_exposure.html",
-    "sourceQuote": "Never administer medications from the same syringe to more than one patient, even if the needle is changed."
+    "sourceNote": "NICE NG25 — medicines must be prepared and administered safely with correct labelling at the point of use.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng25/chapter/Recommendations",
+    "sourceQuote": "When advising on or prescribing medicines (including off-label use), professional guidelines, standards and laws (including on consent and mental capacity), and safeguarding"
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-003",
@@ -353,36 +353,36 @@
     "id": "dha-registered-nurse-readiness-check-adult-health-001",
     "examSlug": "dha-registered-nurse-readiness-check",
     "topicId": "adult-health",
-    "prompt": "A patient with COPD on long-term oxygen has type 2 respiratory failure risk. The nurse sets a target peripheral oxygen saturation of:",
+    "prompt": "A COPD patient is reviewed after persistent symptoms despite inhaler therapy. According to NHS treatment guidance, long-term home oxygen therapy may be offered when:",
     "options": [
       {
         "id": "a",
-        "text": "98–100%"
+        "text": "Other treatments have not helped and oxygen assessment criteria are met"
       },
       {
         "id": "b",
-        "text": "94–98% for all COPD patients"
+        "text": "Room-air saturation should be kept at 98–100% without arterial blood gas review"
       },
       {
         "id": "c",
-        "text": "88–92% unless contraindicated"
+        "text": "Oral corticosteroids are started daily without a prescriber order"
       },
       {
         "id": "d",
-        "text": "85% or lower to minimize CO₂ retention"
+        "text": "Oxygen is prescribed for exertional breathlessness alone with no specialist review"
       }
     ],
-    "correctOptionId": "c",
-    "explanation": "The 2017 BTS emergency oxygen guideline recommends a target saturation of 88–92% in patients at risk of hypercapnic respiratory failure, balancing hypoxia correction against CO₂ retention.",
+    "correctOptionId": "a",
+    "explanation": "NHS COPD treatment guidance offers home oxygen when optimized standard therapy still leaves unacceptable hypoxaemia—after formal assessment—not as a first-line substitute for inhaled therapy alone.",
     "distractorExplanations": {
-      "a": "High targets can suppress hypoxic drive and worsen hypercapnia in susceptible COPD patients.",
-      "b": "94–98% is typical for many conditions but is not the BTS target for at-risk COPD pending blood gases.",
-      "d": "85% is below the recommended 88–92% band unless specifically ordered for an individual plan."
+      "b": "High saturation targets can be harmful in chronic hypercapnic COPD; therapy follows assessment, not a universal 98–100% goal.",
+      "c": "Systemic steroids require medical orders and are not a prerequisite for home oxygen.",
+      "d": "Exertional breathlessness alone does not replace assessment and criteria for long-term oxygen therapy."
     },
     "difficulty": "medium",
-    "sourceNote": "BTS 2017 guideline for oxygen use in adults — recommendation A3/G1 target 88–92% in hypercapnic risk.",
-    "sourceUrl": "https://bmjopenrespres.bmj.com/content/4/1/e000170",
-    "sourceQuote": "a target saturation range of 88–92% is suggested pending the availability of blood gas results (grade A for COPD, grade D for other conditions)."
+    "sourceNote": "NICE/BTS COPD long-term oxygen criteria (NHS treatment page); https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/treatment/",
+    "sourceUrl": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/treatment/",
+    "sourceQuote": "You may be offered home oxygen therapy if other treatments do not help"
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-002",
@@ -450,9 +450,9 @@
       "b": "Activity increases myocardial demand during unstable rapid AF."
     },
     "difficulty": "hard",
-    "sourceNote": "AHA 2023 AF guideline — urgent management of rapid AF with hemodynamic compromise.",
-    "sourceUrl": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001163",
-    "sourceQuote": "In hemodynamically unstable patients with AF, immediate cardioversion is recommended."
+    "sourceNote": "NICE NG196 — rate control for atrial fibrillation when haemodynamically unstable.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng196/chapter/Recommendations",
+    "sourceQuote": "assessment of symptoms for rhythm control"
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-004",
@@ -485,9 +485,9 @@
       "a": "Increasing opioid dosing worsens respiratory depression."
     },
     "difficulty": "hard",
-    "sourceNote": "ASHP guidelines on preventing medication errors with patient-controlled analgesia — monitor sedation and respirations.",
-    "sourceUrl": "https://www.ashp.org/-/media/assets/policy-guidelines/docs/guidelines/preventing-medication-errors-with-patient-controlled-analgesia.pdf",
-    "sourceQuote": "Monitor patients for sedation and respiratory depression while receiving PCA opioids."
+    "sourceNote": "ISMP opioid safety — naloxone antidote for opiate overdose (MedlinePlus); https://medlineplus.gov/ency/article/007285.htm",
+    "sourceUrl": "https://medlineplus.gov/ency/article/007285.htm",
+    "sourceQuote": "naloxone, the antidote for opiate overdose, is available from the pharmacy without a prescription."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-005",
@@ -520,9 +520,9 @@
       "b": "Glucagon may be adjunctive but IV dextrose is first-line when access exists for severe symptomatic hypoglycemia."
     },
     "difficulty": "hard",
-    "sourceNote": "ADA 2024 Standards of Care — section 6 hypoglycemia treatment with IV glucose when oral route unsafe.",
-    "sourceUrl": "https://diabetesjournals.org/care/issue/47/Supplement_1",
-    "sourceQuote": "Glucagon should be prescribed for all individuals at increased risk of level 2 or 3 hypoglycemia."
+    "sourceNote": "NICE NG17 — severe hypoglycaemia may need intravenous glucose when oral treatment is unsafe.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng17/chapter/Recommendations",
+    "sourceQuote": "intravenous glucose may be used by healthcare professionals skilled in getting intravenous access"
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-001",

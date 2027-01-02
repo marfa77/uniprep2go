@@ -26,7 +26,7 @@ export const scfhsSnleEditorial: MockEditorialBundle = {
     {
       heading: "This page today",
       paragraphs: [
-        `${config.questionCount} free questions · ${config.durationMinutes} minutes · topic report on this page. Exam Pass records click interest only — no checkout or email.`,
+        `${config.questionCount} free questions · ${config.durationMinutes} minutes · topic report on this page. Retake anytime; no larger bank is sold here yet.`,
       ],
     },
     {
@@ -49,7 +49,7 @@ export const scfhsSnleEditorial: MockEditorialBundle = {
     {
       question: "Does this page sell an Anki deck or Exam Pass?",
       answer:
-        "Exam Pass and deck checkout are not live on this exam. The buy button records analytics only; the free timed sample stays on this page.",
+        "There is no paid checkout on this exam yet. Use the free timed sample on this page for practice and topic scores.",
     },
   ],
   sources: [

@@ -26,7 +26,7 @@ export const uaeCisiFinancialRulesEditorial: MockEditorialBundle = {
     {
       heading: "What you get on this page",
       paragraphs: [
-        `${config.questionCount} free original questions · ${config.durationMinutes} minutes, unlimited retakes, and a topic report on this page. Exam Pass records click interest only — no checkout or email.`,
+        `${config.questionCount} free original questions · ${config.durationMinutes} minutes, unlimited retakes, and a topic report on this page. No paid checkout or larger bank on UniPrep2Go yet.`,
       ],
     },
     {

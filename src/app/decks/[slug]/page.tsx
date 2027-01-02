@@ -800,7 +800,11 @@ export default async function DeckPage({
           <DeckHowItWorks
             deckShortName={deck.shortName}
             examPassStepBody={
-              isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_HOW_IT_WORKS_PASS : undefined
+              isFlandersMoDeckSlug(deck.slug)
+                ? FLANDERS_MO_DECK_HOW_IT_WORKS_PASS
+                : gulfPlannedDeck
+                  ? `While this deck is planned, use the free ${freeQuestionCount}-question timed mock on UniPrep2Go for topic scores — no paid checkout yet.`
+                  : undefined
             }
             freeQuestionCount={freeQuestionCount}
             hasDeck={examSkuHasDeck}
@@ -949,7 +953,7 @@ export default async function DeckPage({
         </section>
 
         {deckExamVersion ? null : (
-          <p className="mt-10 text-xs text-[#8a7d68]">
+          <p className="mt-10 text-xs text-[#5c5549]">
             Last reviewed: {formatLastReviewed(deck.lastUpdated)}.
           </p>
         )}

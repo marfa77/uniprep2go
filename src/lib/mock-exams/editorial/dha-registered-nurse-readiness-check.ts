@@ -27,7 +27,7 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
     {
       heading: "What this UniPrep2Go page includes today",
       paragraphs: [
-        `You get **${config.questionCount} free practice questions** in **${config.durationMinutes} minutes** with a topic report on this page. The Exam Pass button is visible for demand measurement only — it does not open checkout or collect email.`,
+        `You get **${config.questionCount} free practice questions** in **${config.durationMinutes} minutes** with a topic report on this page. Retake the same timed mock anytime; there is no larger question bank on UniPrep2Go yet.`,
       ],
     },
     {
@@ -53,9 +53,9 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
         "No. UniPrep2Go is not affiliated with DHA, Sheryan, or Prometric. Items are original practice aligned to published topics.",
     },
     {
-      question: "What does the Exam Pass button do?",
+      question: "Is there an Anki deck or paid checkout?",
       answer:
-        "It looks like a normal buy button but only records interest for product planning. There is no checkout, email capture, or payment on this page.",
+        `Not yet. This page is the ${config.questionCount}-question timed practice only. The planned Anki deck and any paid checkout will be announced when they ship.`,
     },
   ],
   sources: [

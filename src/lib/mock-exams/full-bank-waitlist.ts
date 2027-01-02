@@ -20,7 +20,6 @@ export const FULL_BANK_BUY_INLINE_NOTE = "";
 
 export function fullBankWaitlistPricingNote(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
   return (
-    `${config.questionCount} original practice questions on this page (${config.durationMinutes}-minute timed mock, unlimited retakes, topic report). ` +
-    "Exam Pass checkout is not open on this exam yet; the free sample stays unlimited."
+    `${config.questionCount} original practice questions on this page only — ${config.durationMinutes}-minute timed mock, unlimited retakes, and a topic report. No paid checkout or separate question bank is sold on this exam yet.`
   );
 }

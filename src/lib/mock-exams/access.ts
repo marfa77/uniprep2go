@@ -22,8 +22,7 @@ export function getMockAccessState(mockSlug: string): MockAccessState | null {
       fullReportUnlocked: true,
       interestCaptureEnabled: false,
       ctaLabel: "Exam Pass",
-      ctaDescription:
-        "Exam Pass button records purchase interest only — no checkout or email on this page. Free practice stays open.",
+      ctaDescription: "Free 25-question timed practice with topic report on this page.",
     };
   }
 

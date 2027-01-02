@@ -586,8 +586,11 @@ ${getAllMockExams()
 - Duration: ${mock.durationMinutes} minutes
 - Free version: ${freeVersionLine(mock)}
 - Pass threshold: ${mock.passRule.passPercent}%
-- Exam Pass: $${EXAM_PASS_PRICE_USD} lifetime for this exam (${EXAM_PASS_SCOPE_LINE})
-- Pricing note: ${facts.pricing_note}
+${
+  isFullBankWaitlistMock(mock)
+    ? ""
+    : `- Exam Pass: $${EXAM_PASS_PRICE_USD} lifetime for this exam (${EXAM_PASS_SCOPE_LINE})\n`
+}- Pricing note: ${facts.pricing_note}
 - Landing page: ${absoluteUrl(`/mock-exams/${mock.slug}`)}
 - Facts JSON: ${facts.facts_json}
 - Mock catalog JSON: ${absoluteUrl(`/api/mock-exams/${mock.slug}`)}

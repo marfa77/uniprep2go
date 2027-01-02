@@ -77,6 +77,8 @@ export type ResultUpsellInput = {
   passRemaining: number;
   paywallEnabled: boolean;
   locale?: MockRunnerUiLocale;
+  /** Gulf demand-test: only the free sample exists — no Exam Pass / deck upsell copy. */
+  demandTestOnly?: boolean;
 };
 
 export type ResultUpsell = {
@@ -165,6 +167,40 @@ export function buildResultUpsell(input: ResultUpsellInput): ResultUpsell {
   const { report, isFreeDiagnostic, fullQuestionCount, officialPass, deck, pack } = input;
   const locale = input.locale ?? "en";
   const copy = getMockResultCopy(locale);
+  if (input.demandTestOnly) {
+    const pass = isPassVerdict(report.verdict);
+    const headline = pass
+      ? copy.headlinePassFree(report.scorePercent, report.passThresholdPercent, report.totalCount)
+      : copy.headlineFail(report.scorePercent, report.passThresholdPercent);
+    return {
+      tone: pass ? "pass" : "fail",
+      headline,
+      sampleNote: diagnosticSampleNote(
+        report.topicResults,
+        report.totalCount,
+        fullQuestionCount,
+        locale,
+      ),
+      reality: `This report is from the ${fullQuestionCount}-question timed sample on this page only.`,
+      misses: gapLine(
+        report.repairPlan,
+        fullQuestionCount,
+        copy,
+        true,
+        report.topicResults,
+        input.mockSlug,
+      ),
+      close: `Retake the ${fullQuestionCount}-question practice anytime for updated topic scores.`,
+      deckCtaLabel: null,
+      deckCtaFullPrice: null,
+      deckOfferNote: null,
+      packCtaLabel: null,
+      packNote: null,
+      mockCtaLabel: copy.mockCtaRetake(fullQuestionCount),
+      mockPathEyebrow: copy.mockPathConfirm,
+      studyPathEyebrow: copy.studyPathNext,
+    };
+  }
   const deckPhrases = getResultUpsellDeckPhrases(locale);
   const pass = isPassVerdict(report.verdict);
   /** Pass Packs are not sold on the storefront; ignore legacy pack props from old callers. */

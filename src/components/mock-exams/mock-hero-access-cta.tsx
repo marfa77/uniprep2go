@@ -36,6 +36,10 @@ import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
 import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
 import { FullBankBuyCta } from "@/components/mock-exams/full-bank-buy-cta";
+import {
+  DEMAND_EXAM_PASS_ACTIVE_EVENT,
+  readDemandExamPassActive,
+} from "@/lib/mock-exams/gulf-demand-exam-pass";
 
 /** The question bank is the second hero action. A live deck is a line under it. */
 export function heroAccessActions(input: {
@@ -43,16 +47,18 @@ export function heroAccessActions(input: {
   linkedDeck: PublicLinkedDeckRef | undefined;
   hasQuestionBank: boolean;
   fullBankWaitlist?: boolean;
+  demandExamPassActive?: boolean;
 }) {
   const liveDeck = Boolean(input.linkedCheckout?.checkoutUrl);
   const carousel = input.hasQuestionBank && !input.fullBankWaitlist;
   const fullBankWaitlist = Boolean(input.fullBankWaitlist);
+  const demandExamPassActive = Boolean(input.demandExamPassActive);
   return {
     showCarousel: carousel,
     showDeckLine: carousel && liveDeck,
     showDeckCheckout: !carousel && !fullBankWaitlist && liveDeck,
     showMockPassCheckout: !carousel && !fullBankWaitlist && !liveDeck,
-    showFullBankBuyCta: fullBankWaitlist,
+    showFullBankBuyCta: fullBankWaitlist && !demandExamPassActive,
     showWaitlist: !carousel && !fullBankWaitlist && !liveDeck && input.linkedDeck?.status === "planned",
   };
 }
@@ -81,7 +87,16 @@ export function MockHeroAccessCta({
   examPassHasDeck = false,
 }: MockHeroAccessCtaProps) {
   const fullBankWaitlist = isFullBankWaitlistMock(config);
-  const actions = heroAccessActions({ linkedCheckout, linkedDeck, hasQuestionBank, fullBankWaitlist });
+  const [demandExamPassActive, setDemandExamPassActive] = useState(() =>
+    fullBankWaitlist ? readDemandExamPassActive(config.slug) : false,
+  );
+  const actions = heroAccessActions({
+    linkedCheckout,
+    linkedDeck,
+    hasQuestionBank,
+    fullBankWaitlist,
+    demandExamPassActive,
+  });
   const [access, setAccess] = useState<ClientProductAccess>({
     loaded: false,
     paywallEnabled,
@@ -89,21 +104,49 @@ export function MockHeroAccessCta({
     mockPassGranted: 0,
     mockPassHasSession: false,
     bankPassUnlocked: false,
-    examPassUnlocked: false,
-    skuFullyOwned: false,
-    showExamPassCheckout: true,
+    examPassUnlocked: demandExamPassActive,
+    skuFullyOwned: demandExamPassActive,
+    showExamPassCheckout: !demandExamPassActive,
     partialLegacyNote: null,
   });
 
   const refresh = useCallback(async () => {
-    setAccess(await fetchClientProductAccess(paywallEnabled, config.slug));
-  }, [config.slug, paywallEnabled]);
+    const snap = await fetchClientProductAccess(paywallEnabled, config.slug);
+    if (fullBankWaitlist && readDemandExamPassActive(config.slug)) {
+      setAccess({
+        ...snap,
+        examPassUnlocked: true,
+        skuFullyOwned: true,
+        showExamPassCheckout: false,
+      });
+      setDemandExamPassActive(true);
+      return;
+    }
+    setAccess(snap);
+  }, [config.slug, fullBankWaitlist, paywallEnabled]);
 
   useEffect(() => {
     void refresh();
     window.addEventListener(PRODUCT_ACCESS_REFRESH_EVENT, refresh);
     return () => window.removeEventListener(PRODUCT_ACCESS_REFRESH_EVENT, refresh);
   }, [refresh]);
+
+  useEffect(() => {
+    if (!fullBankWaitlist) return;
+    const onDemand = (event: Event) => {
+      const detail = (event as CustomEvent<{ mockSlug?: string }>).detail;
+      if (detail?.mockSlug && detail.mockSlug !== config.slug) return;
+      setDemandExamPassActive(true);
+      setAccess((prev) => ({
+        ...prev,
+        examPassUnlocked: true,
+        skuFullyOwned: true,
+        showExamPassCheckout: false,
+      }));
+    };
+    window.addEventListener(DEMAND_EXAM_PASS_ACTIVE_EVENT, onDemand);
+    return () => window.removeEventListener(DEMAND_EXAM_PASS_ACTIVE_EVENT, onDemand);
+  }, [config.slug, fullBankWaitlist]);
 
   const mockPassActive = mockPassIsActive(access);
   const unlimited =
@@ -139,7 +182,9 @@ export function MockHeroAccessCta({
       ? `${activeLabel} — lancez un simulateur complet ou le mode cartes`
       : civicHero
         ? civicHero.valueLineActive(activeLabel)
-        : `${activeLabel} — start a full mock or flip the bank`
+        : fullBankWaitlist
+          ? `${activeLabel} — retake the ${freeCount}-question timed practice on this page`
+          : `${activeLabel} — start a full mock or flip the bank`
     : unlimited
       ? french
         ? "Accès illimité actif"
@@ -214,6 +259,7 @@ export function MockHeroAccessCta({
             compact
             deckSlug={config.linkedDeckSlug}
             mockSlug={config.slug}
+            onDemandActivated={() => setDemandExamPassActive(true)}
           />
         ) : actions.showWaitlist && linkedDeck ? (
           <Link

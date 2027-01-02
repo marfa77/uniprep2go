@@ -13,6 +13,8 @@ const META_STEM =
 const ABSURD_OPTION =
   /\b(vat registration certificate|maritime insurance law|astronaut|store the mixture for reuse|social media alone|100 active client accounts|automatically renews all other)\b/i;
 
+const JUNK_OPTION_SUFFIX = /\((now|here|first|next)\)/i;
+
 const BANNED_OPTION_PATTERN =
   /(\.\.\.|—\s*.+\b(because|since|as|here|not)\b|\bbecause\b|\bsince the physician ordered\b|for this client in this situation|as the first nursing action here|before other less urgent steps|under current regulatory rules)/i;
 
@@ -91,6 +93,13 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
       out.push({
         questionId: question.id,
         code: "absurd_option",
+        detail: `${option.id}: ${text.slice(0, 100)}`,
+      });
+    }
+    if (JUNK_OPTION_SUFFIX.test(text)) {
+      out.push({
+        questionId: question.id,
+        code: "junk_option_suffix",
         detail: `${option.id}: ${text.slice(0, 100)}`,
       });
     }
