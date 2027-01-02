@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { stripQuestionOptions } from "./strip-option-leaks.mjs";
+import { stripOptionLeak, stripQuestionOptions } from "./strip-option-leaks.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const bankPath = path.join(root, "src/data/mock-exams/dubai-rera-broker-readiness-check.json");
@@ -130,7 +130,53 @@ for (const id of byId.keys()) {
 bank = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
 fs.writeFileSync(bankPath, `${JSON.stringify(bank, null, 2)}\n`);
 
-const preview = GUEST_BANK_IDS.map((id, i) => {
+const LETTER_ORDER = ["a", "b", "c", "d"];
+
+/** Rotate option labels so the same keyed answer text can appear as a different correct letter (preview only). */
+function rotateOptions(q, steps) {
+  const texts = LETTER_ORDER.map((id) => q.options.find((o) => o.id === id)?.text ?? "");
+  const rotated = [...texts.slice(steps % 4), ...texts.slice(0, steps % 4)];
+  const newOptions = LETTER_ORDER.map((id, i) => ({ id, text: rotated[i] }));
+  const oldIdx = LETTER_ORDER.indexOf(q.correctOptionId);
+  const newCorrect = LETTER_ORDER[(oldIdx + steps) % 4];
+  const notes = q.distractorExplanations ?? {};
+  const newNotes = {};
+  for (let i = 0; i < 4; i++) {
+    const oldId = LETTER_ORDER[i];
+    if (oldId === q.correctOptionId) continue;
+    const newId = LETTER_ORDER[(i + steps) % 4];
+    if (notes[oldId]) newNotes[newId] = notes[oldId];
+  }
+  return { ...q, options: newOptions, correctOptionId: newCorrect, distractorExplanations: newNotes };
+}
+
+function balancePreviewKeys(questions) {
+  const target = { a: 6, b: 7, c: 6, d: 6 };
+  const counts = { a: 0, b: 0, c: 0, d: 0 };
+  return questions.map((q) => {
+    let chosen = q;
+    for (let steps = 0; steps < 4; steps++) {
+      const cand = rotateOptions(q, steps);
+      const k = cand.correctOptionId;
+      if (counts[k] < target[k]) {
+        chosen = cand;
+        counts[k] += 1;
+        return {
+          ...chosen,
+          options: chosen.options.map((o) => ({ ...o, text: stripOptionLeak(o.text) })),
+        };
+      }
+    }
+    const fallback = rotateOptions(q, 0);
+    counts[fallback.correctOptionId] += 1;
+    return {
+      ...fallback,
+      options: fallback.options.map((o) => ({ ...o, text: stripOptionLeak(o.text) })),
+    };
+  });
+}
+
+let preview = GUEST_BANK_IDS.map((id, i) => {
   const q = byId.get(id);
   if (!q) throw new Error(`Guest tier missing ${id}`);
   const num = String(i + 1).padStart(3, "0");
@@ -140,6 +186,8 @@ const preview = GUEST_BANK_IDS.map((id, i) => {
     examSlug: "dubai-rera-broker-readiness-check",
   };
 });
+
+preview = balancePreviewKeys(preview);
 
 fs.writeFileSync(previewPath, `${JSON.stringify(preview, null, 2)}\n`);
 

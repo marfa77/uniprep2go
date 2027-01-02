@@ -139,6 +139,45 @@ describe("question-bank-ops", () => {
     expect(questions).toEqual([]);
   });
 
+  it("serves bundled git bank on preview when Supabase credentials are missing", async () => {
+    process.env.VERCEL_ENV = "preview";
+    delete process.env.PREP2GO_SUPABASE_URL;
+    delete process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY;
+
+    const slug = "dubai-rera-broker-readiness-check";
+    const result = await loadLiveQuestionBank(slug);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.questions.length).toBeGreaterThanOrEqual(120);
+    }
+
+    delete process.env.VERCEL_ENV;
+  });
+
+  it("serves bundled git bank on Vercel production for Dubai only when ops is empty", async () => {
+    process.env.VERCEL_ENV = "production";
+    process.env.PREP2GO_SUPABASE_URL = "https://example.supabase.co";
+    process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY = "test-service-role";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () => JSON.stringify([]),
+      }),
+    );
+
+    const dubai = "dubai-rera-broker-readiness-check";
+    const dubaiResult = await loadLiveQuestionBank(dubai);
+    expect(dubaiResult.ok).toBe(true);
+
+    const other = "fl-real-estate-readiness-check";
+    const otherResult = await loadLiveQuestionBank(other);
+    expect(otherResult.ok).toBe(false);
+    if (!otherResult.ok) expect(otherResult.reason).toBe("not_ready");
+
+    delete process.env.VERCEL_ENV;
+  });
+
   it("serves bundled git bank on Vercel preview when ops is empty", async () => {
     process.env.VERCEL_ENV = "preview";
     process.env.PREP2GO_SUPABASE_URL = "https://example.supabase.co";

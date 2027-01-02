@@ -1,5 +1,8 @@
+import { DUBAI_RERA_CURATED_BANK_ITEM_COUNT } from "@/lib/dubai-rera-bank-meta";
 import { finalizeMockExamConfig } from "./taxonomy";
 import type { MockExamConfig, MockExamConfigDraft, MockTopic } from "./types";
+
+const DUBAI_BANK_ITEMS = DUBAI_RERA_CURATED_BANK_ITEM_COUNT;
 
 const nicheDisclaimer =
   "This is an independent readiness diagnostic from UniPrep2Go. It is not official exam-board material and does not award certification or guarantee a passing score.";
@@ -362,7 +365,7 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
     linkedDeckSlug: "dubai-rera-broker-anki-deck",
     durationMinutes: 75,
     questionCount: WAVE1_SESSION_QUESTIONS,
-    ankiDeckCardCount: 294,
+    ankiDeckCardCount: DUBAI_BANK_ITEMS,
     topics: fourTopics([
       { id: "dld-licensing", label: "DLD / RERA licensing & broker card" },
       { id: "property-law", label: "Dubai property law & registration" },
@@ -372,10 +375,9 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "Independent practice for the Dubai Land Department (DLD) Real Estate Brokerage Exam pathway. Official brokerage training is delivered through DLD-accredited institutes; DLD runs exam registration (online e-service) and the annual broker/mediation test. DLD publishes a Real Estate Brokerage Practice Guide from the exam registration page — our topics mirror that syllabus at a high level (maths, laws, off-plan termination, forms, ethics). Online exam registration fees on DLD's e-service include AED 700 exam + AED 10 innovation + AED 10 knowledge + AED 50 ERES fee + VAT (total AED 772.5 on the fee table we read). Broker practice card (Trakheesi): AED 500 issue fee; applicants must pass the annual test unless exempt (over 55, five consecutive years in the same office, or start-up licence holders per DLD). We do not state the official exam question count, time limit, or pass score because DLD does not publish a single consistent figure on the pages we verified — treat this 60-question / 75-minute mock (free 25-question start) as unofficial readiness practice only. Not DLD, RERA, or accredited-institute material.",
     description:
-      "60-question Dubai real estate broker readiness check (free 25-question fixed preview) aligned with DLD / RERA licensing themes — drawn from a 294-item curated bank for the Anki deck.",
+      `60-question Dubai real estate broker readiness check (free 25-question fixed preview) aligned with DLD / RERA licensing themes — drawn from a ${DUBAI_BANK_ITEMS}-item curated bank for the Anki deck.`,
     examBody: "Dubai Land Department (DLD) / RERA",
-    questionSourceNote:
-      "Original UniPrep2Go bank: 296 curated questions; each timed attempt draws 60. Card deck exports the same bank.",
+    questionSourceNote: `Original UniPrep2Go bank: ${DUBAI_BANK_ITEMS} curated questions; each timed attempt draws 60. Card deck exports the same bank.`,
     lastUpdated: "2027-01-02",
   }),
   readinessConfig({
