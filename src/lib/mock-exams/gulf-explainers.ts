@@ -8,7 +8,7 @@ export const gulfExamExplainers: Record<string, NicheExamExplainer> = {
     administeredBy:
       "Dubai Health Authority (DHA), delivered via Prometric CBT. Confirm fees, attempts, and scheduling on dha.gov.ae.",
     officialFormat:
-      "Per DHA’s online CBT guideline (updated Sept 2026): Registered Nurse — 150 MCQ, 3 hours, pass/fail at 50%, assessment fee USD 240. Score details are not released. DHA allows three attempts, then a two-year block after a third fail (professional assessment manual). This page offers 25 original practice questions in 30 minutes while the full bank is built.",
+      "Per DHA’s online CBT guideline (updated Sept 2026): Registered Nurse — 150 MCQ, 3 hours, pass/fail at 50%, assessment fee USD 240. Score details are not released. DHA allows three attempts, then a two-year block after a third fail (professional assessment manual). This UniPrep2Go page offers 25 original practice questions in 30 minutes — not the official 150-question form.",
     whoFor:
       "Internationally educated nurses applying for a DHA RN license, nurses relocating to Dubai, and candidates who want a timed sample before paying the official USD 240 attempt.",
     howToPrepare:
@@ -44,7 +44,7 @@ export const gulfExamExplainers: Record<string, NicheExamExplainer> = {
     administeredBy:
       "Saudi Commission for Health Specialties (SCFHS) via Prometric. See scfhs.org.sa for guides and eligibility.",
     officialFormat:
-      "SCFHS SNLE applicant guide: 200 MCQ in two parts of 100 questions, 120 minutes each, computer-based. Official reporting is pass/fail. This UniPrep2Go sample is 25 original questions in 30 minutes while a larger bank is in development.",
+      "SCFHS SNLE applicant guide: 200 MCQ in two parts of 100 questions, 120 minutes each, computer-based. Official reporting is pass/fail. This UniPrep2Go sample is 25 original questions in 30 minutes — not the official 200-question SNLE.",
     whoFor:
       "Nurses applying for SCFHS classification, Saudi employer-sponsored candidates, and Gulf-qualified nurses comparing SNLE readiness before booking Prometric.",
     howToPrepare:

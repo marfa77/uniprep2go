@@ -103,6 +103,8 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
   const sourceQuote = String(question.sourceQuote ?? "").trim();
   if (!sourceUrl || !SOURCE_URL_PATTERN.test(sourceUrl)) {
     out.push({ questionId: question.id, code: "missing_source_url", detail: sourceUrl || "empty" });
+  } else if (/wikipedia\.org|\/wiki\//i.test(sourceUrl)) {
+    out.push({ questionId: question.id, code: "banned_source_url", detail: sourceUrl });
   }
   if (!sourceQuote || sourceQuote.length < 20) {
     out.push({

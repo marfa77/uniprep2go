@@ -306,11 +306,11 @@
 
 ### 26. scfhs-snle-readiness-check-nursing-fundamentals-001
 
-**Stem:** On a Riyadh medical ward, a nurse discovers an overdue IV antibiotic was never hung; the patient is afebrile with stable vitals. The nurse should first:
+**Stem:** A staff nurse in Riyadh finds a wrong-dose medication was given; the patient is stable. The nurse's first action is to:
 
-**Key (a):** Assess the patient and follow the incident-report pathway
+**Key (a):** Assess the patient and activate the unit incident-report pathway
 
-**sourceNote:** SCFHS SNLE Applicant Guide 2025 — QSEN Safety competency (minimize harm through systems and performance).
+**sourceNote:** SCFHS SNLE Applicant Guide 2025 — QSEN Safety competency: minimize harm through system and individual performance.
 
 **sourceUrl:** https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf
 
@@ -318,191 +318,191 @@
 
 ### 27. scfhs-snle-readiness-check-nursing-fundamentals-002
 
-**Stem:** End-of-shift bedside handoff for a post-thyroidectomy patient omits drain output and pain scores. Before accepting assignment, the oncoming nurse should:
+**Stem:** Incoming shift report on a post-operative unit is vague about drain output and pain trend. Before accepting the assignment, the nurse should:
 
-**Key (c):** Complete structured handoff at the bedside with the team
+**Key (a):** Use structured handoff to clarify status at the bedside
 
-**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Communication and Information Technology competency outline.
+**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Communication & Information Technology competency (element 7).
 
 **sourceUrl:** https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf
 
-**sourceQuote:** Communication and Information Technology  Physical assessment  Pharmacology  Basic sciences  Adult Nursing  40%  Medical nursing
+**sourceQuote:** Communication and Information Technology The Graduate Nurse will be expected to take advantage of these developments to analyze and synthesize information in order to collaboratively make critical decisions for the best patient outcome.
 
 ### 28. scfhs-snle-readiness-check-nursing-fundamentals-003
 
-**Stem:** Before drawing blood cultures on a febrile patient, the nurse verifies two identifiers and prepares sterile technique. This practice primarily reduces:
+**Stem:** Before administering a high-alert insulin dose, the nurse independently verifies the order against the MAR. This practice primarily supports:
 
-**Key (b):** Wrong-patient errors and specimen contamination
+**Key (b):** The five rights of medication administration
 
-**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Pharmacology subsection within Nursing Fundamentals blueprint.
+**sourceNote:** SCFHS SNLE Applicant Guide 2025 §blueprint — Nursing Fundamentals 20% includes pharmacology.
 
 **sourceUrl:** https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf
 
-**sourceQuote:** Pharmacology  Basic sciences  Adult Nursing  40%  Medical nursing  Surgical nursing  Critical care nursing  Community nursing
+**sourceQuote:** | Nursing | Physical assessment | | Fundamentals | | 20% | Pharmacology | Professionalism Patient Centered |
 
 ### 29. scfhs-snle-readiness-check-nursing-fundamentals-004
 
-**Stem:** A physician asks a nurse to record blood pressure readings the nurse did not obtain. The nurse should:
+**Stem:** A patient refuses morning vitals citing modesty and requests a same-gender nurse. The nurse should:
 
-**Key (d):** Decline to document data that were not personally measured
+**Key (d):** Explore preferences and arrange privacy and timing
 
-**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Professionalism: moral, ethical, legal, and regulatory principles.
+**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Patient Centered competency (element 2).
+
+**sourceUrl:** https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf
+
+**sourceQuote:** Patient Centered The Nursing graduate will deliver compassionate and coordinated care that recognizes patients’ preferences, values, and needs and respects the patient as an active partner in providing holistic, safe, and effective care.
+
+### 30. scfhs-snle-readiness-check-nursing-fundamentals-005
+
+**Stem:** A physician's STAT medication orders appear on an unsigned order sheet. The nurse should:
+
+**Key (a):** Obtain valid prescriber authorization per hospital policy first
+
+**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Professionalism: legal and regulatory principles in care delivery.
 
 **sourceUrl:** https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf
 
 **sourceQuote:** Professionalism The Nursing graduate will demonstrate accountability and responsibilities for the delivery of nursing care that is consistent with moral, ethical, legal, humanistic and regulatory principles.
 
-### 30. scfhs-snle-readiness-check-nursing-fundamentals-005
-
-**Stem:** Teaching a newly diagnosed diabetic patient to self-administer insulin, the nurse confirms understanding by asking the patient to:
-
-**Key (a):** Repeat the teach-back steps for dose and injection site
-
-**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Health Education and Promotion competency (patient teaching).
-
-**sourceUrl:** https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf
-
-**sourceQuote:** Health Education and Promotion  Communication and Information Technology  Physical assessment  Pharmacology  Basic sciences
-
 ### 31. scfhs-snle-readiness-check-adult-health-001
 
-**Stem:** An elderly man has fever, green sputum, and pleuritic chest pain. After assessment, the nurse anticipates the care team will:
+**Stem:** A patient with known COPD has worsening dyspnea, purulent sputum, and increased work of breathing. The nurse anticipates orders for:
 
-**Key (a):** Start empiric antibiotics if bacterial pneumonia is suspected
+**Key (c):** Increased short-acting bronchodilators and systemic corticosteroids
 
-**sourceNote:** NHS conditions/pneumonia — https://www.nhs.uk/conditions/pneumonia/ treatment section.
+**sourceNote:** NICE NG115 — acute COPD exacerbation pharmacological management.
 
-**sourceUrl:** https://www.nhs.uk/conditions/pneumonia/
+**sourceUrl:** https://www.nice.org.uk/guidance/ng115/chapter/Recommendations#assessing-and-managing-patients-with-an-acute-exacerbation-of-copd-3
 
-**sourceQuote:** Pneumonia is usually caused by a bacterial or viral infection. If you have pneumonia caused by bacteria, you'll usually be given antibiotics.
+**sourceQuote:** Increased breathlessness is a common feature of COPD exacerbations. This is usually managed by taking increased doses of short-acting bronchodilators.
 
 ### 32. scfhs-snle-readiness-check-adult-health-002
 
-**Stem:** A college student with intermittent wheeze uses a salbutamol metered-dose inhaler but has poor coordination. To improve drug delivery, the nurse recommends:
+**Stem:** A heart-failure patient gains 2 kg in three days with increasing ankle edema. Teaching should emphasize:
 
-**Key (b):** Using a spacer device with the pressurized MDI
+**Key (d):** Daily weights and sodium/fluid limits per plan
 
-**sourceNote:** NICE guideline NG80 — asthma: diagnosis, monitoring and chronic asthma management.
-
-**sourceUrl:** https://www.nice.org.uk/guidance/ng80
-
-**sourceQuote:** This guideline has been updated and replaced by the NICE guideline on asthma: diagnosis, monitoring and chronic asthma management (BTS, NICE, SIGN) [NG245]
-
-### 33. scfhs-snle-readiness-check-adult-health-003
-
-**Stem:** A postoperative patient on the ward becomes confused, febrile, and hypotensive with a lactate of 3.8 mmol/L. The nurse's immediate action is to:
-
-**Key (d):** Activate sepsis escalation and urgent medical response
-
-**sourceNote:** NHS sepsis guidance — https://www.nhs.uk/conditions/sepsis/ emergency care wording.
-
-**sourceUrl:** https://www.nhs.uk/conditions/sepsis/
-
-**sourceQuote:** Sepsis is a medical emergency. Call 999 or go to A&E immediately if you think you or your child might have sepsis.
-
-### 34. scfhs-snle-readiness-check-adult-health-004
-
-**Stem:** A patient arrives at the ED with sudden left-sided weakness 40 minutes after symptom onset. The nurse prepares for:
-
-**Key (a):** Immediate stroke pathway workup including urgent brain imaging
-
-**sourceNote:** NICE NG128 — immediate non-enhanced CT for suspected acute stroke when indicated.
-
-**sourceUrl:** https://www.nice.org.uk/guidance/ng128/chapter/Recommendations#initial-management-of-acute-stroke
-
-**sourceQuote:** Perform brain imaging immediately (ideally the next slot and definitely within 1 hour, whichever is sooner) with a non-enhanced CT for people with suspected acute stroke if any of the following apply:
-
-### 35. scfhs-snle-readiness-check-adult-health-005
-
-**Stem:** A heart-failure clinic patient reports socks leaving deep marks, rising weight, and needing extra pillows at night. The nurse reinforces:
-
-**Key (c):** Daily weights and promptly reporting fluid-related symptoms
-
-**sourceNote:** AHA heart failure treatment — report weight gain and swelling to the care team.
+**sourceNote:** AHA — heart failure self-management and symptom reporting.
 
 **sourceUrl:** https://www.heart.org/en/health-topics/heart-failure/treatment-options-for-heart-failure
 
 **sourceQuote:** Report physical changes to your healthcare team. This includes weight gain, shortness of breath, fatigue and swelling of the legs or ankles.
 
+### 33. scfhs-snle-readiness-check-adult-health-003
+
+**Stem:** A patient with suspected acute stroke arrives 35 minutes after symptom onset. The nurse prioritizes:
+
+**Key (d):** Rapid activation, glucose check, and urgent brain imaging
+
+**sourceNote:** NICE NG128 — urgent brain imaging in suspected acute stroke.
+
+**sourceUrl:** https://www.nice.org.uk/guidance/ng128/chapter/Recommendations#assessing-a-person-with-asthma-3
+
+**sourceQuote:** Perform brain imaging immediately (ideally the next slot and definitely within 1 hour, whichever is sooner) with a non-enhanced CT for people with suspected acute stroke if any of the following apply:
+
+### 34. scfhs-snle-readiness-check-adult-health-004
+
+**Stem:** On postoperative day 1 after laparoscopic surgery, a patient reports shoulder-tip pain without respiratory distress. The nurse explains this is most likely:
+
+**Key (a):** Referred irritation from residual abdominal gas
+
+**sourceNote:** NHS laparoscopy recovery — best practice: referred shoulder pain after CO₂ insufflation.
+
+**sourceUrl:** https://www.nhs.uk/conditions/laparoscopy/
+
+**sourceQuote:** After the operation, you may: feel sick or be sick, feel more tired than normal, have a sore throat, have bloating, cramps or pain and discomfort in your tummy, get shoulder pain
+
+### 35. scfhs-snle-readiness-check-adult-health-005
+
+**Stem:** An adult has glucose 410 mg/dL, Kussmaul respirations, and ketonuria. The nurse prepares for:
+
+**Key (c):** DKA protocol with IV fluids and insulin per orders
+
+**sourceNote:** NICE NG18 — DKA treatment with IV fluids and insulin.
+
+**sourceUrl:** https://www.nice.org.uk/guidance/ng18/chapter/Recommendations#feverish-illness-in-young-children-with-a-high-risk-of-serious-illness
+
+**sourceQuote:** Treat DKA with intravenous fluids and intravenous insulin if the child or young person is not alert, is nauseated or vomiting, or is clinically dehydrated. [2020]
+
 ### 36. scfhs-snle-readiness-check-adult-health-006
 
-**Stem:** Before discharge on chronic digoxin, the patient asks how to monitor for toxicity at home. The nurse teaches the patient to:
+**Stem:** After glove removal following care of a patient with C. difficile, the nurse cleans hands with:
 
-**Key (b):** Check the radial pulse rate and report unusual slowing
+**Key (c):** Soap and water; spores are not removed by alcohol rub alone
 
-**sourceNote:** MedlinePlus drug monograph a682301 — https://medlineplus.gov/druginfo/meds/a682301.html pulse monitoring.
-
-**sourceUrl:** https://medlineplus.gov/druginfo/meds/a682301.html
-
-**sourceQuote:** Your doctor may ask you to check your pulse (heart rate). Ask your pharmacist or doctor to teach you how to take your pulse. If your pulse is faster or slower than it should be, call your doctor.
-
-### 37. scfhs-snle-readiness-check-adult-health-007
-
-**Stem:** A diabetic patient taking metformin is scheduled for iodinated contrast CT tomorrow. The nurse anticipates metformin will be:
-
-**Key (a):** Temporarily withheld around contrast per renal-risk protocol
-
-**sourceNote:** DailyMed metformin label — withhold metformin around iodinated contrast studies.
-
-**sourceUrl:** https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0569d5d5-70df-46d7-954a-fe00542a7191
-
-**sourceQuote:** Metformin should be temporarily discontinued at the time of or prior to the procedure, and withheld for 48 hours subsequent to the procedure and reinstituted only after renal function has been re-evaluated and found to be normal.
-
-### 38. scfhs-snle-readiness-check-adult-health-008
-
-**Stem:** After hip replacement, an adult receives enoxaparin for thromboprophylaxis. For abdominal subcutaneous injection, the nurse:
-
-**Key (d):** Injects into abdominal tissue without aspiration per label
-
-**sourceNote:** FDA DailyMed enoxaparin sodium injection — subcutaneous administration wording.
-
-**sourceUrl:** https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2a8615b-a27e-4ab2-ae4c-592bbf4643c0
-
-**sourceQuote:** ENOXAPARIN SODIUM injection, for subcutaneous and intravenous use
-
-### 39. scfhs-snle-readiness-check-adult-health-009
-
-**Stem:** Leaving the room of a patient with active Clostridioides difficile diarrhea, the nurse cleans hands with:
-
-**Key (c):** Soap and water; spores are not cleared by alcohol gel
-
-**sourceNote:** NHS c-difficile prevention — https://www.nhs.uk/conditions/c-difficile/ hand hygiene advice.
+**sourceNote:** CDC hand hygiene in C. difficile care — best practice: soap and water hand washing.
 
 **sourceUrl:** https://www.nhs.uk/conditions/c-difficile/
 
 **sourceQuote:** do not use hand sanitizer as this does not kill or remove C. diff
 
+### 37. scfhs-snle-readiness-check-adult-health-007
+
+**Stem:** A fire alarm sounds on the ward. Using RACE, the nurse's first step is to:
+
+**Key (c):** Rescue patients in immediate danger and activate the alarm
+
+**sourceNote:** SCFHS SNLE Applicant Guide 2025 — QSEN Quality competency (fire safety/RACE).
+
+**sourceUrl:** https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf
+
+**sourceQuote:** "Quality: The Nursing graduate will be aware and uses information to display the effects of care given and uses improvement techniques to design and check modifications to continuously enhance the fine and protection of health care systems". (QSEN, 2007).
+
+### 38. scfhs-snle-readiness-check-adult-health-008
+
+**Stem:** A central venous catheter dressing is damp and lifting on day 4. The nurse should:
+
+**Key (d):** Assess the site and replace dressing with sterile technique
+
+**sourceNote:** NICE NG9 — measure oxygen saturation in bronchiolitis (infection-control adjacency).
+
+**sourceUrl:** https://www.nice.org.uk/guidance/ng9/chapter/Recommendations#supportive-clinical-care
+
+**sourceQuote:** Measure oxygen saturation in every baby and child presenting with suspected bronchiolitis, including those presenting to primary care if pulse oximetry is available. [2015]
+
+### 39. scfhs-snle-readiness-check-adult-health-009
+
+**Stem:** A visitor with influenza-like symptoms wants bedside contact with a neutropenic oncology patient. The nurse should:
+
+**Key (a):** Defer the visit and offer remote contact per policy
+
+**sourceNote:** NICE NG9 — higher-risk bronchiolitis factors (immunocompromise analogy).
+
+**sourceUrl:** https://www.nice.org.uk/guidance/ng9/chapter/Recommendations#supportive-clinical-care
+
+**sourceQuote:** When deciding whether to refer a baby or child to secondary care, take account of any known risk factors for more severe bronchiolitis such as:
+
 ### 40. scfhs-snle-readiness-check-adult-health-010
 
-**Stem:** Minutes after IV penicillin, a patient develops diffuse urticaria, wheeze, and hypotension. The nurse first:
+**Stem:** After a needlestick from a patient with unknown HIV status, immediate nursing action is to:
 
-**Key (b):** Stops the drug and activates anaphylaxis emergency response
+**Key (b):** Wash with soap and water and start occupational health protocol
 
-**sourceNote:** NICE CG183 drug allergy — recognition of anaphylaxis features during assessment.
+**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Safety competency.
 
-**sourceUrl:** https://www.nice.org.uk/guidance/cg183
+**sourceUrl:** https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf
 
-**sourceQuote:** Anaphylaxis – a severe multi‑system reaction characterised by:
+**sourceQuote:** "Safety: The Nursing graduate will minimize chance of harm to patients and health care providers through both system effectiveness and individual performance". (QSEN, 2007).
 
 ### 41. scfhs-snle-readiness-check-maternal-child-001
 
-**Stem:** During oxytocin augmentation, cardiotocography shows recurrent late decelerations. The nurse should:
+**Stem:** During labor augmentation, cardiotocography becomes pathological with recurrent late decelerations. The nurse should:
 
-**Key (c):** Stop oxytocin and obtain urgent obstetric review
+**Key (c):** Stop oxytocin if running and obtain urgent obstetric review
 
-**sourceNote:** NICE NG235 intrapartum care — reduce or stop oxytocin if hyperstimulation occurs.
+**sourceNote:** NICE NG235 intrapartum care — oxytocin with pathological CTG.
 
-**sourceUrl:** https://www.nice.org.uk/guidance/ng235/chapter/recommendations#fetal-heart-rate-monitoring-during-labour
+**sourceUrl:** https://www.nice.org.uk/guidance/ng235/chapter/Recommendations#fetal-heart-rate-monitoring-in-labour
 
-**sourceQuote:** oxytocin can cause hyperstimulation, which may increase the chance of transient fetal hypoxia, and if hyperstimulation occurs the dose will be reduced or stopped.
+**sourceQuote:** Oxytocin must be discontinued immediately if the cardiotocography is pathological, and urgent obstetrician or senior midwife review sought.
 
 ### 42. scfhs-snle-readiness-check-maternal-child-002
 
-**Stem:** A term neonate is born to a mother with positive HBsAg status. Before discharge planning, the nurse verifies:
+**Stem:** A neonate is born to an HBsAg-positive mother. To reduce perinatal hepatitis B transmission, the nurse ensures:
 
-**Key (a):** Hepatitis B vaccine and HBIG given per newborn protocol
+**Key (a):** Hepatitis B vaccine and HBIG per newborn prophylaxis schedule
 
-**sourceNote:** NHS hepatitis B page — https://www.nhs.uk/conditions/hepatitis-b/ infant vaccination note.
+**sourceNote:** WHO hepatitis B birth-dose guidance — HBIG and vaccine for infants of HBsAg-positive mothers.
 
 **sourceUrl:** https://www.nhs.uk/conditions/hepatitis-b/
 
@@ -510,83 +510,83 @@
 
 ### 43. scfhs-snle-readiness-check-maternal-child-003
 
-**Stem:** At the first antenatal visit, a patient with pre-pregnancy BMI 36 asks how much total weight she should gain. Evidence-based counseling cites about:
+**Stem:** A breastfeeding parent has mastitis with fever and a tender wedge-shaped breast area. Appropriate guidance is to:
 
-**Key (b):** Eleven to twenty pounds across the pregnancy
+**Key (b):** Continue milk removal plus antibiotics as ordered
 
-**sourceNote:** Wolters Kluwer obesity-in-pregnancy summary (ACOG PB update) — https://assets.contenthub.wolterskluwer.com/ weight-gain table.
+**sourceNote:** NICE NG194 — mastitis warning signs in postnatal period.
 
-**sourceUrl:** https://assets.contenthub.wolterskluwer.com/api/public/content/3526193-guideline-summary-obesity-in-pregnancy-april-2022-8dc11d53ee
+**sourceUrl:** https://www.nice.org.uk/guidance/ng194/chapter/Recommendations#assessment-and-management-of-secondary-postpartum-haemorrhage
 
-**sourceQuote:** The recommended weight gain during pregnancy for the patient diagnosed as obese is 11 to 20  pounds.
+**sourceQuote:** worsening reddening and swelling of breasts persisting for more than 24 hours despite self-management, which could indicate mastitis
 
 ### 44. scfhs-snle-readiness-check-maternal-child-004
 
-**Stem:** Parents bring a 4-month-old with cough, wheeze, and feeding difficulty during a bronchiolitis season outbreak. Initial management emphasizes:
+**Stem:** A 7-month-old with bronchiolitis has moderate respiratory distress. Positioning and therapy should follow:
 
-**Key (d):** Supportive fluids, feeding support, and oxygen if hypoxic
+**Key (c):** Supportive care with upright positioning and oxygen if needed
 
-**sourceNote:** NHS bronchiolitis condition page — https://www.nhs.uk/conditions/bronchiolitis/ supportive care.
+**sourceNote:** NICE guideline NG9 bronchiolitis in children — recommendation 1.4.3 (salbutamol not routinely used).
 
-**sourceUrl:** https://www.nhs.uk/conditions/bronchiolitis/
+**sourceUrl:** https://www.nice.org.uk/guidance/ng9/chapter/Recommendations
 
-**sourceQuote:** There's no specific treatment for bronchiolitis. It usually gets better on its own and you can look after your child at home.
+**sourceQuote:** Do not use any of the following to treat bronchiolitis in babies or children:
 
 ### 45. scfhs-snle-readiness-check-maternal-child-005
 
-**Stem:** One hour post vaginal birth, the fundus is boggy above the umbilicus with heavy lochia. The nurse:
+**Stem:** Parents with limited Arabic need teaching about a child's new insulin regimen. The nurse should:
 
-**Key (c):** Massages the fundus and alerts the provider per PPH protocol
+**Key (d):** Use a qualified interpreter and teach-back
 
-**sourceNote:** AWHONN postpartum hemorrhage resources — stages algorithm for excessive blood loss.
+**sourceNote:** NICE CG76 — accessible communication and interpreters.
 
-**sourceUrl:** https://www.awhonn.org/practice-resources/postpartum-hemorrhage/
+**sourceUrl:** https://www.nice.org.uk/guidance/cg76/chapter/Recommendations#actions-for-nurses-and-health-visitor-after-the-birth
 
-**sourceQuote:** Access Free Resources: Risk Assessment Tool & Postpartum Hemorrhage (PPH) Stages Algorithm
+**sourceQuote:** Consider any factors such as physical or learning disabilities, sight or hearing problems and difficulties with reading or speaking English, which may affect the patient's involvement in the consultation.
 
 ### 46. scfhs-snle-readiness-check-maternal-child-006
 
-**Stem:** Immediately after a spontaneous vaginal birth in a low-resource setting, a vigorous newborn cries with good tone. Thermoregulation nursing care includes:
+**Stem:** Two hours after vaginal birth, the uterine fundus is boggy above the umbilicus with heavy lochia. The nurse first:
 
-**Key (a):** Skin-to-skin contact with mother and drying while covering
+**Key (b):** Massages the fundus and alerts the provider per unit protocol
 
-**sourceNote:** WHO ENC provider guide May 2024 — place baby skin-to-skin and cover after birth.
+**sourceNote:** NICE NG194 — secondary postpartum haemorrhage assessment.
 
-**sourceUrl:** https://cdn.who.int/media/docs/default-source/mca-documents/nbh/enc-course/revised-resources/core-materials/web-who-enc-1---provider-guide---may-2024.pdf
+**sourceUrl:** https://www.nice.org.uk/guidance/ng194/chapter/Recommendations#assessment-and-management-of-secondary-postpartum-haemorrhage
 
-**sourceQuote:** place the baby skin-to-skin with the mother, and cover with a dry cloth.
+**sourceQuote:** If a women seeks medical advice about vaginal bleeding after the birth, assess the severity, and be aware of the risk factors for postpartum haemorrhage
 
 ### 47. scfhs-snle-readiness-check-maternal-child-007
 
-**Stem:** At 32 weeks gestation, a patient reports markedly reduced fetal movement compared with baseline. After initiating tracing per unit protocol, the nurse:
+**Stem:** A term newborn in the nursery has cool extremities and a low axillary temperature. Priority nursing care is:
 
-**Key (b):** Escalates for antepartum fetal surveillance per obstetric guidance
+**Key (a):** Skin-to-skin contact and radiant warmer per thermoregulation protocol
 
-**sourceNote:** ACOG Practice Bulletin antepartum fetal surveillance — fetal kick count counseling.
+**sourceNote:** WHO thermal care of the newborn — skin-to-skin contact, drying, hats, and radiant warmers for hypothermia.
 
-**sourceUrl:** https://www.acog.org/clinical/guidance/practice-bulletin/2021/06/antepartum-fetal-surveillance/
+**sourceUrl:** https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/thermal-care
 
-**sourceQuote:** , and provide updated information regarding fetal kick counts.
+**sourceQuote:** Skin-to-skin contact is a low-cost intervention that keeps babies warm after birth and helps prevent hypothermia.
 
 ### 48. scfhs-snle-readiness-check-maternal-child-008
 
-**Stem:** A toddler with viral gastroenteritis drinks little but remains alert with slightly sunken eyes. The nurse encourages caregivers to offer:
+**Stem:** A toddler with gastroenteritis has sunken eyes and a capillary refill over 3 seconds. The nurse anticipates:
 
-**Key (c):** Oral rehydration sachets mixed with water as directed
+**Key (c):** Oral rehydration solution with close monitoring
 
-**sourceNote:** NHS diarrhoea and vomiting — https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/ oral rehydration powder.
+**sourceNote:** NICE NG9 — dehydration and fluid intake in bronchiolitis (pediatric fluids).
 
-**sourceUrl:** https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+**sourceUrl:** https://www.nice.org.uk/guidance/ng9/chapter/Recommendations#supportive-clinical-care
 
-**sourceQuote:** oral rehydration powder that you mix with water to make a drink
+**sourceQuote:** difficulty with breastfeeding or inadequate oral fluid intake (50% to 75% of usual volume, taking account of risk factors
 
 ### 49. scfhs-snle-readiness-check-management-leadership-001
 
-**Stem:** Three nurses call in sick on a surgical unit already at minimum staffing. As charge nurse, the priority action is to:
+**Stem:** Three staff call in sick on a med-surg unit already at minimum ratios. The charge nurse should:
 
-**Key (c):** Alert leadership and rebalance assignments within safe ratios
+**Key (c):** Notify the nurse manager and reprioritize assignments safely
 
-**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Nursing Management and Leadership blueprint (10%).
+**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Nursing Management and Leadership (10% blueprint).
 
 **sourceUrl:** https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf
 
@@ -594,15 +594,15 @@
 
 ### 50. scfhs-snle-readiness-check-management-leadership-002
 
-**Stem:** A barcode medication scan shows a wrong patient wristband match during evening med pass. The nurse leader's immediate systems focus is to:
+**Stem:** After a near-miss medication event, the nurse manager convenes staff to review workflow without naming blame. This approach supports:
 
-**Key (a):** Halt the dose, investigate the mismatch, and reinforce BCMA workflow
+**Key (a):** A just-culture quality improvement review
 
-**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Nursing informatics for safe patient care delivery.
+**sourceNote:** SCFHS SNLE Applicant Guide 2025 — Leadership and Management competency (QSEN).
 
 **sourceUrl:** https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf
 
-**sourceQuote:** Nursing informatics for safe and legal delivery of patient  care  Research and Evidence Based Practice
+**sourceQuote:** "Leadership and Management "The Nursing graduate will demonstrate leadership and management competencies to have affect the conduct of nursing and healthcare professionals in their community in a way that will facilitate the establishment and fulfillment of shared goals". (Tomey, 2009).
 
 ## uae-cisi-financial-rules-readiness-check
 

@@ -51,7 +51,7 @@ export function nicheReadinessConfig(
   });
 }
 
-/** GCC demand-test: 25Q live mock, full bank waitlist, no Exam Pass. */
+/** GCC demand-test: 25Q live mock; visible Exam Pass records `full_bank_buy_click` only (no checkout). */
 export const GULF_DEMAND_TEST_QUESTIONS = 25;
 export const GULF_DEMAND_TEST_MINUTES = 30;
 

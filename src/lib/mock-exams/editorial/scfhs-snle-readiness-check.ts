@@ -10,7 +10,7 @@ export const scfhsSnleEditorial: MockEditorialBundle = {
   metaDescriptionOverride:
     "Free SCFHS SNLE practice sample: 25 original questions, 30-minute timed mock. Official SNLE is 200 MCQ in two parts — independent prep, not SCFHS or Prometric items.",
   howToPrepare:
-    "Download the SNLE applicant guide on scfhs.org.sa, use the official SCFHS practice product if you purchase it, then run this free 25-question sample. Exam Pass for the full bank is shown but checkout is not open yet.",
+    "Download the SNLE applicant guide on scfhs.org.sa, use the official SCFHS practice product if you purchase it, then run this free 25-question sample on this page.",
   sections: [
     {
       heading: "SCFHS Saudi Nursing Licensure Examination (SNLE)",
@@ -26,7 +26,7 @@ export const scfhsSnleEditorial: MockEditorialBundle = {
     {
       heading: "This page today",
       paragraphs: [
-        `${config.questionCount} free questions · ${config.durationMinutes} minutes · topic report. Exam Pass checkout is not live until the full bank ships; the free sample stays open.`,
+        `${config.questionCount} free questions · ${config.durationMinutes} minutes · topic report on this page. Exam Pass records click interest only — no checkout or email.`,
       ],
     },
     {
@@ -44,12 +44,12 @@ export const scfhsSnleEditorial: MockEditorialBundle = {
     },
     {
       question: "How many questions are on this practice test?",
-      answer: `${config.questionCount} sample questions for ${config.durationMinutes} minutes while the full bank is built.`,
+      answer: `${config.questionCount} sample questions for ${config.durationMinutes} minutes on this page — not the official 200-question SNLE.`,
     },
     {
       question: "Does this page sell an Anki deck or Exam Pass?",
       answer:
-        "Checkout is not open yet. You get the free timed sample on this page; Exam Pass will activate when the full bank is published.",
+        "Exam Pass and deck checkout are not live on this exam. The buy button records analytics only; the free timed sample stays on this page.",
     },
   ],
   sources: [

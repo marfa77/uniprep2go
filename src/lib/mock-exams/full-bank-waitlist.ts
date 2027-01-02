@@ -15,12 +15,12 @@ export function isMockPaywallEnabledForConfig(
   return isMockPaywallEnabled();
 }
 
-export const FULL_BANK_BUY_INLINE_NOTE =
-  "The full question bank for this exam is in preparation. Meanwhile, the 25 free questions are open.";
+/** @deprecated Demand-test buy CTA no longer shows post-click copy — analytics only. */
+export const FULL_BANK_BUY_INLINE_NOTE = "";
 
 export function fullBankWaitlistPricingNote(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
   return (
-    `${config.questionCount} original practice questions are free now (${config.durationMinutes}-minute timed mock, unlimited retakes, topic report). ` +
-    "Exam Pass for the full bank is not available yet; the free sample stays unlimited until checkout opens."
+    `${config.questionCount} original practice questions on this page (${config.durationMinutes}-minute timed mock, unlimited retakes, topic report). ` +
+    "Exam Pass checkout is not open on this exam yet; the free sample stays unlimited."
   );
 }

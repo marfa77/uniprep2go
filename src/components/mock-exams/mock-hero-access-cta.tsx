@@ -151,7 +151,7 @@ export function MockHeroAccessCta({
         : civicHero
           ? civicHero.valueLineFree(freeCount)
           : fullBankWaitlist
-            ? `Free ${freeCount}-question timed practice · full topic report · larger bank coming`
+            ? `Free ${freeCount}-question timed practice · full topic report on this page`
             : `Free ${freeCount}-question diagnostic · full topic report`;
 
   const primaryLabel = unlimited

@@ -1133,7 +1133,11 @@ export function MockExamClient({
             uiLocale={mockRunnerUiLocale(config.slug)}
           />
           {config.fullBankWaitlist && !hideInterestCta ? (
-            <FullBankBuyCta deckSlug={config.linkedDeckSlug} mockSlug={config.slug} />
+            <FullBankBuyCta
+              compact
+              deckSlug={config.linkedDeckSlug}
+              mockSlug={config.slug}
+            />
           ) : cta?.interestCaptureEnabled && !hideInterestCta ? (
             <MockInterestCta config={config} cta={cta} report={report} />
           ) : null}

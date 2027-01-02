@@ -10,7 +10,7 @@ export const uaeCisiFinancialRulesEditorial: MockEditorialBundle = {
   metaDescriptionOverride:
     "Free UAE Financial Rules and Regulations practice sample: 25 CISI/CMA-style MCQs, 30-minute mock. Official CISI exam is 100 questions / 2 hours — original prep, not CISI papers.",
   howToPrepare:
-    "Study CISI UAE syllabus v4.2 and the CMA qualifications requirements for your function, then take the 25-question sample here while the full bank is built.",
+    "Study CISI UAE syllabus v4.2 and the CMA qualifications requirements for your function, then take the 25-question sample here.",
   sections: [
     {
       heading: "CISI UAE Financial Rules and Regulations",
@@ -26,7 +26,7 @@ export const uaeCisiFinancialRulesEditorial: MockEditorialBundle = {
     {
       heading: "What you get on this page",
       paragraphs: [
-        `${config.questionCount} free original questions · ${config.durationMinutes} minutes, unlimited retakes, and a topic report. A larger timed bank is in development; there is no paid checkout on this exam yet.`,
+        `${config.questionCount} free original questions · ${config.durationMinutes} minutes, unlimited retakes, and a topic report on this page. Exam Pass records click interest only — no checkout or email.`,
       ],
     },
     {
@@ -44,7 +44,7 @@ export const uaeCisiFinancialRulesEditorial: MockEditorialBundle = {
     },
     {
       question: "How many questions are on this sample?",
-      answer: `${config.questionCount} questions now; full bank not yet published.`,
+      answer: `${config.questionCount} questions on this page for ${config.durationMinutes} minutes — not the official 100-question CISI exam.`,
     },
     {
       question: "Is UniPrep2Go affiliated with CISI or CMA?",

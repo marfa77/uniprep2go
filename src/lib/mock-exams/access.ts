@@ -22,7 +22,8 @@ export function getMockAccessState(mockSlug: string): MockAccessState | null {
       fullReportUnlocked: true,
       interestCaptureEnabled: false,
       ctaLabel: "Exam Pass",
-      ctaDescription: "Full bank checkout is not open yet; free practice stays available.",
+      ctaDescription:
+        "Exam Pass button records purchase interest only — no checkout or email on this page. Free practice stays open.",
     };
   }
 

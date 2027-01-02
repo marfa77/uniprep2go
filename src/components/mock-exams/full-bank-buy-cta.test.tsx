@@ -2,7 +2,6 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { FULL_BANK_BUY_INLINE_NOTE } from "@/lib/mock-exams/full-bank-waitlist";
 import { FullBankBuyCta } from "./full-bank-buy-cta";
 
 const trackMockEvent = vi.fn();
@@ -24,7 +23,7 @@ describe("FullBankBuyCta", () => {
     container.remove();
   });
 
-  it("tracks demand and shows the prep note without navigating", () => {
+  it("tracks demand with a normal buy button only — no email field or waitlist copy", () => {
     act(() => {
       root.render(
         <FullBankBuyCta
@@ -37,6 +36,9 @@ describe("FullBankBuyCta", () => {
 
     const button = container.querySelector("button");
     expect(button?.textContent?.toLowerCase()).toContain("exam pass");
+    expect(container.querySelector('input[type="email"]')).toBeNull();
+    expect(container.textContent?.toLowerCase()).not.toContain("waitlist");
+    expect(container.textContent?.toLowerCase()).not.toContain("notify");
 
     act(() => {
       button?.click();
@@ -49,6 +51,7 @@ describe("FullBankBuyCta", () => {
         deckSlug: "dha-registered-nurse-anki-deck",
       }),
     );
-    expect(container.textContent).toContain(FULL_BANK_BUY_INLINE_NOTE);
+    expect(container.querySelector('input[type="email"]')).toBeNull();
+    expect(container.textContent?.toLowerCase()).not.toContain("in preparation");
   });
 });

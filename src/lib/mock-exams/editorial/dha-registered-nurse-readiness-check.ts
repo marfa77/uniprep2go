@@ -27,7 +27,7 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
     {
       heading: "What this UniPrep2Go page includes today",
       paragraphs: [
-        `You get **${config.questionCount} free practice questions** in **${config.durationMinutes} minutes** with a topic report while a larger bank is in preparation. Exam Pass checkout is not live yet; the free sample stays unlimited.`,
+        `You get **${config.questionCount} free practice questions** in **${config.durationMinutes} minutes** with a topic report on this page. The Exam Pass button is visible for demand measurement only — it does not open checkout or collect email.`,
       ],
     },
     {
@@ -45,7 +45,7 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
     },
     {
       question: "How many questions are in this practice test?",
-      answer: `This page offers ${config.questionCount} original sample questions in ${config.durationMinutes} minutes. A larger bank is in preparation; Exam Pass checkout is not live yet.`,
+      answer: `This page offers ${config.questionCount} original sample questions in ${config.durationMinutes} minutes with unlimited retakes. It is not the official 150-question DHA CBT.`,
     },
     {
       question: "Is this official DHA material?",
@@ -53,9 +53,9 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
         "No. UniPrep2Go is not affiliated with DHA, Sheryan, or Prometric. Items are original practice aligned to published topics.",
     },
     {
-      question: "Will a larger question bank be sold here?",
+      question: "What does the Exam Pass button do?",
       answer:
-        "Not yet. Exam Pass checkout opens when the expanded bank is ready. Until then, the free 25-question practice stays available on this page.",
+        "It looks like a normal buy button but only records interest for product planning. There is no checkout, email capture, or payment on this page.",
     },
   ],
   sources: [

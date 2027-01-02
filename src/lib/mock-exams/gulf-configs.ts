@@ -10,7 +10,7 @@ const snleDisclaimer =
 const cisiDisclaimer =
   "Independent UniPrep2Go practice. Not affiliated with The Chartered Institute for Securities & Investment (CISI), the UAE Capital Market Authority (CMA; formerly SCA), or the Dubai Financial Market (DFM). Does not register you for the official CISI exam or award the qualification.";
 
-/** GCC readiness mocks — 25 free questions; full bank checkout not open yet. */
+/** GCC demand-test mocks — 25 free questions on-page; Exam Pass button is analytics-only (no checkout). */
 export const gulfMockExamConfigs: MockExamConfig[] = [
   gulfDemandTestConfig({
     slug: "dha-registered-nurse-readiness-check",
@@ -58,7 +58,7 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "Mapped to DHA CBT guideline topics for Registered Nurse (150 MCQ, 3 hours, pass/fail at 50% per DHA CBT guideline, USD 240 fee). Confirm current rules on dha.gov.ae before you schedule.",
     description:
-      "25-question timed DHA Registered Nurse practice sample with topic report. Full question bank coming — original items only, not recalled Prometric content.",
+      "25-question timed DHA Registered Nurse practice sample with topic report — original items only, not recalled Prometric content.",
     examBody: "Dubai Health Authority (DHA) — Registered Nurse professional assessment",
     disclaimer: dhaDisclaimer,
     questionSourceNote:
@@ -105,7 +105,7 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "Aligned to the SCFHS Saudi Nursing Licensure Examination (SNLE) applicant guide: 200 MCQ in two 100-item parts, 120 minutes each, computer-based via Prometric. Official result is pass/fail — see scfhs.org.sa for the current guide.",
     description:
-      "25-question timed SNLE practice sample with topic report. Full bank coming — original practice only, not recalled exam content.",
+      "25-question timed SNLE practice sample with topic report — original practice only, not recalled exam content.",
     examBody: "Saudi Commission for Health Specialties (SCFHS) — SNLE",
     disclaimer: snleDisclaimer,
     questionSourceNote:
@@ -166,7 +166,7 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
     officialSourceNote:
       "Mapped to CISI UAE Financial Rules and Regulations syllabus v4.2 (100 MCQ, 2 hours) and UAE Capital Market Authority (CMA) qualification requirements. Confirm syllabus and pass mark on cisi.org and sca.gov.ae (CMA) before booking.",
     description:
-      "25-question timed UAE Financial Rules practice sample for CMA/CISI candidates. Full question bank coming — original items from public UAE rules, not CISI exam recall.",
+      "25-question timed UAE Financial Rules practice sample for CMA/CISI candidates — original items from public UAE rules, not CISI exam recall.",
     examBody: "CISI — UAE Financial Rules and Regulations (CMA pathway)",
     disclaimer: cisiDisclaimer,
     questionSourceNote:

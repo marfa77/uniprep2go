@@ -1,4 +1,4 @@
-import { chromium, devices } from "playwright";
+import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
 const slugs = [
@@ -7,37 +7,42 @@ const slugs = [
   "uae-cisi-financial-rules-readiness-check",
 ];
 
+const baseUrl = process.env.GULF_SCREENSHOT_BASE ?? "http://localhost:3000";
+
 mkdirSync("/opt/cursor/artifacts/gulf-screenshots", { recursive: true });
 
 const browser = await chromium.launch();
 
+async function captureViewport(slug, width, height, suffix, fn) {
+  const context = await browser.newContext({
+    viewport: { width, height },
+    deviceScaleFactor: 1,
+  });
+  const page = await context.newPage();
+  await page.goto(`${baseUrl}/mock-exams/${slug}`, { waitUntil: "networkidle" });
+  await fn(page);
+  const path = `/opt/cursor/artifacts/gulf-screenshots/${slug}-${suffix}-${width}.png`;
+  await page.screenshot({ path });
+  await context.close();
+  return path;
+}
+
 for (const slug of slugs) {
-  const url = `http://localhost:3000/mock-exams/${slug}`;
-  const base = `/opt/cursor/artifacts/gulf-screenshots/${slug}`;
+  await captureViewport(slug, 1280, 900, "guest", async () => {});
+  await captureViewport(slug, 390, 844, "guest", async () => {});
 
-  const desktop = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  const page = await desktop.newPage();
-  await page.goto(url, { waitUntil: "networkidle" });
-  await page.screenshot({ path: `${base}-desktop-hero.png` });
-
-  const buyBtn = page.getByRole("button", { name: /exam pass/i });
-  await buyBtn.scrollIntoViewIfNeeded();
-  await buyBtn.click();
-  await page.getByText("full question bank for this exam is in preparation").waitFor();
-  await page.screenshot({ path: `${base}-desktop-buy-note.png` });
-  await desktop.close();
-
-  const iphone = devices["iPhone 13"];
-  const mobile = await browser.newContext({ ...iphone });
-  const mpage = await mobile.newPage();
-  await mpage.goto(url, { waitUntil: "networkidle" });
-  await mpage.screenshot({ path: `${base}-mobile-hero.png`, fullPage: false });
-  const mbuy = mpage.getByRole("button", { name: /exam pass/i });
-  await mbuy.scrollIntoViewIfNeeded();
-  await mbuy.click();
-  await mpage.getByText("full question bank for this exam is in preparation").waitFor();
-  await mpage.screenshot({ path: `${base}-mobile-buy-note.png` });
-  await mobile.close();
+  await captureViewport(slug, 1280, 900, "paid", async (page) => {
+    const buyBtn = page.getByRole("button", { name: /exam pass/i }).first();
+    await buyBtn.scrollIntoViewIfNeeded();
+    await buyBtn.click();
+    await page.waitForTimeout(400);
+  });
+  await captureViewport(slug, 390, 844, "paid", async (page) => {
+    const buyBtn = page.getByRole("button", { name: /exam pass/i }).first();
+    await buyBtn.scrollIntoViewIfNeeded();
+    await buyBtn.click();
+    await page.waitForTimeout(400);
+  });
 
   console.log("captured", slug);
 }
