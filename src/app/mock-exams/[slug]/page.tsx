@@ -60,7 +60,7 @@ import {
   initialSiteHeaderBadgeLabelsFromExamAccess,
   siteHeaderCtaForExamAccess,
 } from "@/lib/site-header-access";
-import { headerChromePurchaseCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import { headerDeckCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import { getCatalogDeckBySlug } from "@/lib/decks";
 import {
   formatCheckoutPrice,
@@ -530,7 +530,7 @@ export default async function MockExamPage({
         practiceMockHref: `/mock-exams/${config.slug}`,
         purchase: {
           href: "#start-mock",
-          label: headerChromePurchaseCtaLabel(config.linkedDeckSlug),
+          label: headerDeckCtaLabel(undefined, config.linkedDeckSlug),
           tone: "purchase",
         },
       })

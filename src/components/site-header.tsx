@@ -93,7 +93,12 @@ export async function SiteHeader({
         >
           {siteConfig.name}
         </Link>
-        <div className="hidden min-w-0 flex-1 items-center justify-end gap-2 xl:flex xl:gap-3">
+        <div
+          className={cx(
+            "hidden min-w-0 flex-1 items-center justify-end gap-2",
+            premiumDark ? "lg:flex lg:gap-2 xl:gap-3" : "xl:flex xl:gap-3",
+          )}
+        >
           {headerLinks.map((link) => (
             <Link
               className={cx(

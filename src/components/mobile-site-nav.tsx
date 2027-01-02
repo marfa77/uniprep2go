@@ -117,7 +117,12 @@ export function MobileSiteNav({
   }, [open]);
 
   return (
-    <div className={compact ? "relative" : "relative flex shrink-0 items-center gap-2 xl:hidden"}>
+    <div
+      className={cx(
+        compact ? "relative" : "relative flex shrink-0 items-center gap-2",
+        !compact && (premiumDark ? "lg:hidden" : "xl:hidden"),
+      )}
+    >
       {cta && !compact ? (
         <Link
           className={

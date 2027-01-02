@@ -89,6 +89,14 @@ export function DubaiReraPremiumStyles() {
       [data-dubai-premium] #start-mock dd {
         color: #18140f !important;
       }
+      [data-dubai-premium] #certificate p,
+      [data-dubai-premium] #certificate a {
+        color: #e0d6c8 !important;
+      }
+      [data-dubai-premium] #certificate a {
+        color: #f0dca8 !important;
+        text-decoration: underline;
+      }
     `}</style>
   );
 }
