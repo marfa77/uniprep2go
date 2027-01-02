@@ -69,6 +69,7 @@ import { nhaCcmaEditorial } from "./nha-ccma-readiness-check";
 import { ashraeCertificationsEditorial } from "./ashrae-certifications-readiness-check";
 import { cdcpMockEditorial } from "./cdcp-readiness-check";
 import { flRealEstateEditorial } from "./fl-real-estate-readiness-check";
+import { dubaiReraBrokerEditorial } from "./dubai-rera-broker-readiness-check";
 import { firstAidCprEditorial } from "./first-aid-cpr-readiness-check";
 import { bmsBasEditorial } from "./bms-bas-readiness-check";
 import { cemEditorial } from "./cem-readiness-check";
@@ -208,6 +209,7 @@ const ENRICHMENT_SLUGS = [
   "ashrae-certifications-readiness-check",
   "cdcp-readiness-check",
   "fl-real-estate-readiness-check",
+  "dubai-rera-broker-readiness-check",
   "first-aid-cpr-readiness-check",
   "bms-bas-readiness-check",
   "cem-readiness-check",
@@ -346,6 +348,7 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "ashrae-certifications-readiness-check": ashraeCertificationsEditorial,
   "cdcp-readiness-check": cdcpMockEditorial,
   "fl-real-estate-readiness-check": flRealEstateEditorial,
+  "dubai-rera-broker-readiness-check": dubaiReraBrokerEditorial,
   "first-aid-cpr-readiness-check": firstAidCprEditorial,
   "bms-bas-readiness-check": bmsBasEditorial,
   "cem-readiness-check": cemEditorial,

@@ -194,6 +194,7 @@ export const MOCK_FAMILY_LABELS: Record<string, string> = {
   "nurse-aide": "Nurse aide (CNA)",
   "practical-nursing": "Practical nursing (PN)",
   "state-re": "State real estate",
+  "uae-re": "UAE (Dubai) real estate brokerage",
   coding: "Medical coding",
   mblex: "MBLEx",
   cosmetology: "Cosmetology",
@@ -347,6 +348,11 @@ const TAXONOMY_BY_SLUG: Record<string, TaxonomyEntry> = {
     verticalId: "nursing",
     familyId: "practical-nursing",
     searchAliases: ["NCLEX-PN", "LPN", "LVN"],
+  },
+  "dubai-rera-broker-readiness-check": {
+    verticalId: "real-estate",
+    familyId: "uae-re",
+    searchAliases: ["Dubai RERA", "DLD broker exam", "UAE real estate broker"],
   },
   "fl-real-estate-readiness-check": {
     verticalId: "real-estate",

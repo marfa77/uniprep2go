@@ -14,6 +14,11 @@ import { isFullBankWaitlistMock } from "./full-bank-waitlist";
 import { getQuestionBank } from "./question-bank";
 import type { MockQuestion } from "./types";
 
+/** Preview / local: serve bundled git JSON when ops bank is missing (PR branches before ops export). */
+function bundledGitFallbackEnabled() {
+  return process.env.VERCEL_ENV === "preview" || process.env.MOCK_BANK_GIT_FALLBACK === "1";
+}
+
 /** ISR / fetch revalidate for ops RPC reads (seconds). */
 export const OPS_LIVE_BANK_REVALIDATE_SEC = 300;
 
@@ -160,7 +165,19 @@ function loadFullBankWaitlistGitBank(examSlug: string): LiveQuestionBankResult |
   return result.ok ? result : null;
 }
 
-/** Supabase-only live bank — no git JSON fallback. */
+function bundledGitFallback(examSlug: string): LiveQuestionBankResult | null {
+  if (!bundledGitFallbackEnabled()) return null;
+  const git = getQuestionBank(examSlug);
+  if (git.length === 0) return null;
+  const gitResult = finalizeLiveQuestions(examSlug, git);
+  return gitResult.ok ? gitResult : null;
+}
+
+function loadBundledGitBank(examSlug: string): LiveQuestionBankResult | null {
+  return loadFullBankWaitlistGitBank(examSlug) ?? bundledGitFallback(examSlug);
+}
+
+/** Live ops bank when ready; Gulf waitlist + preview/local may use bundled git JSON when ops is empty or unreachable. */
 export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuestionBankResult> {
   let raw: MockQuestion[] = [];
   try {
@@ -171,24 +188,20 @@ export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuesti
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    const git = loadFullBankWaitlistGitBank(examSlug);
-    if (git) {
-      return git;
-    }
+    const git = loadBundledGitBank(examSlug);
+    if (git) return git;
     if (/PREP2GO_SUPABASE|SUPABASE_SERVICE_ROLE/.test(message)) {
       return { ok: false, reason: "missing_credentials", detail: message };
     }
     return { ok: false, reason: "rpc_error", detail: message };
   }
 
-  const result = finalizeLiveQuestions(examSlug, raw);
+  let result = finalizeLiveQuestions(examSlug, raw);
   if (result.ok) {
     return result;
   }
-  const git = loadFullBankWaitlistGitBank(examSlug);
-  if (git) {
-    return git;
-  }
+  const git = loadBundledGitBank(examSlug);
+  if (git) return git;
   logLiveQuestionBankFailure(examSlug, result.reason, result.detail);
   return result;
 }
