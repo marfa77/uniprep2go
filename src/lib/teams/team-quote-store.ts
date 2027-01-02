@@ -6,7 +6,8 @@ export type TeamQuoteLead = {
   submittedAt: string;
   company: string;
   email: string;
-  examSlugs: string[];
+  /** Free-text exam list from the quote form (catalog picks or custom). */
+  exams: string;
   seats: number;
   country: string;
   message: string;

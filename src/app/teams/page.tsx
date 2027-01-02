@@ -3,7 +3,12 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { TeamQuoteForm } from "@/components/teams/team-quote-form";
-import { buildTeamIndustries, resolveTeamQuoteExamSlug, teamQuoteExamOptions } from "@/lib/teams/industries";
+import {
+  buildTeamQuoteCatalogSuggestions,
+  findTeamCatalogSuggestion,
+  prefillExamsFieldFromSlug,
+} from "@/lib/teams/catalog-autocomplete";
+import { buildTeamIndustries } from "@/lib/teams/industries";
 import { withAiMetadata } from "@/lib/llm-meta";
 import { absoluteUrl, siteConfig, sitePositioning } from "@/lib/site";
 import { ledgerList } from "@/lib/ui-button-classes";
@@ -82,9 +87,11 @@ type PageProps = {
 export default async function TeamsPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const rawExam = Array.isArray(params.exam) ? params.exam[0] : params.exam;
-  const preselectedExam = resolveTeamQuoteExamSlug(rawExam ?? null);
+  const rawSlug = typeof rawExam === "string" ? rawExam.trim().slice(0, 120) : "";
+  const preselectedExam = rawSlug && findTeamCatalogSuggestion(rawSlug) ? rawSlug : null;
   const industries = buildTeamIndustries();
-  const examOptions = teamQuoteExamOptions();
+  const catalogSuggestions = buildTeamQuoteCatalogSuggestions();
+  const initialExams = prefillExamsFieldFromSlug(preselectedExam);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -200,7 +207,11 @@ export default async function TeamsPage({ searchParams }: PageProps) {
           <p className="mt-3 text-sm leading-7 text-muted">
             Volume pricing on request. We will email {siteConfig.contactEmail} replies to your work address.
           </p>
-          <TeamQuoteForm examOptions={examOptions} preselectedExam={preselectedExam} />
+          <TeamQuoteForm
+            catalogSuggestions={catalogSuggestions}
+            initialExams={initialExams}
+            preselectedExam={preselectedExam}
+          />
         </section>
 
         <h2 className="mt-14 text-3xl">FAQ</h2>

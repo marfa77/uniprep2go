@@ -525,7 +525,7 @@ async function sendTelegramMessageWithTimeout(chatId: string | number, text: str
 export function toTeamQuoteMessage(lead: {
   company: string;
   email: string;
-  examSlugs: string[];
+  exams: string;
   seats: number;
   country: string;
   message: string;
@@ -540,7 +540,7 @@ export function toTeamQuoteMessage(lead: {
     "",
     `Company: ${lead.company}`,
     `Work email: ${lead.email}`,
-    `Exams: ${lead.examSlugs.join(", ") || "—"}`,
+    `Exams: ${lead.exams || "—"}`,
     `Seats: ${lead.seats}`,
     `Country (form): ${lead.country}`,
     lead.preselectedExam ? `Preselected exam: ${lead.preselectedExam}` : null,

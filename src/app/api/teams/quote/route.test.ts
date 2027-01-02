@@ -4,21 +4,27 @@ const recordFunnelEvent = vi.fn(async () => undefined);
 const notifyTeamQuote = vi.fn(async () => true);
 const appendTeamQuoteLead = vi.fn(async () => undefined);
 
+const mockCatalog = [
+  { slug: "sie-full-mock", label: "SIE", kind: "mock" as const },
+  {
+    slug: "series-63-readiness-check",
+    label: "Series 63",
+    kind: "mock" as const,
+  },
+];
+
 vi.mock("@/lib/funnel-store", () => ({ recordFunnelEvent }));
 vi.mock("@/lib/telegram-notify", () => ({ notifyTeamQuote }));
 vi.mock("@/lib/teams/team-quote-store", () => ({ appendTeamQuoteLead }));
+vi.mock("@/lib/teams/catalog-autocomplete", () => ({
+  buildTeamQuoteCatalogSuggestions: () => mockCatalog,
+  firstCatalogSlugInExamsText: (text: string, catalog: typeof mockCatalog) => {
+    const lower = text.toLowerCase();
+    return catalog.find((row) => lower.includes(row.slug))?.slug ?? null;
+  },
+}));
 vi.mock("@/lib/teams/industries", () => ({
-  teamQuoteExamOptions: () => [
-    { examSlug: "sie-full-mock", label: "SIE", mockHref: "/mock-exams/sie-full-mock", deckHref: null },
-    {
-      examSlug: "series-63-readiness-check",
-      label: "Series 63",
-      mockHref: "/mock-exams/series-63-readiness-check",
-      deckHref: "/decks/series-63-anki-deck",
-    },
-  ],
-  resolveTeamQuoteExamSlug: (slug: string | null | undefined) =>
-    slug === "series-63-readiness-check" ? "series-63-readiness-check" : null,
+  resolveTeamQuoteExamSlug: () => null,
 }));
 
 describe("POST /api/teams/quote", () => {
@@ -40,7 +46,7 @@ describe("POST /api/teams/quote", () => {
       body: JSON.stringify({
         company: "Example Broker LLC",
         email: "ld@example-broker.com",
-        examSlugs: ["sie-full-mock", "series-63-readiness-check"],
+        exams: "SIE · sie-full-mock, custom intake exam",
         seats: 25,
         country: "United States",
         message: "Q1 cohort",
@@ -56,13 +62,36 @@ describe("POST /api/teams/quote", () => {
       expect.objectContaining({
         company: "Example Broker LLC",
         email: "ld@example-broker.com",
-        examSlugs: ["sie-full-mock", "series-63-readiness-check"],
+        exams: "SIE · sie-full-mock, custom intake exam",
         seats: 25,
       }),
     );
     expect(notifyTeamQuote).toHaveBeenCalledTimes(1);
     expect(recordFunnelEvent).toHaveBeenCalledWith(
       expect.objectContaining({ name: "team_quote_request", deckSlug: "sie-full-mock" }),
+    );
+  });
+
+  it("allows empty exams and optional country", async () => {
+    const { POST } = await import("./route");
+    const request = new Request("https://uniprep2go.study/api/teams/quote", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "user-agent": "Mozilla/5.0",
+      },
+      body: JSON.stringify({
+        company: "Small Co",
+        email: "hr@small.co",
+        seats: 3,
+      }),
+    });
+
+    const response = await POST(request);
+
+    expect(response.status).toBe(200);
+    expect(appendTeamQuoteLead).toHaveBeenCalledWith(
+      expect.objectContaining({ exams: "", country: "" }),
     );
   });
 
@@ -75,9 +104,7 @@ describe("POST /api/teams/quote", () => {
         companyWebsite: "https://spam.example",
         company: "Spam Co",
         email: "a@b.com",
-        examSlugs: ["sie-full-mock"],
         seats: 1,
-        country: "US",
       }),
     });
 

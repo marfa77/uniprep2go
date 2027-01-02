@@ -2,31 +2,18 @@ import { NextResponse } from "next/server";
 import { createFunnelEvent } from "@/lib/analytics";
 import { shouldRecordFunnelEvent } from "@/lib/funnel-filter";
 import { recordFunnelEvent } from "@/lib/funnel-store";
-import { resolveTeamQuoteExamSlug, teamQuoteExamOptions } from "@/lib/teams/industries";
+import {
+  buildTeamQuoteCatalogSuggestions,
+  firstCatalogSlugInExamsText,
+} from "@/lib/teams/catalog-autocomplete";
+import { resolveTeamQuoteExamSlug } from "@/lib/teams/industries";
 import { appendTeamQuoteLead } from "@/lib/teams/team-quote-store";
 import { notifyTeamQuote } from "@/lib/telegram-notify";
 import { isBotUserAgent } from "@/lib/traffic-bot";
 import { normalizeWaitlistEmail } from "@/lib/waitlist-email";
 
-function validTeamQuoteExamSlugs() {
-  return new Set(teamQuoteExamOptions().map((row) => row.examSlug));
-}
-
 function trimField(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
-}
-
-function parseExamSlugs(value: unknown, allowed: Set<string>): string[] {
-  if (!Array.isArray(value)) return [];
-  const slugs: string[] = [];
-  for (const item of value) {
-    if (typeof item !== "string") continue;
-    const slug = item.trim().slice(0, 120);
-    if (!slug || !allowed.has(slug)) continue;
-    if (!slugs.includes(slug)) slugs.push(slug);
-    if (slugs.length >= 12) break;
-  }
-  return slugs;
 }
 
 function parseSeats(value: unknown): number | null {
@@ -57,14 +44,17 @@ export async function POST(request: Request) {
     const email = normalizeWaitlistEmail(payload.email);
     const country = trimField(payload.country, 80);
     const message = trimField(payload.message, 4_000);
-    const allowedExams = validTeamQuoteExamSlugs();
-    const examSlugs = parseExamSlugs(payload.examSlugs, allowedExams);
+    const exams = trimField(payload.exams, 2_000);
     const seats = parseSeats(payload.seats);
     const preselected = resolveTeamQuoteExamSlug(trimField(payload.preselectedExam, 120));
 
-    if (!company || !email || !country || !seats || examSlugs.length === 0) {
+    if (!company || !email || !seats) {
       return NextResponse.json({ error: "Complete all required fields." }, { status: 400 });
     }
+
+    const catalog = buildTeamQuoteCatalogSuggestions();
+    const attributedSlug =
+      preselected ?? firstCatalogSlugInExamsText(exams, catalog) ?? "teams";
 
     const submittedAt = new Date().toISOString();
     const id = `tql_${crypto.randomUUID()}`;
@@ -73,7 +63,7 @@ export async function POST(request: Request) {
       submittedAt,
       company,
       email,
-      examSlugs,
+      exams,
       seats,
       country,
       message,
@@ -93,11 +83,10 @@ export async function POST(request: Request) {
       console.error("[telegram_notify] team quote alert failed", error);
     }
 
-    const primaryExam = examSlugs[0] ?? preselected ?? "teams";
     const event = createFunnelEvent({
       name: "team_quote_request",
-      deckSlug: primaryExam,
-      source: `teams:quote:${examSlugs.join(",")}`,
+      deckSlug: attributedSlug,
+      source: exams ? `teams:quote:${exams.slice(0, 120)}` : "teams:quote",
       path: lead.referrerPath,
       acceptLanguage: request.headers.get("accept-language") ?? undefined,
       country: lead.geoCountry,

@@ -1,58 +1,43 @@
 "use client";
 
-import { type FormEvent, useMemo, useState } from "react";
-import type { TeamIndustryExam } from "@/lib/teams/industries";
+import { type FormEvent, useState } from "react";
+import type { TeamCatalogSuggestion } from "@/lib/teams/team-catalog-types";
+import { TeamExamsAutocompleteField } from "@/components/teams/team-exams-autocomplete-field";
 import { btnPrimary, cx } from "@/lib/ui-button-classes";
 
 type TeamQuoteFormProps = {
-  examOptions: TeamIndustryExam[];
+  catalogSuggestions: TeamCatalogSuggestion[];
+  initialExams?: string;
   preselectedExam?: string | null;
 };
 
 function statusMessage(status: "idle" | "loading" | "done" | "error" | "invalid"): string {
   if (status === "done") return "Thanks — we received your request and will reply by email.";
-  if (status === "invalid") return "Check the required fields and your work email.";
+  if (status === "invalid") return "Enter company name, work email, and number of seats.";
   if (status === "error") return "Something went wrong. Please try again.";
   if (status === "loading") return "Sending…";
   return "";
 }
 
-export function TeamQuoteForm({ examOptions, preselectedExam }: TeamQuoteFormProps) {
-  const initialExams = useMemo(() => {
-    if (preselectedExam && examOptions.some((row) => row.examSlug === preselectedExam)) {
-      return [preselectedExam];
-    }
-    return [];
-  }, [examOptions, preselectedExam]);
-
+export function TeamQuoteForm({
+  catalogSuggestions,
+  initialExams = "",
+  preselectedExam,
+}: TeamQuoteFormProps) {
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
+  const [exams, setExams] = useState(initialExams);
   const [country, setCountry] = useState("");
   const [seats, setSeats] = useState("");
   const [message, setMessage] = useState("");
-  const [selectedExams, setSelectedExams] = useState<string[]>(initialExams);
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error" | "invalid">("idle");
   const liveMessage = statusMessage(status);
-
-  function toggleExam(slug: string) {
-    setSelectedExams((current) =>
-      current.includes(slug) ? current.filter((item) => item !== slug) : [...current, slug],
-    );
-    if (status === "invalid" || status === "error") setStatus("idle");
-  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const seatsN = Number.parseInt(seats, 10);
-    if (
-      !company.trim() ||
-      !email.trim().includes("@") ||
-      !country.trim() ||
-      !Number.isFinite(seatsN) ||
-      seatsN < 1 ||
-      selectedExams.length === 0
-    ) {
+    if (!company.trim() || !email.trim().includes("@") || !Number.isFinite(seatsN) || seatsN < 1) {
       setStatus("invalid");
       return;
     }
@@ -66,9 +51,9 @@ export function TeamQuoteForm({ examOptions, preselectedExam }: TeamQuoteFormPro
         body: JSON.stringify({
           company: company.trim(),
           email: email.trim(),
-          country: country.trim(),
+          country: country.trim() || undefined,
           seats: seatsN,
-          examSlugs: selectedExams,
+          exams: exams.trim(),
           message: message.trim(),
           preselectedExam: preselectedExam ?? undefined,
           referrerPath: "/teams",
@@ -125,66 +110,52 @@ export function TeamQuoteForm({ examOptions, preselectedExam }: TeamQuoteFormPro
         />
       </label>
 
-      <fieldset className="space-y-3">
-        <legend className="text-sm font-medium text-ink">Exam(s) your team needs</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {examOptions.map((exam) => (
-            <label
-              className="flex cursor-pointer items-start gap-2 rounded-xl border border-line bg-[#fffaf0]/80 px-3 py-2.5 text-sm leading-snug"
-              key={exam.examSlug}
-            >
-              <input
-                checked={selectedExams.includes(exam.examSlug)}
-                className="mt-0.5"
-                disabled={status === "loading" || status === "done"}
-                onChange={() => toggleExam(exam.examSlug)}
-                type="checkbox"
-              />
-              <span>{exam.label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Number of seats</span>
-          <input
-            className="min-h-12 rounded-lg border border-line bg-[#fffaf0] px-4 text-base focus:border-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
-            disabled={status === "loading" || status === "done"}
-            inputMode="numeric"
-            min={1}
-            name="seats"
-            onChange={(e) => setSeats(e.target.value)}
-            required
-            type="number"
-            value={seats}
-          />
-        </label>
-        <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-ink">Country</span>
-          <input
-            autoComplete="country-name"
-            className="min-h-12 rounded-lg border border-line bg-[#fffaf0] px-4 text-base focus:border-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
-            disabled={status === "loading" || status === "done"}
-            name="country"
-            onChange={(e) => setCountry(e.target.value)}
-            placeholder="United States"
-            required
-            value={country}
-          />
-        </label>
-      </div>
+      <TeamExamsAutocompleteField
+        disabled={status === "loading" || status === "done"}
+        onChange={setExams}
+        suggestions={catalogSuggestions}
+        value={exams}
+      />
 
       <label className="flex flex-col gap-1.5">
-        <span className="text-sm font-medium text-ink">Message (optional)</span>
+        <span className="text-sm font-medium text-ink">Number of seats</span>
+        <input
+          className="min-h-12 max-w-xs rounded-lg border border-line bg-[#fffaf0] px-4 text-base focus:border-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+          disabled={status === "loading" || status === "done"}
+          inputMode="numeric"
+          min={1}
+          name="seats"
+          onChange={(e) => setSeats(e.target.value)}
+          required
+          type="number"
+          value={seats}
+        />
+      </label>
+
+      <label className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium text-ink">Message</span>
         <textarea
-          className="min-h-[120px] rounded-lg border border-line bg-[#fffaf0] px-4 py-3 text-base focus:border-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+          className="min-h-[100px] rounded-lg border border-line bg-[#fffaf0] px-4 py-3 text-base focus:border-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
           disabled={status === "loading" || status === "done"}
           name="message"
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Hiring cohort, target exam dates, or mix of exams per role…"
+          placeholder="Hiring cohort, mix of roles, or target exam dates…"
           value={message}
+        />
+      </label>
+
+      <label className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium text-ink">
+          Country <span className="font-normal text-muted">(optional)</span>
+        </span>
+        <input
+          autoComplete="country-name"
+          className="min-h-12 max-w-md rounded-lg border border-line bg-[#fffaf0] px-4 text-base focus:border-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+          disabled={status === "loading" || status === "done"}
+          name="country"
+          onChange={(e) => setCountry(e.target.value)}
+          placeholder="United States"
+          value={country}
         />
       </label>
 
