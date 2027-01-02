@@ -18,6 +18,7 @@ export function CollapsibleDetails({
   return (
     <details
       className={`group mt-8 overflow-hidden rounded-3xl border border-[#18140f]/10 bg-[#fffaf0]/70 ${className}`}
+      data-dubai-light-surface=""
       id={id}
     >
       <summary className="cursor-pointer list-none px-5 py-4 sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
