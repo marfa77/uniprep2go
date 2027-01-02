@@ -7,7 +7,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Capital Market Authority (CMA), successor to the former SCA branding"
+        "text": "Capital Market Authority (CMA), successor to former SCA branding"
       },
       {
         "id": "b",
@@ -23,14 +23,16 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "UAE mainland securities regulation sits with the federal Capital Market Authority (CMA), widely referred to after rebranding from SCA. DFSA and FSRA govern their respective free zones.",
+    "explanation": "UAE mainland securities regulation sits with the federal Capital Market Authority (CMA), widely referred to after rebranding from the Securities and Commodities Authority (SCA). DFSA and FSRA govern their respective free zones.",
     "distractorExplanations": {
       "b": "DFSA regulates DIFC entities, not all Dubai mainland broker activity.",
       "c": "UK FCA-style bodies do not supervise UAE mainland firms.",
       "d": "Exchanges operate markets but federal CMA licenses and supervises brokers."
     },
     "difficulty": "easy",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 1 — UAE regulatory structure (CMA federal role, 2025 study guide)."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 1 — Securities & Commodities Authority (SCA) / CMA federal role.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "1.1.1 understand the functions of the Securities & Commodities Authority (SCA) (Federal Law No. 4 of 2000 Part 1, Chapters 1–3, Articles 1–19)"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-regulators-framework-002",
@@ -56,14 +58,16 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "ADGM has its own legal framework; FSRA authorises and supervises financial services conducted within ADGM, as covered in CISI UAE syllabus free-zone modules.",
+    "explanation": "ADGM has its own legal framework; FSRA authorises and supervises financial services conducted within ADGM, as covered in CISI UAE Element 1 regulatory infrastructure.",
     "distractorExplanations": {
       "a": "Mainland CMA does not automatically supervise in-zone ADGM authorisations for ADGM activities.",
       "c": "Central Bank does not replace FSRA for ADGM fund managers.",
       "d": "Listing venues do not grant ADGM financial services licences."
     },
     "difficulty": "medium",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 2 — ADGM and FSRA regulatory perimeter."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 1 — regulatory infrastructure and free-zone perimeter.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "The examination will test candidates’ knowledge and understanding of the following elements: • The Regulatory Infrastructure"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-regulators-framework-003",
@@ -96,7 +100,9 @@
       "b": "DIFC retains a distinct legal system; federal law does not replace DFSA automatically."
     },
     "difficulty": "medium",
-    "sourceNote": "Federal Decree-Law No. (4) of 2000 — section Article 4 CMA objectives and powers."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 1 — Federal Law No. 4 of 2000.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "1.1 Federal Law No. 4 of 2000"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-regulators-framework-004",
@@ -122,14 +128,16 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "DIFC entities are DFSA-regulated for in-centre activity while cross-border or mainland marketing can trigger additional CMA requirements, a core CISI exam theme.",
+    "explanation": "DIFC entities are DFSA-regulated for in-centre activity while cross-border or mainland marketing can trigger additional CMA requirements, a core CISI regulatory-infrastructure theme.",
     "distractorExplanations": {
       "b": "DFSA, not CMA, is the integrated DIFC regulator.",
       "c": "Institutional clients are not exempt from applicable regulatory regimes.",
       "a": "Clearing houses do not replace financial services licensing."
     },
     "difficulty": "hard",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 4 — interaction of DIFC DFSA and federal CMA reach."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 1 — mainland CMA and free-zone DFSA reach.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "The objective of the examination is to ensure candidates have a basic knowledge of the regulations and legislation underpinning the financial markets"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-001",
@@ -162,40 +170,44 @@
       "d": "Foreign registers do not substitute UAE representative requirements."
     },
     "difficulty": "medium",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 5 — licensing of firms and individuals (CMA pathway)."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 2 — licensing financial activities.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "2.2 Licensing financial activities"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-002",
     "examSlug": "uae-cisi-financial-rules-readiness-check",
     "topicId": "licensing-conduct",
-    "prompt": "Approved Persons in a DIFC firm must comply with DFSA conduct rules including:",
+    "prompt": "A mainland brokerage refreshes its client website and email footer. Under licensed-body rules tested in CISI Element 2, it must:",
     "options": [
       {
         "id": "a",
-        "text": "Guaranteeing client profits on Sharia portfolios"
+        "text": "Publish only social-media testimonials instead of licence information"
       },
       {
         "id": "b",
-        "text": "Acting with integrity and adequate skill, care, and diligence"
+        "text": "Disclose its legal status and licensing details as federal rules require"
       },
       {
         "id": "c",
-        "text": "Trading ahead of client orders for personal accounts freely"
+        "text": "Hide any DIFC affiliate when marketing to retail investors"
       },
       {
         "id": "d",
-        "text": "Outsourcing all compliance to clients themselves"
+        "text": "Use a foreign regulator’s logo if the site is in English"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "DFSA COBS and Conduct of Business modules require Approved Persons to meet integrity and competence standards, a syllabus parallel to CISI integrity outcomes.",
+    "explanation": "Licensed capital-market institutions must meet ongoing disclosure obligations including legal status, as set out in CISI Element 2 general provisions for licensed bodies.",
     "distractorExplanations": {
-      "c": "Personal account dealing is restricted and disclosed, not unrestricted front-running.",
-      "d": "Compliance responsibility remains with the firm, not clients.",
-      "a": "Profit guarantees are misleading and prohibited."
+      "c": "Affiliate structures do not waive legal-status disclosure duties.",
+      "d": "Foreign logos do not substitute UAE licensing transparency.",
+      "a": "Marketing testimonials do not replace statutory licensing disclosures."
     },
     "difficulty": "easy",
-    "sourceNote": "DFSA GEN Rulebook section 5.3 — fitness and propriety of Approved Persons (2024 rule edition)."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 2 — disclosure of legal status (Article 8).",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "2.1.1 know the obligations of licensed bodies in relation to: • disclosure of legal status (Article 8)"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-003",
@@ -228,7 +240,9 @@
       "a": "Record-keeping of advice and disclosures is mandatory."
     },
     "difficulty": "medium",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 7 — client suitability and product governance."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 6 — suitability standards (Article 3).",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "6.1.1 know the suitability standards (Article 3)"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-004",
@@ -261,7 +275,9 @@
       "a": "Documentation supports accountability; it is not discarded."
     },
     "difficulty": "medium",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 8 — conflicts of interest management."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 6 — managing conflicts of interest (accepted practice).",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "5.10.2 know the rules on managing conflicts of interest in connection with"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-markets-funds-001",
@@ -294,7 +310,9 @@
       "d": "Social posts do not replace official exchange announcements."
     },
     "difficulty": "medium",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 9 — market abuse and disclosure of inside information."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 4 — issuing and offering shares / market disclosure.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "4.2 Issuing and Offering Shares in Public Joint-Stock Companies"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-markets-funds-002",
@@ -304,11 +322,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Only a verbal summary of expected returns at marketing events"
+        "text": "Only a verbal summary of expected returns at marketing roadshows"
       },
       {
         "id": "b",
-        "text": "A prospectus or offering document with fees, risks, and investment policy"
+        "text": "Written prospectus with fees, risks, and investment policy"
       },
       {
         "id": "c",
@@ -327,7 +345,9 @@
       "a": "Verbal marketing alone misses mandatory written disclosures."
     },
     "difficulty": "easy",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 10 — funds documentation and investor disclosures."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 3 — the local fund.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "Element 3 Investment Funds  3.1 The local fund  3.2 Provisions Specific to Certain Public Investment Funds"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-markets-funds-003",
@@ -337,15 +357,15 @@
     "options": [
       {
         "id": "a",
-        "text": "Delaying execution until after personal account trades complete"
+        "text": "Delay execution until after personal account trades complete"
       },
       {
         "id": "b",
-        "text": "Always internalising the trade at worst price for the firm"
+        "text": "Always internalise the trade at the worst price for the firm"
       },
       {
         "id": "c",
-        "text": "Considering price, cost, speed, and likelihood of execution when routing"
+        "text": "Weigh price, cost, speed, and execution likelihood when routing"
       },
       {
         "id": "d",
@@ -360,7 +380,9 @@
       "a": "Personal trading ahead of clients is a conflict and often prohibited."
     },
     "difficulty": "hard",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 11 — trading, best execution, and order handling."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 7 — broker and trading rules.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "7.2 Broker and Trading Rules of the ADX"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-markets-funds-004",
@@ -374,7 +396,7 @@
       },
       {
         "id": "b",
-        "text": "No rules; naked shorting is unrestricted for all participants"
+        "text": "No rules; naked shorting is unrestricted for every participant"
       },
       {
         "id": "c",
@@ -382,7 +404,7 @@
       },
       {
         "id": "d",
-        "text": "CMA and exchange rules including reporting and covered short-sale requirements"
+        "text": "CMA and exchange short-sale reporting and borrow-cover rules"
       }
     ],
     "correctOptionId": "d",
@@ -393,7 +415,9 @@
       "a": "Private arrangements do not bypass market rules."
     },
     "difficulty": "medium",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 12 — short selling and market transparency rules."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 4 — markets transparency and trading rules.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "4.1 The Central Depository (Decision No. (19/R.M) of 2018)"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-markets-funds-005",
@@ -403,11 +427,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Arbitrage creation/redemption processes per fund rules and exchange guidance"
+        "text": "Use creation/redemption arbitrage per fund and exchange guidance"
       },
       {
         "id": "b",
-        "text": "Pause all primary market activity indefinitely without notice"
+        "text": "Pause all primary market activity indefinitely without any notice"
       },
       {
         "id": "c",
@@ -426,7 +450,9 @@
       "d": "Price manipulation is a market abuse offense."
     },
     "difficulty": "hard",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 13 — exchange-traded funds and primary market mechanics."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 3 — Exchange Traded Funds.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "3.4 Exchange Traded Funds"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-markets-funds-006",
@@ -436,11 +462,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Immediate same-second settlement with no fail management"
+        "text": "Immediate same-second settlement without any fail management"
       },
       {
         "id": "b",
-        "text": "Exchange and CMA rules on T+2 settlement for cash equities unless varied"
+        "text": "T+2 cash equity settlement per exchange and CMA rules unless varied"
       },
       {
         "id": "c",
@@ -452,14 +478,16 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "UAE exchange trades typically settle on T+2 under CSD and exchange rules, with fail controls and custody processes defined in syllabus trading modules.",
+    "explanation": "UAE exchange trades typically settle on T+2 under CSD and exchange rules, with fail controls and custody processes defined in CISI Element 7 trading modules.",
     "distractorExplanations": {
       "c": "Year-end-only settlement is fictitious for routine equities.",
       "d": "Custodians and clearing are integral to settlement.",
       "a": "Fails and standard cycles exist; instant settlement is not the default rule."
     },
     "difficulty": "medium",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 14 — clearing, settlement, and custody on UAE markets."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 7 — clearing, depository and registry rules.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "7.3 Clearing, Depository and Registry Rules"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-markets-funds-007",
@@ -473,11 +501,11 @@
       },
       {
         "id": "b",
-        "text": "Only marketing laws of the fund's Cayman Islands mailbox"
+        "text": "Only marketing laws of the fund's Cayman Islands mailbox entity"
       },
       {
         "id": "c",
-        "text": "Home-dome and host CMA marketing rules plus fund passport limitations"
+        "text": "Home-country and host CMA rules plus fund passport limits"
       },
       {
         "id": "d",
@@ -492,7 +520,9 @@
       "a": "Bank distribution still requires disclosures and approvals."
     },
     "difficulty": "hard",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 15 — cross-border funds marketing into the UAE."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 3 — cross-border marketing of investment funds.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "Element 3 Investment Funds  3.1 The local fund  3.2 Provisions Specific to Certain Public Investment Funds"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-aml-client-protection-001",
@@ -514,18 +544,20 @@
       },
       {
         "id": "d",
-        "text": "Receive internal STRs and file with the UAE Financial Intelligence Unit"
+        "text": "Receive internal STRs and assess whether to notify the Financial Intelligence Unit"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "MLROs act as central compliance officers for escalating suspicious activity reports to the UAE Financial Intelligence Unit under federal AML legislation.",
+    "explanation": "The Compliance Officer/MLRO reviews suspicious activity and decides whether to notify the UAE FIU, with management-level independence under Federal Decree-Law No. (10) of 2025 executive regulations.",
     "distractorExplanations": {
       "b": "MLRO independence from trading lines is required.",
       "c": "STR confidentiality is legally protected; public disclosure is prohibited.",
-      "a": "Suspicion relates to money laundering indicators, not trading P&amp;L."
+      "a": "Suspicion relates to money laundering indicators, not trading P&L."
     },
     "difficulty": "medium",
-    "sourceNote": "Federal Decree-Law No. (20) of 2018 — section Article 15 MLRO responsibilities."
+    "sourceNote": "Federal Decree-Law No. (10) of 2025 — Cabinet Resolution 134/2025 Article (22) Compliance Officer duties.",
+    "sourceUrl": "https://rulebook.centralbank.ae/en/rulebook/article-22-15",
+    "sourceQuote": "deciding whether to notify the Unit or to retain the matter stating the reasons therefor, in full confidentiality"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-aml-client-protection-002",
@@ -558,7 +590,9 @@
       "d": "Source of funds must be understood especially for high-risk clients."
     },
     "difficulty": "hard",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 17 — AML customer due diligence and PEPs."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 5 — Politically Exposed Persons (Decision No. 10/Chairman of 2019).",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "5.4.2 know required measures for PEPs (Decision No. (10/Chairman) of"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-aml-client-protection-003",
@@ -591,7 +625,9 @@
       "a": "Retail complaints cannot be dismissed arbitrarily by amount alone."
     },
     "difficulty": "easy",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 18 — client complaints and redress mechanisms."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 6 — client communications and complaints accepted practice.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "6.4 Client Communications, Reporting, Financial Promotions and Advertising Accepted Practice in the UAE"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-aml-client-protection-004",
@@ -609,7 +645,7 @@
       },
       {
         "id": "c",
-        "text": "Informing a client that an STR is being filed, risking investigation compromise"
+        "text": "Telling a client an STR was filed, risking the investigation"
       },
       {
         "id": "d",
@@ -621,10 +657,12 @@
     "distractorExplanations": {
       "b": "Staff training is encouraged and not tipping off.",
       "d": "Aggregate statistics without identifiers are not tipping off.",
-      "a": "Mandatory threshold reporting differs from tipping off a specific STR."
+      "a": "Mandatory suspicious reporting differs from warning a client about a specific STR."
     },
     "difficulty": "medium",
-    "sourceNote": "Federal Decree-Law No. (20) of 2018 — section Article 16 tipping-off prohibition."
+    "sourceNote": "Federal Decree-Law No. (10) of 2025 — Article (24) confidentiality of suspicious-transaction information.",
+    "sourceUrl": "https://uaelegislation.gov.ae/en/legislations/3314",
+    "sourceQuote": "Information obtained in relation to Suspicious Transactions or to any of the Crimes stipulated in this Decree by Law shall be deemed confidential"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-dfm-compliance-001",
@@ -638,7 +676,7 @@
       },
       {
         "id": "b",
-        "text": "Only internal board preference without exchange filing"
+        "text": "Only internal board preference without any exchange filing"
       },
       {
         "id": "c",
@@ -646,7 +684,7 @@
       },
       {
         "id": "d",
-        "text": "DFM listing rules and applicable UAE accounting disclosure timelines"
+        "text": "DFM listing rules and UAE financial reporting timelines"
       }
     ],
     "correctOptionId": "d",
@@ -657,7 +695,9 @@
       "a": "Multi-year delay contradicts continuous disclosure obligations."
     },
     "difficulty": "easy",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 19 — DFM Listing Rules Ch.7 periodic financial reporting."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 8 — DFM periodic disclosure obligations.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "8.2 Rules of Securities Trading in the DFM"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-dfm-compliance-002",
@@ -690,7 +730,9 @@
       "d": "Halts are temporary; they do not eliminate disclosure duties."
     },
     "difficulty": "medium",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 20 — DFM Market Conduct trading halt rules (2022)."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 8 — DFM order handling and trading controls.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "8.6 Order Handling (DFM)"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-dfm-compliance-003",
@@ -723,7 +765,9 @@
       "a": "Commingling client funds is a serious breach."
     },
     "difficulty": "hard",
-    "sourceNote": "CMA Board Decision table — client asset treatment section — custody and segregation requirements (2019)."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 6 — client assets accepted practice in the UAE.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "6.3 Client Assets Accepted Practice in the UAE"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-ethics-enforcement-001",
@@ -749,14 +793,16 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "CMA has administrative sanctions including financial penalties and licensing actions subject to procedural fairness, reflected in CISI enforcement syllabus content.",
+    "explanation": "CMA has administrative sanctions including financial penalties and licensing actions subject to procedural fairness, reflected in CISI Element 1 regulatory powers.",
     "distractorExplanations": {
       "b": "Criminal processes require legal proceedings; blanket imprisonment is inaccurate.",
       "d": "Client asset returns follow legal processes; arbitrary permanent transfer is incorrect.",
       "a": "Regulators have formal enforcement powers beyond optional arbitration."
     },
     "difficulty": "medium",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 22 — CMA enforcement and disciplinary powers."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 1 — organs of SCA/CMA and enforcement competencies.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "• organs of the SCA and its membership"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-ethics-enforcement-002",
@@ -789,39 +835,43 @@
       "a": "PEP status does not override sanctions obligations."
     },
     "difficulty": "easy",
-    "sourceNote": "Federal Decree-Law No. (20) of 2018 — section UAE local sanctions list screening duties (2021 Cabinet)."
+    "sourceNote": "Federal Decree-Law No. (10) of 2025 — STR and sanctions-related reporting to the FIU.",
+    "sourceUrl": "https://rulebook.centralbank.ae/en/rulebook/federal-decree-law-no-10-2025-regarding-anti-money-laundering-and-combating-financing",
+    "sourceQuote": "they shall notify the Unit without delay and directly, by providing a detailed report containing all available data and information"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-ethics-enforcement-003",
     "examSlug": "uae-cisi-financial-rules-readiness-check",
     "topicId": "ethics-enforcement",
-    "prompt": "A CISI candidate learning market integrity must understand front-running as:",
+    "prompt": "A dealer sees a large pending client buy order and purchases the same shares for a personal account ahead of the client trade. This is:",
     "options": [
       {
         "id": "a",
-        "text": "Trading ahead of a known client order to benefit from the price impact"
+        "text": "Front-running that abuses advance knowledge of client order flow"
       },
       {
         "id": "b",
-        "text": "Executing a client order at the market price after receipt"
+        "text": "Best execution provided the client still receives a fill the same day"
       },
       {
         "id": "c",
-        "text": "Publishing research with a disclosed personal holding"
+        "text": "Permitted research activity if a holding is disclosed on the website"
       },
       {
         "id": "d",
-        "text": "Batching retail orders at end of day per policy"
+        "text": "Batch processing required under every DFM member policy"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Front-running exploits foreknowledge of client flow and is market abuse under UAE and international integrity standards tested in CISI ethics elements.",
+    "explanation": "Trading ahead of a known client order to benefit from the price impact is front-running, a form of market abuse covered under CISI Element 5 market-conduct outcomes.",
     "distractorExplanations": {
-      "b": "Timely client execution is compliant, not abusive.",
-      "c": "Disclosed research holdings differ from exploiting order information.",
-      "d": "Policy-based batching without misuse of client information is not front-running."
+      "b": "Same-day client fills do not justify personal trading ahead on foreknowledge.",
+      "c": "Research disclosure does not permit exploiting non-public client order information.",
+      "d": "Policy-based batching without misusing client flow is not front-running."
     },
     "difficulty": "medium",
-    "sourceNote": "CISI UAE FRR syllabus v4.2, section 24 — market abuse: front-running and insider dealing."
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 5 — market abuse and market conduct accepted practice.",
+    "sourceUrl": "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+    "sourceQuote": "5.9 Market Abuse and Market Conduct Accepted"
   }
 ]
