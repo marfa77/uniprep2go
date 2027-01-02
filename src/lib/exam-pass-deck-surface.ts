@@ -3,7 +3,7 @@
  */
 import type { CatalogAvailableDeck } from "@/lib/decks";
 import type { PricedDeck } from "@/lib/checkout-pricing";
-import { resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
+import { isExamPassOnlyStudyHubDeck, resolveExamSkuFromDeckSlug } from "@/lib/exam-sku";
 import { examPassPdfSlug } from "@/lib/exam-pass-materials";
 import type { ExamSku } from "@/lib/exam-sku";
 import {
@@ -56,6 +56,9 @@ export function examPassDeckSnippetLead(deck: Pick<DeckCopyDeck, "slug" | "forma
   const sku = deckExamSku(deck.slug);
   const price = examPassListPriceForDeck(deck.slug);
   // Short on purpose: a long lead crowds the deck's own description out of the 155-char meta.
+  if (isExamPassOnlyStudyHubDeck(deck.slug) || (sku && !sku.hasDeck)) {
+    return `Exam Pass ${price} lifetime (full mocks + on-site review) —`;
+  }
   if (sku && !sku.mockSlug) {
     return `Exam Pass ${price} lifetime (includes this ${format}) —`;
   }
@@ -69,10 +72,18 @@ export function examPassDeckJsonLdProductName(deck: Pick<DeckCopyDeck, "shortNam
 export function examPassDeckJsonLdDescription(deck: DeckCopyDeck): string {
   const sku = deckExamSku(deck.slug);
   const offer = examPassOfferFor({ examSlug: sku?.examSlug, deckSlug: deck.slug });
+  const price = examPassListPriceForDeck(deck.slug);
+  if (isExamPassOnlyStudyHubDeck(deck.slug) || (sku && !sku.hasDeck)) {
+    return (
+      `${offer} for ${deck.shortName}: unlimited full-length mocks, on-site question review, and topic scoring ` +
+      `from the curated practice bank. One-time ${price} lifetime access on uniprep2go.study. ` +
+      `No downloadable Anki file on this SKU yet. Not official exam material.`
+    );
+  }
   if (sku && !sku.mockSlug) {
     return (
       `${offer} for ${deck.shortName}: downloadable Anki deck (${deck.facts.cards} cards). ` +
-      `One-time ${examPassListPriceForDeck(deck.slug)} lifetime access on uniprep2go.study. Not official exam material.`
+      `One-time ${price} lifetime access on uniprep2go.study. Not official exam material.`
     );
   }
   return (
@@ -149,9 +160,14 @@ export function applyExamPassDeckBuyerCopy(deck: PricedDeck): PricedDeck {
   const checkout = examPassDeckCheckoutUrl(deck.slug);
   const answer = scrubStandaloneDeckProductFraming(deck.directAnswer, deck.slug);
   const includedPdf = examPassPdfSlug(deck.slug);
+  const sku = deckExamSku(deck.slug);
   const directAnswer = includedPdf
     ? `${answer} The Exam Pass includes both the Anki deck and the companion PDF in one ZIP download.`
-    : /\bExam Pass\b/i.test(answer) ? answer : `${answer} This file is included in the Exam Pass.`;
+    : isExamPassOnlyStudyHubDeck(deck.slug) || (sku && !sku.hasDeck)
+      ? answer
+      : /\bExam Pass\b/i.test(answer)
+        ? answer
+        : `${answer} This file is included in the Exam Pass.`;
   const delivery = scrubStandaloneDeckProductFraming(deck.facts.delivery ?? "", deck.slug);
 
   return {

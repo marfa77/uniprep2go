@@ -313,7 +313,7 @@ export function MockExamAboutSection({
                   ? aboutLabels.deckDownloadNote
                   : ""
               }`.trim()
-            : mockFunnelNoticeForLinkedDeck(linkedDeck, config)}
+            : mockFunnelNoticeForLinkedDeck(linkedDeck, config, config.linkedDeckSlug)}
         </p>
       ) : null}
       {isDroppedDeckSlug(config.linkedDeckSlug) ? null : (

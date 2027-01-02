@@ -1,3 +1,4 @@
+import { isExamPassOnlyStudyHubDeck } from "@/lib/exam-sku";
 import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
 import { EXAM_PASS_ACCESS_RULE, EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import type { MockExamConfig } from "./types";
@@ -17,10 +18,14 @@ export function mockFunnelNoticeForLinkedDeck(
     checkoutUrl?: string;
   } | null,
   config?: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">,
+  linkedDeckSlug?: string | null,
 ): string {
   const accessRule = config
     ? mockAccessRuleFor(config)
     : EXAM_PASS_ACCESS_RULE;
+  if (linkedDeckSlug && isExamPassOnlyStudyHubDeck(linkedDeckSlug)) {
+    return `${accessRule} The linked study hub sells Exam Pass for timed mocks and on-site review only — no Anki .apkg download yet.`;
+  }
   if (linkedDeck?.status === "available" && linkedDeck.checkoutUrl) {
     return `${accessRule} When this exam includes an Anki deck, the same Exam Pass delivers the .apkg download.`;
   }

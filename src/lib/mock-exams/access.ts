@@ -26,7 +26,7 @@ export function getMockAccessState(mockSlug: string): MockAccessState | null {
           linkedDeck?.status === "available"
             ? "Fix weak topics with linked prep"
             : "Open linked exam prep",
-        ctaDescription: mockFunnelNoticeForLinkedDeck(linkedDeck),
+        ctaDescription: mockFunnelNoticeForLinkedDeck(linkedDeck, config, config.linkedDeckSlug),
       };
     case "gumroad_license":
       return {

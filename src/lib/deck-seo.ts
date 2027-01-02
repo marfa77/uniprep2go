@@ -1354,6 +1354,22 @@ const deckSeoProfiles: Partial<Record<string, Partial<DeckSeoProfile>>> = {
   "bench-energy-coal-trader-anki-deck": {
     title: "Coal Trader Lexicon | 221 Thermal Coal Anki Cards",
   },
+  "dubai-rera-broker-anki-deck": {
+    title: "Dubai Real Estate Broker Exam Pass | Practice tests",
+    headline: "Dubai Real Estate Broker (DLD / RERA) — Exam Pass",
+    studyLabel: "Dubai broker practice tests",
+    description:
+      "Exam Pass for the Dubai Real Estate Broker practice test: unlimited timed mocks, on-site question review, and topic scoring from a 265-item curated bank. Stripe checkout on uniprep2go.study. No downloadable Anki file on this page yet. Independent practice — not DLD or RERA material.",
+    keywords: [
+      "dubai real estate broker exam",
+      "dld rera practice test",
+      "dubai broker mock exam",
+      "rera broker exam prep",
+      "dubai brokerage exam pass",
+    ],
+    intro:
+      "Candidates preparing for the DLD Real Estate Brokerage Exam use timed mocks and on-site review from a curated bank aligned to the practice guide themes. This study hub sells Exam Pass only until a separate Anki export ships.",
+  },
 };
 
 function mergeProfile(

@@ -31,6 +31,8 @@ const WRAPPER_STEM_RE =
   /^on the .{0,80}\bmock\b|select the best answer\.?$|^this .{0,40} mock is:/i;
 const BORROW_MIN_CHARS = 25;
 const ABSOLUTE_RE = /\b(always|never|only|guaranteed|all|none|must always|under no circumstances)\b/i;
+const DASH_RATIONALE_RE = /\s[—–]\s/;
+const TRUNC_ELLIPSIS_RE = /…/;
 const DEFINITION_RE = /^(what is|what are|who is|define)\b/i;
 
 const clean = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
@@ -72,7 +74,7 @@ function audit(slug) {
   const topics = {};
   const ids = { longestCorrect: [], uniqueLongestBy40: [], templateNotes: [], missingNotes: [], thinExplanation: [],
     dupOptions: [], aboveOptions: [], absoluteGiveaway: [], definition: [], negationStem: [], badKey: [],
-    wrapperStem: [], borrowed: [] };
+    wrapperStem: [], borrowed: [], dashRationale: [], truncEllipsis: [], optionLenSpike: [] };
   const correctByText = new Map();
   for (const q of items) {
     const text = norm((q.options ?? []).find((o) => o.id === q.correctOptionId)?.text);
@@ -97,6 +99,12 @@ function audit(slug) {
     else prompts.set(key, q.id);
 
     const lengths = options.map((o) => o.text.length);
+    const sortedLens = [...lengths].sort((a, b) => a - b);
+    const rawMed =
+      sortedLens.length % 2
+        ? sortedLens[(sortedLens.length - 1) / 2]
+        : (sortedLens[sortedLens.length / 2 - 1] + sortedLens[sortedLens.length / 2]) / 2;
+    const medLen = Math.max(24, rawMed);
     const longest = Math.max(...lengths);
     const others = options.filter((o) => o.id !== correct.id).map((o) => o.text.length);
     if (correct.text.length === longest) ids.longestCorrect.push(q.id);
@@ -104,6 +112,9 @@ function audit(slug) {
 
     const notes = q.distractorExplanations ?? {};
     for (const o of options) {
+      if (DASH_RATIONALE_RE.test(o.text)) ids.dashRationale.push(`${q.id}:${o.id}`);
+      if (TRUNC_ELLIPSIS_RE.test(o.text)) ids.truncEllipsis.push(`${q.id}:${o.id}`);
+      if (medLen > 0 && o.text.length > medLen * 2.5) ids.optionLenSpike.push(`${q.id}:${o.id}`);
       if (o.id === correct.id) continue;
       const note = clean(notes[o.id]);
       if (!note) ids.missingNotes.push(`${q.id}:${o.id}`);
@@ -145,6 +156,9 @@ function audit(slug) {
     ["FAIL", "template/thin distractor notes = 0", ids.templateNotes.length === 0, ids.templateNotes],
     ["FAIL", "thin/template explanations = 0", ids.thinExplanation.length === 0, ids.thinExplanation],
     ["FAIL", "boilerplate stem wrappers = 0", ids.wrapperStem.length === 0, ids.wrapperStem],
+    ["FAIL", "dash-appended option rationales = 0", ids.dashRationale.length === 0, ids.dashRationale],
+    ["FAIL", "ellipsis-truncated options = 0", ids.truncEllipsis.length === 0, ids.truncEllipsis],
+    ["FAIL", "option length >2.5x item median = 0", ids.optionLenSpike.length === 0, ids.optionLenSpike],
     ["FAIL", "distractor = another item's correct answer <= 5%", pct(ids.borrowed.length, n) <= 5, ids.borrowed],
     ["FAIL", "correct = longest option <= 30%", pct(ids.longestCorrect.length, n) <= 30, [`${pct(ids.longestCorrect.length, n)}%`]],
     ["FAIL", "correct >40% longer than every distractor <= 10%", pct(ids.uniqueLongestBy40.length, n) <= 10, ids.uniqueLongestBy40],

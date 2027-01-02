@@ -12,6 +12,7 @@ import { isInternalStripeCheckoutHref } from "@/lib/stripe/checkout-href-client"
 import { isDeckLoadedInStudyBot } from "@/lib/study/study-bot-manifest";
 import { trackMockEvent } from "./mock-analytics";
 import { QuestionContent } from "./question-content";
+import { DubaiReraPremiumStyles } from "@/components/dubai-rera/dubai-rera-premium-styles";
 
 const FormulaBlock = dynamic(() => import("./formula-block").then((mod) => mod.FormulaBlock));
 
@@ -25,6 +26,7 @@ type PracticeResultsProps = {
   onRetake: () => void;
   startBusy: boolean;
   startError: string | null;
+  premiumDark?: boolean;
 };
 
 const checkoutClass =
@@ -60,7 +62,11 @@ export function PracticeResults({
   onRetake,
   startBusy,
   startError,
+  premiumDark = false,
 }: PracticeResultsProps) {
+  const shellClass = premiumDark
+    ? "mx-auto min-h-dvh w-full max-w-2xl border-t-4 border-[#c9a962]/40 bg-[#0f141c] font-sans text-[#f2ebe0] antialiased"
+    : "mx-auto min-h-dvh w-full max-w-2xl border-t-4 border-navy bg-[#f8f5ed] font-sans text-ink antialiased";
   const { slug: mockSlug, linkedDeckSlug: deckSlug } = config;
   const { correctCount, totalCount, scorePercent, questionReview } = report;
   const skipped = questionReview.filter((item) => item.userOptionId === null).length;
@@ -105,10 +111,29 @@ export function PracticeResults({
   }
 
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-2xl border-t-4 border-navy bg-[#f8f5ed] font-sans text-ink antialiased">
-      <header className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5">
-        <Link className="font-serif text-lg font-bold tracking-tight" href="/">UniPrep2Go</Link>
-        <span className="text-right text-sm font-medium text-muted">{title}</span>
+  <>
+    {premiumDark ? <DubaiReraPremiumStyles /> : null}
+    <div className={shellClass} data-dubai-premium={premiumDark ? "" : undefined}>
+      <header
+        className={
+          premiumDark
+            ? "flex items-center justify-between gap-4 border-b border-[#c9a962]/20 px-5 py-3.5"
+            : "flex items-center justify-between gap-4 border-b border-line px-5 py-3.5"
+        }
+      >
+        <Link
+          className={
+            premiumDark
+              ? "font-serif text-lg font-semibold tracking-tight text-[#f5edd8]"
+              : "font-serif text-lg font-bold tracking-tight"
+          }
+          href="/"
+        >
+          UniPrep2Go
+        </Link>
+        <span className={`text-right text-sm font-medium ${premiumDark ? "text-[#d4cdc3]" : "text-muted"}`}>
+          {title}
+        </span>
       </header>
 
       <div className="flex flex-col px-5 pt-6 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
@@ -250,5 +275,6 @@ export function PracticeResults({
         </section>
       </div>
     </div>
+  </>
   );
 }

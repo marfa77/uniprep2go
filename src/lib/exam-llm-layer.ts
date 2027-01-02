@@ -897,6 +897,7 @@ export function buildMockDataLlmCommercial(
         ? { status: checkoutUrl ? "available" : "planned", checkoutUrl: checkoutUrl ?? undefined }
         : null,
     config,
+    config.linkedDeckSlug,
   );
 
   const includedPdf = deckBuyable && examPassPdfSlug(config.linkedDeckSlug);

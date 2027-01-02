@@ -21,8 +21,14 @@ describe("mock pricing policy", () => {
       checkoutUrl: "/api/stripe/checkout?kind=exam_pass",
     });
     const planned = mockFunnelNoticeForLinkedDeck({ status: "planned" });
+    const examPassOnlyHub = mockFunnelNoticeForLinkedDeck(
+      { status: "available", checkoutUrl: "/api/stripe/checkout?kind=exam_pass" },
+      undefined,
+      "dubai-rera-broker-anki-deck",
+    );
 
     expect(buyable.toLowerCase()).toContain("exam pass");
+    expect(examPassOnlyHub.toLowerCase()).not.toContain("delivers the .apkg");
     expect(buyable.toLowerCase()).not.toContain("waitlist");
     expect(planned.toLowerCase()).toContain("no downloadable deck");
     expect(planned.toLowerCase()).not.toContain("buy the linked");

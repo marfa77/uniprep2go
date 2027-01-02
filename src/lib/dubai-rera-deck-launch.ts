@@ -12,7 +12,7 @@ import {
  * Dubai study-hub page: Stripe Exam Pass for timed mocks (no downloadable .apkg yet).
  */
 export function applyDubaiReraStripeExamPassLaunch(deck: Deck): Deck {
-  if (deck.slug !== DUBAI_RERA_BROKER_DECK_SLUG || deck.status !== "planned") {
+  if (deck.slug !== DUBAI_RERA_BROKER_DECK_SLUG) {
     return deck;
   }
 
@@ -29,22 +29,25 @@ export function applyDubaiReraStripeExamPassLaunch(deck: Deck): Deck {
     returnPath,
   });
 
+  const { apkgStatus: _dropApkg, importSteps: _dropSteps, ...deckRest } = deck;
+
   const launched: CatalogAvailableDeck = {
-    ...deck,
+    ...deckRest,
     status: "available",
+    format: "App",
     checkoutProvider: "Stripe",
     checkoutSeller: "PixID Studio",
     checkoutUrl: checkoutPath,
     title: `${deck.shortName} — Exam Pass & practice tests`,
-    subtitle: `Unlimited timed Dubai broker mocks from a ${bankLabel}-item practice bank — Exam Pass on Stripe. No separate Anki .apkg download yet.`,
-    directAnswer: `This page sells the $${EXAM_PASS_PRICE_USD} Exam Pass for the Dubai broker practice test at uniprep2go.study${mockPath}: unlimited full-length mocks, on-site question review, and topic scoring from a ${bankLabel}-item curated bank. A downloadable Anki deck (.apkg) is not sold on this SKU yet. Study with the free diagnostic and paid mocks first. Unofficial practice; not DLD or RERA material.`,
+    subtitle: `Unlimited timed Dubai broker mocks from a ${bankLabel}-item practice bank. Exam Pass on Stripe; no separate file download.`,
+    directAnswer: `This page sells the $${EXAM_PASS_PRICE_USD} Exam Pass for the Dubai broker practice test at uniprep2go.study${mockPath}: unlimited full-length mocks, on-site question review, and topic scoring from a ${bankLabel}-item curated bank. No Anki .apkg or other download is sold here yet. Unofficial practice; not DLD or RERA material.`,
     lastUpdated: "2027-01-02",
     facts: {
       cards: `${bankLabel}-item practice bank (mock)`,
       topics: deck.facts.topics,
       formulas: "Covered inside timed mocks — not a separate flashcard file",
       examYear: "Current DLD exam cycle",
-      delivery: `Stripe Exam Pass ($${EXAM_PASS_PRICE_USD} USD, lifetime)`,
+      delivery: `Stripe Exam Pass ($${EXAM_PASS_PRICE_USD} USD, lifetime) — mocks and on-site review`,
     },
     topicCoverage: deck.topicCoverage.map((topic) => ({
       ...topic,
