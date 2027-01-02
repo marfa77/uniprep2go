@@ -166,6 +166,13 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
     "czech-citizenship-readiness-check-state-rights-005",
     "czech-citizenship-readiness-check-history-geo-eu-031",
   ],
+  "dubai-rera-broker-readiness-check": [
+    "dubai-rera-broker-readiness-check-dld-licensing-001",
+    "dubai-rera-broker-readiness-check-property-law-002",
+    "dubai-rera-broker-readiness-check-contracts-offplan-028",
+    "dubai-rera-broker-readiness-check-rental-ethics-012",
+    "dubai-rera-broker-readiness-check-dld-licensing-003",
+  ],
   "de-real-estate-readiness-check": [
     "de-real-estate-readiness-check-agency-law-004",
     "de-real-estate-readiness-check-property-ownership-001",
