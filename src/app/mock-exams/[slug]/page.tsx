@@ -45,6 +45,7 @@ import {
 import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import { CollapsibleDetails } from "@/components/ui/collapsible-details";
 import { SiteFooter } from "@/components/site-footer";
+import { TeamPricingSkuBlock } from "@/components/teams/team-pricing-sku-block";
 import { resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
 import {
   freeDiagnosticMinutes,
@@ -257,6 +258,8 @@ export default async function MockExamPage({
   if (!config) {
     notFound();
   }
+
+  const teamExamSku = resolveExamSkuFromMockSlug(config.slug);
 
   const examSkuAccess = await snapshotExamSkuAccess(slug);
   const scrubMockBuyerPayload = <T,>(value: T): T =>
@@ -922,6 +925,12 @@ export default async function MockExamPage({
         </CollapsibleDetails>
 
         <CfaFormulaSheetLink slug={config.slug} />
+        {teamExamSku ? (
+          <TeamPricingSkuBlock
+            examLabel={config.shortTitle ?? config.title}
+            examSlug={teamExamSku.examSlug}
+          />
+        ) : null}
         <MockRelatedExamsSection config={clientConfig} enrichment={civicEnrichment ?? undefined} />
         {civicEnrichment ? null : (
           <RelatedExamGuidesSection

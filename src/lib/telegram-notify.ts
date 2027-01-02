@@ -522,6 +522,47 @@ async function sendTelegramMessageWithTimeout(chatId: string | number, text: str
   }
 }
 
+export function toTeamQuoteMessage(lead: {
+  company: string;
+  email: string;
+  examSlugs: string[];
+  seats: number;
+  country: string;
+  message: string;
+  preselectedExam?: string;
+  referrerPath?: string;
+  geoCountry?: string;
+  submittedAt: string;
+  id: string;
+}) {
+  return [
+    "UniPrep2Go — team quote request",
+    "",
+    `Company: ${lead.company}`,
+    `Work email: ${lead.email}`,
+    `Exams: ${lead.examSlugs.join(", ") || "—"}`,
+    `Seats: ${lead.seats}`,
+    `Country (form): ${lead.country}`,
+    lead.preselectedExam ? `Preselected exam: ${lead.preselectedExam}` : null,
+    lead.message ? `Message: ${lead.message}` : null,
+    `Page: ${lead.referrerPath ?? "/teams"}`,
+    `Geo country: ${lead.geoCountry ?? "n/a"}`,
+    `Lead id: ${lead.id}`,
+    `Time: ${lead.submittedAt}`,
+  ]
+    .filter((line): line is string => Boolean(line))
+    .join("\n");
+}
+
+export async function notifyTeamQuote(lead: Parameters<typeof toTeamQuoteMessage>[0]) {
+  const chatId = await getTelegramNotifyChatId();
+  if (!chatId) {
+    console.warn("[telegram_notify] no chat id configured; send /stats once or set TELEGRAM_CHAT_ID");
+    return false;
+  }
+  return sendTelegramMessage(chatId, toTeamQuoteMessage(lead));
+}
+
 export async function notifyStripePurchaseCompleted(
   session: Stripe.Checkout.Session,
   purchase: { kind: StripeCheckoutKind; deckSlug: string | null; fulfilledAt?: string },
