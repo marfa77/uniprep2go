@@ -128,8 +128,10 @@ describe("PracticeResults", () => {
 
   it("tracks the list-price checkout once and does not trigger a retry", async () => {
     render();
-    const checkout = container.querySelector("button")!;
-    expect(checkout.textContent).toBe("Get Exam Pass — $25 · lifetime");
+    const checkout = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "Get Exam Pass — $25 · lifetime",
+    )!;
+    expect(checkout).toBeTruthy();
     await act(async () => checkout.click());
     expect(postStripeCheckoutAndRedirect).toHaveBeenCalledExactlyOnceWith(checkoutUrl);
     const source = `mock_result:${config.slug}:upsell:exam_pass`;
@@ -144,20 +146,35 @@ describe("PracticeResults", () => {
     expect(onRetake).not.toHaveBeenCalled();
   });
 
+  it("retakes free practice from the Free practice control and the retry link", () => {
+    render({ report: makeReport(["A", "B"]) });
+    const buttons = container.querySelectorAll("button");
+    expect(buttons).toHaveLength(3);
+    const freePractice = [...buttons].find((button) => button.textContent?.startsWith("Free practice"));
+    expect(freePractice).toBeTruthy();
+    freePractice!.click();
+    expect(onRetake).toHaveBeenCalledTimes(1);
+    expect(buttons[2].textContent).toBe("Retry the same 2 for free");
+    buttons[2].click();
+    expect(onRetake).toHaveBeenCalledTimes(2);
+  });
+
   it("offers one free retry, blocks retries while busy and displays start failures", () => {
     render({ report: makeReport(["A", "B"]) });
     const buttons = container.querySelectorAll("button");
-    expect(buttons).toHaveLength(2);
-    expect(buttons[1].textContent).toBe("Retry the same 2 for free");
-    buttons[1].click();
+    expect(buttons[2].textContent).toBe("Retry the same 2 for free");
+    buttons[2].click();
     render({ startBusy: true });
-    expect(buttons[1].disabled).toBe(true);
-    buttons[1].click();
+    const busyButtons = container.querySelectorAll("button");
+    expect(busyButtons[0].disabled).toBe(true);
+    expect(busyButtons[1].disabled).toBe(true);
+    expect(busyButtons[2].disabled).toBe(true);
+    busyButtons[2].click();
     expect(onRetake).toHaveBeenCalledTimes(1);
     expect(postStripeCheckoutAndRedirect).not.toHaveBeenCalled();
     expect(trackMockEvent).not.toHaveBeenCalled();
     render({ startError: "Please try again." });
     expect(container.querySelector('[role="alert"]')?.textContent).toBe("Please try again.");
-    expect(buttons[1].disabled).toBe(false);
+    expect(container.querySelectorAll("button")[2].disabled).toBe(false);
   });
 });

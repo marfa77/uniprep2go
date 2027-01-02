@@ -7,6 +7,7 @@ import {
   CLARITY_CONSENT_DENIED,
   CLARITY_CONSENT_GRANTED,
   CLARITY_PROJECT_ID,
+  shouldRecordClaritySession,
 } from "@/lib/clarity";
 import { isAnalyticsGranted, readBrowserPrivacyOptOut } from "@/lib/analytics-consent";
 import type { ConsentRegionMode } from "@/lib/consent-region";
@@ -24,6 +25,7 @@ export function ClarityScriptsClient({ region }: ClarityScriptsClientProps) {
   const pathname = usePathname() ?? "";
   // The stored choice is only readable in the browser, so pick the consent signal after mount.
   const [cookiesAllowed, setCookiesAllowed] = useState<boolean | null>(null);
+  const [recordingHost, setRecordingHost] = useState<boolean | null>(null);
   useEffect(() => {
     setCookiesAllowed(
       isAnalyticsGranted({
@@ -32,8 +34,9 @@ export function ClarityScriptsClient({ region }: ClarityScriptsClientProps) {
         privacyOptOut: readBrowserPrivacyOptOut(),
       }),
     );
+    setRecordingHost(shouldRecordClaritySession(window.location.hostname));
   }, [region]);
-  if (cookiesAllowed === null || pathname.startsWith("/admin")) {
+  if (cookiesAllowed === null || recordingHost === null || pathname.startsWith("/admin") || !recordingHost) {
     return null;
   }
 

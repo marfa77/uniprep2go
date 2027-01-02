@@ -19,6 +19,18 @@ declare global {
   }
 }
 
+/** Clarity runs on production hosts only — not local dev URLs that pollute project filters. */
+export function shouldRecordClaritySession(hostname: string): boolean {
+  const host = hostname.trim().toLowerCase();
+  if (!host) {
+    return true;
+  }
+  if (host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host.endsWith(".local")) {
+    return false;
+  }
+  return true;
+}
+
 export function safeClarity(...args: unknown[]) {
   try {
     if (typeof window === "undefined") {

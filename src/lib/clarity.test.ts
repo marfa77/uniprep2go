@@ -5,6 +5,7 @@ import {
   CLARITY_CONSENT_GRANTED,
   CLARITY_PROJECT_ID,
   safeClarity,
+  shouldRecordClaritySession,
   syncClarityUrlCampaignTags,
 } from "./clarity";
 
@@ -15,6 +16,14 @@ describe("clarity", () => {
 
   it("uses the public project id fallback", () => {
     expect(CLARITY_PROJECT_ID).toBe("zoszna91ic");
+  });
+
+  it("shouldRecordClaritySession skips local development hosts", () => {
+    expect(shouldRecordClaritySession("localhost")).toBe(false);
+    expect(shouldRecordClaritySession("127.0.0.1")).toBe(false);
+    expect(shouldRecordClaritySession("[::1]")).toBe(false);
+    expect(shouldRecordClaritySession("MacBook.local")).toBe(false);
+    expect(shouldRecordClaritySession("uniprep2go.study")).toBe(true);
   });
 
   it("safeClarity no-ops when clarity is missing", () => {
