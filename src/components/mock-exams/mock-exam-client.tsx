@@ -1266,11 +1266,7 @@ export function MockExamClient({
         error={startError}
         checkoutUrl={mockPassCheckoutUrl}
         alternate={lengthAlternate}
-        stickyBarClassName={
-          isDubaiReraBrokerMockSlug(config.slug)
-            ? "border-t border-[#c9a962]/25 bg-[#0f141c]/95 backdrop-blur-sm"
-            : undefined
-        }
+        elevatedSurface={isDubaiReraBrokerMockSlug(config.slug)}
       />
     );
   }

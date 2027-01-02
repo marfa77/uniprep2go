@@ -521,7 +521,7 @@ export default async function MockExamPage({
 
   return (
     <main className={mainSurfaceClass}>
-      {dubaiChrome ? <DubaiReraPremiumStyles /> : null}
+      {dubaiChrome && !practice ? <DubaiReraPremiumStyles /> : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -563,8 +563,7 @@ export default async function MockExamPage({
           : dubaiChrome
             ? "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-8 lg:px-12"
             : "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-10 lg:px-12"}
-        data-dubai-premium={dubaiChrome ? "" : undefined}
-        data-dubai-premium-practice={dubaiChrome && practice ? "" : undefined}
+        data-dubai-premium={dubaiChrome && !practice ? "" : undefined}
       >
         {practice ? startPanel : null}
         {/* On phones the first screen is short, so the breadcrumb and

@@ -1,4 +1,4 @@
-/** Scoped contrast overrides — active under [data-dubai-premium]. */
+/** Scoped contrast overrides — only active under [data-dubai-premium]. */
 export function DubaiReraPremiumStyles() {
   return (
     <style>{`
@@ -9,15 +9,6 @@ export function DubaiReraPremiumStyles() {
         color: #e0d6c8 !important;
       }
       [data-dubai-premium] [class*="1f3a5f"]:not(button):not([class*="btn"]) {
-        color: #e8d49a !important;
-      }
-      [data-dubai-premium] .text-muted,
-      [data-dubai-premium] [class*="text-muted"] {
-        color: #e0d6c8 !important;
-      }
-      [data-dubai-premium] #start-mock a:not(.bg-navy):not([class*="btn"]),
-      [data-dubai-premium] #start-mock summary,
-      [data-dubai-premium] header a[href="#start-mock"] {
         color: #e8d49a !important;
       }
       [data-dubai-premium] h2,
@@ -48,13 +39,6 @@ export function DubaiReraPremiumStyles() {
       }
       [data-dubai-premium] #start-mock .text-sm {
         color: #4f493e !important;
-      }
-      [data-dubai-premium-practice] header {
-        border-bottom-color: rgba(201, 169, 98, 0.25) !important;
-        background: #0f141c !important;
-      }
-      [data-dubai-premium-practice] header a.font-serif {
-        color: #f2ebe0 !important;
       }
     `}</style>
   );

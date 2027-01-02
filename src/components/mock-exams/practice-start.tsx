@@ -32,7 +32,8 @@ type PracticeStartProps = {
   error: string | null;
   checkoutUrl: string;
   alternate?: { href: string; label: string };
-  stickyBarClassName?: string;
+  /** Light card on dark Gulf practice chrome — keeps start block contrast without Dubai page CSS. */
+  elevatedSurface?: boolean;
 };
 
 export function PracticeStart({
@@ -51,7 +52,7 @@ export function PracticeStart({
   error,
   checkoutUrl,
   alternate,
-  stickyBarClassName,
+  elevatedSurface = false,
 }: PracticeStartProps) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   const count = fullAccess ? config.questionCount : freeQuestionCount;
@@ -76,7 +77,11 @@ export function PracticeStart({
     <section
       id="start-mock"
       aria-labelledby="practice-title"
-      className="flex min-h-[calc(100svh-57px)] flex-col pt-4 pb-8 sm:pt-7"
+      className={
+        elevatedSurface
+          ? "flex min-h-[calc(100svh-57px)] flex-col rounded-xl border border-line bg-[#f8f5ed] px-4 pt-4 pb-8 text-ink shadow-sm sm:px-5 sm:pt-7"
+          : "flex min-h-[calc(100svh-57px)] flex-col pt-4 pb-8 sm:pt-7"
+      }
     >
       <h1
         id="practice-title"
@@ -98,7 +103,6 @@ export function PracticeStart({
         label={startLabel}
         onClick={onStart}
         starting={starting}
-        stickyBarClassName={stickyBarClassName}
       />
 
       <fieldset
@@ -161,6 +165,28 @@ export function PracticeStart({
             </li>
             {materials.length > 0 ? <li>{new Intl.ListFormat("en").format(materials)}</li> : null}
           </ul>
+          <ExamPassCheckoutCta
+            access={{ examPassActive: false }}
+            checkoutPath={checkoutUrl}
+            className="mt-4 min-h-[52px] w-full rounded-[6px] bg-navy px-3 text-base font-semibold text-white hover:opacity-95"
+            onActivate={() =>
+              trackMockEvent({
+                name: "mock_pass_checkout_click",
+                deckSlug,
+                mockSlug: config.slug,
+                source: `mock:${config.slug}:landing:exam_pass`,
+                destinationUrl: checkoutUrl,
+              })
+            }
+          />
+          <p className="mt-2 text-center text-muted">One payment · {EXAM_PASS_REFUND_SHORT}</p>
+          <MockPassKeyForm
+            deckSlug={deckSlug}
+            mockSlug={config.slug}
+            onRedeemed={onRedeemed}
+            placement="start"
+            useStripeCheckout
+          />
         </>
       )}
       <details className="mt-3.5 text-sm text-navy" open={fullAccess || undefined}>
@@ -177,32 +203,6 @@ export function PracticeStart({
               View study materials
             </Link>
           ) : null}
-          {!fullAccess && (
-            <>
-              <ExamPassCheckoutCta
-                access={{ examPassActive: false }}
-                checkoutPath={checkoutUrl}
-                className="min-h-[52px] w-full rounded-[6px] bg-navy px-3 text-base font-semibold text-white hover:opacity-95"
-                onActivate={() =>
-                  trackMockEvent({
-                    name: "mock_pass_checkout_click",
-                    deckSlug,
-                    mockSlug: config.slug,
-                    source: `mock:${config.slug}:landing:exam_pass`,
-                    destinationUrl: checkoutUrl,
-                  })
-                }
-              />
-              <p className="text-center text-muted">One payment · {EXAM_PASS_REFUND_SHORT}</p>
-              <MockPassKeyForm
-                deckSlug={deckSlug}
-                mockSlug={config.slug}
-                onRedeemed={onRedeemed}
-                placement="start"
-                useStripeCheckout
-              />
-            </>
-          )}
           {alternate ? (
             <Link href={alternate.href} className="block underline">
               {alternate.label}
