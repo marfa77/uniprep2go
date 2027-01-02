@@ -52,10 +52,7 @@ export function DeckRelatedDecks({ deck }: DeckRelatedDecksProps) {
           </span>
         )}
       </h2>
-      <ul
-        className="mt-4 divide-y divide-[#18140f]/10 rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]"
-        data-dubai-light-surface=""
-      >
+      <ul className="mt-4 divide-y divide-[#18140f]/10 rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70">
         {familyLinks.map((link) => (
           <li key={link.href}>
             <Link

@@ -120,10 +120,10 @@ export function MobileSiteNav({
     <div
       className={cx(
         compact ? "relative" : "relative flex shrink-0 items-center gap-2",
-        !compact && (premiumDark ? "lg:hidden" : "xl:hidden"),
+        compact ? "relative" : "relative lg:hidden",
       )}
     >
-      {cta && !compact ? (
+      {cta && !compact && premiumDark ? (
         <Link
           className={
             premiumDark

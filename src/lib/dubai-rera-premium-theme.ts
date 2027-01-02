@@ -93,6 +93,33 @@ export function dubaiPremiumThemeCss(): string {
       [data-dubai-premium] nav[aria-label] span[aria-current="page"] {
         color: var(--dp-fg) !important;
       }
+      [data-dubai-premium] .dubai-topic-matrix table.max-sm\\:block thead {
+        display: none;
+      }
+      @media (max-width: 639px) {
+        [data-dubai-premium] .dubai-topic-matrix tbody tr {
+          display: block;
+          margin: 0.5rem;
+          padding: 0.75rem;
+          border-radius: 1rem;
+          border: 1px solid rgba(24, 20, 15, 0.1);
+          background: #fffaf0;
+        }
+        [data-dubai-premium] .dubai-topic-matrix tbody td {
+          display: block;
+          padding: 0.25rem 0;
+        }
+        [data-dubai-premium] .dubai-topic-matrix tbody td::before {
+          content: attr(data-label);
+          display: block;
+          font-family: ui-monospace, monospace;
+          font-size: 0.65rem;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #7a6e5a;
+          margin-bottom: 0.15rem;
+        }
+      }
       [data-dubai-premium] #certificate {
         --dp-fg: #e0d6c8;
         --dp-fg-muted: #d4cdc3;
@@ -104,10 +131,37 @@ export function dubaiPremiumThemeCss(): string {
       [data-dubai-premium] hr.border-line {
         border-color: var(--dp-border) !important;
       }
-      [data-dubai-premium] button.text-white,
-      [data-dubai-premium] [class*="bg-navy"],
-      [data-dubai-premium] a[class*="bg-navy"] {
+      [data-dubai-premium] :is(button, a).bg-navy,
+      [data-dubai-premium] :is(button, a)[class*=" bg-navy "],
+      [data-dubai-premium] :is(button, a).peer-checked\\:bg-navy,
+      [data-dubai-premium] :is(button, a).bg-navy-deep {
         color: #fffaf0 !important;
+      }
+      [data-dubai-premium] [data-deck-sticky-checkout] {
+        --dp-fg: #18140f;
+        --dp-fg-muted: #4f493e;
+        --dp-fg-heading: #18140f;
+        --dp-fg-link: #1f3a5f;
+        color: #18140f;
+        background-color: rgb(255 250 240 / 0.95);
+      }
+      [data-dubai-premium] [data-deck-sticky-checkout] a.border-navy,
+      [data-dubai-premium] [data-deck-sticky-checkout] a[class*="border-navy"] {
+        color: #1f3a5f !important;
+        background-color: #ffffff !important;
+      }
+      [data-dubai-premium] [data-deck-sticky-checkout] .bg-navy,
+      [data-dubai-premium] [data-deck-sticky-checkout] a.bg-navy {
+        color: #fffaf0 !important;
+      }
+      [data-dubai-premium]:not([data-dubai-light-surface]) .text-muted,
+      [data-dubai-premium] [data-dubai-surface="dark"] .text-muted,
+      [data-dubai-premium] .bg-\\[\\#0f141c\\] .text-muted,
+      [data-dubai-premium] .bg-\\[\\#080c12\\] .text-muted {
+        color: #d4cdc3 !important;
+      }
+      [data-dubai-premium] :is(p, li, td, th, h1, h2, h3, h4, h5, h6, summary):not(a) {
+        text-decoration: none !important;
       }
       [data-dubai-premium] footer nav a,
       [data-dubai-premium] footer a {
@@ -178,7 +232,7 @@ function surfaceTextRules(scope: string): string {
       ${scope} :is(h1, h2, h3, h4) {
         color: var(--dp-fg-heading) !important;
       }
-      ${scope} a:not([class*="bg-"]):not(button):not([role="button"]) {
+      ${scope} a[href]:not([class*="bg-"]):not(button):not([role="button"]) {
         color: var(--dp-fg-link) !important;
         text-decoration: underline;
         text-underline-offset: 0.2em;

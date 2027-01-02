@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * axe-core color-contrast on Dubai RERA money URLs (guest + simulated paid × 390 + 1280).
+ * axe-core color-contrast on Dubai RERA money URLs (guest + simulated paid).
+ * Scrolls for sticky bars; runs inside free practice test.
+ *
  * Usage: BASE_URL=http://127.0.0.1:3000 node scripts/dubai-rera-axe-contrast.mjs
  */
 import fs from "node:fs";
@@ -13,27 +15,36 @@ const EXAM_SLUG = "dubai-rera-broker-readiness-check";
 const outPath =
   process.env.OUT ?? path.join(process.cwd(), "tmp/dubai-rera-axe-contrast-results.json");
 
+const viewports = [
+  { key: "390", width: 390, height: 844 },
+  { key: "1024", width: 1024, height: 900 },
+  { key: "1280", width: 1280, height: 900 },
+  { key: "1440", width: 1440, height: 900 },
+];
+
 const pages = [
   {
-    id: "mock",
+    id: "mock-landing",
     path: `/mock-exams/${EXAM_SLUG}`,
     scroll: ["#certificate"],
   },
   {
+    id: "mock-practice",
+    path: `/mock-exams/${EXAM_SLUG}`,
+    scroll: [],
+    startPractice: true,
+  },
+  {
     id: "deck",
     path: `/decks/dubai-rera-broker-anki-deck`,
-    scroll: ["#certificate", "#sample-cards", "footer"],
+    scroll: ["#sample-cards", "#topic-matrix", "footer", "#deck-hero-cta"],
+    scrollSticky: true,
   },
   {
     id: "mock-certificate",
     path: `/mock-exams/${EXAM_SLUG}#certificate`,
     scroll: ["#certificate"],
   },
-];
-
-const viewports = [
-  { key: "390", width: 390, height: 844 },
-  { key: "1280", width: 1280, height: 900 },
 ];
 
 async function withPaidRoutes(context) {
@@ -89,6 +100,41 @@ async function runAxe(page) {
   };
 }
 
+async function preparePage(page, pageDef) {
+  for (const sel of pageDef.scroll ?? []) {
+    const loc = page.locator(sel).first();
+    if (await loc.count()) {
+      await loc.scrollIntoViewIfNeeded().catch(() => {});
+      await page.waitForTimeout(250);
+    }
+  }
+  if (pageDef.scrollSticky) {
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(400);
+    const sticky = page.locator("[data-deck-sticky-checkout]").first();
+    if (await sticky.count()) {
+      await sticky.scrollIntoViewIfNeeded().catch(() => {});
+      await page.waitForTimeout(200);
+    }
+  }
+  if (pageDef.startPractice) {
+    await page
+      .waitForFunction(
+        () => {
+          const btn = document.querySelector("#start-mock button");
+          return btn instanceof HTMLButtonElement && !btn.disabled;
+        },
+        { timeout: 90_000 },
+      )
+      .catch(() => null);
+    const start = page.getByRole("button", { name: /start free practice|resume free practice/i });
+    if (await start.count()) {
+      await start.first().click({ timeout: 15_000 }).catch(() => {});
+      await page.waitForTimeout(2000);
+    }
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({ headless: true });
   const report = { scannedAt: new Date().toISOString(), base, runs: {} };
@@ -102,14 +148,8 @@ async function main() {
         if (paid) await withPaidRoutes(context);
         const page = await context.newPage();
         await page.goto(`${base}${pageDef.path}`, { waitUntil: "networkidle", timeout: 120_000 });
-        await page.waitForTimeout(500);
-        for (const sel of pageDef.scroll) {
-          const loc = page.locator(sel).first();
-          if (await loc.count()) {
-            await loc.scrollIntoViewIfNeeded().catch(() => {});
-            await page.waitForTimeout(200);
-          }
-        }
+        await page.waitForTimeout(600);
+        await preparePage(page, pageDef);
         const axe = await runAxe(page);
         const key = `${pageDef.id}/${state}/${vp.key}`;
         report.runs[key] = {

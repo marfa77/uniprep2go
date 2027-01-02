@@ -14,18 +14,17 @@ import { dubaiPremium } from "@/lib/dubai-rera-broker-premium";
 export type { SiteHeaderCta };
 
 const headerLinksEn = [
-  { href: "/mock-exams", label: "Practice" },
+  { href: "/mock-exams", label: "Practice tests" },
   { href: "/decks", label: "Decks" },
   { href: "/certificates", label: "Certificates" },
-  { href: "/schools-and-employers", label: "Schools" },
+  { href: "/schools-and-employers", label: "Schools and employers" },
   { href: "/blog", label: "Blog" },
 ] as const;
 
 function defaultHeaderCta(): SiteHeaderCta {
   return {
     href: "/mock-exams",
-    label: "Free practice",
-    tone: "purchase",
+    label: "Free practice tests",
   };
 }
 
@@ -131,11 +130,12 @@ export async function SiteHeader({
                   : resolved.tone === "status"
                     ? dubaiPremium.siteHeaderCtaStatus
                     : dubaiPremium.siteHeaderNavLink
-                : resolved.tone === "purchase"
-                  ? btnPrimarySm
-                  : btnSecondarySm,
-              !premiumDark &&
-                "max-w-[11rem] whitespace-normal text-center leading-tight xl:max-w-none xl:whitespace-nowrap",
+                : resolved.tone === "status"
+                  ? btnSecondarySm
+                  : btnPrimarySm,
+              premiumDark &&
+                resolved.tone === "purchase" &&
+                "max-w-[11rem] whitespace-normal text-center leading-tight lg:max-w-none lg:whitespace-nowrap",
             )}
             href={resolved.href}
           >

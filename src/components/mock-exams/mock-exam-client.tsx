@@ -1259,6 +1259,7 @@ export function MockExamClient({
         error={startError}
         checkoutUrl={mockPassCheckoutUrl}
         alternate={lengthAlternate}
+        guestExamPassAboveFold={isDubaiReraBrokerMockSlug(config.slug)}
       />
     );
   }

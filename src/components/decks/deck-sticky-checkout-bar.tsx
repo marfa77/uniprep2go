@@ -28,6 +28,8 @@ type DeckStickyCheckoutBarProps = {
   practiceMockSlug?: string;
   practiceMockHref?: string;
   practiceMockLabel?: string;
+  /** Dubai deck only: hide bar when footer is near viewport (avoids covering footer links). */
+  dismissNearFooter?: boolean;
 };
 
 export function DeckStickyCheckoutBar({
@@ -42,6 +44,7 @@ export function DeckStickyCheckoutBar({
   practiceMockSlug: _practiceMockSlug,
   practiceMockHref,
   practiceMockLabel = "Free practice test",
+  dismissNearFooter = false,
 }: DeckStickyCheckoutBarProps) {
   const [heroVisible, setHeroVisible] = useState(true);
   const [footerNear, setFooterNear] = useState(false);
@@ -64,6 +67,7 @@ export function DeckStickyCheckoutBar({
   }, []);
 
   useEffect(() => {
+    if (!dismissNearFooter) return;
     const footer = document.querySelector("footer");
     if (!footer || typeof IntersectionObserver === "undefined") {
       return;
@@ -76,16 +80,16 @@ export function DeckStickyCheckoutBar({
     );
     observer.observe(footer);
     return () => observer.disconnect();
-  }, []);
+  }, [dismissNearFooter]);
 
-  if (heroVisible || footerNear) {
+  if (heroVisible || (dismissNearFooter && footerNear)) {
     return null;
   }
 
   const practiceLink = practiceMockHref ? (
     <Link
       className={
-        variant === "planned" ? btnPrimarySm : cx(btnSecondarySm, "hidden md:inline-flex")
+        variant === "planned" ? btnPrimarySm : cx(btnSecondarySm, "hidden sm:inline-flex")
       }
       href={practiceMockHref}
     >
@@ -105,30 +109,14 @@ export function DeckStickyCheckoutBar({
         {active}
       </span>
     ) : stripeCheckoutPath && stripeCheckoutPath.includes("kind=exam_pass") ? (
-      <ExamPassCheckoutCta
-        access={examAccess ?? {}}
-        checkoutPath={stripeCheckoutPath}
-        className={cx(
-          btnPrimarySm,
-          "box-border w-full min-w-0 max-w-none whitespace-normal text-center text-xs leading-tight px-3 py-2 sm:w-auto sm:max-w-[14rem] sm:text-sm",
-        )}
-      />
+      <ExamPassCheckoutCta access={examAccess ?? {}} checkoutPath={stripeCheckoutPath} className={btnPrimarySm} />
     ) : stripeCheckoutPath && checkoutCtaLabel ? (
-      <InternalStripeCheckoutCta
-        checkoutPath={stripeCheckoutPath}
-        className={cx(
-          btnPrimarySm,
-          "box-border w-full min-w-0 max-w-none whitespace-normal text-center text-xs leading-tight px-3 py-2 sm:w-auto sm:max-w-[14rem] sm:text-sm",
-        )}
-      >
+      <InternalStripeCheckoutCta checkoutPath={stripeCheckoutPath} className={btnPrimarySm}>
         {checkoutCtaLabel}
       </InternalStripeCheckoutCta>
     ) : checkoutUrl && checkoutCtaLabel ? (
       <TrackedCheckoutLink
-        className={cx(
-          btnPrimarySm,
-          "box-border w-full min-w-0 max-w-none whitespace-normal text-center text-xs leading-tight px-3 py-2 sm:w-auto sm:max-w-[14rem] sm:text-sm",
-        )}
+        className={btnPrimarySm}
         deckSlug={deckSlug}
         href={checkoutUrl}
         source="deck_page_sticky"
@@ -151,13 +139,14 @@ export function DeckStickyCheckoutBar({
         "fixed inset-x-0 z-40 border-t border-[#18140f]/15 bg-[#fffaf0]/95 backdrop-blur-sm motion-safe:transition-[bottom] motion-safe:duration-200",
         "bottom-0",
       )}
+      data-deck-sticky-checkout={dismissNearFooter ? "" : undefined}
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-10 sm:py-3">
-        <div className="min-w-0 hidden sm:block">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-10">
+        <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-[#18140f]">{shortName}</p>
           <p className="truncate text-xs text-[#5f5749]">{priceLabel}</p>
         </div>
-        <div className="flex w-full min-w-0 items-stretch justify-end gap-2 sm:w-auto sm:shrink-0 sm:items-center">
+        <div className="flex shrink-0 items-center gap-2">
           {variant === "buy" || variant === "mock-first" ? (
             <>
               {practiceLink}

@@ -6,6 +6,8 @@ type CollapsibleDetailsProps = {
   hint?: string;
   children: ReactNode;
   className?: string;
+  /** Dubai premium light panel token scope */
+  dubaiLightSurface?: boolean;
 };
 
 export function CollapsibleDetails({
@@ -14,11 +16,12 @@ export function CollapsibleDetails({
   hint,
   children,
   className = "",
+  dubaiLightSurface = false,
 }: CollapsibleDetailsProps) {
   return (
     <details
       className={`group mt-8 overflow-hidden rounded-3xl border border-[#18140f]/10 bg-[#fffaf0]/70 ${className}`}
-      data-dubai-light-surface=""
+      data-dubai-light-surface={dubaiLightSurface ? "" : undefined}
       id={id}
     >
       <summary className="cursor-pointer list-none px-5 py-4 sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">

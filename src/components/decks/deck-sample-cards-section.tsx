@@ -12,17 +12,27 @@ import {
 type DeckSampleCardsSectionProps = {
   format: Deck["format"];
   sampleCards: Deck["sampleCards"];
+  /** Text-only MCQ samples (no screenshot): hide duplicate hero question. */
+  textOnlyMcq?: boolean;
+  dubaiLightSurface?: boolean;
 };
 
 export function DeckSampleCardsSection({
   format,
   sampleCards,
+  textOnlyMcq = false,
+  dubaiLightSurface = false,
 }: DeckSampleCardsSectionProps) {
   const lightboxSlides = buildDeckSampleLightboxSlides(sampleCards, format);
 
   return (
     <DeckSampleLightboxProvider slides={lightboxSlides}>
-      <section id="sample-cards" className="mt-12" data-deck-sample>
+      <section
+        id="sample-cards"
+        className="mt-12"
+        data-deck-sample={dubaiLightSurface ? "" : undefined}
+        data-dubai-light-surface={dubaiLightSurface ? "" : undefined}
+      >
         <h2 className="text-2xl tracking-tight">
           {format === "PDF" ? "PDF previews" : "Sample cards"}
         </h2>
@@ -41,11 +51,13 @@ export function DeckSampleCardsSection({
               format={format}
               key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
               lightboxIndex={deckSampleLightboxIndex(lightboxSlides, card)}
+              textOnlyMcq={textOnlyMcq}
             />
           ))}
         </div>
         {sampleCards.length > 1 ? (
           <CollapsibleDetails
+            dubaiLightSurface={dubaiLightSurface}
             summary={`Show ${sampleCards.length - 1} more ${format === "PDF" ? "PDF previews" : "sample cards"}`}
           >
             <div className="space-y-6">
@@ -55,6 +67,7 @@ export function DeckSampleCardsSection({
                   format={format}
                   key={`${card.question}-${card.imageUrl}-${card.audioUrl ?? ""}`}
                   lightboxIndex={deckSampleLightboxIndex(lightboxSlides, card)}
+                  textOnlyMcq={textOnlyMcq}
                 />
               ))}
             </div>

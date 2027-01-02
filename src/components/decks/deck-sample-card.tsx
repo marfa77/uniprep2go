@@ -8,6 +8,7 @@ type DeckSampleCardProps = {
   card: SampleCard;
   format: Deck["format"];
   lightboxIndex?: number;
+  textOnlyMcq?: boolean;
 };
 
 function AudioLine({ label, src }: { label?: string; src: string }) {
@@ -28,7 +29,7 @@ function AudioLine({ label, src }: { label?: string; src: string }) {
  * render at up to 380px wide — the smallest width where card text stays readable — and open full size
  * on click. Front/back text sits beside the screenshot on desktop.
  */
-export function DeckSampleCard({ card, format, lightboxIndex }: DeckSampleCardProps) {
+export function DeckSampleCard({ card, format, lightboxIndex, textOnlyMcq = false }: DeckSampleCardProps) {
   if (format === "PDF") {
     return (
       <article className="overflow-hidden rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]">
@@ -68,7 +69,7 @@ export function DeckSampleCard({ card, format, lightboxIndex }: DeckSampleCardPr
             src={card.imageUrl}
           />
         </div>
-      ) : (
+      ) : textOnlyMcq ? null : (
         <div className="flex min-h-48 items-center justify-center bg-gradient-to-br from-[#f4dccf] via-[#fff8f0] to-[#f6efe8] px-6 py-10 text-center">
           <p className="text-2xl font-semibold text-[#18140f]">{card.question}</p>
         </div>

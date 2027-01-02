@@ -425,7 +425,13 @@ export function MockRunner({
   const question = (
       <div className={practice ? "[overflow-wrap:anywhere]" : "rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-3 sm:rounded-3xl sm:p-8"}>
         {practice ? (
-          <p className="mb-2 text-[12px] font-semibold tracking-wide text-muted">
+          <p
+            className={
+              dubaiRunner
+                ? "mb-2 text-[12px] font-semibold tracking-wide text-[#d4cdc3]"
+                : "mb-2 text-[12px] font-semibold tracking-wide text-muted"
+            }
+          >
             {topicLabel === "Ethical and Professional Standards" ? "Ethics" : topicLabel} · {isLearn ? runnerCopy.learnBadge : runnerCopy.examBadge} mode
           </p>
         ) : null}
@@ -583,7 +589,13 @@ export function MockRunner({
               <span className="truncate text-[15px] font-semibold tracking-tight">{practiceTitle}</span>
             </div>
             <div className="flex shrink-0 items-center gap-3 text-[13px] tabular-nums">
-              <span className="font-semibold text-muted">{currentIndex + 1} / {questions.length}</span>
+              <span
+                className={
+                  dubaiRunner ? "font-semibold text-[#d4cdc3]" : "font-semibold text-muted"
+                }
+              >
+                {currentIndex + 1} / {questions.length}
+              </span>
               {isLearn ? (
                 <span className="font-medium">{answeredCount} answered</span>
               ) : (

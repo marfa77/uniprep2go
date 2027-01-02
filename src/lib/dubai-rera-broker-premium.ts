@@ -26,6 +26,14 @@ export function usesDubaiReraBrokerPremiumChrome(slug: string): boolean {
   return isDubaiReraBrokerMockSlug(slug) || isDubaiReraBrokerDeckSlug(slug);
 }
 
+/** Buyer-facing deck hero (not internal SEO headline). */
+export const DUBAI_RERA_DECK_HERO_HEADLINE =
+  "Dubai Real Estate Broker (DLD / RERA) Exam Prep";
+
+export function dubaiReraDeckHeroLead(bankItems: number, sessionQuestions: number, freePreview: number): string {
+  return `Timed practice tests for the DLD broker pathway: free ${freePreview}-question diagnostic, ${sessionQuestions}-question full mocks, and a ${bankItems}-question curated bank. Unofficial UniPrep2Go content — not DLD or RERA exam papers.`;
+}
+
 /** Tailwind bundles for landing chrome (WCAG AA on navy panels). */
 export const dubaiPremium = {
   pageMain: "min-h-screen bg-[#080c12] text-[#f2ebe0]",
@@ -46,9 +54,9 @@ export const dubaiPremium = {
     "font-medium text-[#e0d6c8] underline-offset-4 hover:text-[#f5edd8] hover:underline whitespace-nowrap px-1 text-[0.8125rem] xl:text-sm",
   siteHeaderLogo: "shrink-0 font-serif text-xl font-normal tracking-tight text-[#f5edd8] xl:text-2xl",
   siteHeaderCtaPurchase:
-    "inline-flex min-h-10 max-w-[11rem] items-center justify-center rounded-md border border-[#c9a962]/45 bg-gradient-to-b from-[#c9a962]/25 to-[#8a6d2e]/20 px-3 py-2 text-center text-[0.8125rem] font-semibold leading-tight text-[#f5edd8] shadow-sm transition hover:border-[#d4bc7a]/60 lg:max-w-none lg:whitespace-nowrap lg:text-sm",
+    "inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-[#c9a962]/45 bg-gradient-to-b from-[#c9a962]/25 to-[#8a6d2e]/20 px-3 py-2 text-center text-[0.8125rem] font-semibold leading-tight whitespace-nowrap text-[#f5edd8] shadow-sm transition hover:border-[#d4bc7a]/60 lg:text-sm",
   siteHeaderCtaStatus:
-    "inline-flex min-h-10 items-center justify-center rounded-md border border-[#3d6b4a]/50 bg-[#1a2e22]/80 px-3 py-2 text-center text-[0.8125rem] font-semibold leading-tight text-[#d8f0e0] xl:text-sm",
+    "inline-flex min-h-10 shrink-0 items-center justify-center rounded-md border border-[#3d6b4a]/50 bg-[#1a2e22]/80 px-3 py-2 text-center text-[0.8125rem] font-semibold leading-tight whitespace-nowrap text-[#d8f0e0] lg:text-sm",
   practiceHeader:
     "border-t-4 border-[#c9a962]/45 border-b border-[#c9a962]/15 bg-[#060a10]",
   runnerShell:

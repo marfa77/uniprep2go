@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { PRODUCT_ACCESS_REFRESH_EVENT, fetchClientProductAccess } from "@/lib/mock-exams/client-access";
+import {
+  PRODUCT_ACCESS_REFRESH_EVENT,
+  bankPassBadgeLabel,
+  fetchClientProductAccess,
+  mockPassBadgeLabel,
+} from "@/lib/mock-exams/client-access";
 import { siteHeaderBadgeLabels } from "@/lib/site-header-access";
 import { cx } from "@/lib/ui-button-classes";
 
@@ -30,9 +35,17 @@ export function SiteAccessBadges({
   const [labels, setLabels] = useState<string[]>(initialLabels ?? []);
 
   const refresh = useCallback(async () => {
-    const access = await fetchClientProductAccess(true, examSlug ?? undefined);
-    setLabels(siteHeaderBadgeLabels(access, { examSlug }));
-  }, [examSlug]);
+    if (premiumDark || examSlug) {
+      const access = await fetchClientProductAccess(true, examSlug ?? undefined);
+      setLabels(siteHeaderBadgeLabels(access, { examSlug }));
+      return;
+    }
+    const access = await fetchClientProductAccess(true);
+    const next = [mockPassBadgeLabel(access), bankPassBadgeLabel(access)].filter(
+      (label): label is string => Boolean(label),
+    );
+    setLabels(next);
+  }, [examSlug, premiumDark]);
 
   useEffect(() => {
     void refresh();

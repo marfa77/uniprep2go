@@ -36,8 +36,8 @@ export function applyDubaiReraStripeExamPassLaunch(deck: Deck): Deck {
     checkoutSeller: "PixID Studio",
     checkoutUrl: checkoutPath,
     title: `${deck.shortName} — Exam Pass & practice tests`,
-    subtitle: `Unlimited timed Dubai broker mocks from a ${bankLabel}-item practice bank — Exam Pass on Stripe. No separate Anki .apkg download yet.`,
-    directAnswer: `This page sells the $${EXAM_PASS_PRICE_USD} Exam Pass for the Dubai broker practice test at uniprep2go.study${mockPath}: unlimited full-length mocks, on-site question review, and topic scoring from a ${bankLabel}-item curated bank. A downloadable Anki deck (.apkg) is not sold on this SKU yet. Study with the free diagnostic and paid mocks first. Unofficial practice; not DLD or RERA material.`,
+    subtitle: `${bankLabel} curated practice questions with free diagnostic and unlimited timed mocks via Exam Pass.`,
+    directAnswer: `Exam Pass ($${EXAM_PASS_PRICE_USD} USD, lifetime) unlocks full-length Dubai broker readiness mocks at uniprep2go.study${mockPath}, topic scoring, and explanations from a ${bankLabel}-question curated bank. Start with the free diagnostic on the mock page. Unofficial practice; not affiliated with DLD or RERA.`,
     lastUpdated: "2027-01-02",
     facts: {
       cards: `${bankLabel}-item practice bank (mock)`,
