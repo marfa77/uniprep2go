@@ -32,6 +32,7 @@ type PracticeStartProps = {
   error: string | null;
   checkoutUrl: string;
   alternate?: { href: string; label: string };
+  stickyBarClassName?: string;
 };
 
 export function PracticeStart({
@@ -50,6 +51,7 @@ export function PracticeStart({
   error,
   checkoutUrl,
   alternate,
+  stickyBarClassName,
 }: PracticeStartProps) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   const count = fullAccess ? config.questionCount : freeQuestionCount;
@@ -96,6 +98,7 @@ export function PracticeStart({
         label={startLabel}
         onClick={onStart}
         starting={starting}
+        stickyBarClassName={stickyBarClassName}
       />
 
       <fieldset
@@ -138,18 +141,13 @@ export function PracticeStart({
         </p>
       ) : null}
 
-      <hr className="my-6 border-line sm:my-7" />
-      {!fullAccess ? (
-        <details className="group">
-          <summary className="cursor-pointer list-none font-sans! text-[15px] font-semibold! tracking-normal! [&::-webkit-details-marker]:hidden">
-            <div className="flex items-baseline justify-between gap-4">
-              <span>{title} Exam Pass</span>
-              <span className="font-mono text-sm font-medium whitespace-nowrap">${EXAM_PASS_PRICE_USD} once</span>
-            </div>
-            <span className="mt-1 block text-sm font-normal text-navy group-open:hidden">
-              See unlimited mock details →
-            </span>
-          </summary>
+      <hr className="my-7 border-line" />
+      {!fullAccess && (
+        <>
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-sans! text-[15px] font-semibold! tracking-normal!">{title} Exam Pass</h2>
+            <span className="font-mono text-sm font-medium whitespace-nowrap">${EXAM_PASS_PRICE_USD} once</span>
+          </div>
           <ul className="mt-3 space-y-1.5 text-sm leading-[1.45] text-muted">
             <li>
               Unlimited {config.questionCount}-question mocks · {config.durationMinutes} min each
@@ -163,20 +161,24 @@ export function PracticeStart({
             </li>
             {materials.length > 0 ? <li>{new Intl.ListFormat("en").format(materials)}</li> : null}
           </ul>
-          <details className="mt-3.5 text-sm text-navy">
-            <summary className="cursor-pointer list-none font-medium hover:underline [&::-webkit-details-marker]:hidden">
-              See what’s included →
-            </summary>
-            <div className="mt-3 space-y-3">
-              <p className="text-muted">{config.topics.map((topic) => topic.label).join(" · ")}</p>
-              <Link className="block underline underline-offset-4" href={`/mock-exams/${config.slug}/cards`}>
-                Preview question bank
-              </Link>
-              {hasDeck ? (
-                <Link className="block underline underline-offset-4" href={`/decks/${deckSlug}`}>
-                  View study materials
-                </Link>
-              ) : null}
+        </>
+      )}
+      <details className="mt-3.5 text-sm text-navy" open={fullAccess || undefined}>
+        <summary className="cursor-pointer list-none font-medium hover:underline [&::-webkit-details-marker]:hidden">
+          {fullAccess ? "Your study materials" : "See what’s included →"}
+        </summary>
+        <div className="mt-3 space-y-3">
+          <p className="text-muted">{config.topics.map((topic) => topic.label).join(" · ")}</p>
+          <Link className="block underline underline-offset-4" href={`/mock-exams/${config.slug}/cards`}>
+            {fullAccess ? "Open question bank" : "Preview question bank"}
+          </Link>
+          {hasDeck ? (
+            <Link className="block underline underline-offset-4" href={`/decks/${deckSlug}`}>
+              View study materials
+            </Link>
+          ) : null}
+          {!fullAccess && (
+            <>
               <ExamPassCheckoutCta
                 access={{ examPassActive: false }}
                 checkoutPath={checkoutUrl}
@@ -199,38 +201,20 @@ export function PracticeStart({
                 placement="start"
                 useStripeCheckout
               />
-              {alternate ? (
-                <Link href={alternate.href} className="block underline">
-                  {alternate.label}
-                </Link>
-              ) : null}
-            </div>
-          </details>
-        </details>
-      ) : (
-        <details className="mt-3.5 text-sm text-navy" open={fullAccess || undefined}>
-          <summary className="cursor-pointer list-none font-medium hover:underline [&::-webkit-details-marker]:hidden">
-            Your study materials
-          </summary>
-          <div className="mt-3 space-y-3">
-            <p className="text-muted">{config.topics.map((topic) => topic.label).join(" · ")}</p>
-            <Link className="block underline underline-offset-4" href={`/mock-exams/${config.slug}/cards`}>
-              Open question bank
+            </>
+          )}
+          {alternate ? (
+            <Link href={alternate.href} className="block underline">
+              {alternate.label}
             </Link>
-            {hasDeck ? (
-              <Link className="block underline underline-offset-4" href={`/decks/${deckSlug}`}>
-                View study materials
-              </Link>
-            ) : null}
-          </div>
-        </details>
-      )}
-      <p className="mt-auto pt-6 text-xs leading-[1.45] text-muted sm:pt-8">
+          ) : null}
+        </div>
+      </details>
+      <p className="mt-auto pt-8 text-xs leading-[1.45] text-muted">
         {config.examBody === "CFA Institute"
           ? "Independent prep. Not affiliated with or endorsed by CFA Institute."
           : config.disclaimer}
       </p>
-      <div className="h-[calc(4.5rem+env(safe-area-inset-bottom))] shrink-0 sm:hidden" aria-hidden />
     </section>
   );
 }

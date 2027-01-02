@@ -1,7 +1,7 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { btnFocus, cx } from "@/lib/ui-button-classes";
 
 export type MockLandingStartCtaProps = {
@@ -15,6 +15,8 @@ export type MockLandingStartCtaProps = {
   /** Fixed bottom duplicate on narrow screens (hidden from `sm` up). */
   stickyOnMobile?: boolean;
   className?: string;
+  /** Sticky bar surface (default light practice page). */
+  stickyBarClassName?: string;
 };
 
 const primaryClass = cx(
@@ -49,6 +51,8 @@ function StartButton({
   );
 }
 
+const STICKY_PAD_VAR = "--mock-sticky-cta-pad";
+
 export function MockLandingStartCta({
   id = "mock-landing-start-btn",
   label,
@@ -58,14 +62,77 @@ export function MockLandingStartCta({
   starting,
   stickyOnMobile = true,
   className,
+  stickyBarClassName = "border-t border-line bg-[#f8f5ed]/95 backdrop-blur-sm",
 }: MockLandingStartCtaProps) {
   const [mounted, setMounted] = useState(false);
+  const [showSticky, setShowSticky] = useState(false);
+  const inlineRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => setMounted(true), []);
 
+  useEffect(() => {
+    if (!mounted || !stickyOnMobile || disabled) {
+      setShowSticky(false);
+      return;
+    }
+    const inline = inlineRef.current;
+    if (!inline) return;
+
+    const footer = document.querySelector("footer");
+    const observers: IntersectionObserver[] = [];
+    const visible = { inline: false, footer: false };
+
+    const sync = () => {
+      setShowSticky(!visible.inline && !visible.footer);
+    };
+
+    const mk = (el: Element, key: "inline" | "footer") => {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          visible[key] = entries.some((e) => e.isIntersecting);
+          sync();
+        },
+        { root: null, threshold: 0.12 },
+      );
+      obs.observe(el);
+      observers.push(obs);
+    };
+
+    mk(inline, "inline");
+    if (footer) {
+      mk(footer, "footer");
+    } else {
+      visible.footer = false;
+    }
+    sync();
+
+    return () => observers.forEach((o) => o.disconnect());
+  }, [disabled, mounted, stickyOnMobile]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (showSticky) {
+      root.dataset.mockStickyPad = "";
+      root.style.setProperty(STICKY_PAD_VAR, "calc(4.75rem + env(safe-area-inset-bottom))");
+    } else {
+      delete root.dataset.mockStickyPad;
+      root.style.removeProperty(STICKY_PAD_VAR);
+    }
+    return () => {
+      delete root.dataset.mockStickyPad;
+      root.style.removeProperty(STICKY_PAD_VAR);
+    };
+  }, [showSticky]);
+
   const sticky =
-    stickyOnMobile && mounted && !disabled
+    showSticky && mounted
       ? createPortal(
-          <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[#f8f5ed]/95 px-5 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:hidden">
+          <div
+            className={cx(
+              "fixed inset-x-0 bottom-0 z-50 px-5 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden",
+              stickyBarClassName,
+            )}
+          >
             <div className="mx-auto max-w-2xl">
               <StartButton
                 buttonId={`${id}-sticky`}
@@ -81,7 +148,7 @@ export function MockLandingStartCta({
       : null;
 
   return (
-    <div className={className}>
+    <div className={className} ref={inlineRef}>
       <StartButton
         buttonId={id}
         label={label}
@@ -98,8 +165,6 @@ export function MockLandingStartCta({
         </p>
       ) : null}
       {sticky}
-      {/* Room for the fixed bar so the disclaimer is not hidden behind it. */}
-      {stickyOnMobile ? <div className="h-2 sm:hidden" aria-hidden /> : null}
     </div>
   );
 }

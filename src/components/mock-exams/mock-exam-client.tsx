@@ -62,6 +62,7 @@ const MockReportPanel = dynamic(
 import { MockResultUpsell } from "./mock-result-upsell";
 import { PracticeStart, type PracticeIntro } from "./practice-start";
 import { MockLandingStartCta } from "./mock-landing-start-cta";
+import { isDubaiReraBrokerMockSlug } from "@/lib/dubai-rera-broker-premium";
 import { PracticeResults } from "./practice-results";
 import { CertificateEarnedCard } from "@/components/certificates/certificate-earned-card";
 import type { CertificateClaim } from "@/lib/certificates/certificate";
@@ -1265,6 +1266,11 @@ export function MockExamClient({
         error={startError}
         checkoutUrl={mockPassCheckoutUrl}
         alternate={lengthAlternate}
+        stickyBarClassName={
+          isDubaiReraBrokerMockSlug(config.slug)
+            ? "border-t border-[#c9a962]/25 bg-[#0f141c]/95 backdrop-blur-sm"
+            : undefined
+        }
       />
     );
   }

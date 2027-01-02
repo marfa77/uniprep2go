@@ -36,6 +36,10 @@
   --shadow-2xl: 0 0 #0000;
 }
 
+html[data-mock-sticky-pad] main {
+  padding-bottom: var(--mock-sticky-cta-pad);
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
