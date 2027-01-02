@@ -7,6 +7,7 @@ import { SiteAccessBadges } from "@/components/site-access-badges";
 import type { SiteHeaderCta } from "@/lib/site-header-access";
 import { btnPrimarySm, btnSecondarySm } from "@/lib/ui-button-classes";
 import { dubaiPremium } from "@/lib/dubai-rera-broker-premium";
+import { useExamPassAccessUi } from "@/lib/use-exam-pass-access-ui";
 import { btnFocus, cx } from "@/lib/ui-button-classes";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
@@ -35,6 +36,8 @@ export function MobileSiteNav({
   examSlug,
   initialBadgeLabels,
   premiumDark = false,
+  hidePurchaseCta = false,
+  initialExamPassActive = false,
 }: {
   authHref?: string;
   authLabel?: string;
@@ -47,7 +50,13 @@ export function MobileSiteNav({
   /** Test / Storybook: render the panel open on first paint. */
   defaultOpen?: boolean;
   premiumDark?: boolean;
+  hidePurchaseCta?: boolean;
+  initialExamPassActive?: boolean;
 }) {
+  const access = useExamPassAccessUi(examSlug ?? undefined, {
+    examPassActive: initialExamPassActive,
+  });
+  const paidHeaderCta = hidePurchaseCta || Boolean(access.examPassActive);
   const nav =
     chromeLocale && chromeLocale !== "en" ? getCivicSiteNavCopy(chromeLocale) : null;
   const navLinks = nav
@@ -123,7 +132,7 @@ export function MobileSiteNav({
         compact ? "relative" : "relative lg:hidden",
       )}
     >
-      {cta && !compact && premiumDark ? (
+      {cta && !compact && premiumDark && !paidHeaderCta ? (
         <Link
           className={cx(
             premiumDark

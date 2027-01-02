@@ -9,6 +9,7 @@ import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
 import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
 import type { SiteHeaderCta } from "@/lib/site-header-access";
+import { SiteHeaderPurchaseCta } from "@/components/site-header-purchase-cta";
 import { dubaiPremium } from "@/lib/dubai-rera-broker-premium";
 
 export type { SiteHeaderCta };
@@ -36,6 +37,7 @@ export async function SiteHeader({
   initialBadgeLabels,
   premiumDark = false,
   hidePurchaseCta = false,
+  initialExamPassActive = false,
 }: {
   cta?: SiteHeaderCta;
   practice?: boolean;
@@ -46,6 +48,7 @@ export async function SiteHeader({
   premiumDark?: boolean;
   /** Dubai paid state: badge only, no header buy chip. */
   hidePurchaseCta?: boolean;
+  initialExamPassActive?: boolean;
   /** Localized mobile nav chrome (civic mock pages). */
   chromeLocale?: MockRunnerUiLocale | null;
 }) {
@@ -95,7 +98,12 @@ export async function SiteHeader({
         }
       >
         <Link
-          className={cx(premiumDark ? dubaiPremium.siteHeaderLogo : "shrink-0 font-serif text-xl font-normal tracking-tight text-ink xl:text-2xl", btnFocus)}
+          className={cx(
+            premiumDark
+              ? dubaiPremium.siteHeaderLogo
+              : "font-serif text-2xl font-normal tracking-tight text-ink",
+            btnFocus,
+          )}
           href="/"
           aria-label={nav?.homeAriaLabel ?? `${siteConfig.name} home`}
         >
@@ -128,34 +136,22 @@ export async function SiteHeader({
           >
             {authLabel}
           </Link>
-          {hidePurchaseCta ? null : (
-            <Link
-              className={cx(
-                premiumDark
-                  ? resolved.tone === "purchase"
-                    ? dubaiPremium.siteHeaderCtaPurchase
-                    : resolved.tone === "status"
-                      ? dubaiPremium.siteHeaderCtaStatus
-                      : dubaiPremium.siteHeaderNavLink
-                  : resolved.tone === "status"
-                    ? btnSecondarySm
-                    : btnPrimarySm,
-                premiumDark &&
-                  resolved.tone === "purchase" &&
-                  "max-w-[11rem] whitespace-normal text-center leading-tight lg:max-w-none lg:whitespace-nowrap",
-              )}
-              href={resolved.href}
-            >
-              {resolved.label}
-            </Link>
-          )}
+          <SiteHeaderPurchaseCta
+            cta={resolved}
+            examSlug={examSlug}
+            hidePurchaseCta={hidePurchaseCta}
+            initialExamPassActive={initialExamPassActive || Boolean(initialBadgeLabels?.length)}
+            premiumDark={premiumDark}
+          />
         </div>
         <MobileSiteNav
           authHref={authHref}
           authLabel={authLabel}
           chromeLocale={chromeLocale}
-          cta={hidePurchaseCta ? undefined : resolved}
+          cta={resolved}
           examSlug={examSlug}
+          hidePurchaseCta={hidePurchaseCta}
+          initialExamPassActive={initialExamPassActive || Boolean(initialBadgeLabels?.length)}
           initialBadgeLabels={initialBadgeLabels}
           premiumDark={premiumDark}
           menuLabel={

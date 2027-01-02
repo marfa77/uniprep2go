@@ -15,7 +15,7 @@ export const dubaiReraBrokerDeckEditorial: DeckEditorialBundle = {
       heading: "What these Dubai broker cards are built for",
       paragraphs: [
         `Dubai only: Dubai Land Department (DLD) runs exam registration and the Real Estate Brokerage Exam after you complete training at a **DLD-accredited institute**. RERA rules govern brokerage advertising, Trakheesi permits, Ejari tenancy registration, escrow for off-plan sales, and the smart-contract forms (A, B, F and related workflows) that brokers see daily. The linked [Dubai broker practice test](/mock-exams/dubai-rera-broker-readiness-check) draws from **${BANK_CARDS} practice questions** covering those themes in **DLD Real Estate Brokerage Practice Guide (2024)** sample style — **independent practice**, not official DLD or institute exam papers.`,
-        "Purchase **Exam Pass** on this page for unlimited timed mocks and on-site review. A separate Anki .apkg is not sold on this SKU yet. UniPrep2Go is not affiliated with DLD, RERA or any accredited training centre.",
+        "Purchase **Exam Pass** on this page for unlimited timed mocks, topic reports, and on-site question review. UniPrep2Go is not affiliated with DLD, RERA or any accredited training centre.",
       ],
     },
     {
@@ -23,7 +23,7 @@ export const dubaiReraBrokerDeckEditorial: DeckEditorialBundle = {
       paragraphs: [
         "Start with the fixed 25-question free preview on the mock page to see which of the four topics (licensing, property law, contracts/off-plan, tenancy and maths) feels weakest. Use Exam Pass for full 60-question, 75-minute timed runs and redo explanations on every miss until the rule sticks.",
         "The official exam bulletin may differ on sitting length and scored item count — treat our mock as readiness practice only. Pair repeats with DLD's published Practice Guide so you recognise Form A versus Form B, Ejari registration steps, and escrow marketing rules brokers quote daily.",
-        "When an Anki export ships later, it will come from the same bank; until then, study through mocks, the on-site flip view, and your own notes on Trakheesi compliance and renewal fees for your first year in brokerage.",
+        "Between mocks, use the on-site flip view on weak topics and keep DLD's Practice Guide open for Form A versus Form B, Ejari steps, and escrow marketing rules you quote with clients.",
       ],
     },
   ],

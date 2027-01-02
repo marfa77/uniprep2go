@@ -32,7 +32,7 @@ export const DUBAI_RERA_DECK_HERO_HEADLINE =
   "Dubai Real Estate Broker (DLD / RERA) Exam Prep";
 
 export function dubaiReraDeckHeroLead(bankItems: number, sessionQuestions: number, freePreview: number): string {
-  return `Timed practice tests for the DLD broker pathway: free ${freePreview}-question diagnostic, ${sessionQuestions}-question full mocks, and a ${bankItems}-question curated bank. Unofficial UniPrep2Go content — not DLD or RERA exam papers.`;
+  return `Timed practice tests for the DLD broker pathway: free ${freePreview}-question diagnostic, ${sessionQuestions}-question full mocks, and ${bankItems} practice questions. Unofficial UniPrep2Go content — not DLD or RERA exam papers.`;
 }
 
 /** Tailwind bundles for landing chrome (WCAG AA on navy panels). */

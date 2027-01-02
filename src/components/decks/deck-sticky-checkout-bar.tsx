@@ -13,6 +13,7 @@ import {
   isInternalStripeCheckoutHref,
   normalizeInternalStripeCheckoutHref,
 } from "@/lib/stripe/checkout-href-client";
+import { useExamPassAccessUi } from "@/lib/use-exam-pass-access-ui";
 import { btnPrimarySm, btnSecondarySm, cx } from "@/lib/ui-button-classes";
 
 type DeckStickyCheckoutBarProps = {
@@ -43,7 +44,7 @@ export function DeckStickyCheckoutBar({
   checkoutPath,
   checkoutCtaLabel,
   examAccess,
-  practiceMockSlug: _practiceMockSlug,
+  practiceMockSlug,
   practiceMockHref,
   practiceMockLabel = "Free practice test",
   dismissNearFooter = false,
@@ -85,9 +86,16 @@ export function DeckStickyCheckoutBar({
     return () => observer.disconnect();
   }, [dismissNearFooter]);
 
-  const active = examAccess ? examPassAccessLabel(examAccess) : null;
+  const clientAccess = useExamPassAccessUi(practiceMockSlug, examAccess);
+  const active = examPassAccessLabel(clientAccess);
+  const hidePurchase = Boolean(clientAccess.examPassActive);
 
-  if (heroVisible || (dismissNearFooter && footerNear) || (dismissNearFooter && active)) {
+  if (
+    heroVisible ||
+    (dismissNearFooter && footerNear) ||
+    (dismissNearFooter && hidePurchase) ||
+    hidePurchase
+  ) {
     return null;
   }
 
@@ -108,13 +116,9 @@ export function DeckStickyCheckoutBar({
       : null;
 
   const checkoutLink =
-    active ? (
-      <span className={`${btnPrimarySm} pointer-events-none opacity-90`} role="status">
-        {active}
-      </span>
-    ) : stripeCheckoutPath && stripeCheckoutPath.includes("kind=exam_pass") ? (
+    hidePurchase ? null : stripeCheckoutPath && stripeCheckoutPath.includes("kind=exam_pass") ? (
       <ExamPassCheckoutCta
-        access={examAccess ?? {}}
+        access={clientAccess}
         checkoutPath={stripeCheckoutPath}
         className={cx(
           btnPrimarySm,

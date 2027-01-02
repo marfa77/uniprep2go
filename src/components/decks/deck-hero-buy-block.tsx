@@ -24,6 +24,7 @@ import { freeDiagnosticLinkText, resolveFreeQuestionCount } from "@/lib/mock-exa
 import { formatCompactDeckPurchases } from "@/lib/social-proof";
 import { EXAM_PASS_REFUND_SHORT } from "@/lib/storefront-catalog";
 import { isDubaiReraBrokerDeckSlug } from "@/lib/dubai-rera-broker-premium";
+import { useExamPassAccessUi } from "@/lib/use-exam-pass-access-ui";
 import { btnPrimary } from "@/lib/ui-button-classes";
 
 /** Minimal deck fields for the client buy block — full catalog stays on the server. */
@@ -48,6 +49,8 @@ type DeckHeroBuyBlockProps = {
   checkoutPath: string;
   deliveryLine: string;
   examAccess?: ExamPassAccessUi | null;
+  /** Mock slug for client-side Exam Pass refresh (Dubai + Exam Pass SKUs). */
+  examSlugForAccess?: string;
   practiceMock?: DeckHeroPracticeMock;
   /** Text link shown when there is no free diagnostic to point at. */
   secondaryLink?: { href: string; label: string };
@@ -66,6 +69,7 @@ export function DeckHeroBuyBlock({
   checkoutPath,
   deliveryLine,
   examAccess,
+  examSlugForAccess,
   practiceMock,
   secondaryLink,
   hasDeck = true,
@@ -73,7 +77,9 @@ export function DeckHeroBuyBlock({
   examPassPriceHeadline,
   productName,
 }: DeckHeroBuyBlockProps) {
-  const active = examAccess ? examPassAccessLabel(examAccess) : null;
+  const clientAccess = useExamPassAccessUi(examSlugForAccess, examAccess);
+  const active = examPassAccessLabel(clientAccess);
+  const hidePurchase = Boolean(clientAccess.examPassActive);
   const liveMock = practiceMock?.status === "live" ? practiceMock : undefined;
   const purchases = publicDeckPurchaseCount(deck.slug);
   const cardCount = Number(deck.facts.cards.match(/^\d+/)?.[0]) || undefined;
@@ -81,9 +87,9 @@ export function DeckHeroBuyBlock({
   const frenchDeck = isFrExamenCiviqueDeckSlug(deck.slug);
   const flandersDeck = isFlandersMoDeckSlug(deck.slug);
   const dubaiDeck = isDubaiReraBrokerDeckSlug(deck.slug);
-  const dubaiExamPassOwned = dubaiDeck && Boolean(active) && isExamPass;
+  const dubaiExamPassOwned = dubaiDeck && hidePurchase && isExamPass;
   const shownPrice =
-    dubaiExamPassOwned
+    hidePurchase && isExamPass
       ? null
       : isExamPass
         ? frenchDeck
@@ -108,7 +114,7 @@ export function DeckHeroBuyBlock({
           {shownPrice}
         </p>
       ) : null}
-      {isExamPass ? (
+      {isExamPass && !hidePurchase ? (
         <ExamPassWhatsInside
           cardCount={hasDeck ? cardCount : undefined}
           className="mt-3"
@@ -127,19 +133,15 @@ export function DeckHeroBuyBlock({
       ) : null}
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <div id={isFlandersMoDeckSlug(deck.slug) ? "buy" : undefined}>
-          {dubaiExamPassOwned ? (
-            liveMock ? (
+          {hidePurchase && isExamPass ? (
+            dubaiDeck && liveMock ? (
               <Link className={btnPrimary} href={`/mock-exams/${liveMock.slug}`}>
                 Start full {liveMock.questionCount}-question mock
               </Link>
             ) : null
-          ) : active ? (
-            <span className={`${btnPrimary} pointer-events-none opacity-90`} role="status">
-              {active}
-            </span>
           ) : isExamPass ? (
             <ExamPassCheckoutCta
-              access={examAccess ?? {}}
+              access={clientAccess}
               checkoutLabel={checkoutCtaLabel}
               checkoutPath={checkoutPath}
               className={btnPrimary}

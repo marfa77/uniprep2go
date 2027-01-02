@@ -43,6 +43,13 @@ function isProductFaq(faq: DeckFaq): boolean {
   return PRODUCT_QUESTION_PATTERNS.some((pattern) => pattern.test(faq.question));
 }
 
+function deckFactStudyClause(cardsLabel: string): string {
+  if (/practice questions/i.test(cardsLabel)) {
+    return `drill with this deck's ${cardsLabel}`;
+  }
+  return `drill those sections with this deck's ${cardsLabel}`;
+}
+
 function buildExamFaqs(deck: Deck): DeckFaq[] {
   const profile = getDeckSeoProfile(deck);
   const mock = getDeckPracticeMock(deck.slug);
@@ -53,7 +60,7 @@ function buildExamFaqs(deck: Deck): DeckFaq[] {
     {
       question: `What should I study first for ${deck.shortName}?`,
       answer: mock
-        ? `Take the ${mockQuestionPhrase(mock.questionCount, `${deck.shortName} practice test`)} on UniPrep2Go, note weak topic scores, then drill those sections with this deck's ${deck.facts.cards} items. ${profile.intro}`
+        ? `Take the ${mockQuestionPhrase(mock.questionCount, `${deck.shortName} practice test`)} on UniPrep2Go, note weak topic scores, then ${deckFactStudyClause(deck.facts.cards)}. ${profile.intro}`
         : hasCoverageTable
           ? `Use the topic coverage table on this page to match ${deck.facts.topics.toLowerCase()}, then review ${deck.facts.cards} items daily. ${profile.intro}`
           : `Focus daily reviews on ${deck.facts.topics.toLowerCase()}, then rotate ${deck.facts.cards} items with spaced repetition. ${profile.intro}`,

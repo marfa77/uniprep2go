@@ -438,6 +438,7 @@ export default async function DeckPage({
       ) : null}
       <SiteHeader
         hidePurchaseCta={dubaiChrome && hideDeckBuyCta}
+        initialExamPassActive={Boolean(examAccessSnap?.examPassActive)}
         premiumDark={dubaiChrome}
         cta={
           dubaiChrome
@@ -534,6 +535,7 @@ export default async function DeckPage({
                   facts: { cards: availableDeck.facts.cards },
                 }}
                 examAccess={examAccessUi}
+                examSlugForAccess={practiceMock?.slug}
                 practiceMock={
                   practiceMock
                     ? {
@@ -745,6 +747,13 @@ export default async function DeckPage({
                   {isFlandersMoDeckSlug(deck.slug)
                     ? "Highlighted rows match weak topics from your practice test report. Start with those themes in browser study or the included .apkg."
                     : "Highlighted rows match weak topics from your practice test report. Start with those tags in Anki after import."}
+                </p>
+              ) : null}
+              {dubaiChrome ? (
+                <p className="mt-3 text-sm leading-7 text-[#4f493e]">
+                  Each topic is 25% of our 60-question mock (four equal shares). DLD does not publish
+                  official domain weights — treat these as readiness practice, not exam blueprint
+                  percentages.
                 </p>
               ) : null}
               <div
@@ -970,6 +979,7 @@ export default async function DeckPage({
             checkoutCtaLabel={checkoutCtaLabel}
             checkoutPath={deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
             examAccess={examAccessUi}
+            examSlugForAccess={practiceMock?.slug}
             freeMockHref={practiceMock ? `/mock-exams/${practiceMock.slug}` : undefined}
             freeQuestionCount={practiceMock ? freeQuestionCount : undefined}
             shortName={deck.shortName}
