@@ -8,12 +8,12 @@ Status: **ok** = 0 FAIL gates, no padding, bank at floor, content review in the 
 |---|---|---|
 | ok | 96 | 54 |
 | thin-bank | 0 | 0 |
-| unreviewed | 1 | 1 |
+| unreviewed | 2 | 1 |
 | small-bank | 1 | 0 |
 | point-fix | 0 | 0 |
 | rewrite | 4 | 1 |
 | civic | 19 | 19 |
-| **total live mocks** | **121** | **75** |
+| **total live mocks** | **122** | **75** |
 
 Products without a mock and catalog totals: bottom of this file.
 
@@ -22,11 +22,12 @@ Products without a mock and catalog totals: bottom of this file.
 | Status | Mock | Anki | Session / bank | Last work | Issues |
 |---|---|---|---|---|---|
 | rewrite | `us-citizenship-readiness-check` | live | 30 / 128 | 2026-12-06 | FAIL (60 items + bank-level): correct, correct >40% longer than every distractor |
-| rewrite | `dha-registered-nurse-readiness-check` | planned | 25 / 25 | — | FAIL (3 items + bank-level): correct, correct >40% longer than every distractor; bank 25 for 25Q session; no content review in ledger |
-| rewrite | `scfhs-snle-readiness-check` | planned | 25 / 25 | — | FAIL (7 items + bank-level): correct, correct >40% longer than every distractor; bank 25 for 25Q session; no content review in ledger |
-| rewrite | `uae-cisi-financial-rules-readiness-check` | planned | 25 / 25 | — | FAIL (0 items + bank-level): correct; bank 25 for 25Q session; no content review in ledger |
+| rewrite | `dha-registered-nurse-readiness-check` | planned | 25 / 25 | 2027-01-02 | FAIL (3 items + bank-level): correct, correct >40% longer than every distractor; bank 25 for 25Q session |
+| rewrite | `scfhs-snle-readiness-check` | planned | 25 / 25 | 2027-01-02 | FAIL (7 items + bank-level): correct, correct >40% longer than every distractor; bank 25 for 25Q session |
+| rewrite | `uae-cisi-financial-rules-readiness-check` | planned | 25 / 25 | 2027-01-02 | FAIL (0 items + bank-level): correct; bank 25 for 25Q session |
 | small-bank | `unarmed-security-officer-readiness-check` | planned | 60 / 60 | 2026-12-19 | bank 60 for 60Q session |
 | unreviewed | `sie-quick-diagnostic` | live | 25 / 250 | 2026-11-14 | bank quality not audited: missing git export or audit result |
+| unreviewed | `dubai-rera-broker-readiness-check` | planned | 60 / 265 | — | no content review in ledger |
 | ok | `abo-optician-readiness-check` | live | 60 / 220 | 2026-11-23 | — |
 | ok | `ace-cpt-readiness-check` | live | 60 / 300 | 2026-10-14 | — |
 | ok | `acsm-cpt-readiness-check` | live | 60 / 120 | 2026-10-18 | — |
@@ -147,11 +148,11 @@ Products without a mock and catalog totals: bottom of this file.
 
 | Line | Count |
 |---|---|
-| Live mocks | 121 |
+| Live mocks | 122 |
 | … with a live Anki / PDF pair | 75 |
-| … with a planned Anki pair | 46 |
+| … with a planned Anki pair | 47 |
 | Products without a mock (Anki, PDF, app, bundle) | 118 (available 40, planned 78) |
-| Catalog decks total (`decks.ts`) | 237 (available 114) |
+| Catalog decks total (`decks.ts`) | 238 (available 114) |
 | Language decks moved to Prep2Go (Gumroad file, Lemon pending) | 28 |
 
 Gaivota comics, Prep2Go mock packs and Pro live in the CIPLE repo and are not on this board.
