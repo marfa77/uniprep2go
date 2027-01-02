@@ -52,8 +52,8 @@ function StartButton({
 }
 
 const STICKY_PAD_VAR = "--mock-sticky-cta-pad";
-/** Hide sticky before footer links scroll under the fixed bar. */
-const FOOTER_STICKY_ROOT_MARGIN_BOTTOM_PX = 88;
+/** Reserve above the fixed bar — hide sticky when footer reaches this band. */
+const STICKY_BAR_HEIGHT_PX = 88;
 
 export function MockLandingStartCta({
   id = "mock-landing-start-btn",
@@ -84,15 +84,8 @@ export function MockLandingStartCta({
     const observers: IntersectionObserver[] = [];
     const visible = { inline: false, footer: false };
 
-    const footerInStickyZone = () => {
-      if (!footer) return false;
-      const top = footer.getBoundingClientRect().top;
-      return top < window.innerHeight - FOOTER_STICKY_ROOT_MARGIN_BOTTOM_PX;
-    };
-
     const sync = () => {
-      const footerNear = visible.footer || footerInStickyZone();
-      setShowSticky(!visible.inline && !footerNear);
+      setShowSticky(!visible.inline && !visible.footer);
     };
 
     const inlineObs = new IntersectionObserver(
@@ -106,7 +99,6 @@ export function MockLandingStartCta({
     observers.push(inlineObs);
 
     if (footer) {
-      const footerTarget = footer.querySelector("nav") ?? footer;
       const footerObs = new IntersectionObserver(
         (entries) => {
           visible.footer = entries.some((e) => e.isIntersecting);
@@ -115,24 +107,17 @@ export function MockLandingStartCta({
         {
           root: null,
           threshold: 0,
-          rootMargin: `0px 0px -${FOOTER_STICKY_ROOT_MARGIN_BOTTOM_PX}px 0px`,
+          rootMargin: `0px 0px ${STICKY_BAR_HEIGHT_PX}px 0px`,
         },
       );
-      footerObs.observe(footerTarget);
+      footerObs.observe(footer);
       observers.push(footerObs);
     } else {
       visible.footer = false;
     }
-    const onScroll = () => sync();
     sync();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
 
-    return () => {
-      observers.forEach((o) => o.disconnect());
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    return () => observers.forEach((o) => o.disconnect());
   }, [disabled, mounted, stickyOnMobile]);
 
   useEffect(() => {

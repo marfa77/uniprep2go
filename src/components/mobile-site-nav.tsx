@@ -150,6 +150,7 @@ export function MobileSiteNav({
               <SiteAccessBadges className="mb-2 px-1" layout="stack" />
               <HeaderMockSearch
                 compact
+                highContrastPlaceholder={highContrastMenu}
                 onSubmitted={() => setOpen(false)}
                 placeholder={nav?.searchExamsPlaceholder ?? "Search exams…"}
               />

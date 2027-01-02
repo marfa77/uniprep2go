@@ -63,7 +63,8 @@ export async function SiteHeader({
     : headerLinksEn;
   const authLabel = buyer ? (nav?.account ?? "Account") : (nav?.signIn ?? "Sign in");
   if (practice) {
-    const startHref = resolved.href === "#start-mock" ? resolved.href : null;
+    const startHref =
+      !practiceHeaderLegacy && resolved.href === "#start-mock" ? resolved.href : null;
     return (
       <header className="border-t-4 border-b border-t-navy border-b-line">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-5 py-3">
@@ -72,11 +73,7 @@ export async function SiteHeader({
           </Link>
           <div className="flex shrink-0 items-center gap-2">
             {startHref ? (
-              practiceHeaderLegacy ? (
-                <a className={cx(btnPrimarySm, "max-[360px]:hidden")} href={startHref}>
-                  {resolved.label}
-                </a>
-              ) : practiceMockSlug ? (
+              practiceMockSlug ? (
                 <PracticeHeaderStartLink
                   initialExamPassActive={initialExamPassActive}
                   mockSlug={practiceMockSlug}

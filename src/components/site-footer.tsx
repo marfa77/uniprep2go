@@ -6,6 +6,7 @@ import { siteCheckoutProvidersFooterLine } from "@/lib/payments-client-checkout"
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { getCivicFooterCopy } from "@/lib/mock-exams/civic-mock-footer-copy";
 import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
+import { cx } from "@/lib/ui-button-classes";
 
 /** Every page links here, so keep it to pages people search for. */
 const footerLinks = [
@@ -26,11 +27,14 @@ const footerLinks = [
 export function SiteFooter({
   chromeLocale,
   checkoutFooterLine,
+  sisterProductsHighContrast = false,
 }: {
   /** Localized product/footer chrome on civic mock landings. */
   chromeLocale?: MockRunnerUiLocale | null;
   /** Overrides the default English Stripe footer line (e.g. eurozone neutral copy). */
   checkoutFooterLine?: string | null;
+  /** Light paper footers only — Dubai premium pages keep main muted sister-product colors. */
+  sisterProductsHighContrast?: boolean;
 }) {
   const civicFooter =
     chromeLocale && chromeLocale !== "en" ? getCivicFooterCopy(chromeLocale) : null;
@@ -170,14 +174,27 @@ export function SiteFooter({
 
         <nav
           aria-label={civicAria?.navSisterProducts ?? "Sister PixID products"}
-          className="mt-8 border-t border-[#18140f]/08 pt-4 text-[11px] leading-5 text-[#4f493e]"
+          className={cx(
+            "mt-8 border-t border-[#18140f]/08 pt-4 text-[11px] leading-5",
+            sisterProductsHighContrast ? "text-[#4f493e]" : "text-[#8a7f6e]",
+          )}
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5c5348]">
+          <p
+            className={cx(
+              "font-mono text-[10px] uppercase tracking-[0.18em]",
+              sisterProductsHighContrast ? "text-[#5c5348]" : "text-[#9a8f7c]",
+            )}
+          >
             {civicFooter?.sisterProducts ?? "Sister products"}
           </p>
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
             <a
-              className="underline decoration-[#18140f]/25 underline-offset-2 transition hover:text-[#18140f]"
+              className={cx(
+                "underline underline-offset-2 transition",
+                sisterProductsHighContrast
+                  ? "decoration-[#18140f]/25 hover:text-[#18140f]"
+                  : "decoration-[#18140f]/15 hover:text-[#4f493e]",
+              )}
               href="https://www.prep2go.study/ciple-a2"
               rel="noopener"
               target="_blank"
@@ -186,7 +203,12 @@ export function SiteFooter({
             </a>
             <span aria-hidden>·</span>
             <a
-              className="underline decoration-[#18140f]/25 underline-offset-2 transition hover:text-[#18140f]"
+              className={cx(
+                "underline underline-offset-2 transition",
+                sisterProductsHighContrast
+                  ? "decoration-[#18140f]/25 hover:text-[#18140f]"
+                  : "decoration-[#18140f]/15 hover:text-[#4f493e]",
+              )}
               href="https://www.prep2go.study/comics/gaivota-em-portugal"
               rel="noopener"
               target="_blank"
@@ -195,7 +217,12 @@ export function SiteFooter({
             </a>
             <span aria-hidden>·</span>
             <a
-              className="underline decoration-[#18140f]/25 underline-offset-2 transition hover:text-[#18140f]"
+              className={cx(
+                "underline underline-offset-2 transition",
+                sisterProductsHighContrast
+                  ? "decoration-[#18140f]/25 hover:text-[#18140f]"
+                  : "decoration-[#18140f]/15 hover:text-[#4f493e]",
+              )}
               href="https://www.emigro.online/ru/portugal"
               rel="noopener"
               target="_blank"
@@ -204,7 +231,12 @@ export function SiteFooter({
             </a>
             <span aria-hidden>·</span>
             <a
-              className="underline decoration-[#18140f]/25 underline-offset-2 transition hover:text-[#18140f]"
+              className={cx(
+                "underline underline-offset-2 transition",
+                sisterProductsHighContrast
+                  ? "decoration-[#18140f]/25 hover:text-[#18140f]"
+                  : "decoration-[#18140f]/15 hover:text-[#4f493e]",
+              )}
               href="https://www.emigro.online/ru/role-radar?utm_source=uniprep2go&utm_medium=footer&utm_campaign=role_radar"
               rel="noopener"
               target="_blank"

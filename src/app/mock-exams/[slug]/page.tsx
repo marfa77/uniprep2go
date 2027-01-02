@@ -1050,7 +1050,10 @@ export default async function MockExamPage({
 
       </article>
 
-      <SiteFooter chromeLocale={civicPageLocale} />
+      <SiteFooter
+        chromeLocale={civicPageLocale}
+        sisterProductsHighContrast={!dubaiChrome}
+      />
     </main>
   );
 }
