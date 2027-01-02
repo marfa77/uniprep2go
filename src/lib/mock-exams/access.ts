@@ -1,5 +1,10 @@
 import { getDeckBySlug } from "../decks";
 import { getMockExamConfig } from "./configs";
+import {
+  FULL_BANK_WAITLIST_CTA_DESCRIPTION,
+  FULL_BANK_WAITLIST_CTA_LABEL,
+  isFullBankWaitlistMock,
+} from "./full-bank-waitlist";
 import { mockFunnelNoticeForLinkedDeck } from "./pricing";
 import type { MockAccessState } from "./types";
 
@@ -13,6 +18,17 @@ export function getMockAccessState(mockSlug: string): MockAccessState | null {
   }
 
   const linkedDeck = getDeckBySlug(config.linkedDeckSlug);
+
+  if (isFullBankWaitlistMock(config)) {
+    return {
+      mockSlug,
+      accessMode: config.accessMode,
+      fullReportUnlocked: true,
+      interestCaptureEnabled: true,
+      ctaLabel: FULL_BANK_WAITLIST_CTA_LABEL,
+      ctaDescription: FULL_BANK_WAITLIST_CTA_DESCRIPTION,
+    };
+  }
 
   switch (config.accessMode) {
     case "free_demand_test":

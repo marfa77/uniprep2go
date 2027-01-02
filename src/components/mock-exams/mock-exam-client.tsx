@@ -1132,7 +1132,12 @@ export function MockExamClient({
             uiLocale={mockRunnerUiLocale(config.slug)}
           />
           {cta?.interestCaptureEnabled && !hideInterestCta ? (
-            <MockInterestCta config={config} cta={cta} report={report} />
+            <MockInterestCta
+              config={config}
+              cta={cta}
+              report={report}
+              sectionId={config.fullBankWaitlist ? "full-bank-waitlist" : undefined}
+            />
           ) : null}
           {paywallEnabled &&
           startDecision !== "open" &&
@@ -1457,9 +1462,23 @@ export function MockExamClient({
                   {startError}
                 </p>
               ) : null}
+
+              {config.fullBankWaitlist && cta?.interestCaptureEnabled ? (
+                <MockInterestCta
+                  compact
+                  config={config}
+                  cta={cta}
+                  sectionId="full-bank-waitlist"
+                />
+              ) : null}
             </div>
           ) : cta?.interestCaptureEnabled ? (
-            <MockInterestCta compact config={config} cta={cta} />
+            <MockInterestCta
+              compact
+              config={config}
+              cta={cta}
+              sectionId={config.fullBankWaitlist ? "full-bank-waitlist" : undefined}
+            />
           ) : (
             <p className="text-sm font-medium text-[#5f5749]" role="status">
               {uiLocale && uiLocale !== "en"

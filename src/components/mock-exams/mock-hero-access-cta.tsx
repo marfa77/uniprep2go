@@ -19,6 +19,7 @@ import {
 } from "@/lib/mock-exams/client-access";
 import { isUnlimitedMockPassBalance } from "@/lib/mock-exams/mock-pass-buyer";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
+import { isFullBankWaitlistMock } from "@/lib/mock-exams/full-bank-waitlist";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import { isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
@@ -40,15 +41,18 @@ export function heroAccessActions(input: {
   linkedCheckout: LinkedDeckCheckout | null;
   linkedDeck: PublicLinkedDeckRef | undefined;
   hasQuestionBank: boolean;
+  fullBankWaitlist?: boolean;
 }) {
   const liveDeck = Boolean(input.linkedCheckout?.checkoutUrl);
-  const carousel = input.hasQuestionBank;
+  const carousel = input.hasQuestionBank && !input.fullBankWaitlist;
+  const fullBankWaitlist = Boolean(input.fullBankWaitlist);
   return {
     showCarousel: carousel,
     showDeckLine: carousel && liveDeck,
-    showDeckCheckout: !carousel && liveDeck,
-    showMockPassCheckout: !carousel && !liveDeck,
-    showWaitlist: !carousel && !liveDeck && input.linkedDeck?.status === "planned",
+    showDeckCheckout: !carousel && !fullBankWaitlist && liveDeck,
+    showMockPassCheckout: !carousel && !fullBankWaitlist && !liveDeck,
+    showFullBankWaitlist: fullBankWaitlist,
+    showWaitlist: !carousel && !fullBankWaitlist && !liveDeck && input.linkedDeck?.status === "planned",
   };
 }
 
@@ -75,7 +79,8 @@ export function MockHeroAccessCta({
   paywallEnabled = true,
   examPassHasDeck = false,
 }: MockHeroAccessCtaProps) {
-  const actions = heroAccessActions({ linkedCheckout, linkedDeck, hasQuestionBank });
+  const fullBankWaitlist = isFullBankWaitlistMock(config);
+  const actions = heroAccessActions({ linkedCheckout, linkedDeck, hasQuestionBank, fullBankWaitlist });
   const [access, setAccess] = useState<ClientProductAccess>({
     loaded: false,
     paywallEnabled,
@@ -144,7 +149,9 @@ export function MockHeroAccessCta({
         ? FR_EXAMEN_CIVIQUE_HERO_ACCESS_LINE(freeCount)
         : civicHero
           ? civicHero.valueLineFree(freeCount)
-          : `Free ${freeCount}-question diagnostic · full topic report`;
+          : fullBankWaitlist
+            ? `Free ${freeCount}-question timed practice · full topic report · larger bank coming`
+            : `Free ${freeCount}-question diagnostic · full topic report`;
 
   const primaryLabel = unlimited
     ? french
@@ -160,7 +167,9 @@ export function MockHeroAccessCta({
           : `Start free ${freeCount}-question diagnostic`
       : french
         ? `Test gratuit (${config.questionCount} questions)`
-        : `Start free ${config.questionCount}-question mock`;
+        : fullBankWaitlist
+          ? `Start free ${config.questionCount}-question practice`
+          : `Start free ${config.questionCount}-question mock`;
 
   return (
     <section aria-label={heroSectionAria} className="mt-5" id="mock-hero-cta">
@@ -197,6 +206,10 @@ export function MockHeroAccessCta({
             checkoutPath={mockPassCheckoutUrl}
             className={btnSecondary}
           />
+        ) : actions.showFullBankWaitlist ? (
+          <a className={btnSecondary} href="#full-bank-waitlist">
+            Notify me when the full bank opens
+          </a>
         ) : actions.showWaitlist && linkedDeck ? (
           <Link
             className={btnSecondary}

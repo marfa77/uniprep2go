@@ -97,7 +97,7 @@ import { getPinnedSampleQuestionIds } from "@/lib/mock-exams/sample-pins";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 import { loadLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
 import { hasServeableMockBank } from "@/lib/mock-exams/serveable-mock-questions";
-import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
+import { isMockPaywallEnabledForConfig } from "@/lib/mock-exams/full-bank-waitlist";
 import {
   buildMockAnswerBlock,
   buildMockSeoDescription,
@@ -437,7 +437,10 @@ export default async function MockExamPage({
   const written = hasWrittenMockPage(config.slug);
   const missCohort = await getPublicMissCohort(config.slug);
   const showHeroAccessCta =
-    Boolean(accessState) && config.status !== "coming_soon" && runnable && isMockPaywallEnabled();
+    Boolean(accessState) &&
+    config.status !== "coming_soon" &&
+    runnable &&
+    isMockPaywallEnabledForConfig(config);
   const practice = showHeroAccessCta && config.status === "live" &&
     !civicPageLocale && mockRunnerUiLocale(slug) === "en"
     ? {
@@ -454,7 +457,7 @@ export default async function MockExamPage({
       practice={practice}
       accessState={accessState}
       config={clientConfig}
-      paywallEnabled={isMockPaywallEnabled()}
+      paywallEnabled={isMockPaywallEnabledForConfig(config)}
       linkedCheckout={linkedCheckout}
       linkedDeckShortName={linkedDeck?.shortName}
       officialPass={officialPassLineFromFacts(
@@ -567,7 +570,7 @@ export default async function MockExamPage({
             linkedCheckout={heroDeckHidden ? null : linkedCheckout}
             linkedDeck={heroDeckHidden ? undefined : linkedDeck}
             examPassHasDeck={resolveExamSkuFromMockSlug(config.slug)?.hasDeck ?? false}
-            paywallEnabled={isMockPaywallEnabled()}
+            paywallEnabled={isMockPaywallEnabledForConfig(config)}
           />
         ) : null}
         {isFrExamenCiviqueMockSlug(config.slug) ? (

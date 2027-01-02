@@ -93,6 +93,11 @@ export type MockExamConfig = {
   ankiDeckCardCount?: number;
   /** Override free first-attempt question count (default: 25, capped to questionCount unless explicitly higher). */
   freeQuestionCount?: number;
+  /**
+   * Demand-test mode: live timed mock with a small bank; no Exam Pass or deck checkout.
+   * Email capture notifies when a larger bank ships (`interestCaptureEnabled` via access adapter).
+   */
+  fullBankWaitlist?: boolean;
 };
 
 /** Config authoring shape — taxonomy may be filled from the slug registry. */

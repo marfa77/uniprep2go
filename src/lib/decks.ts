@@ -9,6 +9,7 @@ import { wave1PlannedDecks } from "./wave1-planned-decks";
 import { wave2PlannedDecks } from "./wave2-planned-decks";
 import { wave3PlannedDecks } from "./wave3-planned-decks";
 import { wave4PlannedDecks } from "./wave4-planned-decks";
+import { gulfPlannedDecks } from "./gulf-planned-decks";
 import { isDroppedDeckSlug } from "./dropped-decks";
 import { isRetiredLanguageDeckSlug } from "./retired-language-decks";
 import { isGscHiddenWeakDeckSlug } from "./gsc-hidden-skus";
@@ -5191,6 +5192,7 @@ const uniqueWavePlannedDecks = [
   ...wave2PlannedDecks,
   ...wave3PlannedDecks,
   ...wave4PlannedDecks,
+  ...gulfPlannedDecks,
 ].filter((deck) => !existingCatalogSlugs.has(deck.slug));
 
 /** Language-exam decks now sold only on Prep2Go — records stay above for history, never rendered or sold. */

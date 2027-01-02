@@ -51,6 +51,52 @@ export function nicheReadinessConfig(
   });
 }
 
+/** GCC demand-test: 25Q live mock, full bank waitlist, no Exam Pass. */
+export const GULF_DEMAND_TEST_QUESTIONS = 25;
+export const GULF_DEMAND_TEST_MINUTES = 30;
+
+export function gulfDemandTestConfig(
+  partial: Omit<
+    MockExamConfigDraft,
+    "accessMode" | "passRule" | "disclaimer" | "lastUpdated" | "status" | "questionCount" | "durationMinutes"
+  > & {
+    passPercent?: number;
+    lastUpdated?: string;
+    questionCount?: number;
+    durationMinutes?: number;
+    disclaimer: string;
+  },
+): MockExamConfig {
+  const {
+    passPercent = 70,
+    lastUpdated = "2026-01-02",
+    questionCount = GULF_DEMAND_TEST_QUESTIONS,
+    durationMinutes = GULF_DEMAND_TEST_MINUTES,
+    ...rest
+  } = partial;
+  return finalizeMockExamConfig({
+    ...rest,
+    accessMode: "free_demand_test",
+    status: "live",
+    fullBankWaitlist: true,
+    questionCount,
+    durationMinutes,
+    freeQuestionCount: questionCount,
+    disclaimer: rest.disclaimer,
+    lastUpdated,
+    passRule: {
+      type: "readiness_check",
+      passPercent,
+      borderlinePercent: Math.max(0, passPercent - 5),
+      verdictLabels: {
+        pass: "READINESS PASS",
+        noPass: "NO PASS",
+        borderline: "BORDERLINE RISK",
+      },
+    },
+  });
+}
+
 /** Bankless waitlist niche — indexed SEO guide + notify CTA until the bank ships. */
 export function nicheWaitlistConfig(
   partial: Omit<

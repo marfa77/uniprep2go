@@ -6,6 +6,7 @@
 import { citizenshipExamExplainers } from "./citizenship-explainers";
 import { wave3ExamExplainers } from "./wave3-explainers";
 import { wave4ExamExplainers } from "./wave4-explainers";
+import { gulfExamExplainers } from "./gulf-explainers";
 
 export type NicheExamExplainer = {
   /** Practice-test product name for H1 / titles */
@@ -1880,6 +1881,7 @@ export function getNicheExamExplainer(slug: string): NicheExamExplainer | null {
     citizenshipExamExplainers[slug] ??
     wave3ExamExplainers[slug] ??
     wave4ExamExplainers[slug] ??
+    gulfExamExplainers[slug] ??
     null
   );
 }

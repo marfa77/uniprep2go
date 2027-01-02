@@ -129,6 +129,9 @@ import { aboOpticianEditorial } from "./abo-optician-readiness-check";
 import { asptPhlebotomyEditorial } from "./aspt-phlebotomy-readiness-check";
 import { wellApEditorial } from "./well-ap-readiness-check";
 import { cdlDoublesTriplesEditorial } from "./cdl-doubles-triples-readiness-check";
+import { dhaRegisteredNurseEditorial } from "./dha-registered-nurse-readiness-check";
+import { scfhsSnleEditorial } from "./scfhs-snle-readiness-check";
+import { uaeCisiFinancialRulesEditorial } from "./uae-cisi-financial-rules-readiness-check";
 
 export type { MockEditorialBundle, EditorialFaq, EditorialSection, EditorialSource } from "./types";
 export { resolveWeightTableQuestions } from "./resolve-weight-table";
@@ -265,6 +268,9 @@ const ENRICHMENT_SLUGS = [
   "aspt-phlebotomy-readiness-check",
   "well-ap-readiness-check",
   "cdl-doubles-triples-readiness-check",
+  "dha-registered-nurse-readiness-check",
+  "scfhs-snle-readiness-check",
+  "uae-cisi-financial-rules-readiness-check",
 ] as const;
 
 export type EnrichmentMockSlug = (typeof ENRICHMENT_SLUGS)[number];
@@ -400,6 +406,9 @@ const bundles: Partial<Record<EnrichmentMockSlug, MockEditorialBundle>> = {
   "aspt-phlebotomy-readiness-check": asptPhlebotomyEditorial,
   "well-ap-readiness-check": wellApEditorial,
   "cdl-doubles-triples-readiness-check": cdlDoublesTriplesEditorial,
+  "dha-registered-nurse-readiness-check": dhaRegisteredNurseEditorial,
+  "scfhs-snle-readiness-check": scfhsSnleEditorial,
+  "uae-cisi-financial-rules-readiness-check": uaeCisiFinancialRulesEditorial,
 };
 
 export function getMockEditorialBundle(slug: string): MockEditorialBundle | null {

@@ -80,6 +80,7 @@ export {
 import { citizenshipBanksBySlug } from "./citizenship-banks";
 import { wave3BanksBySlug } from "./wave3-banks";
 import { wave4BanksBySlug } from "./wave4-banks";
+import { gulfBanksBySlug } from "./gulf-banks";
 
 function remapBankExamSlug(bank: MockQuestion[], examSlug: string): MockQuestion[] {
   return bank.map((question) => ({ ...question, examSlug }));
@@ -159,6 +160,7 @@ const banksBySlug: Record<string, MockQuestion[]> = {
   ...citizenshipBanksBySlug,
   ...wave3BanksBySlug,
   ...wave4BanksBySlug,
+  ...gulfBanksBySlug,
 };
 
 export function getQuestionBank(examSlug: string) {
