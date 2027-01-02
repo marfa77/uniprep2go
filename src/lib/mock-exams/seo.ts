@@ -1857,6 +1857,7 @@ const MOCK_TITLE_FROZEN = new Set([
   "sie-quick-diagnostic",
   "series-7-readiness-check",
   "series-63-readiness-check",
+  "dubai-rera-broker-readiness-check",
 ]);
 
 /** 2026-11-05 freeze: do not rewrite title/H1/meta templates for these slugs. */

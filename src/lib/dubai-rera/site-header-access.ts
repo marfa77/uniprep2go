@@ -1,6 +1,6 @@
 import type { ClientProductAccess } from "@/lib/mock-exams/client-access";
 
-export type SiteHeaderCta = {
+export type DubaiSiteHeaderCta = {
   href: string;
   label: string;
   tone?: "purchase" | "status" | "secondary";
@@ -34,8 +34,8 @@ export function initialSiteHeaderBadgeLabelsFromExamAccess(
 export function siteHeaderCtaForExamAccess(input: {
   snap: Pick<ExamSkuAccessSnapshot, "examPassActive" | "mockUnlocked"> | null | undefined;
   practiceMockHref?: string | null;
-  purchase: SiteHeaderCta;
-}): SiteHeaderCta {
+  purchase: DubaiSiteHeaderCta;
+}): DubaiSiteHeaderCta {
   const practiceHref = input.practiceMockHref ?? input.purchase.href;
   if (input.snap?.examPassActive) {
     return { href: practiceHref, label: "Exam Pass · active", tone: "status" };
@@ -50,7 +50,7 @@ export function deckPageHeaderPurchaseCta(input: {
   deckSlug: string;
   priceAmount: number;
   pricePending?: boolean;
-}): SiteHeaderCta {
+}): DubaiSiteHeaderCta {
   if (input.pricePending || input.priceAmount <= 0) {
     return { href: "#deck-hero-cta", label: "View this deck", tone: "secondary" };
   }

@@ -3,11 +3,11 @@
 import Link from "next/link";
 import {
   ExamPassCheckoutCta,
+  examPassAccessLabel,
   type ExamPassAccessUi,
 } from "@/components/checkout/exam-pass-access-cta";
 import { InternalStripeCheckoutCta } from "@/components/checkout/internal-stripe-checkout-cta";
 import { freeDiagnosticLinkText } from "@/lib/mock-exams/free-diagnostic";
-import { useExamPassAccessUi } from "@/lib/use-exam-pass-access-ui";
 import { btnPrimary } from "@/lib/ui-button-classes";
 
 type DeckFinalCtaProps = {
@@ -15,7 +15,6 @@ type DeckFinalCtaProps = {
   checkoutPath: string;
   checkoutCtaLabel: string;
   examAccess?: ExamPassAccessUi | null;
-  examSlugForAccess?: string;
   freeMockHref?: string;
   freeQuestionCount?: number;
 };
@@ -26,17 +25,11 @@ export function DeckFinalCta({
   checkoutPath,
   checkoutCtaLabel,
   examAccess,
-  examSlugForAccess,
   freeMockHref,
   freeQuestionCount,
 }: DeckFinalCtaProps) {
-  const clientAccess = useExamPassAccessUi(examSlugForAccess, examAccess);
-  const hidePurchase = Boolean(clientAccess.examPassActive);
+  const active = examAccess ? examPassAccessLabel(examAccess) : null;
   const isExamPass = checkoutPath.includes("kind=exam_pass");
-
-  if (hidePurchase && isExamPass) {
-    return null;
-  }
 
   return (
     <section
@@ -47,9 +40,13 @@ export function DeckFinalCta({
         {isExamPass ? `Ready to start with ${shortName}?` : `Ready to get ${shortName}?`}
       </h2>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        {isExamPass ? (
+        {active ? (
+          <span className={`${btnPrimary} pointer-events-none opacity-90`} role="status">
+            {active}
+          </span>
+        ) : isExamPass ? (
           <ExamPassCheckoutCta
-            access={clientAccess}
+            access={examAccess ?? {}}
             checkoutLabel={checkoutCtaLabel}
             checkoutPath={checkoutPath}
             className={btnPrimary}
@@ -59,7 +56,7 @@ export function DeckFinalCta({
             {checkoutCtaLabel}
           </InternalStripeCheckoutCta>
         )}
-        {freeMockHref && freeQuestionCount && !hidePurchase ? (
+        {freeMockHref && freeQuestionCount && !active ? (
           <Link
             className="text-sm font-medium text-[#1f3a5f] underline underline-offset-4"
             href={freeMockHref}

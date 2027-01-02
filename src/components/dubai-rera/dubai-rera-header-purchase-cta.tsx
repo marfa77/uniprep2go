@@ -1,27 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import type { SiteHeaderCta } from "@/lib/site-header-access";
+import type { DubaiSiteHeaderCta } from "@/lib/dubai-rera/site-header-access";
 import { dubaiPremium } from "@/lib/dubai-rera-broker-premium";
-import { useExamPassAccessUi } from "@/lib/use-exam-pass-access-ui";
+import { useExamPassAccessUi } from "@/lib/dubai-rera/use-exam-pass-access-ui";
 import { btnPrimarySm, btnSecondarySm, cx } from "@/lib/ui-button-classes";
 
-type SiteHeaderPurchaseCtaProps = {
-  cta: SiteHeaderCta;
+type DubaiReraHeaderPurchaseCtaProps = {
+  cta: DubaiSiteHeaderCta;
   examSlug?: string | null;
-  premiumDark?: boolean;
-  /** Server knows Exam Pass is active — skip chip entirely. */
   hidePurchaseCta?: boolean;
   initialExamPassActive?: boolean;
 };
 
-export function SiteHeaderPurchaseCta({
+export function DubaiReraHeaderPurchaseCta({
   cta,
   examSlug,
-  premiumDark = false,
   hidePurchaseCta = false,
   initialExamPassActive = false,
-}: SiteHeaderPurchaseCtaProps) {
+}: DubaiReraHeaderPurchaseCtaProps) {
   const access = useExamPassAccessUi(examSlug ?? undefined, {
     examPassActive: initialExamPassActive,
   });
@@ -31,17 +28,12 @@ export function SiteHeaderPurchaseCta({
   return (
     <Link
       className={cx(
-        premiumDark
-          ? cta.tone === "purchase"
-            ? dubaiPremium.siteHeaderCtaPurchase
-            : cta.tone === "status"
-              ? dubaiPremium.siteHeaderCtaStatus
-              : dubaiPremium.siteHeaderNavLink
+        cta.tone === "purchase"
+          ? dubaiPremium.siteHeaderCtaPurchase
           : cta.tone === "status"
-            ? btnSecondarySm
-            : btnPrimarySm,
-        premiumDark &&
-          cta.tone === "purchase" &&
+            ? dubaiPremium.siteHeaderCtaStatus
+            : dubaiPremium.siteHeaderNavLink,
+        cta.tone === "purchase" &&
           "max-w-[11rem] whitespace-normal text-center leading-tight lg:max-w-none lg:whitespace-nowrap",
       )}
       href={cta.href}

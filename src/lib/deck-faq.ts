@@ -14,6 +14,7 @@ import {
   isFrExamenCiviqueDeckSlug,
 } from "@/lib/fr-examen-civique-purchase-path";
 import { buildFrExamenCiviqueDeckFaqs } from "@/lib/fr-examen-civique-deck-surface";
+import { isDubaiReraBrokerDeckSlug } from "@/lib/dubai-rera-broker-premium";
 
 function normalizeQuestion(question: string): string {
   return question
@@ -62,7 +63,9 @@ function buildExamFaqs(deck: Deck): DeckFaq[] {
       answer: mock
         ? `Take the ${mockQuestionPhrase(mock.questionCount, `${deck.shortName} practice test`)} on UniPrep2Go, note weak topic scores, then ${deckFactStudyClause(deck.facts.cards)}. ${profile.intro}`
         : hasCoverageTable
-          ? `Use the topic coverage table on this page to match ${deck.facts.topics.toLowerCase()}, then review ${deck.facts.cards} items daily. ${profile.intro}`
+          ? isDubaiReraBrokerDeckSlug(deck.slug)
+            ? `Use the topic coverage table on this page, take the linked practice test, then revisit weak topics using ${deck.facts.cards}. ${profile.intro}`
+            : `Use the topic coverage table on this page to match ${deck.facts.topics.toLowerCase()}, then review ${deck.facts.cards} items daily. ${profile.intro}`
           : `Focus daily reviews on ${deck.facts.topics.toLowerCase()}, then rotate ${deck.facts.cards} items with spaced repetition. ${profile.intro}`,
     },
   ];
@@ -71,7 +74,9 @@ function buildExamFaqs(deck: Deck): DeckFaq[] {
     const mockUrl = absoluteUrl(`/mock-exams/${mock.slug}`);
     faqs.push({
       question: `Is there a free ${deck.shortName} practice test?`,
-      answer: `Yes — ${buildMockSeoTitle(mock)} at ${mockUrl}. The ${deck.shortName} mock has ${mock.questionCount} timed questions, topic scoring, and a study plan that uses this deck.`,
+      answer: isDubaiReraBrokerDeckSlug(deck.slug)
+        ? `Yes. Start with the free 25-question diagnostic on ${mockUrl}, then unlock full ${mock.questionCount}-question timed runs with Exam Pass. Topic scoring and explanations stay on the practice test page.`
+        : `Yes — ${buildMockSeoTitle(mock)} at ${mockUrl}. The ${deck.shortName} mock has ${mock.questionCount} timed questions, topic scoring, and a study plan that uses this deck.`,
     });
   } else if (deck.slug === "ptcb-study-guide-2026") {
     faqs.push({
@@ -116,7 +121,12 @@ export function buildMergedDeckFaqs(deck: Deck): DeckFaq[] {
       answer: item.a,
     })) ?? [];
 
-  const examFaqs = candidateFaqs.length > 0 ? candidateFaqs : buildExamFaqs(deck);
+  const examFaqs =
+    isDubaiReraBrokerDeckSlug(deck.slug)
+      ? buildExamFaqs(deck)
+      : candidateFaqs.length > 0
+        ? candidateFaqs
+        : buildExamFaqs(deck);
   const examQuestions = new Set(examFaqs.map((f) => normalizeQuestion(f.question)));
 
   const productFaqs = deck.faqs.filter((faq) => {
@@ -158,10 +168,16 @@ export function visibleDeckFaqs(deck: Deck): DeckFaq[] {
   const shown = new Map(
     (profile?.candidate_qa ?? []).map((item) => [item.q.trim().toLowerCase(), item.a]),
   );
-  return buildMergedDeckFaqs(deck).map((faq) => ({
-    question: faq.question,
-    answer: shown.get(faq.question.trim().toLowerCase()) ?? faq.answer,
-  }));
+  if (isDubaiReraBrokerDeckSlug(deck.slug)) {
+    return buildMergedDeckFaqs(deck);
+  }
+  return buildMergedDeckFaqs(deck).map((faq) => {
+    const override = shown.get(faq.question.trim().toLowerCase());
+    return {
+      question: faq.question,
+      answer: override ?? faq.answer,
+    };
+  });
 }
 
 /** Plain text export for boilerplate CI (visible page copy only). */

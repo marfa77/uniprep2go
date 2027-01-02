@@ -197,6 +197,8 @@ export const longDescriptionOverrides: Partial<Record<string, string>> = {
     "Cards track ACE CPT competency themes: preparticipation screening and consent, FITT-VP program design, cueing and spotting under load, and scope/ethics/business boundaries. Run the 60-question readiness check (free 25-question version) first, then filter Anki to weak topics.",
   "naturalisation-francaise-anki-deck":
     "200 cartes question/réponse en français sur les thèmes du livret du citoyen — institutions, histoire, droits et vie en société. Chaque carte reprend le vocabulaire utile pour l'examen civique obligatoire depuis 2026 (40 QCM / 45 min / 32 bonnes réponses). Commencez par le test gratuit 25 questions sur /mock-exams/naturalisation-francaise-readiness-check, puis enchaînez simulateur chronométré et mode cartes sur le même Exam Pass 25 $ à vie. Entraînement UniPrep2Go — pas les sujets des centres agréés.",
+  "dubai-rera-broker-anki-deck":
+    "265 practice questions across DLD licensing and broker registration, Dubai property law, smart-contract forms and off-plan sales, and tenancy rules with broker maths. Start with the free 25-question diagnostic on the linked Dubai broker practice test, then use Exam Pass for full timed mocks and on-site review between runs. Independent UniPrep2Go practice — not DLD or RERA exam papers.",
   "belgium-flanders-mo-anki-deck":
     "Dutch civics recall for Flanders maatschappelijke oriëntatie: Belgian/Flemish institutions, rights and values, work/housing/school/health themes, and how AgII’s MO course + standaardtest fit inburgering. Every card has a short answer plus a teaching line (trap or why it matters). Official AgII standaardtest is 41 digital MCQ / 120 minutes after ~60h course (test 60% + process 40%) — this pack is independent study, not AgII items. Run the 60-question Dutch diagnostic (free 25-question version) first, then study weak themes in your phone browser or the included .apkg. NT2 Dutch lexicon stays on the separate Prep2Go language deck.",
   "luxembourg-vivre-ensemble-anki-deck":
@@ -876,9 +878,20 @@ export const positioningOverrides: Partial<
       "Commercial and personal lines separated by topic rows",
     ],
   },
+  "dubai-rera-broker-anki-deck": {
+    ourEdge: [
+      "265 practice questions in four equal mock topics — licensing, property law, contracts and off-plan, tenancy and maths",
+      "Timed 60-question mocks with topic scoring — not a random 2,000-card download",
+      "On-site review and flip view between mocks — no separate flashcard file required",
+      "Aligned to DLD Real Estate Brokerage Practice Guide (2024) themes — unofficial practice only",
+    ],
+    summaryProse:
+      "This study hub is built around **265 practice questions** across DLD licensing, Dubai property law, smart-contract forms, and tenancy maths. Start with the free 25-question diagnostic on the [Dubai broker practice test](/mock-exams/dubai-rera-broker-readiness-check), then use Exam Pass for full timed runs and drill weak topics from your report.",
+  },
 };
 
 const uniqueContentBySlug: Partial<Record<string, string>> = {
+  "dubai-rera-broker-anki-deck": "",
   "ccht-dialysis-anki-deck": `### What is inside
 
 220 scenario cards in four equal groups: dialysis principles and machines, patient care and complications, water treatment and infection control, and safety documentation. Each card has the correct action and a note on the specific mistake in every other option. The [60-question CCHT readiness check](/mock-exams/ccht-dialysis-readiness-check) draws from this same bank (free 25-question start, 75 minutes, 70% readiness target).
@@ -2774,6 +2787,10 @@ One ${deck.shortName} chapter per week, then citizenship or integration quiz loo
   const mockLine = mock
     ? ` Week four: the full ${deck.shortName} mock (${mock.questionCount} questions) — review only missed table rows.`
     : ` Week four: review-only passes through your lowest-count table rows.`;
+
+  if (/practice questions/i.test(deck.facts.cards)) {
+    return undefined;
+  }
 
   return `### Coverage focus for ${deck.shortName}
 

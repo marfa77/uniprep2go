@@ -7,45 +7,27 @@ import {
   fetchClientProductAccess,
   mockPassBadgeLabel,
 } from "@/lib/mock-exams/client-access";
-import { siteHeaderBadgeLabels } from "@/lib/site-header-access";
 import { cx } from "@/lib/ui-button-classes";
 
-const badgeClassDefault =
+const badgeClass =
   "inline-flex items-center rounded-full border border-[#1f3d28]/25 bg-[#1f3d28]/[0.08] px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-[0.12em] text-[#1f3d28]";
-const badgeClassPremium =
-  "inline-flex items-center rounded-full border border-[#c9a962]/35 bg-[#141a22] px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-[0.12em] text-[#e8d49a]";
 
 type SiteAccessBadgesProps = {
   className?: string;
   /** Mobile drawer uses a vertical stack. */
   layout?: "inline" | "stack";
-  examSlug?: string | null;
-  initialLabels?: string[];
-  premiumDark?: boolean;
 };
 
-export function SiteAccessBadges({
-  className,
-  layout = "inline",
-  examSlug,
-  initialLabels,
-  premiumDark = false,
-}: SiteAccessBadgesProps) {
-  const badgeClass = premiumDark ? badgeClassPremium : badgeClassDefault;
-  const [labels, setLabels] = useState<string[]>(initialLabels ?? []);
+export function SiteAccessBadges({ className, layout = "inline" }: SiteAccessBadgesProps) {
+  const [labels, setLabels] = useState<string[]>([]);
 
   const refresh = useCallback(async () => {
-    if (premiumDark || examSlug) {
-      const access = await fetchClientProductAccess(true, examSlug ?? undefined);
-      setLabels(siteHeaderBadgeLabels(access, { examSlug }));
-      return;
-    }
     const access = await fetchClientProductAccess(true);
     const next = [mockPassBadgeLabel(access), bankPassBadgeLabel(access)].filter(
       (label): label is string => Boolean(label),
     );
     setLabels(next);
-  }, [examSlug, premiumDark]);
+  }, []);
 
   useEffect(() => {
     void refresh();

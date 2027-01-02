@@ -3,7 +3,7 @@ import {
   deckPageHeaderPurchaseCta,
   siteHeaderBadgeLabels,
   siteHeaderCtaForExamAccess,
-} from "@/lib/site-header-access";
+} from "@/lib/dubai-rera/site-header-access";
 
 describe("siteHeaderCtaForExamAccess", () => {
   it("hides purchase when Exam Pass is active", () => {

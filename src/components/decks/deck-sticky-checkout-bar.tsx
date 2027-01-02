@@ -13,7 +13,6 @@ import {
   isInternalStripeCheckoutHref,
   normalizeInternalStripeCheckoutHref,
 } from "@/lib/stripe/checkout-href-client";
-import { useExamPassAccessUi } from "@/lib/use-exam-pass-access-ui";
 import { btnPrimarySm, btnSecondarySm, cx } from "@/lib/ui-button-classes";
 
 type DeckStickyCheckoutBarProps = {
@@ -29,10 +28,6 @@ type DeckStickyCheckoutBarProps = {
   practiceMockSlug?: string;
   practiceMockHref?: string;
   practiceMockLabel?: string;
-  /** Dubai deck only: hide bar when footer is near viewport (avoids covering footer links). */
-  dismissNearFooter?: boolean;
-  /** Dubai deck: shorter primary label + wrap so 390px sticky does not clip. */
-  compactCheckoutLabel?: boolean;
 };
 
 export function DeckStickyCheckoutBar({
@@ -44,14 +39,11 @@ export function DeckStickyCheckoutBar({
   checkoutPath,
   checkoutCtaLabel,
   examAccess,
-  practiceMockSlug,
+  practiceMockSlug: _practiceMockSlug,
   practiceMockHref,
   practiceMockLabel = "Free practice test",
-  dismissNearFooter = false,
-  compactCheckoutLabel = false,
 }: DeckStickyCheckoutBarProps) {
   const [heroVisible, setHeroVisible] = useState(true);
-  const [footerNear, setFooterNear] = useState(false);
 
   useEffect(() => {
     const sentinel = document.getElementById("deck-hero-cta");
@@ -70,32 +62,7 @@ export function DeckStickyCheckoutBar({
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!dismissNearFooter) return;
-    const footer = document.querySelector("footer");
-    if (!footer || typeof IntersectionObserver === "undefined") {
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setFooterNear(Boolean(entry?.isIntersecting));
-      },
-      { root: null, threshold: 0, rootMargin: "0px 0px -72px 0px" },
-    );
-    observer.observe(footer);
-    return () => observer.disconnect();
-  }, [dismissNearFooter]);
-
-  const clientAccess = useExamPassAccessUi(practiceMockSlug, examAccess);
-  const active = examPassAccessLabel(clientAccess);
-  const hidePurchase = Boolean(clientAccess.examPassActive);
-
-  if (
-    heroVisible ||
-    (dismissNearFooter && footerNear) ||
-    (dismissNearFooter && hidePurchase) ||
-    hidePurchase
-  ) {
+  if (heroVisible) {
     return null;
   }
 
@@ -110,40 +77,26 @@ export function DeckStickyCheckoutBar({
     </Link>
   ) : null;
 
+  const active = examAccess ? examPassAccessLabel(examAccess) : null;
   const stripeCheckoutPath =
     checkoutPath && isInternalStripeCheckoutHref(checkoutPath)
       ? normalizeInternalStripeCheckoutHref(checkoutPath)
       : null;
 
   const checkoutLink =
-    hidePurchase ? null : stripeCheckoutPath && stripeCheckoutPath.includes("kind=exam_pass") ? (
-      <ExamPassCheckoutCta
-        access={clientAccess}
-        checkoutPath={stripeCheckoutPath}
-        className={cx(
-          btnPrimarySm,
-          compactCheckoutLabel &&
-            "max-w-[9.5rem] whitespace-normal text-center leading-tight sm:max-w-none sm:whitespace-nowrap",
-        )}
-      />
+    active ? (
+      <span className={`${btnPrimarySm} pointer-events-none opacity-90`} role="status">
+        {active}
+      </span>
+    ) : stripeCheckoutPath && stripeCheckoutPath.includes("kind=exam_pass") ? (
+      <ExamPassCheckoutCta access={examAccess ?? {}} checkoutPath={stripeCheckoutPath} className={btnPrimarySm} />
     ) : stripeCheckoutPath && checkoutCtaLabel ? (
-      <InternalStripeCheckoutCta
-        checkoutPath={stripeCheckoutPath}
-        className={cx(
-          btnPrimarySm,
-          compactCheckoutLabel &&
-            "max-w-[9.5rem] whitespace-normal text-center leading-tight sm:max-w-none sm:whitespace-nowrap",
-        )}
-      >
+      <InternalStripeCheckoutCta checkoutPath={stripeCheckoutPath} className={btnPrimarySm}>
         {checkoutCtaLabel}
       </InternalStripeCheckoutCta>
     ) : checkoutUrl && checkoutCtaLabel ? (
       <TrackedCheckoutLink
-        className={cx(
-          btnPrimarySm,
-          compactCheckoutLabel &&
-            "max-w-[9.5rem] whitespace-normal text-center leading-tight sm:max-w-none sm:whitespace-nowrap",
-        )}
+        className={btnPrimarySm}
         deckSlug={deckSlug}
         href={checkoutUrl}
         source="deck_page_sticky"
@@ -166,7 +119,6 @@ export function DeckStickyCheckoutBar({
         "fixed inset-x-0 z-40 border-t border-[#18140f]/15 bg-[#fffaf0]/95 backdrop-blur-sm motion-safe:transition-[bottom] motion-safe:duration-200",
         "bottom-0",
       )}
-      data-deck-sticky-checkout={dismissNearFooter ? "" : undefined}
     >
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-10">
         <div className="min-w-0">

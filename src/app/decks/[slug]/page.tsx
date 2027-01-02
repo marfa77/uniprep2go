@@ -77,11 +77,16 @@ import {
   publicSiteCheckoutFooterLineForContext,
   scrubEurozoneExamFactsProfile,
 } from "@/lib/eurozone-exam-pass-page-copy";
+import { DubaiReraSiteHeader } from "@/components/dubai-rera/dubai-rera-site-header";
+import { DubaiDeckHeroBuyBlock } from "@/components/dubai-rera/dubai-deck-hero-buy-block";
+import { DubaiDeckFinalCta } from "@/components/dubai-rera/dubai-deck-final-cta";
+import { DubaiDeckStickyCheckoutBar } from "@/components/dubai-rera/dubai-deck-sticky-checkout-bar";
 import {
   deckPageHeaderPurchaseCta,
   initialSiteHeaderBadgeLabelsFromExamAccess,
   siteHeaderCtaForExamAccess,
-} from "@/lib/site-header-access";
+} from "@/lib/dubai-rera/site-header-access";
+import { dubaiReraDeckMoreAboutHint } from "@/lib/dubai-rera/deck-page-copy";
 import { DubaiReraPremiumHeroBand } from "@/components/dubai-rera/dubai-rera-premium-hero";
 import { DubaiReraPremiumPanel } from "@/components/dubai-rera/dubai-rera-premium-panel";
 import { DubaiReraPremiumStyles } from "@/components/dubai-rera/dubai-rera-premium-styles";
@@ -427,6 +432,7 @@ export default async function DeckPage({
   return (
     <main
       className={dubaiChrome ? dubaiPremium.pageMain : "min-h-screen bg-[#f7f3ea] text-[#18140f]"}
+      data-theme={dubaiChrome ? "dubai" : undefined}
       data-dubai-premium={dubaiChrome ? "" : undefined}
     >
       {dubaiChrome ? <DubaiReraPremiumStyles /> : null}
@@ -436,22 +442,26 @@ export default async function DeckPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       ) : null}
-      <SiteHeader
-        hidePurchaseCta={dubaiChrome && hideDeckBuyCta}
-        initialExamPassActive={Boolean(examAccessSnap?.examPassActive)}
-        premiumDark={dubaiChrome}
-        cta={
-          dubaiChrome
-            ? siteHeaderCtaForExamAccess({
-                snap: examAccessSnap,
-                practiceMockHref: practiceMock ? `/mock-exams/${practiceMock.slug}` : null,
-                purchase: deckPageHeaderPurchaseCta({
-                  deckSlug: deck.slug,
-                  priceAmount: availableDeck?.price.amount ?? 0,
-                  pricePending: availableDeck?.pricePending,
-                }),
-              })
-            : isFrExamenCiviqueDeckSlug(deck.slug)
+      {dubaiChrome && practiceMock ? (
+        <DubaiReraSiteHeader
+          cta={siteHeaderCtaForExamAccess({
+            snap: examAccessSnap,
+            practiceMockHref: `/mock-exams/${practiceMock.slug}`,
+            purchase: deckPageHeaderPurchaseCta({
+              deckSlug: deck.slug,
+              priceAmount: availableDeck?.price.amount ?? 0,
+              pricePending: availableDeck?.pricePending,
+            }),
+          })}
+          examSlug={practiceMock.slug}
+          hidePurchaseCta={hideDeckBuyCta}
+          initialBadgeLabels={initialSiteHeaderBadgeLabelsFromExamAccess(examAccessSnap)}
+          initialExamPassActive={Boolean(examAccessSnap?.examPassActive)}
+        />
+      ) : (
+        <SiteHeader
+          cta={
+            isFrExamenCiviqueDeckSlug(deck.slug)
               ? { href: "#deck-hero-cta", label: FR_EXAMEN_CIVIQUE_HEADER_CTA }
               : availableDeck && !availableDeck.pricePending && availableDeck.price.amount > 0
                 ? {
@@ -462,12 +472,9 @@ export default async function DeckPage({
                     ),
                   }
                 : { href: "#deck-hero-cta", label: "View this deck" }
-        }
-        examSlug={dubaiChrome ? practiceMock?.slug : undefined}
-        initialBadgeLabels={
-          dubaiChrome ? initialSiteHeaderBadgeLabelsFromExamAccess(examAccessSnap) : undefined
-        }
-      />
+          }
+        />
+      )}
       <FunnelTracker deckSlug={deck.slug} sectionEvents={sectionEvents} source="deck_page" />
 
       <article
@@ -524,38 +531,55 @@ export default async function DeckPage({
             {availableDeck &&
             !isLegacyStorefrontDeckSlug(deck.slug) &&
             availableDeck.checkoutProvider !== "App Store" ? (
-              <DeckHeroBuyBlock
-                checkoutCtaLabel={checkoutCtaLabel}
-                checkoutPath={resolvedDeckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
-                deliveryLine={deckHeroDeliveryLine}
-                examPassPriceHeadline={examPassPriceHeadline}
-                deck={{
-                  slug: availableDeck.slug,
-                  shortName: availableDeck.shortName,
-                  facts: { cards: availableDeck.facts.cards },
-                }}
-                examAccess={examAccessUi}
-                examSlugForAccess={practiceMock?.slug}
-                practiceMock={
-                  practiceMock
-                    ? {
-                        slug: practiceMock.slug,
-                        status: practiceMock.status,
-                        questionCount: practiceMock.questionCount,
-                        freeQuestionCount: practiceMock.freeQuestionCount,
-                      }
-                    : undefined
-                }
-                secondaryLink={practiceMock ? undefined : secondaryCta}
-                hasDeck={examSkuHasDeck}
-                priceLabel={priceLabel}
-                productName={
-                  // Elsewhere the page headline is the product name.
-                  deckHasExamPassSurface(deck.slug) && !isFrExamenCiviqueDeckSlug(deck.slug)
-                    ? examPassDeckJsonLdProductName(deck)
-                    : undefined
-                }
-              />
+              dubaiChrome && practiceMock ? (
+                <DubaiDeckHeroBuyBlock
+                  checkoutCtaLabel={checkoutCtaLabel}
+                  checkoutPath={resolvedDeckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
+                  deliveryLine={deckHeroDeliveryLine}
+                  deckSlug={availableDeck.slug}
+                  examAccess={examAccessUi}
+                  examPassPriceHeadline={examPassPriceHeadline}
+                  examSlugForAccess={practiceMock.slug}
+                  practiceMock={{
+                    slug: practiceMock.slug,
+                    status: practiceMock.status,
+                    questionCount: practiceMock.questionCount,
+                    freeQuestionCount: practiceMock.freeQuestionCount,
+                  }}
+                  shortName={availableDeck.shortName}
+                />
+              ) : dubaiChrome ? null : (
+                <DeckHeroBuyBlock
+                  checkoutCtaLabel={checkoutCtaLabel}
+                  checkoutPath={resolvedDeckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
+                  deliveryLine={deckHeroDeliveryLine}
+                  examPassPriceHeadline={examPassPriceHeadline}
+                  deck={{
+                    slug: availableDeck.slug,
+                    shortName: availableDeck.shortName,
+                    facts: { cards: availableDeck.facts.cards },
+                  }}
+                  examAccess={examAccessUi}
+                  practiceMock={
+                    practiceMock
+                      ? {
+                          slug: practiceMock.slug,
+                          status: practiceMock.status,
+                          questionCount: practiceMock.questionCount,
+                          freeQuestionCount: practiceMock.freeQuestionCount,
+                        }
+                      : undefined
+                  }
+                  secondaryLink={practiceMock ? undefined : secondaryCta}
+                  hasDeck={examSkuHasDeck}
+                  priceLabel={priceLabel}
+                  productName={
+                    deckHasExamPassSurface(deck.slug) && !isFrExamenCiviqueDeckSlug(deck.slug)
+                      ? examPassDeckJsonLdProductName(deck)
+                      : undefined
+                  }
+                />
+              )
             ) : (
               <>
                 <div
@@ -912,7 +936,7 @@ export default async function DeckPage({
         {/* Exam reference and editorial live behind one toggle so the buy path stays short. */}
         <CollapsibleDetails
           dubaiLightSurface={dubaiChrome}
-          hint={deckMoreAboutHint(deck)}
+          hint={dubaiChrome ? dubaiReraDeckMoreAboutHint() : deckMoreAboutHint(deck)}
           id="more-about"
           summary={`More about ${deck.shortName}`}
         >
@@ -924,10 +948,11 @@ export default async function DeckPage({
             {deckEditorial ? null : (
               <>
                 <DeckSeoSections deck={deck} />
-                <DeckPositioningSection deck={deck} />
+                {!dubaiChrome ? <DeckPositioningSection deck={deck} /> : null}
               </>
             )}
-            <DeckUniqueContentSection deck={deck} />
+            {!dubaiChrome ? <DeckUniqueContentSection deck={deck} /> : null}
+            {dubaiChrome ? <DeckPositioningSection deck={deck} /> : null}
           </div>
         </CollapsibleDetails>
 
@@ -975,15 +1000,26 @@ export default async function DeckPage({
         {availableDeck &&
         availableDeck.checkoutProvider !== "App Store" &&
         !(dubaiChrome && hideDeckBuyCta) ? (
-          <DeckFinalCta
-            checkoutCtaLabel={checkoutCtaLabel}
-            checkoutPath={deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
-            examAccess={examAccessUi}
-            examSlugForAccess={practiceMock?.slug}
-            freeMockHref={practiceMock ? `/mock-exams/${practiceMock.slug}` : undefined}
-            freeQuestionCount={practiceMock ? freeQuestionCount : undefined}
-            shortName={deck.shortName}
-          />
+          dubaiChrome && practiceMock ? (
+            <DubaiDeckFinalCta
+              checkoutCtaLabel={checkoutCtaLabel}
+              checkoutPath={deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
+              examAccess={examAccessUi}
+              examSlugForAccess={practiceMock.slug}
+              freeMockHref={`/mock-exams/${practiceMock.slug}`}
+              freeQuestionCount={freeQuestionCount}
+              shortName={deck.shortName}
+            />
+          ) : (
+            <DeckFinalCta
+              checkoutCtaLabel={checkoutCtaLabel}
+              checkoutPath={deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
+              examAccess={examAccessUi}
+              freeMockHref={practiceMock ? `/mock-exams/${practiceMock.slug}` : undefined}
+              freeQuestionCount={practiceMock ? freeQuestionCount : undefined}
+              shortName={deck.shortName}
+            />
+          )
         ) : null}
 
         <section className="mt-12 space-y-4" id="also-available">
@@ -1065,33 +1101,51 @@ export default async function DeckPage({
         )}
       </article>
 
-      <DeckStickyCheckoutBar
-        compactCheckoutLabel={dubaiChrome}
-        dismissNearFooter={dubaiChrome}
-        checkoutCtaLabel={
-          isPlanned
-            ? undefined
-            : dubaiChrome
-              ? dubaiReraCompactExamPassCheckoutLabel()
-              : checkoutCtaLabel
-        }
-        checkoutPath={
-          isPlanned || !availableDeck ? undefined : deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)
-        }
-        checkoutUrl={isPlanned ? undefined : availableDeck?.checkoutUrl}
-        deckSlug={deck.slug}
-        examAccess={examAccessUi}
-        practiceMockSlug={practiceMock?.slug}
-        practiceMockHref={
-          practiceMock ? `/mock-exams/${practiceMock.slug}` : undefined
-        }
-        practiceMockLabel={
-          practiceMock ? `Free ${freeQuestionCount}-question diagnostic` : undefined
-        }
-        priceLabel={isPlanned ? "Planned · waitlist" : priceLabel}
-        shortName={deck.shortName}
-        variant={isPlanned ? "planned" : mockFirst ? "mock-first" : "buy"}
-      />
+      {dubaiChrome && practiceMock && !hideDeckBuyCta ? (
+        <DubaiDeckStickyCheckoutBar
+          compactCheckoutLabel
+          checkoutCtaLabel={
+            isPlanned ? undefined : dubaiReraCompactExamPassCheckoutLabel()
+          }
+          checkoutPath={
+            isPlanned || !availableDeck
+              ? undefined
+              : deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)
+          }
+          checkoutUrl={isPlanned ? undefined : availableDeck?.checkoutUrl}
+          deckSlug={deck.slug}
+          dismissNearFooter
+          examAccess={examAccessUi}
+          practiceMockHref={`/mock-exams/${practiceMock.slug}`}
+          practiceMockLabel={`Free ${freeQuestionCount}-question diagnostic`}
+          practiceMockSlug={practiceMock.slug}
+          priceLabel={isPlanned ? "Planned · waitlist" : priceLabel}
+          shortName={deck.shortName}
+          variant={isPlanned ? "planned" : mockFirst ? "mock-first" : "buy"}
+        />
+      ) : !dubaiChrome ? (
+        <DeckStickyCheckoutBar
+          checkoutCtaLabel={isPlanned ? undefined : checkoutCtaLabel}
+          checkoutPath={
+            isPlanned || !availableDeck
+              ? undefined
+              : deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)
+          }
+          checkoutUrl={isPlanned ? undefined : availableDeck?.checkoutUrl}
+          deckSlug={deck.slug}
+          examAccess={examAccessUi}
+          practiceMockHref={
+            practiceMock ? `/mock-exams/${practiceMock.slug}` : undefined
+          }
+          practiceMockLabel={
+            practiceMock ? `Free ${freeQuestionCount}-question diagnostic` : undefined
+          }
+          practiceMockSlug={practiceMock?.slug}
+          priceLabel={isPlanned ? "Planned · waitlist" : priceLabel}
+          shortName={deck.shortName}
+          variant={isPlanned ? "planned" : mockFirst ? "mock-first" : "buy"}
+        />
+      ) : null}
 
       <SiteFooter
         checkoutFooterLine={deckCheckoutFooterLine}

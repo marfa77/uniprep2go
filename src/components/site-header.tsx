@@ -3,16 +3,11 @@ import { cookies } from "next/headers";
 import { MobileSiteNav } from "@/components/mobile-site-nav";
 import { BUYER_SESSION_COOKIE, verifyBuyerSession } from "@/lib/buyer/session-token";
 import { SiteAccessBadges } from "@/components/site-access-badges";
-import { btnFocus, btnLinkNav, btnPrimarySm, btnSecondarySm, cx } from "@/lib/ui-button-classes";
+import { btnFocus, btnLinkNav, btnPrimarySm, cx } from "@/lib/ui-button-classes";
 import { siteConfig } from "@/lib/site";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
 import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
-import type { SiteHeaderCta } from "@/lib/site-header-access";
-import { SiteHeaderPurchaseCta } from "@/components/site-header-purchase-cta";
-import { dubaiPremium } from "@/lib/dubai-rera-broker-premium";
-
-export type { SiteHeaderCta };
 
 const headerLinksEn = [
   { href: "/mock-exams", label: "Practice tests" },
@@ -21,6 +16,11 @@ const headerLinksEn = [
   { href: "/schools-and-employers", label: "Schools and employers" },
   { href: "/blog", label: "Blog" },
 ] as const;
+
+export type SiteHeaderCta = {
+  href: string;
+  label: string;
+};
 
 function defaultHeaderCta(): SiteHeaderCta {
   return {
@@ -33,22 +33,9 @@ export async function SiteHeader({
   cta,
   chromeLocale,
   practice = false,
-  examSlug,
-  initialBadgeLabels,
-  premiumDark = false,
-  hidePurchaseCta = false,
-  initialExamPassActive = false,
 }: {
   cta?: SiteHeaderCta;
   practice?: boolean;
-  /** When set, badges reflect this exam only (no legacy Mock Pass chip). */
-  examSlug?: string | null;
-  initialBadgeLabels?: string[];
-  /** Gulf premium chrome (Dubai RERA mock + deck). */
-  premiumDark?: boolean;
-  /** Dubai paid state: badge only, no header buy chip. */
-  hidePurchaseCta?: boolean;
-  initialExamPassActive?: boolean;
   /** Localized mobile nav chrome (civic mock pages). */
   chromeLocale?: MockRunnerUiLocale | null;
 }) {
@@ -69,91 +56,45 @@ export async function SiteHeader({
   const authLabel = buyer ? (nav?.account ?? "Account") : (nav?.signIn ?? "Sign in");
   if (practice) {
     return (
-      <header className={premiumDark ? dubaiPremium.practiceHeader : "border-t-4 border-b border-t-navy border-b-line"}>
+      <header className="border-t-4 border-b border-t-navy border-b-line">
         <div className="mx-auto flex max-w-2xl items-center justify-between px-5 py-3">
-          <Link
-            className={cx(
-              premiumDark
-                ? "font-serif text-xl font-semibold tracking-tight text-[#f5edd8]"
-                : "font-serif text-xl font-bold tracking-tight",
-              btnFocus,
-            )}
-            href="/"
-          >
+          <Link className={cx("font-serif text-xl font-bold tracking-tight", btnFocus)} href="/">
             {siteConfig.name}
           </Link>
-          <MobileSiteNav compact authHref={authHref} authLabel={authLabel} premiumDark={premiumDark} />
+          <MobileSiteNav compact authHref={authHref} authLabel={authLabel} />
         </div>
       </header>
     );
   }
   return (
-    <header className={premiumDark ? dubaiPremium.siteHeader : "border-b border-line bg-paper"}>
-      <div className={premiumDark ? "h-0.5 bg-gradient-to-r from-transparent via-[#c9a962]/55 to-transparent" : "h-1 bg-navy"} />
-      <nav
-        className={
-          premiumDark
-            ? "mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-4 text-sm xl:gap-4 xl:px-6 xl:py-5"
-            : "mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-6 py-5 text-sm"
-        }
-      >
+    <header className="border-b border-line bg-paper">
+      <div className="h-1 bg-navy" />
+      <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5 text-sm">
         <Link
-          className={cx(
-            premiumDark
-              ? dubaiPremium.siteHeaderLogo
-              : "font-serif text-2xl font-normal tracking-tight text-ink",
-            btnFocus,
-          )}
+          className={cx("font-serif text-2xl font-normal tracking-tight text-ink", btnFocus)}
           href="/"
           aria-label={nav?.homeAriaLabel ?? `${siteConfig.name} home`}
         >
           {siteConfig.name}
         </Link>
-        <div
-          className={cx(
-            "hidden items-center justify-end",
-            premiumDark ? "min-w-0 flex-1 gap-2 lg:flex lg:gap-2 xl:gap-3" : "gap-4 lg:flex lg:gap-6",
-          )}
-        >
+        <div className="hidden items-center gap-4 lg:flex lg:gap-6">
           {headerLinks.map((link) => (
-            <Link
-              className={cx(premiumDark ? dubaiPremium.siteHeaderNavLink : btnLinkNav)}
-              href={link.href}
-              key={link.href}
-            >
+            <Link className={btnLinkNav} href={link.href} key={link.href}>
               {link.label}
             </Link>
           ))}
-          <SiteAccessBadges
-            className="shrink-0"
-            examSlug={examSlug}
-            initialLabels={initialBadgeLabels}
-            premiumDark={premiumDark}
-          />
-          <Link
-            className={cx(premiumDark ? dubaiPremium.siteHeaderNavLink : btnLinkNav, "whitespace-nowrap px-1")}
-            href={authHref}
-          >
+          <SiteAccessBadges className="shrink-0" />
+          <Link className={btnLinkNav} href={authHref}>
             {authLabel}
           </Link>
-          <SiteHeaderPurchaseCta
-            cta={resolved}
-            examSlug={examSlug}
-            hidePurchaseCta={hidePurchaseCta}
-            initialExamPassActive={initialExamPassActive || Boolean(initialBadgeLabels?.length)}
-            premiumDark={premiumDark}
-          />
+          <Link className={btnPrimarySm} href={resolved.href}>
+            {resolved.label}
+          </Link>
         </div>
         <MobileSiteNav
           authHref={authHref}
           authLabel={authLabel}
           chromeLocale={chromeLocale}
-          cta={resolved}
-          examSlug={examSlug}
-          hidePurchaseCta={hidePurchaseCta}
-          initialExamPassActive={initialExamPassActive || Boolean(initialBadgeLabels?.length)}
-          initialBadgeLabels={initialBadgeLabels}
-          premiumDark={premiumDark}
           menuLabel={
             chromeLocale && chromeLocale !== "en"
               ? getCivicChromeCopy(chromeLocale).menu

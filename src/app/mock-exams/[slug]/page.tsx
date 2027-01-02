@@ -56,10 +56,11 @@ import { getCivicAboutBlockLabels } from "@/lib/mock-exams/civic-mock-about-bloc
 import { buildCivicAboutSeoOverrides } from "@/lib/mock-exams/civic-mock-about-copy-overrides";
 import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
 import { SiteHeader } from "@/components/site-header";
+import { DubaiReraSiteHeader } from "@/components/dubai-rera/dubai-rera-site-header";
 import {
   initialSiteHeaderBadgeLabelsFromExamAccess,
   siteHeaderCtaForExamAccess,
-} from "@/lib/site-header-access";
+} from "@/lib/dubai-rera/site-header-access";
 import { headerDeckCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import { getCatalogDeckBySlug } from "@/lib/decks";
 import {
@@ -537,29 +538,37 @@ export default async function MockExamPage({
     : null;
 
   return (
-    <main className={mainSurfaceClass} data-dubai-premium={dubaiChrome ? "" : undefined}>
+    <main
+      className={mainSurfaceClass}
+      data-theme={dubaiChrome ? "dubai" : undefined}
+      data-dubai-premium={dubaiChrome ? "" : undefined}
+    >
       {dubaiChrome ? <DubaiReraPremiumStyles /> : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <SiteHeader
-        practice={Boolean(practice)}
-        chromeLocale={civicPageLocale}
-        premiumDark={dubaiChrome}
-        examSlug={dubaiChrome ? config.slug : undefined}
-        initialBadgeLabels={
-          dubaiChrome ? initialSiteHeaderBadgeLabelsFromExamAccess(examSkuAccess) : undefined
-        }
-        cta={
-          dubaiMockHeaderCta ?? {
+      {dubaiChrome && dubaiMockHeaderCta ? (
+        <DubaiReraSiteHeader
+          cta={dubaiMockHeaderCta}
+          examSlug={config.slug}
+          hidePurchaseCta={examSkuAccess.examPassActive}
+          initialBadgeLabels={initialSiteHeaderBadgeLabelsFromExamAccess(examSkuAccess)}
+          initialExamPassActive={examSkuAccess.examPassActive}
+          practice={Boolean(practice)}
+        />
+      ) : (
+        <SiteHeader
+          practice={Boolean(practice)}
+          chromeLocale={civicPageLocale}
+          cta={{
             href: "#start-mock",
             label: isFrExamenCiviqueMockSlug(config.slug)
               ? FR_EXAMEN_CIVIQUE_HEADER_CTA
               : civicHeaderCtaLabel(config.slug, "Free practice test"),
-          }
-        }
-      />
+          }}
+        />
+      )}
       <FunnelTracker
         deckSlug={config.linkedDeckSlug}
         sectionEvents={[
