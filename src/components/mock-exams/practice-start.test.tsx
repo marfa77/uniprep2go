@@ -27,7 +27,7 @@ function render(overrides: Partial<ComponentProps<typeof PracticeStart>>) {
 
 describe("PracticeStart button", () => {
   it("says Starting only after the reader has pressed it", () => {
-    expect(render({ disabled: true })).toContain("Start free practice");
+    expect(render({ disabled: true })).toContain("Start free test");
     expect(render({ disabled: true })).not.toContain("Starting…");
     expect(render({ starting: true })).toContain("Starting…");
   });

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { MobileSiteNav } from "@/components/mobile-site-nav";
+import { PracticeHeaderStartLink } from "@/components/mock-exams/practice-header-start-link";
 import { BUYER_SESSION_COOKIE, verifyBuyerSession } from "@/lib/buyer/session-token";
 import { SiteAccessBadges } from "@/components/site-access-badges";
 import { btnFocus, btnLinkNav, btnPrimarySm, cx } from "@/lib/ui-button-classes";
@@ -33,9 +34,16 @@ export async function SiteHeader({
   cta,
   chromeLocale,
   practice = false,
+  practiceHeaderLegacy = false,
+  practiceMockSlug,
+  initialExamPassActive = false,
 }: {
   cta?: SiteHeaderCta;
   practice?: boolean;
+  /** Dubai practice: keep main header CTA copy (#228 owns redesign). */
+  practiceHeaderLegacy?: boolean;
+  practiceMockSlug?: string;
+  initialExamPassActive?: boolean;
   /** Localized mobile nav chrome (civic mock pages). */
   chromeLocale?: MockRunnerUiLocale | null;
 }) {
@@ -55,13 +63,34 @@ export async function SiteHeader({
     : headerLinksEn;
   const authLabel = buyer ? (nav?.account ?? "Account") : (nav?.signIn ?? "Sign in");
   if (practice) {
+    const startHref =
+      !practiceHeaderLegacy && resolved.href === "#start-mock" ? resolved.href : null;
     return (
       <header className="border-t-4 border-b border-t-navy border-b-line">
-        <div className="mx-auto flex max-w-2xl items-center justify-between px-5 py-3">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-5 py-3">
           <Link className={cx("font-serif text-xl font-bold tracking-tight", btnFocus)} href="/">
             {siteConfig.name}
           </Link>
-          <MobileSiteNav compact authHref={authHref} authLabel={authLabel} />
+          <div className="flex shrink-0 items-center gap-2">
+            {startHref ? (
+              practiceMockSlug ? (
+                <PracticeHeaderStartLink
+                  initialExamPassActive={initialExamPassActive}
+                  mockSlug={practiceMockSlug}
+                />
+              ) : (
+                <a className={cx(btnPrimarySm, "max-[360px]:hidden")} href={startHref}>
+                  {resolved.label}
+                </a>
+              )
+            ) : null}
+            <MobileSiteNav
+              compact
+              authHref={authHref}
+              authLabel={authLabel}
+              highContrastMenu={!practiceHeaderLegacy}
+            />
+          </div>
         </div>
       </header>
     );

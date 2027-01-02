@@ -15,6 +15,7 @@ describe("funnel analytics contract", () => {
       "checkout_intent",
       "checkout_click",
       "mock_landing_view",
+      "mock_start_click",
       "mock_started",
       "free_test_start",
       "mock_question_answered",

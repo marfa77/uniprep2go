@@ -529,11 +529,23 @@ export default async function MockExamPage({
       <SiteHeader
         practice={Boolean(practice)}
         chromeLocale={civicPageLocale}
+        practiceHeaderLegacy={Boolean(dubaiChrome && practice)}
+        practiceMockSlug={practice && !dubaiChrome ? config.slug : undefined}
+        initialExamPassActive={examSkuAccess.examPassActive}
         cta={{
           href: "#start-mock",
           label: isFrExamenCiviqueMockSlug(config.slug)
             ? FR_EXAMEN_CIVIQUE_HEADER_CTA
-            : civicHeaderCtaLabel(config.slug, "Free practice test"),
+            : dubaiChrome && practice
+              ? civicHeaderCtaLabel(config.slug, "Free practice test")
+              : civicHeaderCtaLabel(
+                  config.slug,
+                  practice
+                    ? examSkuAccess.examPassActive
+                      ? "Start full mock"
+                      : "Start free test"
+                    : "Free practice test",
+                ),
         }}
       />
       <FunnelTracker
@@ -1038,7 +1050,10 @@ export default async function MockExamPage({
 
       </article>
 
-      <SiteFooter chromeLocale={civicPageLocale} />
+      <SiteFooter
+        chromeLocale={civicPageLocale}
+        sisterProductsHighContrast={!dubaiChrome}
+      />
     </main>
   );
 }

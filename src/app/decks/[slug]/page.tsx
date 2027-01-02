@@ -966,6 +966,7 @@ export default async function DeckPage({
       <SiteFooter
         checkoutFooterLine={deckCheckoutFooterLine}
         chromeLocale={deckChromeLocale}
+        sisterProductsHighContrast={!dubaiChrome}
       />
     </main>
   );
