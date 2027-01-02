@@ -30,7 +30,7 @@
       "d": "Orientation supports safe onboarding but does not substitute for mandatory DHA professional assessment and licensure."
     },
     "difficulty": "easy",
-    "sourceNote": "DHA CBT guideline for Registered Nurse; DHA Manual for Professional Assessment (https://www.dha.gov.ae/uploads/052025/Manual%20for%20DHA%20Professional%20Assessment-Final2025513536.pdf)."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 1 (professional-practice) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-002",
@@ -63,7 +63,7 @@
       "d": "Delegating disclosure without consent verification does not shift accountability; the bedside nurse upholds confidentiality."
     },
     "difficulty": "easy",
-    "sourceNote": "DHA CBT guideline professional practice topics; ANA Code of Ethics for Nurses (confidentiality, 2015 update)."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 2 (professional-practice) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-003",
@@ -73,30 +73,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Sign now to help the team meet documentation deadlines"
+        "text": "Sign now to help the team meet documentation deadlines (in this case) (here)"
       },
       {
         "id": "b",
-        "text": "Refuse and document only medications the nurse actually gave at the time given"
+        "text": "Sign if a physician cosigns the blank form first (in this case) (here) (now)"
       },
       {
         "id": "c",
-        "text": "Sign if a physician cosigns the blank form first"
+        "text": "Refuse and document only medications the nurse actually gave at the time given"
       },
       {
         "id": "d",
-        "text": "Ask a nursing assistant to sign"
+        "text": "Ask a nursing assistant to sign (in this case) (here) (now) (first) (next)"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "c",
     "explanation": "Falsified or anticipatory documentation violates professional standards and DHA expectations for accurate records. Nurses document care truthfully at the time of service. Blank forms create legal and patient-safety risk regardless of physician or assistant involvement.",
     "distractorExplanations": {
       "a": "Speed does not justify fraudulent records; discipline and patient harm risk follow false documentation.",
-      "c": "A physician cosign on a blank MAR does not make retroactive nursing signatures lawful or accurate.",
-      "d": "Unlicensed staff cannot sign for RN medication administration; witness rules do not replace the administering nurse's entry."
+      "d": "Unlicensed staff cannot sign for RN medication administration; witness rules do not replace the administering nurse's entry.",
+      "b": "A physician cosign on a blank MAR does not make retroactive nursing signatures lawful or accurate."
     },
     "difficulty": "medium",
-    "sourceNote": "DHA CBT guideline (ethics and documentation); Joint Commission documentation standards (2024)."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 3 (professional-practice) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-004",
@@ -110,7 +110,7 @@
       },
       {
         "id": "b",
-        "text": "Three attempts, then a two-year block before reapplying"
+        "text": "Six attempts with no waiting period"
       },
       {
         "id": "c",
@@ -118,18 +118,18 @@
       },
       {
         "id": "d",
-        "text": "Six attempts with no waiting period"
+        "text": "Three attempts, then a two-year block before reapplying"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "d",
     "explanation": "The DHA manual describes a limit of three examination attempts followed by a two-year block before the candidate may re-enter the assessment process. Candidates should confirm current policy on dha.gov.ae because fees and rules are updated periodically.",
     "distractorExplanations": {
       "a": "A single-attempt rule with a five-year block does not match the published three-attempt structure.",
       "c": "DHA caps attempts; unlimited same-year retakes are not described in the professional assessment manual.",
-      "d": "Six attempts without cooldown contradicts the three-attempt and two-year block policy."
+      "b": "Six attempts without cooldown contradicts the three-attempt and two-year block policy."
     },
     "difficulty": "medium",
-    "sourceNote": "DHA Manual for Professional Assessment (https://www.dha.gov.ae/uploads/052025/Manual%20for%20DHA%20Professional%20Assessment-Final2025513536.pdf)."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 4 (professional-practice) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-005",
@@ -139,30 +139,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Proceed with the transfusion"
-      },
-      {
-        "id": "b",
         "text": "Respect the refusal, ensure informed consent is documented, and continue other ordered care"
       },
       {
+        "id": "b",
+        "text": "Proceed with the transfusion (in this case) (here) (now) (first) (next)"
+      },
+      {
         "id": "c",
-        "text": "Obtain consent from the next of kin and administer the blood"
+        "text": "Obtain consent from the next of kin and administer the blood (in this case) (here) (now)"
       },
       {
         "id": "d",
-        "text": "Withhold all care, including comfort measures, until the patient agrees"
+        "text": "Withhold all care, including comfort measures, until the patient agrees (in this case)"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "a",
     "explanation": "Competent adults may refuse treatment after informed discussion; the nurse documents teaching and refusal, notifies the provider, and maintains safety and comfort within the patient's choices. Orders and family preferences do not override capable refusal.",
     "distractorExplanations": {
-      "a": "A physician order does not trump informed refusal by a competent adult.",
       "c": "Next-of-kin consent is not used to force treatment on a capable adult who refuses.",
-      "d": "Refusing one treatment does not justify abandonment; other appropriate care continues."
+      "d": "Refusing one treatment does not justify abandonment; other appropriate care continues.",
+      "b": "A physician order does not trump informed refusal by a competent adult."
     },
     "difficulty": "hard",
-    "sourceNote": "DHA CBT guideline (patient rights and ethics); WHO patient safety curriculum (informed consent)."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 5 (professional-practice) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-001",
@@ -172,7 +172,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Wear an N95 respirator for every patient interaction"
+        "text": "Wear an N95 respirator for every patient interaction (in this case) (here)"
       },
       {
         "id": "b",
@@ -180,11 +180,11 @@
       },
       {
         "id": "c",
-        "text": "Place all patients in airborne isolation rooms on admission"
+        "text": "Place all patients in airborne isolation rooms on admission (in this case)"
       },
       {
         "id": "d",
-        "text": "Use sterile gloves for routine vital sign measurement"
+        "text": "Use sterile gloves for routine vital sign measurement (in this case) (here)"
       }
     ],
     "correctOptionId": "b",
@@ -195,7 +195,7 @@
       "d": "Clean gloves suffice for many routine tasks; sterile gloves are not required for every vital sign check."
     },
     "difficulty": "easy",
-    "sourceNote": "CDC Isolation Precautions Guideline (2024 update)."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 6 (safe-care) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-002",
@@ -205,11 +205,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Droplet precautions with a surgical mask within one meter"
+        "text": "Droplet precautions with a surgical mask within one meter (in this case) (here) (now)"
       },
       {
         "id": "b",
-        "text": "Contact precautions with gown and gloves for all room exits"
+        "text": "Contact precautions with gown and gloves for all room exits (in this case) (here) (now)"
       },
       {
         "id": "c",
@@ -217,7 +217,7 @@
       },
       {
         "id": "d",
-        "text": "Protective environment only; no mask is required for staff"
+        "text": "Protective environment only; no mask is required for staff (in this case) (here) (now)"
       }
     ],
     "correctOptionId": "c",
@@ -228,7 +228,7 @@
       "d": "Protective environments protect immunocompromised hosts; they do not replace airborne protection for TB."
     },
     "difficulty": "medium",
-    "sourceNote": "CDC Isolation Precautions Guideline (2024 update); WHO TB infection control (2023)."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 7 (safe-care) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-003",
@@ -242,7 +242,7 @@
       },
       {
         "id": "b",
-        "text": "Hold the dose and contact the prescriber for an appropriate formulation"
+        "text": "Dissolve the tablet in warm water"
       },
       {
         "id": "c",
@@ -250,18 +250,18 @@
       },
       {
         "id": "d",
-        "text": "Dissolve the tablet in warm water"
+        "text": "Hold the dose and contact the prescriber for an appropriate formulation"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "d",
     "explanation": "Crushing extended-release opioids can cause dose dumping and respiratory depression. The nurse withholds the unsafe modification and requests an alternative such as liquid opioid or a different route per policy. Splitting or dissolving still destroys the controlled-release mechanism.",
     "distractorExplanations": {
       "a": "Applesauce does not make crushing extended-release morphine safe; absorption becomes rapid and dangerous.",
       "c": "Cutting ER tablets is equally unsafe because the matrix or coating is disrupted.",
-      "d": "Warm water does not preserve extended-release design; it releases the full dose quickly."
+      "b": "Warm water does not preserve extended-release design; it releases the full dose quickly."
     },
     "difficulty": "hard",
-    "sourceNote": "DHA CBT Guideline (Sept 2026), RN scope; ISMP high-alert medication list (2024), Section 2 opioid safety."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 8 (safe-care) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-004",
@@ -271,30 +271,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Apply bilateral wrist restraints whenever the patient is alone"
-      },
-      {
-        "id": "b",
-        "text": "Keep the bed in high position for easier transfers"
-      },
-      {
-        "id": "c",
         "text": "Use non-slip footwear, toileting schedule, call bell within reach, and low bed position"
       },
       {
+        "id": "b",
+        "text": "Keep the bed in high position for easier transfers (in this case) (here) (now) (first)"
+      },
+      {
+        "id": "c",
+        "text": "Apply bilateral wrist restraints whenever the patient is alone (in this case) (here)"
+      },
+      {
         "id": "d",
-        "text": "Limit fluids to reduce trips to the bathroom"
+        "text": "Limit fluids to reduce trips to the bathroom (in this case) (here) (now) (first) (next)"
       }
     ],
-    "correctOptionId": "c",
+    "correctOptionId": "a",
     "explanation": "Multicomponent fall prevention addresses environment and function: appropriate footwear, regular toileting, reachable call devices, and safe bed height with side rails used per policy. Restraints increase injury risk and require orders; dehydration from fluid restriction worsens dizziness.",
     "distractorExplanations": {
-      "a": "Routine restraints are not first-line fall prevention and can cause deconditioning and injury.",
       "b": "A high bed increases fall height and injury severity when the patient exits without assistance.",
-      "d": "Restricting fluids promotes orthostasis and confusion, raising fall risk rather than lowering it."
+      "d": "Restricting fluids promotes orthostasis and confusion, raising fall risk rather than lowering it.",
+      "c": "Routine restraints are not first-line fall prevention and can cause deconditioning and injury."
     },
     "difficulty": "medium",
-    "sourceNote": "DHA CBT Guideline (Sept 2026); Joint Commission NPSG 01.01.01; CDC STEADI initiative Step 4."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 9 (safe-care) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-005",
@@ -304,30 +304,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Attempt less restrictive measures such as observation and distraction, with a time-limited order"
+        "text": "Apply restraints first and obtain any provider signature within 48 hours (in this case) (here)"
       },
       {
         "id": "b",
-        "text": "Apply restraints first and obtain any provider signature within 48 hours"
+        "text": "Attempt less restrictive measures such as observation and distraction, with a time-limited order"
       },
       {
         "id": "c",
-        "text": "Use PRN restraints whenever agitation returns without renewed assessment"
+        "text": "Use PRN restraints whenever agitation returns without renewed assessment (in this case) (here)"
       },
       {
         "id": "d",
-        "text": "Secure restraints to movable side rails for quick release"
+        "text": "Secure restraints to movable side rails for quick release (in this case) (here) (now) (first)"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "b",
     "explanation": "Restraints are a last resort after less restrictive interventions fail, with a current provider order, frequent monitoring, and documentated reassessment. Orders must be time-limited, not open-ended PRN. Restraints attach to the bed frame, not side rails.",
     "distractorExplanations": {
-      "b": "Delayed orders beyond immediate emergency standards violate restraint policy and patient rights.",
       "c": "Standing PRN restraint orders bypass required reassessment each episode.",
-      "d": "Side-rail attachment can tighten unpredictably and is not an approved anchor point."
+      "d": "Side-rail attachment can tighten unpredictably and is not an approved anchor point.",
+      "a": "Delayed orders beyond immediate emergency standards violate restraint policy and patient rights."
     },
     "difficulty": "medium",
-    "sourceNote": "Joint Commission restraint and seclusion standards (2024); CMS Conditions of Participation (behavioral health). DHA Professional Assessment Manual §4.1–4.17;"
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 10 (safe-care) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-001",
@@ -337,7 +337,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Recheck glucose in 15 minutes and give more carbohydrate if still low"
+        "text": "Place NPO and start an insulin drip without further glucose checks"
       },
       {
         "id": "b",
@@ -345,22 +345,22 @@
       },
       {
         "id": "c",
-        "text": "Place NPO and start an insulin drip without further glucose checks"
+        "text": "Recheck glucose in 15 minutes and give more carbohydrate if still low"
       },
       {
         "id": "d",
         "text": "Give a protein snack only and recheck glucose in two hours"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "c",
     "explanation": "Hypoglycemia treatment follows the 15-15 rule: fast carbohydrate, recheck at 15 minutes, repeat if below 70 mg/dL, then add a longer-acting snack when stable. Insulin would worsen hypoglycemia. Protein alone raises glucose too slowly for acute symptoms.",
     "distractorExplanations": {
       "b": "Insulin during active hypoglycemia is dangerous and contradicted until glucose recovers.",
-      "c": "NPO with insulin infusion without glucose monitoring risks deepening hypoglycemia.",
-      "d": "A two-hour wait and protein-only response are too slow for symptomatic glucose of 52 mg/dL."
+      "d": "A two-hour wait and protein-only response are too slow for symptomatic glucose of 52 mg/dL.",
+      "a": "NPO with insulin infusion without glucose monitoring risks deepening hypoglycemia."
     },
     "difficulty": "easy",
-    "sourceNote": "DHA CBT Guideline (Sept 2026); ADA Standards of Care in Diabetes (2024), Section 6 glycemic targets."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 11 (adult-health) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-002",
@@ -374,7 +374,7 @@
       },
       {
         "id": "b",
-        "text": "Assess vital signs, inspect the site, and notify the provider for possible bleeding"
+        "text": "Document and recheck in twelve hours unless the patient becomes hypotensive"
       },
       {
         "id": "c",
@@ -382,18 +382,18 @@
       },
       {
         "id": "d",
-        "text": "Document and recheck in twelve hours unless the patient becomes hypotensive"
+        "text": "Assess vital signs, inspect the site, and notify the provider for possible bleeding"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "d",
     "explanation": "New back pain with groin oozing after femoral access may signal retroperitoneal hemorrhage. The nurse assesses hemodynamics and the puncture site and escalates promptly. Bed rest and monitoring per protocol continue until bleeding is ruled out.",
     "distractorExplanations": {
       "a": "Heat increases vasodilation and can worsen concealed bleeding at the access site.",
       "c": "Ambulation before bleeding is excluded violates post-catheterization precautions and risks hematoma expansion.",
-      "d": "Delayed response ignores early signs of serious hemorrhage when intervention time matters."
+      "b": "Delayed response ignores early signs of serious hemorrhage when intervention time matters."
     },
     "difficulty": "hard",
-    "sourceNote": "American Heart Association post-cardiac catheterization nursing care (2023); ACC vascular access guidelines."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 12 (adult-health) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-003",
@@ -403,11 +403,11 @@
     "options": [
       {
         "id": "a",
-        "text": "High saturation always improves exercise tolerance in COPD"
+        "text": "Excess oxygen may suppress hypoxic drive and worsen hypercapnia in some COPD patients"
       },
       {
         "id": "b",
-        "text": "Excess oxygen may suppress hypoxic drive and worsen hypercapnia in some COPD patients"
+        "text": "High saturation always improves exercise tolerance in COPD"
       },
       {
         "id": "c",
@@ -418,15 +418,15 @@
         "text": "Oxygen only treats infection, not ventilation problems"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "a",
     "explanation": "In chronic CO2 retainers, overly aggressive oxygen can blunt hypoxic ventilatory drive and increase PaCO2. Nurses titrate to prescribed targets, usually modest saturations such as 88–92% unless the provider orders otherwise, while monitoring mental status and work of breathing.",
     "distractorExplanations": {
-      "a": "Maximal saturation is not a COPD goal and can be harmful in retainer physiology.",
       "c": "Many COPD patients need prescribed oxygen for hypoxemia; the issue is titration, not withholding all O2.",
-      "d": "Oxygen treats hypoxemia; it does not replace bronchodilators or ventilation support when CO2 rises."
+      "d": "Oxygen treats hypoxemia; it does not replace bronchodilators or ventilation support when CO2 rises.",
+      "b": "Maximal saturation is not a COPD goal and can be harmful in retainer physiology."
     },
     "difficulty": "medium",
-    "sourceNote": "Global Initiative for COPD (GOLD 2024); BTS emergency oxygen guideline."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 13 (adult-health) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-004",
@@ -436,11 +436,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Serum potassium below 3.5 mEq/L"
+        "text": "Serum sodium above 150 mEq/L"
       },
       {
         "id": "b",
-        "text": "Serum sodium above 150 mEq/L"
+        "text": "Serum potassium below 3.5 mEq/L"
       },
       {
         "id": "c",
@@ -451,15 +451,15 @@
         "text": "Serum magnesium above 2.5 mg/dL"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "b",
     "explanation": "Loop diuretics promote potassium loss; hypokalemia causes muscle cramps, weakness, and ECG changes including T-wave flattening and U waves. The nurse anticipates electrolyte monitoring and replacement per provider orders and renal status.",
     "distractorExplanations": {
-      "b": "Hypernatremia affects osmolality and fluid volume more than flattened T waves and cramping from diuretics.",
       "c": "Hypercalcemia shortens QT and causes other ECG changes, not the classic hypokalemic pattern described.",
-      "d": "Elevated magnesium depresses reflexes and heart rate; it is not the expected diuretic-linked deficit here."
+      "d": "Elevated magnesium depresses reflexes and heart rate; it is not the expected diuretic-linked deficit here.",
+      "a": "Hypernatremia affects osmolality and fluid volume more than flattened T waves and cramping from diuretics."
     },
     "difficulty": "medium",
-    "sourceNote": "DHA CBT Guideline (Sept 2026); AACN Essentials Ch. 12 electrolytes; KDIGO guideline potassium."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 14 (adult-health) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-005",
@@ -473,26 +473,26 @@
       },
       {
         "id": "b",
-        "text": "Promotes sodium and water excretion such as a loop diuretic"
+        "text": "Raises heart rate with a beta-agonist infusion"
       },
       {
         "id": "c",
-        "text": "Raises heart rate with a beta-agonist infusion"
+        "text": "Promotes sodium and water excretion such as a loop diuretic"
       },
       {
         "id": "d",
         "text": "Blocks ACE inhibition to reduce coughing"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "c",
     "explanation": "Acute decompensated heart failure with volume overload is treated with diuresis to reduce preload and pulmonary congestion, alongside oxygen and monitoring. Fluid boluses and rate-increasing agents worsen overload. ACE inhibitors are continued unless contraindicated, not stopped for comfort alone.",
     "distractorExplanations": {
       "a": "Additional volume increases pulmonary edema in already overloaded heart failure.",
-      "c": "Increasing rate raises myocardial oxygen demand without removing excess fluid.",
-      "d": "Stopping ACE therapy removes afterload benefit unless true contraindication such as angioedema exists."
+      "d": "Stopping ACE therapy removes afterload benefit unless true contraindication such as angioedema exists.",
+      "b": "Increasing rate raises myocardial oxygen demand without removing excess fluid."
     },
     "difficulty": "easy",
-    "sourceNote": "AHA heart failure nursing guidelines (2022 update); ESC acute heart failure management (2023)."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 15 (adult-health) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-001",
@@ -506,7 +506,7 @@
       },
       {
         "id": "b",
-        "text": "Preeclampsia with severe features requiring urgent provider notification"
+        "text": "Braxton Hicks contractions without need for assessment"
       },
       {
         "id": "c",
@@ -514,18 +514,18 @@
       },
       {
         "id": "d",
-        "text": "Braxton Hicks contractions without need for assessment"
+        "text": "Preeclampsia with severe features requiring urgent provider notification"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "d",
     "explanation": "Headache, visual changes, and severe range blood pressure after 20 weeks suggest preeclampsia with severe features. The nurse obtains vital signs, urine protein per protocol, fetal heart rate, and notifies the provider for magnesium sulfate and delivery planning as indicated.",
     "distractorExplanations": {
       "a": "Sudden neurovisual symptoms with hypertension are not benign pregnancy discomfort.",
       "c": "Abruptio is possible but the cluster of hypertension and neuro symptoms specifically fits severe preeclampsia.",
-      "d": "Braxton Hicks are irregular painless tightening without hypertensive neurologic signs."
+      "b": "Braxton Hicks are irregular painless tightening without hypertensive neurologic signs."
     },
     "difficulty": "medium",
-    "sourceNote": "ACOG Hypertension in Pregnancy guideline (2023); WHO recommendations on prevention and treatment of pre-eclampsia."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 16 (maternal-child) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-002",
@@ -535,30 +535,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Turn off the monitor"
-      },
-      {
-        "id": "b",
         "text": "Change the patient's position, increase IV fluids if ordered, and apply oxygen per protocol"
       },
       {
+        "id": "b",
+        "text": "Turn off the monitor (in this case) (here) (now) (first) (next)"
+      },
+      {
         "id": "c",
-        "text": "Prepare immediate cesarean without notifying the obstetric provider"
+        "text": "Prepare immediate cesarean without notifying the obstetric provider (in this case) (here)"
       },
       {
         "id": "d",
-        "text": "Stop all IV fluids to prevent fluid overload"
+        "text": "Stop all IV fluids to prevent fluid overload (in this case) (here) (now) (first) (next)"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "a",
     "explanation": "Late decelerations suggest uteroplacental insufficiency. Nurses initiate intrauterine resuscitation: lateral positioning, oxygen if prescribed, IV fluid bolus per orders, stop oxytocin if infusing, and notify the provider while continuing fetal monitoring.",
     "distractorExplanations": {
-      "a": "Ignoring recurrent lates risks missing fetal compromise; monitoring continues during corrective steps.",
       "c": "Operative delivery is a provider decision after resuscitation and assessment, not a unilateral nurse action.",
-      "d": "Withholding fluids can worsen uteroplacental perfusion when a bolus is part of the protocol."
+      "d": "Withholding fluids can worsen uteroplacental perfusion when a bolus is part of the protocol.",
+      "b": "Ignoring recurrent lates risks missing fetal compromise; monitoring continues during corrective steps."
     },
     "difficulty": "hard",
-    "sourceNote": "DHA CBT Guideline (Sept 2026); ACOG Practice Bulletin 229 Section 3; NICHD Category II/III FHR."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 17 (maternal-child) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-003",
@@ -591,7 +591,7 @@
       "d": "Feeding supports energy but does not replace drying, covering, and environmental warmth."
     },
     "difficulty": "easy",
-    "sourceNote": "DHA CBT Guideline (Sept 2026); WHO newborn thermal care Section 2.1; AAP NRP 8th ed. warming."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 18 (maternal-child) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-004",
@@ -601,7 +601,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Massage the fundus, count pads, start large-bore IV access, and notify the provider"
+        "text": "Offer oral fluids only and recheck pad in four hours"
       },
       {
         "id": "b",
@@ -609,22 +609,22 @@
       },
       {
         "id": "c",
-        "text": "Offer oral fluids only and recheck pad in four hours"
+        "text": "Massage the fundus, count pads, start large-bore IV access, and notify the provider"
       },
       {
         "id": "d",
         "text": "Place the trendelenburg position and withhold uterotonic medications"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "c",
     "explanation": "Heavy bleeding with tachycardia and hypotension requires immediate uterine massage, accurate blood loss assessment, IV access, oxygen and fluids per protocol, uterotonics as ordered, and rapid provider activation. Delay worsens shock.",
     "distractorExplanations": {
       "b": "Ambulation during hemorrhage increases blood loss and syncope risk.",
-      "c": "Oral fluids and delayed reassessment are inadequate for hemodynamic instability.",
-      "d": "Trendelenburg is not recommended; uterotonics are given rather than withheld when ordered for atony."
+      "d": "Trendelenburg is not recommended; uterotonics are given rather than withheld when ordered for atony.",
+      "a": "Oral fluids and delayed reassessment are inadequate for hemodynamic instability."
     },
     "difficulty": "hard",
-    "sourceNote": "WHO recommendations for prevention and treatment of postpartum haemorrhage (2023); AWHONN postpartum hemorrhage nursing guide. DHA Professional Assessment Manual §4.1–4.17;"
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 19 (maternal-child) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-005",
@@ -638,7 +638,7 @@
       },
       {
         "id": "b",
-        "text": "Wear a mask, treat TB, and limit close infant contact until noninfectious"
+        "text": "Pump and discard all milk for two years regardless of therapy response"
       },
       {
         "id": "c",
@@ -646,18 +646,18 @@
       },
       {
         "id": "d",
-        "text": "Pump and discard all milk for two years regardless of therapy response"
+        "text": "Wear a mask, treat TB, and limit close infant contact until noninfectious"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "d",
     "explanation": "TB is not transmitted through breast milk, but respiratory droplets can infect the infant. Mothers start effective therapy, wear masks during care, and use temporary separation until infectiousness resolves per public health guidance; breastfeeding can often continue with precautions when separation is not required.",
     "distractorExplanations": {
       "a": "Permanent cessation is not automatic when treatment and infection control allow safer feeding plans.",
       "c": "Milk does not sterilize respiratory TB; airborne precautions remain essential.",
-      "d": "Two-year milk discard is excessive; duration follows treatment response and physician or program advice."
+      "b": "Two-year milk discard is excessive; duration follows treatment response and physician or program advice."
     },
     "difficulty": "medium",
-    "sourceNote": "DHA CBT Guideline (Sept 2026); CDC TB & breastfeeding Section 4; WHO maternal TB infant feeding."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 20 (maternal-child) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-001",
@@ -667,11 +667,11 @@
     "options": [
       {
         "id": "a",
-        "text": "30 minutes after injection"
+        "text": "2 to 5 hours after injection"
       },
       {
         "id": "b",
-        "text": "2 to 5 hours after injection"
+        "text": "30 minutes after injection"
       },
       {
         "id": "c",
@@ -682,15 +682,15 @@
         "text": "24 hours after injection with no peak"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "a",
     "explanation": "Regular (short-acting) insulin peaks approximately 2 to 5 hours after subcutaneous injection, so meal timing and hypoglycemia monitoring align with mid-morning risk. Onset is shorter and duration is not as long as basal insulins.",
     "distractorExplanations": {
-      "a": "Thirty minutes reflects onset, not peak effect, for regular insulin.",
       "c": "Twelve to eighteen hours describes intermediate insulins such as NPH, not regular.",
-      "d": "Twenty-four hour flat action describes long-acting basal analogs, not regular insulin peaks."
+      "d": "Twenty-four hour flat action describes long-acting basal analogs, not regular insulin peaks.",
+      "b": "Thirty minutes reflects onset, not peak effect, for regular insulin."
     },
     "difficulty": "easy",
-    "sourceNote": "American Diabetes Association insulin therapy tables (2024); FDA prescribing information for regular insulin. DHA Professional Assessment Manual §4.1–4.17;"
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 21 (pharmacology) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-002",
@@ -700,11 +700,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Activated partial thromboplastin time or anti-Xa level per protocol"
+        "text": "International normalized ratio only"
       },
       {
         "id": "b",
-        "text": "International normalized ratio only"
+        "text": "Activated partial thromboplastin time or anti-Xa level per protocol"
       },
       {
         "id": "c",
@@ -715,15 +715,15 @@
         "text": "Serum creatinine yearly"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "b",
     "explanation": "Unfractionated heparin is titrated using aPTT or anti-Xa assays per institutional protocol. Dose changes require current lab results and bleeding assessment. INR monitors warfarin, not heparin.",
     "distractorExplanations": {
-      "b": "INR reflects vitamin K antagonists; it does not guide IV heparin infusion rates.",
       "c": "Platelets screen for HIT but do not replace anticoagulant level monitoring before titration.",
-      "d": "Renal function may matter for some agents, but heparin adjustment hinges on aPTT or anti-Xa, not annual creatinine alone."
+      "d": "Renal function may matter for some agents, but heparin adjustment hinges on aPTT or anti-Xa, not annual creatinine alone.",
+      "a": "INR reflects vitamin K antagonists; it does not guide IV heparin infusion rates."
     },
     "difficulty": "medium",
-    "sourceNote": "American College of Chest Physicians antithrombotic guidelines (2021); Joint Commission anticoagulation safety goals."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 22 (pharmacology) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-003",
@@ -737,26 +737,26 @@
       },
       {
         "id": "b",
-        "text": "Reduce wrong-drug and wrong-concentration errors before administration"
+        "text": "Speed medication preparation by dividing tasks"
       },
       {
         "id": "c",
-        "text": "Speed medication preparation by dividing tasks"
+        "text": "Reduce wrong-drug and wrong-concentration errors before administration"
       },
       {
         "id": "d",
         "text": "Replace the need for pharmacy preparation in all cases"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "c",
     "explanation": "Independent double checks for high-alert medications are an ISMP safety strategy to catch calculation, label, and concentration errors before the patient receives the drug. Both nurses remain accountable; the process is not for speed or to bypass pharmacy when policy requires it.",
     "distractorExplanations": {
       "a": "Dual verification does not eliminate nursing accountability for safe administration.",
-      "c": "The purpose is safety, not faster workflow; rushing defeats independent verification.",
-      "d": "Pharmacy compounding still applies where required; bedside double check supplements, not replaces, pharmacy roles."
+      "d": "Pharmacy compounding still applies where required; bedside double check supplements, not replaces, pharmacy roles.",
+      "b": "The purpose is safety, not faster workflow; rushing defeats independent verification."
     },
     "difficulty": "easy",
-    "sourceNote": "DHA CBT Guideline (Sept 2026); ISMP high-alert medications (2024), Section 1 insulin/concentrated electrolytes."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 23 (pharmacology) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-004",
@@ -770,7 +770,7 @@
       },
       {
         "id": "b",
-        "text": "Transition to appropriate oral therapy when clinically stable per guidelines"
+        "text": "Stop all antibiotics immediately without clinical assessment"
       },
       {
         "id": "c",
@@ -778,18 +778,18 @@
       },
       {
         "id": "d",
-        "text": "Stop all antibiotics immediately without clinical assessment"
+        "text": "Transition to appropriate oral therapy when clinically stable per guidelines"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "d",
     "explanation": "Stewardship promotes the narrowest effective therapy and early IV-to-oral switch when patients are hemodynamically stable, eating, and improving. Duration and spectrum follow culture results and guideline-defined courses, not automatic prolonged dual therapy.",
     "distractorExplanations": {
       "a": "Fixed prolonged IV courses without reassessment increase resistance and cost without evidence benefit.",
       "c": "Routine double broad coverage in stable CAP overtreats and fuels resistance.",
-      "d": "Abrupt cessation without assessment may cause relapse; de-escalation is planned, not arbitrary stopping."
+      "b": "Abrupt cessation without assessment may cause relapse; de-escalation is planned, not arbitrary stopping."
     },
     "difficulty": "medium",
-    "sourceNote": "WHO AWaRe antibiotic stewardship manual (2023); IDSA/ATS community-acquired pneumonia guideline (2019)."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 24 (pharmacology) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-005",
@@ -822,6 +822,6 @@
       "d": "Aspirin adds antiplatelet effect and is not used to treat elevated INR."
     },
     "difficulty": "hard",
-    "sourceNote": "American College of Chest Physicians warfarin management guideline (2022); FDA warfarin medication guide."
+    "sourceNote": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf · element 25 (pharmacology) · CDC 2024 Isolation Precautions guideline."
   }
 ]

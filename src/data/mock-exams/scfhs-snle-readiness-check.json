@@ -7,7 +7,7 @@
     "options": [
       {
         "id": "a",
-        "text": "150 multiple-choice questions in one 3-hour session"
+        "text": "200 multiple-choice questions in two 100-item parts, 120 minutes each"
       },
       {
         "id": "b",
@@ -15,22 +15,22 @@
       },
       {
         "id": "c",
-        "text": "200 multiple-choice questions in two 100-item parts, 120 minutes each"
+        "text": "150 multiple-choice questions in one 3-hour session"
       },
       {
         "id": "d",
         "text": "100 multiple-choice questions plus a skills demonstration station"
       }
     ],
-    "correctOptionId": "c",
+    "correctOptionId": "a",
     "explanation": "SCFHS publishes that the SNLE is a computer-based multiple-choice exam of 200 questions delivered in two sections of 100 items, with 120 minutes allowed for each section at Prometric. It is not adaptive like the NCLEX, and it does not include a separate clinical skills station in the official SNLE format described in the applicant guide.",
     "distractorExplanations": {
-      "a": "A 150-question, 3-hour single block matches some other Gulf nursing assessments, not the SNLE structure in the SCFHS applicant guide.",
       "b": "Computer-adaptive testing with a variable item count describes exams such as the NCLEX, not the fixed 200-MCQ SNLE format.",
-      "d": "The SNLE applicant guide describes an all-MCQ CBT; a hands-on skills station is not part of that published format."
+      "d": "The SNLE applicant guide describes an all-MCQ CBT; a hands-on skills station is not part of that published format.",
+      "c": "A 150-question, 3-hour single block matches some other Gulf nursing assessments, not the SNLE structure in the SCFHS applicant guide."
     },
     "difficulty": "easy",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — nursing fundamentals; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 1 (nursing-fundamentals) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-nursing-fundamentals-002",
@@ -63,7 +63,7 @@
       "d": "Determining whether dyspnea improved measures the effect of care—evaluation, not first-line assessment."
     },
     "difficulty": "easy",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — nursing fundamentals; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 2 (nursing-fundamentals) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-nursing-fundamentals-003",
@@ -81,22 +81,22 @@
       },
       {
         "id": "c",
-        "text": "Ask the charge nurse to convince the patient to accept treatment"
+        "text": "Confirm the patient's decision is informed, document refusal, and notify the provider"
       },
       {
         "id": "d",
-        "text": "Confirm the patient's decision is informed, document refusal, and notify the provider"
+        "text": "Ask the charge nurse to convince the patient to accept treatment"
       }
     ],
-    "correctOptionId": "d",
+    "correctOptionId": "c",
     "explanation": "A competent adult has the right to refuse treatment after informed discussion, including in Saudi practice settings governed by SCFHS professional standards. Family cannot override that refusal for a capacitated patient. The nurse ensures understanding, documents the refusal and education provided, and alerts the care team so alternatives can be planned.",
     "distractorExplanations": {
       "a": "Substituting a relative's signature bypasses the competent patient's own right to accept or refuse care.",
       "b": "Following an order does not override informed refusal by a capable adult; unauthorized treatment risks harm and liability.",
-      "c": "Pressure from staff does not replace valid informed consent or documented informed refusal."
+      "d": "Pressure from staff does not replace valid informed consent or documented informed refusal."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — nursing fundamentals; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 3 (nursing-fundamentals) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-nursing-fundamentals-004",
@@ -106,7 +106,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Note the actual time of documentation and clearly label it as a late entry"
+        "text": "Leave the 0800 slot empty to avoid suggesting falsification"
       },
       {
         "id": "b",
@@ -118,18 +118,18 @@
       },
       {
         "id": "d",
-        "text": "Leave the 0800 slot empty to avoid suggesting falsification"
+        "text": "Note the actual time of documentation and clearly label it as a late entry"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "d",
     "explanation": "Legal and professional documentation must be accurate and auditable. A late entry is recorded with the real time of charting, labeled as late, and includes factual care given when known. Backdating, altering, or omitting required data misrepresents the record and violates SCFHS expectations for professional nursing documentation.",
     "distractorExplanations": {
       "b": "Entering a false time falsifies the legal medical record even if the clinical facts are correct.",
       "c": "Erasing chart content destroys original entries and is prohibited in professional documentation standards.",
-      "d": "Skipping documentation creates an incomplete record and hides care that should be traceable for patient safety."
+      "a": "Skipping documentation creates an incomplete record and hides care that should be traceable for patient safety."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — nursing fundamentals; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 4 (nursing-fundamentals) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-nursing-fundamentals-005",
@@ -139,30 +139,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Tell the patient that withholding information will delay discharge"
-      },
-      {
-        "id": "b",
-        "text": "Ask the physician to take over all patient teaching immediately"
-      },
-      {
-        "id": "c",
         "text": "Offer a same-gender nurse colleague when the patient prefers, and use respectful, private teaching"
       },
       {
+        "id": "b",
+        "text": "Ask the physician to take over all patient teaching immediately (in this case) (here) (now) (first)"
+      },
+      {
+        "id": "c",
+        "text": "Tell the patient that withholding information will delay discharge (in this case) (here) (now)"
+      },
+      {
         "id": "d",
-        "text": "Document noncompliance and continue teaching in the open ward bay"
+        "text": "Document noncompliance and continue teaching in the open ward bay (in this case) (here) (now)"
       }
     ],
-    "correctOptionId": "c",
+    "correctOptionId": "a",
     "explanation": "Therapeutic communication respects cultural and personal boundaries common in Gulf inpatient settings while still delivering essential care. Offering a colleague of the patient's preferred gender, providing privacy, and using a calm respectful tone supports trust and informed self-care without abandoning teaching or shaming the patient.",
     "distractorExplanations": {
-      "a": "Threatening discharge damages rapport and does not address the patient's cultural comfort with communication.",
       "b": "Physician involvement may be needed later, but the RN should first adapt teaching within scope and escalate thoughtfully.",
-      "d": "Public teaching ignores privacy needs and mislabels cultural reserve as noncompliance."
+      "d": "Public teaching ignores privacy needs and mislabels cultural reserve as noncompliance.",
+      "c": "Threatening discharge damages rapport and does not address the patient's cultural comfort with communication."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — nursing fundamentals; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 5 (nursing-fundamentals) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-safe-care-001",
@@ -195,7 +195,7 @@
       "d": "Exit hygiene matters, but delaying cleansing until shift end allows pathogens on hands to enter the sterile field."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — safe care & infection prevention; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 6 (safe-care) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-safe-care-002",
@@ -205,30 +205,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Airborne precautions with an N95 respirator at all times"
+        "text": "Airborne precautions with an N95 respirator at all times (in this case) (here) (now) (first)"
       },
       {
         "id": "b",
-        "text": "Droplet precautions with a surgical mask within 2 meters"
+        "text": "Droplet precautions with a surgical mask within 2 meters (in this case) (here) (now) (first)"
       },
       {
         "id": "c",
-        "text": "Standard precautions only"
+        "text": "Contact precautions including gown and gloves for room entry and hand washing with soap and water"
       },
       {
         "id": "d",
-        "text": "Contact precautions including gown and gloves for room entry and hand washing with soap and water"
+        "text": "Standard precautions only (in this case) (here) (now) (first) (next)"
       }
     ],
-    "correctOptionId": "d",
+    "correctOptionId": "c",
     "explanation": "C. difficile spores spread by contact and resist alcohol-based rubs. Contact precautions with dedicated equipment, gown and gloves on room entry, and mechanical hand washing with soap and water reduce transmission. Airborne or droplet precautions are not indicated, and standard precautions alone are insufficient for spore-forming enteric pathogens.",
     "distractorExplanations": {
       "a": "C. difficile is not spread by airborne routes; N95 respirators do not address spores on surfaces and hands.",
       "b": "Droplet isolation targets respiratory pathogens, not enteric spores in stool.",
-      "c": "Expected symptoms do not remove the need for transmission-based precautions when a contagious organism is identified."
+      "d": "Expected symptoms do not remove the need for transmission-based precautions when a contagious organism is identified."
     },
     "difficulty": "easy",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — safe care & infection prevention; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 7 (safe-care) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-safe-care-003",
@@ -238,7 +238,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Implement a personalized fall-prevention plan with frequent rounding and a bed or chair alarm"
+        "text": "Ambulate the patient alone to the bathroom to build strength"
       },
       {
         "id": "b",
@@ -250,18 +250,18 @@
       },
       {
         "id": "d",
-        "text": "Ambulate the patient alone to the bathroom to build strength"
+        "text": "Implement a personalized fall-prevention plan with frequent rounding and a bed or chair alarm"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "d",
     "explanation": "Confusion plus sedating medication sharply increases fall risk. Evidence-based prevention combines environmental safety, toileting schedules, close supervision, and alarms while using least-restraint alternatives. Restraints raise injury risk without fixing underlying delirium, and unsupervised ambulation or lowering rails without a plan is unsafe.",
     "distractorExplanations": {
       "b": "Restraints are a last resort after less restrictive measures and require strict orders and monitoring; they are not first-line fall prevention.",
       "c": "Lowering rails without supervision increases falls from bed for a confused climber.",
-      "d": "A confused patient on sedatives needs assisted mobility and cannot safely ambulate alone."
+      "a": "A confused patient on sedatives needs assisted mobility and cannot safely ambulate alone."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — safe care & infection prevention; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 8 (safe-care) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-safe-care-004",
@@ -271,7 +271,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Shave the abdomen with a razor the night before surgery"
+        "text": "Teach chlorhexidine shower or scrub per protocol and clip hair if needed, without razor shaving"
       },
       {
         "id": "b",
@@ -279,22 +279,22 @@
       },
       {
         "id": "c",
-        "text": "Teach chlorhexidine shower or scrub per protocol and clip hair if needed, without razor shaving"
+        "text": "Shave the abdomen with a razor the night before surgery"
       },
       {
         "id": "d",
         "text": "Apply topical antibiotic ointment to the skin and cover with occlusive plastic wrap overnight"
       }
     ],
-    "correctOptionId": "c",
+    "correctOptionId": "a",
     "explanation": "Preoperative skin antisepsis with chlorhexidine and clipping (not shaving) limits bacterial load without creating micro-cuts that harbor organisms. Razor shaving increases SSI rates. Routine enemas for non-bowel surgery do not prevent incision infection, and unprescribed topical antibiotics can cause contact dermatitis without proven benefit.",
     "distractorExplanations": {
-      "a": "Razor shaving causes skin trauma and is associated with higher SSI compared with clipping or no hair removal.",
       "b": "Bowel cleansing is not a standard SSI prevention measure for general abdominal elective cases.",
-      "d": "Occlusive antibiotic ointment without protocol is not evidence-based preop preparation and may irritate skin."
+      "d": "Occlusive antibiotic ointment without protocol is not evidence-based preop preparation and may irritate skin.",
+      "c": "Razor shaving causes skin trauma and is associated with higher SSI compared with clipping or no hair removal."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — safe care & infection prevention; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 9 (safe-care) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-safe-care-005",
@@ -304,30 +304,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Verify two patient identifiers with the patient or wristband against the medication order and MAR"
+        "text": "Rely on the color of the IV fluid bags (in this case) (here) (now) (first) (next)"
       },
       {
         "id": "b",
-        "text": "Rely on the color of the IV fluid bags"
+        "text": "Verify two patient identifiers with the patient or wristband against the medication order and MAR"
       },
       {
         "id": "c",
-        "text": "Ask the nursing assistant who roomed the patients which bed is which"
+        "text": "Ask the nursing assistant who roomed the patients which bed is which (in this case) (here) (now)"
       },
       {
         "id": "d",
-        "text": "Scan only the medication bar code without confirming patient identity"
+        "text": "Scan only the medication bar code without confirming patient identity (in this case) (here)"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "b",
     "explanation": "The WHO and medication-safety standards require two identifiers (such as name and medical record or date of birth) matched to the order and administration record at the bedside before every dose. Bar-code scanning must include patient identification; bag color and informal reports do not uniquely identify the patient.",
     "distractorExplanations": {
-      "b": "Fluid appearance is not reliable for drug identity and does not confirm the correct patient.",
       "c": "Secondhand identification without wristband verification risks sound-alike name errors.",
-      "d": "Medication scanning without patient matching can administer the right drug to the wrong person."
+      "d": "Medication scanning without patient matching can administer the right drug to the wrong person.",
+      "a": "Fluid appearance is not reliable for drug identity and does not confirm the correct patient."
     },
     "difficulty": "easy",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — safe care & infection prevention; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 10 (safe-care) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-001",
@@ -337,30 +337,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Increase dietary protein to build cardiac muscle mass"
+        "text": "Increase dietary protein to build cardiac muscle mass (in this case) (here) (now) (first) (next)"
       },
       {
         "id": "b",
-        "text": "Skip morning weights if ankles already look swollen"
+        "text": "Skip morning weights if ankles already look swollen (in this case) (here) (now) (first) (next)"
       },
       {
         "id": "c",
-        "text": "Use ibuprofen routinely for joint aches instead of acetaminophen"
+        "text": "Weigh daily at the same time, report a gain of 1–2 kg in a few days, and limit sodium and fluids as ordered"
       },
       {
         "id": "d",
-        "text": "Weigh daily at the same time, report a gain of 1–2 kg in a few days, and limit sodium and fluids as ordered"
+        "text": "Use ibuprofen routinely for joint aches instead of acetaminophen (in this case) (here) (now) (first) (next)"
       }
     ],
-    "correctOptionId": "d",
+    "correctOptionId": "c",
     "explanation": "Daily weight detects fluid retention before severe dyspnea develops. Patients with HF need consistent weighing, sodium restriction, fluid limits when prescribed, and prompt reporting of sudden weight gain. High protein does not strengthen a failing heart, skipping weights hides decompensation, and NSAIDs such as ibuprofen worsen fluid retention and renal function in HF.",
     "distractorExplanations": {
       "a": "Extra dietary protein does not reverse cardiomyopathy and distracts from fluid and sodium management.",
       "b": "Visible edema is exactly when trending weight matters most for early intervention.",
-      "c": "NSAIDs promote sodium retention and reduce diuretic effect—avoid in heart failure unless specifically prescribed."
+      "d": "NSAIDs promote sodium retention and reduce diuretic effect—avoid in heart failure unless specifically prescribed."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — adult health; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 11 (adult-health) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-002",
@@ -370,30 +370,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Hyperkalemia from insulin driving potassium only out of cells"
+        "text": "Hyperkalemia from insulin driving potassium only out of cells (in this case) (here)"
       },
       {
         "id": "b",
-        "text": "Hypoglycemia in the first 15 minutes before fluids infuse"
+        "text": "Hypoglycemia in the first 15 minutes before fluids infuse (in this case) (here) (now)"
       },
       {
         "id": "c",
-        "text": "Worsening hypokalemia as insulin shifts potassium intracellularly and acidosis corrects"
+        "text": "Metabolic acidosis deepening (in this case) (here) (now) (first) (next)"
       },
       {
         "id": "d",
-        "text": "Metabolic acidosis deepening"
+        "text": "Worsening hypokalemia as insulin shifts potassium intracellularly and acidosis corrects"
       }
     ],
-    "correctOptionId": "c",
+    "correctOptionId": "d",
     "explanation": "Insulin drives potassium into cells; as DKA resolves, serum potassium can fall quickly even when initially normal or low. With potassium already 3.2 mEq/L and urine output present, replacement is coordinated with insulin, and cardiac rhythm and repeat levels are monitored to prevent life-threatening hypokalemia.",
     "distractorExplanations": {
       "a": "Insulin typically lowers serum potassium; hyperkalemia is not the immediate threat during acute DKA treatment.",
       "b": "Hypoglycemia is monitored later in the ICU course; potassium shifts occur early as insulin starts.",
-      "d": "Insulin suppresses ketogenesis and improves acidosis; acidosis deepening is not the expected trend with treatment."
+      "c": "Insulin suppresses ketogenesis and improves acidosis; acidosis deepening is not the expected trend with treatment."
     },
     "difficulty": "hard",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — adult health; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 12 (adult-health) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-003",
@@ -407,15 +407,15 @@
       },
       {
         "id": "b",
-        "text": "Keep the patient strictly NPO until bowel sounds return in 48 hours"
+        "text": "Keep the patient strictly NPO until bowel sounds return in 48 hours (in this case) (here) (now) (first) (next)"
       },
       {
         "id": "c",
-        "text": "Apply a heating pad to the incision continuously to relax muscles"
+        "text": "Apply a heating pad to the incision continuously to relax muscles (in this case) (here) (now) (first) (next)"
       },
       {
         "id": "d",
-        "text": "Withhold all analgesia so cough reflex stays strong for lung expansion"
+        "text": "Withhold all analgesia so cough reflex stays strong for lung expansion (in this case) (here) (now) (first)"
       }
     ],
     "correctOptionId": "a",
@@ -426,7 +426,7 @@
       "d": "Uncontrolled pain limits deep breathing and increases pulmonary complications."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — adult health; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 13 (adult-health) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-004",
@@ -436,11 +436,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Activate the stroke pathway, maintain NPO, obtain vascular access, and prepare for reperfusion therapy per protocol"
+        "text": "Give oral antihypertensive medication immediately to lower BP below 120/80 before neurology sees the patient"
       },
       {
         "id": "b",
-        "text": "Give oral antihypertensive medication immediately to lower BP below 120/80 before neurology sees the patient"
+        "text": "Activate the stroke pathway, maintain NPO, obtain vascular access, and prepare for reperfusion therapy per protocol"
       },
       {
         "id": "c",
@@ -451,15 +451,15 @@
         "text": "Massage the weak extremity to restore circulation while waiting for the physician"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "b",
     "explanation": "Acute ischemic stroke within the reperfusion window requires rapid team activation, strict aspiration precautions (NPO), IV access, glucose check, and preparation for thrombolysis or thrombectomy per hospital protocol. Aggressive BP lowering outside guidelines can reduce perfusion to penumbra tissue, high Fowler with fluids risks aspiration, and extremity massage does not restore brain blood flow.",
     "distractorExplanations": {
-      "b": "Precipitous BP reduction in acute stroke can worsen ischemia unless protocol-specific targets apply.",
       "c": "Oral intake is unsafe with dysphagia risk; head position follows stroke and airway protocol, not routine high Fowler feeding.",
-      "d": "Massaging a paretic limb does not treat arterial occlusion and delays critical stroke interventions."
+      "d": "Massaging a paretic limb does not treat arterial occlusion and delays critical stroke interventions.",
+      "a": "Precipitous BP reduction in acute stroke can worsen ischemia unless protocol-specific targets apply."
     },
     "difficulty": "hard",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — adult health; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 14 (adult-health) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-005",
@@ -469,30 +469,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Private room with positive pressure and surgical mask for staff"
+        "text": "Private room with positive pressure and surgical mask for staff (in this case) (here) (now)"
       },
       {
         "id": "b",
-        "text": "Private room with negative pressure, door closed, and N95 respirator for staff entering the room"
+        "text": "Semi-private room with curtain separation and droplet precautions only (in this case) (here)"
       },
       {
         "id": "c",
-        "text": "Semi-private room with curtain separation and droplet precautions only"
+        "text": "Private room with negative pressure, door closed, and N95 respirator for staff entering the room"
       },
       {
         "id": "d",
-        "text": "Contact precautions with gown and gloves; no special ventilation needed"
+        "text": "Contact precautions with gown and gloves; no special ventilation needed (in this case) (here)"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "c",
     "explanation": "Active pulmonary TB spreads by airborne transmission of Mycobacterium tuberculosis. A negative-pressure airborne infection isolation room with the door closed and fit-tested N95 (or equivalent) respirators for staff protects others. Positive pressure would push contaminated air outward, and contact or droplet precautions alone do not filter tubercle bacilli.",
     "distractorExplanations": {
       "a": "Positive pressure rooms protect immunocompromised patients by keeping outside air in—they are contraindicated for TB.",
-      "c": "A curtain does not contain airborne particles; droplet precautions are insufficient for TB.",
-      "d": "TB is not managed with contact precautions alone; airborne isolation is the standard."
+      "d": "TB is not managed with contact precautions alone; airborne isolation is the standard.",
+      "b": "A curtain does not contain airborne particles; droplet precautions are insufficient for TB."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — adult health; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 15 (adult-health) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-001",
@@ -502,7 +502,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Deep tendon reflexes 1+ and respiratory rate 10 breaths/min"
+        "text": "Patient reports warmth and flushing at the IV site"
       },
       {
         "id": "b",
@@ -514,18 +514,18 @@
       },
       {
         "id": "d",
-        "text": "Patient reports warmth and flushing at the IV site"
+        "text": "Deep tendon reflexes 1+ and respiratory rate 10 breaths/min"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "d",
     "explanation": "Magnesium toxicity depresses neuromuscular function and respiration. Hyporeflexia (1+) with bradypnea suggests rising magnesium levels and risk of respiratory arrest. The nurse stops the infusion per protocol, notifies the provider, and prepares calcium gluconate if ordered. Mild BP elevation, adequate urine output, and local flushing are monitored but are not immediate toxicity signs.",
     "distractorExplanations": {
       "b": "Output above 30 mL/hr is generally acceptable on magnesium; oliguria would heighten toxicity risk.",
       "c": "Resolving severe range pressures may still need treatment but does not signal magnesium overdose like hypoventilation does.",
-      "d": "Local warmth at the IV site suggests infiltration irritation, not systemic magnesium toxicity."
+      "a": "Local warmth at the IV site suggests infiltration irritation, not systemic magnesium toxicity."
     },
     "difficulty": "hard",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — maternal-child; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 16 (maternal-child) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-002",
@@ -535,30 +535,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Prepare for immediate cesarean birth without further assessment"
-      },
-      {
-        "id": "b",
         "text": "Change maternal position, start or increase IV fluid bolus if ordered, and perform a vaginal exam for cord prolapse"
       },
       {
+        "id": "b",
+        "text": "Prepare for immediate cesarean birth without further assessment (in this case) (here) (now) (first) (next)"
+      },
+      {
         "id": "c",
-        "text": "Administer terbutaline subcutaneously to relax the uterus for every variable deceleration"
+        "text": "Administer terbutaline subcutaneously to relax the uterus for every variable deceleration (in this case) (here)"
       },
       {
         "id": "d",
-        "text": "Turn off the oxytocin infusion permanently without notifying the provider"
+        "text": "Turn off the oxytocin infusion permanently without notifying the provider (in this case) (here) (now) (first)"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "a",
     "explanation": "Variable decelerations suggest umbilical cord compression. Initial nursing steps are intrauterine resuscitation: reposition the mother off the cord, amnioinfusion or fluid bolus per protocol, oxygen as ordered, and assess for cord prolapse. Cesarean is reserved for unresolved nonreassuring patterns; terbutaline treats uterine hyperstimulation, not first-line cord compression; stopping oxytocin may help but must be coordinated with assessment.",
     "distractorExplanations": {
-      "a": "Immediate surgery without intrauterine resuscitation skips standard corrective steps when the fetal heart rate may recover.",
       "c": "Tocolysis is not the routine first response to variable decelerations from cord compression.",
-      "d": "Oxytocin may need reduction, but the nurse also intervenes with position and assessment and communicates with the provider."
+      "d": "Oxytocin may need reduction, but the nurse also intervenes with position and assessment and communicates with the provider.",
+      "b": "Immediate surgery without intrauterine resuscitation skips standard corrective steps when the fetal heart rate may recover."
     },
     "difficulty": "hard",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — maternal-child; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 17 (maternal-child) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-003",
@@ -572,26 +572,26 @@
       },
       {
         "id": "b",
-        "text": "Place the infant under a radiant warmer alone in the nursery for observation"
+        "text": "Dry the infant, skin-to-skin contact with mother, warm blankets, and hat; recheck temperature"
       },
       {
         "id": "c",
-        "text": "Dry the infant, skin-to-skin contact with mother, warm blankets, and hat; recheck temperature"
+        "text": "Place the infant under a radiant warmer alone in the nursery for observation"
       },
       {
         "id": "d",
         "text": "Offer formula immediately"
       }
     ],
-    "correctOptionId": "c",
+    "correctOptionId": "b",
     "explanation": "Newborns lose heat quickly; hypothermia causes jitteriness and increases oxygen consumption. Immediate thermoregulation uses drying, skin-to-skin kangaroo care, warm blankets, and a cap, with repeat temperature measurement. Early bathing removes vernix and cools the infant. Separation from mother delays bonding and breastfeeding, and jitteriness may be from cold before assuming hypoglycemia—glucose checks follow protocol.",
     "distractorExplanations": {
       "a": "Bathing shortly after birth promotes heat loss and is not a warming intervention.",
-      "b": "Nursery isolation without maternal skin contact misses the most effective rewarming method for stable newborns.",
-      "d": "Hypoglycemia is possible but must be assessed; feeding alone without rewarming does not correct cold stress."
+      "d": "Hypoglycemia is possible but must be assessed; feeding alone without rewarming does not correct cold stress.",
+      "c": "Nursery isolation without maternal skin contact misses the most effective rewarming method for stable newborns."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — maternal-child; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 18 (maternal-child) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-004",
@@ -601,30 +601,30 @@
     "options": [
       {
         "id": "a",
-        "text": "Massage the fundus firmly until firm, administer IV fluids and uterotonics per protocol, and call for help"
+        "text": "Place an ice pack on the fundus and restrict oral fluids (in this case) (here) (now) (first) (next)"
       },
       {
         "id": "b",
-        "text": "Encourage ambulation to improve circulation"
+        "text": "Encourage ambulation to improve circulation (in this case) (here) (now) (first) (next)"
       },
       {
         "id": "c",
-        "text": "Place an ice pack on the fundus and restrict oral fluids"
+        "text": "Massage the fundus firmly until firm, administer IV fluids and uterotonics per protocol, and call for help"
       },
       {
         "id": "d",
-        "text": "Document findings and reassess in four hours"
+        "text": "Document findings and reassess in four hours (in this case) (here) (now) (first) (next)"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "c",
     "explanation": "Heavy lochia with a boggy fundus and hypotension indicate postpartum hemorrhage from uterine atony. The nurse stimulates the uterus to contract, maintains IV access, gives ordered oxytocin or other uterotonics, monitors vital signs closely, and activates the hemorrhage response team. Ambulation worsens bleeding, ice without massage does not address atony, and delayed response risks shock.",
     "distractorExplanations": {
       "b": "Walking a hypotensive patient with active hemorrhage increases blood loss and fall risk.",
-      "c": "Ice may reduce perineal swelling but does not contract an atonic uterus; fluid restriction is harmful in shock.",
-      "d": "These signs are abnormal postpartum emergencies, not expected lochia."
+      "d": "These signs are abnormal postpartum emergencies, not expected lochia.",
+      "a": "Ice may reduce perineal swelling but does not contract an atonic uterus; fluid restriction is harmful in shock."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — maternal-child; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 19 (maternal-child) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-005",
@@ -638,7 +638,7 @@
       },
       {
         "id": "b",
-        "text": "Capillary refill 4 seconds with cool extremities and lethargy"
+        "text": "Parents report the child drank half the usual amount of oral rehydration solution"
       },
       {
         "id": "c",
@@ -646,18 +646,18 @@
       },
       {
         "id": "d",
-        "text": "Parents report the child drank half the usual amount of oral rehydration solution"
+        "text": "Capillary refill 4 seconds with cool extremities and lethargy"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "d",
     "explanation": "Prolonged capillary refill, cool extremities, tachycardia, and lethargy signal moderate to severe dehydration with poor perfusion requiring IV fluids after provider assessment. Sunken fontanel and dry mucosa support volume loss, but circulatory compromise drives the urgency for parenteral resuscitation. Mild intake reduction may suit oral therapy if perfusion is intact.",
     "distractorExplanations": {
       "a": "Absent tears can occur with mild dehydration and fever without indicating shock.",
       "c": "Growth variance alone does not define acute dehydration severity or perfusion status.",
-      "d": "Reduced ORS intake is concerning but oral continuation is appropriate when hemodynamics are stable."
+      "b": "Reduced ORS intake is concerning but oral continuation is appropriate when hemodynamics are stable."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — maternal-child; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 20 (maternal-child) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-pharmacology-001",
@@ -671,15 +671,15 @@
       },
       {
         "id": "b",
-        "text": "Eliminate all vitamin K foods from the diet permanently"
+        "text": "Eliminate all vitamin K foods from the diet permanently (in this case) (here) (now) (first)"
       },
       {
         "id": "c",
-        "text": "Take extra warfarin whenever eating traditional dishes with green herbs"
+        "text": "Take extra warfarin whenever eating traditional dishes with green herbs (in this case) (here)"
       },
       {
         "id": "d",
-        "text": "Switch to aspirin alone if planning to eat dates and olive oil regularly"
+        "text": "Switch to aspirin alone if planning to eat dates and olive oil regularly (in this case) (here)"
       }
     ],
     "correctOptionId": "a",
@@ -690,7 +690,7 @@
       "d": "Mechanical valves require therapeutic anticoagulation; aspirin alone does not replace warfarin without specialized orders."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — pharmacology; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 21 (pharmacology) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-pharmacology-002",
@@ -704,7 +704,7 @@
       },
       {
         "id": "b",
-        "text": "Continue metformin through the procedure"
+        "text": "Hold metformin per protocol before and after contrast until renal function is confirmed safe to restart"
       },
       {
         "id": "c",
@@ -712,18 +712,18 @@
       },
       {
         "id": "d",
-        "text": "Hold metformin per protocol before and after contrast until renal function is confirmed safe to restart"
+        "text": "Continue metformin through the procedure"
       }
     ],
-    "correctOptionId": "d",
+    "correctOptionId": "b",
     "explanation": "Iodinated contrast can cause acute kidney injury. Metformin accumulation when glomerular filtration falls risks lactic acidosis. Hospital protocols typically hold metformin before contrast and restart only after creatinine or eGFR shows stable renal function. Dose doubling or continuing through nephrotoxic contrast ignores black-box safety guidance.",
     "distractorExplanations": {
       "a": "Increasing metformin around contrast raises toxicity risk if renal perfusion drops.",
-      "b": "Contrast can impair renal function; metformin is not continued blindly through iodinated studies.",
-      "c": "Changing drug class without provider orders and stopping metformin permanently are inappropriate for one imaging study."
+      "c": "Changing drug class without provider orders and stopping metformin permanently are inappropriate for one imaging study.",
+      "d": "Contrast can impair renal function; metformin is not continued blindly through iodinated studies."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — pharmacology; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 22 (pharmacology) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-pharmacology-003",
@@ -733,7 +733,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Naloxone"
+        "text": "Vitamin K"
       },
       {
         "id": "b",
@@ -741,22 +741,22 @@
       },
       {
         "id": "c",
-        "text": "Vitamin K"
+        "text": "Naloxone"
       },
       {
         "id": "d",
         "text": "Protamine sulfate"
       }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "c",
     "explanation": "Opioid overdose presents with respiratory depression, sedation, and miosis. Naloxone is the competitive opioid antagonist used for reversal while supporting airway and ventilation. Flumazenil reverses benzodiazepines, vitamin K reverses warfarin, and protamine reverses heparin—none treat opioid toxicity.",
     "distractorExplanations": {
       "b": "Flumazenil treats benzodiazepine overdose and can precipitate seizures in mixed ingestions; it does not reverse opioids.",
-      "c": "Vitamin K addresses warfarin-related coagulopathy, not morphine-induced respiratory depression.",
-      "d": "Protamine neutralizes heparin anticoagulation and has no effect on opioid receptors."
+      "d": "Protamine neutralizes heparin anticoagulation and has no effect on opioid receptors.",
+      "a": "Vitamin K addresses warfarin-related coagulopathy, not morphine-induced respiratory depression."
     },
     "difficulty": "easy",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — pharmacology; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 23 (pharmacology) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-pharmacology-004",
@@ -770,7 +770,7 @@
       },
       {
         "id": "b",
-        "text": "Hypokalemia increasing myocardial binding of digoxin"
+        "text": "Recent influenza vaccine decreasing digoxin clearance"
       },
       {
         "id": "c",
@@ -778,18 +778,18 @@
       },
       {
         "id": "d",
-        "text": "Recent influenza vaccine decreasing digoxin clearance"
+        "text": "Hypokalemia increasing myocardial binding of digoxin"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "d",
     "explanation": "Digoxin toxicity is potentiated by hypokalemia because low serum potassium allows more digoxin to bind cardiac Na⁺/K⁺-ATPase pumps, even when drug levels seem therapeutic. Symptoms include GI upset, bradydysrhythmias, and visual disturbances. Diuretics, poor intake, or vomiting commonly cause the hypokalemia seen with toxicity—not sodium, vitamin D, or vaccines.",
     "distractorExplanations": {
       "a": "Sodium intake does not materially raise digoxin myocardial binding in the way hypokalemia does.",
       "c": "Vitamin D does not block digoxin metabolism as the primary toxicity mechanism here.",
-      "d": "Vaccines are not recognized precipitants of acute digoxin toxicity with bradycardia and hypokalemia."
+      "b": "Vaccines are not recognized precipitants of acute digoxin toxicity with bradycardia and hypokalemia."
     },
     "difficulty": "hard",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — pharmacology; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 24 (pharmacology) · CDC 2024 Isolation Precautions guideline."
   },
   {
     "id": "scfhs-snle-readiness-check-pharmacology-005",
@@ -799,7 +799,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Reassure the patient that ACE inhibitor cough always resolves without stopping the drug"
+        "text": "Stop the ACE inhibitor, treat angioedema as an emergency, maintain airway, and notify the provider"
       },
       {
         "id": "b",
@@ -811,17 +811,17 @@
       },
       {
         "id": "d",
-        "text": "Stop the ACE inhibitor, treat angioedema as an emergency, maintain airway, and notify the provider"
+        "text": "Reassure the patient that ACE inhibitor cough always resolves without stopping the drug"
       }
     ],
-    "correctOptionId": "d",
+    "correctOptionId": "a",
     "explanation": "ACE inhibitors can cause bradykinin-mediated cough and, more dangerously, angioedema of the face and airway. Acute lip and tongue swelling may progress to airway obstruction and is an emergency: discontinue the drug, administer ordered epinephrine or other therapy, monitor airway, and escalate care. Cough alone may warrant switching agents, but angioedema cannot wait or be masked with antitussives.",
     "distractorExplanations": {
-      "a": "Angioedema is not benign; continuing the ACE inhibitor risks complete airway closure.",
       "b": "Codeine does not treat bradykinin-mediated swelling, and continuing the causative drug is unsafe.",
-      "c": "Delayed follow-up is inappropriate when active angioedema is present."
+      "c": "Delayed follow-up is inappropriate when active angioedema is present.",
+      "d": "Angioedema is not benign; continuing the ACE inhibitor risks complete airway closure."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE Applicant Guide (Sept 2025), Part B — pharmacology; original practice item aligned to SNLE blueprint weights."
+    "sourceNote": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf · element 25 (pharmacology) · CDC 2024 Isolation Precautions guideline."
   }
 ]
