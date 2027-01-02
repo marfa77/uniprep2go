@@ -17,13 +17,12 @@ describe("fullBankWaitlist demand-test mocks", () => {
     }
   });
 
-  it("enables mock interest capture with full-bank copy", () => {
+  it("disables email capture but keeps free full report", () => {
     for (const config of gulfMockExamConfigs) {
       const access = getMockAccessState(config.slug);
-      expect(access?.interestCaptureEnabled).toBe(true);
+      expect(access?.interestCaptureEnabled).toBe(false);
       expect(access?.fullReportUnlocked).toBe(true);
-      expect(access?.ctaLabel.toLowerCase()).toContain("full question bank");
-      expect(fullBankWaitlistPricingNote(config).toLowerCase()).not.toContain("exam pass");
+      expect(fullBankWaitlistPricingNote(config).toLowerCase()).toContain("free");
     }
   });
 });

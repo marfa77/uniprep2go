@@ -13,7 +13,7 @@ describe("heroAccessActions", () => {
       showDeckLine: true,
       showDeckCheckout: false,
       showMockPassCheckout: false,
-      showFullBankWaitlist: false,
+      showFullBankBuyCta: false,
       showWaitlist: false,
     });
   });
@@ -24,7 +24,7 @@ describe("heroAccessActions", () => {
       showDeckLine: false,
       showDeckCheckout: false,
       showMockPassCheckout: false,
-      showFullBankWaitlist: false,
+      showFullBankBuyCta: false,
       showWaitlist: false,
     });
   });
@@ -35,7 +35,7 @@ describe("heroAccessActions", () => {
       showDeckLine: false,
       showDeckCheckout: false,
       showMockPassCheckout: true,
-      showFullBankWaitlist: false,
+      showFullBankBuyCta: false,
       showWaitlist: true,
     });
     expect(
@@ -49,7 +49,7 @@ describe("heroAccessActions", () => {
       showDeckLine: false,
       showDeckCheckout: true,
       showMockPassCheckout: false,
-      showFullBankWaitlist: false,
+      showFullBankBuyCta: false,
       showWaitlist: false,
     });
   });
@@ -67,7 +67,7 @@ describe("heroAccessActions", () => {
       showDeckLine: false,
       showDeckCheckout: false,
       showMockPassCheckout: false,
-      showFullBankWaitlist: true,
+      showFullBankBuyCta: true,
       showWaitlist: false,
     });
   });

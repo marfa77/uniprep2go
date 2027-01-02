@@ -20,8 +20,11 @@ for (const slug of slugs) {
   await page.goto(url, { waitUntil: "networkidle" });
   await page.screenshot({ path: `${base}-desktop-hero.png` });
 
-  await page.locator("#full-bank-waitlist").scrollIntoViewIfNeeded();
-  await page.screenshot({ path: `${base}-desktop-waitlist.png` });
+  const buyBtn = page.getByRole("button", { name: /exam pass/i });
+  await buyBtn.scrollIntoViewIfNeeded();
+  await buyBtn.click();
+  await page.getByText("full question bank for this exam is in preparation").waitFor();
+  await page.screenshot({ path: `${base}-desktop-buy-note.png` });
   await desktop.close();
 
   const iphone = devices["iPhone 13"];
@@ -29,8 +32,11 @@ for (const slug of slugs) {
   const mpage = await mobile.newPage();
   await mpage.goto(url, { waitUntil: "networkidle" });
   await mpage.screenshot({ path: `${base}-mobile-hero.png`, fullPage: false });
-  await mpage.locator("#full-bank-waitlist").scrollIntoViewIfNeeded();
-  await mpage.screenshot({ path: `${base}-mobile-waitlist.png` });
+  const mbuy = mpage.getByRole("button", { name: /exam pass/i });
+  await mbuy.scrollIntoViewIfNeeded();
+  await mbuy.click();
+  await mpage.getByText("full question bank for this exam is in preparation").waitFor();
+  await mpage.screenshot({ path: `${base}-mobile-buy-note.png` });
   await mobile.close();
 
   console.log("captured", slug);

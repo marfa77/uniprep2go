@@ -10,7 +10,7 @@ export const scfhsSnleEditorial: MockEditorialBundle = {
   metaDescriptionOverride:
     "Free SCFHS SNLE practice sample: 25 original questions, 30-minute timed mock. Official SNLE is 200 MCQ in two parts — independent prep, not SCFHS or Prometric items.",
   howToPrepare:
-    "Download the SNLE applicant guide on scfhs.org.sa, use the official SCFHS practice product if you purchase it, then run this free 25-question sample. Join the waitlist for the full UniPrep2Go bank.",
+    "Download the SNLE applicant guide on scfhs.org.sa, use the official SCFHS practice product if you purchase it, then run this free 25-question sample. Exam Pass for the full bank is shown but checkout is not open yet.",
   sections: [
     {
       heading: "SCFHS Saudi Nursing Licensure Examination (SNLE)",
@@ -26,7 +26,7 @@ export const scfhsSnleEditorial: MockEditorialBundle = {
     {
       heading: "This page today",
       paragraphs: [
-        `${config.questionCount} free questions · ${config.durationMinutes} minutes · topic report. Full bank coming — no paid mock here; leave email on the waitlist.`,
+        `${config.questionCount} free questions · ${config.durationMinutes} minutes · topic report. Exam Pass mirrors our live mocks for demand testing; payment is disabled until the full bank ships.`,
       ],
     },
     {
@@ -48,7 +48,8 @@ export const scfhsSnleEditorial: MockEditorialBundle = {
     },
     {
       question: "Does this page sell an Anki deck or Exam Pass?",
-      answer: "No. Only the free sample and an email waitlist for the full bank are available now.",
+      answer:
+        "Checkout is not open. You get the free sample plus an Exam Pass button that records demand; no Stripe session runs today.",
     },
   ],
   sources: [

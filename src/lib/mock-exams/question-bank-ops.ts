@@ -9,15 +9,12 @@ import {
   hasServeableMockBank,
   serveableBankStats,
 } from "./serveable-mock-questions";
-<<<<<<< HEAD
 import {
   DUBAI_RERA_BROKER_MOCK_SLUG,
   DUBAI_RERA_PRODUCTION_GIT_BANK_FALLBACK,
 } from "@/lib/dubai-rera-bank-meta";
-=======
 import { getMockExamConfig } from "./configs";
 import { isFullBankWaitlistMock } from "./full-bank-waitlist";
->>>>>>> 28b18c99 (Gulf demand-test SKUs: quality bar, git bank serve, waitlist UX)
 import { getQuestionBank } from "./question-bank";
 import type { MockQuestion } from "./types";
 
@@ -168,7 +165,6 @@ function finalizeLiveQuestions(examSlug: string, raw: MockQuestion[]): LiveQuest
   return { ok: true, questions: serveable };
 }
 
-<<<<<<< HEAD
 function bundledGitFallback(examSlug: string): LiveQuestionBankResult | null {
   if (!bundledGitFallbackEnabled(examSlug)) return null;
   const git = getQuestionBank(examSlug);
@@ -177,8 +173,6 @@ function bundledGitFallback(examSlug: string): LiveQuestionBankResult | null {
   return gitResult.ok ? gitResult : null;
 }
 
-/** Live ops bank when ready; preview/local may use bundled git JSON when ops is empty or unreachable. */
-=======
 /** Demand-test mocks ship in git until ops `ready`; serve bundled bank when configured. */
 function loadFullBankWaitlistGitBank(examSlug: string): LiveQuestionBankResult | null {
   const config = getMockExamConfig(examSlug);
@@ -193,8 +187,11 @@ function loadFullBankWaitlistGitBank(examSlug: string): LiveQuestionBankResult |
   return result.ok ? result : null;
 }
 
-/** Supabase-only live bank — no git JSON fallback. */
->>>>>>> 28b18c99 (Gulf demand-test SKUs: quality bar, git bank serve, waitlist UX)
+function bundledGitFallbackChain(examSlug: string): LiveQuestionBankResult | null {
+  return bundledGitFallback(examSlug) ?? loadFullBankWaitlistGitBank(examSlug);
+}
+
+/** Live ops bank when ready; preview/local may use bundled git JSON when ops is empty or unreachable. */
 export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuestionBankResult> {
   let raw: MockQuestion[] = [];
   try {
@@ -205,34 +202,19 @@ export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuesti
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-<<<<<<< HEAD
-    const git = bundledGitFallback(examSlug);
+    const git = bundledGitFallbackChain(examSlug);
     if (git) return git;
-=======
-    const git = loadFullBankWaitlistGitBank(examSlug);
-    if (git) {
-      return git;
-    }
->>>>>>> 28b18c99 (Gulf demand-test SKUs: quality bar, git bank serve, waitlist UX)
     if (/PREP2GO_SUPABASE|SUPABASE_SERVICE_ROLE/.test(message)) {
       return { ok: false, reason: "missing_credentials", detail: message };
     }
     return { ok: false, reason: "rpc_error", detail: message };
   }
 
-<<<<<<< HEAD
-  let result = finalizeLiveQuestions(examSlug, raw);
-  if (!result.ok) {
-    const git = bundledGitFallback(examSlug);
-    if (git) return git;
-    logLiveQuestionBankFailure(examSlug, result.reason, result.detail);
-=======
   const result = finalizeLiveQuestions(examSlug, raw);
   if (result.ok) {
     return result;
->>>>>>> 28b18c99 (Gulf demand-test SKUs: quality bar, git bank serve, waitlist UX)
   }
-  const git = loadFullBankWaitlistGitBank(examSlug);
+  const git = bundledGitFallbackChain(examSlug);
   if (git) {
     return git;
   }

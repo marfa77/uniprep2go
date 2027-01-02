@@ -10,7 +10,7 @@ export const uaeCisiFinancialRulesEditorial: MockEditorialBundle = {
   metaDescriptionOverride:
     "Free UAE Financial Rules and Regulations practice sample: 25 CISI/SCA-style MCQs, 30-minute mock. Official CISI exam is 100 questions / 2 hours — original prep, not CISI papers.",
   howToPrepare:
-    "Study CISI UAE syllabus v4.2 and the SCA qualifications-led licensing table for your function. Take the 25-question sample here, then join the waitlist for the full bank.",
+    "Study CISI UAE syllabus v4.2 and the SCA qualifications-led licensing table for your function. Take the 25-question sample here; Exam Pass is shown for demand testing but checkout is not live.",
   sections: [
     {
       heading: "CISI UAE Financial Rules and Regulations",
@@ -26,7 +26,7 @@ export const uaeCisiFinancialRulesEditorial: MockEditorialBundle = {
     {
       heading: "What you get on this page",
       paragraphs: [
-        `${config.questionCount} free original questions · ${config.durationMinutes} minutes · no purchase · waitlist for the expanded bank.`,
+        `${config.questionCount} free original questions · ${config.durationMinutes} minutes. Exam Pass is visible like our paid mocks; clicking it shows that the full bank is in preparation — no payment yet.`,
       ],
     },
     {
