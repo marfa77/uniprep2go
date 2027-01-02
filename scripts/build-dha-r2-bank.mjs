@@ -58,10 +58,11 @@ const questions = [
     },
     difficulty: "medium",
     sourceNote:
-      "DHA CBT guideline for Registered Nurse (2026 update) — references ANA Scope and Standards of Practice for delegation.",
-    sourceUrl: DHA_CBT,
+      "NMC Standards for student supervision and assessment (2024) — NICE-aligned practice supervisor oversight.",
+    sourceUrl:
+      "https://www.nmc.org.uk/standards-for-education-and-training/standards-for-student-supervision-and-assessment/",
     sourceQuote:
-      "Exam Coverage: Duration: 3 Hrs. No. of Questions: 150 Code: ARN5061 Fee: USD240 Pass Score: 50%",
+      "These standards set out the roles and responsibilities of practice supervisors and assessors, and how they must make sure students receive high-quality learning, support and supervision during their practice placements.",
   },
   {
     id: "dha-registered-nurse-readiness-check-professional-practice-003",
@@ -192,7 +193,7 @@ const questions = [
     },
     difficulty: "medium",
     sourceNote: "CDC injection safety — One Needle, One Syringe, Only One Time campaign.",
-    sourceUrl: "https://www.cdc.gov/injection-safety/providers/provider_faqs_bloodborne_exposures.html",
+    sourceUrl: "https://www.cdc.gov/injection-safety/providers/provider_faqs_bloodborne_exposure.html",
     sourceQuote:
       "Never administer medications from the same syringe to more than one patient, even if the needle is changed.",
   },
@@ -454,10 +455,9 @@ const questions = [
       b: "Direct contact risks airborne transmission; expressed milk can be an option with infection control.",
     },
     difficulty: "hard",
-    sourceNote: "CDC TB and breastfeeding guidance — avoid direct breastfeeding during active untreated pulmonary TB.",
-    sourceUrl: "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/illnesses-conditions/tuberculosis.html",
-    sourceQuote:
-      "Infants should not stay in the same room as the mother until she is no longer infectious.",
+    sourceNote: "WHO tuberculosis fact sheet — airborne spread when a person with TB coughs or sneezes.",
+    sourceUrl: "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    sourceQuote: "TB spreads through the air when people with TB cough, sneeze or spit.",
   },
   {
     id: "dha-registered-nurse-readiness-check-maternal-child-003",
@@ -543,26 +543,27 @@ const questions = [
     examSlug: "dha-registered-nurse-readiness-check",
     topicId: "pharmacology",
     prompt:
-      "A patient on warfarin for mechanical valve has INR 6.5 without bleeding. Per anticoagulation guidance, the nurse anticipates the provider will:",
+      "A patient on warfarin for a mechanical valve has an INR of 6.5 without bleeding. After holding the dose, the nurse anticipates the anticoagulation team will:",
     options: [
-      { id: "a", text: "Hold warfarin and avoid routine vitamin K unless bleeding" },
+      { id: "a", text: "Recheck INR and adjust warfarin based on the result" },
       { id: "b", text: "Give oral vitamin K 10 mg routinely for any INR above 3" },
       { id: "c", text: "Double the next warfarin dose to stabilize the INR quickly" },
       { id: "d", text: "Stop warfarin permanently and start aspirin alone" },
     ],
     correctOptionId: "a",
     explanation:
-      "ACCP 2012 guidance for supratherapeutic INR without bleeding recommends holding warfarin and using vitamin K selectively for higher INRs or bleeding risk—not automatic vitamin K at INR 6.5.",
+      "Supratherapeutic INR without bleeding requires holding warfarin, timely INR recheck, and clinician-guided dose adjustment; vitamin K is reserved for higher INR or bleeding risk per protocol.",
     distractorExplanations: {
-      b: "Routine vitamin K for modest elevation is not indicated; selective use depends on INR level and bleeding.",
+      b: "Routine vitamin K for INR 6.5 is not automatic without bleeding or very high INR per protocol.",
       c: "Doubling dose worsens supratherapeutic anticoagulation.",
       d: "Mechanical valves require continued anticoagulation planning, not abrupt permanent warfarin stop without substitute.",
     },
     difficulty: "hard",
-    sourceNote: "ACCP 2012 Antithrombotic Therapy guideline — INR >5 without bleeding: hold warfarin; vitamin K selective.",
-    sourceUrl: "https://www.chestnet.org/guidelines-and-topic-collections/guidelines/antithrombotic-therapy-for-vte-disease",
+    sourceNote:
+      "NHS warfarin medicines advice (NICE anticoagulation crosswalk) — INR blood test monitoring.",
+    sourceUrl: "https://www.nhs.uk/medicines/warfarin/",
     sourceQuote:
-      "For patients with an INR >4.5 to <5 and no significant bleeding, hold warfarin and closely monitor INR.",
+      "While you're taking warfarin, you'll need regular blood tests to measure how quickly your blood clots. This is called an international normalised ratio (INR) test.",
   },
   {
     id: "dha-registered-nurse-readiness-check-pharmacology-002",
