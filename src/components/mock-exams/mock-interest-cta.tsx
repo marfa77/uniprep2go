@@ -13,14 +13,16 @@ type MockInterestCtaProps = {
   };
   report?: MockReport;
   compact?: boolean;
+  sectionId?: string;
 };
 
 function statusMessage(
   status: "idle" | "loading" | "done" | "error" | "invalid",
   idleFallback = "",
+  doneMessage = "Interest recorded — we will email you when it launches.",
 ): string {
   if (status === "done") {
-    return "Interest recorded — we will email you when it launches.";
+    return doneMessage;
   }
   if (status === "invalid") {
     return "Enter a valid email so we can notify you.";
@@ -34,10 +36,19 @@ function statusMessage(
   return idleFallback;
 }
 
-export function MockInterestCta({ config, cta, report, compact = false }: MockInterestCtaProps) {
+export function MockInterestCta({
+  config,
+  cta,
+  report,
+  compact = false,
+  sectionId = "mock-interest",
+}: MockInterestCtaProps) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error" | "invalid">("idle");
-  const liveMessage = statusMessage(status);
+  const doneMessage = config.fullBankWaitlist
+    ? "Thanks — we will email you when the full question bank opens."
+    : "Interest recorded — we will email you when it launches.";
+  const liveMessage = statusMessage(status, "", doneMessage);
 
   async function registerInterest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -128,7 +139,10 @@ export function MockInterestCta({ config, cta, report, compact = false }: MockIn
   }
 
   return (
-    <section className="rounded-3xl border border-[#1f3a5f]/20 bg-[#fffaf0] p-6 sm:p-8">
+    <section
+      className="rounded-3xl border border-[#1f3a5f]/20 bg-[#fffaf0] p-6 sm:p-8"
+      id={sectionId}
+    >
       <h3 className="text-2xl font-semibold tracking-tight">{cta.label}</h3>
       <p className="mt-3 text-sm leading-7 text-[#4f493e]">{cta.description}</p>
       <form

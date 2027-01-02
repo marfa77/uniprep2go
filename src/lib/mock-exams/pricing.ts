@@ -1,4 +1,5 @@
 import { FREE_DIAGNOSTIC_QUESTIONS } from "./free-diagnostic";
+import { fullBankWaitlistPricingNote, isFullBankWaitlistMock } from "./full-bank-waitlist";
 import { EXAM_PASS_ACCESS_RULE, EXAM_PASS_OFFER, EXAM_PASS_PRICE_USD } from "./exam-pass-buyer";
 import type { MockExamConfig } from "./types";
 
@@ -16,8 +17,14 @@ export function mockFunnelNoticeForLinkedDeck(
     status?: "available" | "planned";
     checkoutUrl?: string;
   } | null,
-  config?: Pick<MockExamConfig, "questionCount" | "durationMinutes" | "freeQuestionCount">,
+  config?: Pick<
+    MockExamConfig,
+    "questionCount" | "durationMinutes" | "freeQuestionCount" | "fullBankWaitlist"
+  >,
 ): string {
+  if (config && isFullBankWaitlistMock(config)) {
+    return fullBankWaitlistPricingNote(config);
+  }
   const accessRule = config
     ? mockAccessRuleFor(config)
     : EXAM_PASS_ACCESS_RULE;

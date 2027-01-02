@@ -13,6 +13,7 @@ describe("heroAccessActions", () => {
       showDeckLine: true,
       showDeckCheckout: false,
       showMockPassCheckout: false,
+      showFullBankWaitlist: false,
       showWaitlist: false,
     });
   });
@@ -23,6 +24,7 @@ describe("heroAccessActions", () => {
       showDeckLine: false,
       showDeckCheckout: false,
       showMockPassCheckout: false,
+      showFullBankWaitlist: false,
       showWaitlist: false,
     });
   });
@@ -33,6 +35,7 @@ describe("heroAccessActions", () => {
       showDeckLine: false,
       showDeckCheckout: false,
       showMockPassCheckout: true,
+      showFullBankWaitlist: false,
       showWaitlist: true,
     });
     expect(
@@ -46,6 +49,25 @@ describe("heroAccessActions", () => {
       showDeckLine: false,
       showDeckCheckout: true,
       showMockPassCheckout: false,
+      showFullBankWaitlist: false,
+      showWaitlist: false,
+    });
+  });
+
+  it("hides purchases and carousel on full-bank waitlist demand tests", () => {
+    expect(
+      heroAccessActions({
+        linkedCheckout: null,
+        linkedDeck: planned,
+        hasQuestionBank: true,
+        fullBankWaitlist: true,
+      }),
+    ).toEqual({
+      showCarousel: false,
+      showDeckLine: false,
+      showDeckCheckout: false,
+      showMockPassCheckout: false,
+      showFullBankWaitlist: true,
       showWaitlist: false,
     });
   });
