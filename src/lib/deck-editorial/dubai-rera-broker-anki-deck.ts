@@ -19,10 +19,11 @@ export const dubaiReraBrokerDeckEditorial: DeckEditorialBundle = {
       ],
     },
     {
-      heading: "How to study with the mock and Anki together",
+      heading: "How to study with the practice test and Exam Pass",
       paragraphs: [
-        "Start with the fixed **25-question** free preview on the mock page to see which of the four topics (licensing, property law, contracts/off-plan, tenancy and maths) feels weakest. Use Exam Pass for full **60-question / 75-minute** timed runs and redo explanations on misses.",
-        "The official exam bulletin may differ on sitting length and scored item count — treat our mock as readiness practice only. When an Anki export ships later, it will come from the same bank; until then, study through mocks and on-site flip mode.",
+        "Start with the fixed 25-question free preview on the mock page to see which of the four topics (licensing, property law, contracts/off-plan, tenancy and maths) feels weakest. Use Exam Pass for full 60-question, 75-minute timed runs and redo explanations on every miss until the rule sticks.",
+        "The official exam bulletin may differ on sitting length and scored item count — treat our mock as readiness practice only. Pair repeats with DLD's published Practice Guide so you recognise Form A versus Form B, Ejari registration steps, and escrow marketing rules brokers quote daily.",
+        "When an Anki export ships later, it will come from the same bank; until then, study through mocks, the on-site flip view, and your own notes on Trakheesi compliance and renewal fees for your first year in brokerage.",
       ],
     },
   ],

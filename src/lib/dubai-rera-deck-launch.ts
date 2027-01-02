@@ -37,7 +37,7 @@ export function applyDubaiReraStripeExamPassLaunch(deck: Deck): Deck {
     checkoutUrl: checkoutPath,
     title: `${deck.shortName} — Exam Pass & practice tests`,
     subtitle: `Unlimited timed Dubai broker mocks from a ${bankLabel}-item practice bank — Exam Pass on Stripe. No separate Anki .apkg download yet.`,
-    directAnswer: `This page sells the **$${EXAM_PASS_PRICE_USD} Exam Pass** for the [Dubai broker practice test](${mockPath}): unlimited full-length mocks, on-site question review, and topic scoring from a **${bankLabel}-item** curated bank. A downloadable Anki deck (.apkg) is **not** sold on this SKU yet — study with the free diagnostic and paid mocks first. Unofficial practice; not DLD or RERA material.`,
+    directAnswer: `This page sells the $${EXAM_PASS_PRICE_USD} Exam Pass for the Dubai broker practice test at uniprep2go.study${mockPath}: unlimited full-length mocks, on-site question review, and topic scoring from a ${bankLabel}-item curated bank. A downloadable Anki deck (.apkg) is not sold on this SKU yet. Study with the free diagnostic and paid mocks first. Unofficial practice; not DLD or RERA material.`,
     lastUpdated: "2027-01-02",
     facts: {
       cards: `${bankLabel}-item practice bank (mock)`,
@@ -53,7 +53,7 @@ export function applyDubaiReraStripeExamPassLaunch(deck: Deck): Deck {
     faqs: [
       {
         question: "How do I buy unlimited Dubai broker practice tests?",
-        answer: `Use **Exam Pass** checkout on this page or the [practice test landing](${mockPath}). Price is **$${EXAM_PASS_PRICE_USD} USD** on Stripe for lifetime access to full mocks and reports.`,
+        answer: `Use Exam Pass checkout on this page or the practice test landing at uniprep2go.study${mockPath}. Price is $${EXAM_PASS_PRICE_USD} USD on Stripe for lifetime access to full mocks and reports.`,
       },
       {
         question: "Is there an Anki .apkg download?",
