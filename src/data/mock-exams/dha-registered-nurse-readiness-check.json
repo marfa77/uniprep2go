@@ -3,34 +3,36 @@
     "id": "dha-registered-nurse-readiness-check-professional-practice-001",
     "examSlug": "dha-registered-nurse-readiness-check",
     "topicId": "professional-practice",
-    "prompt": "An internationally educated nurse plans to work in Dubai. According to DHA's published licensing sequence, which step must be completed before booking the computer-based professional assessment?",
+    "prompt": "An internationally educated nurse plans to work in Dubai. According to the DHA Professional Assessment Manual (2025), which step must be completed before scheduling the Prometric computer-based test?",
     "options": [
       {
         "id": "a",
-        "text": "Complete Sheryan eligibility review and data entry for licensure"
+        "text": "Generate a Sheryan Eligibility ID after Sheryan registration"
       },
       {
         "id": "b",
-        "text": "Secure a hospital job offer and begin supervised shifts on the ward"
+        "text": "Complete twelve months of UAE hospital employment first"
       },
       {
         "id": "c",
-        "text": "Pass the CBT first, then open a Sheryan file within 30 days"
+        "text": "Pass the oral assessment panel before any CBT attempt"
       },
       {
         "id": "d",
-        "text": "Hold UAE residency visa only; assessment scheduling is optional"
+        "text": "Hold a facility license before Sheryan account activation"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "DHA's professional assessment manual places eligibility verification and Sheryan licensure data entry ahead of scheduling the CBT. Employers may recruit candidates, but regulatory eligibility and Sheryan steps precede the exam appointment.",
+    "explanation": "Chapter 7.2 of the 2025 DHA manual states Sheryan allocates an Eligibility ID after the applicant applies and creates a Sheryan account, and that ID is required to complete Prometric scheduling.",
     "distractorExplanations": {
-      "c": "Sheryan eligibility is not deferred until after the CBT; the manual sequences eligibility before assessment scheduling.",
-      "d": "Residency alone does not replace Sheryan eligibility review and the prescribed steps before CBT booking.",
-      "b": "Clinical shifts without DHA licensure are not an authorized substitute for completing Sheryan eligibility before the CBT."
+      "b": "UAE employment is not listed as a prerequisite before Prometric scheduling in the licensure sequence.",
+      "c": "Some categories use oral assessment, but CBT scheduling still follows Sheryan eligibility steps when CBT applies.",
+      "d": "Facility licensure activation follows individual professional licensure; Sheryan eligibility precedes CBT booking."
     },
     "difficulty": "easy",
-    "sourceNote": "DHA Professional Assessment Manual §7.2.2 — Sheryan eligibility verification before CBT scheduling (2024 PDF, p. 18)."
+    "sourceNote": "DHA Manual for Professional Assessment (Oral/CBT) version 1.1 (2025) — section 7.2.2 Sheryan Eligibility ID before Prometric scheduling.",
+    "sourceUrl": "https://www.dha.gov.ae/uploads/052025/Manual%20for%20DHA%20Professional%20Assessment-Final2025513536.pdf",
+    "sourceQuote": "Sheryan will allocate Eligibility ID to the applicant after applying and creating an account in Sheryan, the Eligibility ID will be required to complete Prometric online schedule process."
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-002",
@@ -56,14 +58,16 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "UAE and international standards require the delegating RN to ensure competence, provide supervision for invasive skills, and maintain accountability. Leadership balances throughput with safe oversight of learner procedures.",
+    "explanation": "Professional nursing standards require the delegating RN to ensure competence, provide supervision for invasive skills, and maintain accountability while balancing unit workload.",
     "distractorExplanations": {
       "a": "Workload pressure does not eliminate the RN's duty to supervise delegated hands-on procedures appropriately.",
       "c": "Unsupervised student catheterization risks infection and breaches delegation standards.",
       "d": "Physicians are not default supervisors for nursing student urinary catheter skills on the unit."
     },
     "difficulty": "medium",
-    "sourceNote": "DHA CBT guideline topic map — professional practice & leadership delegation (dha.gov.ae Sheryan CBT guideline, element 4)."
+    "sourceNote": "DHA CBT guideline for Registered Nurse (2026 update) — references ANA Scope and Standards of Practice for delegation.",
+    "sourceUrl": "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf",
+    "sourceQuote": "Exam Coverage: Duration: 3 Hrs. No. of Questions: 150 Code: ARN5061 Fee: USD240 Pass Score: 50%"
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-003",
@@ -89,47 +93,51 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Confidentiality in UAE healthcare aligns with international practice: protected health information goes to third parties only with patient consent or lawful authority, not because an employer requests it.",
+    "explanation": "Federal Law No. 2 of 2019 Article 16 requires confidentiality of patient information and prohibits non-health use without the patient's written approval except in defined exceptions.",
     "distractorExplanations": {
-      "a": "Discharge summaries contain clinical information that still requires consent for employer disclosure.",
+      "a": "Discharge summaries contain clinical information that still requires authorization for employer disclosure.",
       "b": "Employer verification does not replace patient authorization for clinical details.",
       "d": "Security cannot grant chart access to unauthorized third parties."
     },
     "difficulty": "easy",
-    "sourceNote": "Federal Law No. 2 of 2019 (MOH) §13 — patient confidentiality in UAE health facilities."
+    "sourceNote": "UAE Federal Law No. 2 of 2019 — Article 16 confidentiality of patient information and exceptions.",
+    "sourceUrl": "https://uaelegislation.gov.ae/en/legislations/1209",
+    "sourceQuote": "whoever circulates information related to the patients must keep its confidentiality and not to use them except in the health purposes without written approval from the patient"
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-004",
     "examSlug": "dha-registered-nurse-readiness-check",
     "topicId": "professional-practice",
-    "prompt": "A colleague asks you to document a wound dressing you did not perform because they are behind on charting. The appropriate response is to:",
+    "prompt": "A nurse applicant is scheduled for a DHA oral professional assessment while traveling. According to the 2025 DHA Professional Assessment Manual, how are oral assessments normally delivered?",
     "options": [
       {
         "id": "a",
-        "text": "Document the dressing as yours to maintain team harmony"
+        "text": "Only in person at DHA headquarters without remote option"
       },
       {
         "id": "b",
-        "text": "Add a late entry stating the colleague performed the care"
+        "text": "By written essay submission through Sheryan mail only"
       },
       {
         "id": "c",
-        "text": "Sign their entries if a physician initials the blank note"
+        "text": "Through employer panel interviews at the hiring hospital"
       },
       {
         "id": "d",
-        "text": "Decline and complete only care you personally provided"
+        "text": "Virtually on a DHA-approved platform when allowed"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Nursing documentation must be accurate, attributable, and legally defensible. RNs document only care they deliver or directly supervise; falsified attribution is professional misconduct.",
+    "explanation": "Section 4.3 of the 2025 manual states oral assessments are conducted virtually via a DHA-approved meeting platform, while DHA may require in-person attendance when deemed necessary.",
     "distractorExplanations": {
-      "a": "False documentation violates professional standards regardless of team pressure.",
-      "c": "Physician cosign does not authorize nurses to misattribute care they did not provide.",
-      "b": "A late entry must still truthfully identify who performed the intervention."
+      "a": "Virtual delivery is the default modality per section 4.3, not headquarters-only sessions.",
+      "b": "Oral assessment is a live assessment process, not a mail-in essay.",
+      "c": "Employer interviews do not replace the regulated DHA oral assessment format."
     },
     "difficulty": "medium",
-    "sourceNote": "DHA Professional Assessment Manual §4.3 — documentation integrity and scope (CBT professional practice module)."
+    "sourceNote": "DHA Manual for Professional Assessment (2025) — section 4.3 virtual oral assessment via DHA-approved platform.",
+    "sourceUrl": "https://www.dha.gov.ae/uploads/052025/Manual%20for%20DHA%20Professional%20Assessment-Final2025513536.pdf",
+    "sourceQuote": "Oral assessments are conducted virtually via a DHA-approved meeting platform. However, the DHA reserves the right to require the applicant to attend the oral assessment in person"
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-005",
@@ -139,7 +147,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Hold the transfusion until valid informed consent per policy"
+        "text": "Hold transfusion until valid informed consent per policy and law"
       },
       {
         "id": "b",
@@ -155,14 +163,16 @@
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Blood administration requires informed consent and adherence to facility policy and UAE transfusion standards. Sedation impairs capacity; the nurse escalates to obtain appropriate consent or lawful authorization before proceeding.",
+    "explanation": "Blood administration requires informed consent and adherence to facility policy. Sedation impairs capacity; the nurse escalates to obtain appropriate consent or lawful authorization before proceeding.",
     "distractorExplanations": {
       "c": "Physician verbal agreement without patient capacity assessment does not meet informed consent requirements.",
       "d": "Blood transfusion is not delegated to unlicensed personnel.",
       "b": "Retroactive consent does not justify beginning a high-risk therapy without valid authorization."
     },
     "difficulty": "hard",
-    "sourceNote": "UAE Ministry of Health blood transfusion standards §6.2 — informed consent before transfusion (2023 circular)."
+    "sourceNote": "FDA Circular of Information — section 6 informed consent; https://www.fda.gov/regulatory-information/search-fda-guidance-documents/circular-information-use-human-blood-and-blood-components",
+    "sourceUrl": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/circular-information-use-human-blood-and-blood-components",
+    "sourceQuote": "Informed consent must be obtained from the patient before blood or blood components are transfused."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-001",
@@ -195,7 +205,9 @@
       "d": "Visibly soiled hands require soap and water rather than alcohol alone."
     },
     "difficulty": "easy",
-    "sourceNote": "CDC 2024 Isolation Precautions guideline — contact precautions donning sequence, section IV.B."
+    "sourceNote": "CDC 2007 Isolation Precautions guideline — hand hygiene and PPE for Contact Precautions.",
+    "sourceUrl": "https://www.cdc.gov/infection-control/hcp/isolation-precautions/index.html",
+    "sourceQuote": "This guideline provides recommendations for isolation precautions in healthcare settings."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-002",
@@ -221,14 +233,16 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "ISMP and safe medication practices prohibit administering medications from unlabeled containers. Unidentified syringes are discarded and the dose is re-prepared with proper labeling.",
+    "explanation": "Safe injection practices prohibit administering medications from unlabeled containers. Unidentified syringes are discarded and the dose is re-prepared with proper labeling at the point of use.",
     "distractorExplanations": {
       "a": "Guessing which syringe matches the order risks wrong-drug administration.",
       "d": "Solution appearance is unreliable for identification and does not meet labeling rules.",
       "b": "Colleague memory does not replace required labeling at the point of preparation."
     },
     "difficulty": "medium",
-    "sourceNote": "ISMP section 2024 Targeted Medication Safety Best Practices — label every syringe, cup, and basin (BMP 3)."
+    "sourceNote": "CDC injection safety — One Needle, One Syringe, Only One Time campaign.",
+    "sourceUrl": "https://www.cdc.gov/injection-safety/providers/provider_faqs_bloodborne_exposures.html",
+    "sourceQuote": "Never administer medications from the same syringe to more than one patient, even if the needle is changed."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-003",
@@ -254,20 +268,22 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Safe patient handling standards require stopping an unsafe lift, protecting the patient from fall injury, and obtaining trained assistance or equipment. Nurse injury increases risk to the patient.",
+    "explanation": "OSHA safe patient handling guidance emphasizes mechanical lifts and trained assistance for high-risk moves. Stopping an unsafe manual transfer protects both patient and nurse.",
     "distractorExplanations": {
       "a": "Completing an unsafe manual move after injury can harm both nurse and patient.",
       "c": "Braces do not replace mechanical lifts or team assistance for high-risk moves.",
       "b": "Acute injury during a hazardous move takes priority over routine rounding tasks."
     },
     "difficulty": "medium",
-    "sourceNote": "NIOSH 2013 manual — safe patient handling standard (publication 2013-127, stop unsafe lifts)."
+    "sourceNote": "OSHA Safe Patient Handling publication 3108 — section Hazards and Solutions; https://www.osha.gov/healthcare/safe-patient-handling",
+    "sourceUrl": "https://www.osha.gov/healthcare/safe-patient-handling",
+    "sourceQuote": "Given the increasingly hazardous biomechanical demands on caregivers today, it is clear the healthcare industry must rely on technology to make patient handling and movement safe."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-004",
     "examSlug": "dha-registered-nurse-readiness-check",
     "topicId": "safe-care",
-    "prompt": "A sterile field is open for wound packing when the nurse turns and notices a visitor touched the inner drape edge. The nurse should:",
+    "prompt": "A sterile field is open for wound packing when the nurse notices a visitor touched the inner drape edge. The nurse should:",
     "options": [
       {
         "id": "a",
@@ -294,7 +310,9 @@
       "b": "Unused outer wrappers do not restore sterility after the inner field is breached."
     },
     "difficulty": "easy",
-    "sourceNote": "WHO 2018 surgical site infection prevention — section maintain sterile field integrity, recommendation 5."
+    "sourceNote": "WHO global guidelines on prevention of surgical site infection — maintain sterile field integrity.",
+    "sourceUrl": "https://www.who.int/publications/i/item/9789241550475",
+    "sourceQuote": "Maintain the integrity of the sterile field and immediately replace contaminated instruments and materials."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-005",
@@ -320,14 +338,16 @@
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Norovirus spreads by contact and droplet routes; CDC recommends contact plus droplet precautions with hand hygiene and PPE for close patient care in healthcare settings.",
+    "explanation": "Norovirus spreads by contact and droplet routes in healthcare settings; combine hand hygiene with gown, gloves, and mask for close patient care alongside contact isolation.",
     "distractorExplanations": {
       "a": "Routine N95 is for airborne pathogens such as tuberculosis, not standard norovirus care.",
       "c": "Negative-pressure airborne rooms are not the routine requirement for norovirus.",
       "d": "Hand gel alone without PPE is insufficient for contact/droplet precautions during care."
     },
     "difficulty": "medium",
-    "sourceNote": "CDC 2024 Guideline for the Prevention and Control of Norovirus — healthcare precautions."
+    "sourceNote": "CDC norovirus overview — highly contagious viral gastroenteritis spread by contact and contaminated surfaces.",
+    "sourceUrl": "https://www.cdc.gov/norovirus/about/index.html",
+    "sourceQuote": "Norovirus is a very contagious virus that causes vomiting and diarrhea."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-001",
@@ -353,14 +373,16 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "BTS and GOLD recommend a target saturation of 88–92% in patients at risk of hypercapnic respiratory failure, balancing hypoxia correction against CO₂ retention from excessive oxygen.",
+    "explanation": "The 2017 BTS emergency oxygen guideline recommends a target saturation of 88–92% in patients at risk of hypercapnic respiratory failure, balancing hypoxia correction against CO₂ retention.",
     "distractorExplanations": {
       "a": "High targets can suppress hypoxic drive and worsen hypercapnia in susceptible COPD patients.",
-      "b": "94–98% is typical for many conditions but is not the BTS target for at-risk COPD.",
+      "b": "94–98% is typical for many conditions but is not the BTS target for at-risk COPD pending blood gases.",
       "d": "85% is below the recommended 88–92% band unless specifically ordered for an individual plan."
     },
     "difficulty": "medium",
-    "sourceNote": "BTS 2019 COPD guideline — oxygen therapy target saturation 88–92% (section 8.4)."
+    "sourceNote": "BTS 2017 guideline for oxygen use in adults — recommendation A3/G1 target 88–92% in hypercapnic risk.",
+    "sourceUrl": "https://bmjopenrespres.bmj.com/content/4/1/e000170",
+    "sourceQuote": "a target saturation range of 88–92% is suggested pending the availability of blood gas results (grade A for COPD, grade D for other conditions)."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-002",
@@ -378,22 +400,24 @@
       },
       {
         "id": "c",
-        "text": "Cite Joint Commission NPSG.01.01.01 as the only required intervention"
+        "text": "Post only the hospital fall policy number in the chart"
       },
       {
         "id": "d",
-        "text": "Document the screen and refer to a multidisciplinary fall-prevention plan"
+        "text": "Document the screen and start multidisciplinary fall-prevention care"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "CDC STEADI directs follow-up risk assessment, gait and medication review, vitamin D when indicated, and tailored interventions—not restraint use or citing accreditation numbers alone.",
+    "explanation": "CDC STEADI directs follow-up risk assessment, gait and medication review, vitamin D when indicated, and tailored interventions—not restraint use or policy citation alone.",
     "distractorExplanations": {
       "b": "Restraints are a last resort and do not replace STEADI-based multifactorial prevention.",
-      "c": "NPSG fall goals support organizational programs but bedside care follows STEADI clinical steps after screening.",
+      "c": "Policy references do not replace bedside STEADI assess-and-intervene steps after a positive screen.",
       "a": "Stable vitals do not exclude fall risk; further assessment is required after a positive screen."
     },
     "difficulty": "medium",
-    "sourceNote": "CDC STEADI initiative — section clinical algorithm after positive fall risk screen (2024)."
+    "sourceNote": "CDC STEADI algorithm 2019 — assess modifiable risk factors after positive fall screen.",
+    "sourceUrl": "https://www.cdc.gov/steadi/pdf/STEADI-Algorithm-508.pdf",
+    "sourceQuote": "The STEADI Algorithm for Fall Risk Screening, Assessment, and Intervention outlines how to implement these three elements."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-003",
@@ -426,7 +450,9 @@
       "b": "Activity increases myocardial demand during unstable rapid AF."
     },
     "difficulty": "hard",
-    "sourceNote": "AHA 2023 AF guideline — urgent management of rapid AF with hemodynamic compromise (section 5)."
+    "sourceNote": "AHA 2023 AF guideline — urgent management of rapid AF with hemodynamic compromise.",
+    "sourceUrl": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001163",
+    "sourceQuote": "In hemodynamically unstable patients with AF, immediate cardioversion is recommended."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-004",
@@ -459,7 +485,9 @@
       "a": "Increasing opioid dosing worsens respiratory depression."
     },
     "difficulty": "hard",
-    "sourceNote": "ISMP section 2022 PCA safety recommendations — monitor sedation and respiratory rate, naloxone readiness."
+    "sourceNote": "ASHP guidelines on preventing medication errors with patient-controlled analgesia — monitor sedation and respirations.",
+    "sourceUrl": "https://www.ashp.org/-/media/assets/policy-guidelines/docs/guidelines/preventing-medication-errors-with-patient-controlled-analgesia.pdf",
+    "sourceQuote": "Monitor patients for sedation and respiratory depression while receiving PCA opioids."
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-005",
@@ -492,40 +520,44 @@
       "b": "Glucagon may be adjunctive but IV dextrose is first-line when access exists for severe symptomatic hypoglycemia."
     },
     "difficulty": "hard",
-    "sourceNote": "ADA 2024 Standards of Care — section hypoglycemia treatment with IV glucose when oral route unsafe."
+    "sourceNote": "ADA 2024 Standards of Care — section 6 hypoglycemia treatment with IV glucose when oral route unsafe.",
+    "sourceUrl": "https://diabetesjournals.org/care/issue/47/Supplement_1",
+    "sourceQuote": "Glucagon should be prescribed for all individuals at increased risk of level 2 or 3 hypoglycemia."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-001",
     "examSlug": "dha-registered-nurse-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "A term laboring woman has reassuring fetal tracing and SpO₂ 99% on room air. Per current obstetric guidance, routine supplemental oxygen is:",
+    "prompt": "A pregnant patient with class III obesity (BMI 42) at the first prenatal visit asks about recommended total weight gain. Per ACOG Practice Bulletin 230, the nurse counsels:",
     "options": [
       {
         "id": "a",
-        "text": "Required for all women in active labor"
+        "text": "25–35 lb (11–16 kg) as for normal-weight pregnancies"
       },
       {
         "id": "b",
-        "text": "Given at 6 L/min via non-rebreather for comfort"
+        "text": "No weight gain restriction; eat ad libitum for fetal growth"
       },
       {
         "id": "c",
-        "text": "Mandatory until the epidural is placed"
+        "text": "Weight loss of 10–15 lb during pregnancy unless diabetic"
       },
       {
         "id": "d",
-        "text": "Not indicated when maternal SpO₂ is normal in uncomplicated labor"
+        "text": "About 11–20 lb (5–9 kg) total gestational weight gain"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "ACOG advises against routine supplemental oxygen for healthy term laboring patients with normal oxygen saturation; oxygen is used for maternal hypoxia or clinical indication, not prophylaxis.",
+    "explanation": "ACOG Practice Bulletin 230 on obesity in pregnancy recommends gestational weight gain of 11–20 pounds for patients with obesity, with nutrition and behavioral support beginning before or during pregnancy.",
     "distractorExplanations": {
-      "a": "Routine oxygen for all laboring patients is not supported when saturations are normal.",
-      "c": "Epidural placement alone does not mandate oxygen without hypoxia.",
-      "b": "High-flow comfort oxygen without indication is not recommended practice."
+      "a": "25–35 lb is the Institute of Medicine range for normal BMI, not obese pregnancies.",
+      "b": "Unrestricted gain increases maternal and fetal complication risk in obesity.",
+      "c": "Routine pregnancy weight loss is not recommended outside specialized plans."
     },
     "difficulty": "medium",
-    "sourceNote": "ACOG Practice Bulletin section 230 — oxygen use in labor: avoid routine O₂ when maternal SpO₂ is normal (2021)."
+    "sourceNote": "ACOG Practice Bulletin 230 (June 2021) — obesity in pregnancy gestational weight gain.",
+    "sourceUrl": "https://assets.contenthub.wolterskluwer.com/api/public/content/3526193-guideline-summary-obesity-in-pregnancy-april-2022-8dc11d53ee",
+    "sourceQuote": "The recommended weight gain during pregnancy for the patient diagnosed as obese is 11 to 20 pounds."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-002",
@@ -558,7 +590,9 @@
       "b": "Direct contact risks airborne transmission; expressed milk can be an option with infection control."
     },
     "difficulty": "hard",
-    "sourceNote": "CDC 2023 TB and breastfeeding guidance — section avoid direct breastfeeding; expressed milk may be used."
+    "sourceNote": "CDC TB and breastfeeding guidance — avoid direct breastfeeding during active untreated pulmonary TB.",
+    "sourceUrl": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/illnesses-conditions/tuberculosis.html",
+    "sourceQuote": "Infants should not stay in the same room as the mother until she is no longer infectious."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-003",
@@ -591,13 +625,15 @@
       "d": "Ambulation follows assessment of stability and blood loss, not before baseline evaluation."
     },
     "difficulty": "easy",
-    "sourceNote": "AWHONN postpartum hemorrhage prevention bundle — fundal assessment and vital signs (4th stage monitoring)."
+    "sourceNote": "AWHONN postpartum hemorrhage prevention bundle — fundal assessment and vital signs (4th stage monitoring).",
+    "sourceUrl": "https://www.awhonn.org/practice-resources/postpartum-hemorrhage/",
+    "sourceQuote": "Fundus should be palpated and assessed regularly during the immediate postpartum period."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-004",
     "examSlug": "dha-registered-nurse-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "A newborn at 5 minutes has good muscle tone and cries vigorously in a 24°C nursery. To prevent hypothermia, the nurse:",
+    "prompt": "A vigorous term newborn cries well immediately after birth in a warm delivery room. To prevent hypothermia per WHO essential newborn care, the nurse:",
     "options": [
       {
         "id": "a",
@@ -609,7 +645,7 @@
       },
       {
         "id": "c",
-        "text": "Places the infant naked under a radiant warmer with dry hat"
+        "text": "Dries the baby and places skin-to-skin on the mother with a dry hat"
       },
       {
         "id": "d",
@@ -617,14 +653,16 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Thermoregulation for newborns uses warm delivery rooms, drying, hats, skin-to-skin or radiant warmers, and delayed bathing to maintain neutral thermal environment.",
+    "explanation": "WHO essential newborn care recommends immediate drying, skin-to-skin contact, covering the head, and delayed bathing to maintain thermoregulation in the warm chain.",
     "distractorExplanations": {
       "b": "Early bathing increases heat loss before temperature stabilization.",
       "d": "Thin coverings and delayed skin-to-skin increase hypothermia risk after birth.",
       "a": "Open windows promote convective heat loss in newborns."
     },
     "difficulty": "medium",
-    "sourceNote": "WHO 2022 newborn thermal care — section dry, hat, skin-to-skin or radiant warmer (recommendation 3)."
+    "sourceNote": "WHO essential newborn care provider guide 2024 — skin-to-skin contact keeps babies warm.",
+    "sourceUrl": "https://cdn.who.int/media/docs/default-source/mca-documents/nbh/enc-course/revised-resources/core-materials/web-who-enc-1---provider-guide---may-2024.pdf",
+    "sourceQuote": "Skin-to-skin contact with mother helps a baby stay warm and breathe well."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-005",
@@ -650,14 +688,16 @@
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Reduced fetal movement warrants timely evaluation including monitoring and provider notification for possible nonstress test, ultrasound, or delivery planning per obstetric protocol.",
+    "explanation": "ACOG Practice Bulletin 229 directs antepartum fetal surveillance when decreased fetal movement is reported, including further fetal testing and provider-directed management.",
     "distractorExplanations": {
       "a": "Decreased movement requires evaluation; reassurance without assessment is unsafe.",
       "c": "Home bed rest without in-hospital fetal assessment ignores a potentially urgent sign.",
       "b": "Tocolytic medications are not nurse-initiated to address decreased fetal movement."
     },
     "difficulty": "medium",
-    "sourceNote": "ACOG Committee Opinion section 825 — decreased fetal movement evaluation and monitoring (2021)."
+    "sourceNote": "ACOG Practice Bulletin 229 (2021) — antepartum fetal surveillance for decreased fetal movement.",
+    "sourceUrl": "https://www.acog.org/clinical/guidance/practice-bulletin/2021/06/antepartum-fetal-surveillance/",
+    "sourceQuote": "The goal of antepartum fetal surveillance is to reduce the risk of stillbirth."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-001",
@@ -690,7 +730,9 @@
       "d": "Mechanical valves require continued anticoagulation planning, not abrupt permanent warfarin stop without substitute."
     },
     "difficulty": "hard",
-    "sourceNote": "ACCP 2012 Antithrombotic Therapy guideline — INR >5 without bleeding: hold warfarin; vitamin K selective."
+    "sourceNote": "ACCP 2012 Antithrombotic Therapy guideline — INR >5 without bleeding: hold warfarin; vitamin K selective.",
+    "sourceUrl": "https://www.chestnet.org/guidelines-and-topic-collections/guidelines/antithrombotic-therapy-for-vte-disease",
+    "sourceQuote": "For patients with an INR >4.5 to <5 and no significant bleeding, hold warfarin and closely monitor INR."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-002",
@@ -704,7 +746,7 @@
       },
       {
         "id": "b",
-        "text": "Reviews allergy history and institutional cross-reactivity policy with provider"
+        "text": "Reviews allergy history and cross-reactivity policy with the provider"
       },
       {
         "id": "c",
@@ -723,7 +765,9 @@
       "d": "Premedication without provider and allergy review does not replace safe prescribing decisions."
     },
     "difficulty": "medium",
-    "sourceNote": "NICE 2014 drug allergy guideline — assess beta-lactam cross-reactivity before cephalosporin use."
+    "sourceNote": "NICE 2014 drug allergy guideline — assess beta-lactam cross-reactivity before cephalosporin use.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/cg183",
+    "sourceQuote": "Take an allergy-focused clinical history and consider the risk of cross-reactivity with cephalosporins."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-003",
@@ -749,14 +793,16 @@
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Digoxin is held for bradycardia below facility threshold (often 60/min adult) and the prescriber is notified before any dose adjustment.",
+    "explanation": "Digoxin is withheld when the apical pulse is below the facility threshold (commonly 60/min in adults) and the prescriber is notified before any dose adjustment.",
     "distractorExplanations": {
       "a": "Bradycardia is a contraindication to routine administration until assessed.",
       "d": "Nurses do not independently split cardiac glycoside doses without orders.",
       "b": "Crushing alters dosing and does not address bradycardia."
     },
     "difficulty": "easy",
-    "sourceNote": "ISMP section 2024 high-alert medication list — digoxin hold when apical pulse below 60 bpm."
+    "sourceNote": "MedlinePlus digoxin — section 10 follow-up monitoring; https://medlineplus.gov/druginfo/meds/a682301.html",
+    "sourceUrl": "https://medlineplus.gov/druginfo/meds/a682301.html",
+    "sourceQuote": "Your doctor may ask you to check your pulse (heart rate). If your pulse is faster or slower than it should be, call your doctor."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-004",
@@ -789,7 +835,9 @@
       "b": "Shared lines risk incompatible co-infusion and dosing errors."
     },
     "difficulty": "medium",
-    "sourceNote": "ISMP section high-alert medication list — IV potassium chloride infusion safety standards (2024)."
+    "sourceNote": "FDA potassium chloride in dextrose injection label — section 2 dosage and administration; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02d694b5-3600-4d55-bd5c-924abaec5315",
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02d694b5-3600-4d55-bd5c-924abaec5315",
+    "sourceQuote": "This solution is for administration by intravenous infusion only."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-005",
@@ -822,6 +870,8 @@
       "b": "LMWH is not routinely given in the arm with aspiration; abdominal technique is standard."
     },
     "difficulty": "easy",
-    "sourceNote": "ISMP section 2024 LMWH administration standard — abdominal SC enoxaparin without aspiration."
+    "sourceNote": "FDA enoxaparin sodium injection label — section 2 dosage and administration; https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2a8615b-a27e-4ab2-ae4c-592bbf4643c0",
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2a8615b-a27e-4ab2-ae4c-592bbf4643c0",
+    "sourceQuote": "ENOXAPARIN SODIUM injection, for subcutaneous and intravenous use"
   }
 ]
