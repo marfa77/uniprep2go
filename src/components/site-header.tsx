@@ -55,13 +55,21 @@ export async function SiteHeader({
     : headerLinksEn;
   const authLabel = buyer ? (nav?.account ?? "Account") : (nav?.signIn ?? "Sign in");
   if (practice) {
+    const startHref = resolved.href === "#start-mock" ? resolved.href : null;
     return (
       <header className="border-t-4 border-b border-t-navy border-b-line">
-        <div className="mx-auto flex max-w-2xl items-center justify-between px-5 py-3">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-5 py-3">
           <Link className={cx("font-serif text-xl font-bold tracking-tight", btnFocus)} href="/">
             {siteConfig.name}
           </Link>
-          <MobileSiteNav compact authHref={authHref} authLabel={authLabel} />
+          <div className="flex shrink-0 items-center gap-2">
+            {startHref ? (
+              <a className={cx(btnPrimarySm, "max-[360px]:hidden")} href={startHref}>
+                {resolved.label}
+              </a>
+            ) : null}
+            <MobileSiteNav compact authHref={authHref} authLabel={authLabel} />
+          </div>
         </div>
       </header>
     );

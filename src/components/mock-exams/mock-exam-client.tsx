@@ -61,6 +61,7 @@ const MockReportPanel = dynamic(
 );
 import { MockResultUpsell } from "./mock-result-upsell";
 import { PracticeStart, type PracticeIntro } from "./practice-start";
+import { MockLandingStartCta } from "./mock-landing-start-cta";
 import { PracticeResults } from "./practice-results";
 import { CertificateEarnedCard } from "@/components/certificates/certificate-earned-card";
 import type { CertificateClaim } from "@/lib/certificates/certificate";
@@ -594,7 +595,22 @@ export function MockExamClient({
     placement: "landing" | "retake",
     remainingOverride?: number,
   ) {
+    if (startBusy || startInFlightRef.current) {
+      return;
+    }
+    if (placement === "landing") {
+      trackMockEvent({
+        name: "mock_start_click",
+        deckSlug: config.linkedDeckSlug,
+        mockSlug: config.slug,
+        source: `mock:${config.slug}:landing:start_click:${mode}`,
+      });
+    }
     if (shouldLockMockStart({ interactiveReady, startBusy, hasQuestionBank })) {
+      if (placement === "landing" && hasQuestionBank) {
+        pendingHeroStartRef.current = true;
+        setPendingHeroStart(true);
+      }
       return;
     }
     startInFlightRef.current = true;
@@ -1239,17 +1255,9 @@ export function MockExamClient({
         cardCount={linkedDeckCardCount}
         mode={selectedMode}
         setMode={setSelectedMode}
-        onStart={() => {
-          if (startLocked) {
-            // The pass check is still running: remember the click and start as soon as it is done.
-            pendingHeroStartRef.current = true;
-            setPendingHeroStart(true);
-            return;
-          }
-          void startMock(selectedMode, "landing");
-        }}
+        onStart={() => void startMock(selectedMode, "landing")}
         onRedeemed={handleRedeemed}
-        disabled={!accessHydrated || !hasQuestionBank}
+        disabled={!hasQuestionBank}
         starting={startBusy || pendingHeroStart}
         resume={freeAttemptInProgress(freeAttempt, config.slug)}
         fullAccess={examPassUnlocked || startDecision === "paid"}
@@ -1314,6 +1322,24 @@ export function MockExamClient({
         <div className="mt-5 border-t border-[#18140f]/10 pt-5">
           {runnable ? (
             <div className="space-y-4">
+              <MockLandingStartCta
+                className="sm:hidden"
+                disabled={startLocked}
+                hint={
+                  showFreeDiagnostic && !unlimitedMockPass
+                    ? `${landingConfig.questionCount} questions · no sign-up`
+                    : undefined
+                }
+                label={
+                  startBusy || pendingHeroStart
+                    ? landingCopy.startingLabel
+                    : showFreeDiagnostic && !unlimitedMockPass
+                      ? "Start free test"
+                      : startCtaLabel
+                }
+                onClick={() => void startMock(selectedMode, "landing")}
+                starting={startBusy || pendingHeroStart}
+              />
               <div
                 aria-label={landingCopy.practiceModeAria}
                 className="grid gap-2 rounded-2xl border border-[#18140f]/10 bg-[#f7f3ea] p-1.5 sm:grid-cols-2"
@@ -1408,7 +1434,7 @@ export function MockExamClient({
               <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <button
                   aria-busy={startBusy || pendingHeroStart || !interactiveReady}
-                  className={startButtonClass(true)}
+                  className={`${startButtonClass(true)} max-sm:hidden`}
                   disabled={startLocked}
                   onClick={() => void startMock(selectedMode, "landing")}
                   type="button"

@@ -533,7 +533,10 @@ export default async function MockExamPage({
           href: "#start-mock",
           label: isFrExamenCiviqueMockSlug(config.slug)
             ? FR_EXAMEN_CIVIQUE_HEADER_CTA
-            : civicHeaderCtaLabel(config.slug, "Free practice test"),
+            : civicHeaderCtaLabel(
+                config.slug,
+                practice ? "Start free test" : "Free practice test",
+              ),
         }}
       />
       <FunnelTracker
