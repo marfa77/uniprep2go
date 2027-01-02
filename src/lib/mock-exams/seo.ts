@@ -2,6 +2,7 @@ import { dubaiReraCuratedBankItemLabel } from "@/lib/dubai-rera-bank-meta";
 import { hasWrittenMockPage } from "./written-page";
 import { isDroppedDeckSlug } from "../dropped-decks";
 import type { MockExamConfig } from "./types";
+import { isFullBankWaitlistMock } from "./full-bank-waitlist";
 import { getNicheExamExplainer } from "./niche-exam-explainers";
 import { getMockOfficialResources } from "./official-resources";
 import { mockAccessRuleFor, mockFreeAccessNotice, mockFunnelNoticeForLinkedDeck } from "./pricing";
@@ -120,12 +121,17 @@ function defaultProfile(config: MockExamConfig): MockSeoProfile {
     };
   }
 
-  const fullMockClause = hasShortFreeDiagnostic(config)
-    ? `Full mock: ${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% target (${EXAM_PASS_OFFER}).`
-    : `${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% target.`;
+  const demandSample = isFullBankWaitlistMock(config);
+  const fullMockClause = demandSample
+    ? `${config.questionCount} free practice questions on this page (${config.durationMinutes} min, unlimited retakes, topic report).`
+    : hasShortFreeDiagnostic(config)
+      ? `Full mock: ${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% target (${EXAM_PASS_OFFER}).`
+      : `${config.questionCount} timed questions, ${config.durationMinutes} minutes, ${config.passRule.passPercent}% target.`;
 
   return {
-    title: `Free ${practiceName} 2027 | ${config.questionCount} Questions Online`,
+    title: demandSample
+      ? `Free ${practiceName} 2027 | ${config.questionCount} Sample Questions`
+      : `Free ${practiceName} 2027 | ${config.questionCount} Questions Online`,
     description: niche
       ? `${practiceName.replace(/^Free\s+/i, "")}: ${freeAccessClause(config)}, no signup, topic scores and a short answer preview. ${fullMockClause} ${niche.administeredBy.replace(/\.+$/, "")}. Independent prep — not official exam material.`
       : `${examLabel} ${type}: ${freeAccessClause(config)}, no signup, topic scores and a short answer preview. ${fullMockClause} Independent prep — not official exam material.`,
@@ -137,7 +143,9 @@ function defaultProfile(config: MockExamConfig): MockSeoProfile {
       ...aliasKeywords,
     ].slice(0, 12),
     headline: `Free ${practiceName}`,
-    intro: `${config.description} Use this timed ${type} as a baseline before exam day or before drilling the linked Anki deck — ${hasShortFreeDiagnostic(config) ? `start with the ${freeAccessClause(config)}` : "your first mock is free"}.`,
+    intro: demandSample
+      ? `${config.description} Only this ${config.questionCount}-question sample is available on UniPrep2Go today; retake it anytime for topic scores.`
+      : `${config.description} Use this timed ${type} as a baseline before exam day or before drilling the linked Anki deck — ${hasShortFreeDiagnostic(config) ? `start with the ${freeAccessClause(config)}` : "your first mock is free"}.`,
     audience:
       niche?.whoFor ??
       (niche
@@ -2124,6 +2132,7 @@ export function buildMockExamFaqs(config: MockExamConfig) {
   );
 
   if (hasWrittenMockPage(config.slug)) {
+    const demandTest = isFullBankWaitlistMock(config);
     return dedupeFaqs([
       ...(headTermFaq ? [headTermFaq] : []),
       ...(qCountFaq ? [qCountFaq] : []),
@@ -2131,10 +2140,14 @@ export function buildMockExamFaqs(config: MockExamConfig) {
       ...examFaqsNotInArticle(profile.examFaqs ?? [], editorialFaqs).filter(
         (faq) => !editorialDropKeys.has(normalizeFaqQuestionKey(faq.question)),
       ),
-      {
-        question: `What do I get for $${EXAM_PASS_PRICE_USD}?`,
-        answer: examPassWhatYouGetFaqAnswer(config, resolveExamSkuFromMockSlug(config.slug)?.hasDeck),
-      },
+      ...(demandTest
+        ? []
+        : [
+            {
+              question: `What do I get for $${EXAM_PASS_PRICE_USD}?`,
+              answer: examPassWhatYouGetFaqAnswer(config, resolveExamSkuFromMockSlug(config.slug)?.hasDeck),
+            },
+          ]),
     ]).map((faq) => ({
       question: scrubExamPassBuyerSurface(faq.question),
       answer: scrubExamPassBuyerSurface(faq.answer),

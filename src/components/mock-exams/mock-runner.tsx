@@ -368,7 +368,7 @@ export function MockRunner({
                         className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${
                           selected
                             ? "bg-[#1f3a5f]/10 text-[#1f3a5f]"
-                            : "bg-[#18140f]/5 text-[#7a6e5a]"
+                            : "bg-[#18140f]/5 text-[#5c5549]"
                         }`}
                       >
                         {selected ? runnerCopy.answeredTag : runnerCopy.blankTag}

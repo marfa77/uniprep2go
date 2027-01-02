@@ -52,6 +52,7 @@ type MockResultUpsellProps = {
   deckCardCount?: number;
   includesAnkiDeck?: boolean;
   uiLocale?: MockRunnerUiLocale;
+  hideExamPassWhatsInside?: boolean;
 };
 
 const primaryBtn =
@@ -78,6 +79,7 @@ export function MockResultUpsell({
   deckCardCount,
   includesAnkiDeck = true,
   uiLocale = "en",
+  hideExamPassWhatsInside = false,
 }: MockResultUpsellProps) {
   const resultCopy = getMockResultCopy(uiLocale);
   const postmockOfferLive = isActivePostmockOffer(activePostmockOffer);
@@ -152,19 +154,23 @@ export function MockResultUpsell({
       <p className="mt-4 max-w-3xl text-base leading-7">{upsell.reality}</p>
       <p className="mt-3 max-w-3xl text-base font-semibold leading-7">{upsell.misses}</p>
       <p className="mt-3 max-w-3xl text-base leading-7">
-        {bankCarousel ? resultCopy.bankCarouselLead : upsell.close}
+        {hideExamPassWhatsInside || !bankCarousel
+          ? upsell.close
+          : resultCopy.bankCarouselLead}
       </p>
 
       <div className="mt-6 space-y-4">
         {renderMockCta(primaryBtn)}
-        <ExamPassWhatsInside
-          cardCount={deckCardCount}
-          deckSlug={deckSlug}
-          includesAnkiDeck={includesAnkiDeck}
-          locale={uiLocale !== "en" ? uiLocale : undefined}
-          mockSlug={mockSlug}
-          questionCount={fullQuestionCount}
-        />
+        {hideExamPassWhatsInside ? null : (
+          <ExamPassWhatsInside
+            cardCount={deckCardCount}
+            deckSlug={deckSlug}
+            includesAnkiDeck={includesAnkiDeck}
+            locale={uiLocale !== "en" ? uiLocale : undefined}
+            mockSlug={mockSlug}
+            questionCount={fullQuestionCount}
+          />
+        )}
         {bankCarousel ? (
           <Link className={ghostLink} href={bankCarousel.href}>
             {bankCarousel.unlocked ? resultCopy.continueBank : resultCopy.previewBank}

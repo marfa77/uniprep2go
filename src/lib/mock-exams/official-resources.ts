@@ -1222,6 +1222,66 @@ const STATE_RE_RESOURCES: Partial<Record<string, BodyResource>> = {
     certifier: "Michigan LARA — Real Estate",
     verifyAtUrl: "https://www.michigan.gov/lara/bureau-list/bpl/occ/prof/real-estate",
   },
+  "dha-registered-nurse-readiness-check": {
+    certifier: "Dubai Health Authority (DHA)",
+    verifyAtUrl: "https://www.dha.gov.ae/en/health-professionals",
+    trustLine:
+      "DHA publishes CBT rules, fees, and attempt limits — confirm on dha.gov.ae before you schedule Prometric.",
+    sources: [
+      {
+        label: "DHA — Manual for DHA Professional Assessment (PDF)",
+        url: "https://www.dha.gov.ae/uploads/052025/Manual%20for%20DHA%20Professional%20Assessment-Final2025513536.pdf",
+      },
+      {
+        label: "DHA — Online exam (CBT) guideline (PDF)",
+        url: "https://dha.gov.ae/sheryan/wps/contenthandler/war/SheryanHomeThemeStatic/themes/Portal8.5/docs/Final_Online_Exam_Guideline_CBT.pdf",
+      },
+      {
+        label: "Prometric — Test center policies",
+        url: "https://www.prometric.com/test-center-policies/",
+      },
+    ],
+  },
+  "scfhs-snle-readiness-check": {
+    certifier: "Saudi Commission for Health Specialties (SCFHS)",
+    verifyAtUrl: "https://scfhs.org.sa/en/classification-exams",
+    trustLine:
+      "SCFHS publishes SNLE format and scheduling — confirm the current applicant guide on scfhs.org.sa.",
+    sources: [
+      {
+        label: "SCFHS — SNLE applicant guide (PDF)",
+        url: "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf",
+      },
+      {
+        label: "SCFHS — Classification examinations",
+        url: "https://scfhs.org.sa/en/classification-exams",
+      },
+      {
+        label: "Prometric — Test center policies",
+        url: "https://www.prometric.com/test-center-policies/",
+      },
+    ],
+  },
+  "uae-cisi-financial-rules-readiness-check": {
+    certifier: "CISI — UAE Financial Rules and Regulations",
+    verifyAtUrl: "https://www.cisi.org/cisiweb/cisi-education/exams/uae-financial-rules-and-regulations.html",
+    trustLine:
+      "CISI publishes the UAE syllabus; SCA lists which functions require it — confirm both before booking.",
+    sources: [
+      {
+        label: "CISI — UAE Financial Rules & Regulations syllabus v4.2 (PDF)",
+        url: "https://www.cisi.org/Public/Qualifications/UAE%20Rules%20Regulations%20V4.2.pdf",
+      },
+      {
+        label: "SCA — Qualifications-led licensing regime",
+        url: "https://www.sca.gov.ae/assets/7dc3a509/qualifications-led-licensing-regime-en.aspx",
+      },
+      {
+        label: "CISI — UAE FRR qualification page",
+        url: "https://www.cisi.org/cisiweb/cisi-education/exams/uae-financial-rules-and-regulations.html",
+      },
+    ],
+  },
 };
 
 function resolveBodyResource(examBody: string): BodyResource | null {

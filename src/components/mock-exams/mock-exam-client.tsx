@@ -43,6 +43,10 @@ import { writeBankHandoff, readBankHandoff } from "./bank-handoff";
 import { writeBankWindow, type CachedBankWindow } from "./bank-window-cache";
 import { MockPassKeyForm } from "./mock-pass-key-form";
 import { MockPassPaywallModal } from "./mock-pass-paywall";
+import { FullBankBuyCta } from "./full-bank-buy-cta";
+import {
+  readFullBankBuyAcknowledged,
+} from "@/lib/mock-exams/gulf-demand-exam-pass";
 import { MockInterestCta } from "./mock-interest-cta";
 import type { PassPackCheckout } from "./mock-result-upsell";
 import { PostMockOfferBlock } from "./postmock-offer-block";
@@ -336,7 +340,10 @@ export function MockExamClient({
   const [startError, setStartError] = useState<string | null>(null);
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [bankUnlocked, setBankUnlocked] = useState(false);
-  const [examPassUnlocked, setExamPassUnlocked] = useState(Boolean(initialExamPassOwned));
+  const [examPassUnlocked, setExamPassUnlocked] = useState(() => Boolean(initialExamPassOwned));
+  const [fullBankBuyAcknowledged, setFullBankBuyAcknowledged] = useState(() =>
+    config.fullBankWaitlist === true ? readFullBankBuyAcknowledged(config.slug) : false,
+  );
   const [bankTopicLine, setBankTopicLine] = useState("");
   const [paywallPlacement, setPaywallPlacement] = useState<"landing" | "retake">("landing");
   const [pendingStartMode, setPendingStartMode] = useState<MockSessionMode | null>(null);
@@ -1011,6 +1018,7 @@ export function MockExamClient({
           : undefined,
       passRemaining: startDecision === "paid" ? pass.remaining : 0,
       paywallEnabled: paywallEnabled && startDecision !== "open",
+      demandTestOnly: config.fullBankWaitlist === true,
     });
 
     // One deck, one price on the result screen: every link to the linked deck carries the offer code.
@@ -1090,8 +1098,9 @@ export function MockExamClient({
             startBusy={startBusy}
             uiLocale={resultsLocale}
             upsell={upsell}
+            hideExamPassWhatsInside={config.fullBankWaitlist === true}
             bankCarousel={
-              hasQuestionBank
+              hasQuestionBank && !config.fullBankWaitlist
                 ? {
                     href: `/mock-exams/${config.slug}/cards`,
                     unlocked: bankUnlocked,
@@ -1131,10 +1140,18 @@ export function MockExamClient({
             sessionWasFree={sessionFree}
             uiLocale={mockRunnerUiLocale(config.slug)}
           />
-          {cta?.interestCaptureEnabled && !hideInterestCta ? (
+          {config.fullBankWaitlist && !hideInterestCta && !fullBankBuyAcknowledged ? (
+            <FullBankBuyCta
+              compact
+              deckSlug={config.linkedDeckSlug}
+              mockSlug={config.slug}
+              onDemandActivated={() => setFullBankBuyAcknowledged(true)}
+            />
+          ) : cta?.interestCaptureEnabled && !hideInterestCta ? (
             <MockInterestCta config={config} cta={cta} report={report} />
           ) : null}
           {paywallEnabled &&
+          !config.fullBankWaitlist &&
           startDecision !== "open" &&
           startDecision !== "paid" &&
           !showPostmockOffer ? (
@@ -1155,7 +1172,11 @@ export function MockExamClient({
               {...mockCheckoutLinks}
               activePostmockOffer={activePostmockOffer}
               attemptSeed={attemptSeed}
-              bankCarouselHref={hasQuestionBank ? `/mock-exams/${config.slug}/cards` : null}
+              bankCarouselHref={
+                hasQuestionBank && !config.fullBankWaitlist
+                  ? `/mock-exams/${config.slug}/cards`
+                  : null
+              }
               bankTopicLine={civicLocalizedTopicLabels(config.slug, report.repairPlan).filter(Boolean).join(", ")}
               deckCardCount={linkedDeckCardCount}
               deckSlug={config.linkedDeckSlug}
@@ -1457,7 +1478,23 @@ export function MockExamClient({
                   {startError}
                 </p>
               ) : null}
+
+              {config.fullBankWaitlist && !fullBankBuyAcknowledged ? (
+                <FullBankBuyCta
+                  compact
+                  deckSlug={config.linkedDeckSlug}
+                  mockSlug={config.slug}
+                  onDemandActivated={() => setFullBankBuyAcknowledged(true)}
+                />
+              ) : null}
             </div>
+          ) : config.fullBankWaitlist && !fullBankBuyAcknowledged ? (
+            <FullBankBuyCta
+              compact
+              deckSlug={config.linkedDeckSlug}
+              mockSlug={config.slug}
+              onDemandActivated={() => setFullBankBuyAcknowledged(true)}
+            />
           ) : cta?.interestCaptureEnabled ? (
             <MockInterestCta compact config={config} cta={cta} />
           ) : (
@@ -1503,7 +1540,9 @@ export function MockExamClient({
       {paywallOpen ? (
         <MockPassPaywallModal
           {...mockCheckoutLinks}
-          bankCarouselHref={hasQuestionBank ? `/mock-exams/${config.slug}/cards` : null}
+          bankCarouselHref={
+            hasQuestionBank && !config.fullBankWaitlist ? `/mock-exams/${config.slug}/cards` : null
+          }
           bankTopicLine={bankTopicLine}
           deckCardCount={linkedDeckCardCount}
           deckOffer={null}

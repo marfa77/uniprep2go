@@ -3,6 +3,7 @@ import type { MockExamConfig, MockExamConfigDraft, MockExamTaxonomy, MockVertica
 import { citizenshipTaxonomyEntries } from "./citizenship-taxonomy";
 import { wave3TaxonomyEntries } from "./wave3-taxonomy";
 import { wave4TaxonomyEntries } from "./wave4-taxonomy";
+import { gulfTaxonomyEntries } from "./gulf-taxonomy";
 
 export type MockVerticalDefinition = {
   id: MockVerticalId;
@@ -228,6 +229,7 @@ export const MOCK_FAMILY_LABELS: Record<string, string> = {
   pmp: "Project management",
   bms: "Building automation",
   "rn-licensure": "RN licensure (NCLEX-RN)",
+  "gulf-licensure": "Gulf professional licensure",
   "med-aide": "Medication aide",
   hha: "Home health aide",
   aba: "ABA / RBT",
@@ -617,6 +619,7 @@ const TAXONOMY_LOOKUP: Record<string, TaxonomyEntry> = {
   ...citizenshipTaxonomyEntries,
   ...wave3TaxonomyEntries,
   ...wave4TaxonomyEntries,
+  ...gulfTaxonomyEntries,
 };
 
 export function getTaxonomyForSlug(slug: string): MockExamTaxonomy {

@@ -37,6 +37,7 @@ import { DeckPurchaseCountNote } from "@/components/decks/deck-purchase-count";
 import { ReportLayoutPreview } from "@/components/mock-exams/report-layout-preview";
 import { CertificateLandingSection } from "@/components/certificates/certificate-landing-section";
 import { DeckWaitlistCta } from "@/components/decks/deck-waitlist-cta";
+import { isGulfPlannedDeckSlug } from "@/lib/gulf-planned-decks";
 import { CfaFormulaSheetLink } from "@/components/decks/cfa-formula-sheet-link";
 import { CfaLevel2FormulaPreviewSection } from "@/components/decks/cfa-level-2-formula-preview-section";
 import { RelatedExamGuidesSection } from "@/components/blog/related-exam-guides";
@@ -239,6 +240,8 @@ export default async function DeckPage({
   const dubaiChrome = isDubaiReraBrokerDeckSlug(deck.slug);
 
   const isPlanned = deck.status === "planned";
+  const gulfPlannedDeck = isPlanned && isGulfPlannedDeckSlug(deck.slug);
+  const showPlannedEmailWaitlist = isPlanned && !gulfPlannedDeck;
   const availableDeck = !isPlanned ? (deck as AvailableDeck) : null;
   const priceLabel = availableDeck ? formatDeckPriceLabel(availableDeck) : "Coming soon";
   const checkoutCtaLabel = availableDeck
@@ -527,12 +530,14 @@ export default async function DeckPage({
                           Try the {freeMockStartLabel(practiceMock.questionCount)}
                         </Link>
                       ) : null}
-                      <DeckWaitlistCta
-                        compact
-                        deckSlug={deck.slug}
-                        deckTitle={deck.shortName}
-                        mockSlug={practiceMock?.slug}
-                      />
+                      {showPlannedEmailWaitlist ? (
+                        <DeckWaitlistCta
+                          compact
+                          deckSlug={deck.slug}
+                          deckTitle={deck.shortName}
+                          mockSlug={practiceMock?.slug}
+                        />
+                      ) : null}
                     </>
                   ) : mockFirst && practiceMock ? (
                     <>
@@ -619,7 +624,7 @@ export default async function DeckPage({
         ) : null}
 
 
-        {isPlanned ? (
+        {showPlannedEmailWaitlist ? (
           <DeckWaitlistCta
             deckSlug={deck.slug}
             deckTitle={deck.shortName}
@@ -763,7 +768,14 @@ export default async function DeckPage({
                   ["Coverage", deck.facts.topics],
                   ["Format", deck.format],
                   ["Price", priceLabel],
-                  ["Checkout", isPlanned ? "Waitlist" : availableDeck?.checkoutProvider],
+                  [
+                    "Checkout",
+                    gulfPlannedDeck
+                      ? "Not for sale yet"
+                      : isPlanned
+                        ? "Waitlist"
+                        : availableDeck?.checkoutProvider,
+                  ],
                   [
                     "Exam cycle",
                     isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_EXAM_CYCLE : deck.facts.examYear,
@@ -788,7 +800,11 @@ export default async function DeckPage({
           <DeckHowItWorks
             deckShortName={deck.shortName}
             examPassStepBody={
-              isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_HOW_IT_WORKS_PASS : undefined
+              isFlandersMoDeckSlug(deck.slug)
+                ? FLANDERS_MO_DECK_HOW_IT_WORKS_PASS
+                : gulfPlannedDeck
+                  ? `While this deck is planned, use the free ${freeQuestionCount}-question timed mock on UniPrep2Go for topic scores — no paid checkout yet.`
+                  : undefined
             }
             freeQuestionCount={freeQuestionCount}
             hasDeck={examSkuHasDeck}
@@ -937,7 +953,7 @@ export default async function DeckPage({
         </section>
 
         {deckExamVersion ? null : (
-          <p className="mt-10 text-xs text-[#8a7d68]">
+          <p className="mt-10 text-xs text-[#5c5549]">
             Last reviewed: {formatLastReviewed(deck.lastUpdated)}.
           </p>
         )}
@@ -958,14 +974,25 @@ export default async function DeckPage({
         practiceMockLabel={
           practiceMock ? `Free ${freeQuestionCount}-question diagnostic` : undefined
         }
-        priceLabel={isPlanned ? "Planned · waitlist" : priceLabel}
+        priceLabel={
+          gulfPlannedDeck ? "Planned — free mock on site" : isPlanned ? "Planned · waitlist" : priceLabel
+        }
         shortName={deck.shortName}
-        variant={isPlanned ? "planned" : mockFirst ? "mock-first" : "buy"}
+        variant={
+          gulfPlannedDeck
+            ? "planned-practice-only"
+            : isPlanned
+              ? "planned"
+              : mockFirst
+                ? "mock-first"
+                : "buy"
+        }
       />
 
       <SiteFooter
         checkoutFooterLine={deckCheckoutFooterLine}
         chromeLocale={deckChromeLocale}
+        sisterProductsTone={gulfPlannedDeck ? "light-surface-aa" : "default"}
       />
     </main>
   );

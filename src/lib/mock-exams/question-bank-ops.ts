@@ -13,6 +13,8 @@ import {
   DUBAI_RERA_BROKER_MOCK_SLUG,
   DUBAI_RERA_PRODUCTION_GIT_BANK_FALLBACK,
 } from "@/lib/dubai-rera-bank-meta";
+import { getMockExamConfig } from "./configs";
+import { isFullBankWaitlistMock } from "./full-bank-waitlist";
 import { getQuestionBank } from "./question-bank";
 import type { MockQuestion } from "./types";
 
@@ -171,6 +173,24 @@ function bundledGitFallback(examSlug: string): LiveQuestionBankResult | null {
   return gitResult.ok ? gitResult : null;
 }
 
+/** Demand-test mocks ship in git until ops `ready`; serve bundled bank when configured. */
+function loadFullBankWaitlistGitBank(examSlug: string): LiveQuestionBankResult | null {
+  const config = getMockExamConfig(examSlug);
+  if (!isFullBankWaitlistMock(config)) {
+    return null;
+  }
+  const raw = getQuestionBank(examSlug);
+  if (raw.length === 0) {
+    return null;
+  }
+  const result = finalizeLiveQuestions(examSlug, raw);
+  return result.ok ? result : null;
+}
+
+function bundledGitFallbackChain(examSlug: string): LiveQuestionBankResult | null {
+  return bundledGitFallback(examSlug) ?? loadFullBankWaitlistGitBank(examSlug);
+}
+
 /** Live ops bank when ready; preview/local may use bundled git JSON when ops is empty or unreachable. */
 export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuestionBankResult> {
   let raw: MockQuestion[] = [];
@@ -182,7 +202,7 @@ export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuesti
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    const git = bundledGitFallback(examSlug);
+    const git = bundledGitFallbackChain(examSlug);
     if (git) return git;
     if (/PREP2GO_SUPABASE|SUPABASE_SERVICE_ROLE/.test(message)) {
       return { ok: false, reason: "missing_credentials", detail: message };
@@ -190,12 +210,15 @@ export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuesti
     return { ok: false, reason: "rpc_error", detail: message };
   }
 
-  let result = finalizeLiveQuestions(examSlug, raw);
-  if (!result.ok) {
-    const git = bundledGitFallback(examSlug);
-    if (git) return git;
-    logLiveQuestionBankFailure(examSlug, result.reason, result.detail);
+  const result = finalizeLiveQuestions(examSlug, raw);
+  if (result.ok) {
+    return result;
   }
+  const git = bundledGitFallbackChain(examSlug);
+  if (git) {
+    return git;
+  }
+  logLiveQuestionBankFailure(examSlug, result.reason, result.detail);
   return result;
 }
 

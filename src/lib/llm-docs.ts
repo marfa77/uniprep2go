@@ -60,6 +60,7 @@ import {
   scrubStandaloneDeckProductFraming,
 } from "./exam-pass-deck-surface";
 import { resolveExamSkuFromDeckSlug } from "./exam-sku";
+import { isFullBankWaitlistMock, fullBankWaitlistPricingNote } from "./mock-exams/full-bank-waitlist";
 import { buildMockExamFacts } from "./mock-exams/llm";
 import type { MockExamConfig } from "./mock-exams/types";
 
@@ -236,11 +237,31 @@ export function buildDeckFacts(deck: PricedDeck) {
 /** `/api/facts/{mock-slug}` — same Exam Pass truth as deck facts for the linked SKU. */
 export function buildMockExamSkuFacts(config: MockExamConfig) {
   const mockFacts = buildMockExamFacts(config);
+
+  if (isFullBankWaitlistMock(config)) {
+    return {
+      ...mockFacts,
+      type: "practice_test",
+      exam_slug: config.slug,
+      price_usd: null,
+      price_currency: null,
+      exam_pass: null,
+      checkout_url: null,
+      pricing_note: fullBankWaitlistPricingNote(config),
+      direct_answer: fullBankWaitlistPricingNote(config),
+      facts_json: absoluteUrl(`/api/facts/${config.slug}`),
+      mock_facts_json: absoluteUrl(`/api/mock-exams/${config.slug}`),
+      linked_deck_facts_json: isDroppedDeckSlug(config.linkedDeckSlug)
+        ? null
+        : absoluteUrl(`/api/facts/${config.linkedDeckSlug}`),
+    };
+  }
+
   const examPassCheckout =
     publicExamPassCheckoutUrl({
       examSlug: config.slug,
       returnPath: `/mock-exams/${config.slug}`,
-    }) ?? mockFacts.mock_pass.checkout_url;
+    }) ?? mockFacts.mock_pass!.checkout_url;
 
   return {
     ...mockFacts,
@@ -565,8 +586,11 @@ ${getAllMockExams()
 - Duration: ${mock.durationMinutes} minutes
 - Free version: ${freeVersionLine(mock)}
 - Pass threshold: ${mock.passRule.passPercent}%
-- Exam Pass: $${EXAM_PASS_PRICE_USD} lifetime for this exam (${EXAM_PASS_SCOPE_LINE})
-- Pricing note: ${facts.pricing_note}
+${
+  isFullBankWaitlistMock(mock)
+    ? ""
+    : `- Exam Pass: $${EXAM_PASS_PRICE_USD} lifetime for this exam (${EXAM_PASS_SCOPE_LINE})\n`
+}- Pricing note: ${facts.pricing_note}
 - Landing page: ${absoluteUrl(`/mock-exams/${mock.slug}`)}
 - Facts JSON: ${facts.facts_json}
 - Mock catalog JSON: ${absoluteUrl(`/api/mock-exams/${mock.slug}`)}

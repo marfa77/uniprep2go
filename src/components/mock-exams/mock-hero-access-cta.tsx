@@ -19,6 +19,7 @@ import {
 } from "@/lib/mock-exams/client-access";
 import { isUnlimitedMockPassBalance } from "@/lib/mock-exams/mock-pass-buyer";
 import type { MockExamCheckoutLinks } from "@/lib/payments-client-checkout";
+import { isFullBankWaitlistMock } from "@/lib/mock-exams/full-bank-waitlist";
 import type { MockExamConfig } from "@/lib/mock-exams/types";
 import { ExamPassWhatsInside } from "@/components/exam-pass/exam-pass-whats-inside";
 import { isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
@@ -34,21 +35,33 @@ import { getCivicHeroAccessCopy } from "@/lib/mock-exams/civic-mock-landing-surf
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
 import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
+import { FullBankBuyCta } from "@/components/mock-exams/full-bank-buy-cta";
+import {
+  FULL_BANK_BUY_ACK_EVENT,
+  FULL_BANK_BUY_ACK_MESSAGE,
+  readFullBankBuyAcknowledged,
+} from "@/lib/mock-exams/gulf-demand-exam-pass";
 
 /** The question bank is the second hero action. A live deck is a line under it. */
 export function heroAccessActions(input: {
   linkedCheckout: LinkedDeckCheckout | null;
   linkedDeck: PublicLinkedDeckRef | undefined;
   hasQuestionBank: boolean;
+  fullBankWaitlist?: boolean;
+  fullBankBuyAcknowledged?: boolean;
 }) {
   const liveDeck = Boolean(input.linkedCheckout?.checkoutUrl);
-  const carousel = input.hasQuestionBank;
+  const carousel = input.hasQuestionBank && !input.fullBankWaitlist;
+  const fullBankWaitlist = Boolean(input.fullBankWaitlist);
+  const fullBankBuyAcknowledged = Boolean(input.fullBankBuyAcknowledged);
   return {
     showCarousel: carousel,
     showDeckLine: carousel && liveDeck,
-    showDeckCheckout: !carousel && liveDeck,
-    showMockPassCheckout: !carousel && !liveDeck,
-    showWaitlist: !carousel && !liveDeck && input.linkedDeck?.status === "planned",
+    showDeckCheckout: !carousel && !fullBankWaitlist && liveDeck,
+    showMockPassCheckout: !carousel && !fullBankWaitlist && !liveDeck,
+    showFullBankBuyCta: fullBankWaitlist && !fullBankBuyAcknowledged,
+    showFullBankBuyAck: fullBankWaitlist && fullBankBuyAcknowledged,
+    showWaitlist: !carousel && !fullBankWaitlist && !liveDeck && input.linkedDeck?.status === "planned",
   };
 }
 
@@ -75,7 +88,17 @@ export function MockHeroAccessCta({
   paywallEnabled = true,
   examPassHasDeck = false,
 }: MockHeroAccessCtaProps) {
-  const actions = heroAccessActions({ linkedCheckout, linkedDeck, hasQuestionBank });
+  const fullBankWaitlist = isFullBankWaitlistMock(config);
+  const [fullBankBuyAcknowledged, setFullBankBuyAcknowledged] = useState(() =>
+    fullBankWaitlist ? readFullBankBuyAcknowledged(config.slug) : false,
+  );
+  const actions = heroAccessActions({
+    linkedCheckout,
+    linkedDeck,
+    hasQuestionBank,
+    fullBankWaitlist,
+    fullBankBuyAcknowledged,
+  });
   const [access, setAccess] = useState<ClientProductAccess>({
     loaded: false,
     paywallEnabled,
@@ -90,7 +113,8 @@ export function MockHeroAccessCta({
   });
 
   const refresh = useCallback(async () => {
-    setAccess(await fetchClientProductAccess(paywallEnabled, config.slug));
+    const snap = await fetchClientProductAccess(paywallEnabled, config.slug);
+    setAccess(snap);
   }, [config.slug, paywallEnabled]);
 
   useEffect(() => {
@@ -98,6 +122,17 @@ export function MockHeroAccessCta({
     window.addEventListener(PRODUCT_ACCESS_REFRESH_EVENT, refresh);
     return () => window.removeEventListener(PRODUCT_ACCESS_REFRESH_EVENT, refresh);
   }, [refresh]);
+
+  useEffect(() => {
+    if (!fullBankWaitlist) return;
+    const onAck = (event: Event) => {
+      const detail = (event as CustomEvent<{ mockSlug?: string }>).detail;
+      if (detail?.mockSlug && detail.mockSlug !== config.slug) return;
+      setFullBankBuyAcknowledged(true);
+    };
+    window.addEventListener(FULL_BANK_BUY_ACK_EVENT, onAck);
+    return () => window.removeEventListener(FULL_BANK_BUY_ACK_EVENT, onAck);
+  }, [config.slug, fullBankWaitlist]);
 
   const mockPassActive = mockPassIsActive(access);
   const unlimited =
@@ -128,7 +163,9 @@ export function MockHeroAccessCta({
     isFlandersMoMockSlug(config.slug) ||
     french ||
     Boolean(civicLocale && civicLocale !== "en");
-  const valueLine = activeLabel
+  const valueLine = actions.showFullBankBuyAck
+    ? FULL_BANK_BUY_ACK_MESSAGE
+    : activeLabel
     ? french
       ? `${activeLabel} — lancez un simulateur complet ou le mode cartes`
       : civicHero
@@ -144,7 +181,9 @@ export function MockHeroAccessCta({
         ? FR_EXAMEN_CIVIQUE_HERO_ACCESS_LINE(freeCount)
         : civicHero
           ? civicHero.valueLineFree(freeCount)
-          : `Free ${freeCount}-question diagnostic · full topic report`;
+          : fullBankWaitlist
+            ? `Free ${freeCount}-question timed practice · full topic report on this page`
+            : `Free ${freeCount}-question diagnostic · full topic report`;
 
   const primaryLabel = unlimited
     ? french
@@ -160,7 +199,9 @@ export function MockHeroAccessCta({
           : `Start free ${freeCount}-question diagnostic`
       : french
         ? `Test gratuit (${config.questionCount} questions)`
-        : `Start free ${config.questionCount}-question mock`;
+        : fullBankWaitlist
+          ? `Start free ${config.questionCount}-question practice`
+          : `Start free ${config.questionCount}-question mock`;
 
   return (
     <section aria-label={heroSectionAria} className="mt-5" id="mock-hero-cta">
@@ -197,6 +238,19 @@ export function MockHeroAccessCta({
             checkoutPath={mockPassCheckoutUrl}
             className={btnSecondary}
           />
+        ) : actions.showFullBankBuyCta ? (
+          <FullBankBuyCta
+            checkoutLabel={civicCheckoutLabel ?? examPassCheckoutButtonLabelForMock(config.slug)}
+            className={btnSecondary}
+            compact
+            deckSlug={config.linkedDeckSlug}
+            mockSlug={config.slug}
+            onDemandActivated={() => setFullBankBuyAcknowledged(true)}
+          />
+        ) : actions.showFullBankBuyAck ? (
+          <p className="text-sm font-medium text-[#4f493e]" role="status">
+            {FULL_BANK_BUY_ACK_MESSAGE}
+          </p>
         ) : actions.showWaitlist && linkedDeck ? (
           <Link
             className={btnSecondary}

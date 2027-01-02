@@ -6,6 +6,7 @@ import { wave2MockExamConfigs } from "./wave2-configs";
 import { citizenshipMockExamConfigs } from "./citizenship-configs";
 import { wave3MockExamConfigs } from "./wave3-configs";
 import { wave4MockExamConfigs } from "./wave4-configs";
+import { gulfMockExamConfigs } from "./gulf-configs";
 
 const financeDisclaimer = (examBody: string) =>
   `This is an independent readiness diagnostic. It is not official ${examBody} exam material and does not guarantee an exam result.`;
@@ -1701,6 +1702,7 @@ const mockExamConfigDrafts: MockExamConfigDraft[] = [
   ...wave2MockExamConfigs,
   ...wave3MockExamConfigs,
   ...wave4MockExamConfigs,
+  ...gulfMockExamConfigs,
 ];
 
 /** Paused mocks (see paused-mocks.ts) are dropped everywhere: catalog, sitemaps, checkout, LLM docs. */

@@ -97,6 +97,10 @@ import { getPinnedSampleQuestionIds } from "@/lib/mock-exams/sample-pins";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 import { loadLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
 import { hasServeableMockBank } from "@/lib/mock-exams/serveable-mock-questions";
+import {
+  isFullBankWaitlistMock,
+  isMockPaywallEnabledForConfig,
+} from "@/lib/mock-exams/full-bank-waitlist";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
 import {
   buildMockAnswerBlock,
@@ -450,7 +454,10 @@ export default async function MockExamPage({
     config.status === "live" &&
     isMockPaywallEnabled();
   const showHeroAccessCta =
-    Boolean(accessState) && config.status !== "coming_soon" && runnable && isMockPaywallEnabled();
+    Boolean(accessState) &&
+    config.status !== "coming_soon" &&
+    runnable &&
+    isMockPaywallEnabledForConfig(config);
   const showHeroAccessCtaOrDubaiExamPass = showHeroAccessCta || Boolean(dubaiPaywallHero);
   const mockHeroLinkedCheckout =
     dubaiChrome && !(resolveExamSkuFromMockSlug(config.slug)?.hasDeck ?? false)
@@ -474,7 +481,7 @@ export default async function MockExamPage({
       practice={practice}
       accessState={accessState}
       config={clientConfig}
-      paywallEnabled={isMockPaywallEnabled()}
+      paywallEnabled={isMockPaywallEnabledForConfig(config)}
       linkedCheckout={linkedCheckout}
       linkedDeckShortName={linkedDeck?.shortName}
       officialPass={officialPassLineFromFacts(
@@ -615,7 +622,7 @@ export default async function MockExamPage({
             linkedCheckout={mockHeroLinkedCheckout}
             linkedDeck={heroDeckHidden ? undefined : linkedDeck}
             examPassHasDeck={resolveExamSkuFromMockSlug(config.slug)?.hasDeck ?? false}
-            paywallEnabled={isMockPaywallEnabled()}
+            paywallEnabled={isMockPaywallEnabledForConfig(config)}
           />
         ) : null}
         {isFrExamenCiviqueMockSlug(config.slug) ? (
@@ -1038,7 +1045,12 @@ export default async function MockExamPage({
 
       </article>
 
-      <SiteFooter chromeLocale={civicPageLocale} />
+      <SiteFooter
+        chromeLocale={civicPageLocale}
+        sisterProductsTone={
+          isFullBankWaitlistMock(config) ? "light-surface-aa" : "default"
+        }
+      />
     </main>
   );
 }

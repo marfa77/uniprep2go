@@ -216,4 +216,14 @@ describe("question-bank-ops", () => {
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.reason).toBe("rpc_error");
   });
+
+  it("serves git bundled bank for fullBankWaitlist mocks when ops credentials are missing", async () => {
+    delete process.env.PREP2GO_SUPABASE_URL;
+    delete process.env.PREP2GO_SUPABASE_SERVICE_ROLE_KEY;
+    const result = await loadLiveQuestionBank("dha-registered-nurse-readiness-check");
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.questions.length).toBeGreaterThanOrEqual(25);
+    }
+  });
 });

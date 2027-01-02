@@ -19,6 +19,7 @@ import { getVerticalDefinition } from "./taxonomy";
 import { shouldIndexMockExam } from "../seo";
 import { deepScrubBuyerPayload } from "../public-buyer-wire";
 import { mockFreeAccessPriceLabel, mockFunnelNoticeForLinkedDeck } from "./pricing";
+import { fullBankWaitlistPricingNote, isFullBankWaitlistMock } from "./full-bank-waitlist";
 import { isMockPaywallEnabled } from "./mock-pass";
 import {
   EXAM_PASS_PRICE_USD,
@@ -75,6 +76,7 @@ export function buildMockExamFacts(config: MockExamConfig) {
         : null),
     config,
   );
+  const waitlistSample = isFullBankWaitlistMock(config);
 
   return {
     product: seo.headline,
@@ -89,23 +91,27 @@ export function buildMockExamFacts(config: MockExamConfig) {
     status: config.status,
     index_status: seoIndexed ? "indexed" : "noindex",
     seo_indexed: seoIndexed,
-    access_mode: publicMockAccessMode(config.accessMode),
+    access_mode: waitlistSample ? "free_timed_sample" : publicMockAccessMode(config.accessMode),
     question_count: config.questionCount,
     duration_minutes: config.durationMinutes,
     pass_threshold_percent: config.passRule.passPercent,
-    price: mockFreeAccessPriceLabel,
-    pricing_note: pricingNote,
+    price: waitlistSample
+      ? `Free ${config.questionCount}-question timed practice · unlimited retakes`
+      : mockFreeAccessPriceLabel,
+    pricing_note: waitlistSample ? fullBankWaitlistPricingNote(config) : pricingNote,
     free_attempts_per_visitor: "unlimited",
     free_questions_order: hasCuratedPreview(config.slug) ? "fixed_preview" : "fixed_all_topics",
     free_question_count: freeSessionFacts(config).freeQuestionCount,
     free_duration_minutes: freeSessionFacts(config).freeDurationMinutes,
-    mock_pass: {
-      name: EXAM_PASS_PRODUCT_NAME,
-      price_usd: EXAM_PASS_PRICE_USD,
-      attempts: "unlimited_per_exam",
-      scope: mockPassLicenseScopeLine(),
-      checkout_url: examPassPublicCheckoutUrl(config.slug) ?? absoluteUrl(`/mock-exams/${config.slug}`),
-    },
+    mock_pass: waitlistSample
+      ? null
+      : {
+          name: EXAM_PASS_PRODUCT_NAME,
+          price_usd: EXAM_PASS_PRICE_USD,
+          attempts: "unlimited_per_exam",
+          scope: mockPassLicenseScopeLine(),
+          checkout_url: examPassPublicCheckoutUrl(config.slug) ?? absoluteUrl(`/mock-exams/${config.slug}`),
+        },
     exam_body: config.examBody,
     certifier: official.certifier,
     verify_at_url: official.verifyAtUrl,
@@ -181,6 +187,7 @@ export function buildMockExamMarkdown(config: MockExamConfig) {
         : "- See the certifying body’s published candidate handbook for current fees and scheduling.";
 
   const answerBlock = buildMockAnswerBlock(config);
+  const waitlistSample = isFullBankWaitlistMock(config);
 
   return `# ${seo.headline}
 
@@ -207,9 +214,11 @@ ${officialLinks}
 ${
     isDroppedDeckSlug(config.linkedDeckSlug)
       ? "- Downloadable deck: none for this exam"
-      : `- Linked deck: ${config.linkedDeckSlug}
+      : waitlistSample
+        ? "- Downloadable deck: not sold on this site yet"
+        : `- Linked deck: ${config.linkedDeckSlug}
 - Linked deck status: ${facts.linked_deck_status}
-- Linked deck checkout: ${facts.linked_deck_checkout_url ?? "waitlist / not on sale yet"}`
+- Linked deck checkout: ${facts.linked_deck_checkout_url ?? "not on sale"}`
   }
 - Status: ${config.status}
 - Access mode: ${facts.access_mode}
@@ -219,9 +228,13 @@ ${
 - Free question count: ${facts.free_question_count}
 - Free duration: ${facts.free_duration_minutes} minutes
 - Pass threshold: ${config.passRule.passPercent}%
-- Price: ${mockFreeAccessPriceLabel}
+- Price: ${facts.price}
 - Pricing note: ${facts.pricing_note}
-- Exam Pass: $${EXAM_PASS_PRICE_USD} lifetime for this exam — ${examPassPublicCheckoutUrl(config.slug) ?? pageUrl}
+${
+    waitlistSample
+      ? `- Full question bank: not published yet — free timed sample on the landing page stays open`
+      : `- Exam Pass: $${EXAM_PASS_PRICE_USD} lifetime for this exam — ${examPassPublicCheckoutUrl(config.slug) ?? pageUrl}`
+  }
 - Exam body: ${config.examBody}
 - Search aliases: ${(config.searchAliases ?? []).join(", ") || "n/a"}
 - Landing page: ${absoluteUrl(`/mock-exams/${config.slug}`)}

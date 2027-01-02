@@ -19,6 +19,7 @@ import {
 import { toPublicMockQuestion, type PublicMockQuestion } from "./public-question";
 import type { MockAttemptInput, MockExamConfig, MockQuestion, MockReport } from "./types";
 import { snapshotExamSkuAccess } from "@/lib/exam-sku-access";
+import { isFullBankWaitlistMock } from "./full-bank-waitlist";
 import { isMockPaywallEnabled } from "./mock-pass";
 import { verifyMockAttemptGrant } from "@/lib/mock-attempt-grant";
 
@@ -114,6 +115,8 @@ export async function canLoadPaidMockSession(
   slug: string,
   grantToken: string | undefined,
 ): Promise<boolean> {
+  const config = getMockExamConfig(slug);
+  if (isFullBankWaitlistMock(config)) return true;
   if (!isMockPaywallEnabled()) return true;
   const access = await snapshotExamSkuAccess(slug);
   if (access.examPassActive || access.mockUnlocked) return true;
@@ -124,6 +127,8 @@ export async function canLoadFreeMockSession(
   slug: string,
   grantToken: string | undefined,
 ): Promise<boolean> {
+  const config = getMockExamConfig(slug);
+  if (isFullBankWaitlistMock(config)) return true;
   if (!isMockPaywallEnabled()) return true;
   return verifyMockAttemptGrant(grantToken, slug, true);
 }

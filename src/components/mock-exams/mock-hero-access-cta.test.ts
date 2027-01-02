@@ -13,6 +13,8 @@ describe("heroAccessActions", () => {
       showDeckLine: true,
       showDeckCheckout: false,
       showMockPassCheckout: false,
+      showFullBankBuyCta: false,
+      showFullBankBuyAck: false,
       showWaitlist: false,
     });
   });
@@ -23,6 +25,8 @@ describe("heroAccessActions", () => {
       showDeckLine: false,
       showDeckCheckout: false,
       showMockPassCheckout: false,
+      showFullBankBuyCta: false,
+      showFullBankBuyAck: false,
       showWaitlist: false,
     });
   });
@@ -33,6 +37,8 @@ describe("heroAccessActions", () => {
       showDeckLine: false,
       showDeckCheckout: false,
       showMockPassCheckout: true,
+      showFullBankBuyCta: false,
+      showFullBankBuyAck: false,
       showWaitlist: true,
     });
     expect(
@@ -46,7 +52,40 @@ describe("heroAccessActions", () => {
       showDeckLine: false,
       showDeckCheckout: true,
       showMockPassCheckout: false,
+      showFullBankBuyCta: false,
+      showFullBankBuyAck: false,
       showWaitlist: false,
     });
+  });
+
+  it("hides purchases and carousel on full-bank waitlist demand tests", () => {
+    expect(
+      heroAccessActions({
+        linkedCheckout: null,
+        linkedDeck: planned,
+        hasQuestionBank: true,
+        fullBankWaitlist: true,
+      }),
+    ).toEqual({
+      showCarousel: false,
+      showDeckLine: false,
+      showDeckCheckout: false,
+      showMockPassCheckout: false,
+      showFullBankBuyCta: true,
+      showFullBankBuyAck: false,
+      showWaitlist: false,
+    });
+  });
+
+  it("shows buy ack and hides full-bank buy CTA after interest click", () => {
+    const acked = heroAccessActions({
+      linkedCheckout: null,
+      linkedDeck: planned,
+      hasQuestionBank: true,
+      fullBankWaitlist: true,
+      fullBankBuyAcknowledged: true,
+    });
+    expect(acked.showFullBankBuyCta).toBe(false);
+    expect(acked.showFullBankBuyAck).toBe(true);
   });
 });

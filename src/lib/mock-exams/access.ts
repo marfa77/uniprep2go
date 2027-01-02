@@ -1,5 +1,6 @@
 import { getDeckBySlug } from "../decks";
 import { getMockExamConfig } from "./configs";
+import { isFullBankWaitlistMock } from "./full-bank-waitlist";
 import { mockFunnelNoticeForLinkedDeck } from "./pricing";
 import type { MockAccessState } from "./types";
 
@@ -13,6 +14,17 @@ export function getMockAccessState(mockSlug: string): MockAccessState | null {
   }
 
   const linkedDeck = getDeckBySlug(config.linkedDeckSlug);
+
+  if (isFullBankWaitlistMock(config)) {
+    return {
+      mockSlug,
+      accessMode: config.accessMode,
+      fullReportUnlocked: true,
+      interestCaptureEnabled: false,
+      ctaLabel: "Exam Pass",
+      ctaDescription: "Free 25-question timed practice with topic report on this page.",
+    };
+  }
 
   switch (config.accessMode) {
     case "free_demand_test":
