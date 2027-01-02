@@ -23,6 +23,7 @@ import { examPassCheckoutLabelForLocale } from "@/lib/mock-exams/mock-result-cop
 import { freeDiagnosticLinkText, resolveFreeQuestionCount } from "@/lib/mock-exams/free-diagnostic";
 import { formatCompactDeckPurchases } from "@/lib/social-proof";
 import { EXAM_PASS_REFUND_SHORT } from "@/lib/storefront-catalog";
+import { isDubaiReraBrokerDeckSlug } from "@/lib/dubai-rera-broker-premium";
 import { btnPrimary } from "@/lib/ui-button-classes";
 
 /** Minimal deck fields for the client buy block — full catalog stays on the server. */
@@ -79,18 +80,28 @@ export function DeckHeroBuyBlock({
   const isExamPass = checkoutPath.includes("kind=exam_pass");
   const frenchDeck = isFrExamenCiviqueDeckSlug(deck.slug);
   const flandersDeck = isFlandersMoDeckSlug(deck.slug);
-  const shownPrice = isExamPass
-    ? frenchDeck
-      ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
-      : flandersDeck
-        ? examPassCheckoutLabelForLocale("nl", FLANDERS_MO_MOCK_SLUG)
-        : (examPassPriceHeadline ?? checkoutCtaLabel)
-    : priceLabel;
+  const dubaiDeck = isDubaiReraBrokerDeckSlug(deck.slug);
+  const dubaiExamPassOwned = dubaiDeck && Boolean(active) && isExamPass;
+  const shownPrice =
+    dubaiExamPassOwned
+      ? null
+      : isExamPass
+        ? frenchDeck
+          ? FR_EXAMEN_CIVIQUE_CHECKOUT_BUTTON
+          : flandersDeck
+            ? examPassCheckoutLabelForLocale("nl", FLANDERS_MO_MOCK_SLUG)
+            : (examPassPriceHeadline ?? checkoutCtaLabel)
+        : priceLabel;
 
   return (
     <section aria-label={`Buy ${deck.shortName}`} className="mt-6" id="deck-hero-cta">
       {productName ? (
         <p className="mb-1 text-base font-medium text-[#18140f]">{productName}</p>
+      ) : null}
+      {dubaiExamPassOwned ? (
+        <p className="text-base text-[#4f493e]">
+          {active} — run full timed mocks from the practice test page.
+        </p>
       ) : null}
       {shownPrice ? (
         <p className="text-2xl font-semibold tracking-tight text-[#18140f]" data-hero-price="">
@@ -116,7 +127,13 @@ export function DeckHeroBuyBlock({
       ) : null}
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <div id={isFlandersMoDeckSlug(deck.slug) ? "buy" : undefined}>
-          {active ? (
+          {dubaiExamPassOwned ? (
+            liveMock ? (
+              <Link className={btnPrimary} href={`/mock-exams/${liveMock.slug}`}>
+                Start full {liveMock.questionCount}-question mock
+              </Link>
+            ) : null
+          ) : active ? (
             <span className={`${btnPrimary} pointer-events-none opacity-90`} role="status">
               {active}
             </span>
@@ -165,7 +182,7 @@ export function DeckHeroBuyBlock({
           </a>
         </p>
       ) : null}
-      {liveMock && !active ? (
+      {liveMock && !active && !dubaiExamPassOwned ? (
         <p className="mt-2 text-sm leading-6 text-[#5f5749]">
           <Link
             className="font-medium text-[#1f3a5f] underline underline-offset-4"

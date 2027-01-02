@@ -14,7 +14,7 @@ export const dubaiReraBrokerDeckEditorial: DeckEditorialBundle = {
     {
       heading: "What these Dubai broker cards are built for",
       paragraphs: [
-        `Dubai only: Dubai Land Department (DLD) runs exam registration and the Real Estate Brokerage Exam after you complete training at a **DLD-accredited institute**. RERA rules govern brokerage advertising, Trakheesi permits, Ejari tenancy registration, escrow for off-plan sales, and the smart-contract forms (A, B, F and related workflows) that brokers see daily. The linked [Dubai broker practice test](/mock-exams/dubai-rera-broker-readiness-check) draws from a **${BANK_CARDS}-item** curated bank covering those themes in **DLD Real Estate Brokerage Practice Guide (2024)** sample style — **independent practice**, not official DLD or institute exam papers.`,
+        `Dubai only: Dubai Land Department (DLD) runs exam registration and the Real Estate Brokerage Exam after you complete training at a **DLD-accredited institute**. RERA rules govern brokerage advertising, Trakheesi permits, Ejari tenancy registration, escrow for off-plan sales, and the smart-contract forms (A, B, F and related workflows) that brokers see daily. The linked [Dubai broker practice test](/mock-exams/dubai-rera-broker-readiness-check) draws from **${BANK_CARDS} practice questions** covering those themes in **DLD Real Estate Brokerage Practice Guide (2024)** sample style — **independent practice**, not official DLD or institute exam papers.`,
         "Purchase **Exam Pass** on this page for unlimited timed mocks and on-site review. A separate Anki .apkg is not sold on this SKU yet. UniPrep2Go is not affiliated with DLD, RERA or any accredited training centre.",
       ],
     },

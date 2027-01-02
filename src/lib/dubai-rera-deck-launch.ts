@@ -40,7 +40,7 @@ export function applyDubaiReraStripeExamPassLaunch(deck: Deck): Deck {
     directAnswer: `Exam Pass ($${EXAM_PASS_PRICE_USD} USD, lifetime) unlocks full-length Dubai broker readiness mocks at uniprep2go.study${mockPath}, topic scoring, and explanations from a ${bankLabel}-question curated bank. Start with the free diagnostic on the mock page. Unofficial practice; not affiliated with DLD or RERA.`,
     lastUpdated: "2027-01-02",
     facts: {
-      cards: `${bankLabel}-item practice bank (mock)`,
+      cards: `${bankLabel} practice questions`,
       topics: deck.facts.topics,
       formulas: "Covered inside timed mocks — not a separate flashcard file",
       examYear: "Current DLD exam cycle",

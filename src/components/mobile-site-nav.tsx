@@ -125,17 +125,17 @@ export function MobileSiteNav({
     >
       {cta && !compact && premiumDark ? (
         <Link
-          className={
+          className={cx(
             premiumDark
               ? cta.tone === "purchase"
-                ? `${dubaiPremium.siteHeaderCtaPurchase} whitespace-nowrap px-3 text-xs`
+                ? `${dubaiPremium.siteHeaderCtaPurchase} px-2.5 text-xs max-w-[7.5rem] whitespace-normal text-center leading-tight sm:max-w-none sm:whitespace-nowrap sm:px-3`
                 : cta.tone === "status"
                   ? `${dubaiPremium.siteHeaderCtaStatus} whitespace-nowrap px-3 text-xs`
                   : `${dubaiPremium.siteHeaderNavLink} whitespace-nowrap px-3 text-xs`
               : cta.tone === "purchase"
                 ? `${btnPrimarySm} whitespace-nowrap px-3 text-xs`
-                : `${btnSecondarySm} whitespace-nowrap px-3 text-xs`
-          }
+                : `${btnSecondarySm} whitespace-nowrap px-3 text-xs`,
+          )}
           href={cta.href}
         >
           {cta.label}

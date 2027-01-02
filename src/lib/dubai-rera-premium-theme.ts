@@ -160,7 +160,8 @@ export function dubaiPremiumThemeCss(): string {
       [data-dubai-premium] .bg-\\[\\#080c12\\] .text-muted {
         color: #d4cdc3 !important;
       }
-      [data-dubai-premium] :is(p, li, td, th, h1, h2, h3, h4, h5, h6, summary):not(a) {
+      [data-dubai-premium]
+        :is(p, li, span, label, div, dd, dt, td, th, h1, h2, h3, h4, h5, h6, summary, figcaption):not(a) {
         text-decoration: none !important;
       }
       [data-dubai-premium] footer nav a,
@@ -234,8 +235,9 @@ function surfaceTextRules(scope: string): string {
       }
       ${scope} a[href]:not([class*="bg-"]):not(button):not([role="button"]) {
         color: var(--dp-fg-link) !important;
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
+      }
+      ${scope} a[href] :not(a) {
+        text-decoration: none !important;
       }
       ${scope} [class*="text-[#18140f]"] {
         color: var(--dp-fg) !important;

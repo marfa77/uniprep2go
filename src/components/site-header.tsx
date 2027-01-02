@@ -35,6 +35,7 @@ export async function SiteHeader({
   examSlug,
   initialBadgeLabels,
   premiumDark = false,
+  hidePurchaseCta = false,
 }: {
   cta?: SiteHeaderCta;
   practice?: boolean;
@@ -43,6 +44,8 @@ export async function SiteHeader({
   initialBadgeLabels?: string[];
   /** Gulf premium chrome (Dubai RERA mock + deck). */
   premiumDark?: boolean;
+  /** Dubai paid state: badge only, no header buy chip. */
+  hidePurchaseCta?: boolean;
   /** Localized mobile nav chrome (civic mock pages). */
   chromeLocale?: MockRunnerUiLocale | null;
 }) {
@@ -84,7 +87,13 @@ export async function SiteHeader({
   return (
     <header className={premiumDark ? dubaiPremium.siteHeader : "border-b border-line bg-paper"}>
       <div className={premiumDark ? "h-0.5 bg-gradient-to-r from-transparent via-[#c9a962]/55 to-transparent" : "h-1 bg-navy"} />
-      <nav className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-4 text-sm xl:gap-4 xl:px-6 xl:py-5">
+      <nav
+        className={
+          premiumDark
+            ? "mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-4 text-sm xl:gap-4 xl:px-6 xl:py-5"
+            : "mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-6 py-5 text-sm"
+        }
+      >
         <Link
           className={cx(premiumDark ? dubaiPremium.siteHeaderLogo : "shrink-0 font-serif text-xl font-normal tracking-tight text-ink xl:text-2xl", btnFocus)}
           href="/"
@@ -94,16 +103,13 @@ export async function SiteHeader({
         </Link>
         <div
           className={cx(
-            "hidden min-w-0 flex-1 items-center justify-end gap-2",
-            premiumDark ? "lg:flex lg:gap-2 xl:gap-3" : "xl:flex xl:gap-3",
+            "hidden items-center justify-end",
+            premiumDark ? "min-w-0 flex-1 gap-2 lg:flex lg:gap-2 xl:gap-3" : "gap-4 lg:flex lg:gap-6",
           )}
         >
           {headerLinks.map((link) => (
             <Link
-              className={cx(
-                premiumDark ? dubaiPremium.siteHeaderNavLink : btnLinkNav,
-                !premiumDark && "whitespace-nowrap px-1 text-[0.8125rem] xl:text-sm",
-              )}
+              className={cx(premiumDark ? dubaiPremium.siteHeaderNavLink : btnLinkNav)}
               href={link.href}
               key={link.href}
             >
@@ -122,31 +128,33 @@ export async function SiteHeader({
           >
             {authLabel}
           </Link>
-          <Link
-            className={cx(
-              premiumDark
-                ? resolved.tone === "purchase"
-                  ? dubaiPremium.siteHeaderCtaPurchase
+          {hidePurchaseCta ? null : (
+            <Link
+              className={cx(
+                premiumDark
+                  ? resolved.tone === "purchase"
+                    ? dubaiPremium.siteHeaderCtaPurchase
+                    : resolved.tone === "status"
+                      ? dubaiPremium.siteHeaderCtaStatus
+                      : dubaiPremium.siteHeaderNavLink
                   : resolved.tone === "status"
-                    ? dubaiPremium.siteHeaderCtaStatus
-                    : dubaiPremium.siteHeaderNavLink
-                : resolved.tone === "status"
-                  ? btnSecondarySm
-                  : btnPrimarySm,
-              premiumDark &&
-                resolved.tone === "purchase" &&
-                "max-w-[11rem] whitespace-normal text-center leading-tight lg:max-w-none lg:whitespace-nowrap",
-            )}
-            href={resolved.href}
-          >
-            {resolved.label}
-          </Link>
+                    ? btnSecondarySm
+                    : btnPrimarySm,
+                premiumDark &&
+                  resolved.tone === "purchase" &&
+                  "max-w-[11rem] whitespace-normal text-center leading-tight lg:max-w-none lg:whitespace-nowrap",
+              )}
+              href={resolved.href}
+            >
+              {resolved.label}
+            </Link>
+          )}
         </div>
         <MobileSiteNav
           authHref={authHref}
           authLabel={authLabel}
           chromeLocale={chromeLocale}
-          cta={resolved}
+          cta={hidePurchaseCta ? undefined : resolved}
           examSlug={examSlug}
           initialBadgeLabels={initialBadgeLabels}
           premiumDark={premiumDark}

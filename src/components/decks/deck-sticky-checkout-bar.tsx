@@ -30,6 +30,8 @@ type DeckStickyCheckoutBarProps = {
   practiceMockLabel?: string;
   /** Dubai deck only: hide bar when footer is near viewport (avoids covering footer links). */
   dismissNearFooter?: boolean;
+  /** Dubai deck: shorter primary label + wrap so 390px sticky does not clip. */
+  compactCheckoutLabel?: boolean;
 };
 
 export function DeckStickyCheckoutBar({
@@ -45,6 +47,7 @@ export function DeckStickyCheckoutBar({
   practiceMockHref,
   practiceMockLabel = "Free practice test",
   dismissNearFooter = false,
+  compactCheckoutLabel = false,
 }: DeckStickyCheckoutBarProps) {
   const [heroVisible, setHeroVisible] = useState(true);
   const [footerNear, setFooterNear] = useState(false);
@@ -82,7 +85,9 @@ export function DeckStickyCheckoutBar({
     return () => observer.disconnect();
   }, [dismissNearFooter]);
 
-  if (heroVisible || (dismissNearFooter && footerNear)) {
+  const active = examAccess ? examPassAccessLabel(examAccess) : null;
+
+  if (heroVisible || (dismissNearFooter && footerNear) || (dismissNearFooter && active)) {
     return null;
   }
 
@@ -97,7 +102,6 @@ export function DeckStickyCheckoutBar({
     </Link>
   ) : null;
 
-  const active = examAccess ? examPassAccessLabel(examAccess) : null;
   const stripeCheckoutPath =
     checkoutPath && isInternalStripeCheckoutHref(checkoutPath)
       ? normalizeInternalStripeCheckoutHref(checkoutPath)
@@ -109,14 +113,33 @@ export function DeckStickyCheckoutBar({
         {active}
       </span>
     ) : stripeCheckoutPath && stripeCheckoutPath.includes("kind=exam_pass") ? (
-      <ExamPassCheckoutCta access={examAccess ?? {}} checkoutPath={stripeCheckoutPath} className={btnPrimarySm} />
+      <ExamPassCheckoutCta
+        access={examAccess ?? {}}
+        checkoutPath={stripeCheckoutPath}
+        className={cx(
+          btnPrimarySm,
+          compactCheckoutLabel &&
+            "max-w-[9.5rem] whitespace-normal text-center leading-tight sm:max-w-none sm:whitespace-nowrap",
+        )}
+      />
     ) : stripeCheckoutPath && checkoutCtaLabel ? (
-      <InternalStripeCheckoutCta checkoutPath={stripeCheckoutPath} className={btnPrimarySm}>
+      <InternalStripeCheckoutCta
+        checkoutPath={stripeCheckoutPath}
+        className={cx(
+          btnPrimarySm,
+          compactCheckoutLabel &&
+            "max-w-[9.5rem] whitespace-normal text-center leading-tight sm:max-w-none sm:whitespace-nowrap",
+        )}
+      >
         {checkoutCtaLabel}
       </InternalStripeCheckoutCta>
     ) : checkoutUrl && checkoutCtaLabel ? (
       <TrackedCheckoutLink
-        className={btnPrimarySm}
+        className={cx(
+          btnPrimarySm,
+          compactCheckoutLabel &&
+            "max-w-[9.5rem] whitespace-normal text-center leading-tight sm:max-w-none sm:whitespace-nowrap",
+        )}
         deckSlug={deckSlug}
         href={checkoutUrl}
         source="deck_page_sticky"

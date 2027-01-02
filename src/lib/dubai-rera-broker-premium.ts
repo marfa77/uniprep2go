@@ -7,6 +7,7 @@ export {
   DUBAI_RERA_PRODUCTION_GIT_BANK_FALLBACK,
   dubaiReraCuratedBankItemLabel,
 } from "@/lib/dubai-rera-bank-meta";
+import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 
 export const DUBAI_CERTIFICATE_DISCLAIMER =
   "Practice completion certificate issued by UniPrep2Go. Not issued, endorsed or accredited by Dubai Land Department, RERA or any UAE authority. Does not qualify the holder to practise as a broker.";
@@ -64,3 +65,8 @@ export const dubaiPremium = {
   runnerChrome:
     "sticky top-0 z-20 border-b border-[#c9a962]/20 bg-[#080c12]/95 px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur-sm sm:px-6 sm:py-4",
 } as const;
+
+/** Fits mobile header / sticky buy chip without clipping (full button copy stays in hero). */
+export function dubaiReraCompactExamPassCheckoutLabel(): string {
+  return `Exam Pass — $${EXAM_PASS_PRICE_USD}`;
+}

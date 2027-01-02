@@ -89,6 +89,7 @@ import {
   DUBAI_RERA_CURATED_BANK_ITEM_COUNT,
   DUBAI_RERA_DECK_HERO_HEADLINE,
   dubaiPremium,
+  dubaiReraCompactExamPassCheckoutLabel,
   dubaiReraDeckHeroLead,
   isDubaiReraBrokerDeckSlug,
 } from "@/lib/dubai-rera-broker-premium";
@@ -436,6 +437,7 @@ export default async function DeckPage({
         />
       ) : null}
       <SiteHeader
+        hidePurchaseCta={dubaiChrome && hideDeckBuyCta}
         premiumDark={dubaiChrome}
         cta={
           dubaiChrome
@@ -961,7 +963,9 @@ export default async function DeckPage({
         </section>
         ) : null}
 
-        {availableDeck && availableDeck.checkoutProvider !== "App Store" ? (
+        {availableDeck &&
+        availableDeck.checkoutProvider !== "App Store" &&
+        !(dubaiChrome && hideDeckBuyCta) ? (
           <DeckFinalCta
             checkoutCtaLabel={checkoutCtaLabel}
             checkoutPath={deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)}
@@ -1052,8 +1056,15 @@ export default async function DeckPage({
       </article>
 
       <DeckStickyCheckoutBar
+        compactCheckoutLabel={dubaiChrome}
         dismissNearFooter={dubaiChrome}
-        checkoutCtaLabel={isPlanned ? undefined : checkoutCtaLabel}
+        checkoutCtaLabel={
+          isPlanned
+            ? undefined
+            : dubaiChrome
+              ? dubaiReraCompactExamPassCheckoutLabel()
+              : checkoutCtaLabel
+        }
         checkoutPath={
           isPlanned || !availableDeck ? undefined : deckCheckoutPath ?? publicDeckCheckoutPath(availableDeck)
         }
