@@ -23,10 +23,9 @@
       "status": "rewrite",
       "issues": [
         "FAIL (3 items + bank-level): correct, correct >40% longer than every distractor",
-        "bank 25 for 25Q session",
-        "no content review in ledger"
+        "bank 25 for 25Q session"
       ],
-      "lastWork": null,
+      "lastWork": "2027-01-02",
       "affected": 3
     },
     {
@@ -38,10 +37,9 @@
       "status": "rewrite",
       "issues": [
         "FAIL (7 items + bank-level): correct, correct >40% longer than every distractor",
-        "bank 25 for 25Q session",
-        "no content review in ledger"
+        "bank 25 for 25Q session"
       ],
-      "lastWork": null,
+      "lastWork": "2027-01-02",
       "affected": 7
     },
     {
@@ -53,10 +51,9 @@
       "status": "rewrite",
       "issues": [
         "FAIL (0 items + bank-level): correct",
-        "bank 25 for 25Q session",
-        "no content review in ledger"
+        "bank 25 for 25Q session"
       ],
-      "lastWork": null,
+      "lastWork": "2027-01-02",
       "affected": 0
     },
     {
@@ -83,6 +80,19 @@
         "bank quality not audited: missing git export or audit result"
       ],
       "lastWork": "2026-11-14",
+      "affected": 0
+    },
+    {
+      "slug": "dubai-rera-broker-readiness-check",
+      "deck": "dubai-rera-broker-anki-deck",
+      "anki": "planned",
+      "session": 60,
+      "bank": 265,
+      "status": "unreviewed",
+      "issues": [
+        "no content review in ledger"
+      ],
+      "lastWork": null,
       "affected": 0
     },
     {
