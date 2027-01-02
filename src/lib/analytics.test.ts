@@ -47,6 +47,7 @@ describe("funnel analytics contract", () => {
       "checkout_window_closed",
       "checkout_failed",
       "purchase",
+      "team_quote_request",
     ]);
   });
 
