@@ -67,7 +67,12 @@ export function buildDeckPositioning(
 ): DeckPositioning {
   const mock = getDeckLinkedMock(deck.slug);
   const cycle = examCycleLabel(deck);
-  const cardLabel = deck.format === "PDF" ? deck.facts.cards : `${deck.facts.cards} cards`;
+  const cardLabel =
+    /practice questions/i.test(deck.facts.cards)
+      ? deck.facts.cards
+      : deck.format === "PDF"
+        ? deck.facts.cards
+        : `${deck.facts.cards} cards`;
 
   const defaultEdge = [
     `Every ${contentUnit(deck).replace(/s$/, "")} checked against a scripted item bank before release`,

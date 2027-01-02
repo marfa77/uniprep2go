@@ -13,7 +13,15 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: () => undefined }),
   useSearchParams: () => new URLSearchParams(),
 }));
+vi.mock("next/headers", () => ({
+  cookies: () => ({
+    get: () => undefined,
+  }),
+}));
 vi.mock("@/components/site-header", () => ({ SiteHeader: () => null }));
+vi.mock("@/components/dubai-rera/dubai-rera-site-header", () => ({
+  DubaiReraSiteHeader: () => null,
+}));
 vi.mock("@/lib/exam-sku-access", () => ({
   snapshotExamSkuAccess: async () => ({ examPassActive: false }),
 }));

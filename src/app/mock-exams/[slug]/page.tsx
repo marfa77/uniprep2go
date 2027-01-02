@@ -56,6 +56,12 @@ import { getCivicAboutBlockLabels } from "@/lib/mock-exams/civic-mock-about-bloc
 import { buildCivicAboutSeoOverrides } from "@/lib/mock-exams/civic-mock-about-copy-overrides";
 import { getLocalizedCitizenshipExplainer } from "@/lib/mock-exams/citizenship-explainer-locale-data";
 import { SiteHeader } from "@/components/site-header";
+import { DubaiReraSiteHeader } from "@/components/dubai-rera/dubai-rera-site-header";
+import {
+  initialSiteHeaderBadgeLabelsFromExamAccess,
+  siteHeaderCtaForExamAccess,
+} from "@/lib/dubai-rera/site-header-access";
+import { headerDeckCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
 import { getCatalogDeckBySlug } from "@/lib/decks";
 import {
   formatCheckoutPrice,
@@ -519,23 +525,50 @@ export default async function MockExamPage({
       ? "min-h-screen bg-[#f8f5ed] text-ink"
       : "min-h-screen bg-[#f7f3ea] text-[#18140f]";
 
+  const dubaiMockHeaderCta = dubaiChrome
+    ? siteHeaderCtaForExamAccess({
+        snap: examSkuAccess,
+        practiceMockHref: `/mock-exams/${config.slug}`,
+        purchase: {
+          href: "#start-mock",
+          label: headerDeckCtaLabel(undefined, config.linkedDeckSlug),
+          tone: "purchase",
+        },
+      })
+    : null;
+
   return (
-    <main className={mainSurfaceClass}>
-      {dubaiChrome && !practice ? <DubaiReraPremiumStyles /> : null}
+    <main
+      className={mainSurfaceClass}
+      data-theme={dubaiChrome ? "dubai" : undefined}
+      data-dubai-premium={dubaiChrome ? "" : undefined}
+    >
+      {dubaiChrome ? <DubaiReraPremiumStyles /> : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <SiteHeader
-        practice={Boolean(practice)}
-        chromeLocale={civicPageLocale}
-        cta={{
-          href: "#start-mock",
-          label: isFrExamenCiviqueMockSlug(config.slug)
-            ? FR_EXAMEN_CIVIQUE_HEADER_CTA
-            : civicHeaderCtaLabel(config.slug, "Free practice test"),
-        }}
-      />
+      {dubaiChrome && dubaiMockHeaderCta ? (
+        <DubaiReraSiteHeader
+          cta={dubaiMockHeaderCta}
+          examSlug={config.slug}
+          hidePurchaseCta={examSkuAccess.examPassActive}
+          initialBadgeLabels={initialSiteHeaderBadgeLabelsFromExamAccess(examSkuAccess)}
+          initialExamPassActive={examSkuAccess.examPassActive}
+          practice={Boolean(practice)}
+        />
+      ) : (
+        <SiteHeader
+          practice={Boolean(practice)}
+          chromeLocale={civicPageLocale}
+          cta={{
+            href: "#start-mock",
+            label: isFrExamenCiviqueMockSlug(config.slug)
+              ? FR_EXAMEN_CIVIQUE_HEADER_CTA
+              : civicHeaderCtaLabel(config.slug, "Free practice test"),
+          }}
+        />
+      )}
       <FunnelTracker
         deckSlug={config.linkedDeckSlug}
         sectionEvents={[
@@ -560,7 +593,8 @@ export default async function MockExamPage({
           : dubaiChrome
             ? "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-8 lg:px-12"
             : "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-10 lg:px-12"}
-        data-dubai-premium={dubaiChrome && !practice ? "" : undefined}
+        data-dubai-premium={dubaiChrome ? "" : undefined}
+        data-dubai-surface={dubaiChrome ? "dark" : undefined}
       >
         {practice ? startPanel : null}
         {/* On phones the first screen is short, so the breadcrumb and
@@ -584,7 +618,11 @@ export default async function MockExamPage({
           </DubaiReraPremiumHeroBand>
         ) : (
           <>
-            <p className={`${practice ? "" : "max-sm:hidden "}mt-5 text-sm tracking-normal text-[#1f3a5f] sm:text-base`}>
+            <p
+              className={`${practice ? "" : "max-sm:hidden "}mt-5 text-sm tracking-normal sm:text-base ${
+                dubaiChrome ? dubaiPremium.eyebrow : "text-[#1f3a5f]"
+              }`}
+            >
               {written && config.status !== "coming_soon"
                 ? `${getVerticalDefinition(config.verticalId)?.label ?? "Exam prep"} · ${config.examBody}`
                 : displayEyebrow}
@@ -860,7 +898,7 @@ export default async function MockExamPage({
         ) : null}
 
         {showHeroAccessCta && config.status === "live" ? (
-          dubaiChrome && !practice ? (
+          dubaiChrome ? (
             <DubaiReraPremiumPanel className="mt-10" id="certificate">
               <CertificateLandingSection config={clientConfig} locale={civicPageLocale} />
             </DubaiReraPremiumPanel>
@@ -879,7 +917,7 @@ export default async function MockExamPage({
 
 
         {written && editorialBundle ? (
-          dubaiChrome && !practice ? (
+          dubaiChrome ? (
             <>
               <DubaiReraPremiumPanel className="mt-10">
                 <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />

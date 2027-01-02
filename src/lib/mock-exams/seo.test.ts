@@ -83,6 +83,11 @@ describe("mock exam SEO", () => {
     expect(buildMockSeoTitle(sie!)).toContain("SIE Practice Test");
     expect(buildMockSeoDescription(sie!)).toContain("75 timed questions");
 
+    const dubai = getMockExamConfig("dubai-rera-broker-readiness-check");
+    expect(dubai).toBeDefined();
+    expect(buildMockSeoTitle(dubai!)).toBe("Free Dubai RERA Broker Practice Test | DLD Exam Prep");
+    expect(buildMockSeoTitle(dubai!)).not.toContain("| 25Q");
+
     const rd = getMockExamConfig("rd-exam-readiness-check");
     expect(rd).toBeDefined();
     expect(buildMockSeoTitle(rd!)).toContain("RD Exam Practice Test");

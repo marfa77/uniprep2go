@@ -32,11 +32,14 @@ type PracticeStartProps = {
   error: string | null;
   checkoutUrl: string;
   alternate?: { href: string; label: string };
+  /** Dubai RERA only: guest Exam Pass CTA visible above “See what’s included”. */
+  guestExamPassAboveFold?: boolean;
 };
 
 export function PracticeStart({
   practice: { title, headline, hasDeck, scopeNote }, config, cardCount, mode, setMode,
   onStart, onRedeemed, disabled, starting, resume, fullAccess, accessNote, error, checkoutUrl, alternate,
+  guestExamPassAboveFold = false,
 }: PracticeStartProps) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   const count = fullAccess ? config.questionCount : freeQuestionCount;
@@ -87,6 +90,23 @@ export function PracticeStart({
         <p className="mt-2.5 text-center text-[13px] text-muted">Free: topic scores and a short answer preview. Retake the same {count} questions anytime.</p>
       )}
 
+      {!fullAccess && guestExamPassAboveFold ? (
+        <div className="mt-5 space-y-3">
+          <ExamPassCheckoutCta
+            access={{ examPassActive: false }}
+            checkoutPath={checkoutUrl}
+            className="min-h-[52px] w-full rounded-[6px] bg-navy px-3 text-base font-semibold text-white hover:opacity-95"
+            onActivate={() => trackMockEvent({
+              name: "mock_pass_checkout_click", deckSlug, mockSlug: config.slug,
+              source: `mock:${config.slug}:landing:exam_pass`, destinationUrl: checkoutUrl,
+            })}
+          />
+          <p className="text-center text-[13px] text-muted">
+            Exam Pass — ${EXAM_PASS_PRICE_USD} · lifetime · {EXAM_PASS_REFUND_SHORT}
+          </p>
+        </div>
+      ) : null}
+
       <hr className="my-7 border-line" />
       {!fullAccess && (
         <>
@@ -112,7 +132,7 @@ export function PracticeStart({
             {fullAccess ? "Open question bank" : "Preview question bank"}
           </Link>
           {hasDeck && <Link className="block underline underline-offset-4" href={`/decks/${deckSlug}`}>View study materials</Link>}
-          {!fullAccess && (
+          {!fullAccess && !guestExamPassAboveFold ? (
             <>
               <ExamPassCheckoutCta
                 access={{ examPassActive: false }}
@@ -123,11 +143,16 @@ export function PracticeStart({
                   source: `mock:${config.slug}:landing:exam_pass`, destinationUrl: checkoutUrl,
                 })}
               />
-              <p className="text-center text-muted">One payment · {EXAM_PASS_REFUND_SHORT}</p>
+              <p className="text-center text-[13px] text-muted">
+                Exam Pass — ${EXAM_PASS_PRICE_USD} · lifetime · {EXAM_PASS_REFUND_SHORT}
+              </p>
               <MockPassKeyForm deckSlug={deckSlug} mockSlug={config.slug} onRedeemed={onRedeemed}
                 placement="start" useStripeCheckout />
             </>
-          )}
+          ) : !fullAccess ? (
+            <MockPassKeyForm deckSlug={deckSlug} mockSlug={config.slug} onRedeemed={onRedeemed}
+              placement="start" useStripeCheckout />
+          ) : null}
           {alternate && <Link href={alternate.href} className="block underline">{alternate.label}</Link>}
         </div>
       </details>

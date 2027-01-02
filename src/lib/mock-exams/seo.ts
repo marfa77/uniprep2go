@@ -335,7 +335,7 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     ],
     headline: "Dubai Real Estate Broker Exam (DLD / RERA) Practice Test",
     intro:
-      `Unofficial timed practice for the Dubai Land Department Real Estate Brokerage Exam pathway: licensing and broker card rules, Dubai property law, forms and off-plan/escrow, plus tenancy, Ejari, ethics, and real estate maths. Free 25-question start; full mock draws 60 questions from a ${dubaiReraCuratedBankItemLabel()}-item curated bank.`,
+      `Unofficial timed practice for the Dubai Land Department Real Estate Brokerage Exam pathway: licensing and broker card rules, Dubai property law, forms and off-plan/escrow, plus tenancy, Ejari, ethics, and real estate maths. Free 25-question start; full mock draws 60 questions from ${dubaiReraCuratedBankItemLabel()} practice questions.`,
     audience:
       "Candidates completing DLD-accredited brokerage training who want a free readiness baseline before booking DLD exam registration — plus expat agents refreshing RERA rules.",
     practiceTestLabel: "Dubai RERA broker practice test",
@@ -1857,6 +1857,7 @@ const MOCK_TITLE_FROZEN = new Set([
   "sie-quick-diagnostic",
   "series-7-readiness-check",
   "series-63-readiness-check",
+  "dubai-rera-broker-readiness-check",
 ]);
 
 /** 2026-11-05 freeze: do not rewrite title/H1/meta templates for these slugs. */

@@ -20,6 +20,16 @@ export function applyDubaiReraStripeExamPassLaunch(deck: Deck): Deck {
   if (!mock || mock.status !== "live") return deck;
 
   const bankLabel = dubaiReraCuratedBankItemLabel();
+  const topicPracticeBlurbs: Record<string, string> = {
+    "DLD / RERA licensing & broker card":
+      "Accreditation, broker card, Trakheesi, and DLD renewal steps.",
+    "Dubai property law & registration":
+      "Ownership types, DLD registration, and broker duties on title transfers.",
+    "Contracts, forms & off-plan / escrow":
+      "Forms A–F, escrow accounts, and off-plan marketing rules.",
+    "Tenancy, Ejari, ethics & real estate maths":
+      "Ejari registration, tenancy disputes, commission ethics, and guide-style maths.",
+  };
   const mockPath = `/mock-exams/${DUBAI_RERA_BROKER_MOCK_SLUG}`;
   const returnPath = `/decks/${DUBAI_RERA_BROKER_DECK_SLUG}`;
   const checkoutPath = stripeCheckoutStartPath({
@@ -36,11 +46,11 @@ export function applyDubaiReraStripeExamPassLaunch(deck: Deck): Deck {
     checkoutSeller: "PixID Studio",
     checkoutUrl: checkoutPath,
     title: `${deck.shortName} — Exam Pass & practice tests`,
-    subtitle: `Unlimited timed Dubai broker mocks from a ${bankLabel}-item practice bank — Exam Pass on Stripe. No separate Anki .apkg download yet.`,
-    directAnswer: `This page sells the $${EXAM_PASS_PRICE_USD} Exam Pass for the Dubai broker practice test at uniprep2go.study${mockPath}: unlimited full-length mocks, on-site question review, and topic scoring from a ${bankLabel}-item curated bank. A downloadable Anki deck (.apkg) is not sold on this SKU yet. Study with the free diagnostic and paid mocks first. Unofficial practice; not DLD or RERA material.`,
+    subtitle: `${bankLabel} practice questions with a free diagnostic and unlimited timed mocks via Exam Pass.`,
+    directAnswer: `Exam Pass ($${EXAM_PASS_PRICE_USD} USD, lifetime) unlocks full-length Dubai broker readiness mocks at uniprep2go.study${mockPath}, topic scoring, and explanations drawn from ${bankLabel} practice questions. Start with the free diagnostic on the mock page. Unofficial practice; not affiliated with DLD or RERA.`,
     lastUpdated: "2027-01-02",
     facts: {
-      cards: `${bankLabel}-item practice bank (mock)`,
+      cards: `${bankLabel} practice questions`,
       topics: deck.facts.topics,
       formulas: "Covered inside timed mocks — not a separate flashcard file",
       examYear: "Current DLD exam cycle",
@@ -48,7 +58,8 @@ export function applyDubaiReraStripeExamPassLaunch(deck: Deck): Deck {
     },
     topicCoverage: deck.topicCoverage.map((topic) => ({
       ...topic,
-      cards: "Same four mock topics — see practice test",
+      examWeight: "25%",
+      cards: topicPracticeBlurbs[topic.name] ?? topic.cards,
     })),
     faqs: [
       {
@@ -56,9 +67,9 @@ export function applyDubaiReraStripeExamPassLaunch(deck: Deck): Deck {
         answer: `Use Exam Pass checkout on this page or the practice test landing at uniprep2go.study${mockPath}. Price is $${EXAM_PASS_PRICE_USD} USD on Stripe for lifetime access to full mocks and reports.`,
       },
       {
-        question: "Is there an Anki .apkg download?",
+        question: "How do I review questions between mocks?",
         answer:
-          "Not yet. This SKU is Exam Pass for timed practice tests and on-site review only. We do not list a separate Anki file until one is ready to deliver.",
+          "Exam Pass includes on-site question review and the flip view on the practice test page. Drill weak topics after each topic report, then retake a full timed mock.",
       },
       {
         question: "Are these official DLD exam questions?",
