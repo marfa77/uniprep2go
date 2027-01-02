@@ -1,0 +1,527 @@
+[
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-regulators-framework-001",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "regulators-framework",
+    "prompt": "A dealer works at a brokerage licensed by the Securities and Commodities Authority (SCA) on mainland Dubai (outside DIFC). Who is the primary supervisor of the firm's regulated capital-market activities?",
+    "options": [
+      { "id": "a", "text": "The Securities and Commodities Authority (SCA)" },
+      { "id": "b", "text": "The Dubai Financial Services Authority (DFSA) in the DIFC" },
+      { "id": "c", "text": "The Financial Services Regulatory Authority (FSRA) in ADGM" },
+      { "id": "d", "text": "The Dubai Financial Market (DFM) as the listing venue" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "On UAE mainland, SCA is the federal regulator for securities and commodities activities, licensing firms and supervising conduct under the federal capital-markets framework.",
+    "distractorExplanations": {
+      "b": "DFSA regulates entities and activities inside the Dubai International Financial Centre, not SCA-licensed mainland firms.",
+      "c": "FSRA supervises financial services conducted in Abu Dhabi Global Market, a separate onshore financial free zone.",
+      "d": "DFM operates the exchange and listing rules; it does not replace SCA's licensing and supervision of brokers."
+    },
+    "difficulty": "easy",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — UAE regulators & legal framework (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-regulators-framework-002",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "regulators-framework",
+    "prompt": "An asset-management company is incorporated and conducts regulated activities only within the Dubai International Financial Centre (DIFC). Which authority is primarily responsible for authorising and supervising it?",
+    "options": [
+      { "id": "a", "text": "The Securities and Commodities Authority (SCA) on UAE mainland" },
+      { "id": "b", "text": "The Dubai Financial Services Authority (DFSA)" },
+      { "id": "c", "text": "The Dubai Financial Market (DFM) regulatory committee" },
+      { "id": "d", "text": "The UAE Central Bank's securities licensing unit for all funds" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "The DIFC has its own legal and regulatory regime; DFSA is the integrated regulator for financial services conducted in that centre, as reflected in the CISI syllabus coverage of UAE financial zones.",
+    "distractorExplanations": {
+      "a": "SCA regulates mainland UAE capital markets; DIFC entities are generally under DFSA, not SCA, for in-centre activities.",
+      "c": "DFM is an exchange operator; it does not grant DIFC financial services licences.",
+      "d": "The Central Bank supervises banks and certain payment/AML matters; DIFC fund managers are authorised by DFSA, not as a general securities unit for all funds."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — DIFC/DFSA (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-regulators-framework-003",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "regulators-framework",
+    "prompt": "A compliance trainee asks why SCA rules reference Federal Decree-Law on Securities and Commodities. What is the best explanation of that law's role?",
+    "options": [
+      { "id": "a", "text": "It sets the federal legal basis for regulating securities and commodities markets and empowers SCA" },
+      { "id": "b", "text": "It replaces all DIFC and ADGM legislation whenever a firm trades UAE listed shares" },
+      { "id": "c", "text": "It applies only to commodity warehouses and physical gold trading" },
+      { "id": "d", "text": "It is an optional industry code with no statutory force for SCA-licensed firms" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The federal securities law establishes the mainland regulatory framework and SCA's powers; SCA regulations and board decisions sit under that statutory structure.",
+    "distractorExplanations": {
+      "b": "Financial free zones have their own frameworks; mainland federal law does not simply override DIFC/ADGM licensing for in-zone activities.",
+      "c": "The law covers securities and commodities markets broadly, not only physical commodity storage.",
+      "d": "SCA requirements for licensed persons derive from federal law and SCA regulations, not from voluntary codes alone."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — legal framework (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-regulators-framework-004",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "regulators-framework",
+    "prompt": "A bank's investment subsidiary in Abu Dhabi Global Market (ADGM) will advise clients on listed securities. Which regulator should the subsidiary expect to apply for its financial services permission?",
+    "options": [
+      { "id": "a", "text": "The Financial Services Regulatory Authority (FSRA) of ADGM" },
+      { "id": "b", "text": "The Securities and Commodities Authority (SCA) only, because trading involves UAE listed shares" },
+      { "id": "c", "text": "The Abu Dhabi Securities Exchange (ADX) membership committee in place of a regulator" },
+      { "id": "d", "text": "The Dubai Financial Services Authority (DFSA) because ADGM dealers route through DIFC" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "ADGM activities are regulated by FSRA under the ADGM financial services framework; exchange listing does not remove the need for FSRA authorisation in ADGM.",
+    "distractorExplanations": {
+      "b": "Trading UAE-listed securities may trigger separate mainland rules for distribution, but in-ADGM advice is authorised by FSRA.",
+      "c": "ADX is a market operator; regulatory permissions come from FSRA (or SCA/DFSA in other zones), not from exchange membership alone.",
+      "d": "DFSA regulates DIFC entities; ADGM has FSRA as its regulator."
+    },
+    "difficulty": "hard",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — ADGM/FSRA (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-001",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "licensing-conduct",
+    "prompt": "An unlicensed firm in Sharjah begins soliciting retail investors to open brokerage accounts and trade UAE-listed equities for a fee. Under the SCA licensing framework, what is the most appropriate regulatory conclusion?",
+    "options": [
+      { "id": "a", "text": "Conducting regulated capital-market activity without an SCA licence is not permitted" },
+      { "id": "b", "text": "No licence is needed if the firm does not hold client money in a UAE bank" },
+      { "id": "c", "text": "Only mutual-fund managers need SCA approval; brokers are self-regulated by DFM" },
+      { "id": "d", "text": "A licence is required only after the firm exceeds 100 active client accounts" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Dealing, arranging, and related capital-market services on mainland UAE require SCA authorisation before activity starts, regardless of whether client assets are held.",
+    "distractorExplanations": {
+      "b": "Licensing depends on the regulated activity performed, not solely on whether a UAE bank account holds client funds.",
+      "c": "Brokers and other capital-market participants are SCA-regulated; DFM sets market rules but does not replace licensing.",
+      "d": "There is no general small-firm exemption based on a fixed account count for regulated dealing activity."
+    },
+    "difficulty": "easy",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — licensing & firms (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-002",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "licensing-conduct",
+    "prompt": "A relationship manager learns non-public details that her employer will soon recommend a downgrade on a listed issuer. She considers buying the issuer's shares for her personal account before the note is published to clients. Which conduct principle is most directly engaged?",
+    "options": [
+      { "id": "a", "text": "Personal-account dealing rules and conflict management around inside information" },
+      { "id": "b", "text": "Client-asset segregation rules for margin accounts only" },
+      { "id": "c", "text": "Marketing approval for public fund factsheets" },
+      { "id": "d", "text": "Exchange settlement cycle rules on DFM for T+2 trades" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Staff personal trading on information obtained through employment triggers conflicts-of-interest and market-abuse policies, including preclearance and restrictions on MNPI.",
+    "distractorExplanations": {
+      "b": "Segregation governs safeguarding client money; it does not address personal trading on confidential research.",
+      "c": "Fund marketing compliance is unrelated to personal purchases ahead of a research distribution.",
+      "d": "Settlement timing is operational; it does not legitimise trading on unpublished research recommendations."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — conduct & conflicts (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-003",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "licensing-conduct",
+    "prompt": "A retail client with limited investment experience asks only for capital preservation. The adviser recommends a concentrated portfolio of thinly traded speculative equities without documenting risk tolerance. Which obligation is most clearly breached?",
+    "options": [
+      { "id": "a", "text": "Suitability and know-your-client duties before making a personal recommendation" },
+      { "id": "b", "text": "The requirement to list on NASDAQ Dubai before any equity sale" },
+      { "id": "c", "text": "Mandatory use of Sharia certification for every retail account" },
+      { "id": "d", "text": "The rule that retail clients may only trade through market makers on ADX" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Conduct rules require understanding the client and ensuring recommendations match risk profile, objectives, and experience; speculative equities are unlikely suitable for a preservation-only mandate.",
+    "distractorExplanations": {
+      "b": "Listing venue rules do not replace suitability assessment for a personal recommendation.",
+      "c": "Islamic finance rules apply when relevant to product type or client need, not as a blanket substitute for suitability.",
+      "d": "Retail order-routing constraints are exchange/operational matters, not the core suitability breach here."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — conduct of business (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-004",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "licensing-conduct",
+    "prompt": "SCA inspects a licensed firm and finds that several registered persons lack current qualifying exams required for their licensed functions. Apart from exam gaps, the firm has adequate systems and controls. What is the most likely regulatory focus?",
+    "options": [
+      { "id": "a", "text": "Fitness to hold registered functions under the qualifications-led licensing regime" },
+      { "id": "b", "text": "Whether the firm files VAT returns with the Federal Tax Authority" },
+      { "id": "c", "text": "ADX board diversity disclosure templates for listed issuers" },
+      { "id": "d", "text": "DFSA prudential capital rules for Category 1 DIFC banks" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "SCA ties individual registration to qualifying credentials for named functions; gaps undermine fit-and-proper and licensing table compliance.",
+    "distractorExplanations": {
+      "b": "Tax filing is outside the core capital-markets registration issue described.",
+      "c": "Issuer disclosure templates differ from employee qualification requirements at a broker.",
+      "d": "DFSA bank capital categories do not govern mainland SCA registered persons."
+    },
+    "difficulty": "hard",
+    "sourceNote": "SCA qualifications-led licensing regime — CISI UAE FRR syllabus v4.2 (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-markets-funds-001",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "markets-funds",
+    "prompt": "A manager wants to market a new open-ended collective investment scheme to the public in the UAE outside financial free zones. What regulatory step is generally required before marketing begins?",
+    "options": [
+      { "id": "a", "text": "Obtain SCA approval for the public fund in line with UAE funds regulations" },
+      { "id": "b", "text": "Register the fund only with DFM without SCA involvement if shares will list" },
+      { "id": "c", "text": "File a notice with the UAE Central Bank because all funds are treated as bank deposits" },
+      { "id": "d", "text": "No approval is needed if the prospectus is written in English and Arabic" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Public funds on mainland UAE are subject to SCA fund rules and approval processes before offering to investors, as covered in markets and funds syllabus sections.",
+    "distractorExplanations": {
+      "b": "Listing might be an additional step, but public marketing still requires fund approval under SCA, not exchange filing alone.",
+      "c": "Collective investment schemes are regulated as capital-market products, not automatically as bank deposits.",
+      "d": "Bilingual disclosure does not substitute for regulatory approval of a public fund."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — markets, trading & funds (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-markets-funds-002",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "markets-funds",
+    "prompt": "A director of a DFM-listed company learns that quarterly earnings will miss market expectations by a wide margin. The results will be announced in three days. She sells part of her shareholding today without disclosing the pending results. This scenario most closely illustrates:",
+    "options": [
+      { "id": "a", "text": "Insider dealing using unpublished price-sensitive information" },
+      { "id": "b", "text": "Permissible portfolio rebalancing during a closed exchange trading halt" },
+      { "id": "c", "text": "A primary market placement exempt from market-abuse rules" },
+      { "id": "d", "text": "Client-asset shortfall reporting to the UAE Financial Intelligence Unit" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Trading while aware of unpublished material financial results is classic insider dealing/market abuse, prohibited under UAE market integrity rules taught in the syllabus.",
+    "distractorExplanations": {
+      "b": "No trading halt is described, and rebalancing does not excuse use of confidential earnings information.",
+      "c": "Secondary sales by a director are not an exempt primary issuance.",
+      "d": "FIU reporting concerns money-laundering suspicion, not equity sales on MNPI."
+    },
+    "difficulty": "easy",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — market abuse (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-markets-funds-003",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "markets-funds",
+    "prompt": "An overseas broker wants retail UAE clients to trade shares of a company that is not listed on DFM, ADX, or another permitted market recognised under UAE rules. What is the sound compliance reading?",
+    "options": [
+      { "id": "a", "text": "Distribution must follow SCA rules on offering securities, including permitted markets and disclosures" },
+      { "id": "b", "text": "Any foreign share may be sold if settlement occurs through a UAE correspondent bank" },
+      { "id": "c", "text": "Only Sharia-compliant foreign listings are restricted; all others are unregulated" },
+      { "id": "d", "text": "Unlisted securities may be marketed freely if advertised only on social media abroad" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Offering securities to UAE investors triggers prospectus/offering and market-access requirements; recognised markets and disclosure standards are part of the trading/markets syllabus.",
+    "distractorExplanations": {
+      "b": "Settlement location does not bypass securities offering rules.",
+      "c": "Islamic compliance is separate from whether a security may be offered without proper approval.",
+      "d": "Marketing channel does not remove mainland offering obligations for UAE clients."
+    },
+    "difficulty": "hard",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — markets & trading (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-markets-funds-004",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "markets-funds",
+    "prompt": "Traders repeatedly buy and sell the same DFM-listed share among related accounts to create an impression of high liquidity, without a commercial purpose. Compliance classifies this as:",
+    "options": [
+      { "id": "a", "text": "Market manipulation through creating a false or misleading appearance of trading" },
+      { "id": "b", "text": "Acceptable liquidity provision as long as prices move within the daily limit" },
+      { "id": "c", "text": "A funds issue requiring SCA approval of a new sub-fund only" },
+      { "id": "d", "text": "A sanctions-screening failure under UN lists exclusively" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Wash trading and similar devices that mislead the market on liquidity or demand are forms of manipulation prohibited alongside insider dealing.",
+    "distractorExplanations": {
+      "b": "Price limits do not legitimise trades intended to deceive other market participants.",
+      "c": "Manipulation on exchange secondary trading is distinct from launching a new fund compartment.",
+      "d": "Sanctions breaches involve restricted parties; this scenario describes deceptive trading patterns."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — market integrity (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-aml-client-protection-001",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "aml-client-protection",
+    "prompt": "A compliance officer at an SCA-licensed firm identifies a transaction with no clear economic purpose that may involve criminal proceeds. Under UAE AML/CFT requirements emphasised in the syllabus, what should the firm do first?",
+    "options": [
+      { "id": "a", "text": "Assess the suspicion and file a suspicious transaction report (STR) to the UAE FIU when warranted" },
+      { "id": "b", "text": "Notify the client in writing within 24 hours before taking any internal action" },
+      { "id": "c", "text": "Transfer the funds to a segregated client account and close the matter without reporting" },
+      { "id": "d", "text": "Report only to DFM market surveillance because the trade involved listed shares" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Licensed firms must have AML programmes and report suspicions to the Financial Intelligence Unit through the goAML channel when criteria are met; tipping off the client is prohibited.",
+    "distractorExplanations": {
+      "b": "Informing the client can constitute tipping off and undermine investigations.",
+      "c": "Segregation alone does not replace STR obligations when suspicion exists.",
+      "d": "Market surveillance may run in parallel, but AML STRs go to the FIU, not the exchange in place of AML reporting."
+    },
+    "difficulty": "easy",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — AML/CFT (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-aml-client-protection-002",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "aml-client-protection",
+    "prompt": "A corporate client opens a custody account. The registered shareholder is a shell company registered in a low-transparency jurisdiction. What is the priority CDD step before accepting the relationship?",
+    "options": [
+      { "id": "a", "text": "Identify and verify the beneficial owners and understand the purpose of the relationship" },
+      { "id": "b", "text": "Obtain only a passport copy from the front-desk receptionist who delivered the forms" },
+      { "id": "c", "text": "Defer all verification until the client executes its first trade on DFM" },
+      { "id": "d", "text": "Rely solely on a credit-rating agency score without ownership checks" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Customer due diligence requires identifying beneficial owners, verifying identity, and assessing risk, especially for opaque corporate structures.",
+    "distractorExplanations": {
+      "b": "Third-party handover without verification does not satisfy CDD standards.",
+      "c": "CDD is performed at onboarding (and updated ongoing), not after trading begins.",
+      "d": "Credit scores do not replace beneficial-ownership identification under AML rules."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — AML/CFT & client protection (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-aml-client-protection-003",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "aml-client-protection",
+    "prompt": "Client cash received for securities purchases must be handled so that, if the firm fails, clients' money is identifiable and protected. Which arrangement best reflects client-asset rules?",
+    "options": [
+      { "id": "a", "text": "Hold client money in segregated accounts separate from the firm's own operating funds" },
+      { "id": "b", "text": "Pool client money with the firm's working capital to earn overnight interest" },
+      { "id": "c", "text": "Keep client money in the personal account of the managing director for faster payments" },
+      { "id": "d", "text": "Store client cash only as physical currency in the firm's office safe" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Client asset rules require segregation and proper record-keeping so client funds are not used for firm purposes and are available on insolvency.",
+    "distractorExplanations": {
+      "b": "Commingling with firm capital exposes client money to firm creditors.",
+      "c": "Personal accounts are never an acceptable custody mechanism for client assets.",
+      "d": "Physical cash storage does not meet safeguarding and banking requirements for securities firms."
+    },
+    "difficulty": "easy",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — client protection (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-aml-client-protection-004",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "aml-client-protection",
+    "prompt": "Onboarding forms show that a new investor is a domestic politically exposed person (PEP) with influence over state procurement. The firm's AML policy should require:",
+    "options": [
+      { "id": "a", "text": "Enhanced due diligence, senior-management approval, and ongoing monitoring of the relationship" },
+      { "id": "b", "text": "Automatic rejection of every PEP without a case-by-case risk assessment" },
+      { "id": "c", "text": "The same simplified due diligence used for low-risk salary investors" },
+      { "id": "d", "text": "Deferral of PEP checks until annual account statements are issued" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "PEP status triggers heightened scrutiny, source-of-wealth questions, and continued monitoring; outright bans are not the default syllabus approach.",
+    "distractorExplanations": {
+      "b": "Firms assess PEP risk; blanket rejection is a policy choice, not the standard regulatory expectation described.",
+      "c": "Simplified CDD is inappropriate for higher-risk PEP relationships.",
+      "d": "PEP identification and EDD occur at onboarding, not after a year of activity."
+    },
+    "difficulty": "hard",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — AML/CFT (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-dfm-compliance-001",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "dfm-compliance",
+    "prompt": "A DFM-listed issuer wins a major government contract that will materially increase next year's profit. The information is not yet public. What is the issuer's listing-compliance priority?",
+    "options": [
+      { "id": "a", "text": "Disclose the material information to the market through proper DFM channels promptly" },
+      { "id": "b", "text": "Share the news only with institutional shareholders before a public announcement" },
+      { "id": "c", "text": "Wait until the contract appears in the annual report even if the market is unaware" },
+      { "id": "d", "text": "Publish the detail only on social media because it reaches investors faster" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Listed issuers must ensure timely, fair disclosure of inside information via approved exchange mechanisms so all investors have equal access.",
+    "distractorExplanations": {
+      "b": "Selective disclosure to favoured investors undermines equal information and may constitute abuse.",
+      "c": "Annual-report timing is too slow when information is price-sensitive now.",
+      "d": "Social posts are not a substitute for regulated disclosure procedures."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — DFM & market compliance (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-dfm-compliance-002",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "dfm-compliance",
+    "prompt": "A company applies for a DFM listing. Listing rules typically require, among other things, that the issuer demonstrate:",
+    "options": [
+      { "id": "a", "text": "A track record, adequate capitalisation, and a minimum public/free float as set in the rulebook" },
+      { "id": "b", "text": "Guaranteed annual dividend growth of at least 10% for five years" },
+      { "id": "c", "text": "That all directors hold CISI UAE Financial Rules and Regulations certificates" },
+      { "id": "d", "text": "Exclusive trading on NASDAQ Dubai for the first year after listing" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "DFM listing standards cover financial track record, shareholder spread, capital requirements, and disclosure capacity—core syllabus listing basics.",
+    "distractorExplanations": {
+      "b": "Dividend growth guarantees are not standard listing prerequisites.",
+      "c": "Director qualifications may be governance best practice but are not framed as universal CISI exam requirements for listing.",
+      "d": "No rule forces exclusive trading on another venue after DFM admission."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — DFM listing basics (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-dfm-compliance-003",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "dfm-compliance",
+    "prompt": "A listed company plans a cash dividend with a record date next month. The company secretary asks how to keep the market informed. Best practice under exchange compliance is to:",
+    "options": [
+      { "id": "a", "text": "Announce the corporate action through DFM disclosure channels with key dates and terms" },
+      { "id": "b", "text": "Inform only the top five shareholders by phone to reward loyalty" },
+      { "id": "c", "text": "Rely on brokers to guess dividend dates from prior years without an announcement" },
+      { "id": "d", "text": "Post dividend terms on an internal staff portal and treat that as public disclosure" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Corporate actions must be communicated via official market disclosure so clearing, brokers, and investors receive accurate dates and entitlements.",
+    "distractorExplanations": {
+      "b": "Selective notice to large holders is unfair disclosure.",
+      "c": "Assumed dates create settlement errors and regulatory breaches.",
+      "d": "Internal portals do not satisfy public continuous-disclosure duties."
+    },
+    "difficulty": "easy",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — DFM corporate actions (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-ethics-enforcement-001",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "ethics-enforcement",
+    "prompt": "SCA finds that a licensed brokerage repeatedly failed to submit required regulatory returns on time despite warnings. Which enforcement tool is within SCA's typical supervisory toolkit on mainland UAE?",
+    "options": [
+      { "id": "a", "text": "Administrative sanctions such as fines and directions to remediate breaches" },
+      { "id": "b", "text": "Criminal imprisonment of every employee without court process solely for late forms" },
+      { "id": "c", "text": "Automatic transfer of the brokerage's licence to DFM to operate the exchange" },
+      { "id": "d", "text": "Exclusive authority delegated to the DFSA to fine mainland Sharjah firms" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "SCA may impose administrative penalties, restrict activities, and require corrective action for regulatory breaches; criminal routes involve separate processes.",
+    "distractorExplanations": {
+      "b": "Administrative lateness is normally sanctioned administratively; imprisonment requires applicable criminal proceedings.",
+      "c": "DFM does not receive transferred brokerage licences as an enforcement remedy.",
+      "d": "DFSA enforces DIFC rules; mainland firms remain under SCA enforcement."
+    },
+    "difficulty": "medium",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — ethics, sanctions & enforcement (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-ethics-enforcement-002",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "ethics-enforcement",
+    "prompt": "A payment from a new client matches a name on the UN Security Council consolidated sanctions list. The compliance team should:",
+    "options": [
+      { "id": "a", "text": "Block or freeze dealings as required, escalate internally, and follow UAE sanctions reporting procedures" },
+      { "id": "b", "text": "Complete the trade quickly before the list is updated again" },
+      { "id": "c", "text": "Ignore the hit because sanctions apply only to US-dollar wire transfers" },
+      { "id": "d", "text": "Move the funds to an offshore account outside UAE oversight" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "UAE implements UN and local sanctions regimes; firms must screen clients and transactions and act on confirmed matches, including reporting where mandated.",
+    "distractorExplanations": {
+      "b": "Proceeding with a sanctioned party violates sanctions compliance.",
+      "c": "Sanctions are not limited to a particular currency corridor.",
+      "d": "Evasion compounds breaches and may create additional AML/sanctions offences."
+    },
+    "difficulty": "easy",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — sanctions (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-ethics-enforcement-003",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "ethics-enforcement",
+    "prompt": "An operations clerk is offered a cash gift by a client's relative to prioritise account setup ahead of other applications. The most appropriate ethical response is to:",
+    "options": [
+      { "id": "a", "text": "Decline the gift, follow firm gifts policy, and process applications in fair order" },
+      { "id": "b", "text": "Accept the cash if the amount is under an undocumented informal limit" },
+      { "id": "c", "text": "Accept the gift but do not tell compliance because no trade was executed" },
+      { "id": "d", "text": "Ask the relative to buy shares instead of cash so AML rules do not apply" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Ethics and conduct requirements prohibit improper inducements that could bias client treatment or create conflicts, regardless of whether a trade occurs.",
+    "distractorExplanations": {
+      "b": "Undocumented thresholds do not make improper gifts acceptable.",
+      "c": "Non-disclosure of inducements breaches internal controls and integrity standards.",
+      "d": "Share gifts can still be inducements; AML is not the only rule engaged."
+    },
+    "difficulty": "easy",
+    "sourceNote": "CISI UAE FRR syllabus v4.2 — professional ethics (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-sca-licensing-table-001",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "sca-licensing-table",
+    "prompt": "Under SCA's qualifications-led licensing regime, many registered functions at UAE capital-market firms must hold specified CISI qualifications. UAE Financial Rules and Regulations is most directly mapped to roles that need knowledge of:",
+    "options": [
+      { "id": "a", "text": "UAE regulatory rules applicable to SCA-licensed activities and market conduct" },
+      { "id": "b", "text": "US Series 7 broker-dealer rules administered by FINRA" },
+      { "id": "c", "text": "UK FCA Senior Managers & Certification Regime forms only" },
+      { "id": "d", "text": "International maritime insurance law unrelated to securities" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The licensing table links functions such as dealers and compliance staff to CISI UAE FRR because the exam tests domestic rules, not foreign licensing regimes.",
+    "distractorExplanations": {
+      "b": "FINRA Series exams are not substitutes on SCA's UAE qualifications table.",
+      "c": "UK SMCR paperwork is a different jurisdiction's regime.",
+      "d": "Maritime insurance is outside the capital-markets scope of UAE FRR."
+    },
+    "difficulty": "easy",
+    "sourceNote": "SCA qualifications-led licensing regime — CISI UAE FRR syllabus v4.2 (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-sca-licensing-table-002",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "sca-licensing-table",
+    "prompt": "A newly hired dealer on an SCA-licensed trading desk has passed a foreign derivatives exam but not the qualification listed for the dealer function in SCA's table. Before SCA registers the individual for that function, the firm should:",
+    "options": [
+      { "id": "a", "text": "Ensure the employee obtains the CISI qualification specified for the dealer function in the SCA table" },
+      { "id": "b", "text": "Register the dealer immediately because any international exam satisfies SCA automatically" },
+      { "id": "c", "text": "Wait until the employee completes five years of experience to replace any exam" },
+      { "id": "d", "text": "Use the compliance officer's qualification to cover every desk member" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "SCA's qualifications-led regime specifies exams per function; foreign credentials do not automatically substitute unless SCA expressly recognises them.",
+    "distractorExplanations": {
+      "b": "Automatic recognition of any foreign exam is not how the published table works.",
+      "c": "Experience may support fitness but does not remove specified exam requirements for registration.",
+      "d": "Qualifications are personal to the registered function and are not shared across roles."
+    },
+    "difficulty": "medium",
+    "sourceNote": "SCA qualifications-led licensing regime (original practice item)."
+  },
+  {
+    "id": "uae-cisi-financial-rules-readiness-check-sca-licensing-table-003",
+    "examSlug": "uae-cisi-financial-rules-readiness-check",
+    "topicId": "sca-licensing-table",
+    "prompt": "An employee passed CISI UAE Financial Rules and Regulations three years ago and wants to confirm continued eligibility for SCA registration. The sensible compliance approach is to:",
+    "options": [
+      { "id": "a", "text": "Check the current SCA licensing table and CISI guidance for any renewal or CPD expectations for that function" },
+      { "id": "b", "text": "Assume the pass remains valid forever with no further checks" },
+      { "id": "c", "text": "Retake only the CISI Derivatives exam because it automatically renews all other CISI passes" },
+      { "id": "d", "text": "Rely on the firm's VAT registration certificate as proof of ongoing competence" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Registration depends on current table requirements; firms verify that qualifications remain valid and staff meet continuing obligations—confirm details with SCA/CISI when updating files.",
+    "distractorExplanations": {
+      "b": "Indefinite validity without checking current rules is unsafe; regimes can update requirements.",
+      "c": "Unrelated exams do not blanket-renew UAE FRR status.",
+      "d": "Tax registration does not evidence capital-markets qualifications."
+    },
+    "difficulty": "hard",
+    "sourceNote": "SCA qualifications-led licensing regime — confirm pass mark and renewal rules with CISI (original practice item)."
+  }
+]
