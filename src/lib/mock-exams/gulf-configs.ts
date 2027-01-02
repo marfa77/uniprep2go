@@ -8,7 +8,7 @@ const snleDisclaimer =
   "Independent UniPrep2Go practice. Not affiliated with the Saudi Commission for Health Specialties (SCFHS), Prometric, or any Saudi health authority. Does not award classification or predict your SNLE result.";
 
 const cisiDisclaimer =
-  "Independent UniPrep2Go practice. Not affiliated with The Chartered Institute for Securities & Investment (CISI), the Securities and Commodities Authority (SCA), or the Dubai Financial Market (DFM). Does not register you for the official CISI exam or award the qualification.";
+  "Independent UniPrep2Go practice. Not affiliated with The Chartered Institute for Securities & Investment (CISI), the UAE Capital Market Authority (CMA; formerly SCA), or the Dubai Financial Market (DFM). Does not register you for the official CISI exam or award the qualification.";
 
 /** GCC demand-test mocks — 25 free questions, full bank waitlist. */
 export const gulfMockExamConfigs: MockExamConfig[] = [
@@ -63,7 +63,7 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
     disclaimer: dhaDisclaimer,
     questionSourceNote:
       "Original UniPrep2Go items written from the DHA online CBT guideline and mainstream clinical references — not official DHA or Prometric exam questions.",
-    lastUpdated: "2026-01-02",
+    lastUpdated: "2027-01-02",
     searchAliases: ["DHA RN exam", "DHA registered nurse", "Dubai nurse Prometric"],
   }),
   gulfDemandTestConfig({
@@ -75,14 +75,7 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
     topics: [
       {
         id: "nursing-fundamentals",
-        label: "Nursing fundamentals & professional practice",
-        questionCount: 5,
-        weightPercent: 20,
-        targetPercent: 60,
-      },
-      {
-        id: "safe-care",
-        label: "Safe care & infection control",
+        label: "Nursing fundamentals (SNLE blueprint)",
         questionCount: 5,
         weightPercent: 20,
         targetPercent: 60,
@@ -90,22 +83,22 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
       {
         id: "adult-health",
         label: "Adult health & medical-surgical nursing",
-        questionCount: 5,
-        weightPercent: 20,
+        questionCount: 10,
+        weightPercent: 40,
         targetPercent: 60,
       },
       {
         id: "maternal-child",
         label: "Maternal-child nursing",
-        questionCount: 5,
-        weightPercent: 20,
+        questionCount: 8,
+        weightPercent: 30,
         targetPercent: 60,
       },
       {
-        id: "pharmacology",
-        label: "Pharmacology & clinical judgment",
-        questionCount: 5,
-        weightPercent: 20,
+        id: "management-leadership",
+        label: "Management & leadership",
+        questionCount: 2,
+        weightPercent: 10,
         targetPercent: 60,
       },
     ],
@@ -117,7 +110,7 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
     disclaimer: snleDisclaimer,
     questionSourceNote:
       "Original UniPrep2Go items written from the SCFHS SNLE applicant guide and mainstream clinical references — not official SCFHS or Prometric items.",
-    lastUpdated: "2026-01-02",
+    lastUpdated: "2027-01-02",
     searchAliases: ["Saudi nurse exam", "SNLE practice", "SCFHS nursing"],
   }),
   gulfDemandTestConfig({
@@ -144,8 +137,8 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
       {
         id: "markets-funds",
         label: "Markets, trading & funds",
-        questionCount: 4,
-        weightPercent: 16,
+        questionCount: 7,
+        weightPercent: 28,
         targetPercent: 70,
       },
       {
@@ -169,13 +162,6 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
         weightPercent: 12,
         targetPercent: 70,
       },
-      {
-        id: "sca-licensing-table",
-        label: "SCA qualifications-led licensing",
-        questionCount: 3,
-        weightPercent: 12,
-        targetPercent: 70,
-      },
     ],
     officialSourceNote:
       "Mapped to CISI UAE Financial Rules and Regulations syllabus v4.2 (100 MCQ, 2 hours) and SCA qualifications-led licensing table. Confirm syllabus and pass mark on cisi.org and sca.gov.ae before booking.",
@@ -185,8 +171,8 @@ export const gulfMockExamConfigs: MockExamConfig[] = [
     disclaimer: cisiDisclaimer,
     questionSourceNote:
       "Original UniPrep2Go items written from the CISI UAE syllabus and published SCA/DFM/FSRA rules — not official CISI examination material.",
-    lastUpdated: "2026-01-02",
-    searchAliases: ["CISI UAE exam", "SCA financial rules", "UAE FRR"],
+    lastUpdated: "2027-01-02",
+    searchAliases: ["CISI UAE exam", "CMA CISI financial rules", "UAE FRR"],
   }),
 ];
 

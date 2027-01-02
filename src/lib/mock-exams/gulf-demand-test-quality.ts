@@ -24,8 +24,14 @@ const BANNED_OPTION_PATTERN =
 const VAGUE_SOURCE_TAIL =
   /—\s*(original practice item\.?|ADGM\/FSRA|AML\/CFT|market integrity|markets & trading|licensing & firms|UAE regulators? & legal framework)\s*$/i;
 
+/** Reject topic-bucket auto sources (Patch script) and bare "Section N" without element/locator detail. */
+const GENERIC_AUTO_SOURCE =
+  /(original practice item aligned to SNLE blueprint|aligned scenario \(original practice item|Part B —|syllabus v4\.2, Section \d+ — aligned|DHA Professional Assessment Manual §4\.1)/i;
+
 const SPECIFIC_SOURCE_PATTERN =
-  /(§|section|sec\.|module|part|chapter|ch\.|paragraph|p\.|table|appendix|blueprint|manual|guideline|applicant guide|cb?t guideline|syllabus v4\.2,\s*section|qualifications-led-licensing-regime|https:\/\/(www\.)?(dha|scfhs|cisi|sca)\.)/i;
+  /(element\s+\d+|§[\d.]+\s*[\d.]*|WHO|CDC|ACOG|BTS|GOLD|ACCP|ISMP|ADA|NICE|FSRA|DFSA|CMA|Federal Decree|Practice Bulletin|STEADI|GBR|applicant guide,\s*(pp?\.|pages?|chapter|module)|\b20\d{2}\b.*(?:guideline|manual|standard)|https:\/\/\S+)/i;
+
+const KEY_LETTERS = ["a", "b", "c", "d"] as const;
 
 function tokenizeStem(text: string): Set<string> {
   return new Set(
@@ -94,7 +100,11 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
   const source = String(question.sourceNote ?? "").trim();
   if (!source || source.length < 24) {
     out.push({ questionId: question.id, code: "missing_source", detail: "sourceNote too short" });
-  } else if (VAGUE_SOURCE_TAIL.test(source) || !SPECIFIC_SOURCE_PATTERN.test(source)) {
+  } else if (
+    VAGUE_SOURCE_TAIL.test(source) ||
+    GENERIC_AUTO_SOURCE.test(source) ||
+    !SPECIFIC_SOURCE_PATTERN.test(source)
+  ) {
     out.push({
       questionId: question.id,
       code: "vague_source",
@@ -102,11 +112,98 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
     });
   }
 
+  const correct = question.options.find((o) => o.id === question.correctOptionId);
+  if (correct) {
+    const correctLen = correct.text.trim().length;
+    const distractorLens = question.options
+      .filter((o) => o.id !== question.correctOptionId)
+      .map((o) => o.text.trim().length);
+    const maxDistractor = Math.max(...distractorLens);
+    if (correctLen > maxDistractor + 18) {
+      out.push({
+        questionId: question.id,
+        code: "correct_longest_option",
+        detail: `correct=${correctLen}, max_distractor=${maxDistractor}`,
+      });
+    }
+  }
+
+  return out;
+}
+
+export function auditGulfDemandTestKeyDistribution(questions: MockQuestion[]): GulfDemandTestViolation[] {
+  const counts = Object.fromEntries(KEY_LETTERS.map((k) => [k, 0])) as Record<string, number>;
+  for (const q of questions) {
+    const id = q.correctOptionId;
+    if (id in counts) counts[id] += 1;
+  }
+  const n = questions.length;
+  const maxAllowed = Math.ceil(n * 0.28);
+  const minAllowed = Math.floor(n * 0.12);
+  const out: GulfDemandTestViolation[] = [];
+  for (const letter of KEY_LETTERS) {
+    if (counts[letter] > maxAllowed || counts[letter] < minAllowed) {
+      out.push({
+        questionId: "bank",
+        code: "key_letter_skew",
+        detail: `${letter}=${counts[letter]} (allowed ${minAllowed}-${maxAllowed} at n=${n})`,
+      });
+    }
+  }
+  return out;
+}
+
+export function auditGulfDuplicateSourceNotes(questions: MockQuestion[]): GulfDemandTestViolation[] {
+  const bySource = new Map<string, string[]>();
+  for (const q of questions) {
+    const key = String(q.sourceNote ?? "").trim().toLowerCase();
+    if (!key) continue;
+    const list = bySource.get(key) ?? [];
+    list.push(q.id);
+    bySource.set(key, list);
+  }
+  const out: GulfDemandTestViolation[] = [];
+  for (const [source, ids] of bySource) {
+    if (ids.length >= 2) {
+      out.push({
+        questionId: ids[0],
+        code: "duplicate_source_note",
+        detail: `${ids.length} items share: ${source.slice(0, 100)}`,
+      });
+    }
+  }
+  return out;
+}
+
+/** Same clinical stem family across DHA + SNLE nursing banks (owner: no shared duplicate topics). */
+export function auditCrossNursingStemOverlap(
+  dha: MockQuestion[],
+  snle: MockQuestion[],
+): GulfDemandTestViolation[] {
+  const out: GulfDemandTestViolation[] = [];
+  const snleStems = snle.map((q) => ({ id: q.id, tokens: tokenizeStem(String(q.prompt ?? "")) }));
+  for (const q of dha) {
+    const tokens = tokenizeStem(String(q.prompt ?? ""));
+    for (const other of snleStems) {
+      const score = jaccard(tokens, other.tokens);
+      if (score >= 0.42) {
+        out.push({
+          questionId: q.id,
+          code: "cross_sku_near_duplicate",
+          detail: `jaccard=${score.toFixed(2)} with SNLE ${other.id}`,
+        });
+      }
+    }
+  }
   return out;
 }
 
 export function auditGulfDemandTestBank(questions: MockQuestion[]): GulfDemandTestViolation[] {
-  const out = questions.flatMap(auditGulfDemandTestQuestion);
+  const out = [
+    ...questions.flatMap(auditGulfDemandTestQuestion),
+    ...auditGulfDemandTestKeyDistribution(questions),
+    ...auditGulfDuplicateSourceNotes(questions),
+  ];
   const stems = questions.map((q) => ({
     id: q.id,
     tokens: tokenizeStem(String(q.prompt ?? "")),

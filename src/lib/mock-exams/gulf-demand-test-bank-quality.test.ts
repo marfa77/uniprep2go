@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { MockQuestion } from "./types";
 import {
   GULF_DEMAND_TEST_MOCK_SLUGS,
+  auditCrossNursingStemOverlap,
   auditGulfDemandTestBank,
 } from "./gulf-demand-test-quality";
 import { isMockExamRunnable } from "./question-bank";
@@ -16,6 +17,15 @@ function loadBank(slug: string): MockQuestion[] {
 describe("Gulf demand-test bank quality (owner review bar)", () => {
   it.each(GULF_DEMAND_TEST_MOCK_SLUGS)("%s bank is runnable for anonymous mock start", (slug) => {
     expect(isMockExamRunnable(slug)).toBe(true);
+  });
+
+  it("DHA and SNLE banks have no overlapping clinical stems", () => {
+    const dha = loadBank("dha-registered-nurse-readiness-check");
+    const snle = loadBank("scfhs-snle-readiness-check");
+    const violations = auditCrossNursingStemOverlap(dha, snle);
+    if (violations.length > 0) {
+      expect.fail(violations.map((v) => `${v.questionId} ${v.detail}`).join("\n"));
+    }
   });
 
   it.each(GULF_DEMAND_TEST_MOCK_SLUGS)("%s has no meta stems, padded options, vague sources, or near-duplicate stems", (slug) => {
