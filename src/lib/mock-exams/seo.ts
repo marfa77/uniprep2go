@@ -321,6 +321,24 @@ const mockSeoProfiles: Partial<Record<string, MockSeoProfileOverride>> = {
     audience: "California DRE salesperson exam candidates who want a timed baseline before licensing prep.",
     practiceTestLabel: "California real estate practice test",
   },
+  "dubai-rera-broker-readiness-check": {
+    title: "Free Dubai RERA Broker Practice Test | DLD Exam Prep",
+    description:
+      "Dubai real estate broker practice test: free 25-question diagnostic, 60-question timed mock, 75 minutes, 70% readiness target, DLD / RERA topic scoring. Aligns with DLD Real Estate Brokerage Exam themes — unofficial; not DLD/RERA material. Official exam format (questions, time, pass score) is published by DLD only.",
+    keywords: [
+      "dubai rera broker exam",
+      "dld real estate broker exam",
+      "rera broker practice test",
+      "dubai real estate broker mock test",
+      "dubai broker exam questions",
+    ],
+    headline: "Dubai Real Estate Broker Exam (DLD / RERA) Practice Test",
+    intro:
+      "Unofficial timed practice for the Dubai Land Department Real Estate Brokerage Exam pathway: licensing and broker card rules, Dubai property law, forms and off-plan/escrow, plus tenancy, Ejari, ethics, and real estate maths. Free 25-question start; full mock draws 60 questions from a 300-item bank.",
+    audience:
+      "Candidates completing DLD-accredited brokerage training who want a free readiness baseline before booking DLD exam registration — plus expat agents refreshing RERA rules.",
+    practiceTestLabel: "Dubai RERA broker practice test",
+  },
   "fl-real-estate-readiness-check": {
     title: "Free Florida Real Estate Practice Test | 60Q Diagnostic",
     description:

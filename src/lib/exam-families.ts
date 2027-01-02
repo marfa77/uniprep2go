@@ -295,6 +295,8 @@ export const EXAM_FAMILIES: ExamFamily[] = [
     mm("medicare-counseling-readiness-check"),
   ]),
   defineFamily("real-estate", "Real estate salesperson & MLO licensing", [
+    mm("dubai-rera-broker-readiness-check"),
+    dd("dubai-rera-broker-anki-deck"),
     mm("california-real-estate-readiness-check"),
     dd("california-real-estate-exam-anki-deck"),
     mm("fl-real-estate-readiness-check"),

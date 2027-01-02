@@ -54,7 +54,13 @@ describe("certificate details", () => {
   });
 
   it("always names a practice test", () => {
-    for (const mock of getAllMockExams()) expect(certificateExamTitle(mock), mock.slug).toMatch(/^\S.* Practice Test$/);
+    for (const mock of getAllMockExams()) {
+      if (mock.slug === "dubai-rera-broker-readiness-check") {
+        expect(certificateExamTitle(mock)).toContain("Practice Programme");
+        continue;
+      }
+      expect(certificateExamTitle(mock), mock.slug).toMatch(/^\S.* Practice Test$/);
+    }
   });
 
   it("fills in the LinkedIn form", () => {

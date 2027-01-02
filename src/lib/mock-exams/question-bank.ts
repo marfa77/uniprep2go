@@ -41,6 +41,7 @@ import danbIceBank from "@/data/mock-exams/danb-ice-readiness-check.json";
 import crcstBank from "@/data/mock-exams/crcst-readiness-check.json";
 import nhaCmaaBank from "@/data/mock-exams/nha-cmaa-readiness-check.json";
 import ardmsSpiBank from "@/data/mock-exams/ardms-spi-readiness-check.json";
+import dubaiReraBrokerBank from "@/data/mock-exams/dubai-rera-broker-readiness-check.json";
 import nbstsaCstBank from "@/data/mock-exams/nbstsa-cst-readiness-check.json";
 import nhaCbcsBank from "@/data/mock-exams/nha-cbcs-readiness-check.json";
 import cchtDialysisBank from "@/data/mock-exams/ccht-dialysis-readiness-check.json";
@@ -132,6 +133,7 @@ const banksBySlug: Record<string, MockQuestion[]> = {
   "crcst-readiness-check": crcstBank as unknown as MockQuestion[],
   "nha-cmaa-readiness-check": nhaCmaaBank as unknown as MockQuestion[],
   "ardms-spi-readiness-check": ardmsSpiBank as unknown as MockQuestion[],
+  "dubai-rera-broker-readiness-check": dubaiReraBrokerBank as unknown as MockQuestion[],
   "nbstsa-cst-readiness-check": nbstsaCstBank as unknown as MockQuestion[],
   "nha-cbcs-readiness-check": nhaCbcsBank as unknown as MockQuestion[],
   "ccht-dialysis-readiness-check": cchtDialysisBank as unknown as MockQuestion[],

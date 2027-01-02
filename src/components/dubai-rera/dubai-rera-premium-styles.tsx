@@ -1,0 +1,24 @@
+/** Scoped contrast overrides — only active under [data-dubai-premium]. */
+export function DubaiReraPremiumStyles() {
+  return (
+    <style>{`
+      [data-dubai-premium] { color: #e0d6c8; }
+      [data-dubai-premium] [class*="18140f"],
+      [data-dubai-premium] [class*="4f493e"],
+      [data-dubai-premium] [class*="5f5749"] {
+        color: #e0d6c8 !important;
+      }
+      [data-dubai-premium] [class*="1f3a5f"]:not(button):not([class*="btn"]) {
+        color: #e8d49a !important;
+      }
+      [data-dubai-premium] h2,
+      [data-dubai-premium] h3,
+      [data-dubai-premium] summary {
+        color: #f0dca8 !important;
+      }
+      [data-dubai-premium] a {
+        text-decoration-color: rgba(232, 212, 154, 0.45);
+      }
+    `}</style>
+  );
+}

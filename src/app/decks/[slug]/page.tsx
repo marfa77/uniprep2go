@@ -78,6 +78,10 @@ import {
   scrubEurozoneExamFactsProfile,
 } from "@/lib/eurozone-exam-pass-page-copy";
 import { headerDeckCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import { DubaiReraPremiumHeroBand } from "@/components/dubai-rera/dubai-rera-premium-hero";
+import { DubaiReraPremiumPanel } from "@/components/dubai-rera/dubai-rera-premium-panel";
+import { DubaiReraPremiumStyles } from "@/components/dubai-rera/dubai-rera-premium-styles";
+import { dubaiPremium, isDubaiReraBrokerDeckSlug } from "@/lib/dubai-rera-broker-premium";
 import {
   buildDeckSeoDescription,
   buildDeckSeoHeadline,
@@ -231,6 +235,8 @@ export default async function DeckPage({
   if (!deck) {
     notFound();
   }
+
+  const dubaiChrome = isDubaiReraBrokerDeckSlug(deck.slug);
 
   const isPlanned = deck.status === "planned";
   const availableDeck = !isPlanned ? (deck as AvailableDeck) : null;
@@ -397,7 +403,8 @@ export default async function DeckPage({
   ];
 
   return (
-    <main className="min-h-screen bg-[#f7f3ea] text-[#18140f]">
+    <main className={dubaiChrome ? dubaiPremium.pageMain : "min-h-screen bg-[#f7f3ea] text-[#18140f]"}>
+      {dubaiChrome ? <DubaiReraPremiumStyles /> : null}
       {jsonLd ? (
         <script
           type="application/ld+json"
@@ -423,6 +430,7 @@ export default async function DeckPage({
 
       <article
         className="mx-auto w-full max-w-4xl px-6 py-10 pb-28 sm:px-10 lg:px-12"
+        data-dubai-premium={dubaiChrome ? "" : undefined}
         id="main-content"
         lang={
           isFrExamenCiviqueDeckSlug(deck.slug)
@@ -433,24 +441,41 @@ export default async function DeckPage({
         }
         tabIndex={-1}
       >
-        <p className="text-sm text-[#1f3a5f]">
-          {isFrExamenCiviqueDeckSlug(deck.slug)
-            ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
-            : isFlandersMoDeckSlug(deck.slug)
-              ? FLANDERS_MO_INTEGRATION_LABEL
-              : categoryLabels[deck.category]}
-        </p>
-        <BreadcrumbTrail
-          className="mt-3 text-sm text-[#5f5749]"
-          list={buildDeckBreadcrumbList(deck)}
-          pageUrl={absoluteUrl(`/decks/${deck.slug}`)}
-        />
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-          {buildDeckSeoHeadline(deck)}
-        </h1>
+        {dubaiChrome ? (
+          <DubaiReraPremiumHeroBand>
+            <p className={dubaiPremium.eyebrow}>{categoryLabels[deck.category]}</p>
+            <BreadcrumbTrail
+              className="mt-3 text-sm text-[#c9bfb0]"
+              list={buildDeckBreadcrumbList(deck)}
+              pageUrl={absoluteUrl(`/decks/${deck.slug}`)}
+            />
+            <h1 className={`${dubaiPremium.heading} mt-4`}>{buildDeckSeoHeadline(deck)}</h1>
+            <p className={`${dubaiPremium.lead} mt-6 max-w-3xl`}>{renderInlineMarkdown(shortPitch)}</p>
+          </DubaiReraPremiumHeroBand>
+        ) : (
+          <>
+            <p className="text-sm text-[#1f3a5f]">
+              {isFrExamenCiviqueDeckSlug(deck.slug)
+                ? FR_EXAMEN_CIVIQUE_INTEGRATION_LABEL
+                : isFlandersMoDeckSlug(deck.slug)
+                  ? FLANDERS_MO_INTEGRATION_LABEL
+                  : categoryLabels[deck.category]}
+            </p>
+            <BreadcrumbTrail
+              className="mt-3 text-sm text-[#5f5749]"
+              list={buildDeckBreadcrumbList(deck)}
+              pageUrl={absoluteUrl(`/decks/${deck.slug}`)}
+            />
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+              {buildDeckSeoHeadline(deck)}
+            </h1>
+          </>
+        )}
 
-        <div className="mt-6 max-w-3xl">
-            <p className="text-xl leading-8 text-[#18140f]">{renderInlineMarkdown(shortPitch)}</p>
+        <div className={dubaiChrome ? "mt-8 max-w-3xl" : "mt-6 max-w-3xl"}>
+            {!dubaiChrome ? (
+              <p className="text-xl leading-8 text-[#18140f]">{renderInlineMarkdown(shortPitch)}</p>
+            ) : null}
             {availableDeck &&
             !isLegacyStorefrontDeckSlug(deck.slug) &&
             availableDeck.checkoutProvider !== "App Store" ? (
@@ -608,7 +633,15 @@ export default async function DeckPage({
           <DeckSampleCardsSection format={deck.format} sampleCards={deck.sampleCards} />
         ) : null}
 
-        {deckCheckoutPath && practiceMock?.status === "live" ? <CertificateLandingSection config={practiceMock} /> : null}
+        {deckCheckoutPath && practiceMock?.status === "live" ? (
+          dubaiChrome ? (
+            <DubaiReraPremiumPanel className="mt-10" id="certificate">
+              <CertificateLandingSection config={practiceMock} />
+            </DubaiReraPremiumPanel>
+          ) : (
+            <CertificateLandingSection config={practiceMock} />
+          )
+        ) : null}
 
         {!isPlanned &&
         availableDeck &&

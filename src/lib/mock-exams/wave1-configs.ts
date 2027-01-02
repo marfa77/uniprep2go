@@ -356,6 +356,29 @@ export const wave1MockExamConfigs: MockExamConfig[] = [
     lastUpdated: "2026-10-18",
   }),
   readinessConfig({
+    slug: "dubai-rera-broker-readiness-check",
+    title: "Dubai Real Estate Broker Exam (DLD / RERA) Readiness Check",
+    shortTitle: "Dubai Real Estate Broker (DLD / RERA)",
+    linkedDeckSlug: "dubai-rera-broker-anki-deck",
+    durationMinutes: 75,
+    questionCount: WAVE1_SESSION_QUESTIONS,
+    ankiDeckCardCount: 300,
+    topics: fourTopics([
+      { id: "dld-licensing", label: "DLD / RERA licensing & broker card" },
+      { id: "property-law", label: "Dubai property law & registration" },
+      { id: "contracts-offplan", label: "Contracts, forms & off-plan / escrow" },
+      { id: "rental-ethics-maths", label: "Tenancy, Ejari, ethics & real estate maths" },
+    ]),
+    officialSourceNote:
+      "Independent practice for the Dubai Land Department (DLD) Real Estate Brokerage Exam pathway. Official brokerage training is delivered through DLD-accredited institutes; DLD runs exam registration (online e-service) and the annual broker/mediation test. DLD publishes a Real Estate Brokerage Practice Guide from the exam registration page — our topics mirror that syllabus at a high level (maths, laws, off-plan termination, forms, ethics). Online exam registration fees on DLD's e-service include AED 700 exam + AED 10 innovation + AED 10 knowledge + AED 50 ERES fee + VAT (total AED 772.5 on the fee table we read). Broker practice card (Trakheesi): AED 500 issue fee; applicants must pass the annual test unless exempt (over 55, five consecutive years in the same office, or start-up licence holders per DLD). We do not state the official exam question count, time limit, or pass score because DLD does not publish a single consistent figure on the pages we verified — treat this 60-question / 75-minute mock (free 25-question start) as unofficial readiness practice only. Not DLD, RERA, or accredited-institute material.",
+    description:
+      "60-question Dubai real estate broker readiness check (free 25-question version) aligned with DLD / RERA licensing themes — drawn from a 300-item bank for the Anki deck.",
+    examBody: "Dubai Land Department (DLD) / RERA",
+    questionSourceNote:
+      "Original UniPrep2Go bank: 300 questions (75 per topic); each timed attempt draws 60. Card deck exports the same bank.",
+    lastUpdated: "2026-01-02",
+  }),
+  readinessConfig({
     slug: "nbstsa-cst-readiness-check",
     title: "NBSTSA CST Surgical Technologist Readiness Check",
     shortTitle: "NBSTSA CST",

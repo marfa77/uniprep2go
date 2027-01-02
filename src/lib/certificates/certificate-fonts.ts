@@ -8,6 +8,7 @@ const FACES = [
   { name: "Source Sans 3", query: "Source+Sans+3:wght@400", weight: 400, style: "normal" },
 ] as const;
 
+
 type CertificateFont = { name: string; data: ArrayBuffer; weight: 400 | 600; style: "normal" | "italic" };
 
 let cached: Promise<CertificateFont[]> | null = null;
@@ -21,7 +22,7 @@ async function loadFace(face: (typeof FACES)[number]): Promise<CertificateFont> 
   return { name: face.name, data: await file.arrayBuffer(), weight: face.weight, style: face.style };
 }
 
-export async function loadCertificateFonts(): Promise<CertificateFont[]> {
+export async function loadCertificateFonts(_examSlug?: string): Promise<CertificateFont[]> {
   cached ??= Promise.all(FACES.map(loadFace));
   try {
     return await cached;

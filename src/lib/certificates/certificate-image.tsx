@@ -11,7 +11,7 @@ const { width, height } = CERTIFICATE_SIZE;
 const host = new URL(siteConfig.url).host;
 
 export async function renderCertificatePng(certificate: Certificate): Promise<Buffer> {
-  const fonts = await loadCertificateFonts();
+  const fonts = await loadCertificateFonts(certificate.examSlug);
   const image = new ImageResponse(<CertificateArt certificate={certificate} host={host} />, {
     width, height, ...(fonts.length > 0 ? { fonts } : {}),
   });
