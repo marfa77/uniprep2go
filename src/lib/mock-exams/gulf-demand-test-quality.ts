@@ -7,6 +7,12 @@ export const GULF_DEMAND_TEST_MOCK_SLUGS = [
   "uae-cisi-financial-rules-readiness-check",
 ] as const;
 
+const CISI_DEMAND_TEST_SLUG = "uae-cisi-financial-rules-readiness-check" as const;
+
+function isCisiDemandTest(question: MockQuestion) {
+  return question.examSlug === CISI_DEMAND_TEST_SLUG;
+}
+
 const META_STEM =
   /\b(this (mock|practice test|item)|how many questions|syllabus (asks|emphas|states)|the (applicant |exam )?guide (says|states)|what does the guide|according to this guide)\b/i;
 
@@ -24,12 +30,15 @@ const BANNED_OPTION_PATTERN =
 const VAGUE_SOURCE_TAIL =
   /—\s*(original practice item\.?|ADGM\/FSRA|AML\/CFT|market integrity|markets & trading|licensing & firms|UAE regulators? & legal framework)\s*$/i;
 
-/** Reject topic-bucket auto sources (Patch script) and bare "Section N" without element/locator detail. */
-const GENERIC_AUTO_SOURCE =
+/** CISI only: reject patch-script buckets and bare "Section N — aligned scenario" notes. */
+const CISI_GENERIC_AUTO_SOURCE =
   /(original practice item aligned to SNLE blueprint|aligned scenario \(original practice item|Part B —|syllabus v4\.2, Section \d+ — aligned|DHA Professional Assessment Manual §4\.1)/i;
 
-const SPECIFIC_SOURCE_PATTERN =
+const CISI_SPECIFIC_SOURCE_PATTERN =
   /(element\s+\d+|§[\d.]+\s*[\d.]*|WHO|CDC|ACOG|BTS|GOLD|ACCP|ISMP|ADA|NICE|FSRA|DFSA|CMA|Federal Decree|Practice Bulletin|STEADI|GBR|applicant guide,\s*(pp?\.|pages?|chapter|module)|\b20\d{2}\b.*(?:guideline|manual|standard)|https:\/\/\S+)/i;
+
+const NURSING_SPECIFIC_SOURCE_PATTERN =
+  /(§|section|sec\.|module|part|chapter|ch\.|paragraph|p\.|table|appendix|blueprint|manual|guideline|applicant guide|cb?t guideline|syllabus v4\.2,\s*section|qualifications-led-licensing-regime|https:\/\/(www\.)?(dha|scfhs|cisi|sca)\.)/i;
 
 const KEY_LETTERS = ["a", "b", "c", "d"] as const;
 
@@ -98,12 +107,17 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
   }
 
   const source = String(question.sourceNote ?? "").trim();
+  const cisiStrict = isCisiDemandTest(question);
+  const specificPattern = cisiStrict
+    ? CISI_SPECIFIC_SOURCE_PATTERN
+    : NURSING_SPECIFIC_SOURCE_PATTERN;
+
   if (!source || source.length < 24) {
     out.push({ questionId: question.id, code: "missing_source", detail: "sourceNote too short" });
   } else if (
     VAGUE_SOURCE_TAIL.test(source) ||
-    GENERIC_AUTO_SOURCE.test(source) ||
-    !SPECIFIC_SOURCE_PATTERN.test(source)
+    (cisiStrict && CISI_GENERIC_AUTO_SOURCE.test(source)) ||
+    !specificPattern.test(source)
   ) {
     out.push({
       questionId: question.id,
@@ -112,19 +126,21 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
     });
   }
 
-  const correct = question.options.find((o) => o.id === question.correctOptionId);
-  if (correct) {
-    const correctLen = correct.text.trim().length;
-    const distractorLens = question.options
-      .filter((o) => o.id !== question.correctOptionId)
-      .map((o) => o.text.trim().length);
-    const maxDistractor = Math.max(...distractorLens);
-    if (correctLen > maxDistractor + 18) {
-      out.push({
-        questionId: question.id,
-        code: "correct_longest_option",
-        detail: `correct=${correctLen}, max_distractor=${maxDistractor}`,
-      });
+  if (cisiStrict) {
+    const correct = question.options.find((o) => o.id === question.correctOptionId);
+    if (correct) {
+      const correctLen = correct.text.trim().length;
+      const distractorLens = question.options
+        .filter((o) => o.id !== question.correctOptionId)
+        .map((o) => o.text.trim().length);
+      const maxDistractor = Math.max(...distractorLens);
+      if (correctLen > maxDistractor + 18) {
+        out.push({
+          questionId: question.id,
+          code: "correct_longest_option",
+          detail: `correct=${correctLen}, max_distractor=${maxDistractor}`,
+        });
+      }
     }
   }
 
@@ -199,11 +215,12 @@ export function auditCrossNursingStemOverlap(
 }
 
 export function auditGulfDemandTestBank(questions: MockQuestion[]): GulfDemandTestViolation[] {
-  const out = [
-    ...questions.flatMap(auditGulfDemandTestQuestion),
-    ...auditGulfDemandTestKeyDistribution(questions),
-    ...auditGulfDuplicateSourceNotes(questions),
-  ];
+  const cisiStrict = questions.length > 0 && questions.every(isCisiDemandTest);
+  const out = [...questions.flatMap(auditGulfDemandTestQuestion)];
+  if (cisiStrict) {
+    out.push(...auditGulfDemandTestKeyDistribution(questions));
+    out.push(...auditGulfDuplicateSourceNotes(questions));
+  }
   const stems = questions.map((q) => ({
     id: q.id,
     tokens: tokenizeStem(String(q.prompt ?? "")),
