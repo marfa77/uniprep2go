@@ -42,6 +42,7 @@ export const funnelEventNames = [
   "checkout_window_closed",
   "checkout_failed",
   "purchase",
+  "team_quote_request",
 ] as const;
 
 export type FunnelEventName = (typeof funnelEventNames)[number];

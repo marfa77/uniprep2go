@@ -9,6 +9,7 @@ import { deckHasExamPassSurface, examPassDeckJsonLdProductName } from "@/lib/exa
 import { absoluteUrl } from "@/lib/site";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { TeamPricingSkuBlock } from "@/components/teams/team-pricing-sku-block";
 import {
   buildDeckAiCategory,
   buildDeckAiDescription,
@@ -818,6 +819,10 @@ export default async function DeckPage({
             </CollapsibleDetails>
           ) : null}
         </section>
+        ) : null}
+
+        {standaloneExamSku ? (
+          <TeamPricingSkuBlock examLabel={deck.shortName} examSlug={standaloneExamSku.examSlug} />
         ) : null}
 
         {availableDeck && availableDeck.checkoutProvider !== "App Store" ? (

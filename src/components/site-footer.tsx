@@ -122,9 +122,16 @@ export function SiteFooter({
                 by its number.{" "}
                 <Link
                   className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
+                  href="/teams"
+                >
+                  Team Exam Pass pricing
+                </Link>{" "}
+                or{" "}
+                <Link
+                  className="font-medium text-[#4f493e] underline decoration-[#18140f]/20 underline-offset-4 transition hover:text-[#18140f]"
                   href="/schools-and-employers"
                 >
-                  Prepare a group with us
+                  prepare a learner group
                 </Link>
                 .
               </p>
