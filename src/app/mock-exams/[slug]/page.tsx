@@ -442,8 +442,22 @@ export default async function MockExamPage({
   // Exams with a written article show that article and its FAQ, without the generated blocks.
   const written = hasWrittenMockPage(config.slug);
   const missCohort = await getPublicMissCohort(config.slug);
+  const heroDeckHidden = citizenshipGuide?.deckCta === "hidden";
+  const dubaiPaywallHero =
+    dubaiChrome &&
+    written &&
+    Boolean(accessState) &&
+    config.status === "live" &&
+    isMockPaywallEnabled();
   const showHeroAccessCta =
     Boolean(accessState) && config.status !== "coming_soon" && runnable && isMockPaywallEnabled();
+  const showHeroAccessCtaOrDubaiExamPass = showHeroAccessCta || Boolean(dubaiPaywallHero);
+  const mockHeroLinkedCheckout =
+    dubaiChrome && !(resolveExamSkuFromMockSlug(config.slug)?.hasDeck ?? false)
+      ? null
+      : heroDeckHidden
+        ? null
+        : linkedCheckout;
   const practice = showHeroAccessCta && config.status === "live" &&
     !civicPageLocale && mockRunnerUiLocale(slug) === "en"
     ? {
@@ -478,7 +492,6 @@ export default async function MockExamPage({
       runnable={runnable}
     />
   ) : null;
-  const heroDeckHidden = citizenshipGuide?.deckCta === "hidden";
   let answerBlock = runnable ? buildMockAnswerBlock(config) : null;
   if (answerBlock && civicEnrichment && civicPageLocale && !isFrExamenCiviqueMockSlug(config.slug)) {
     const practiceLabel =
@@ -593,13 +606,13 @@ export default async function MockExamPage({
             <p className="text-base font-medium leading-7 text-[#18140f]">{civicHeroLine(config.slug)}</p>
           </div>
         ) : null}
-        {showHeroAccessCta && !practice ? (
+        {showHeroAccessCtaOrDubaiExamPass && !practice ? (
           <MockHeroAccessCta
             {...mockCheckoutLinks}
             config={clientConfig}
             deckPriceLabel={linkedDeckPriceLabel}
-            hasQuestionBank={questions.length > 0}
-            linkedCheckout={heroDeckHidden ? null : linkedCheckout}
+            hasQuestionBank={runnable && questions.length > 0}
+            linkedCheckout={mockHeroLinkedCheckout}
             linkedDeck={heroDeckHidden ? undefined : linkedDeck}
             examPassHasDeck={resolveExamSkuFromMockSlug(config.slug)?.hasDeck ?? false}
             paywallEnabled={isMockPaywallEnabled()}
@@ -701,6 +714,14 @@ export default async function MockExamPage({
 
         <MockHeadTermBlock config={clientConfig} />
         <MockQuestionCountBlock config={clientConfig} />
+
+        {dubaiChrome && written && !practice ? (
+          <p className="mt-4 max-w-3xl">
+            <Link className={dubaiPremium.link} href={`/certificates/sample/${config.slug}`}>
+              View sample completion certificate
+            </Link>
+          </p>
+        ) : null}
 
         {citizenshipGuide ? (
           <>

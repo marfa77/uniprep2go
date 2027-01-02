@@ -1,7 +1,12 @@
 /** Premium Gulf chrome — scoped to Dubai RERA broker mock + deck only. */
 
-export const DUBAI_RERA_BROKER_MOCK_SLUG = "dubai-rera-broker-readiness-check";
-export const DUBAI_RERA_BROKER_DECK_SLUG = "dubai-rera-broker-anki-deck";
+export {
+  DUBAI_RERA_BROKER_DECK_SLUG,
+  DUBAI_RERA_BROKER_MOCK_SLUG,
+  DUBAI_RERA_CURATED_BANK_ITEM_COUNT,
+  DUBAI_RERA_PRODUCTION_GIT_BANK_FALLBACK,
+  dubaiReraCuratedBankItemLabel,
+} from "@/lib/dubai-rera-bank-meta";
 
 export const DUBAI_CERTIFICATE_DISCLAIMER =
   "Practice completion certificate issued by UniPrep2Go. Not issued, endorsed or accredited by Dubai Land Department, RERA or any UAE authority. Does not qualify the holder to practise as a broker.";
@@ -10,11 +15,11 @@ export const DUBAI_CERTIFICATE_EXAM_TITLE =
   "Dubai Real Estate Broker Exam (DLD / RERA) — Practice Programme";
 
 export function isDubaiReraBrokerMockSlug(slug: string): boolean {
-  return slug === DUBAI_RERA_BROKER_MOCK_SLUG;
+  return slug === "dubai-rera-broker-readiness-check";
 }
 
 export function isDubaiReraBrokerDeckSlug(slug: string): boolean {
-  return slug === DUBAI_RERA_BROKER_DECK_SLUG;
+  return slug === "dubai-rera-broker-anki-deck";
 }
 
 export function usesDubaiReraBrokerPremiumChrome(slug: string): boolean {

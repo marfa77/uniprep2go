@@ -9,12 +9,26 @@ import {
   hasServeableMockBank,
   serveableBankStats,
 } from "./serveable-mock-questions";
+import {
+  DUBAI_RERA_BROKER_MOCK_SLUG,
+  DUBAI_RERA_PRODUCTION_GIT_BANK_FALLBACK,
+} from "@/lib/dubai-rera-bank-meta";
 import { getQuestionBank } from "./question-bank";
 import type { MockQuestion } from "./types";
 
-/** Preview / local: serve bundled git JSON when ops bank is missing (PR branches before ops export). */
-function bundledGitFallbackEnabled() {
-  return process.env.VERCEL_ENV === "preview" || process.env.MOCK_BANK_GIT_FALLBACK === "1";
+/** Preview / local / per-SKU prod: serve bundled git JSON when ops bank is missing. */
+function bundledGitFallbackEnabled(examSlug: string) {
+  if (process.env.VERCEL_ENV === "preview" || process.env.MOCK_BANK_GIT_FALLBACK === "1") {
+    return true;
+  }
+  if (
+    process.env.VERCEL_ENV === "production" &&
+    DUBAI_RERA_PRODUCTION_GIT_BANK_FALLBACK &&
+    examSlug === DUBAI_RERA_BROKER_MOCK_SLUG
+  ) {
+    return true;
+  }
+  return false;
 }
 
 /** ISR / fetch revalidate for ops RPC reads (seconds). */
@@ -150,7 +164,7 @@ function finalizeLiveQuestions(examSlug: string, raw: MockQuestion[]): LiveQuest
 }
 
 function bundledGitFallback(examSlug: string): LiveQuestionBankResult | null {
-  if (!bundledGitFallbackEnabled()) return null;
+  if (!bundledGitFallbackEnabled(examSlug)) return null;
   const git = getQuestionBank(examSlug);
   if (git.length === 0) return null;
   const gitResult = finalizeLiveQuestions(examSlug, git);

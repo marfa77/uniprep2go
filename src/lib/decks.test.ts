@@ -580,6 +580,8 @@ describe("deck catalog", () => {
         "Property & Casualty Insurance Exam Anki Deck — 250 High-Yield Flashcards",
       "delf-prim-printable-french-flashcards":
         "DELF Prim Printable French Flashcards — Ages 7–12 · 360 PDF Cards",
+      "dubai-rera-broker-anki-deck":
+        "Dubai Real Estate Broker (DLD / RERA) — Exam Pass & practice tests",
       "gmat-focus-anki-deck": "GMAT Focus Anki Deck — 200 Flashcards",
       "sat-anki-deck": "Digital SAT Anki Deck — 160 Flashcards",
       "pmp-anki-deck": "PMP Anki Deck — 346 Flashcards",
