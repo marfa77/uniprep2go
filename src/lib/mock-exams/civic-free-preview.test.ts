@@ -27,6 +27,7 @@ const minutes: Record<CuratedPreviewSlug, number> = {
   "veterinary-assistant-readiness-check": 31,
   "leed-ap-bd-c-readiness-check": 31,
   "unarmed-security-officer-readiness-check": 31,
+  "dubai-rera-broker-readiness-check": 31,
 };
 
 const civicCounts: Partial<Record<CuratedPreviewSlug, Record<string, number>>> = {

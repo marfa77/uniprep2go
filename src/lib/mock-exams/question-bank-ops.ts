@@ -9,7 +9,13 @@ import {
   hasServeableMockBank,
   serveableBankStats,
 } from "./serveable-mock-questions";
+import { getQuestionBank } from "./question-bank";
 import type { MockQuestion } from "./types";
+
+/** Preview / local: serve bundled git JSON when ops bank is missing (PR branches before ops export). */
+function bundledGitFallbackEnabled() {
+  return process.env.VERCEL_ENV === "preview" || process.env.MOCK_BANK_GIT_FALLBACK === "1";
+}
 
 /** ISR / fetch revalidate for ops RPC reads (seconds). */
 export const OPS_LIVE_BANK_REVALIDATE_SEC = 300;
@@ -143,7 +149,15 @@ function finalizeLiveQuestions(examSlug: string, raw: MockQuestion[]): LiveQuest
   return { ok: true, questions: serveable };
 }
 
-/** Supabase-only live bank — no git JSON fallback. */
+function bundledGitFallback(examSlug: string): LiveQuestionBankResult | null {
+  if (!bundledGitFallbackEnabled()) return null;
+  const git = getQuestionBank(examSlug);
+  if (git.length === 0) return null;
+  const gitResult = finalizeLiveQuestions(examSlug, git);
+  return gitResult.ok ? gitResult : null;
+}
+
+/** Live ops bank when ready; preview/local may use bundled git JSON when ops is empty or unreachable. */
 export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuestionBankResult> {
   let raw: MockQuestion[] = [];
   try {
@@ -154,14 +168,18 @@ export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuesti
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
+    const git = bundledGitFallback(examSlug);
+    if (git) return git;
     if (/PREP2GO_SUPABASE|SUPABASE_SERVICE_ROLE/.test(message)) {
       return { ok: false, reason: "missing_credentials", detail: message };
     }
     return { ok: false, reason: "rpc_error", detail: message };
   }
 
-  const result = finalizeLiveQuestions(examSlug, raw);
+  let result = finalizeLiveQuestions(examSlug, raw);
   if (!result.ok) {
+    const git = bundledGitFallback(examSlug);
+    if (git) return git;
     logLiveQuestionBankFailure(examSlug, result.reason, result.detail);
   }
   return result;

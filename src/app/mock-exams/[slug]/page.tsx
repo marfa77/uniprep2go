@@ -124,6 +124,10 @@ import { buildSocialMetadata } from "@/lib/social-metadata";
 import { hreflangAlternates } from "@/lib/hreflang-alternates";
 import { finalize, fitMetaDescription, leafPageTitle, mockExamRobots } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
+import { DubaiReraPremiumHeroBand } from "@/components/dubai-rera/dubai-rera-premium-hero";
+import { DubaiReraPremiumPanel } from "@/components/dubai-rera/dubai-rera-premium-panel";
+import { DubaiReraPremiumStyles } from "@/components/dubai-rera/dubai-rera-premium-styles";
+import { dubaiPremium, isDubaiReraBrokerMockSlug } from "@/lib/dubai-rera-broker-premium";
 import { FLANDERS_MO_MOCK_EYEBROW, isFlandersMoMockSlug } from "@/lib/flanders-mo-purchase-path";
 import {
   FR_EXAMEN_CIVIQUE_AUDIENCE_LINE,
@@ -257,6 +261,8 @@ export default async function MockExamPage({
   if (!config) {
     notFound();
   }
+
+  const dubaiChrome = isDubaiReraBrokerMockSlug(config.slug);
 
   const examSkuAccess = await snapshotExamSkuAccess(slug);
   const scrubMockBuyerPayload = <T,>(value: T): T =>
@@ -492,8 +498,17 @@ export default async function MockExamPage({
     );
   }
 
+  const mainSurfaceClass = dubaiChrome
+    ? practice
+      ? dubaiPremium.pageMainPractice
+      : dubaiPremium.pageMain
+    : practice
+      ? "min-h-screen bg-[#f8f5ed] text-ink"
+      : "min-h-screen bg-[#f7f3ea] text-[#18140f]";
+
   return (
-    <main className={practice ? "min-h-screen bg-[#f8f5ed] text-ink" : "min-h-screen bg-[#f7f3ea] text-[#18140f]"}>
+    <main className={mainSurfaceClass}>
+      {dubaiChrome && !practice ? <DubaiReraPremiumStyles /> : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -529,7 +544,10 @@ export default async function MockExamPage({
         tabIndex={-1}
         className={practice
           ? "mx-auto w-full max-w-2xl px-5 pb-10"
-          : "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-10 lg:px-12"}
+          : dubaiChrome
+            ? "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-8 lg:px-12"
+            : "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-10 lg:px-12"}
+        data-dubai-premium={dubaiChrome && !practice ? "" : undefined}
       >
         {practice ? startPanel : null}
         {/* On phones the first screen is short, so the breadcrumb and
@@ -538,16 +556,33 @@ export default async function MockExamPage({
           <MockExamBreadcrumb config={clientConfig} />
         </div>
 
-        <p className={`${practice ? "" : "max-sm:hidden "}mt-5 text-sm tracking-normal text-[#1f3a5f] sm:text-base`}>
-          {written && config.status !== "coming_soon"
-            ? `${getVerticalDefinition(config.verticalId)?.label ?? "Exam prep"} · ${config.examBody}`
-            : displayEyebrow}
-        </p>
-        {!practice ? (
-          <h1 className="text-3xl font-semibold sm:mt-4 tracking-tight text-balance sm:text-5xl">
-            {displayHeadline}
-          </h1>
-        ) : null}
+        {dubaiChrome && !practice ? (
+          <DubaiReraPremiumHeroBand>
+            <p className={dubaiPremium.eyebrow}>
+              {written && config.status !== "coming_soon"
+                ? `${getVerticalDefinition(config.verticalId)?.label ?? "Exam prep"} · ${config.examBody}`
+                : displayEyebrow}
+            </p>
+            <h1 className={`${dubaiPremium.heading} mt-4`}>{displayHeadline}</h1>
+            <p className={`${dubaiPremium.bodyMuted} mt-5 max-w-3xl text-sm leading-6`}>
+              Independent practice modelled on DLD&apos;s published Real Estate Brokerage Practice Guide — not official
+              exam papers. Premium Gulf study experience by UniPrep2Go.
+            </p>
+          </DubaiReraPremiumHeroBand>
+        ) : (
+          <>
+            <p className={`${practice ? "" : "max-sm:hidden "}mt-5 text-sm tracking-normal text-[#1f3a5f] sm:text-base`}>
+              {written && config.status !== "coming_soon"
+                ? `${getVerticalDefinition(config.verticalId)?.label ?? "Exam prep"} · ${config.examBody}`
+                : displayEyebrow}
+            </p>
+            {!practice ? (
+              <h1 className="text-3xl font-semibold sm:mt-4 tracking-tight text-balance sm:text-5xl">
+                {displayHeadline}
+              </h1>
+            ) : null}
+          </>
+        )}
         {isFrExamenCiviqueMockSlug(config.slug) ? (
           <div className="mt-4 max-w-3xl space-y-2">
             <p className="text-base font-medium leading-7 text-[#18140f]">{FR_EXAMEN_CIVIQUE_HERO_LINE}</p>
@@ -618,6 +653,25 @@ export default async function MockExamPage({
           </div>
         ) : null}
 
+        {dubaiChrome && !practice ? (
+          <DubaiReraPremiumPanel className="mt-6 max-w-none">
+            <OfficialSourceTrustStrip
+              className="max-w-3xl"
+              compact
+              certifier={official.certifier}
+              verifyAtUrl={official.verifyAtUrl}
+              verifyLinkLabel={civicEnrichment?.verifyOfficialSiteLabel}
+              compactBody={
+                written
+                  ? `Independent practice. The questions are ours, not from the real exam, and the ${config.passRule.passPercent}% target is a study goal. Not affiliated with ${official.certifier}.`
+                  : buildMockOfficialSourceTrustStripForConfig(clientConfig, {
+                      officialFormat: getMockSeoProfile(clientConfig).officialFormat,
+                      certifier: official.certifier,
+                    })
+              }
+            />
+          </DubaiReraPremiumPanel>
+        ) : (
         <OfficialSourceTrustStrip
           className="mt-4 max-w-3xl"
           compact
@@ -640,6 +694,7 @@ export default async function MockExamPage({
                   })
           }
         />
+        )}
         {civicExplainer?.disclaimer ? (
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[#5f5749]">{civicExplainer.disclaimer}</p>
         ) : null}
@@ -784,7 +839,13 @@ export default async function MockExamPage({
         ) : null}
 
         {showHeroAccessCta && config.status === "live" ? (
-          <CertificateLandingSection config={clientConfig} locale={civicPageLocale} />
+          dubaiChrome && !practice ? (
+            <DubaiReraPremiumPanel className="mt-10" id="certificate">
+              <CertificateLandingSection config={clientConfig} locale={civicPageLocale} />
+            </DubaiReraPremiumPanel>
+          ) : (
+            <CertificateLandingSection config={clientConfig} locale={civicPageLocale} />
+          )
         ) : null}
 
         {written ? null : (
@@ -797,6 +858,19 @@ export default async function MockExamPage({
 
 
         {written && editorialBundle ? (
+          dubaiChrome && !practice ? (
+            <>
+              <DubaiReraPremiumPanel className="mt-10">
+                <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
+              </DubaiReraPremiumPanel>
+              <DubaiReraPremiumPanel className="mt-10" id="mock-faq">
+                <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#f0dca8]">Common questions</h2>
+                <div className="mt-6">
+                  <MockExamFaqSection config={clientConfig} />
+                </div>
+              </DubaiReraPremiumPanel>
+            </>
+          ) : (
           <>
             <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />
             <section className="mt-10" id="mock-faq">
@@ -806,6 +880,7 @@ export default async function MockExamPage({
               </div>
             </section>
           </>
+          )
         ) : (
           <>
             <MockExamFeaturedFaqSection

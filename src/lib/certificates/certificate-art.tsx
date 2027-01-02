@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { isDubaiReraBrokerMockSlug } from "@/lib/dubai-rera-broker-premium";
+import { DubaiGulfCertificateArt } from "./dubai-gulf-certificate-art";
 import { formatCertificateDate, type Certificate } from "./certificate";
 
 export const CERTIFICATE_SIZE = { width: 2000, height: 1414 };
@@ -120,6 +122,9 @@ const titleSize = (title: string) => (title.length <= 34 ? 58 : title.length <= 
 
 /** The certificate, 2000 × 1414 (A4 landscape). Satori markup: flexbox only, every parent has display flex. */
 export function CertificateArt({ certificate, host }: { certificate: Certificate; host: string }) {
+  if (isDubaiReraBrokerMockSlug(certificate.examSlug)) {
+    return <DubaiGulfCertificateArt certificate={certificate} host={host} />;
+  }
   const { name, examTitle, score, correct, total, issuedAt, id } = certificate;
   const date = formatCertificateDate(issuedAt);
   return (

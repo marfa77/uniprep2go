@@ -648,6 +648,20 @@ const SLUG_RESOURCES: Partial<Record<string, BodyResource>> = {
     certifier: "California Department of Real Estate (DRE)",
     verifyAtUrl: "https://www.dre.ca.gov",
   },
+  "dubai-rera-broker-readiness-check": {
+    certifier: "Dubai Land Department (DLD) / RERA",
+    verifyAtUrl: "https://dubailand.gov.ae/en/eservices/exam-registration/?tr-id=28877",
+    sources: [
+      {
+        label: "DLD — Real Estate Brokerage Exam registration",
+        url: "https://dubailand.gov.ae/en/eservices/exam-registration/?tr-id=28877",
+      },
+      {
+        label: "DLD — Issuance of a real estate professional practice card",
+        url: "https://dubailand.gov.ae/en/eservices/request-for-issuing-a-real-estate-activity-practice-card/",
+      },
+    ],
+  },
   "fl-real-estate-readiness-check": {
     certifier: "Florida Real Estate Commission / DBPR",
     verifyAtUrl: "https://www.myfloridalicense.com/DBPR/real-estate-commission/",

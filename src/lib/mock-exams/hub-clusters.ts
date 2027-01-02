@@ -99,6 +99,7 @@ export const googleHeadExamSlugs = [
   "water-treatment-operator-1-readiness-check",
   "electrical-journeyman-readiness-check",
   "nha-cpt-phlebotomy-readiness-check",
+  "dubai-rera-broker-readiness-check",
   "fl-real-estate-readiness-check",
   "servsafe-manager-mock",
 ] as const;

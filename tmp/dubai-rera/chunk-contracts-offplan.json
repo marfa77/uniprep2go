@@ -1,0 +1,2327 @@
+[
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-001",
+    "topicId": "contracts-offplan",
+    "prompt": "In Dubai sales brokerage, Contract A (Form A) is primarily an agreement between",
+    "options": [
+      {
+        "id": "a",
+        "text": "The property owner and the brokerage appointing it to market the unit"
+      },
+      {
+        "id": "b",
+        "text": "The buyer and the seller fixing the final transfer price"
+      },
+      {
+        "id": "c",
+        "text": "Two brokerages splitting commission on the same listing"
+      },
+      {
+        "id": "d",
+        "text": "The developer and DLD registering an off-plan project"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "DLD's smart Contract A sits between the seller (owner) and the brokerage. It records the mandate to market the property under RERA rules, not the buyer–seller sale itself.",
+    "distractorExplanations": {
+      "b": "Buyer–seller price and transfer terms are captured in Contract F (MOU / unified sale contract), not in Contract A.",
+      "c": "Broker-to-broker sharing is the co-broking theme (historically Form I), not the owner listing mandate.",
+      "d": "Developer project registration is a separate RERA/developer compliance track from an owner listing contract."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-002",
+    "topicId": "contracts-offplan",
+    "prompt": "A broker wants to advertise a villa on portals after signing Contract A. Before publishing, the listing should typically show",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the broker's mobile number and generic photos without a permit reference"
+      },
+      {
+        "id": "b",
+        "text": "A valid Trakheesi / advertising permit (Madmoun) tied to the authorised listing"
+      },
+      {
+        "id": "c",
+        "text": "The buyer's Form B reference instead of any marketing authorisation"
+      },
+      {
+        "id": "d",
+        "text": "An Oqood number in place of any advertising approval for ready property"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Dubai brokerage advertising is permit-controlled. Brokers market with an authorised permit (commonly discussed as Madmoun / Trakheesi advertising approval) linked to the listing, not anonymous ads.",
+    "distractorExplanations": {
+      "a": "Publishing without permit linkage breaches advertising rules even if photos look professional.",
+      "c": "Form B documents buyer representation; it does not replace advertising authorisation for the listing.",
+      "d": "Oqood relates to off-plan interim registration, not a substitute for ready-property advertising permits."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-003",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract B (Form B) in a purchase transaction mainly documents",
+    "options": [
+      {
+        "id": "a",
+        "text": "The seller's exclusive right to list with three brokerages at once"
+      },
+      {
+        "id": "b",
+        "text": "The memorandum between buyer and seller on transfer mechanics"
+      },
+      {
+        "id": "c",
+        "text": "The buyer's engagement of a broker and search / representation terms"
+      },
+      {
+        "id": "d",
+        "text": "Escrow account details between the developer and the escrow agent"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Contract B is the buyer–broker agreement: it records the buyer's appointment, requirements, and brokerage terms while the buyer searches or negotiates.",
+    "distractorExplanations": {
+      "a": "Multi-broker seller mandates are seller-side listing issues under Contract A, not buyer representation.",
+      "b": "Buyer–seller transfer terms are Contract F territory once parties agree on the deal.",
+      "d": "Developer escrow structures are governed by off-plan escrow law, not Form B."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-004",
+    "topicId": "contracts-offplan",
+    "prompt": "Under common Dubai practice, Contract F (Form F) is best described as",
+    "options": [
+      {
+        "id": "a",
+        "text": "A tenancy renewal filed through Ejari"
+      },
+      {
+        "id": "b",
+        "text": "A co-broking split sheet between two agent BRNs only"
+      },
+      {
+        "id": "c",
+        "text": "A police good-conduct certificate for broker card renewal"
+      },
+      {
+        "id": "d",
+        "text": "The unified sale contract / MOU between seller and buyer on the transaction"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Contract F is the sale agreement between seller and buyer (often called the MOU or unified sale contract). It anchors price, parties, and transfer steps before DLD registration.",
+    "distractorExplanations": {
+      "a": "Ejari handles lease registration, not primary sale contracts between transacting parties.",
+      "b": "Agent-to-agent commission sharing may use separate arrangements; the core sale MOU is Contract F.",
+      "c": "Good conduct certificates support licensing, not property sale documentation."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-005",
+    "topicId": "contracts-offplan",
+    "prompt": "Two brokerages cooperate on one deal: Agency X holds the seller's Contract A and Agency Y brings the buyer. Industry practice often expects",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only a verbal handshake because DLD records both brokers on Contract F"
+      },
+      {
+        "id": "b",
+        "text": "A written co-broking understanding (historically Form I) on how commission is shared"
+      },
+      {
+        "id": "c",
+        "text": "That the buyer signs two separate Contract A forms"
+      },
+      {
+        "id": "d",
+        "text": "That escrow payments go directly to the cooperating broker's personal account"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "When two brokerages share a transaction, a broker-to-broker co-broking agreement (widely called Form I) should set commission splits and duties even though Contract F names both agents.",
+    "distractorExplanations": {
+      "a": "Contract F identifies brokers but does not replace a clear inter-broker remuneration agreement.",
+      "c": "Contract A is a seller listing mandate; buyers do not sign listing contracts.",
+      "d": "Sale proceeds and escrow flows follow developer/escrow or transaction rules, not informal broker accounts."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-006",
+    "topicId": "contracts-offplan",
+    "prompt": "A seller asks to end a Contract A mandate immediately with no notice. The broker should explain that legacy Form U style termination commonly required",
+    "options": [
+      {
+        "id": "a",
+        "text": "Instant termination the moment the seller sends a WhatsApp message"
+      },
+      {
+        "id": "b",
+        "text": "No notice because smart contracts cannot be cancelled digitally"
+      },
+      {
+        "id": "c",
+        "text": "Written notice with a minimum notice period (often cited as seven days on legacy Form U)"
+      },
+      {
+        "id": "d",
+        "text": "Only the buyer's consent on Contract F before any listing ends"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Historical RERA Form U was a termination notice for brokerage agreements, with market sources citing at least seven days' written notice; many cancellations now run through Dubai REST / Dubai Brokers, but notice concepts still matter.",
+    "distractorExplanations": {
+      "a": "Informal messages alone do not match documented termination procedures brokers are trained on.",
+      "b": "DLD digital channels include cancel flows on recorded contracts; the issue is notice and entitlement, not impossibility.",
+      "d": "Listing mandates are between seller and broker; buyer Contract F is separate unless deal terms intertwine."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-007",
+    "topicId": "contracts-offplan",
+    "prompt": "DLD's current Real Estate Brokerage Practice Guide emphasises smart contracts A, B, and F for sales. A broker explaining Form I should say",
+    "options": [
+      {
+        "id": "a",
+        "text": "Form I is the only contract DLD publishes for every sale"
+      },
+      {
+        "id": "b",
+        "text": "Form I is filed at Oqood before any SPA is signed"
+      },
+      {
+        "id": "c",
+        "text": "Form I replaces Contract F when both agents sign"
+      },
+      {
+        "id": "d",
+        "text": "Form I is not listed in the current Practice Guide but co-broking terms should still be agreed in writing"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The November 2024 brokerage practice guide centres on Contracts A, B, and F. Form I remains a market term for broker-to-broker agreements whose formal DLD workflow status is less documented—written co-broke terms remain best practice.",
+    "distractorExplanations": {
+      "a": "Sales still rest on the A/B/F smart contract framework per current DLD guidance.",
+      "b": "Oqood registers off-plan units with DLD, unrelated to naming an inter-broker Form I.",
+      "c": "Contract F remains the buyer–seller sale agreement; broker splits do not replace it."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-008",
+    "topicId": "contracts-offplan",
+    "prompt": "An off-plan buyer pays instalments to a developer market-wide described as compliant with Law No. 8 of 2007. Those collections should flow",
+    "options": [
+      {
+        "id": "a",
+        "text": "Into an approved escrow account for the project before the developer uses funds per escrow rules"
+      },
+      {
+        "id": "b",
+        "text": "Into the developer's general corporate account before registration"
+      },
+      {
+        "id": "c",
+        "text": "Directly to the selling broker as proof of reservation"
+      },
+      {
+        "id": "d",
+        "text": "To DLD at the moment the buyer visits the sales gallery"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Law No. 8 of 2007 established escrow controls for off-plan sales: buyer payments for registered projects are tied to escrow accounts, limiting premature developer use of funds.",
+    "distractorExplanations": {
+      "b": "Pooling off-plan buyer money outside escrow contradicts the escrow law's consumer-protection purpose.",
+      "c": "Broker accounts must not receive buyer purchase instalments meant for the development.",
+      "d": "DLD oversees registration and regulation; buyer instalments route through escrow banking arrangements."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-009",
+    "topicId": "contracts-offplan",
+    "prompt": "Oqood registration for an off-plan unit primarily gives the buyer",
+    "options": [
+      {
+        "id": "a",
+        "text": "Immediate full title identical to a completed villa without further steps"
+      },
+      {
+        "id": "b",
+        "text": "A tenancy contract registrable the same day in Ejari as owner-occupier"
+      },
+      {
+        "id": "c",
+        "text": "Interim / pre-registration in DLD's off-plan system linking the buyer to the unit pending completion"
+      },
+      {
+        "id": "d",
+        "text": "Exemption from any future DLD transfer fee on resale"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Oqood is Dubai's interim registration pathway for off-plan sales under the off-plan property framework (Law No. 13 of 2008 theme), recording the buyer's interest before final completion transfer.",
+    "distractorExplanations": {
+      "a": "Final title transfer follows completion and applicable registration steps, not day-one full ownership parity.",
+      "b": "Ejari governs leases; Oqood addresses purchase pre-registration, not instant landlord status.",
+      "d": "Transfer fees on later resale follow then-current DLD tariff guidance; Oqood does not erase fees by itself."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-010",
+    "topicId": "contracts-offplan",
+    "prompt": "Before marketing an off-plan tower, a developer typically must hold",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only a generic trade licence with no real-estate-specific registration"
+      },
+      {
+        "id": "b",
+        "text": "An Ejari bulk registration for every unbuilt floor plan"
+      },
+      {
+        "id": "c",
+        "text": "A broker practice card issued to the developer's security guard"
+      },
+      {
+        "id": "d",
+        "text": "RERA/DLD registration for the project and escrow setup as required for lawful off-plan sales"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Developers selling off-plan in Dubai operate under RERA project registration, escrow account rules, and related DLD oversight—brokers should transact only on lawfully registered projects.",
+    "distractorExplanations": {
+      "a": "A general commercial licence alone does not substitute registered real-estate project status.",
+      "b": "Ejari is for lease contracts, not developer project marketing clearance.",
+      "c": "Broker cards regulate individual brokers; they are not a developer project approval."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-011",
+    "topicId": "contracts-offplan",
+    "prompt": "A buyer reserves an off-plan apartment. The broker should ensure the buyer receives at minimum",
+    "options": [
+      {
+        "id": "a",
+        "text": "A developer SPA aligned with registered project data and payment schedule into escrow"
+      },
+      {
+        "id": "b",
+        "text": "A social-media advert screenshot as the sole contract evidence"
+      },
+      {
+        "id": "c",
+        "text": "Only Form A signed by the buyer as seller"
+      },
+      {
+        "id": "d",
+        "text": "Form I signed solely between the buyer and DLD"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Off-plan purchases are documented in the developer's Sale and Purchase Agreement (SPA) with project, payment, and completion terms, with payments directed per escrow requirements for registered projects.",
+    "distractorExplanations": {
+      "b": "Marketing creatives are not a substitute for a signed SPA and regulatory registration trail.",
+      "c": "Contract A is a seller–broker listing form, not the buyer's developer purchase contract.",
+      "d": "Form I is broker-to-broker; buyers do not sign it with DLD."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-012",
+    "topicId": "contracts-offplan",
+    "prompt": "Simsari and related DLD verification tools are used at a high level to",
+    "options": [
+      {
+        "id": "a",
+        "text": "Calculate the 4% transfer fee automatically for every country worldwide"
+      },
+      {
+        "id": "b",
+        "text": "Confirm brokerage listings and permits align with authorised property data before marketing"
+      },
+      {
+        "id": "c",
+        "text": "Replace Contract F entirely for secondary sales"
+      },
+      {
+        "id": "d",
+        "text": "Register short-term holiday lets without owner consent"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Brokerage exam syllabi reference verifying listings through DLD channels (including Simsari-style listing verification) so advertised units match authorised records and permits.",
+    "distractorExplanations": {
+      "a": "DLD transfer fee tools may assist calculators, but Simsari's core broker use is listing/authority verification, not global tax.",
+      "c": "Smart Contract F still records the sale; verification systems support compliance upstream.",
+      "d": "Holiday-home rules are separate from listing verification for standard brokerage sales."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-013",
+    "topicId": "contracts-offplan",
+    "prompt": "When citing the DLD property transfer fee on a ready sale, brokers commonly state",
+    "options": [
+      {
+        "id": "a",
+        "text": "Zero percent because VAT covers all transfer costs"
+      },
+      {
+        "id": "b",
+        "text": "One percent paid only by the listing agent personally"
+      },
+      {
+        "id": "c",
+        "text": "Fifteen percent withheld from the broker's commission only"
+      },
+      {
+        "id": "d",
+        "text": "Four percent of the sale price as widely published on DLD transfer-fee guidance (plus other applicable fees)"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "DLD's publicly cited transfer fee for property transfers is commonly taught as four percent of the transaction value, subject to official fee schedules and updates brokers must confirm live.",
+    "distractorExplanations": {
+      "a": "VAT and transfer fees are distinct charges in Dubai conveyancing education.",
+      "b": "Fee liability follows DLD allocation between parties per practice, not a single agent-only one percent rule.",
+      "c": "Transfer fees are transaction-based on value, not a flat commission withholding rule."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-014",
+    "topicId": "contracts-offplan",
+    "prompt": "A listing broker uploads photos before Contract A is signed. RERA-aligned practice requires",
+    "options": [
+      {
+        "id": "a",
+        "text": "Advertising only after the mandated contracts and advertising permit path for that listing"
+      },
+      {
+        "id": "b",
+        "text": "Marketing may start freely until the first viewing occurs"
+      },
+      {
+        "id": "c",
+        "text": "Using another company's permit number if the photos are unique"
+      },
+      {
+        "id": "d",
+        "text": "Skipping permits for properties above AED 10 million"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Brokers must link marketing to authorised contracts and advertising permits; premature or unpermitted advertising is a core compliance breach in Dubai brokerage training.",
+    "distractorExplanations": {
+      "b": "Viewings do not cure missing mandates or permits.",
+      "c": "Permit numbers are listing-specific; borrowing another property's permit is falsification risk.",
+      "d": "High value does not waive Trakheesi / advertising rules."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-015",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract A typically includes practical fields brokers must reconcile with Trakheesi, such as",
+    "options": [
+      {
+        "id": "a",
+        "text": "The owner's passport colours only"
+      },
+      {
+        "id": "b",
+        "text": "Property details, mandate type, duration, and commission terms consistent with the permit"
+      },
+      {
+        "id": "c",
+        "text": "The buyer's mortgage margin from a foreign bank exclusively"
+      },
+      {
+        "id": "d",
+        "text": "A clause exempting the broker from all RERA advertising rules"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Listing contracts capture property identifiers, exclusivity or openness, term, and remuneration so the same data can match the advertising permit and DLD records.",
+    "distractorExplanations": {
+      "a": "Cosmetic ID details are not the compliance core of the smart contract.",
+      "c": "Buyer finance may appear later in the transaction, not as the listing contract's main object.",
+      "d": "Parties cannot contract out of mandatory RERA advertising and brokerage regulations."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-016",
+    "topicId": "contracts-offplan",
+    "prompt": "A buyer signs Contract B then finds a unit through another channel. The broker should clarify that Contract B",
+    "options": [
+      {
+        "id": "a",
+        "text": "Transfers escrow funds from the developer to the buyer"
+      },
+      {
+        "id": "b",
+        "text": "Automatically voids every other Dubai property contract system-wide"
+      },
+      {
+        "id": "c",
+        "text": "May define search duties, fees, and when remuneration is earned per its written terms"
+      },
+      {
+        "id": "d",
+        "text": "Replaces the need for any Contract F if the buyer likes the unit"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Buyer representation agreements set scope, duration, and commission entitlements. Brokers must explain when their fee arises even if the buyer uses multiple sources.",
+    "distractorExplanations": {
+      "a": "Escrow mechanics sit with developer/escrow agents under off-plan law, not Form B alone.",
+      "b": "Contract B binds the parties who sign it; it does not erase unrelated contracts globally.",
+      "d": "A completed purchase still needs the buyer–seller Contract F (and registration) regardless of Form B."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-017",
+    "topicId": "contracts-offplan",
+    "prompt": "On Contract F, recording both the seller's broker and the buyer's broker mainly helps DLD",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trace which registered brokers participated in the regulated sale transaction"
+      },
+      {
+        "id": "b",
+        "text": "Eliminate the need for any broker practice cards"
+      },
+      {
+        "id": "c",
+        "text": "Waive the buyer's mortgage approval requirements"
+      },
+      {
+        "id": "d",
+        "text": "Convert the sale automatically into a nine-year lease"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Contract F captures transaction parties including each side's broker, supporting RERA oversight and commission dispute fact-finding.",
+    "distractorExplanations": {
+      "b": "Practice cards remain mandatory for brokers regardless of Contract F fields.",
+      "c": "Finance approval is a lender process, not embedded in DLD sale form mechanics.",
+      "d": "Sale contracts do not auto-convert to long leases; leasing uses separate tenancy instruments."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-018",
+    "topicId": "contracts-offplan",
+    "prompt": "Law No. 13 of 2008 (off-plan property framework) is most relevant when a broker",
+    "options": [
+      {
+        "id": "a",
+        "text": "Renews a residential Ejari for a tenant"
+      },
+      {
+        "id": "b",
+        "text": "Sells units in a project still under construction with interim registration concepts"
+      },
+      {
+        "id": "c",
+        "text": "Obtains a parking fine clearance certificate"
+      },
+      {
+        "id": "d",
+        "text": "Registers a memorandum only between two co-working desks"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Off-plan brokerage hinges on Law No. 13 of 2008 themes: registered projects, SPAs, Oqood-style interim registration, and protections around incomplete properties.",
+    "distractorExplanations": {
+      "a": "Ejari implements Law No. 26 of 2007 tenancy registration, not off-plan developer sales.",
+      "c": "Traffic fines are unrelated to off-plan property regulation.",
+      "d": "Incidental office leases are not the statutory focus of off-plan property law."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-019",
+    "topicId": "contracts-offplan",
+    "prompt": "An escrow agent for an off-plan project functions to",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prepare Form A for every buyer viewing"
+      },
+      {
+        "id": "b",
+        "text": "Issue broker BRNs to sales gallery staff"
+      },
+      {
+        "id": "c",
+        "text": "Hold buyer payments separately and release them per approved construction milestones"
+      },
+      {
+        "id": "d",
+        "text": "Set the 4% transfer fee rate by private negotiation"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Escrow agents safeguard buyer funds under Law No. 8 of 2007, disbursing to developers only under supervised conditions tied to project progress.",
+    "distractorExplanations": {
+      "a": "Form A is owner–broker listing documentation, not escrow agent work.",
+      "b": "BRN issuance is DLD/RERA licensing, not escrow banking duty.",
+      "d": "DLD publishes transfer fee guidance; escrow agents do not set statutory transfer percentages."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-020",
+    "topicId": "contracts-offplan",
+    "prompt": "If a seller cancels Contract A through Dubai REST, the broker should warn that",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cancellation converts Contract F into a lease instantly"
+      },
+      {
+        "id": "b",
+        "text": "Cancellation always erases every past commission claim automatically"
+      },
+      {
+        "id": "c",
+        "text": "Cancellation requires paying DLD a 4% penalty on the listing price immediately"
+      },
+      {
+        "id": "d",
+        "text": "Cancellation may be free administratively yet commission entitlements can survive per agreement and RERA bylaws if the broker procured the buyer"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "DLD notes no RERA fee for some cancellation pathways, but brokerage bylaws discuss remuneration surviving termination unless fraud or gross negligence—practice exam themes stress reading termination clauses.",
+    "distractorExplanations": {
+      "a": "Listing cancellation does not morph an unrelated sale MOU into tenancy.",
+      "b": "Entitlements depend on facts and contract law themes, not automatic wipeout on cancel tap.",
+      "c": "Transfer fee percentages apply to property transfers, not listing cancellation taps."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-021",
+    "topicId": "contracts-offplan",
+    "prompt": "Form U references in legacy training materials usually identify it as",
+    "options": [
+      {
+        "id": "a",
+        "text": "A unilateral upgrade from tenant to owner without fees"
+      },
+      {
+        "id": "b",
+        "text": "A termination notice form for listed brokerage agreement types with identified signatories"
+      },
+      {
+        "id": "c",
+        "text": "The developer's construction completion certificate"
+      },
+      {
+        "id": "d",
+        "text": "A mortgage offer letter from a UAE bank"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Form U circulated historically as RERA's termination notice for agreements such as Form A or B, requiring original signatories and stated reasons, though digital cancel routes now supplement paper.",
+    "distractorExplanations": {
+      "a": "Ownership upgrade follows purchase registration, not a unilateral Form U.",
+      "c": "Completion certificates come from contractors/DLD processes, not brokerage Form U.",
+      "d": "Banks issue finance offers; Form U is brokerage termination paperwork."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-022",
+    "topicId": "contracts-offplan",
+    "prompt": "A broker markets a unit claiming 'DLD-verified' without checking Simsari/Trakheesi. This mainly risks",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only a stylistic MLS violation with no RERA effect"
+      },
+      {
+        "id": "b",
+        "text": "Automatic doubling of the buyer's escrow balance"
+      },
+      {
+        "id": "c",
+        "text": "Advertising non-authorised or mismatched property data contrary to brokerage regulations"
+      },
+      {
+        "id": "d",
+        "text": "Immediate issuance of a second Contract A to the buyer"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Listing verification requirements exist so marketing matches DLD-authorised property and permit data; skipping checks is a regulatory advertising breach.",
+    "distractorExplanations": {
+      "a": "RERA treats false or unverified advertising seriously beyond cosmetic MLS etiquette.",
+      "b": "Escrow balances follow SPA payments, not verification negligence.",
+      "d": "Buyers do not receive seller listing contracts; Contract A is seller-side."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-023",
+    "topicId": "contracts-offplan",
+    "prompt": "For a ready resale, after Contract F is signed the next major DLD milestone is commonly",
+    "options": [
+      {
+        "id": "a",
+        "text": "Oqood only, with no trustee transfer"
+      },
+      {
+        "id": "b",
+        "text": "Re-signing Contract A with the buyer as pseudo-seller"
+      },
+      {
+        "id": "c",
+        "text": "Ejari mandatory registration of the seller as tenant"
+      },
+      {
+        "id": "d",
+        "text": "Property transfer registration at DLD/trustee with applicable fees such as the commonly cited 4% transfer component"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Secondary ready-property sales move from Contract F to trustee/DLD transfer and fee payment, distinct from off-plan Oqood interim steps.",
+    "distractorExplanations": {
+      "a": "Oqood targets off-plan interim interests; ready transfers use the standard transfer pathway.",
+      "b": "Contract A lists property for sale; it is not re-signed flipping seller/buyer roles at closing.",
+      "c": "Ejari applies when creating a lease, not as a mandatory mirror of every sale MOU."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-024",
+    "topicId": "contracts-offplan",
+    "prompt": "Exclusive Contract A means, in exam-level Dubai practice, the seller generally",
+    "options": [
+      {
+        "id": "a",
+        "text": "Appoints the brokerage under exclusive terms defined in the contract, limiting parallel mandates per the agreement"
+      },
+      {
+        "id": "b",
+        "text": "May list the same unit with unlimited brokerages without disclosure"
+      },
+      {
+        "id": "c",
+        "text": "Cannot sell to any buyer introduced by anyone without a new DLD law"
+      },
+      {
+        "id": "d",
+        "text": "Must lease the property for ten years minimum"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Exclusive mandates concentrate marketing rights and commission expectations with one brokerage for a defined term, a core Contract A concept in brokerage training.",
+    "distractorExplanations": {
+      "b": "Undisclosed multi-listing contradicts exclusivity and permit integrity.",
+      "c": "Sale rights follow contract and procurement rules, not a blanket ban on all outside introductions without nuance.",
+      "d": "Sales mandates do not impose long mandatory leases."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-025",
+    "topicId": "contracts-offplan",
+    "prompt": "Co-broking under Form I themes should address",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replacing the developer's escrow bank without DLD notice"
+      },
+      {
+        "id": "b",
+        "text": "The tenant's Ejari renewal date exclusively"
+      },
+      {
+        "id": "c",
+        "text": "Commission split, responsibilities, and which agency holds the permit-linked listing"
+      },
+      {
+        "id": "d",
+        "text": "Eliminating Contract B for the buyer"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Inter-broker agreements clarify who marketed, who introduced the buyer, and how remuneration divides—reducing RERA dispute exposure.",
+    "distractorExplanations": {
+      "a": "Escrow bank changes require formal regulatory processes, not side letters between agents.",
+      "b": "Ejari renewals belong to landlord–tenant administration.",
+      "d": "Buyers still sign Contract B when represented; co-broke does not delete buyer agency."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-026",
+    "topicId": "contracts-offplan",
+    "prompt": "Madmoun in broker conversations most often refers to",
+    "options": [
+      {
+        "id": "a",
+        "text": "An Oqood duplicate certificate for completed warehouses only"
+      },
+      {
+        "id": "b",
+        "text": "A European mortgage stress-test acronym"
+      },
+      {
+        "id": "c",
+        "text": "The police good-conduct certificate for brokers"
+      },
+      {
+        "id": "d",
+        "text": "The advertising permit system linked to authorised property marketing"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Training materials tie Madmoun to Trakheesi advertising authorisation so each published listing carries a traceable permit.",
+    "distractorExplanations": {
+      "a": "Oqood serves off-plan registration broadly, not a Madmoun synonym.",
+      "b": "Madmoun is UAE marketing compliance jargon, not a foreign mortgage test.",
+      "c": "Police certificates support licensing cards, not advert permit names."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-027",
+    "topicId": "contracts-offplan",
+    "prompt": "Law No. 7 of 2006 is syllabus-linked when brokers explain",
+    "options": [
+      {
+        "id": "a",
+        "text": "General property registration and ownership transfer frameworks in Dubai"
+      },
+      {
+        "id": "b",
+        "text": "Food-handler permits in hotel kitchens"
+      },
+      {
+        "id": "c",
+        "text": "Import duties on automobiles"
+      },
+      {
+        "id": "d",
+        "text": "Only short-stay hotel licensing"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Property registration law (Law No. 7 of 2006) underpins how Dubai records ownership after a lawful transfer, connecting to Contract F outcomes.",
+    "distractorExplanations": {
+      "b": "Municipal food rules are outside real-estate registration law.",
+      "c": "Customs automobile duties are unrelated to DLD title registration.",
+      "d": "Hotel stay licensing is hospitality regulation, not property registration statute."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-028",
+    "topicId": "contracts-offplan",
+    "prompt": "A developer without an approved escrow account for a registered off-plan project should be described to buyers as",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fully compliant if brochures are glossy"
+      },
+      {
+        "id": "b",
+        "text": "Non-compliant with escrow requirements brokers must not treat as a normal lawful collection path"
+      },
+      {
+        "id": "c",
+        "text": "Compliant once the broker receives a Form I copy"
+      },
+      {
+        "id": "d",
+        "text": "Compliant if Contract A is exclusive"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Brokers should steer buyers toward projects that meet escrow and registration requirements; collecting off-plan payments outside approved escrow defeats Law No. 8 of 2007 protections.",
+    "distractorExplanations": {
+      "a": "Marketing quality never substitutes for escrow compliance.",
+      "c": "Form I is inter-broker; it cannot cure missing developer escrow.",
+      "d": "Seller listing exclusivity does not validate developer payment channels."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-029",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract F payment schedule clauses typically interact with",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cancellation of every RERA advertising permit in the UAE"
+      },
+      {
+        "id": "b",
+        "text": "The broker's annual exam fee of AED 700 only"
+      },
+      {
+        "id": "c",
+        "text": "Automatic Ejari creation for the seller"
+      },
+      {
+        "id": "d",
+        "text": "Trustee transfer timing and buyer finance drawdowns agreed in the MOU"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Sale MOUs set when deposits, balances, and trustee appointments occur, aligning buyer, seller, and broker expectations before DLD transfer.",
+    "distractorExplanations": {
+      "a": "Other permits continue independently; one sale does not void national advertising infrastructure.",
+      "b": "Broker exam fees are personal licensing costs, not MOU payment schedules.",
+      "c": "Ejari arises in leasing scenarios, not as an automatic by-product of every MOU clause."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-030",
+    "topicId": "contracts-offplan",
+    "prompt": "When both brokerages claim commission after a co-broke, RERA-themed guidance stresses",
+    "options": [
+      {
+        "id": "a",
+        "text": "Written Form I-style splits and who concluded the deal under brokerage bylaws themes"
+      },
+      {
+        "id": "b",
+        "text": "Whichever agent spoke last on WhatsApp always wins entirely"
+      },
+      {
+        "id": "c",
+        "text": "The buyer chooses commission allocations in Contract B secretly"
+      },
+      {
+        "id": "d",
+        "text": "Developers adjudicate secondary commission disputes by default"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Documented co-broke terms plus 'who effected the sale' principles reduce arbitrary commission fights examined in brokerage courses.",
+    "distractorExplanations": {
+      "b": "Informal chat order is not a statutory commission rule.",
+      "c": "Buyers should not secretly allocate broker fees unrelated to disclosed representation terms.",
+      "d": "Developer roles focus on project sales governance, not every resale commission fight."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-031",
+    "topicId": "contracts-offplan",
+    "prompt": "Oqood differs from final transfer registration because Oqood",
+    "options": [
+      {
+        "id": "a",
+        "text": "Is only for commercial warehouses in free zones outside Dubai"
+      },
+      {
+        "id": "b",
+        "text": "Records interim buyer interest in off-plan inventory before completion registration"
+      },
+      {
+        "id": "c",
+        "text": "Requires no SPA or developer registration"
+      },
+      {
+        "id": "d",
+        "text": "Automatically pays the 4% fee without trustee involvement later"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Interim off-plan registration protects buyers during construction; completion still triggers further registration and fee steps brokers must explain honestly.",
+    "distractorExplanations": {
+      "a": "Oqood is taught as a Dubai off-plan DLD instrument, not a non-Dubai warehouse-only tool.",
+      "c": "Lawful Oqood flows follow registered projects and purchase documentation.",
+      "d": "Transfer fees are assessed on applicable transfers per DLD schedules, not auto-paid at Oqood with zero later steps."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-032",
+    "topicId": "contracts-offplan",
+    "prompt": "A buyer representation Contract B duration field matters because",
+    "options": [
+      {
+        "id": "a",
+        "text": "It replaces the developer escrow milestone chart"
+      },
+      {
+        "id": "b",
+        "text": "It sets the DLD transfer fee percentage permanently"
+      },
+      {
+        "id": "c",
+        "text": "It defines how long the agency relationship and search mandate run before lapse or renewal"
+      },
+      {
+        "id": "d",
+        "text": "It is decorative if the broker is famous online"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Term clauses control when the buyer–broker duties end and when extension or new contracts are needed—standard agency literacy.",
+    "distractorExplanations": {
+      "a": "Escrow charts come from developer/SPA/registrar processes.",
+      "b": "Transfer fees are set by DLD policy, not individual Form B durations.",
+      "d": "Reputation does not override written term limits in regulated contracts."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-033",
+    "topicId": "contracts-offplan",
+    "prompt": "Brokers explaining SPA warranties should note SPAs with developers",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set unit specs, payment plan, completion timing, and remedies within registered project rules"
+      },
+      {
+        "id": "b",
+        "text": "Eliminate RERA oversight once signed in a café"
+      },
+      {
+        "id": "c",
+        "text": "Transfer the broker's practice card to the buyer"
+      },
+      {
+        "id": "d",
+        "text": "Are interchangeable with Form I between brokers"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Developer SPAs are the substantive purchase contract for off-plan units, aligned to registered project disclosures and escrow collection rules.",
+    "distractorExplanations": {
+      "b": "RERA/DLD oversight continues; private café signing does not exempt the project.",
+      "c": "Practice cards are personal broker licences, not assignable in SPAs.",
+      "d": "Form I addresses broker splits; SPAs bind developer and purchaser."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-034",
+    "topicId": "contracts-offplan",
+    "prompt": "Using another broker's permit number on your advert is primarily a problem because",
+    "options": [
+      {
+        "id": "a",
+        "text": "It increases the transfer fee to eight percent automatically"
+      },
+      {
+        "id": "b",
+        "text": "It misstates advertising authorisation and property linkage under Trakheesi rules"
+      },
+      {
+        "id": "c",
+        "text": "It forces immediate Oqood cancellation for ready villas"
+      },
+      {
+        "id": "d",
+        "text": "It converts Contract B into Form U automatically"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Permit numbers must match the authorised listing and brokerage; misusing permits is falsified advertising, a high-priority exam ethics topic.",
+    "distractorExplanations": {
+      "a": "Transfer fee rates do not double because of permit fraud—that is a different violation category.",
+      "c": "Oqood cancellation is unrelated to stealing advert permits on ready stock.",
+      "d": "Contract types do not auto-convert because of permit misuse."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-035",
+    "topicId": "contracts-offplan",
+    "prompt": "DLD trustee centres enter the Contract F workflow when",
+    "options": [
+      {
+        "id": "a",
+        "text": "A tenant registers Ejari on day one of marketing"
+      },
+      {
+        "id": "b",
+        "text": "A broker first applies for a BRN"
+      },
+      {
+        "id": "c",
+        "text": "Parties proceed to transfer registration, NOC collection, and fee payment steps"
+      },
+      {
+        "id": "d",
+        "text": "Developers skip escrow entirely"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "After MOU terms firm up, trustee appointment handles transfer mechanics and commonly cited fees such as the 4% transfer component on ready sales.",
+    "distractorExplanations": {
+      "a": "Ejari marketing-day registration is not the standard sale sequence.",
+      "b": "BRN issuance precedes practice but is not the trustee's Contract F trigger point.",
+      "d": "Skipping escrow contradicts off-plan law, not a trustee shortcut."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-036",
+    "topicId": "contracts-offplan",
+    "prompt": "A non-exclusive Contract A allows discussion of",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ignoring Contract F once any viewing happens"
+      },
+      {
+        "id": "b",
+        "text": "Advertising without any permit because non-exclusive means informal"
+      },
+      {
+        "id": "c",
+        "text": "Buyers paying escrow to the seller's personal wallet"
+      },
+      {
+        "id": "d",
+        "text": "Multiple brokers potentially marketing with clear disclosure and permit discipline per agreement"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Non-exclusive mandates permit multiple listings only within disclosure and advertising rules—permits and accurate data remain mandatory.",
+    "distractorExplanations": {
+      "a": "Viewings never replace Contract F for binding sale terms.",
+      "b": "Non-exclusive does not mean permit-free marketing.",
+      "c": "Off-plan escrow rules still apply regardless of listing exclusivity."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-037",
+    "topicId": "contracts-offplan",
+    "prompt": "RERA developer registration at syllabus level means the project is",
+    "options": [
+      {
+        "id": "a",
+        "text": "Exempt from every SPA written disclosure"
+      },
+      {
+        "id": "b",
+        "text": "Recognised in DLD/RERA systems so brokers can check lawful off-plan marketing status"
+      },
+      {
+        "id": "c",
+        "text": "Allowed to collect cash without receipts"
+      },
+      {
+        "id": "d",
+        "text": "Automatically completed and transferred on day one"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Registered projects appear in regulatory datasets brokers must verify before taking bookings or advertising inventory.",
+    "distractorExplanations": {
+      "a": "SPAs still disclose unit and payment terms; registration does not delete disclosures.",
+      "c": "Cash without audit trail violates escrow and consumer-protection themes.",
+      "d": "Registration marks authorised sales, not finished buildings."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-038",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract A commission fields should be explained to sellers as",
+    "options": [
+      {
+        "id": "a",
+        "text": "Always void the moment the seller opens Dubai REST"
+      },
+      {
+        "id": "b",
+        "text": "Suggestions with no effect after the first Instagram story"
+      },
+      {
+        "id": "c",
+        "text": "Binding remuneration terms that may survive early cancellation if the broker procured the buyer, per contract and bylaw themes"
+      },
+      {
+        "id": "d",
+        "text": "Payable only in foreign currency per RERA mandate"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Commission education is central to Forms A/B training: cancellation ease differs from entitlement elimination.",
+    "distractorExplanations": {
+      "a": "Digital cancel changes appointment status but not automatic fee wipeout in every scenario.",
+      "b": "Social posts do not erase negotiated commission clauses.",
+      "d": "AED transactions are standard; no generic foreign-currency mandate exists in basic syllabus."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-039",
+    "topicId": "contracts-offplan",
+    "prompt": "Form B should be signed before a broker",
+    "options": [
+      {
+        "id": "a",
+        "text": "Issues the seller's Oqood certificate manually"
+      },
+      {
+        "id": "b",
+        "text": "Pays the 4% DLD transfer fee personally for the buyer"
+      },
+      {
+        "id": "c",
+        "text": "Registers the developer's escrow account"
+      },
+      {
+        "id": "d",
+        "text": "Spends substantial time driving the buyer through viewings and negotiations as the appointed representative"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Buyer agency contracts should precede substantive representation work so fees, scope, and duties are clear—core professional practice.",
+    "distractorExplanations": {
+      "a": "Oqood issuance is a DLD/developer workflow, not a broker manual certificate.",
+      "b": "Transfer fees are transaction settlement items, not prerequisites to signing Form B.",
+      "c": "Escrow account opening is a developer/registrar banking process."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-040",
+    "topicId": "contracts-offplan",
+    "prompt": "Interim registration (Oqood) helps a buyer chiefly by",
+    "options": [
+      {
+        "id": "a",
+        "text": "Creating a DLD-recorded link to the purchased off-plan unit during construction"
+      },
+      {
+        "id": "b",
+        "text": "Granting UAE citizenship"
+      },
+      {
+        "id": "c",
+        "text": "Eliminating the SPA entirely"
+      },
+      {
+        "id": "d",
+        "text": "Removing the need for any escrow account"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Recorded interim interest deters double-selling and supports the buyer's claim pending completion, a key off-plan selling point brokers must articulate.",
+    "distractorExplanations": {
+      "b": "Nationality is unrelated to property registration.",
+      "c": "SPA terms remain the primary contractual rights document.",
+      "d": "Escrow stays required for lawful registered off-plan collections."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-041",
+    "topicId": "contracts-offplan",
+    "prompt": "When teaching escrow release themes, brokers state funds move to developers",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only after the buyer signs Form A as seller"
+      },
+      {
+        "id": "b",
+        "text": "Whenever the sales manager requests cash for office parties"
+      },
+      {
+        "id": "c",
+        "text": "According to escrow agreement milestones supervised under Law No. 8 of 2007"
+      },
+      {
+        "id": "d",
+        "text": "Without reference to construction progress ever"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Milestone-based release protects buyers; brokers should recognise escrow is not a developer petty-cash account.",
+    "distractorExplanations": {
+      "a": "Form A roles do not gate lawful escrow engineering.",
+      "b": "Personal office use of escrow funds would breach escrow purpose.",
+      "d": "Progress linkage is explicit in escrow education, not optional folklore."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-042",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract F is called a MOU in broker speech because it",
+    "options": [
+      {
+        "id": "a",
+        "text": "Is valid only if notarised in another country without DLD"
+      },
+      {
+        "id": "b",
+        "text": "Is only a non-binding joke between friends"
+      },
+      {
+        "id": "c",
+        "text": "Replaces the UAE Civil Code entirely"
+      },
+      {
+        "id": "d",
+        "text": "Memorialises the sale understanding before or alongside formal transfer steps at DLD/trustee"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "The MOU label reflects that Contract F captures the parties' agreed sale terms feeding into registration—even when colloquially called memorandum.",
+    "distractorExplanations": {
+      "a": "Local DLD processes anchor Dubai sales; foreign notary alone does not replace them.",
+      "b": "DLD smart Contract F is a formal regulated sale contract, not a casual non-binding note.",
+      "c": "Civil Code still governs; Contract F operates within UAE law."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-043",
+    "topicId": "contracts-offplan",
+    "prompt": "A broker sees a portal listing without a permit QR/reference. Best first step is",
+    "options": [
+      {
+        "id": "a",
+        "text": "Verify Simsari/Trakheesi authorisation before relying on or republishing the listing"
+      },
+      {
+        "id": "b",
+        "text": "Copy it immediately with your BRN inserted randomly"
+      },
+      {
+        "id": "c",
+        "text": "Tell the buyer escrow is illegal in Dubai"
+      },
+      {
+        "id": "d",
+        "text": "Sign Form U to buy the unit personally"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Verification-first discipline prevents laundering unauthorised adverts through your channel.",
+    "distractorExplanations": {
+      "b": "Random BRN insertion compounds advertising violations.",
+      "c": "Escrow is lawful for registered off-plan; the issue is permit verification.",
+      "d": "Form U terminates brokerage agreements; it is not a purchase shortcut."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-044",
+    "topicId": "contracts-offplan",
+    "prompt": "Seller refuses to sign Contract A but demands heavy marketing. The compliant broker should",
+    "options": [
+      {
+        "id": "a",
+        "text": "Market secretly using a colleague's permit"
+      },
+      {
+        "id": "b",
+        "text": "Decline to advertise until the smart listing contract and permit pathway are in place"
+      },
+      {
+        "id": "c",
+        "text": "Ask the buyer to sign Contract A instead"
+      },
+      {
+        "id": "d",
+        "text": "Use Form I alone as a full substitute for all DLD contracts"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Marketing without a mandated listing contract and permit breaches core Trakheesi brokerage rules tested on the DLD exam pathway.",
+    "distractorExplanations": {
+      "a": "Borrowed permits are falsification, not a compliance workaround.",
+      "c": "Buyers sign Contract B, not seller listing contracts.",
+      "d": "Form I cannot replace the A/B/F framework for sales."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-045",
+    "topicId": "contracts-offplan",
+    "prompt": "Transfer fee discussions often note the 4% figure is",
+    "options": [
+      {
+        "id": "a",
+        "text": "Waived automatically for every first-time buyer globally"
+      },
+      {
+        "id": "b",
+        "text": "Paid only on off-plan Oqood with zero ready-property fee"
+      },
+      {
+        "id": "c",
+        "text": "Calculated on the broker's commission instead of sale price"
+      },
+      {
+        "id": "d",
+        "text": "Commonly cited on DLD materials as the property transfer fee base, subject to official schedules and exceptions brokers verify live"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Brokers cite DLD's widely published four percent transfer fee teaching point while cautioning that fee tables and allocations can update.",
+    "distractorExplanations": {
+      "a": "First-time buyer waivers are not a universal exam claim without current circular proof.",
+      "b": "Ready and off-plan pathways each have fee themes; the 4% teaching anchor is general transfer literacy, not Oqood-only.",
+      "c": "The base is transaction value in standard teaching, not commission-only."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-046",
+    "topicId": "contracts-offplan",
+    "prompt": "Form I is described historically as an",
+    "options": [
+      {
+        "id": "a",
+        "text": "Agent-to-agent (A-to-A) co-brokerage agreement"
+      },
+      {
+        "id": "b",
+        "text": "Owner-to-developer construction lien waiver only"
+      },
+      {
+        "id": "c",
+        "text": "Ejari termination notice"
+      },
+      {
+        "id": "d",
+        "text": "Escrow account opening form filed by buyers"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Market training labels Form I as the co-broke contract between brokerages sharing a transaction.",
+    "distractorExplanations": {
+      "b": "Construction liens involve contractors, not standard Form I labels.",
+      "c": "Ejari has its own tenancy cancellation flows.",
+      "d": "Escrow opening is a bank/developer compliance step, not Form I."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-047",
+    "topicId": "contracts-offplan",
+    "prompt": "Digital cancellation of Contract A in Dubai REST generally means",
+    "options": [
+      {
+        "id": "a",
+        "text": "DLD automatically pays the seller's mortgage"
+      },
+      {
+        "id": "b",
+        "text": "The recorded smart contract can be ended via the app subject to terms on commission and disputes"
+      },
+      {
+        "id": "c",
+        "text": "Contract F is auto-signed for every past viewer"
+      },
+      {
+        "id": "d",
+        "text": "All advertising permits become permanent lifetime licences"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "REST cancel functions modernise Form U paper concepts; brokers still explain ongoing commission disputes under RERA frameworks.",
+    "distractorExplanations": {
+      "a": "Mortgage settlement stays between borrower and bank.",
+      "c": "MOU signing requires party agreement, not automatic REST side effects.",
+      "d": "Permits remain listing-limited; cancel does not immortalise adverts."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-048",
+    "topicId": "contracts-offplan",
+    "prompt": "Buyers paying off-plan deposits should receive proof of payment",
+    "options": [
+      {
+        "id": "a",
+        "text": "In cryptocurrency to an unregistered wallet without paperwork"
+      },
+      {
+        "id": "b",
+        "text": "Into the individual agent's commission ledger only"
+      },
+      {
+        "id": "c",
+        "text": "Into the project's designated escrow account with receipts matching the SPA schedule"
+      },
+      {
+        "id": "d",
+        "text": "Only as a verbal promise at the launch event"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Documented escrow receipts align buyer protection with Law No. 8 of 2007 training requirements.",
+    "distractorExplanations": {
+      "a": "Unregistered crypto wallets bypass regulated escrow mechanics.",
+      "b": "Commission ledgers are not purchaser deposit vaults.",
+      "d": "Verbal promises fail both exam ethics and consumer-protection standards."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-049",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract A duration lapsing without extension typically results in",
+    "options": [
+      {
+        "id": "a",
+        "text": "End of the recorded mandate unless renewed or extended digitally"
+      },
+      {
+        "id": "b",
+        "text": "Automatic conversion to a ten-year Form B"
+      },
+      {
+        "id": "c",
+        "text": "Mandatory Oqood for ready apartments only"
+      },
+      {
+        "id": "d",
+        "text": "A doubling of the transfer fee rate"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Mandates expire per their term; brokers must renew or re-contract before continuing marketed representation.",
+    "distractorExplanations": {
+      "b": "Buyer contracts do not auto-generate from lapsed listing mandates.",
+      "c": "Oqood is off-plan interim registration, not a lapse penalty for ready flats.",
+      "d": "Transfer fee rates do not double because a listing term ended."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-050",
+    "topicId": "contracts-offplan",
+    "prompt": "A SPA handover section usually addresses",
+    "options": [
+      {
+        "id": "a",
+        "text": "The broker's Trakheesi exam registration fee"
+      },
+      {
+        "id": "b",
+        "text": "Completion standards, snag process, and title steps after practical completion"
+      },
+      {
+        "id": "c",
+        "text": "Automatic Ejari for every purchaser as landlord of neighbors"
+      },
+      {
+        "id": "d",
+        "text": "Eliminating DLD from all future transfers"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Handover clauses bridge construction completion to registration—essential off-plan customer counseling.",
+    "distractorExplanations": {
+      "a": "Personal exam fees are unrelated to building handover specs.",
+      "c": "Neighbors' leases are not auto-created for each purchaser via SPA boilerplate.",
+      "d": "DLD remains the registrar for Dubai property transfers."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-051",
+    "topicId": "contracts-offplan",
+    "prompt": "Brokers comparing ready vs off-plan sales note Contract F is used",
+    "options": [
+      {
+        "id": "a",
+        "text": "Never with trustees involved"
+      },
+      {
+        "id": "b",
+        "text": "Only in Sharjah with no Dubai equivalent"
+      },
+      {
+        "id": "c",
+        "text": "For secondary ready sales between owner and buyer, while off-plan also relies on developer SPA plus Oqood themes"
+      },
+      {
+        "id": "d",
+        "text": "Only after Ejari registers the seller as tenant of the buyer"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Dubai readiness materials pair ready sales MOUs (Contract F) with off-plan SPA/interim registration patterns.",
+    "distractorExplanations": {
+      "a": "Trustees commonly handle ready transfer execution after MOU.",
+      "b": "Contract F is Dubai DLD smart contract vocabulary, not Sharjah-only fiction.",
+      "d": "Ejari tenant registration is not a precondition template for every sale MOU."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-052",
+    "topicId": "contracts-offplan",
+    "prompt": "Madmoun permit display in online adverts helps consumers",
+    "options": [
+      {
+        "id": "a",
+        "text": "Transfer BRN ownership to the viewer"
+      },
+      {
+        "id": "b",
+        "text": "Bypass Contract F entirely"
+      },
+      {
+        "id": "c",
+        "text": "Avoid paying any DLD fees forever"
+      },
+      {
+        "id": "d",
+        "text": "Validate the listing is tied to an authorised brokerage marketing record"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Permit visibility supports transparency—buyers and regulators trace adverts to licensed brokers and listings.",
+    "distractorExplanations": {
+      "a": "BRNs are non-transferable personal credentials.",
+      "b": "Sales still require Contract F and registration; permits regulate marketing only.",
+      "c": "DLD fees still arise on transfers per schedules."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-053",
+    "topicId": "contracts-offplan",
+    "prompt": "If Form U seven-day notice applies in a legacy dispute, it mainly governs",
+    "options": [
+      {
+        "id": "a",
+        "text": "How long Oqood stays invalid globally"
+      },
+      {
+        "id": "b",
+        "text": "When the termination becomes effective after proper service on the other party"
+      },
+      {
+        "id": "c",
+        "text": "The mandatory Ejari length for the seller"
+      },
+      {
+        "id": "d",
+        "text": "Escrow release to the buyer's personal account on day one"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Notice periods structure orderly brokerage exits; they do not redefine unrelated escrow or tenancy systems.",
+    "distractorExplanations": {
+      "a": "Oqood validity is not globally voided by Form U notice math.",
+      "c": "Ejari lengths are lease matters, not Form U notice side effects.",
+      "d": "Escrow releases follow milestone rules, not buyer personal accounts on notice day one."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-054",
+    "topicId": "contracts-offplan",
+    "prompt": "Law No. 8 of 2007 pairs most directly in exams with",
+    "options": [
+      {
+        "id": "a",
+        "text": "Import of vehicles through Jebel Ali only"
+      },
+      {
+        "id": "b",
+        "text": "Hotel star-rating criteria"
+      },
+      {
+        "id": "c",
+        "text": "Escrow accounts protecting off-plan buyers' payments"
+      },
+      {
+        "id": "d",
+        "text": "Broker hairstyle standards in malls"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Verified syllabus notes tie Law No. 8 of 2007 to escrow—not miscellaneous unrelated industries.",
+    "distractorExplanations": {
+      "a": "Vehicle import is customs law, not real-estate escrow.",
+      "b": "Tourism star ratings are outside escrow property statute.",
+      "d": "Appearance standards are not statutory escrow content."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-055",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract B conflicts with Contract F timing when",
+    "options": [
+      {
+        "id": "a",
+        "text": "Madmoun requires a QR code"
+      },
+      {
+        "id": "b",
+        "text": "The transfer fee is exactly four percent"
+      },
+      {
+        "id": "c",
+        "text": "Oqood already exists on another emirate's unrelated project"
+      },
+      {
+        "id": "d",
+        "text": "A buyer signs the MOU without resolving whether the Form B broker earns per procuring-cause style clauses"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Procuring-cause and dual-agency commission disputes arise when MOU closes without aligning Form B entitlements—high-syllabus ethics scenario.",
+    "distractorExplanations": {
+      "a": "QR display is compliance, not inherent contractual conflict.",
+      "b": "Four percent transfer fee presence is normal, not a contract conflict by itself.",
+      "c": "Unrelated other-emirate projects seldom create Form B vs F timing conflicts alone."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-056",
+    "topicId": "contracts-offplan",
+    "prompt": "Developer registration checks help brokers avoid",
+    "options": [
+      {
+        "id": "a",
+        "text": "Marketing unregistered or irregular off-plan inventory to the public"
+      },
+      {
+        "id": "b",
+        "text": "Every form of ready-property Contract F"
+      },
+      {
+        "id": "c",
+        "text": "Paying VAT on groceries"
+      },
+      {
+        "id": "d",
+        "text": "Signing any Form B with buyers"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Verifying registration and escrow status filters fraudulent or incomplete projects before client exposure.",
+    "distractorExplanations": {
+      "b": "Ready resale still uses Contract F legitimately.",
+      "c": "Grocery VAT is consumer tax, not developer registration.",
+      "d": "Form B remains appropriate for buyer representation regardless."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-057",
+    "topicId": "contracts-offplan",
+    "prompt": "Simsari verification at high level means matching",
+    "options": [
+      {
+        "id": "a",
+        "text": "Seller height to ceiling height only"
+      },
+      {
+        "id": "b",
+        "text": "Buyer passport photos to Instagram filters"
+      },
+      {
+        "id": "c",
+        "text": "Advertised unit details to DLD-authorised property records before commitment"
+      },
+      {
+        "id": "d",
+        "text": "Broker exam scores to transfer fee waivers"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Data-matching prevents bait-and-switch listings—a regulatory technology theme in modern brokerage guides.",
+    "distractorExplanations": {
+      "a": "Physical seller traits are not the Simsari compliance focus.",
+      "b": "Social filters are irrelevant to statutory listing verification.",
+      "d": "Exam scores do not entitle fee waivers in standard teaching."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-058",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract A 'open mandate' themes imply",
+    "options": [
+      {
+        "id": "a",
+        "text": "Escrow law does not apply to any open-mandate project"
+      },
+      {
+        "id": "b",
+        "text": "Zero permits because openness removes regulation"
+      },
+      {
+        "id": "c",
+        "text": "Buyers must sign Form U daily"
+      },
+      {
+        "id": "d",
+        "text": "Multiple brokers may market with separate permits/contracts if disclosed and compliant"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Open mandates still require each brokerage's Contract A and advertising compliance—they are not a permit holiday.",
+    "distractorExplanations": {
+      "a": "Escrow applies to registered off-plan projects irrespective of mandate style.",
+      "b": "Regulation remains; openness is about seller breadth, not deregulation.",
+      "c": "Form U is termination paperwork, not a daily buyer ritual."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-059",
+    "topicId": "contracts-offplan",
+    "prompt": "A buyer asks who pays the commonly cited 4% DLD transfer fee on a ready sale. The broker should answer",
+    "options": [
+      {
+        "id": "a",
+        "text": "Refer to Contract F allocation and current DLD practice, often discussed as buyer/seller split per MOU but confirm live rules"
+      },
+      {
+        "id": "b",
+        "text": "Claim RERA always forbids sellers from paying any fee"
+      },
+      {
+        "id": "c",
+        "text": "State the fee is always zero for villas only"
+      },
+      {
+        "id": "d",
+        "text": "Insist the fee is paid only through Form I"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Exam answers stress MOU allocation plus verifying DLD's published fee table rather than inventing rigid splits.",
+    "distractorExplanations": {
+      "b": "Sellers frequently contribute per negotiated terms; absolute forbids are inaccurate.",
+      "c": "Villas are not a zero-fee category in standard DLD teaching.",
+      "d": "Form I is broker co-broke, unrelated to DLD transfer fee settlement."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-060",
+    "topicId": "contracts-offplan",
+    "prompt": "Form U served on Form B can be initiated by themes including",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the escrow bank without party knowledge"
+      },
+      {
+        "id": "b",
+        "text": "Buyer or buyer's agent ending the representation per notice rules"
+      },
+      {
+        "id": "c",
+        "text": "The developer completing one tower worldwide"
+      },
+      {
+        "id": "d",
+        "text": "Automatically when Oqood registers"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Termination notices address agency relationships; buyers or their agents may exit representation following documented procedures.",
+    "distractorExplanations": {
+      "a": "Escrow banks do not unilaterally terminate brokerage retainers.",
+      "c": "Construction milestones do not auto-terminate buyer agency.",
+      "d": "Oqood registration does not cancel Form B by default."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-061",
+    "topicId": "contracts-offplan",
+    "prompt": "RERA's role in off-plan escrow oversight is taught as",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replacing DLD entirely for all land"
+      },
+      {
+        "id": "b",
+        "text": "Printing broker business cards only"
+      },
+      {
+        "id": "c",
+        "text": "Setting world oil prices"
+      },
+      {
+        "id": "d",
+        "text": "Regulatory supervision ensuring registered projects follow escrow collection rules"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "RERA as DLD's real-estate arm frames developer compliance including escrow—matching VERIFIED-FACTS institutional notes.",
+    "distractorExplanations": {
+      "a": "DLD remains the land department; RERA is its regulatory real-estate function.",
+      "b": "Card printing is neither RERA's core statutory story nor escrow oversight.",
+      "c": "Commodity oil markets are unrelated."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-062",
+    "topicId": "contracts-offplan",
+    "prompt": "Before collecting a booking cheque for off-plan, brokers should confirm",
+    "options": [
+      {
+        "id": "a",
+        "text": "Project registration, SPA availability, and escrow account details on official sources"
+      },
+      {
+        "id": "b",
+        "text": "Only the colour theme of the sales office"
+      },
+      {
+        "id": "c",
+        "text": "That Contract A is signed by the buyer as owner"
+      },
+      {
+        "id": "d",
+        "text": "That Form U was signed by the developer's architect"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Due diligence on registration and escrow precedes taking buyer funds—fundamental consumer-protection practice.",
+    "distractorExplanations": {
+      "b": "Interior design does not establish legal sales authority.",
+      "c": "Buyers are not sellers on Contract A for off-plan purchases.",
+      "d": "Architect signatures do not replace escrow/registrar checks."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-063",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract F deposit cheque handling in ready sales often routes through",
+    "options": [
+      {
+        "id": "a",
+        "text": "The broker's holiday fund wallet"
+      },
+      {
+        "id": "b",
+        "text": "Agreed stakeholder or trustee processes defined in the MOU, not the broker's personal account"
+      },
+      {
+        "id": "c",
+        "text": "Direct cash to the listing agent without receipt"
+      },
+      {
+        "id": "d",
+        "text": "Mandatory escrow for every ready studio regardless of law"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Ready resale deposits follow MOU/trustee conventions; brokers avoid commingling client funds in personal accounts—ethics universal to syllabi.",
+    "distractorExplanations": {
+      "a": "Personal wallets commingle client money illegally/unethically.",
+      "c": "Undocumented cash invites dispute and regulatory action.",
+      "d": "Off-plan escrow rules differ; ready resale deposits use stakeholder/trustee norms taught separately."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-064",
+    "topicId": "contracts-offplan",
+    "prompt": "Advertising permit renewal themes remind brokers that",
+    "options": [
+      {
+        "id": "a",
+        "text": "Permits replace the need for any Contract F ever"
+      },
+      {
+        "id": "b",
+        "text": "Permits last forever once issued in 2010"
+      },
+      {
+        "id": "c",
+        "text": "Expired permits require renewal before continued lawful advertising"
+      },
+      {
+        "id": "d",
+        "text": "Permits are optional for influencers only"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Madmoun/Trakheesi compliance is ongoing; stale permits invalidate continued marketing.",
+    "distractorExplanations": {
+      "a": "Sale MOUs remain mandatory for transfers.",
+      "b": "Duration limits apply; old permits do not grant perpetual advert rights.",
+      "d": "Licensed brokers and influencers marketing property need permits when acting as brokers."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-065",
+    "topicId": "contracts-offplan",
+    "prompt": "Oqood registration data should align with",
+    "options": [
+      {
+        "id": "a",
+        "text": "The SPA unit details and registered project information in DLD systems"
+      },
+      {
+        "id": "b",
+        "text": "The broker's favourite nickname for the tower"
+      },
+      {
+        "id": "c",
+        "text": "A foreign driver's licence number only"
+      },
+      {
+        "id": "d",
+        "text": "Random social-media hashtags"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Mismatch between SPA, project records, and interim registration undermines the buyer's protection—brokers watch consistency.",
+    "distractorExplanations": {
+      "b": "Nicknames are not recorded identifiers in DLD registration.",
+      "c": "Foreign licences may support KYC but do not replace property identifiers.",
+      "d": "Hashtags have no registrable meaning in Oqood."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-066",
+    "topicId": "contracts-offplan",
+    "prompt": "Form I missing in the 2024 Practice Guide implies brokers should still",
+    "options": [
+      {
+        "id": "a",
+        "text": "Assume zero commission owed to anyone"
+      },
+      {
+        "id": "b",
+        "text": "Document co-broke splits in writing with their counterpart brokerage"
+      },
+      {
+        "id": "c",
+        "text": "Refuse to record brokers on Contract F"
+      },
+      {
+        "id": "d",
+        "text": "Skip all advertising permits"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Absence from the guide does not erase commercial need for clarity; written splits remain professional standard.",
+    "distractorExplanations": {
+      "a": "Silence on Form I does not default commissions to zero arbitrarily.",
+      "c": "Contract F still lists participating brokers when applicable.",
+      "d": "Permit rules remain independent of Form I documentation status."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-067",
+    "topicId": "contracts-offplan",
+    "prompt": "SPA payment schedules tied to construction milestones mainly protect",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sellers of ready property from 1990 only"
+      },
+      {
+        "id": "b",
+        "text": "Brokers by guaranteeing 10% transfer fees"
+      },
+      {
+        "id": "c",
+        "text": "Buyers by linking payments to progress under escrow supervision"
+      },
+      {
+        "id": "d",
+        "text": "Tenants by converting rent to free ownership instantly"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Milestone schedules align cash outflows with built value—core Law No. 8 of 2007 narrative.",
+    "distractorExplanations": {
+      "a": "Ready 1990 resales use different contract patterns than construction milestones.",
+      "b": "Transfer fees are not broker-guaranteed at ten percent in DLD teaching.",
+      "d": "Tenancy rent does not auto-convert via SPA milestones alone."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-068",
+    "topicId": "contracts-offplan",
+    "prompt": "A seller brokers two agencies with conflicting exclusive Contract A claims. RERA-themed advice is",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ignore DLD records because exclusivity is verbal only"
+      },
+      {
+        "id": "b",
+        "text": "Advertise twice with the same permit number"
+      },
+      {
+        "id": "c",
+        "text": "Tell the buyer to sign Form U as seller"
+      },
+      {
+        "id": "d",
+        "text": "Clarify which smart contract is valid, avoid double permits, and resolve conflicts via brokerage dispute channels"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Exclusive conflicts create permit fraud risk; DLD records and dispute resolution frameworks apply.",
+    "distractorExplanations": {
+      "a": "Smart contracts digitised exclusivity; verbal-only claims conflict with Trakheesi data.",
+      "b": "Duplicate use of one permit misstates authorisation.",
+      "c": "Buyers are not sellers on Form U termination roles for listing mandates."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-069",
+    "topicId": "contracts-offplan",
+    "prompt": "High-level Trakheesi integration means brokerage marketing is",
+    "options": [
+      {
+        "id": "a",
+        "text": "Exempt from every federal UAE law"
+      },
+      {
+        "id": "b",
+        "text": "Linked to DLD licensing and permit databases rather than wholly offline adverts"
+      },
+      {
+        "id": "c",
+        "text": "Allowed to omit property addresses forever"
+      },
+      {
+        "id": "d",
+        "text": "Limited to paper flyers in one mall only"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Trakheesi connects permits, cards, and listings—central to Dubai brokerage digitisation exam themes.",
+    "distractorExplanations": {
+      "a": "Federal law still applies alongside emirate rules.",
+      "c": "Material property identification remains part of honest advertising.",
+      "d": "Digital channels dominate; practice is not mall-flyer exclusive."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-070",
+    "topicId": "contracts-offplan",
+    "prompt": "When explaining developer vs broker roles in off-plan, the broker states developers",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace DLD in setting transfer fees unilaterally"
+      },
+      {
+        "id": "b",
+        "text": "Issue individual broker practice cards to buyers"
+      },
+      {
+        "id": "c",
+        "text": "Build, register projects, operate escrow, and sign SPAs; brokers facilitate sales within regulatory bounds"
+      },
+      {
+        "id": "d",
+        "text": "Sign Form A as the buyer's representative automatically"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Role clarity prevents buyers confusing marketing agents with developers' statutory obligations.",
+    "distractorExplanations": {
+      "a": "DLD sets fee policy; developers do not unilaterally replace DLD.",
+      "b": "Buyers are not issued broker cards.",
+      "d": "Form A is seller–listing broker, not automatic buyer representation."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-071",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract F witness and signature requirements in training stress",
+    "options": [
+      {
+        "id": "a",
+        "text": "That MOUs never need buyer identification documents"
+      },
+      {
+        "id": "b",
+        "text": "That only the broker may sign as both buyer and seller"
+      },
+      {
+        "id": "c",
+        "text": "That signatures may be forged if rushed"
+      },
+      {
+        "id": "d",
+        "text": "Proper party identification so the MOU supports a clean trustee transfer later"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "KYC-quality signing prevents transfer delays and fraud—exam ethics crossover with forms module.",
+    "distractorExplanations": {
+      "a": "ID collection is standard for regulated transfers.",
+      "b": "Brokers must not impersonate transacting parties.",
+      "c": "Forgery violates criminal and professional rules."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-072",
+    "topicId": "contracts-offplan",
+    "prompt": "Escrow 'before collections' language means developers should not",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sweep buyer instalments outside the approved escrow mechanism for registered sales"
+      },
+      {
+        "id": "b",
+        "text": "Collect any revenue ever from buyers"
+      },
+      {
+        "id": "c",
+        "text": "Open bank accounts anywhere in the world"
+      },
+      {
+        "id": "d",
+        "text": "Sign SPAs with standard terms"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "The phrase targets unlawful pre-escrow pooling, not a ban on all developer revenue when escrow compliant.",
+    "distractorExplanations": {
+      "b": "Lawful collections go through escrow, not that collections are forbidden outright.",
+      "c": "Developers may bank elsewhere for corporate purposes; buyer instalments route via escrow rules.",
+      "d": "SPAs remain normal; the issue is payment routing."
+    },
+    "difficulty": "hard"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-073",
+    "topicId": "contracts-offplan",
+    "prompt": "Ready-property broker commission on Contract A is typically earned when",
+    "options": [
+      {
+        "id": "a",
+        "text": "Oqood registers for an unrelated off-plan unit"
+      },
+      {
+        "id": "b",
+        "text": "The agent posts any online story"
+      },
+      {
+        "id": "c",
+        "text": "Contract terms and RERA procurement rules are met for introducing/concluding the buyer"
+      },
+      {
+        "id": "d",
+        "text": "Ejari registers the broker as tenant"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanation": "Procuring-cause clauses and Article themes on who concludes the deal determine entitlement—not mere social posts.",
+    "distractorExplanations": {
+      "a": "Unrelated Oqood events do not trigger ready-listing commissions.",
+      "b": "Social activity alone rarely satisfies contractual earning conditions.",
+      "d": "Brokers are not Ejari tenants by default for commission."
+    },
+    "difficulty": "easy"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-074",
+    "topicId": "contracts-offplan",
+    "prompt": "Form B dual agency disclosure themes require brokers to",
+    "options": [
+      {
+        "id": "a",
+        "text": "Route deposits to the broker BRN wallet"
+      },
+      {
+        "id": "b",
+        "text": "Hide seller incentives from the buyer always"
+      },
+      {
+        "id": "c",
+        "text": "Eliminate Contract F to reduce paperwork"
+      },
+      {
+        "id": "d",
+        "text": "Explain if they represent buyer only, seller only, or both with informed consent where permitted"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanation": "Agency disclosure is baseline ethics in buyer contracts and DLD practice guides.",
+    "distractorExplanations": {
+      "a": "Client deposits must not route to BRN-associated personal wallets.",
+      "b": "Concealing incentives is misconduct, not required secrecy.",
+      "c": "Contract F remains necessary for the sale itself."
+    },
+    "difficulty": "medium"
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-contracts-offplan-075",
+    "topicId": "contracts-offplan",
+    "prompt": "DLD/RERA institutional facts in VERIFIED-FACTS support which statement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "RERA regulates brokerage under the Dubai Land Department umbrella"
+      },
+      {
+        "id": "b",
+        "text": "DREI administers the annual broker exam itself"
+      },
+      {
+        "id": "c",
+        "text": "Ejari replaces Oqood for off-plan towers"
+      },
+      {
+        "id": "d",
+        "text": "Form U is the only way to cancel Contract A in 2026 with no digital option"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "RERA sits under DLD; training institutes accredit education but DLD runs the exam e-service per verified facts.",
+    "distractorExplanations": {
+      "b": "Verified facts explicitly say DREI does not administer the exam.",
+      "c": "Ejari is tenancy; Oqood is off-plan interim registration—different systems.",
+      "d": "Digital cancel via REST/Brokers apps exists alongside legacy Form U knowledge."
+    },
+    "difficulty": "hard"
+  }
+]

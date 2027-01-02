@@ -11,6 +11,7 @@ export const curatedPreviewSlugs = [
   "veterinary-assistant-readiness-check",
   "leed-ap-bd-c-readiness-check",
   "unarmed-security-officer-readiness-check",
+  "dubai-rera-broker-readiness-check",
 ] as const;
 
 export type CuratedPreviewSlug = (typeof curatedPreviewSlugs)[number];

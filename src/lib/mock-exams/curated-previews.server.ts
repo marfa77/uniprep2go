@@ -9,6 +9,7 @@ import quantitySurveying from "@/data/mock-exams/free-preview/mrics-quantity-sur
 import veterinary from "@/data/mock-exams/free-preview/veterinary-assistant-readiness-check.json";
 import leed from "@/data/mock-exams/free-preview/leed-ap-bd-c-readiness-check.json";
 import unarmed from "@/data/mock-exams/free-preview/unarmed-security-officer-readiness-check.json";
+import dubaiRera from "@/data/mock-exams/free-preview/dubai-rera-broker-readiness-check.json";
 import type { CuratedPreviewSlug } from "./free-preview";
 import type { MockQuestion } from "./types";
 
@@ -31,6 +32,7 @@ const previews: Record<CuratedPreviewSlug, ImportedQuestion[]> = {
   "veterinary-assistant-readiness-check": veterinary,
   "leed-ap-bd-c-readiness-check": leed,
   "unarmed-security-officer-readiness-check": unarmed,
+  "dubai-rera-broker-readiness-check": dubaiRera,
 };
 
 export function getCuratedPreview(slug: CuratedPreviewSlug): MockQuestion[] {
