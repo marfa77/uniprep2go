@@ -97,7 +97,10 @@ import { getPinnedSampleQuestionIds } from "@/lib/mock-exams/sample-pins";
 import { renderInlineMarkdown } from "@/lib/simple-markdown";
 import { loadLiveQuestionBank } from "@/lib/mock-exams/question-bank-ops";
 import { hasServeableMockBank } from "@/lib/mock-exams/serveable-mock-questions";
-import { isMockPaywallEnabledForConfig } from "@/lib/mock-exams/full-bank-waitlist";
+import {
+  isFullBankWaitlistMock,
+  isMockPaywallEnabledForConfig,
+} from "@/lib/mock-exams/full-bank-waitlist";
 import { isMockPaywallEnabled } from "@/lib/mock-exams/mock-pass";
 import {
   buildMockAnswerBlock,
