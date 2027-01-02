@@ -24,12 +24,15 @@ describe("fullBankWaitlist demand-test mocks", () => {
     }
   });
 
-  it("disables email capture but keeps free full report", () => {
+  it("disables email capture, unlocks topic report, and uses honest 25Q-only pricing note", () => {
     for (const config of gulfMockExamConfigs) {
       const access = getMockAccessState(config.slug);
       expect(access?.interestCaptureEnabled).toBe(false);
       expect(access?.fullReportUnlocked).toBe(true);
-      expect(fullBankWaitlistPricingNote(config).toLowerCase()).toContain("free");
+      const note = fullBankWaitlistPricingNote(config).toLowerCase();
+      expect(note).toContain("25 original practice questions");
+      expect(note).toContain("topic report");
+      expect(note).not.toContain("flashcard");
     }
   });
 });
