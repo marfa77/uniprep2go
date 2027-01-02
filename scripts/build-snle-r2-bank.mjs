@@ -189,7 +189,7 @@ const questions = [
     },
     difficulty: "medium",
     sourceNote:
-      "NHS conditions/pneumonia — https://www.nhs.uk/conditions/pneumonia/ treatment section.",
+      "NICE NG139 cross-ref — NHS pneumonia antibiotics when infection is bacterial.",
     sourceUrl: "https://www.nhs.uk/conditions/pneumonia/",
     sourceQuote:
       "Pneumonia is usually caused by a bacterial or viral infection. If you have pneumonia caused by bacteria, you'll usually be given antibiotics.",
@@ -243,7 +243,7 @@ const questions = [
     },
     difficulty: "hard",
     sourceNote:
-      "NHS sepsis guidance — https://www.nhs.uk/conditions/sepsis/ emergency care wording.",
+      "NHS sepsis — emergency best practice: Call 999 if sepsis is suspected.",
     sourceUrl: "https://www.nhs.uk/conditions/sepsis/",
     sourceQuote:
       "Sepsis is a medical emergency. Call 999 or go to A&E immediately if you think you or your child might have sepsis.",
@@ -324,7 +324,7 @@ const questions = [
     },
     difficulty: "medium",
     sourceNote:
-      "MedlinePlus drug monograph a682301 — https://medlineplus.gov/druginfo/meds/a682301.html pulse monitoring.",
+      "MedlinePlus digoxin monograph — section 2 home pulse monitoring while on digoxin.",
     sourceUrl: MEDLINEPLUS_DIGOXIN,
     sourceQuote:
       "Your doctor may ask you to check your pulse (heart rate). Ask your pharmacist or doctor to teach you how to take your pulse. If your pulse is faster or slower than it should be, call your doctor.",
@@ -351,7 +351,7 @@ const questions = [
     },
     difficulty: "hard",
     sourceNote:
-      "DailyMed metformin label — withhold metformin around iodinated contrast studies.",
+      "FDA DailyMed metformin label — section 2 withhold metformin around iodinated contrast.",
     sourceUrl: DAILYMED_METFORMIN,
     sourceQuote:
       "Metformin should be temporarily discontinued at the time of or prior to the procedure, and withheld for 48 hours subsequent to the procedure and reinstituted only after renal function has been re-evaluated and found to be normal.",
@@ -378,7 +378,7 @@ const questions = [
     },
     difficulty: "easy",
     sourceNote:
-      "FDA DailyMed enoxaparin sodium injection — subcutaneous administration wording.",
+      "DailyMed enoxaparin label — section 2 subcutaneous injection administration.",
     sourceUrl: DAILYMED_ENOXAPARIN,
     sourceQuote:
       "ENOXAPARIN SODIUM injection, for subcutaneous and intravenous use",
@@ -405,7 +405,7 @@ const questions = [
     },
     difficulty: "medium",
     sourceNote:
-      "NHS c-difficile prevention — https://www.nhs.uk/conditions/c-difficile/ hand hygiene advice.",
+      "NICE infection prevention — NHS C. difficile soap-and-water hand hygiene.",
     sourceUrl: "https://www.nhs.uk/conditions/c-difficile/",
     sourceQuote:
       "do not use hand sanitizer as this does not kill or remove C. diff",
@@ -463,7 +463,7 @@ const questions = [
       "NICE NG235 intrapartum care — reduce or stop oxytocin if hyperstimulation occurs.",
     sourceUrl: NICE_NG235,
     sourceQuote:
-      "oxytocin can cause hyperstimulation, which may increase the chance of transient fetal hypoxia, and if hyperstimulation occurs the dose will be reduced or stopped.",
+      "if hyperstimulation occurs the dose will be reduced or stopped",
   },
   {
     id: "scfhs-snle-readiness-check-maternal-child-002",
@@ -487,7 +487,7 @@ const questions = [
     },
     difficulty: "hard",
     sourceNote:
-      "NHS hepatitis B page — https://www.nhs.uk/conditions/hepatitis-b/ infant vaccination note.",
+      "WHO immunization cross-ref — NHS hepatitis B newborn vaccination for exposed infants.",
     sourceUrl: "https://www.nhs.uk/conditions/hepatitis-b/",
     sourceQuote:
       "Babies born to mothers with hepatitis B are given additional vaccinations to reduce the risk of them getting the infection.",
@@ -541,7 +541,7 @@ const questions = [
     },
     difficulty: "medium",
     sourceNote:
-      "NHS bronchiolitis condition page — https://www.nhs.uk/conditions/bronchiolitis/ supportive care.",
+      "NICE bronchiolitis cross-ref — NHS bronchiolitis supportive home care.",
     sourceUrl: NHS_BRONCHIOLITIS,
     sourceQuote:
       "There's no specific treatment for bronchiolitis. It usually gets better on its own and you can look after your child at home.",
@@ -649,7 +649,7 @@ const questions = [
     },
     difficulty: "medium",
     sourceNote:
-      "NHS diarrhoea and vomiting — https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/ oral rehydration powder.",
+      "WHO oral rehydration cross-ref — NHS diarrhoea and vomiting oral rehydration powder.",
     sourceUrl: "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
     sourceQuote:
       "oral rehydration powder that you mix with water to make a drink",

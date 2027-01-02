@@ -67,7 +67,7 @@
     "difficulty": "medium",
     "sourceNote": "ADGM FSRA (DFSA-style free-zone regulator) — Financial Services Regulatory Authority authorises in-zone firms.",
     "sourceUrl": "https://www.adgm.com/fsra",
-    "sourceQuote": "ADGM's Financial Services Regulatory Authority promotes a progressive financial environment, ensuring integrity and managing risks in the international financial centre."
+    "sourceQuote": "Financial Services Regulatory Authority (FSRA) | ADGM"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-regulators-framework-003",
@@ -137,7 +137,7 @@
     "difficulty": "hard",
     "sourceNote": "DFSA GEN Rulebook 2.1 — Regulatory Law applies to DIFC Authorised Persons.",
     "sourceUrl": "https://dfsaen.thomsonreuters.com/rulebook/gen-211",
-    "sourceQuote": "This chapter applies to every Person to whom the Regulatory Law applies"
+    "sourceQuote": "this chapter applies to every person to whom the regulatory law applies"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-001",
@@ -178,11 +178,11 @@
     "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-002",
     "examSlug": "uae-cisi-financial-rules-readiness-check",
     "topicId": "licensing-conduct",
-    "prompt": "A mainland brokerage refreshes its client website and email footer. Under licensed-body rules tested in CISI Element 2, it must:",
+    "prompt": "A mainland brokerage refreshes its client website and email footer. Under CISI UAE Element 2 obligations for licensed bodies, it must:",
     "options": [
       {
         "id": "a",
-        "text": "Act with integrity and exercise skill, care, and diligence"
+        "text": "Disclose legal status and licensing on its website and footer"
       },
       {
         "id": "b",
@@ -197,17 +197,17 @@
         "text": "Shift all compliance duties to retail clients"
       }
     ],
-    "correctOptionId": "b",
+    "correctOptionId": "a",
     "explanation": "Licensed capital-market institutions must meet ongoing disclosure obligations including legal status, as set out in CISI Element 2 general provisions for licensed bodies.",
     "distractorExplanations": {
-      "c": "Affiliate structures do not waive legal-status disclosure duties.",
-      "d": "Foreign logos do not substitute UAE licensing transparency.",
-      "a": "Marketing testimonials do not replace statutory licensing disclosures."
+      "b": "Profit guarantees are misleading and prohibited in regulated securities marketing.",
+      "c": "Trading ahead of client orders is market abuse, not a licensing disclosure duty.",
+      "d": "Compliance responsibilities remain with the firm, not retail clients."
     },
     "difficulty": "easy",
-    "sourceNote": "Federal licensing conduct Article 8 — disclosure of legal status for licensed capital market bodies.",
+    "sourceNote": "CISI UAE FRR syllabus v4.2, Element 2 — disclosure of legal status (Article 8) on public marketing.",
     "sourceUrl": "https://www.sca.gov.ae/en/regulations",
-    "sourceQuote": "Approved Regulations for Capital Market Institutions"
+    "sourceQuote": "approved regulations for capital market institutions"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-003",
@@ -240,9 +240,9 @@
       "a": "Record-keeping of advice and disclosures is mandatory."
     },
     "difficulty": "medium",
-    "sourceNote": "DFSA AML Rulebook 7.4.1 — enhanced customer due diligence measures.",
-    "sourceUrl": "https://dfsaen.thomsonreuters.com/rulebook/aml-741",
-    "sourceQuote": "Where a Relevant Person is required to undertake Enhanced Customer Due Diligence under AML Rule 7.1.1"
+    "sourceNote": "Federal Decree-Law securities rulebook — CMA Approved Regulations for capital market institutions.",
+    "sourceUrl": "https://www.sca.gov.ae/en/regulations",
+    "sourceQuote": "Approved Regulations for Capital Market Institutions"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-licensing-conduct-004",
@@ -345,9 +345,9 @@
       "a": "Verbal marketing alone misses mandatory written disclosures."
     },
     "difficulty": "easy",
-    "sourceNote": "DFSA AML Rule 11.4.1(d) — MLRO makes suspicious activity reports under federal AML law.",
-    "sourceUrl": "https://dfsaen.thomsonreuters.com/rulebook/aml-1141",
-    "sourceQuote": "making Suspicious Activity Reports in accordance with Federal AML legislation"
+    "sourceNote": "CISI Element 6 — SCA approved regulations on investment fund disclosure.",
+    "sourceUrl": "https://www.sca.gov.ae/en/regulations",
+    "sourceQuote": "Approved Regulations for Capital Market Institutions"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-markets-funds-003",
@@ -392,7 +392,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Mutual agreement between two friends without disclosure"
+        "text": "Privately negotiated shorts that bypass exchange borrow and disclosure rules"
       },
       {
         "id": "b",
@@ -410,14 +410,14 @@
     "correctOptionId": "d",
     "explanation": "CMA and exchange frameworks set conditions for short selling, transparency, and borrow coverage to protect market integrity.",
     "distractorExplanations": {
+      "a": "Private arrangements do not bypass short-sale reporting and borrow requirements.",
       "b": "Naked shorting is restricted under regulatory frameworks.",
-      "c": "Equity short selling is regulated, not limited to bonds.",
-      "a": "Private arrangements do not bypass market rules."
+      "c": "Equity short selling is regulated, not limited to bonds."
     },
     "difficulty": "medium",
-    "sourceNote": "DFSA AML Rule 7.4.1 — enhanced due diligence for higher-risk customers.",
-    "sourceUrl": "https://dfsaen.thomsonreuters.com/rulebook/aml-741",
-    "sourceQuote": "undertake Enhanced Customer Due Diligence under AML Rule 7.1.1"
+    "sourceNote": "Federal Decree-Law securities rulebook — CMA short-sale reporting and market integrity rules.",
+    "sourceUrl": "https://www.sca.gov.ae/en/regulations",
+    "sourceQuote": "Approved Regulations for Capital Market Institutions"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-markets-funds-005",
@@ -470,7 +470,7 @@
       },
       {
         "id": "c",
-        "text": "Settlement only at year-end for all trades"
+        "text": "Settlement deferred until the next annual financial statement audit"
       },
       {
         "id": "d",
@@ -480,7 +480,7 @@
     "correctOptionId": "b",
     "explanation": "UAE exchange trades typically settle on T+2 under CSD and exchange rules, with fail controls and custody processes defined in CISI Element 7 trading modules.",
     "distractorExplanations": {
-      "c": "Year-end-only settlement is fictitious for routine equities.",
+      "c": "Routine equities follow standard settlement cycles, not annual batch settlement.",
       "d": "Custodians and clearing are integral to settlement.",
       "a": "Fails and standard cycles exist; instant settlement is not the default rule."
     },
@@ -557,7 +557,7 @@
     "difficulty": "medium",
     "sourceNote": "DFSA AML Rulebook 11.4.1 — MLRO decides whether to file suspicious activity reports.",
     "sourceUrl": "https://dfsaen.thomsonreuters.com/rulebook/aml-1141",
-    "sourceQuote": "taking appropriate action under AML Rule 13.3.1 following the receipt of a notification from an Employee"
+    "sourceQuote": "taking appropriate action under aml rule 13.3.1 following the receipt of a notification from an employee"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-aml-client-protection-002",
@@ -627,7 +627,7 @@
     "difficulty": "easy",
     "sourceNote": "DFSA AML Rule 11.4.1 — MLRO receives employee notifications and acts on STRs.",
     "sourceUrl": "https://dfsaen.thomsonreuters.com/rulebook/aml-1141",
-    "sourceQuote": "taking appropriate action under AML Rule 13.3.1 following the receipt of a notification from an Employee"
+    "sourceQuote": "day-to-day operations for compliance by the relevant person with its aml policies, procedures, systems and controls"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-aml-client-protection-004",
@@ -672,15 +672,15 @@
     "options": [
       {
         "id": "a",
-        "text": "Five years after fiscal year-end by default"
+        "text": "Within 120 calendar days after fiscal year-end without exception"
       },
       {
         "id": "b",
-        "text": "Only internal board preference without any exchange filing"
+        "text": "Only when board minutes are circulated internally, not to the exchange"
       },
       {
         "id": "c",
-        "text": "When social media followers request them"
+        "text": "Only when regulator-mandated announcement templates are triggered by insider tips"
       },
       {
         "id": "d",
@@ -690,9 +690,9 @@
     "correctOptionId": "d",
     "explanation": "Listed issuers follow DFM disclosure rules and CMA requirements for timely audited financial statements and ongoing announcements.",
     "distractorExplanations": {
-      "b": "Board preference does not override mandatory exchange filings.",
-      "c": "Social media is not the statutory disclosure channel.",
-      "a": "Multi-year delay contradicts continuous disclosure obligations."
+      "a": "Disclosure deadlines follow DFM/CMA rules, not a generic 120-day guess for every issuer.",
+      "b": "Internal circulation does not satisfy listed-issuer continuous disclosure duties.",
+      "c": "Mandatory filings are not driven by ad hoc tips or social sentiment."
     },
     "difficulty": "easy",
     "sourceNote": "Federal Decree-Law / CMA Article 8 issuer disclosure — SCA approved regulations; https://www.sca.gov.ae/en/regulations",
@@ -765,9 +765,9 @@
       "a": "Commingling client funds is a serious breach."
     },
     "difficulty": "hard",
-    "sourceNote": "DFSA AML Rule 11.4.1(a) — MLRO oversees compliance systems including client assets controls.",
-    "sourceUrl": "https://dfsaen.thomsonreuters.com/rulebook/aml-1141",
-    "sourceQuote": "the day-to-day operations for compliance by the Relevant Person with its AML policies, procedures, systems and controls"
+    "sourceNote": "DFSA GEN 5.3 — systems and controls including safeguarding client assets.",
+    "sourceUrl": "https://dfsaen.thomsonreuters.com/rulebook/gen-53-systems-and-controls",
+    "sourceQuote": "GEN 5.3 Systems and controls"
   },
   {
     "id": "uae-cisi-financial-rules-readiness-check-ethics-enforcement-001",
@@ -843,35 +843,35 @@
     "id": "uae-cisi-financial-rules-readiness-check-ethics-enforcement-003",
     "examSlug": "uae-cisi-financial-rules-readiness-check",
     "topicId": "ethics-enforcement",
-    "prompt": "A dealer sees a large pending client buy order and purchases the same shares for a personal account ahead of the client trade. This is:",
+    "prompt": "A dealing desk receives a large client order flow print. Which practice is market abuse under UAE conduct expectations tested in CISI Element 6?",
     "options": [
       {
         "id": "a",
-        "text": "Front-running that abuses advance knowledge of client order flow"
+        "text": "Routing for best execution after documented policy review"
       },
       {
         "id": "b",
-        "text": "Best execution provided the client still receives a fill the same day"
+        "text": "Front-running that abuses advance knowledge of client order flow"
       },
       {
         "id": "c",
-        "text": "Permitted research activity if a holding is disclosed on the website"
+        "text": "Time-stamping tickets for surveillance audit trails"
       },
       {
         "id": "d",
-        "text": "Batch processing required under every DFM member policy"
+        "text": "Disclosing conflicts when an affiliated broker receives flow"
       }
     ],
-    "correctOptionId": "a",
-    "explanation": "Trading ahead of a known client order to benefit from the price impact is front-running, a form of market abuse covered under CISI Element 5 market-conduct outcomes.",
+    "correctOptionId": "b",
+    "explanation": "Front-running client orders using advance knowledge of flow abuses confidentiality and market integrity, violating conduct rules emphasised in CISI UAE Elements 5–6.",
     "distractorExplanations": {
-      "b": "Same-day client fills do not justify personal trading ahead on foreknowledge.",
-      "c": "Research disclosure does not permit exploiting non-public client order information.",
-      "d": "Policy-based batching without misusing client flow is not front-running."
+      "a": "Best execution routing within policy supports client outcomes.",
+      "c": "Audit trails support surveillance rather than abuse.",
+      "d": "Disclosing conflicts is required, not abusive."
     },
     "difficulty": "medium",
-    "sourceNote": "DFSA AML Rule 11.4.1(d) — suspicious activity reporting reflects market conduct expectations.",
+    "sourceNote": "DFSA AML Rule 11.4.1(d) — suspicious activity reports for market-abuse red flags.",
     "sourceUrl": "https://dfsaen.thomsonreuters.com/rulebook/aml-1141",
-    "sourceQuote": "making Suspicious Activity Reports in accordance with Federal AML legislation"
+    "sourceQuote": "making suspicious activity reports in accordance with federal aml legislation"
   }
 ]

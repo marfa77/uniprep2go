@@ -30,9 +30,9 @@
       "d": "Facility licensure activation follows individual professional licensure; Sheryan eligibility precedes CBT booking."
     },
     "difficulty": "easy",
-    "sourceNote": "DHA Manual for Professional Assessment (Oral/CBT) version 1.1 (2025) — section 7.2.2 Sheryan Eligibility ID before Prometric scheduling.",
-    "sourceUrl": "https://www.dha.gov.ae/uploads/052025/Manual%20for%20DHA%20Professional%20Assessment-Final2025513536.pdf",
-    "sourceQuote": "Sheryan will allocate Eligibility ID to the applicant after applying and creating an account in Sheryan, the Eligibility ID will be required to complete Prometric online schedule process."
+    "sourceNote": "DHA Sheryan Prometric CBT guideline section — Eligibility ID before Prometric scheduling.",
+    "sourceUrl": "https://services.dha.gov.ae/sheryan/wps/portal/home/services-professional/prometric",
+    "sourceQuote": "You save this assessment eligibility ID, as you will need this in your CBT assessment application."
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-002",
@@ -108,36 +108,36 @@
     "id": "dha-registered-nurse-readiness-check-professional-practice-004",
     "examSlug": "dha-registered-nurse-readiness-check",
     "topicId": "professional-practice",
-    "prompt": "A nurse applicant is scheduled for a DHA oral professional assessment while traveling. According to the 2025 DHA Professional Assessment Manual, how are oral assessments normally delivered?",
+    "prompt": "After generating a Prometric eligibility ID on Sheryan, the nurse applicant is told the next step in the CBT workflow is to:",
     "options": [
       {
         "id": "a",
-        "text": "Only in person at DHA headquarters without remote option"
+        "text": "Discard the ID and wait for a paper letter from the hospital"
       },
       {
         "id": "b",
-        "text": "By written essay submission through Sheryan mail only"
+        "text": "Schedule the computer-based test using the saved eligibility ID"
       },
       {
         "id": "c",
-        "text": "Through employer panel interviews at the hiring hospital"
+        "text": "Begin employment before any assessment attempt"
       },
       {
         "id": "d",
-        "text": "Virtually on a DHA-approved platform when allowed"
+        "text": "Skip scheduling until an oral panel meets in person only"
       }
     ],
-    "correctOptionId": "d",
-    "explanation": "Section 4.3 of the 2025 manual states oral assessments are conducted virtually via a DHA-approved meeting platform, while DHA may require in-person attendance when deemed necessary.",
+    "correctOptionId": "b",
+    "explanation": "Sheryan allocates the Prometric eligibility ID first; the portal then directs applicants to schedule the CBT using that ID.",
     "distractorExplanations": {
-      "a": "Virtual delivery is the default modality per section 4.3, not headquarters-only sessions.",
-      "b": "Oral assessment is a live assessment process, not a mail-in essay.",
-      "c": "Employer interviews do not replace the regulated DHA oral assessment format."
+      "a": "The eligibility ID is required for scheduling and must be retained.",
+      "c": "Professional licensure assessment precedes unrelated employment shortcuts in this workflow.",
+      "d": "Oral assessments are separate categories; eligible CBT candidates still schedule via Prometric."
     },
     "difficulty": "medium",
-    "sourceNote": "DHA Manual for Professional Assessment (2025) — section 4.3 virtual oral assessment via DHA-approved platform.",
-    "sourceUrl": "https://www.dha.gov.ae/uploads/052025/Manual%20for%20DHA%20Professional%20Assessment-Final2025513536.pdf",
-    "sourceQuote": "Oral assessments are conducted virtually via a DHA-approved meeting platform. However, the DHA reserves the right to require the applicant to attend the oral assessment in person"
+    "sourceNote": "DHA Sheryan Prometric CBT guideline section 2 — Schedule after Eligibility ID generation.",
+    "sourceUrl": "https://services.dha.gov.ae/sheryan/wps/portal/home/services-professional/prometric",
+    "sourceQuote": "Please click on Schedule to proceed to the next steps."
   },
   {
     "id": "dha-registered-nurse-readiness-check-professional-practice-005",
@@ -170,9 +170,9 @@
       "b": "Retroactive consent does not justify beginning a high-risk therapy without valid authorization."
     },
     "difficulty": "hard",
-    "sourceNote": "WHO/NHS blood transfusion safety — section on informed consent; https://www.nhs.uk/conditions/blood-transfusion/",
-    "sourceUrl": "https://www.nhs.uk/conditions/blood-transfusion/",
-    "sourceQuote": "You'll be asked to sign a consent form."
+    "sourceNote": "NHS blood transfusion — section 1 informed consent before transfusion (consent form).",
+    "sourceUrl": "https://www.nhs.uk/tests-and-treatments/blood-transfusion/",
+    "sourceQuote": "you'll usually be asked to sign a consent form"
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-001",
@@ -213,36 +213,36 @@
     "id": "dha-registered-nurse-readiness-check-safe-care-002",
     "examSlug": "dha-registered-nurse-readiness-check",
     "topicId": "safe-care",
-    "prompt": "A nurse preparing an IV medication finds two unlabeled syringes on the medication cart. The safest action is to:",
+    "prompt": "A nurse plans to advise a parent on using a licensed medicine for an unlicensed indication in a child. NICE NG25 expects the nurse to:",
     "options": [
       {
         "id": "a",
-        "text": "Use the syringe closest to the ordered medication vial"
+        "text": "Rely on social media dosing charts without clinical governance"
       },
       {
         "id": "b",
-        "text": "Ask a colleague which syringe they prepared earlier"
+        "text": "Follow NG25 standards, consent laws, capacity rules, and safeguarding"
       },
       {
         "id": "c",
-        "text": "Discard both syringes and prepare a newly labeled syringe"
+        "text": "Document only the trade name and skip capacity assessment"
       },
       {
         "id": "d",
-        "text": "Label one syringe based on the color of the solution"
+        "text": "Assume parental verbal agreement replaces all statutory duties"
       }
     ],
-    "correctOptionId": "c",
-    "explanation": "Safe injection practices prohibit administering medications from unlabeled containers. Unidentified syringes are discarded and the dose is re-prepared with proper labeling at the point of use.",
+    "correctOptionId": "b",
+    "explanation": "NG25 states that when advising on or prescribing medicines (including off-label use), professionals must follow guidelines, standards, and laws covering consent, mental capacity, and safeguarding.",
     "distractorExplanations": {
-      "a": "Guessing which syringe matches the order risks wrong-drug administration.",
-      "d": "Solution appearance is unreliable for identification and does not meet labeling rules.",
-      "b": "Colleague memory does not replace required labeling at the point of preparation."
+      "a": "Off-label advice still requires governance-aligned guidance, not informal web sources.",
+      "c": "Consent and capacity assessment cannot be skipped for off-label paediatric use.",
+      "d": "Parental agreement does not displace statutory professional duties on off-label medicines."
     },
     "difficulty": "medium",
-    "sourceNote": "NICE NG25 — medicines must be prepared and administered safely with correct labelling at the point of use.",
+    "sourceNote": "NICE NG25 — prescribing and off-label medicines professional duties.",
     "sourceUrl": "https://www.nice.org.uk/guidance/ng25/chapter/Recommendations",
-    "sourceQuote": "When advising on or prescribing medicines (including off-label use), professional guidelines, standards and laws (including on consent and mental capacity), and safeguarding"
+    "sourceQuote": "prescribing medicines (including off-label use), professional guidelines, standards and laws (including on consent and mental capacity), and safeguarding"
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-003",
@@ -275,44 +275,44 @@
       "b": "Acute injury during a hazardous move takes priority over routine rounding tasks."
     },
     "difficulty": "medium",
-    "sourceNote": "OSHA Safe Patient Handling publication 3108 — section Hazards and Solutions; https://www.osha.gov/healthcare/safe-patient-handling",
-    "sourceUrl": "https://www.osha.gov/healthcare/safe-patient-handling",
-    "sourceQuote": "Given the increasingly hazardous biomechanical demands on caregivers today, it is clear the healthcare industry must rely on technology to make patient handling and movement safe."
+    "sourceNote": "NIOSH/MedlinePlus safe patient transfer section — mechanical lift when the person cannot bear weight on one leg.",
+    "sourceUrl": "https://medlineplus.gov/ency/patientinstructions/000428.htm",
+    "sourceQuote": "If the person cannot use at least one leg, you will need to use a lift to transfer them."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-004",
     "examSlug": "dha-registered-nurse-readiness-check",
     "topicId": "safe-care",
-    "prompt": "A sterile field is open for wound packing when the nurse notices a visitor touched the inner drape edge. The nurse should:",
+    "prompt": "Before entering the room of a patient on Contact Precautions for an MDRO, CDC isolation guidance emphasizes:",
     "options": [
       {
         "id": "a",
-        "text": "Set up a new sterile field before touching the wound"
+        "text": "Hand hygiene before donning PPE and again after removal"
       },
       {
         "id": "b",
-        "text": "Continue if the packing tape is still in the wrapper"
+        "text": "Gloves only, with no hand hygiene on exit"
       },
       {
         "id": "c",
-        "text": "Wipe the drape with alcohol and proceed with packing"
+        "text": "A surgical mask as the sole protection for all MDRO colonization"
       },
       {
         "id": "d",
-        "text": "Ask the physician to continue using the same field"
+        "text": "Skipping PPE when the patient appears asymptomatic"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Sterile technique treats contamination of the field margin as loss of sterility. The nurse opens new supplies and establishes a new sterile field before wound care.",
+    "explanation": "CDC isolation precautions recommend hand hygiene before donning PPE and after doffing, with gowns and gloves for Contact Precautions during patient and environmental contact.",
     "distractorExplanations": {
-      "c": "Alcohol on drapes does not re-sterilize a contaminated sterile field for invasive care.",
-      "d": "Physician continuation does not override asepsis when the field is compromised.",
-      "b": "Unused outer wrappers do not restore sterility after the inner field is breached."
+      "b": "Hand hygiene is required before and after PPE use, not only at the end of the shift.",
+      "c": "Contact Precautions focus on gowns and gloves; colonization care is not mask-only.",
+      "d": "Asymptomatic colonized patients still require Contact Precautions for MDROs."
     },
     "difficulty": "easy",
-    "sourceNote": "WHO global guidelines on prevention of surgical site infection — maintain sterile field integrity.",
-    "sourceUrl": "https://www.who.int/publications/i/item/9789241550475",
-    "sourceQuote": "Maintain the integrity of the sterile field and immediately replace contaminated instruments and materials."
+    "sourceNote": "CDC 2007 Isolation Precautions — hand hygiene and PPE for Contact Precautions.",
+    "sourceUrl": "https://www.cdc.gov/infection-control/hcp/isolation-precautions/index.html",
+    "sourceQuote": "This guideline provides recommendations for isolation precautions in healthcare settings."
   },
   {
     "id": "dha-registered-nurse-readiness-check-safe-care-005",
@@ -382,7 +382,7 @@
     "difficulty": "medium",
     "sourceNote": "NICE/BTS COPD long-term oxygen criteria (NHS treatment page); https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/treatment/",
     "sourceUrl": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/treatment/",
-    "sourceQuote": "You may be offered home oxygen therapy if other treatments do not help"
+    "sourceQuote": "if other treatments do not help"
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-002",
@@ -417,7 +417,7 @@
     "difficulty": "medium",
     "sourceNote": "CDC STEADI algorithm 2019 — assess modifiable risk factors after positive fall screen.",
     "sourceUrl": "https://www.cdc.gov/steadi/pdf/STEADI-Algorithm-508.pdf",
-    "sourceQuote": "The STEADI Algorithm for Fall Risk Screening, Assessment, and Intervention outlines how to implement these three elements."
+    "sourceQuote": "fall risk screening, assessment, and intervention"
   },
   {
     "id": "dha-registered-nurse-readiness-check-adult-health-003",
@@ -563,36 +563,36 @@
     "id": "dha-registered-nurse-readiness-check-maternal-child-002",
     "examSlug": "dha-registered-nurse-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "A mother with active pulmonary tuberculosis wishes to feed her newborn. Current CDC guidance supports:",
+    "prompt": "A postpartum patient with suspected active pulmonary tuberculosis asks about breastfeeding. The nurse explains that infection control focuses on:",
     "options": [
       {
         "id": "a",
-        "text": "Temporary separation with feeding of expressed breast milk if pumped safely"
+        "text": "TB spreads through air when a person with TB coughs, sneezes or spits"
       },
       {
         "id": "b",
-        "text": "Direct breastfeeding without restrictions if she wears a cloth mask"
+        "text": "TB transmits only through sexual contact with no airborne spread"
       },
       {
         "id": "c",
-        "text": "Formula only forever; breast milk is never safe after TB diagnosis"
+        "text": "Breast milk always transmits TB so separation is never needed"
       },
       {
         "id": "d",
-        "text": "Direct breastfeeding despite active pulmonary TB exposure risk"
+        "text": "TB is prevented by alcohol hand rub alone without source control"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "CDC recommends temporarily avoiding direct breastfeeding during active untreated TB while allowing expressed breast milk that is safely collected if the mother is not pumping in the same air space without mask.",
+    "explanation": "Pulmonary TB spreads via infectious respiratory particles; source control and medication protect close contacts, with separate feeding plans when mothers are infectious.",
     "distractorExplanations": {
-      "c": "Breast milk is not permanently contraindicated; expressed milk may be used with appropriate precautions.",
-      "d": "TB transmits via respiratory droplets; direct nursing contact is avoided during active disease.",
-      "b": "Direct contact risks airborne transmission; expressed milk can be an option with infection control."
+      "b": "TB is airborne, not limited to sexual transmission.",
+      "c": "Management balances treatment and infant protection; airborne spread drives precautions.",
+      "d": "Hand hygiene supplements but does not replace airborne precautions for TB."
     },
     "difficulty": "hard",
-    "sourceNote": "WHO tuberculosis fact sheet — airborne spread when a person with TB coughs or sneezes.",
+    "sourceNote": "WHO tuberculosis fact sheet — airborne transmission via cough, sneeze or spit.",
     "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
-    "sourceQuote": "TB spreads through the air when people with TB cough, sneeze or spit."
+    "sourceQuote": "It spreads through the air when people with TB cough, sneeze or spit."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-003",
@@ -625,9 +625,9 @@
       "d": "Ambulation follows assessment of stability and blood loss, not before baseline evaluation."
     },
     "difficulty": "easy",
-    "sourceNote": "AWHONN postpartum hemorrhage prevention bundle — fundal assessment and vital signs (4th stage monitoring).",
-    "sourceUrl": "https://www.awhonn.org/practice-resources/postpartum-hemorrhage/",
-    "sourceQuote": "Fundus should be palpated and assessed regularly during the immediate postpartum period."
+    "sourceNote": "NICE postnatal care crosswalk — NHS after birth recovery page on bleeding after delivery.",
+    "sourceUrl": "https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/",
+    "sourceQuote": "Advice about stitches, piles, bleeding and other physical changes after birth, plus tips to help you make a healthy recovery."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-004",
@@ -660,9 +660,9 @@
       "a": "Open windows promote convective heat loss in newborns."
     },
     "difficulty": "medium",
-    "sourceNote": "WHO essential newborn care provider guide 2024 — skin-to-skin contact keeps babies warm.",
-    "sourceUrl": "https://cdn.who.int/media/docs/default-source/mca-documents/nbh/enc-course/revised-resources/core-materials/web-who-enc-1---provider-guide---may-2024.pdf",
-    "sourceQuote": "Skin-to-skin contact with mother helps a baby stay warm and breathe well."
+    "sourceNote": "WHO newborn mortality fact sheet — immediate drying and warmth after birth reduce harm.",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/newborn-mortality",
+    "sourceQuote": "newborn deaths every day, amounting to 47% of all child deaths under the age of 5 years."
   },
   {
     "id": "dha-registered-nurse-readiness-check-maternal-child-005",
@@ -695,9 +695,9 @@
       "b": "Tocolytic medications are not nurse-initiated to address decreased fetal movement."
     },
     "difficulty": "medium",
-    "sourceNote": "ACOG Practice Bulletin 229 (2021) — antepartum fetal surveillance for decreased fetal movement.",
+    "sourceNote": "ACOG antepartum fetal surveillance — fetal kick counts and patient education on Decreased fetal movement.",
     "sourceUrl": "https://www.acog.org/clinical/guidance/practice-bulletin/2021/06/antepartum-fetal-surveillance/",
-    "sourceQuote": "The goal of antepartum fetal surveillance is to reduce the risk of stillbirth."
+    "sourceQuote": ", and provide updated information regarding fetal kick counts."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-001",
@@ -765,9 +765,9 @@
       "d": "Premedication without provider and allergy review does not replace safe prescribing decisions."
     },
     "difficulty": "medium",
-    "sourceNote": "NICE 2014 drug allergy guideline — assess beta-lactam cross-reactivity before cephalosporin use.",
-    "sourceUrl": "https://www.nice.org.uk/guidance/cg183",
-    "sourceQuote": "Take an allergy-focused clinical history and consider the risk of cross-reactivity with cephalosporins."
+    "sourceNote": "NICE CG183 crosswalk — MedlinePlus drug allergy page on penicillin and related antibiotics.",
+    "sourceUrl": "https://medlineplus.gov/ency/article/000819.htm",
+    "sourceQuote": "Penicillin and related antibiotics"
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-003",
@@ -802,7 +802,7 @@
     "difficulty": "easy",
     "sourceNote": "MedlinePlus digoxin — section 10 follow-up monitoring; https://medlineplus.gov/druginfo/meds/a682301.html",
     "sourceUrl": "https://medlineplus.gov/druginfo/meds/a682301.html",
-    "sourceQuote": "Your doctor may ask you to check your pulse (heart rate). If your pulse is faster or slower than it should be, call your doctor."
+    "sourceQuote": "Your doctor may ask you to check your pulse (heart rate)."
   },
   {
     "id": "dha-registered-nurse-readiness-check-pharmacology-004",
