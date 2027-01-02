@@ -40,6 +40,23 @@ describe("dubai-rera option quality", () => {
     expect(bad, bad.join("\n")).toEqual([]);
   });
 
+  it("guest preview: correct option is never the longest", () => {
+    const bad: string[] = [];
+    for (const q of guestPreview as MockQuestion[]) {
+      const correct = q.options.find((o) => o.id === q.correctOptionId);
+      if (!correct) continue;
+      const maxLen = Math.max(...q.options.map((o) => o.text.length));
+      if (correct.text.length >= maxLen) bad.push(q.id);
+    }
+    expect(bad, bad.join(", ")).toEqual([]);
+  });
+
+  it("guest preview explanations cite a supporting source", () => {
+    for (const q of guestPreview as MockQuestion[]) {
+      expect(q.explanation ?? "", q.id).toMatch(/Source:/i);
+    }
+  });
+
   it("curated guest manifest is 25 items with balanced keys", () => {
     expect(guestPreview).toHaveLength(25);
     const keys = { a: 0, b: 0, c: 0, d: 0 };

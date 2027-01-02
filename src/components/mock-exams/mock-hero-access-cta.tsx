@@ -34,6 +34,7 @@ import { getCivicHeroAccessCopy } from "@/lib/mock-exams/civic-mock-landing-surf
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
 import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
+import { isDubaiReraBrokerMockSlug } from "@/lib/dubai-rera-broker-premium";
 
 /** The question bank is the second hero action. A live deck is a line under it. */
 export function heroAccessActions(input: {
@@ -127,7 +128,9 @@ export function MockHeroAccessCta({
   const hideWhatsInside =
     isFlandersMoMockSlug(config.slug) ||
     french ||
-    Boolean(civicLocale && civicLocale !== "en");
+    Boolean(civicLocale && civicLocale !== "en") ||
+    isDubaiReraBrokerMockSlug(config.slug) ||
+    !examPassHasDeck;
   const valueLine = activeLabel
     ? french
       ? `${activeLabel} — lancez un simulateur complet ou le mode cartes`

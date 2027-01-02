@@ -4,6 +4,8 @@ import { certificateExamTitle } from "@/lib/certificates/certificate-exam";
 import { renderCertificatePng } from "@/lib/certificates/certificate-image";
 import { getCatalogDeckBySlug } from "@/lib/decks";
 import { resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
+import { buildMockExamFacts } from "@/lib/mock-exams/llm";
+import { buildDeckSeoMetaDescription } from "@/lib/deck-seo";
 import { shouldIndexDeck } from "@/lib/seo";
 import {
   DUBAI_RERA_CURATED_BANK_ITEM_COUNT,
@@ -27,11 +29,18 @@ describe("dubai stripe exam pass deck catalog", () => {
     expect(deck?.facts.cards).toContain(String(DUBAI_RERA_CURATED_BANK_ITEM_COUNT));
     expect(deck?.topicCoverage.every((t) => t.cards !== "66" && t.cards !== "67")).toBe(true);
     expect(deck?.importSteps).toBeUndefined();
+    expect(deck?.format).toBe("App");
+    const meta = buildDeckSeoMetaDescription(deck!);
+    expect(meta.toLowerCase()).not.toContain(".apkg");
+    expect(meta.toLowerCase()).not.toMatch(/downloadable anki/);
     expect(shouldIndexDeck(deck!)).toBe(true);
     const sku = resolveExamSkuFromMockSlug(DUBAI_RERA_BROKER_MOCK_SLUG);
     expect(sku?.hasDeck).toBe(false);
     const config = getMockExamConfig(DUBAI_RERA_BROKER_MOCK_SLUG)!;
     expect(config.ankiDeckCardCount).toBe(DUBAI_RERA_CURATED_BANK_ITEM_COUNT);
+    const facts = buildMockExamFacts(config);
+    expect(facts.pricing_note.toLowerCase()).not.toContain("delivers the .apkg");
+    expect(facts.pricing_note.toLowerCase()).toContain("no anki");
   });
 });
 

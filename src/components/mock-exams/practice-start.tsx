@@ -124,7 +124,7 @@ export function PracticeStart({
           {fullAccess ? "Your study materials" : "See what’s included →"}
         </summary>
         <div className="mt-3 space-y-3">
-          <p className="text-muted">{config.topics.map(topic => topic.label).join(" · ")}</p>
+          <p className="text-muted">{config.topics.map((topic) => topic.label).join(" · ")}</p>
           <Link className="block underline underline-offset-4" href={`/mock-exams/${config.slug}/cards`}>
             {fullAccess ? "Open question bank" : "Preview question bank"}
           </Link>

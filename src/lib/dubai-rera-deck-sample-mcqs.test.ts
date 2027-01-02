@@ -9,6 +9,7 @@ describe("dubai deck sample MCQs", () => {
     expect(DUBAI_DECK_SAMPLE_QUESTION_IDS).toHaveLength(4);
     const samples = getDubaiDeckSampleMcqs();
     expect(samples).toHaveLength(4);
+    expect(new Set(samples.map((q) => q.prompt)).size).toBe(4);
     for (const q of samples) {
       expect(q.options).toHaveLength(4);
       expect(q.prompt.length).toBeGreaterThan(20);

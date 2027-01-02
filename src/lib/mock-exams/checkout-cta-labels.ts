@@ -25,6 +25,12 @@ export function headerDeckCtaLabel(_compactPrice?: string, deckSlug?: string): s
   return examPassCheckoutButtonLabelForContext({ deckSlug });
 }
 
+/** Narrow header chip — full checkout copy stays on the hero button. */
+export function headerChromePurchaseCtaLabel(deckSlug?: string): string {
+  const price = examPassCheckoutButtonLabelForContext({ deckSlug }).match(/\$[\d €]+|€[\d ]+/)?.[0];
+  return price ? `Get Exam Pass · ${price}` : `Exam Pass · $${EXAM_PASS_PRICE_USD}`;
+}
+
 export function formatExamPassPriceLabel(): string {
   return `$${EXAM_PASS_PRICE_USD}`;
 }
