@@ -3,6 +3,7 @@ import { applySoldSamplesToDeck } from "./apply-sold-samples";
 import { withMockAccessDisclosure } from "./mock-exams/mock-access-faq";
 import { prep2GoAppDecks, prep2GoCitizenshipAppDecks } from "./prep2go-app-decks";
 import { applyAnkiDeckLaunchToCatalog } from "./anki-deck-launch";
+import { applyDubaiReraStripeExamPassLaunch } from "./dubai-rera-deck-launch";
 import { citizenshipPlannedDecks } from "./citizenship-planned-decks";
 import { civicSoldDecks } from "./civic-sold-decks";
 import { wave1PlannedDecks } from "./wave1-planned-decks";
@@ -5199,6 +5200,7 @@ export const decks: Deck[] = applyAnkiDeckLaunchToCatalog(
     .filter((deck) => !isRetiredLanguageDeckSlug(deck.slug) && !isDroppedDeckSlug(deck.slug))
     .map(enrichDeckWithShopPreviews),
 )
+  .map(applyDubaiReraStripeExamPassLaunch)
   .map(applySoldSamplesToDeck)
   .map((deck) => ({ ...deck, faqs: withMockAccessDisclosure(deck.faqs) }));
 

@@ -702,6 +702,14 @@ export default async function MockExamPage({
         <MockHeadTermBlock config={clientConfig} />
         <MockQuestionCountBlock config={clientConfig} />
 
+        {dubaiChrome && written && !practice ? (
+          <p className="mt-4 max-w-3xl">
+            <Link className={dubaiPremium.link} href={`/certificates/sample/${config.slug}`}>
+              View sample completion certificate
+            </Link>
+          </p>
+        ) : null}
+
         {citizenshipGuide ? (
           <>
             {showHeroAccessCta ? null : (

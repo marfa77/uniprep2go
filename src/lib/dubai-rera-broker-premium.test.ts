@@ -2,14 +2,40 @@ import { describe, expect, it } from "vitest";
 import { getMockExamConfig } from "@/lib/mock-exams/configs";
 import { certificateExamTitle } from "@/lib/certificates/certificate-exam";
 import { renderCertificatePng } from "@/lib/certificates/certificate-image";
+import { getCatalogDeckBySlug } from "@/lib/decks";
+import { resolveExamSkuFromMockSlug } from "@/lib/exam-sku";
+import { shouldIndexDeck } from "@/lib/seo";
 import {
   DUBAI_CERTIFICATE_DISCLAIMER,
   DUBAI_RERA_BROKER_DECK_SLUG,
   DUBAI_RERA_BROKER_MOCK_SLUG,
+  dubaiReraCuratedBankItemCount,
   isDubaiReraBrokerDeckSlug,
   isDubaiReraBrokerMockSlug,
   usesDubaiReraBrokerPremiumChrome,
 } from "./dubai-rera-broker-premium";
+
+describe("dubai curated bank count", () => {
+  it("matches git JSON length used for deck and copy", () => {
+    const n = dubaiReraCuratedBankItemCount();
+    expect(n).toBe(265);
+    const config = getMockExamConfig(DUBAI_RERA_BROKER_MOCK_SLUG)!;
+    expect(config.ankiDeckCardCount).toBe(n);
+  });
+});
+
+describe("dubai stripe exam pass deck catalog", () => {
+  it("launches deck for purchase without planned waitlist copy", () => {
+    const deck = getCatalogDeckBySlug(DUBAI_RERA_BROKER_DECK_SLUG);
+    expect(deck?.status).toBe("available");
+    expect(deck && "checkoutUrl" in deck && deck.checkoutUrl).toContain("kind=exam_pass");
+    expect(deck?.directAnswer.toLowerCase()).not.toContain("waitlist");
+    expect(deck?.facts.cards).toBe("265");
+    expect(shouldIndexDeck(deck!)).toBe(true);
+    const sku = resolveExamSkuFromMockSlug(DUBAI_RERA_BROKER_MOCK_SLUG);
+    expect(sku?.hasDeck).toBe(true);
+  });
+});
 
 describe("dubai premium chrome slugs", () => {
   it("matches only the Dubai broker SKU pair", () => {

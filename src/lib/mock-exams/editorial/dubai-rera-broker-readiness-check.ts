@@ -1,3 +1,4 @@
+import { dubaiReraCuratedBankItemLabel } from "@/lib/dubai-rera-broker-premium";
 import type { MockEditorialBundle } from "./types";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,
@@ -5,6 +6,8 @@ import {
   requireMockConfig,
   topicLabel,
 } from "./config-copy";
+
+const BANK_ITEMS = dubaiReraCuratedBankItemLabel();
 
 const CHECKED = "2 Jan 2027";
 const SLUG = "dubai-rera-broker-readiness-check";
@@ -26,7 +29,7 @@ export const dubaiReraBrokerEditorial: MockEditorialBundle = {
     {
       heading: "What we modelled from the Practice Guide",
       paragraphs: [
-        "Our **294-item** curated bank groups DLD guide themes into four topics. Questions are independent practice modelled on the guide’s sample style — not copied verbatim.",
+        `Our **${BANK_ITEMS}-item** curated bank groups DLD guide themes into four topics. Questions are independent practice modelled on the guide’s sample style — not copied verbatim.`,
       ],
       bullets: [
         `**${topicLabel(config, "dld-licensing")}:** Bylaw 85 / broker register, Trakheesi, Dubai REST, broker card, exemptions, accredited training vs DLD exam roles.`,
@@ -38,7 +41,7 @@ export const dubaiReraBrokerEditorial: MockEditorialBundle = {
     {
       heading: "Official exam format — what we do not claim",
       paragraphs: [
-        "DLD's public practice guide shows **sample** mathematics and laws questions but does not replace the live exam bulletin for sitting length, scored item count, or pass mark. Third-party sites disagree on percentages — we **do not** state pass marks, timers, or official question counts on this page. Our mock is a **60-question / 75-minute** readiness check with a **70%** UniPrep2Go target, drawing from a **294-item** curated bank (fixed **25-question** free preview).",
+        `DLD's public practice guide shows **sample** mathematics and laws questions but does not replace the live exam bulletin for sitting length, scored item count, or pass mark. Third-party sites disagree on percentages — we **do not** state pass marks, timers, or official question counts on this page. Our mock is a **60-question / 75-minute** readiness check with a **70%** UniPrep2Go target, drawing from a **${BANK_ITEMS}-item** curated bank (fixed **25-question** free preview).`,
       ],
     },
     {
