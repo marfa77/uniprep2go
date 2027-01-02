@@ -28,6 +28,8 @@ import {
 } from "@/lib/mock-exams/civic-mock-display-labels";
 import { mockExamToolbarCtaState } from "@/lib/mock-exams/mock-runner-cta";
 import type { FreeAttemptDraft } from "@/lib/mock-exams/free-attempt";
+import { DubaiReraPremiumStyles } from "@/components/dubai-rera/dubai-rera-premium-styles";
+import { dubaiPremium, isDubaiReraBrokerMockSlug } from "@/lib/dubai-rera-broker-premium";
 
 type QuestionReveal = {
   correctOptionId: string;
@@ -94,6 +96,18 @@ function practiceOptionClass(tone: ReturnType<typeof learnOptionFeedback>, selec
   } ${color}`;
 }
 
+function dubaiPracticeOptionClass(tone: ReturnType<typeof learnOptionFeedback>, selected: boolean) {
+  const color =
+    tone !== "neutral"
+      ? learnOptionClass(tone, selected)
+      : selected
+        ? "border-[#c9a962] bg-[#1a2230] text-[#f5edd8]"
+        : "border-[#c9a962]/25 bg-[#101820] text-[#f2ebe0] enabled:hover:border-[#d4bc7a]/55";
+  return `flex min-h-[48px] w-full items-start gap-3 rounded-[4px] p-3 text-left text-[16px] leading-[1.35] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a962] ${
+    selected ? "border-2 font-semibold" : "border"
+  } ${color}`;
+}
+
 export function MockRunner({
   config,
   examSlug,
@@ -111,6 +125,8 @@ export function MockRunner({
   const isLearn = mode === "learn";
   const locale = mockRunnerUiLocale(examSlug);
   const practice = Boolean(practiceTitle) && locale === "en";
+  const dubaiRunner = practice && isDubaiReraBrokerMockSlug(examSlug);
+  const activePracticeShell = dubaiRunner ? dubaiPremium.runnerShell : practiceShell;
   const runnerCopy = getMockRunnerCopy(locale);
   const [currentIndex, setCurrentIndex] = useState(() => {
     const raw = initialDraft?.currentIndex;
@@ -317,7 +333,7 @@ export function MockRunner({
 
   if (reviewMode && !isLearn) {
     return (
-      <div ref={sessionAnchorRef} className={practice ? practiceShell : "flex min-h-full flex-col"}>
+      <div ref={sessionAnchorRef} className={practice ? activePracticeShell : "flex min-h-full flex-col"}>
         <div className="flex-1 px-3 py-4 sm:px-6 sm:py-8">
           <div className="rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-4 sm:rounded-3xl sm:p-8">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#1f3a5f]">
@@ -443,13 +459,19 @@ export function MockRunner({
               <button
                 key={option.id}
                 aria-checked={selected}
-                className={practice ? practiceOptionClass(tone, selected) : `flex min-h-[48px] w-full touch-manipulation items-center rounded-xl border px-3 py-3 text-left text-[0.9375rem] leading-[1.35] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] active:scale-[0.99] active:bg-[#f7f3ea] sm:min-h-12 sm:rounded-2xl sm:px-4 sm:py-4 sm:text-sm sm:leading-7 ${
-                  isLearn
-                    ? learnOptionClass(tone, selected)
-                    : selected
-                      ? "border-navy bg-white text-ink"
-                      : "border-line bg-white hover:border-navy"
-                } ${isLearn && currentRevealed ? "cursor-default" : ""}`}
+                className={
+                  practice
+                    ? dubaiRunner
+                      ? dubaiPracticeOptionClass(tone, selected)
+                      : practiceOptionClass(tone, selected)
+                    : `flex min-h-[48px] w-full touch-manipulation items-center rounded-xl border px-3 py-3 text-left text-[0.9375rem] leading-[1.35] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3a5f] active:scale-[0.99] active:bg-[#f7f3ea] sm:min-h-12 sm:rounded-2xl sm:px-4 sm:py-4 sm:text-sm sm:leading-7 ${
+                        isLearn
+                          ? learnOptionClass(tone, selected)
+                          : selected
+                            ? "border-navy bg-white text-ink"
+                            : "border-line bg-white hover:border-navy"
+                      } ${isLearn && currentRevealed ? "cursor-default" : ""}`
+                }
                 disabled={(isLearn && currentRevealed) || revealBusy}
                 onClick={() => void selectAnswer(option.id)}
                 role="radio"
@@ -520,14 +542,37 @@ export function MockRunner({
   );
 
   if (practice) {
+    const practiceHeaderClass = dubaiRunner
+      ? "sticky top-0 z-10 border-b border-[#c9a962]/20 bg-[#080c12]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm"
+      : "sticky top-0 z-10 bg-[#F8F5ED] pt-[env(safe-area-inset-top)]";
+    const practiceFooterClass = dubaiRunner
+      ? "sticky bottom-0 z-10 border-t border-[#c9a962]/20 bg-[#080c12]/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      : "sticky bottom-0 z-10 border-t border-line bg-[#F8F5ED] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]";
+    const activePracticeLink = dubaiRunner
+      ? "py-1 text-sm font-semibold text-[#f0dca8] underline decoration-[#c9a962]/50 underline-offset-4 hover:text-[#f5edd8] focus-visible:outline-[#c9a962]"
+      : practiceLink;
+    const progressTrackClass = dubaiRunner ? "h-[2px] bg-[#1a2230]" : "h-[2px] bg-line";
+    const progressFillClass = dubaiRunner ? "h-full bg-[#c9a962]" : "h-full bg-navy";
+    const primaryCtaClass = dubaiRunner
+      ? "flex h-11 w-full items-center justify-center rounded-[6px] border border-[#c9a962]/40 bg-gradient-to-b from-[#c9a962]/30 to-[#6d5520]/40 text-[16px] font-semibold text-[#f5edd8] transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a962] active:opacity-90 disabled:opacity-40"
+      : "flex h-11 w-full items-center justify-center rounded-[6px] bg-navy text-[16px] font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:opacity-90 disabled:opacity-40";
+
     return (
-      <div ref={sessionAnchorRef} className={practiceShell}>
-        <header className="sticky top-0 z-10 bg-[#F8F5ED] pt-[env(safe-area-inset-top)]">
+      <>
+        {dubaiRunner ? <DubaiReraPremiumStyles /> : null}
+        <div
+          ref={sessionAnchorRef}
+          className={activePracticeShell}
+          data-dubai-premium={dubaiRunner ? "" : undefined}
+        >
+        <header className={practiceHeaderClass}>
           <div className="flex h-11 items-center justify-between gap-3 px-4">
             <div className="flex min-w-0 items-center gap-2.5">
               <button
                 aria-label="Close exam"
-                className="-ml-1.5 flex size-8 shrink-0 items-center justify-center transition-colors hover:text-navy focus-visible:outline-navy"
+                className={`-ml-1.5 flex size-8 shrink-0 items-center justify-center transition-colors focus-visible:outline ${
+                  dubaiRunner ? "text-[#e0d6c8] hover:text-[#f5edd8] focus-visible:outline-[#c9a962]" : "hover:text-navy focus-visible:outline-navy"
+                }`}
                 onClick={onExit}
                 type="button"
               >
@@ -556,10 +601,10 @@ export function MockRunner({
             aria-valuemax={questions.length}
             aria-valuemin={0}
             aria-valuenow={currentIndex + 1}
-            className="h-[2px] bg-line"
+            className={progressTrackClass}
             role="progressbar"
           >
-            <div className="h-full bg-navy" style={{ width: `${((currentIndex + 1) / questions.length) * 100}%` }} />
+            <div className={progressFillClass} style={{ width: `${((currentIndex + 1) / questions.length) * 100}%` }} />
           </div>
         </header>
         <div className="flex-1 px-4 pt-3.5 pb-4">
@@ -567,20 +612,20 @@ export function MockRunner({
           {currentIndex > 0 || !isLearn ? (
             <div className="mt-3.5 flex justify-center gap-5">
               {currentIndex > 0 ? (
-                <button className={practiceLink} onClick={goPrevious} type="button">{runnerCopy.previous}</button>
+                <button className={activePracticeLink} onClick={goPrevious} type="button">{runnerCopy.previous}</button>
               ) : null}
               {!isLearn && !reviewPrimary ? (
-                <button className={practiceLink} onClick={openReview} type="button">Review &amp; finish</button>
+                <button className={activePracticeLink} onClick={openReview} type="button">Review &amp; finish</button>
               ) : null}
               {reviewPrimary && !isLast ? (
-                <button className={practiceLink} onClick={goNext} type="button">Next question →</button>
+                <button className={activePracticeLink} onClick={goNext} type="button">Next question →</button>
               ) : null}
             </div>
           ) : null}
         </div>
-        <div className="sticky bottom-0 z-10 border-t border-line bg-[#F8F5ED] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className={practiceFooterClass}>
           <button
-            className="flex h-11 w-full items-center justify-center rounded-[6px] bg-navy text-[16px] font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:opacity-90 disabled:opacity-40"
+            className={primaryCtaClass}
             disabled={isLearn && !currentRevealed}
             onClick={isLearn ? learnPrimary : reviewPrimary ? openReview : goNext}
             type="button"
@@ -589,6 +634,7 @@ export function MockRunner({
           </button>
         </div>
       </div>
+      </>
     );
   }
 

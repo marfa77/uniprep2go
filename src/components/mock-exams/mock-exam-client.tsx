@@ -61,6 +61,7 @@ const MockReportPanel = dynamic(
 );
 import { MockResultUpsell } from "./mock-result-upsell";
 import { PracticeStart, type PracticeIntro } from "./practice-start";
+import { isDubaiReraBrokerMockSlug } from "@/lib/dubai-rera-broker-premium";
 import { PracticeResults } from "./practice-results";
 import { CertificateEarnedCard } from "@/components/certificates/certificate-earned-card";
 import type { CertificateClaim } from "@/lib/certificates/certificate";
@@ -1040,6 +1041,7 @@ export function MockExamClient({
             onRetake={() => void startMock(sessionMode, "retake")}
             startBusy={startBusy}
             startError={startError}
+            premiumDark={isDubaiReraBrokerMockSlug(config.slug)}
           />
         </MockFocusShell>
       );
