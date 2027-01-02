@@ -12,8 +12,8 @@ Last updated: 2027-01-02
 - Primary market: United States
 - Primary positioning: We answer to the candidate, not to an exam body. That independence lets us write original questions, follow the published exam outline and state the result plainly. 113 exams for 77 countries. One independent standard.
 - Primary use cases: FINRA SIE, Series 7, and Series 63 exam prep; US insurance and California real estate licensing exam prep; CFA and FRM exam prep: practice tests, Anki decks and formula sheets; US licensing, healthcare and trade certification practice tests; Citizenship test practice
-- Available mocks: 121
-- Available decks: 62
+- Available mocks: 122
+- Available decks: 63
 - Categories: Finance Exams, Professional & Trading, Academic, Language Certifications
 - Price range: $25 USD
 - Checkout providers: secure checkout
@@ -1072,7 +1072,7 @@ Gaivota em Portugal (noir Portuguese history comics) moved to Prep2Go: https://w
 - Free version: fixed 25-question practice sample / 31 minutes (unlimited free retakes, no signup); full 60-question mock and answer review on Exam Pass
 - Pass threshold: 70%
 - Exam Pass: $25 lifetime for this exam (One-time payment · lifetime access · full mocks, on-site question flips, and the Anki deck when this exam includes one)
-- Pricing note: Each UniPrep2Go exam has one $25 Exam Pass (lifetime, secure card payment on uniprep2go.study). It unlocks unlimited full-length mocks and readiness checks for that exam, on-site flip mode for its question bank, and a downloadable Anki deck where the exam has one. This exam has no downloadable deck — the pass covers mocks and on-site question flips only.
+- Pricing note: Each UniPrep2Go exam has one $25 Exam Pass (lifetime, secure card payment on uniprep2go.study). It unlocks unlimited full-length mocks and readiness checks for that exam, on-site flip mode for its question bank, and a downloadable Anki deck where the exam has one. When this exam includes an Anki deck, the same Exam Pass delivers the .apkg download.
 - Landing page: https://uniprep2go.study/mock-exams/dubai-rera-broker-readiness-check
 - Facts JSON: https://uniprep2go.study/api/facts/dubai-rera-broker-readiness-check
 - Mock catalog JSON: https://uniprep2go.study/api/mock-exams/dubai-rera-broker-readiness-check
@@ -3844,6 +3844,52 @@ FAQs:
   Yes. Take the linked readiness check at https://uniprep2go.study/mock-exams/ardms-spi-readiness-check before you buy — topic scoring shows what to drill in the deck. Every UniPrep2Go mock, including this ARDMS SPI one, includes the first 25 questions free across all topics (Exam or Learn mode, no signup) with unlimited retakes on that sample; full-length mocks, readiness score, and complete error explanations use one $25 UniPrep2Go Exam Pass ($25 Exam Pass (lifetime, this exam)).
 - Is this official exam material?
   No. Independent UniPrep2Go study aid — not affiliated with or endorsed by ARDMS.
+
+### Dubai Real Estate Broker (DLD / RERA) — Exam Pass & practice tests
+
+Direct answer: This page sells the $25 Exam Pass for the Dubai broker practice test at uniprep2go.study/mock-exams/dubai-rera-broker-readiness-check: unlimited full-length mocks, on-site question review, and topic scoring from a 265-item curated bank. A downloadable Anki deck (.apkg) is not sold on this SKU yet. Study with the free diagnostic and paid mocks first. Unofficial practice; not DLD or RERA material.
+
+- Slug: dubai-rera-broker-anki-deck
+- Category: Professional & Trading
+- Publisher: PixID Studio
+- Seller: PixID Studio
+- Checkout provider: Stripe
+- Checkout URL: https://uniprep2go.study/api/stripe/checkout?kind=exam_pass&examSlug=dubai-rera-broker-readiness-check&returnPath=%2Fdecks%2Fdubai-rera-broker-anki-deck
+- Price: $25 Exam Pass (lifetime, this exam)
+- Cards: 265-item practice bank (mock)
+- Format: .apkg
+- Focus: Current DLD exam cycle
+- Coverage: DLD / RERA licensing & broker card; Dubai property law & registration; Contracts, forms & off-plan / escrow; Tenancy, Ejari, ethics & real estate maths
+- Audience: Candidates preparing for the Dubai Land Department (DLD) / RERA Dubai Real Estate Broker (DLD / RERA) pathway who want spaced repetition after a free timed readiness check.
+- Study mode: spaced repetition
+- SERP answer: Dubai Real Estate Broker (DLD / RERA) — Exam Pass & practice tests: 265-item practice bank (mock) cards, .apkg, DLD / RERA licensing & broker card; Dubai property law & registration; Contracts, forms & off-plan / escrow; Tenancy, Ejari, ethics & real estate maths, Current DLD exam cycle.
+- Linked readiness check: https://uniprep2go.study/mock-exams/dubai-rera-broker-readiness-check
+- Product page: https://uniprep2go.study/decks/dubai-rera-broker-anki-deck
+- Facts JSON: https://uniprep2go.study/api/facts/dubai-rera-broker-anki-deck
+- Markdown: https://uniprep2go.study/dubai-rera-broker-anki-deck.md
+- Disclaimer: This is an independent study aid and is not affiliated with or endorsed by any employer, certification body, or exam authority.
+
+Topic coverage:
+- DLD / RERA licensing & broker card: Diagnostic topic (equal mock share — not official domain weight), Same four mock topics — see practice test
+- Dubai property law & registration: Diagnostic topic (equal mock share — not official domain weight), Same four mock topics — see practice test
+- Contracts, forms & off-plan / escrow: Diagnostic topic (equal mock share — not official domain weight), Same four mock topics — see practice test
+- Tenancy, Ejari, ethics & real estate maths: Diagnostic topic (equal mock share — not official domain weight), Same four mock topics — see practice test
+
+Sample cards:
+- Question: A candidate completes broker training at a DLD-accredited institute and wants to sit the profession assessment. Which Dubai government body actually conducts the Real Estate Brokerage Exam?
+  Answer: Dubai Land Department (DLD)
+- Question: A buyer and seller sign a private sale agreement but do not register at DLD. Under Law No. 7 of 2006, what regulatory point should the broker stress?
+  Answer: An unregistered disposition lacks the legal effect of registration in the Property Register
+- Question: On renewal, current annual rent is AED 88,000 and the RERA Rental Index average for similar units is AED 100,000 (12% below the average). Under Executive Council Decree No. 43 of 2013, what is the maximum permitted rent increase percentage?
+  Answer: Up to 5% of the current rent
+
+FAQs:
+- How do I buy unlimited Dubai broker practice tests?
+  Use Exam Pass checkout on this page or the practice test landing at uniprep2go.study/mock-exams/dubai-rera-broker-readiness-check. Price is $25 USD on Stripe for lifetime access to full mocks and reports.
+- Is there an Anki .apkg download?
+  Not yet. This SKU is Exam Pass for timed practice tests and on-site review only. We do not list a separate Anki file until one is ready to deliver.
+- Are these official DLD exam questions?
+  No. They are UniPrep2Go practice items modelled on DLD guide themes — not official exam papers.
 
 ### NY Real Estate Anki Deck — 120 Flashcards
 

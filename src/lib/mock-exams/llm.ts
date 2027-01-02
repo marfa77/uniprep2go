@@ -214,9 +214,11 @@ ${officialLinks}
 ${
     isDroppedDeckSlug(config.linkedDeckSlug)
       ? "- Downloadable deck: none for this exam"
-      : `- Linked deck: ${config.linkedDeckSlug}
+      : waitlistSample
+        ? "- Downloadable deck: not sold on this site yet"
+        : `- Linked deck: ${config.linkedDeckSlug}
 - Linked deck status: ${facts.linked_deck_status}
-- Linked deck checkout: ${facts.linked_deck_checkout_url ?? "waitlist / not on sale yet"}`
+- Linked deck checkout: ${facts.linked_deck_checkout_url ?? "not on sale"}`
   }
 - Status: ${config.status}
 - Access mode: ${facts.access_mode}

@@ -3,6 +3,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FullBankBuyCta } from "./full-bank-buy-cta";
+import { FULL_BANK_BUY_ACK_MESSAGE } from "@/lib/mock-exams/gulf-demand-exam-pass";
 
 const trackMockEvent = vi.fn();
 vi.mock("./mock-analytics", () => ({ trackMockEvent: (...args: unknown[]) => trackMockEvent(...args) }));
@@ -52,6 +53,7 @@ describe("FullBankBuyCta", () => {
       }),
     );
     expect(container.querySelector('input[type="email"]')).toBeNull();
-    expect(container.textContent?.toLowerCase()).not.toContain("in preparation");
+    expect(container.textContent).toContain(FULL_BANK_BUY_ACK_MESSAGE);
+    expect(container.textContent?.toLowerCase()).not.toContain("exam pass · active");
   });
 });

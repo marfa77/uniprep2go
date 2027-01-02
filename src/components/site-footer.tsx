@@ -26,12 +26,19 @@ const footerLinks = [
 export function SiteFooter({
   chromeLocale,
   checkoutFooterLine,
+  sisterProductsTone = "default",
 }: {
   /** Localized product/footer chrome on civic mock landings. */
   chromeLocale?: MockRunnerUiLocale | null;
   /** Overrides the default English Stripe footer line (e.g. eurozone neutral copy). */
   checkoutFooterLine?: string | null;
+  /** Gulf light landings need darker sister-product labels; default matches production on dark Dubai chrome. */
+  sisterProductsTone?: "default" | "light-surface-aa";
 }) {
+  const sisterNavText =
+    sisterProductsTone === "light-surface-aa" ? "text-[#5c5549]" : "text-[#8a7f6e]";
+  const sisterHeadingText =
+    sisterProductsTone === "light-surface-aa" ? "text-[#5c5549]" : "text-[#9a8f7c]";
   const civicFooter =
     chromeLocale && chromeLocale !== "en" ? getCivicFooterCopy(chromeLocale) : null;
   const civicAria =
@@ -170,9 +177,9 @@ export function SiteFooter({
 
         <nav
           aria-label={civicAria?.navSisterProducts ?? "Sister PixID products"}
-          className="mt-8 border-t border-[#18140f]/08 pt-4 text-[11px] leading-5 text-[#5c5549]"
+          className={`mt-8 border-t border-[#18140f]/08 pt-4 text-[11px] leading-5 ${sisterNavText}`}
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5c5549]">
+          <p className={`font-mono text-[10px] uppercase tracking-[0.18em] ${sisterHeadingText}`}>
             {civicFooter?.sisterProducts ?? "Sister products"}
           </p>
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">

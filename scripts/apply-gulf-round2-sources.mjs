@@ -245,24 +245,24 @@ patch(cisi, "licensing-conduct-002", {
     },
     {
       id: "b",
-      text: "Guarantee client profits on every Sharia-compliant portfolio",
+      text: "Publish Sharia portfolio highlights only, without naming the firm's CMA licence status",
     },
     {
       id: "c",
-      text: "Trade ahead of client orders using non-public flow",
+      text: "Disclose licensing details only in a printed office brochure, not on the website",
     },
     {
       id: "d",
-      text: "Shift all compliance duties to retail clients",
+      text: "Display the exchange logo alone instead of the brokerage's full legal-entity disclosure",
     },
   ],
   correctOptionId: "a",
   explanation:
     "Licensed capital-market institutions must meet ongoing disclosure obligations including legal status, as set out in CISI Element 2 general provisions for licensed bodies.",
   distractorExplanations: {
-    b: "Profit guarantees are misleading and prohibited in regulated securities marketing.",
-    c: "Trading ahead of client orders is market abuse, not a licensing disclosure duty.",
-    d: "Compliance responsibilities remain with the firm, not retail clients.",
+    b: "Marketing copy cannot substitute for clear legal-status and licensing disclosure on public channels.",
+    c: "Website and electronic footer disclosure are part of ongoing client-facing obligations, not brochure-only.",
+    d: "Exchange branding does not replace disclosing the licensed body's legal status and licence.",
   },
   sourceNote:
     "CISI UAE FRR syllabus v4.2, Element 2 — disclosure of legal status (Article 8) on public marketing.",

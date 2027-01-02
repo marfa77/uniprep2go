@@ -992,6 +992,7 @@ export default async function DeckPage({
       <SiteFooter
         checkoutFooterLine={deckCheckoutFooterLine}
         chromeLocale={deckChromeLocale}
+        sisterProductsTone={gulfPlannedDeck ? "light-surface-aa" : "default"}
       />
     </main>
   );

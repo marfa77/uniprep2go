@@ -1,10 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { trackMockEvent } from "@/components/mock-exams/mock-analytics";
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
 import {
-  DEMAND_EXAM_PASS_ACTIVE_EVENT,
-  setDemandExamPassActive,
+  FULL_BANK_BUY_ACK_EVENT,
+  FULL_BANK_BUY_ACK_MESSAGE,
+  readFullBankBuyAcknowledged,
+  setFullBankBuyAcknowledged,
 } from "@/lib/mock-exams/gulf-demand-exam-pass";
 import { btnSecondary, cx } from "@/lib/ui-button-classes";
 
@@ -28,6 +31,7 @@ export function FullBankBuyCta({
   checkoutLabel,
   onDemandActivated,
 }: FullBankBuyCtaProps) {
+  const [acknowledged, setAcknowledged] = useState(() => readFullBankBuyAcknowledged(mockSlug));
   const label = checkoutLabel ?? examPassCheckoutButtonLabelForMock(mockSlug);
 
   function handleClick() {
@@ -37,9 +41,18 @@ export function FullBankBuyCta({
       mockSlug,
       source: `mock:${mockSlug}:full_bank_buy`,
     });
-    setDemandExamPassActive(mockSlug);
+    setFullBankBuyAcknowledged(mockSlug);
+    setAcknowledged(true);
     onDemandActivated?.();
-    window.dispatchEvent(new CustomEvent(DEMAND_EXAM_PASS_ACTIVE_EVENT, { detail: { mockSlug } }));
+    window.dispatchEvent(new CustomEvent(FULL_BANK_BUY_ACK_EVENT, { detail: { mockSlug } }));
+  }
+
+  if (acknowledged) {
+    return (
+      <p className="text-sm font-medium text-[#4f493e]" id={sectionId} role="status">
+        {FULL_BANK_BUY_ACK_MESSAGE}
+      </p>
+    );
   }
 
   return (

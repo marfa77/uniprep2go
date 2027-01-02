@@ -14,6 +14,7 @@ describe("heroAccessActions", () => {
       showDeckCheckout: false,
       showMockPassCheckout: false,
       showFullBankBuyCta: false,
+      showFullBankBuyAck: false,
       showWaitlist: false,
     });
   });
@@ -25,6 +26,7 @@ describe("heroAccessActions", () => {
       showDeckCheckout: false,
       showMockPassCheckout: false,
       showFullBankBuyCta: false,
+      showFullBankBuyAck: false,
       showWaitlist: false,
     });
   });
@@ -36,6 +38,7 @@ describe("heroAccessActions", () => {
       showDeckCheckout: false,
       showMockPassCheckout: true,
       showFullBankBuyCta: false,
+      showFullBankBuyAck: false,
       showWaitlist: true,
     });
     expect(
@@ -50,6 +53,7 @@ describe("heroAccessActions", () => {
       showDeckCheckout: true,
       showMockPassCheckout: false,
       showFullBankBuyCta: false,
+      showFullBankBuyAck: false,
       showWaitlist: false,
     });
   });
@@ -68,19 +72,20 @@ describe("heroAccessActions", () => {
       showDeckCheckout: false,
       showMockPassCheckout: false,
       showFullBankBuyCta: true,
+      showFullBankBuyAck: false,
       showWaitlist: false,
     });
   });
 
-  it("hides full-bank buy CTA when demand exam pass is active", () => {
-    expect(
-      heroAccessActions({
-        linkedCheckout: null,
-        linkedDeck: planned,
-        hasQuestionBank: true,
-        fullBankWaitlist: true,
-        demandExamPassActive: true,
-      }).showFullBankBuyCta,
-    ).toBe(false);
+  it("shows buy ack and hides full-bank buy CTA after interest click", () => {
+    const acked = heroAccessActions({
+      linkedCheckout: null,
+      linkedDeck: planned,
+      hasQuestionBank: true,
+      fullBankWaitlist: true,
+      fullBankBuyAcknowledged: true,
+    });
+    expect(acked.showFullBankBuyCta).toBe(false);
+    expect(acked.showFullBankBuyAck).toBe(true);
   });
 });

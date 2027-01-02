@@ -1042,7 +1042,12 @@ export default async function MockExamPage({
 
       </article>
 
-      <SiteFooter chromeLocale={civicPageLocale} />
+      <SiteFooter
+        chromeLocale={civicPageLocale}
+        sisterProductsTone={
+          isFullBankWaitlistMock(config) ? "light-surface-aa" : "default"
+        }
+      />
     </main>
   );
 }
