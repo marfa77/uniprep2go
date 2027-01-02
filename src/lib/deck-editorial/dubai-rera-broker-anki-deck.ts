@@ -9,10 +9,17 @@ export const dubaiReraBrokerDeckEditorial: DeckEditorialBundle = {
   mockSlug: "dubai-rera-broker-readiness-check",
   sections: [
     {
-      heading: "Anki deck built from the same bank as the mock",
+      heading: "What these Dubai broker cards are built for",
       paragraphs: [
-        `These **265** flashcards export from the same curated item bank as the [Dubai Real Estate Broker Exam (DLD / RERA) practice test](/mock-exams/dubai-rera-broker-readiness-check). Card fronts and backs follow **DLD Real Estate Brokerage Practice Guide (2024)** sample style — service-charge maths with sqm→sqft, smart contract roles, Trakheesi permits, Green List ethics — as **independent practice**, not official exam material.`,
-        "Use the deck after the free diagnostic highlights weak topics. DLD runs the brokerage exam; accredited institutes deliver training.",
+        `Dubai only: Dubai Land Department (DLD) runs exam registration and the Real Estate Brokerage Exam after you complete training at a **DLD-accredited institute**. RERA rules govern brokerage advertising, Trakheesi permits, Ejari tenancy registration, escrow for off-plan sales, and the smart-contract forms (A, B, F and related workflows) that brokers see daily. This deck exports **265** flashcards from the same curated bank as the [Dubai broker practice test](/mock-exams/dubai-rera-broker-readiness-check). Cards mirror **DLD Real Estate Brokerage Practice Guide (2024)** sample style — commission and fee maths, Law No. 7 of 2006 registration themes, Law No. 26 of 2007 tenancy, Law No. 8 of 2007 escrow — as **independent practice**, not official DLD or institute exam papers.`,
+        "Each note is one fact or one short scenario: a stem on the front and the rule, calculation step, or broker action on the back. UniPrep2Go is not affiliated with DLD, RERA or any accredited training centre.",
+      ],
+    },
+    {
+      heading: "How to study with the mock and Anki together",
+      paragraphs: [
+        "Start with the fixed **25-question** free preview on the mock page to see which of the four topics (licensing, property law, contracts/off-plan, tenancy and maths) feels weakest. Import the deck into Anki, add ten to fifteen new cards per day on that topic, and review due cards every day before you add more. When you confuse two similar rules — for example Form A versus Form B, or Ejari registration versus a private lease memo — split the card or rewrite the back in your own words.",
+        "Pair the deck with timed full mocks on Exam Pass when you want pacing practice; the official exam bulletin may differ on sitting length and scored item count, so treat our **60-question / 75-minute** check as readiness practice only. Keep cards for your first year in brokerage: Trakheesi compliance, renewal fees and disclosure habits stay relevant after you sit the profession assessment.",
       ],
     },
   ],
