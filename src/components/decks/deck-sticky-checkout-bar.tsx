@@ -19,8 +19,8 @@ type DeckStickyCheckoutBarProps = {
   deckSlug: string;
   shortName: string;
   priceLabel: string;
-  /** buy and mock-first = checkout primary, free diagnostic secondary; planned = practice + waitlist */
-  variant: "buy" | "mock-first" | "planned";
+  /** buy and mock-first = checkout primary, free diagnostic secondary; planned = practice + waitlist; planned-practice-only = Gulf planned decks (no email waitlist) */
+  variant: "buy" | "mock-first" | "planned" | "planned-practice-only";
   checkoutUrl?: string;
   checkoutPath?: string;
   checkoutCtaLabel?: string;
@@ -66,10 +66,14 @@ export function DeckStickyCheckoutBar({
     return null;
   }
 
+  const plannedPracticeOnly = variant === "planned-practice-only";
+
   const practiceLink = practiceMockHref ? (
     <Link
       className={
-        variant === "planned" ? btnPrimarySm : cx(btnSecondarySm, "hidden sm:inline-flex")
+        variant === "planned" || plannedPracticeOnly
+          ? btnPrimarySm
+          : cx(btnSecondarySm, "hidden sm:inline-flex")
       }
       href={practiceMockHref}
     >
@@ -131,6 +135,8 @@ export function DeckStickyCheckoutBar({
               {practiceLink}
               {checkoutLink}
             </>
+          ) : plannedPracticeOnly ? (
+            practiceLink
           ) : (
             <>
               {practiceLink}
