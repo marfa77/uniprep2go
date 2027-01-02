@@ -585,6 +585,7 @@ export default async function MockExamPage({
             ? "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-8 lg:px-12"
             : "mx-auto w-full max-w-4xl px-6 py-5 sm:px-10 sm:py-10 lg:px-12"}
         data-dubai-premium={dubaiChrome ? "" : undefined}
+        data-dubai-surface={dubaiChrome ? "dark" : undefined}
       >
         {practice ? startPanel : null}
         {/* On phones the first screen is short, so the breadcrumb and
@@ -888,7 +889,7 @@ export default async function MockExamPage({
         ) : null}
 
         {showHeroAccessCta && config.status === "live" ? (
-          dubaiChrome && !practice ? (
+          dubaiChrome ? (
             <DubaiReraPremiumPanel className="mt-10" id="certificate">
               <CertificateLandingSection config={clientConfig} locale={civicPageLocale} />
             </DubaiReraPremiumPanel>
@@ -907,7 +908,7 @@ export default async function MockExamPage({
 
 
         {written && editorialBundle ? (
-          dubaiChrome && !practice ? (
+          dubaiChrome ? (
             <>
               <DubaiReraPremiumPanel className="mt-10">
                 <MockExamEditorialSection bundle={editorialBundle} config={clientConfig} />

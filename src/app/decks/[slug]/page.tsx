@@ -409,7 +409,10 @@ export default async function DeckPage({
   ];
 
   return (
-    <main className={dubaiChrome ? dubaiPremium.pageMain : "min-h-screen bg-[#f7f3ea] text-[#18140f]"}>
+    <main
+      className={dubaiChrome ? dubaiPremium.pageMain : "min-h-screen bg-[#f7f3ea] text-[#18140f]"}
+      data-dubai-premium={dubaiChrome ? "" : undefined}
+    >
       {dubaiChrome ? <DubaiReraPremiumStyles /> : null}
       {jsonLd ? (
         <script
@@ -438,6 +441,7 @@ export default async function DeckPage({
       <article
         className="mx-auto w-full max-w-4xl px-6 py-10 pb-28 sm:px-10 lg:px-12"
         data-dubai-premium={dubaiChrome ? "" : undefined}
+        data-dubai-surface={dubaiChrome ? "dark" : undefined}
         id="main-content"
         lang={
           isFrExamenCiviqueDeckSlug(deck.slug)
@@ -710,7 +714,10 @@ export default async function DeckPage({
                     : "Highlighted rows match weak topics from your practice test report. Start with those tags in Anki after import."}
                 </p>
               ) : null}
-              <div className="mt-4 overflow-x-auto rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70">
+              <div
+                className="mt-4 overflow-x-auto rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70"
+                data-dubai-light-surface=""
+              >
                 <table className="w-full min-w-[640px] border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[#18140f]/15 font-mono text-xs uppercase tracking-[0.18em] text-[#7a6e5a]">
@@ -849,7 +856,10 @@ export default async function DeckPage({
               ? `${examFactsProfile.exam_facts.exam_name} & product FAQ`
               : "FAQ"}
           </h2>
-          <div className="mt-4 divide-y divide-[#18140f]/10 rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70">
+          <div
+            className="mt-4 divide-y divide-[#18140f]/10 rounded-3xl border border-[#18140f]/15 bg-[#fffaf0]/70"
+            data-dubai-light-surface=""
+          >
             {primaryFaqs.map((faq) => (
               <article className="p-5" key={faq.question}>
                 <h3 className="font-semibold">{faq.question}</h3>

@@ -29,6 +29,12 @@ export const DUBAI_WCAG_FOREGROUND_PAIRS: ReadonlyArray<{
   { name: "heading on panel", foreground: DUBAI_PREMIUM_FG_HEADING, background: DUBAI_PREMIUM_BG_PANEL },
   { name: "accent link on panel", foreground: DUBAI_PREMIUM_FG_ACCENT, background: DUBAI_PREMIUM_BG_PANEL },
   { name: "eyebrow on landing", foreground: DUBAI_PREMIUM_FG_EYEBROW, background: DUBAI_PREMIUM_BG_LANDING },
+  { name: "footer muted on landing", foreground: DUBAI_PREMIUM_FG_MUTED, background: DUBAI_PREMIUM_BG_LANDING },
+  { name: "footer link on landing", foreground: DUBAI_PREMIUM_FG_LINK, background: DUBAI_PREMIUM_BG_LANDING },
+  { name: "cream panel body", foreground: "#18140f", background: "#fffaf0" },
+  { name: "cream panel muted", foreground: "#4f493e", background: "#fffaf0" },
+  { name: "mode toggle on white", foreground: "#5f5749", background: "#ffffff" },
+  { name: "mode toggle selected on navy", foreground: "#ffffff", background: "#1f3a5f" },
 ];
 
 function hexToRgb(hex: string): [number, number, number] {

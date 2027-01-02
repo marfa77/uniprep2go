@@ -46,7 +46,11 @@ export function DeckHowItWorks({
       <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
       <ol className="mt-4 grid gap-3 sm:grid-cols-3">
         {steps.map((step, index) => (
-          <li className="rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-4" key={step.title}>
+          <li
+            className="rounded-2xl border border-[#18140f]/10 bg-[#fffaf0] p-4"
+            data-dubai-light-surface=""
+            key={step.title}
+          >
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#1f3a5f]">Step {index + 1}</p>
             <p className="mt-1 font-semibold">{step.title}</p>
             <p className="mt-2 text-sm leading-6 text-[#4f493e]">{step.body}</p>

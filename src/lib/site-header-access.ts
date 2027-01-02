@@ -5,7 +5,9 @@ export type SiteHeaderCta = {
   label: string;
   tone?: "purchase" | "status" | "secondary";
 };
+import { isDubaiReraBrokerDeckSlug } from "@/lib/dubai-rera-broker-premium";
 import { headerDeckCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import { EXAM_PASS_PRICE_USD } from "@/lib/mock-exams/exam-pass-buyer";
 import type { ExamSkuAccessSnapshot } from "@/lib/exam-sku-access";
 
 /** Header badge row — exam-scoped pages never show legacy site-wide Mock Pass. */
@@ -52,9 +54,12 @@ export function deckPageHeaderPurchaseCta(input: {
   if (input.pricePending || input.priceAmount <= 0) {
     return { href: "#deck-hero-cta", label: "View this deck", tone: "secondary" };
   }
+  const label = isDubaiReraBrokerDeckSlug(input.deckSlug)
+    ? `Exam Pass — $${EXAM_PASS_PRICE_USD}`
+    : headerDeckCtaLabel(undefined, input.deckSlug);
   return {
     href: "#deck-hero-cta",
-    label: headerDeckCtaLabel(undefined, input.deckSlug),
+    label,
     tone: "purchase",
   };
 }

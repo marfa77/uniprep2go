@@ -44,6 +44,7 @@ export function DeckStickyCheckoutBar({
   practiceMockLabel = "Free practice test",
 }: DeckStickyCheckoutBarProps) {
   const [heroVisible, setHeroVisible] = useState(true);
+  const [footerNear, setFooterNear] = useState(false);
 
   useEffect(() => {
     const sentinel = document.getElementById("deck-hero-cta");
@@ -62,7 +63,22 @@ export function DeckStickyCheckoutBar({
     return () => observer.disconnect();
   }, []);
 
-  if (heroVisible) {
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setFooterNear(Boolean(entry?.isIntersecting));
+      },
+      { root: null, threshold: 0, rootMargin: "0px 0px -72px 0px" },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
+  if (heroVisible || footerNear) {
     return null;
   }
 
