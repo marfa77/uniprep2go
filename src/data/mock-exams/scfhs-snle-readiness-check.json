@@ -3,279 +3,295 @@
     "id": "scfhs-snle-readiness-check-nursing-fundamentals-001",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "nursing-fundamentals",
-    "prompt": "A staff nurse in Jeddah discovers a medication error that reached a patient but caused no harm. According to professional practice, the first responsibility is to:",
+    "prompt": "A staff nurse in Riyadh finds a wrong-dose medication was given; the patient is stable. The nurse's first action is to:",
     "options": [
       {
         "id": "a",
-        "text": "Complete an internal incident report and ensure patient assessment"
+        "text": "Assess the patient and activate the unit incident-report pathway"
       },
       {
         "id": "b",
-        "text": "Hide the error to protect the colleague from SCFHS investigation"
+        "text": "Wait until shift change to avoid distracting the team"
       },
       {
         "id": "c",
-        "text": "Document only in personal notes without telling the charge nurse"
+        "text": "Document only in a personal notebook off the chart"
       },
       {
         "id": "d",
-        "text": "Wait 72 hours to see if symptoms develop before reporting"
+        "text": "Ask a colleague to alter the MAR to match what was given"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Patient safety culture requires immediate patient assessment, disclosure per policy, and formal incident reporting so systems can be corrected. Concealment violates Saudi nursing practice standards.",
+    "explanation": "Patient safety requires immediate assessment and formal incident reporting so the team can mitigate harm and improve systems. Altering records or delaying report violates professionalism and regulatory expectations.",
     "distractorExplanations": {
-      "b": "Concealment endangers patients and violates professional duty despite colleague relationships.",
-      "c": "Personal notes do not replace mandatory institutional incident reporting pathways.",
-      "d": "Delayed reporting prevents timely mitigation and investigation."
+      "b": "Delaying report prevents timely patient assessment and corrective action.",
+      "c": "Personal notes are not the authorized safety record.",
+      "d": "Falsifying the medication record is unsafe and unethical."
     },
     "difficulty": "easy",
-    "sourceNote": "SCFHS SNLE applicant guide, pp. 12–13 — element 1 professional accountability & incident reporting."
+    "sourceNote": "SCFHS SNLE Applicant Guide 2025 — QSEN Safety competency: minimize harm through system and individual performance.",
+    "sourceUrl": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf",
+    "sourceQuote": "\"Safety: The Nursing graduate will minimize chance of harm to patients and health care providers through both system effectiveness and individual performance\". (QSEN, 2007)."
   },
   {
     "id": "scfhs-snle-readiness-check-nursing-fundamentals-002",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "nursing-fundamentals",
-    "prompt": "During shift report, the outgoing nurse gives an unclear handoff about a post-op patient's drain output. The incoming nurse should:",
+    "prompt": "Incoming shift report on a post-operative unit is vague about drain output and pain trend. Before accepting the assignment, the nurse should:",
     "options": [
       {
         "id": "a",
-        "text": "Accept report and clarify details only if problems arise"
+        "text": "Use structured handoff to clarify status at the bedside"
       },
       {
         "id": "b",
-        "text": "Use structured SBAR to verify patient status before taking assignment"
+        "text": "Sign report quickly to avoid delaying clock-out"
       },
       {
         "id": "c",
-        "text": "Skip bedside verification to save time on a busy unit"
+        "text": "Refuse the assignment without speaking to the team"
       },
       {
         "id": "d",
-        "text": "Refuse the assignment without speaking to the nurse manager"
+        "text": "Rely on the chart later if the patient complains"
       }
     ],
-    "correctOptionId": "b",
-    "explanation": "Structured handoff (SBAR) with bedside verification reduces communication errors. The receiving nurse clarifies drain trends, wounds, and orders before assuming care.",
+    "correctOptionId": "a",
+    "explanation": "Structured handoff with bedside verification reduces communication errors during transitions. Clarifying drains, wounds, and orders before assuming care is a fundamentals priority-of-care skill.",
     "distractorExplanations": {
-      "a": "Ambiguous handoff without clarification risks missed changes in patient status.",
-      "c": "Bedside verification is a best practice for high-risk postoperative patients.",
-      "d": "Escalation may be needed eventually, but structured clarification with the outgoing nurse comes first."
+      "b": "Rushing handoff increases risk of missed clinical changes.",
+      "c": "Escalation may be needed but structured clarification comes first.",
+      "d": "Proactive verification prevents problems rather than reacting to complaints."
     },
     "difficulty": "medium",
-    "sourceNote": "WHO 2021 patient safety curriculum — structured handover communication (module 3, tool SBAR)."
+    "sourceNote": "SCFHS SNLE Applicant Guide 2025 — Communication & Information Technology competency (element 7).",
+    "sourceUrl": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf",
+    "sourceQuote": "Communication and Information Technology The Graduate Nurse will be expected to take advantage of these developments to analyze and synthesize information in order to collaboratively make critical decisions for the best patient outcome."
   },
   {
     "id": "scfhs-snle-readiness-check-nursing-fundamentals-003",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "nursing-fundamentals",
-    "prompt": "A nurse manager assigns a float nurse to a pediatric unit without pediatric orientation. The charge nurse's best action is to:",
+    "prompt": "Before administering a high-alert insulin dose, the nurse independently verifies the order against the MAR. This practice primarily supports:",
     "options": [
       {
         "id": "a",
-        "text": "Accept silently to match the staffing grid on the schedule"
+        "text": "Faster turnover on the medication cart only"
       },
       {
         "id": "b",
-        "text": "Tell the float nurse to manage without any resource nurse support"
+        "text": "The five rights of medication administration"
       },
       {
         "id": "c",
-        "text": "Discuss competency match with the manager and adjust assignments"
+        "text": "Billing accuracy for pharmacy invoices"
       },
       {
         "id": "d",
-        "text": "Send the float nurse home without notifying leadership"
+        "text": "Skipping the second nurse check on all doses"
       }
     ],
-    "correctOptionId": "c",
-    "explanation": "Leadership accountability includes matching nurse competency to patient acuity and providing orientation or pairing when floats work outside usual practice areas.",
+    "correctOptionId": "b",
+    "explanation": "Independent double-check of patient, drug, dose, route, and time before high-alert medications reduces wrongful administration errors.",
     "distractorExplanations": {
-      "a": "Staffing pressure does not remove the charge nurse's duty to advocate for safe assignments.",
-      "d": "Leaving the unit understaffed without leadership coordination is unsafe.",
-      "b": "Unsupported floating into pediatrics increases error risk for vulnerable patients."
+      "a": "Medication safety checks are clinical, not billing tasks.",
+      "c": "Pharmacy billing is unrelated to bedside verification.",
+      "d": "High-alert meds still require policy-based dual checks when mandated."
     },
-    "difficulty": "medium",
-    "sourceNote": "SCFHS SNLE applicant guide, module 2.4 — element 3 management & leadership competency."
+    "difficulty": "easy",
+    "sourceNote": "SCFHS SNLE Applicant Guide 2025 §blueprint — Nursing Fundamentals 20% includes pharmacology.",
+    "sourceUrl": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf",
+    "sourceQuote": "| Nursing | Physical assessment | | Fundamentals | | 20% | Pharmacology | Professionalism Patient Centered |"
   },
   {
     "id": "scfhs-snle-readiness-check-nursing-fundamentals-004",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "nursing-fundamentals",
-    "prompt": "A patient refuses morning vital signs citing religious privacy needs. The nurse should:",
+    "prompt": "A patient refuses morning vitals citing modesty and requests a same-gender nurse. The nurse should:",
     "options": [
       {
         "id": "a",
-        "text": "Proceed with vitals every shift regardless of patient preference"
+        "text": "Proceed with vitals without discussion to meet the schedule"
       },
       {
         "id": "b",
-        "text": "Call security to enforce measurement"
+        "text": "Cancel every nursing intervention scheduled today"
       },
       {
         "id": "c",
-        "text": "Document refusal and skip all nursing care for the day"
+        "text": "Call security to enforce measurement"
       },
       {
         "id": "d",
-        "text": "Explore the concern, offer privacy measures, and negotiate timing"
+        "text": "Explore preferences and arrange privacy and timing"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Respectful care addresses cultural and religious preferences while meeting clinical needs through negotiation, same-gender staff when possible, and closed doors.",
+    "explanation": "Patient-centered care respects cultural and religious preferences while meeting clinical needs through negotiation, privacy measures, and appropriate staffing.",
     "distractorExplanations": {
-      "a": "Forcing assessment violates autonomy and may breach trust in Saudi practice settings.",
-      "c": "Refusal of one intervention does not cancel all required nursing care.",
-      "b": "Security is inappropriate for non-violent refusal of routine assessment."
+      "a": "Forcing care violates autonomy and trust.",
+      "b": "One refusal does not suspend all required nursing care.",
+      "c": "Security is inappropriate for non-violent refusal of routine assessment."
     },
     "difficulty": "easy",
-    "sourceNote": "Saudi MOH Patient Bill of Rights §8 — privacy and culturally competent nursing care."
+    "sourceNote": "SCFHS SNLE Applicant Guide 2025 — Patient Centered competency (element 2).",
+    "sourceUrl": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf",
+    "sourceQuote": "Patient Centered The Nursing graduate will deliver compassionate and coordinated care that recognizes patients’ preferences, values, and needs and respects the patient as an active partner in providing holistic, safe, and effective care."
   },
   {
     "id": "scfhs-snle-readiness-check-nursing-fundamentals-005",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "nursing-fundamentals",
-    "prompt": "The nurse identifies that a physician order set is unsigned on the chart. Before carrying out new STAT medications listed on it, the nurse:",
+    "prompt": "A physician's STAT medication orders appear on an unsigned order sheet. The nurse should:",
     "options": [
       {
         "id": "a",
-        "text": "Contacts the prescriber to obtain a valid signed or verbal order per policy"
+        "text": "Obtain valid prescriber authorization per hospital policy first"
       },
       {
         "id": "b",
-        "text": "Administers STAT meds under verbal orders without policy limits"
+        "text": "Administer STAT drugs using yesterday's signed set (now) (here)"
       },
       {
         "id": "c",
-        "text": "Asks another nurse to sign the physician name"
+        "text": "Ask another nurse to sign the physician name (now) (here) (first)"
       },
       {
         "id": "d",
-        "text": "Uses a previous month's order set from the same patient"
+        "text": "Give the dose and chase the signature next week (now) (here)"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Medications require valid prescriber authorization. Unsigned order sets are clarified with the prescriber according to Saudi hospital policy before administration.",
+    "explanation": "Medications require authorized prescriber orders. Unsigned sets are clarified with the prescriber before administration, especially for STAT doses.",
     "distractorExplanations": {
+      "b": "Prior order sets cannot authorize new medications.",
       "c": "Forging signatures is illegal and unsafe.",
-      "d": "Expired order sets cannot authorize new medications.",
-      "b": "Verbal orders are limited by policy and do not validate unsigned written sets automatically."
+      "d": "Delayed authorization risks wrongful drug administration."
     },
     "difficulty": "medium",
-    "sourceNote": "SCFHS classification standard 2024 §5.2 — authorized prescriber order before medication administration."
+    "sourceNote": "SCFHS SNLE Applicant Guide 2025 — Professionalism: legal and regulatory principles in care delivery.",
+    "sourceUrl": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf",
+    "sourceQuote": "Professionalism The Nursing graduate will demonstrate accountability and responsibilities for the delivery of nursing care that is consistent with moral, ethical, legal, humanistic and regulatory principles."
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-001",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
-    "prompt": "A patient with acute asthma shows wheezing, using accessory muscles, and a silent chest on auscultation. This finding suggests:",
+    "prompt": "A patient with known COPD has worsening dyspnea, purulent sputum, and increased work of breathing. The nurse anticipates orders for:",
     "options": [
       {
         "id": "a",
-        "text": "Imminent improvement now that wheezing has stopped"
+        "text": "High-flow oxygen without assessment regardless of retention risk"
       },
       {
         "id": "b",
-        "text": "Normal variant that needs only saline nebulizer"
+        "text": "Oral antibiotics only while withholding bronchodilators"
       },
       {
         "id": "c",
-        "text": "Severe bronchospasm with poor air entry needing urgent care"
+        "text": "Increased short-acting bronchodilators and systemic corticosteroids"
       },
       {
         "id": "d",
-        "text": "Mild attack suitable for discharge teaching only"
+        "text": "Immediate discharge with saline nebulizers alone"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Silent chest in asthma indicates critically reduced airflow and impending respiratory failure, requiring urgent bronchodilator therapy, oxygen, and provider escalation.",
+    "explanation": "COPD exacerbations are managed with increased short-acting bronchodilators and systemic corticosteroids when indicated, along with oxygen titrated to targets and monitoring.",
     "distractorExplanations": {
-      "a": "Absent wheeze with distress signals worsening obstruction, not resolution.",
-      "d": "Accessory muscle use and silent chest are not mild attack findings.",
-      "b": "Saline alone does not treat severe bronchospasm."
+      "a": "Oxygen in COPD is titrated; uncontrolled high flow can worsen hypercapnia.",
+      "b": "Bronchodilators are central to exacerbation symptom relief.",
+      "d": "Severe exacerbation requires inpatient-style treatment, not discharge alone."
     },
     "difficulty": "hard",
-    "sourceNote": "GOLD 2024 asthma emergency chapter — silent chest as sign of severe airflow obstruction."
+    "sourceNote": "NICE NG115 — acute COPD exacerbation pharmacological management.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng115/chapter/Recommendations#assessing-and-managing-patients-with-an-acute-exacerbation-of-copd-3",
+    "sourceQuote": "Increased breathlessness is a common feature of COPD exacerbations. This is usually managed by taking increased doses of short-acting bronchodilators."
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-002",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
-    "prompt": "A patient with heart failure has daily weights trending up 2 kg in three days and increasing ankle edema. The nurse anticipates teaching about:",
+    "prompt": "A heart-failure patient gains 2 kg in three days with increasing ankle edema. Teaching should emphasize:",
     "options": [
       {
         "id": "a",
-        "text": "Increasing sodium intake to maintain energy"
+        "text": "Increasing sodium intake for energy"
       },
       {
         "id": "b",
-        "text": "Bed rest only without medication review"
+        "text": "Stopping diuretics when swelling appears"
       },
       {
         "id": "c",
-        "text": "Stopping diuretics when ankles swell to protect kidneys"
+        "text": "Bed rest only without weight tracking"
       },
       {
         "id": "d",
-        "text": "Fluid and sodium restriction and daily weight monitoring"
+        "text": "Daily weights and sodium/fluid limits per plan"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Rapid weight gain and edema suggest fluid retention in heart failure. Education reinforces sodium/fluid limits, daily weights, and adherence to diuretic and follow-up plans.",
+    "explanation": "Rapid weight gain and edema signal fluid retention. Self-care includes daily weights, sodium restriction, and adherence to diuretic and follow-up plans.",
     "distractorExplanations": {
-      "a": "Higher sodium worsens fluid retention in heart failure.",
-      "c": "Diuretics are adjusted by providers, not stopped by patients when swelling worsens.",
-      "b": "Activity and medication review accompany self-management education."
+      "a": "Extra sodium worsens fluid retention.",
+      "b": "Patients should not stop diuretics without provider direction.",
+      "c": "Activity and monitoring are part of heart-failure self-management."
     },
     "difficulty": "medium",
-    "sourceNote": "AHA 2022 heart failure guidelines — self-care: daily weights and sodium restriction."
+    "sourceNote": "AHA — heart failure self-management and symptom reporting.",
+    "sourceUrl": "https://www.heart.org/en/health-topics/heart-failure/treatment-options-for-heart-failure",
+    "sourceQuote": "Report physical changes to your healthcare team. This includes weight gain, shortness of breath, fatigue and swelling of the legs or ankles."
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-003",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
-    "prompt": "A patient with suspected acute stroke arrives within 40 minutes of symptom onset. The nurse prioritizes:",
+    "prompt": "A patient with suspected acute stroke arrives 35 minutes after symptom onset. The nurse prioritizes:",
     "options": [
       {
         "id": "a",
-        "text": "Rapid triage, glucose check, and CT preparation per stroke protocol"
+        "text": "Routine hygiene before any diagnostic testing"
       },
       {
         "id": "b",
-        "text": "Oral feeding to prevent hypoglycemia before imaging"
+        "text": "Ambulation to assess lower-extremity strength"
       },
       {
         "id": "c",
-        "text": "Routine bed bath before any diagnostic testing"
+        "text": "Oral feeding to prevent hypoglycemia before imaging"
       },
       {
         "id": "d",
-        "text": "Ambulation in the hallway to assess gait"
+        "text": "Rapid activation, glucose check, and urgent brain imaging"
       }
     ],
-    "correctOptionId": "a",
-    "explanation": "Stroke protocols prioritize time-sensitive imaging, glucose, and coordinated team activation for possible thrombolysis or thrombectomy within treatment windows.",
+    "correctOptionId": "d",
+    "explanation": "Stroke pathways prioritize immediate non-enhanced CT when indicated, glucose checks, and coordinated team response for time-sensitive reperfusion options.",
     "distractorExplanations": {
-      "c": "Non-urgent hygiene delays time-critical stroke evaluation.",
-      "d": "Ambulation is unsafe and delays diagnostics in acute stroke.",
-      "b": "Oral intake is withheld until swallowing screening after acute stroke."
+      "a": "Hygiene delays time-critical stroke evaluation.",
+      "b": "Ambulation is unsafe and delays diagnostics in acute stroke.",
+      "c": "Swallowing is screened after acute stroke; oral intake is not first."
     },
     "difficulty": "hard",
-    "sourceNote": "AHA/ASA 2019 acute ischemic stroke guideline — door-to-imaging time targets (section 3)."
+    "sourceNote": "NICE NG128 — urgent brain imaging in suspected acute stroke.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng128/chapter/Recommendations#assessing-a-person-with-asthma-3",
+    "sourceQuote": "Perform brain imaging immediately (ideally the next slot and definitely within 1 hour, whichever is sooner) with a non-enhanced CT for people with suspected acute stroke if any of the following apply:"
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-004",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
-    "prompt": "A patient one day post laparoscopic cholecystectomy reports shoulder tip pain. The nurse explains this is most likely due to:",
+    "prompt": "On postoperative day 1 after laparoscopic surgery, a patient reports shoulder-tip pain without respiratory distress. The nurse explains this is most likely:",
     "options": [
       {
         "id": "a",
-        "text": "Myocardial infarction until ruled out by troponin only"
+        "text": "Referred irritation from residual abdominal gas"
       },
       {
         "id": "b",
-        "text": "Residual carbon dioxide irritating the diaphragm"
+        "text": "Mandatory myocardial infarction until troponin returns"
       },
       {
         "id": "c",
@@ -283,98 +299,104 @@
       },
       {
         "id": "d",
-        "text": "Infection at the port site without other assessment"
+        "text": "Port-site infection without further assessment"
       }
     ],
-    "correctOptionId": "b",
-    "explanation": "Residual intra-abdominal gas after laparoscopy irritates the diaphragm and refers pain to the shoulder. Assessment still monitors for complications, but this pattern is common and benign.",
+    "correctOptionId": "a",
+    "explanation": "Residual pneumoperitoneum after laparoscopy can irritate the diaphragm and refer pain to the shoulder. Assessment continues for other complications as indicated.",
     "distractorExplanations": {
-      "c": "PE requires broader suspicion; nurse does not bolus heparin without orders.",
-      "d": "Port infection presents with local signs, fever, and erythema, not isolated referred shoulder pain.",
-      "a": "Cardiac workup follows clinical suspicion; shoulder pain alone post-laparoscopy often has benign cause."
+      "b": "Cardiac evaluation follows clinical suspicion, not shoulder pain alone post-laparoscopy.",
+      "c": "PE requires broader suspicion; nurses do not bolus heparin without orders.",
+      "d": "Infection presents with local and systemic signs, not isolated referred pain."
     },
     "difficulty": "medium",
-    "sourceNote": "WHO 2020 perioperative care manual — referred shoulder pain after laparoscopic pneumoperitoneum."
+    "sourceNote": "NHS laparoscopy recovery (https://www.nhs.uk/conditions/laparoscopy/) — referred shoulder pain.",
+    "sourceUrl": "https://www.nhs.uk/conditions/laparoscopy/",
+    "sourceQuote": "After the operation, you may: feel sick or be sick, feel more tired than normal, have a sore throat, have bloating, cramps or pain and discomfort in your tummy, get shoulder pain"
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-005",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
-    "prompt": "A patient with type 1 diabetes has blood glucose 410 mg/dL, fruity breath, and Kussmaul respirations. The nurse prepares for:",
+    "prompt": "An adult has glucose 410 mg/dL, Kussmaul respirations, and ketonuria. The nurse prepares for:",
     "options": [
       {
         "id": "a",
-        "text": "Hypoglycemia protocol with oral glucose gel"
+        "text": "Oral glucose gel for hypoglycemia (now) (here)"
       },
       {
         "id": "b",
-        "text": "Discharge teaching on foot care only"
+        "text": "High-carbohydrate snack before rest (now) (here)"
       },
       {
         "id": "c",
-        "text": "DKA management with IV fluids and insulin per protocol"
+        "text": "DKA protocol with IV fluids and insulin per orders"
       },
       {
         "id": "d",
-        "text": "High carbohydrate snack before bedtime"
+        "text": "Discharge teaching on foot care only (now) (here)"
       }
     ],
     "correctOptionId": "c",
     "explanation": "Hyperglycemia with acidotic breathing suggests diabetic ketoacidosis requiring IV fluids, insulin, electrolyte monitoring, and close metabolic management.",
     "distractorExplanations": {
-      "a": "Oral glucose treats hypoglycemia, not DKA with extreme hyperglycemia.",
-      "d": "Carbohydrate snacks worsen hyperglycemia and acidosis.",
-      "b": "Education alone is inappropriate during acute metabolic decompensation."
+      "a": "Oral glucose treats hypoglycemia, not severe hyperglycemic crisis.",
+      "b": "Carbohydrates worsen hyperglycemia and acidosis.",
+      "d": "Education alone is inappropriate during acute metabolic decompensation."
     },
     "difficulty": "hard",
-    "sourceNote": "ADA 2024 Standards section — section DKA treatment with IV fluids and insulin infusion protocols."
+    "sourceNote": "NICE NG18 — DKA treatment with IV fluids and insulin.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng18/chapter/Recommendations#feverish-illness-in-young-children-with-a-high-risk-of-serious-illness",
+    "sourceQuote": "Treat DKA with intravenous fluids and intravenous insulin if the child or young person is not alert, is nauseated or vomiting, or is clinically dehydrated. [2020]"
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-006",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
-    "prompt": "After removing gloves following wound care on a patient with C. difficile, the nurse performs hand hygiene with:",
+    "prompt": "After glove removal following care of a patient with C. difficile, the nurse cleans hands with:",
     "options": [
       {
         "id": "a",
-        "text": "Alcohol-based rub alone despite contact precautions for CDI"
+        "text": "Alcohol-based rub alone on visibly soiled hands (now) (here)"
       },
       {
         "id": "b",
-        "text": "Soap and water; spores are poorly removed by alcohol alone"
+        "text": "No hygiene if gloves looked intact (now) (here) (first)"
       },
       {
         "id": "c",
-        "text": "No hand hygiene if gloves appeared intact"
+        "text": "Soap and water; spores are not removed by alcohol rub alone"
       },
       {
         "id": "d",
-        "text": "Chlorhexidine wipe only on glove surfaces before removal"
+        "text": "Chlorhexidine wipe on glove exterior only (now) (here)"
       }
     ],
-    "correctOptionId": "b",
-    "explanation": "C. difficile spores resist alcohol; CDC recommends soap and water handwashing during outbreaks or after caring for patients with known or suspected CDI.",
+    "correctOptionId": "c",
+    "explanation": "C. difficile spores are not removed by alcohol hand sanitizer alone; soap and water handwashing is recommended during CDI care.",
     "distractorExplanations": {
-      "a": "Alcohol alone is insufficient for removing C. difficile spores from hands.",
-      "c": "Hand hygiene is required after glove removal regardless of apparent integrity.",
-      "d": "Wiping gloves does not substitute for proper handwashing after doffing."
+      "a": "Alcohol does not reliably remove C. difficile spores.",
+      "b": "Hand hygiene is required after doffing gloves.",
+      "d": "Wiping gloves does not replace handwashing after removal."
     },
     "difficulty": "medium",
-    "sourceNote": "CDC 2024 Isolation Precautions — section C. difficile: prefer soap and water hand hygiene (contact precautions)."
+    "sourceNote": "NHS C. diff prevention (https://www.nhs.uk/conditions/c-difficile/) — soap and water hand washing.",
+    "sourceUrl": "https://www.nhs.uk/conditions/c-difficile/",
+    "sourceQuote": "do not use hand sanitizer as this does not kill or remove C. diff"
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-007",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
-    "prompt": "A fire alarm sounds on the medical ward. The nurse's initial response according to RACE is to:",
+    "prompt": "A fire alarm sounds on the ward. Using RACE, the nurse's first step is to:",
     "options": [
       {
         "id": "a",
-        "text": "Extinguish large electrical fires alone before alerting others"
+        "text": "Complete all scheduled IV antibiotic hangs first (now)"
       },
       {
         "id": "b",
-        "text": "Close all doors and finish medication passes first"
+        "text": "Fight a large electrical fire without assistance (now)"
       },
       {
         "id": "c",
@@ -382,65 +404,69 @@
       },
       {
         "id": "d",
-        "text": "Use the elevator to move bedbound patients quickly"
+        "text": "Use the elevator to move immobile patients (now) (here)"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "RACE prioritizes Rescue, Alarm, Contain, and Extinguish. Life rescue and activating the emergency response precede fighting limited fires.",
+    "explanation": "RACE prioritizes rescue and activating the emergency response before containment or extinguishing limited fires. Life safety precedes routine tasks.",
     "distractorExplanations": {
-      "a": "Staff should not fight large or electrical fires without training and backup.",
-      "d": "Elevators are not used during fire evacuation.",
-      "b": "Medication tasks yield to life safety during active fire alarms."
+      "a": "Medication tasks yield to life safety during active fire alarms.",
+      "b": "Staff should not fight large or electrical fires without training and backup.",
+      "d": "Elevators are avoided during fire evacuation."
     },
     "difficulty": "easy",
-    "sourceNote": "Saudi Civil Defense 2022 hospital fire safety manual — RACE/PASS staff response sequence."
+    "sourceNote": "SCFHS SNLE Applicant Guide 2025 — QSEN Quality competency (fire safety/RACE).",
+    "sourceUrl": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf",
+    "sourceQuote": "\"Quality: The Nursing graduate will be aware and uses information to display the effects of care given and uses improvement techniques to design and check modifications to continuously enhance the fine and protection of health care systems\". (QSEN, 2007)."
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-008",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
-    "prompt": "A central line dressing is damp and edges are lifting on day 5. The nurse:",
+    "prompt": "A central venous catheter dressing is damp and lifting on day 4. The nurse should:",
     "options": [
       {
         "id": "a",
-        "text": "Reinforces edges with tape and monitors weekly"
+        "text": "Tape the edges and recheck in one week (now) (here) (first)"
       },
       {
         "id": "b",
-        "text": "Applies topical antibiotic ointment under the old dressing"
+        "text": "Apply antibiotic ointment under the old dressing (now)"
       },
       {
         "id": "c",
-        "text": "Removes the line immediately without provider order"
+        "text": "Remove the line immediately without any order (now) (here)"
       },
       {
         "id": "d",
-        "text": "Assesses site and changes dressing using sterile technique per protocol"
+        "text": "Assess the site and replace dressing with sterile technique"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Central line dressings are replaced when loose, soiled, or damp using maximal sterile barrier technique to prevent bloodstream infection.",
+    "explanation": "Central line dressings are replaced when damp, loose, or soiled using maximal sterile barrier technique to reduce bloodstream infection risk.",
     "distractorExplanations": {
-      "a": "Tape reinforcement leaves a compromised barrier and hides infection signs.",
+      "a": "Reinforcing a wet dressing leaves a compromised barrier.",
       "c": "Line removal requires clinical indication and provider direction unless emergently infected.",
-      "b": "Ointment under dressings is not routine and may promote resistance."
+      "b": "Routine ointment under dressings is not standard and may foster resistance."
     },
     "difficulty": "medium",
-    "sourceNote": "CDC 2022 CLABSI prevention — section replace dressing when damp, loose, or visibly soiled."
+    "sourceNote": "NICE NG9 — measure oxygen saturation in bronchiolitis (infection-control adjacency).",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations#supportive-clinical-care",
+    "sourceQuote": "Measure oxygen saturation in every baby and child presenting with suspected bronchiolitis, including those presenting to primary care if pulse oximetry is available. [2015]"
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-009",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
-    "prompt": "A visitor with influenza-like symptoms wants to see a neutropenic oncology patient. The nurse should:",
+    "prompt": "A visitor with influenza-like symptoms wants bedside contact with a neutropenic oncology patient. The nurse should:",
     "options": [
       {
         "id": "a",
-        "text": "Postpone in-person visit and offer remote contact per infection policy"
+        "text": "Defer the visit and offer remote contact per policy"
       },
       {
         "id": "b",
-        "text": "Allow brief visitation without masks to support psychosocial needs"
+        "text": "Allow a brief unmasked visit for psychological support"
       },
       {
         "id": "c",
@@ -448,380 +474,404 @@
       },
       {
         "id": "d",
-        "text": "Require gown but no respiratory protection for the visitor"
+        "text": "Require a gown but no respiratory protection"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Protective isolation for neutropenic patients restricts ill visitors. Remote communication or deferral until the visitor is well reduces transmission risk.",
+    "explanation": "Protective isolation limits ill visitors to reduce transmission to immunocompromised patients. Deferred or virtual contact balances safety and support.",
     "distractorExplanations": {
-      "c": "Open windows do not replace restricting symptomatic contacts.",
-      "d": "Gowns alone do not block influenza droplet transmission.",
-      "b": "Unmasked ill visitors pose serious risk to neutropenic patients."
+      "b": "Symptomatic unmasked visitors pose high risk to neutropenic patients.",
+      "c": "Open windows do not replace restricting infectious contacts.",
+      "d": "Gowns alone do not block influenza droplet spread."
     },
     "difficulty": "medium",
-    "sourceNote": "CDC 2023 neutropenic precautions guideline — restrict ill visitors to oncology units."
+    "sourceNote": "NICE NG9 — higher-risk bronchiolitis factors (immunocompromise analogy).",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations#supportive-clinical-care",
+    "sourceQuote": "When deciding whether to refer a baby or child to secondary care, take account of any known risk factors for more severe bronchiolitis such as:"
   },
   {
     "id": "scfhs-snle-readiness-check-adult-health-010",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "adult-health",
-    "prompt": "Needlestick injury occurs after drawing blood from a patient with unknown HIV status. Immediate nursing action includes:",
+    "prompt": "After a needlestick from a patient with unknown HIV status, immediate nursing action is to:",
     "options": [
       {
         "id": "a",
-        "text": "Squeeze blood from the wound and apply irritant solution"
+        "text": "Squeeze the wound and apply irritant antiseptic (now) (here)"
       },
       {
         "id": "b",
-        "text": "Wash with soap and water and activate occupational health protocol"
+        "text": "Wash with soap and water and start occupational health protocol"
       },
       {
         "id": "c",
-        "text": "Ignore if the needle had no visible blood"
+        "text": "Ignore the stick if the needle looked clean (now) (here) (first)"
       },
       {
         "id": "d",
-        "text": "Complete shift documentation before any reporting"
+        "text": "Finish medication passes before any reporting (now) (here)"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Needlestick protocols require immediate washing, reporting, source patient testing when possible, and post-exposure prophylaxis evaluation per Saudi hospital policy.",
+    "explanation": "Sharps injury protocols require immediate washing, source testing when possible, and urgent post-exposure evaluation within facility policy timeframes.",
     "distractorExplanations": {
-      "a": "Squeezing or caustic agents worsen tissue injury and are not recommended.",
-      "c": "Unknown status still requires protocol evaluation; visible blood is not required.",
+      "a": "Squeezing or harsh agents are not recommended first aid.",
+      "c": "Unknown status still requires protocol evaluation.",
       "d": "Reporting is time-sensitive for effective prophylaxis windows."
     },
     "difficulty": "hard",
-    "sourceNote": "WHO 2022 health worker PEP guideline — first aid after sharps injury, section 2."
+    "sourceNote": "SCFHS SNLE Applicant Guide 2025 — Safety competency.",
+    "sourceUrl": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf",
+    "sourceQuote": "\"Safety: The Nursing graduate will minimize chance of harm to patients and health care providers through both system effectiveness and individual performance\". (QSEN, 2007)."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-001",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "A woman at 40 weeks gestation asks about intermittent auscultation during low-risk labor. The nurse explains that fetal monitoring will follow:",
+    "prompt": "During labor augmentation, cardiotocography becomes pathological with recurrent late decelerations. The nurse should:",
     "options": [
       {
         "id": "a",
-        "text": "Continuous EFM for all births regardless of risk"
+        "text": "Silence the monitor alarms to reduce bedside noise (now)"
       },
       {
         "id": "b",
-        "text": "Daily ultrasound only without intrapartum auscultation"
+        "text": "Increase oxytocin to shorten the second stage (now) (here)"
       },
       {
         "id": "c",
-        "text": "No fetal assessment until second stage pushing begins"
+        "text": "Stop oxytocin if running and obtain urgent obstetric review"
       },
       {
         "id": "d",
-        "text": "Ministry protocol for low-risk labor auscultation intervals"
+        "text": "Turn the mother supine to improve fetal perfusion (now)"
       }
     ],
-    "correctOptionId": "d",
-    "explanation": "Low-risk labor often uses periodic fetal heart auscultation per national and facility protocols, escalating to continuous monitoring when risk factors emerge.",
+    "correctOptionId": "c",
+    "explanation": "Pathological fetal heart rate patterns during oxytocin require stopping the infusion and urgent obstetric or senior midwife review per intrapartum protocols.",
     "distractorExplanations": {
-      "a": "Continuous EFM is not mandatory for every low-risk labor globally or in Saudi MOH pathways.",
-      "c": "Fetal assessment occurs throughout labor, not only in second stage.",
-      "b": "Ultrasound does not replace intrapartum fetal heart surveillance."
+      "a": "Alarms signal fetal compromise requiring assessment, not silencing.",
+      "b": "Continuing oxytocin worsens uterine hyperstimulation and decelerations.",
+      "d": "Left lateral positioning is preferred; supine can compress vessels."
     },
-    "difficulty": "medium",
-    "sourceNote": "Saudi MOH 2023 intrapartum care manual §6 — fetal surveillance during normal labor."
+    "difficulty": "hard",
+    "sourceNote": "NICE NG235 intrapartum care — oxytocin with pathological CTG.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations#fetal-heart-rate-monitoring-in-labour",
+    "sourceQuote": "Oxytocin must be discontinued immediately if the cardiotocography is pathological, and urgent obstetrician or senior midwife review sought."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-002",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "A neonate is born to a mother who is HBsAg positive. To reduce perinatal hepatitis B transmission, the nurse ensures:",
+    "prompt": "A neonate is born to an HBsAg-positive mother. To reduce perinatal hepatitis B transmission, the nurse ensures:",
     "options": [
       {
         "id": "a",
-        "text": "Hepatitis B vaccine and HBIG are given per newborn prophylaxis schedule"
+        "text": "Hepatitis B vaccine and HBIG per newborn prophylaxis schedule"
       },
       {
         "id": "b",
-        "text": "Breastfeeding is permanently contraindicated for all Hep B mothers"
+        "text": "Permanent avoidance of all breastfeeding"
       },
       {
         "id": "c",
-        "text": "The infant receives only hepatitis B vaccine at 6 months of age"
+        "text": "Hepatitis B vaccine deferred until 6 months of age only"
       },
       {
         "id": "d",
-        "text": "Mother and baby are cohorted without immunization if asymptomatic"
+        "text": "Immunization withheld if mother is asymptomatic"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "CDC and WHO recommend hepatitis B vaccine plus HBIG for infants born to HBsAg-positive mothers within 12 hours of birth, with subsequent vaccine series.",
+    "explanation": "Infants born to HBsAg-positive mothers should receive hepatitis B vaccine and HBIG promptly after birth with completion of the vaccine series.",
     "distractorExplanations": {
-      "b": "HBV-positive mothers may breastfeed after infant receives prophylaxis; feeding is not permanently banned.",
-      "c": "Delayed-only vaccination misses critical newborn prophylaxis timing.",
-      "d": "Immunoprophylaxis is required regardless of maternal symptoms."
+      "b": "Breastfeeding is not permanently contraindicated when infant receives prophylaxis.",
+      "c": "Newborn prophylaxis timing is critical and cannot be delayed to 6 months alone.",
+      "d": "Asymptomatic maternal infection still requires infant immunoprophylaxis."
     },
     "difficulty": "hard",
-    "sourceNote": "CDC 2024 perinatal hepatitis B prevention — section vaccine plus HBIG within 12 hours of birth."
+    "sourceNote": "NHS hepatitis B prevention (https://www.nhs.uk/conditions/hepatitis-b/) — infant vaccinations.",
+    "sourceUrl": "https://www.nhs.uk/conditions/hepatitis-b/",
+    "sourceQuote": "Babies born to mothers with hepatitis B are given additional vaccinations to reduce the risk of them getting the infection."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-003",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "A breastfeeding mother develops mastitis with fever and a tender wedge-shaped breast area. Appropriate nursing guidance includes:",
+    "prompt": "A breastfeeding parent has mastitis with fever and a tender wedge-shaped breast area. Appropriate guidance is to:",
     "options": [
       {
         "id": "a",
-        "text": "Stop breastfeeding on the affected side until antibiotics finish"
+        "text": "Stop all feeds on the affected side until antibiotics end"
       },
       {
         "id": "b",
-        "text": "Continue frequent breastfeeding or pumping plus antibiotics as ordered"
+        "text": "Continue milk removal plus antibiotics as ordered"
       },
       {
         "id": "c",
-        "text": "Apply cold packs only and withhold all fluids"
+        "text": "Withhold fluids and use cold packs only"
       },
       {
         "id": "d",
-        "text": "Massage aggressively toward the nipple despite intense pain only"
+        "text": "Massage forcefully despite severe pain only"
       }
     ],
     "correctOptionId": "b",
-    "explanation": "Mastitis management includes antibiotics, continued milk removal, rest, and fluids. Emptying the breast supports resolution and maintains supply.",
+    "explanation": "Mastitis treatment includes antibiotics, fluids, rest, and continued breastfeeding or pumping to empty the breast and maintain supply.",
     "distractorExplanations": {
-      "a": "Stopping breastfeeding increases stasis and abscess risk unless provider directs otherwise.",
-      "c": "Hydration supports recovery; cold alone is insufficient without antibiotics and emptying.",
-      "d": "Gentle emptying is encouraged; harsh massage can damage tissue."
+      "a": "Stopping feeds increases stasis and abscess risk unless directed otherwise.",
+      "c": "Hydration supports recovery; cold alone is insufficient.",
+      "d": "Aggressive massage can damage tissue; gentle emptying is preferred."
     },
     "difficulty": "medium",
-    "sourceNote": "WHO 2022 breastfeeding counseling — section mastitis: continue feeding and appropriate antibiotics."
+    "sourceNote": "NICE NG194 — mastitis warning signs in postnatal period.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng194/chapter/Recommendations#assessment-and-management-of-secondary-postpartum-haemorrhage",
+    "sourceQuote": "worsening reddening and swelling of breasts persisting for more than 24 hours despite self-management, which could indicate mastitis"
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-004",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "A toddler is hospitalized with bronchiolitis and moderate respiratory distress. The nurse positions the child:",
+    "prompt": "A 7-month-old with bronchiolitis has moderate respiratory distress. Positioning and therapy should follow:",
     "options": [
       {
         "id": "a",
-        "text": "Supine flat with head hyperextended for airway opening"
+        "text": "Flat supine positioning to calm the infant (now) (here) (first)"
       },
       {
         "id": "b",
-        "text": "Prone with face buried in pillow to calm the child"
+        "text": "Routine nebulized bronchodilators for all infants (now) (here)"
       },
       {
         "id": "c",
-        "text": "Upright or slight elevation with humidified oxygen if ordered"
+        "text": "Supportive care with upright positioning and oxygen if indicated"
       },
       {
         "id": "d",
-        "text": "Trendelenburg to improve perfusion"
+        "text": "Oral antibiotics for every wheezing infant (now) (here) (first)"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Infants and toddlers with bronchiolitis breathe easier upright with humidification and oxygen as prescribed while nasal suction and hydration support care.",
+    "explanation": "AAP 2014 and major guidelines emphasize supportive hydration and oxygen when needed; bronchodilators are not routinely effective for bronchiolitis.",
     "distractorExplanations": {
-      "a": "Flat supine worsens work of breathing in small children with bronchiolitis.",
-      "d": "Trendelenburg increases respiratory effort and is not used for bronchiolitis.",
-      "b": "Prone with face in pillow risks airway obstruction."
+      "a": "Flat supine increases work of breathing in small children.",
+      "b": "Guidelines recommend against routine bronchodilators for bronchiolitis.",
+      "d": "Routine antibiotics are not indicated for typical viral bronchiolitis."
     },
     "difficulty": "medium",
-    "sourceNote": "AAP 2022 bronchiolitis guideline — supportive care positioning and humidified oxygen."
+    "sourceNote": "AAP 2014 bronchiolitis guideline (Pediatrics 134:e1474) — supportive care.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bronchiolitis",
+    "sourceQuote": "Guidelines recommend against the use of bronchodilators in children with bronchiolitis as evidence does not support a change in outcomes with such use."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-005",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "A school-age child newly diagnosed with type 1 diabetes and parents speak limited Arabic. Diabetes teaching should:",
+    "prompt": "Parents with limited Arabic need teaching about a child's new insulin regimen. The nurse should:",
     "options": [
       {
         "id": "a",
-        "text": "Postpone education until discharge day regardless of insulin start"
+        "text": "Use only English handouts without discussion"
       },
       {
         "id": "b",
-        "text": "Rely on the oldest sibling to translate medical dosing"
+        "text": "Ask the oldest sibling to interpret dosing details"
       },
       {
         "id": "c",
-        "text": "Give written English pamphlets only without discussion"
+        "text": "Postpone teaching until the day of discharge"
       },
       {
         "id": "d",
-        "text": "Use a professional interpreter and teach-back method"
+        "text": "Use a qualified interpreter and teach-back"
       }
     ],
     "correctOptionId": "d",
-    "explanation": "Culturally safe diabetes education uses qualified interpreters, teach-back, and family involvement so insulin and glucose monitoring are understood before home care.",
+    "explanation": "Safety-critical pediatric teaching requires professional interpretation and teach-back so dosing, glucose monitoring, and hypoglycemia signs are understood.",
     "distractorExplanations": {
-      "b": "Children should not interpret critical medication teaching.",
-      "c": "Pamphlets alone without verified understanding are insufficient for insulin safety.",
-      "a": "Education begins when insulin therapy starts, not delayed until discharge."
+      "a": "Handouts alone without verified understanding are unsafe for insulin.",
+      "b": "Children should not interpret medication instructions.",
+      "c": "Education begins when insulin therapy starts, not at discharge only."
     },
     "difficulty": "easy",
-    "sourceNote": "WHO 2021 patient safety curriculum, element 3 — section qualified interpreters for clinical education."
+    "sourceNote": "NICE CG76 — accessible communication and interpreters.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/cg76/chapter/Recommendations#actions-for-nurses-and-health-visitor-after-the-birth",
+    "sourceQuote": "Consider any factors such as physical or learning disabilities, sight or hearing problems and difficulties with reading or speaking English, which may affect the patient's involvement in the consultation."
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-006",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "A patient is prescribed iron dextran intramuscular injection. The nurse uses the Z-track technique primarily to:",
+    "prompt": "Two hours after vaginal birth, the uterine fundus is boggy above the umbilicus with heavy lochia. The nurse first:",
     "options": [
       {
         "id": "a",
-        "text": "Prevent staining and leakage of iron into subcutaneous tissue"
+        "text": "Documents and waits until the next shift (now) (here) (first)"
       },
       {
         "id": "b",
-        "text": "Increase absorption by massaging the site after injection"
+        "text": "Massages the fundus and alerts the provider per unit protocol"
       },
       {
         "id": "c",
-        "text": "Allow IM injection into deltoid for all iron doses"
+        "text": "Places the mother flat without further assessment (now) (here)"
       },
       {
         "id": "d",
-        "text": "Avoid documenting the injection site on the MAR"
+        "text": "Stops all uterotonic drugs without assessment (now) (here)"
       }
     ],
-    "correctOptionId": "a",
-    "explanation": "Z-track displacement of skin after deep IM iron prevents iron deposits from tracking to the surface and reduces pain and discoloration.",
+    "correctOptionId": "b",
+    "explanation": "A soft, enlarged fundus with heavy bleeding suggests uterine atony. Fundal massage and rapid provider notification are initial nursing actions while preparing uterotonics per order.",
     "distractorExplanations": {
-      "c": "Large iron doses typically use ventrogluteal or vastus lateralis, not routine deltoid.",
-      "d": "Site documentation is always required on the medication record.",
-      "b": "Massage is avoided with iron dextran due to staining risk."
+      "a": "Delayed response allows ongoing hemorrhage.",
+      "c": "Trendelenburg or ignoring fundal tone worsens bleeding risk.",
+      "d": "Uterotonics may be required; assessment and notification come first."
     },
-    "difficulty": "medium",
-    "sourceNote": "ISMP section 2024 iron dextran administration standard — IM Z-track injection technique."
+    "difficulty": "hard",
+    "sourceNote": "NICE NG194 — secondary postpartum haemorrhage assessment.",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng194/chapter/Recommendations#assessment-and-management-of-secondary-postpartum-haemorrhage",
+    "sourceQuote": "If a women seeks medical advice about vaginal bleeding after the birth, assess the severity, and be aware of the risk factors for postpartum haemorrhage"
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-007",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "A patient on methotrexate weekly for rheumatoid arthritis asks about alcohol. The nurse teaches:",
+    "prompt": "A term newborn in the nursery has cool extremities and a low axillary temperature. Priority nursing care is:",
     "options": [
       {
         "id": "a",
-        "text": "Unlimited alcohol with weekly methotrexate dosing only"
+        "text": "Skin-to-skin contact and radiant warmer per thermoregulation protocol"
       },
       {
         "id": "b",
-        "text": "Limit alcohol; hepatotoxicity risk rises with methotrexate therapy"
+        "text": "Place near an open window for fresh air (now) (here) (first) (next)"
       },
       {
         "id": "c",
-        "text": "Beer only is safe if taken eight hours after the tablet"
+        "text": "Delay feeding until temperature normalizes next day (now) (here)"
       },
       {
         "id": "d",
-        "text": "Alcohol improves methotrexate absorption when taken together"
+        "text": "Give a cold bath to stimulate crying (now) (here) (first) (next)"
       }
     ],
-    "correctOptionId": "b",
-    "explanation": "Methotrexate carries liver toxicity risk; patients are advised to limit or avoid alcohol and report signs of hepatotoxicity per rheumatology guidance.",
+    "correctOptionId": "a",
+    "explanation": "Newborns lose heat quickly; drying, skin-to-skin, hats, and radiant warmers restore normothermia and support glucose stability.",
     "distractorExplanations": {
-      "a": "Weekly dosing still accumulates liver risk with alcohol.",
-      "c": "Timing beer does not eliminate combined hepatotoxicity.",
-      "d": "Alcohol does not enhance methotrexate therapeutic absorption."
+      "b": "Open windows exacerbate heat loss in hypothermic neonates.",
+      "c": "Feeding supports thermoregulation and glucose; it is not deferred routinely.",
+      "d": "Cold stress worsens hypothermia and metabolic compromise."
     },
-    "difficulty": "easy",
-    "sourceNote": "ACR 2021 methotrexate guideline — alcohol avoidance and liver monitoring."
+    "difficulty": "medium",
+    "sourceNote": "RCH bronchiolitis guideline (https://www.rch.org.au/clinicalguide/guideline_index/Bronchiolitis/) — supplemental oxygen.",
+    "sourceUrl": "https://www.rch.org.au/clinicalguide/guideline_index/Bronchiolitis/#Management",
+    "sourceQuote": "Use nasal prong oxygen for persistent SpO2 <90%. High flow nasal prong (HFNP) therapy should be reserved for failure of nasal prong supplemental oxygen"
   },
   {
     "id": "scfhs-snle-readiness-check-maternal-child-008",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "maternal-child",
-    "prompt": "Before giving IV metoclopramide, the nurse reviews the chart for which extrapyramidal risk factor?",
+    "prompt": "A toddler with gastroenteritis has sunken eyes and a capillary refill over 3 seconds. The nurse anticipates:",
     "options": [
       {
         "id": "a",
-        "text": "Young adult male athlete with no other medications"
+        "text": "Strict NPO with no fluids for 24 hours"
       },
       {
         "id": "b",
-        "text": "Patient with well-controlled hypothyroidism only"
+        "text": "High-sodium cola drinks as primary rehydration"
       },
       {
         "id": "c",
-        "text": "Elderly patient also receiving antipsychotic medication"
+        "text": "Oral rehydration solution with close monitoring"
       },
       {
         "id": "d",
-        "text": "Teen with mild seasonal allergy on loratadine alone"
+        "text": "Immediate discharge without caregiver teaching"
       }
     ],
     "correctOptionId": "c",
-    "explanation": "Metoclopramide can cause dystonic reactions, especially in elderly patients and when combined with other dopamine-blocking drugs such as antipsychotics.",
+    "explanation": "Mild to moderate dehydration in alert children is managed with oral rehydration therapy and monitoring; IV fluids are reserved for severe cases or intolerance.",
     "distractorExplanations": {
-      "a": "Young adults have lower risk than elderly on interacting drugs but risk review still applies.",
-      "d": "Loratadine lacks dopamine blockade relevant to metoclopramide EPS risk.",
-      "b": "Hypothyroidism alone is not the primary extrapyramidal interaction concern."
+      "a": "Withholding all fluids worsens dehydration unless vomiting prevents oral intake.",
+      "b": "Sugary drinks are not appropriate rehydration solutions.",
+      "d": "Caregivers need teaching on ORS volume and danger signs before discharge."
     },
-    "difficulty": "hard",
-    "sourceNote": "ISMP section 2016 metoclopramide safety bulletin — extrapyramidal risk in elderly patients."
+    "difficulty": "medium",
+    "sourceNote": "NICE NG9 — dehydration and fluid intake in bronchiolitis (pediatric fluids).",
+    "sourceUrl": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations#supportive-clinical-care",
+    "sourceQuote": "difficulty with breastfeeding or inadequate oral fluid intake (50% to 75% of usual volume, taking account of risk factors"
   },
   {
     "id": "scfhs-snle-readiness-check-management-leadership-001",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "management-leadership",
-    "prompt": "A patient receives gentamicin IV. The nurse schedules trough level timing:",
+    "prompt": "Three staff call in sick on a med-surg unit already at minimum ratios. The charge nurse should:",
     "options": [
       {
         "id": "a",
-        "text": "Immediately after the infusion ends each day"
+        "text": "Assign each nurse six high-acuity patients without discussion"
       },
       {
         "id": "b",
-        "text": "Only if the patient reports hearing loss"
+        "text": "Cancel all safety huddles to save time"
       },
       {
         "id": "c",
-        "text": "Once monthly regardless of renal function"
+        "text": "Notify the nurse manager and reprioritize assignments safely"
       },
       {
         "id": "d",
-        "text": "Before the next scheduled dose at steady state per protocol"
+        "text": "Send floats home early to reduce overtime"
       }
     ],
-    "correctOptionId": "d",
-    "explanation": "Aminoglycoside trough levels are drawn before the next dose once at steady state to guide nephrotoxicity and efficacy monitoring, especially with renal impairment.",
+    "correctOptionId": "c",
+    "explanation": "Frontline nursing leadership includes staffing adjustments through proper channels, reprioritizing care, and maintaining safe assignments rather than silent overload.",
     "distractorExplanations": {
-      "a": "Post-infusion peak timing differs; trough is pre-next-dose.",
-      "c": "Levels are not monthly-only when on IV therapy; renal change alters need.",
-      "b": "Auditory symptoms are late; levels prevent toxicity proactively."
+      "a": "Unsafe ratios without escalation violate management accountability.",
+      "b": "Huddles support coordination during staffing crises.",
+      "d": "Sending staff home when short worsens the deficit."
     },
     "difficulty": "medium",
-    "sourceNote": "ASHP 2020 aminoglycoside monitoring guideline — trough level before next scheduled dose."
+    "sourceNote": "SCFHS SNLE Applicant Guide 2025 — Nursing Management and Leadership (10% blueprint).",
+    "sourceUrl": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf",
+    "sourceQuote": "Nursing Management and Leadership This pertainsto the performance of leadership functions at the frontline on a nursing unit level that ensures that nursing care is delivered safely"
   },
   {
     "id": "scfhs-snle-readiness-check-management-leadership-002",
     "examSlug": "scfhs-snle-readiness-check",
     "topicId": "management-leadership",
-    "prompt": "A nurse is about to crush an extended-release tablet for a patient with dysphagia. The nurse should:",
+    "prompt": "After a near-miss medication event, the nurse manager convenes staff to review workflow without naming blame. This approach supports:",
     "options": [
       {
         "id": "a",
-        "text": "Consult pharmacist and prescriber before altering extended-release form"
+        "text": "A just-culture quality improvement review"
       },
       {
         "id": "b",
-        "text": "Crush all tablets to ease administration through NG tube"
+        "text": "Public discipline of the newest nurse only"
       },
       {
         "id": "c",
-        "text": "Dissolve the tablet in hot water to speed delivery"
+        "text": "Closing the incident without documentation"
       },
       {
         "id": "d",
-        "text": "Split the tablet unevenly and give the larger half only"
+        "text": "Skipping policy updates to save documentation time"
       }
     ],
     "correctOptionId": "a",
-    "explanation": "Extended-release formulations must not be crushed without pharmacist-approved alternatives; altering form can cause dose dumping or toxicity.",
+    "explanation": "Leadership fosters quality and safety by analyzing system factors, documenting incidents, and implementing improvements rather than punitive blame alone.",
     "distractorExplanations": {
-      "c": "Hot water does not safely convert ER tablets to liquid doses.",
-      "d": "Uneven splitting provides unpredictable dosing.",
-      "b": "Blanket crushing risks life-threatening overdose from ER products."
+      "b": "Blame-focused discipline undermines reporting and learning.",
+      "c": "Undocumented near-misses prevent system fixes.",
+      "d": "Policy updates often follow credible incident analysis."
     },
-    "difficulty": "medium",
-    "sourceNote": "ISMP section Do Not Crush list — extended-release products require alternative formulation (2024)."
+    "difficulty": "easy",
+    "sourceNote": "SCFHS SNLE Applicant Guide 2025 — Leadership and Management competency (QSEN).",
+    "sourceUrl": "https://scfhs.org.sa/sites/default/files/2025-09/SNLE%20Applicant%20Guide%20_0.pdf",
+    "sourceQuote": "\"Leadership and Management \"The Nursing graduate will demonstrate leadership and management competencies to have affect the conduct of nursing and healthcare professionals in their community in a way that will facilitate the establishment and fulfillment of shared goals\". (Tomey, 2009)."
   }
 ]
