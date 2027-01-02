@@ -169,9 +169,9 @@ export const MOCK_SAMPLE_QUESTION_PINS: Readonly<Record<string, readonly string[
   "dubai-rera-broker-readiness-check": [
     "dubai-rera-broker-readiness-check-dld-licensing-001",
     "dubai-rera-broker-readiness-check-property-law-002",
-    "dubai-rera-broker-readiness-check-contracts-offplan-028",
-    "dubai-rera-broker-readiness-check-rental-ethics-012",
-    "dubai-rera-broker-readiness-check-dld-licensing-003",
+    "dubai-rera-broker-readiness-check-property-law-028",
+    "dubai-rera-broker-readiness-check-rental-ethics-039",
+    "dubai-rera-broker-readiness-check-contracts-offplan-013",
   ],
   "de-real-estate-readiness-check": [
     "de-real-estate-readiness-check-agency-law-004",

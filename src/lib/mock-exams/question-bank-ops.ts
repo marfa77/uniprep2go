@@ -9,7 +9,13 @@ import {
   hasServeableMockBank,
   serveableBankStats,
 } from "./serveable-mock-questions";
+import { getQuestionBank } from "./question-bank";
 import type { MockQuestion } from "./types";
+
+/** Preview / local: serve bundled git JSON when ops bank is missing (PR branches before ops export). */
+function bundledGitFallbackEnabled() {
+  return process.env.VERCEL_ENV === "preview" || process.env.MOCK_BANK_GIT_FALLBACK === "1";
+}
 
 /** ISR / fetch revalidate for ops RPC reads (seconds). */
 export const OPS_LIVE_BANK_REVALIDATE_SEC = 300;
@@ -160,7 +166,14 @@ export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuesti
     return { ok: false, reason: "rpc_error", detail: message };
   }
 
-  const result = finalizeLiveQuestions(examSlug, raw);
+  let result = finalizeLiveQuestions(examSlug, raw);
+  if (!result.ok && bundledGitFallbackEnabled()) {
+    const git = getQuestionBank(examSlug);
+    if (git.length > 0) {
+      const gitResult = finalizeLiveQuestions(examSlug, git);
+      if (gitResult.ok) return gitResult;
+    }
+  }
   if (!result.ok) {
     logLiveQuestionBankFailure(examSlug, result.reason, result.detail);
   }

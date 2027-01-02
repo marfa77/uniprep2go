@@ -1,0 +1,212 @@
+[
+  {
+    "id": "dubai-rera-broker-readiness-check-guest-tier-001",
+    "examSlug": "dubai-rera-broker-readiness-check",
+    "topicId": "rental-ethics-maths",
+    "prompt": "A built-up area is stated as 185 sq m on the SPA. For marketing to buyers who think in imperial units, what is the nearest whole square-foot equivalent brokers use (1 sq m ≈ 10.7639 sq ft)?",
+    "options": [
+      { "id": "a", "text": "About 1,691 sq ft" },
+      { "id": "b", "text": "About 1,851 sq ft" },
+      { "id": "c", "text": "About 1,991 sq ft" },
+      { "id": "d", "text": "About 2,091 sq ft" }
+    ],
+    "correctOptionId": "c",
+    "explanation": "185 × 10.7639 ≈ 1,991 sq ft. Practice-guide maths expects brokers to convert between sq m and sq ft when quoting area to clients. Source: DLD Real Estate Brokerage Practice Guide (2024).",
+    "distractorExplanations": {
+      "a": "This uses roughly 9.14 sq ft per sq m, which understates the imperial equivalent.",
+      "b": "This treats sq m and sq ft as a 1:10 ratio instead of 10.7639.",
+      "d": "This overshoots the correct conversion by about one hundred square feet."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Guest-tier replacement (Jan 2027 review)."
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-guest-tier-002",
+    "examSlug": "dubai-rera-broker-readiness-check",
+    "topicId": "rental-ethics-maths",
+    "prompt": "A practice-guide balcony example charges service fees on balcony area at 25% of the internal rate. Internal area is 1,200 sq ft at AED 8 per sq ft per year; balcony is 80 sq ft. What annual service charge applies to the balcony portion alone?",
+    "options": [
+      { "id": "a", "text": "AED 160" },
+      { "id": "b", "text": "AED 640" },
+      { "id": "c", "text": "AED 8,000" },
+      { "id": "d", "text": "AED 160,000" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Balcony rate = 25% × AED 8 = AED 2 per sq ft. On 80 sq ft: 2 × 80 = AED 160 for the balcony share before adding the full-rate internal area in a full budget. Source: DLD Real Estate Brokerage Practice Guide (2024).",
+    "distractorExplanations": {
+      "b": "This applies the full AED 8 rate to the entire balcony area instead of the 25% balcony rule.",
+      "c": "This is the internal-area charge at full rate (1,200 × 8), not the balcony portion.",
+      "d": "This multiplies the internal budget wrongly across balcony and internal combined."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Guest-tier replacement (Jan 2027 review)."
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-guest-tier-003",
+    "examSlug": "dubai-rera-broker-readiness-check",
+    "topicId": "rental-ethics-maths",
+    "prompt": "A landlord plans to increase rent or change other lease terms when a one-year Ejari contract ends in six months. Under Law No. 33 of 2008 (amending Dubai tenancy law), how much notice must the landlord give in writing?",
+    "options": [
+      { "id": "a", "text": "At least 90 days before the contract end date" },
+      { "id": "b", "text": "At least 30 days before the contract end date" },
+      { "id": "c", "text": "Notice on the final day of the lease only" },
+      { "id": "d", "text": "No written notice if rent is paid by cheque" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Article 14 of Law No. 33 of 2008 requires the landlord to notify the tenant in writing at least 90 days before expiry when seeking to change rent or other agreed terms on renewal. Source: Law No. 33 of 2008 (amending tenancy law); DLD tenancy guide.",
+    "distractorExplanations": {
+      "b": "Thirty days is far below the statutory 90-day notice window for changing terms.",
+      "c": "Same-day notice does not satisfy the minimum lead time for renewal changes.",
+      "d": "Payment method does not waive the written notice requirement."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Guest-tier replacement (Jan 2027 review)."
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-guest-tier-004",
+    "examSlug": "dubai-rera-broker-readiness-check",
+    "topicId": "property-law",
+    "prompt": "A seller insists a notarised memorandum is enough and refuses DLD registration. Under Law No. 7 of 2006, what risk should the broker explain about unregistered dispositions affecting real property?",
+    "options": [
+      { "id": "a", "text": "Courts must treat the private memo as registered title" },
+      { "id": "b", "text": "The disposition lacks the legal effect of registration until recorded in the Property Register" },
+      { "id": "c", "text": "Registration applies only to lease contracts, not sales" },
+      { "id": "d", "text": "DLD registration is optional if both parties are UAE nationals" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Law No. 7 of 2006 makes registration in the Property Register central to the validity and enforceability of dispositions over real property; brokers should not present an unregistered agreement as equivalent to registered ownership. Source: Law No. 7 of 2006 (UAE property registration); DLD legislation collection.",
+    "distractorExplanations": {
+      "a": "Private memos cannot substitute for the statutory register maintained by DLD.",
+      "c": "Sales and other dispositions of real property rights fall within the registration system, not only leases.",
+      "d": "Nationality does not waive DLD registration requirements for dispositions of real property."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Guest-tier replacement (Jan 2027 review)."
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-guest-tier-005",
+    "examSlug": "dubai-rera-broker-readiness-check",
+    "topicId": "rental-ethics-maths",
+    "prompt": "A ready sale closes at AED 3,500,000 with a combined agency commission of 2%. The listing and buyer brokers split commission equally. How much does each broker receive before office policy?",
+    "options": [
+      { "id": "a", "text": "AED 35,000 each" },
+      { "id": "b", "text": "AED 70,000 each" },
+      { "id": "c", "text": "AED 17,500 each" },
+      { "id": "d", "text": "AED 140,000 each" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Total commission = 2% × 3,500,000 = AED 70,000. An equal split gives AED 35,000 to each participating broker before brokerage-office overrides. Source: DLD Real Estate Brokerage Practice Guide (2024).",
+    "distractorExplanations": {
+      "b": "AED 70,000 each would imply 4% total commission with both sides taking the full amount.",
+      "c": "AED 17,500 each halves the correct per-broker share again.",
+      "d": "AED 140,000 each grossly overstates both the rate and the split arithmetic."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Guest-tier replacement (Jan 2027 review)."
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-guest-tier-006",
+    "examSlug": "dubai-rera-broker-readiness-check",
+    "topicId": "contracts-offplan",
+    "prompt": "Contract A (Form A) in the DLD Practice Guide smart-contract set is best described as:",
+    "options": [
+      { "id": "a", "text": "The buyer–seller memorandum of transfer for a completed deal (Form F territory)" },
+      { "id": "b", "text": "The seller–broker listing agreement authorising marketing of the property" },
+      { "id": "c", "text": "The developer escrow reimbursement schedule" },
+      { "id": "d", "text": "The tenant Ejari registration receipt" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "Form A captures the seller’s engagement of a broker to market the property, including mandate terms that must align with advertising permits and DLD records. Source: DLD Real Estate Brokerage Practice Guide (2024).",
+    "distractorExplanations": {
+      "a": "Buyer–seller transfer terms are documented in Form F once parties agree on the sale.",
+      "c": "Escrow schedules follow Law No. 8 of 2007 and project documentation, not Form A.",
+      "d": "Ejari registers tenancy contracts under Dubai tenancy law, not seller listing mandates."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Guest-tier replacement (Jan 2027 review)."
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-guest-tier-007",
+    "examSlug": "dubai-rera-broker-readiness-check",
+    "topicId": "contracts-offplan",
+    "prompt": "Before marketing an off-plan project, a broker should confirm the developer has taken which Law No. 8 of 2007 step that practice materials tie to lawful collection of buyer instalments?",
+    "options": [
+      { "id": "a", "text": "Opened and registered the project escrow account with the authorised escrow agent" },
+      { "id": "b", "text": "Obtained only a trademark for the project name" },
+      { "id": "c", "text": "Filed Ejari for every anticipated future tenant" },
+      { "id": "d", "text": "Paid the broker’s personal marketing invoice in advance" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Law No. 8 of 2007 requires developers selling applicable off-plan units to establish escrow arrangements; brokers should verify escrow status before steering buyers to pay instalments. Source: Law No. 8 of 2007 (escrow accounts for real estate developers); DLD legislation collection.",
+    "distractorExplanations": {
+      "b": "Branding alone does not create the statutory escrow protections for purchaser funds.",
+      "c": "Ejari governs lease registration, not developer escrow for off-plan sales.",
+      "d": "Broker fee prepayment is unrelated to developer escrow compliance."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Guest-tier replacement (Jan 2027 review)."
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-guest-tier-008",
+    "examSlug": "dubai-rera-broker-readiness-check",
+    "topicId": "contracts-offplan",
+    "prompt": "A practice-guide style off-plan termination example asks what happens to a portion of the buyer’s paid instalments when termination follows the published statutory withholding schedule (not Ejari or informal chat). The broker should direct the buyer to:",
+    "options": [
+      { "id": "a", "text": "The contract, escrow records, and DLD-off-plan dispute routes described in brokerage training" },
+      { "id": "b", "text": "WhatsApp-only negotiations with the sales agent" },
+      { "id": "c", "text": "Ejari termination for a property never rented" },
+      { "id": "d", "text": "Automatic full refund the day after a brochure typo is spotted" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Off-plan termination and refund mechanics follow the sale contract, escrow law, and DLD dispute processes taught in the brokerage practice guide—not informal channels. Source: DLD Real Estate Brokerage Practice Guide (2024). Law No. 8 of 2007 (escrow accounts for real estate developers); DLD legislation collection.",
+    "distractorExplanations": {
+      "b": "Informal messaging cannot replace statutory and contractual termination frameworks.",
+      "c": "Ejari applies to lease registration, not off-plan SPA termination.",
+      "d": "Refunds follow contract and regulatory processes; marketing errors do not guarantee same-day full refunds."
+    },
+    "difficulty": "hard",
+    "sourceNote": "Guest-tier replacement (Jan 2027 review)."
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-guest-tier-009",
+    "examSlug": "dubai-rera-broker-readiness-check",
+    "topicId": "dld-licensing",
+    "prompt": "A broker receives the real estate activity practice card after approval on DLD’s e-service. What format does DLD issue per the official issuing page?",
+    "options": [
+      { "id": "a", "text": "A plastic card mailed only through courier" },
+      { "id": "b", "text": "An electronic practice card (e-card) through Trakheesi / DLD channels" },
+      { "id": "c", "text": "A hand-stamped paper from the sales gallery" },
+      { "id": "d", "text": "A federal trade licence replacing DLD registration" }
+    ],
+    "correctOptionId": "b",
+    "explanation": "DLD’s practice card e-service describes an electronic card issued through the DLD website (Trakheesi), not a physical card requirement. Source: DLD e-service — Request for issuing a real estate activity practice card (dubailand.gov.ae).",
+    "distractorExplanations": {
+      "a": "Official materials emphasise e-card delivery through DLD digital channels.",
+      "c": "Sales offices cannot issue substitute licensing documents.",
+      "d": "Federal trade licensing does not replace the DLD broker practice card."
+    },
+    "difficulty": "easy",
+    "sourceNote": "Guest-tier replacement (Jan 2027 review)."
+  },
+  {
+    "id": "dubai-rera-broker-readiness-check-guest-tier-010",
+    "examSlug": "dubai-rera-broker-readiness-check",
+    "topicId": "rental-ethics-maths",
+    "prompt": "A broker lists a villa claiming it is ‘DLD-verified’ without checking the listing on DLD’s real estate advertising permit workflow. What is the compliant next step before publishing?",
+    "options": [
+      { "id": "a", "text": "Obtain the authorised advertising permit and display its permit number on the listing" },
+      { "id": "b", "text": "Publish first and apply for a permit only if a competitor complains" },
+      { "id": "c", "text": "Use another agent’s permit number to save time" },
+      { "id": "d", "text": "Skip permits for listings under AED 2 million" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Dubai brokerage advertising requires an authorised permit linked to the listing, with the permit number visible to consumers—verified through DLD’s real estate ad permit e-service. Source: DLD e-service — Real estate ad permit / Trakheesi (dubailand.gov.ae). DLD Real Estate Brokerage Practice Guide (2024).",
+    "distractorExplanations": {
+      "b": "Permits are part of pre-publication compliance, not an after-the-fact remedy.",
+      "c": "Permit numbers are listing-specific; borrowing another property’s permit is falsification risk.",
+      "d": "Value thresholds do not waive advertising permit rules."
+    },
+    "difficulty": "medium",
+    "sourceNote": "Guest-tier replacement (Jan 2027 review)."
+  }
+]
