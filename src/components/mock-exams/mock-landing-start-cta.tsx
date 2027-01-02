@@ -84,8 +84,15 @@ export function MockLandingStartCta({
     const observers: IntersectionObserver[] = [];
     const visible = { inline: false, footer: false };
 
+    const footerInStickyZone = () => {
+      if (!footer) return false;
+      const top = footer.getBoundingClientRect().top;
+      return top < window.innerHeight - FOOTER_STICKY_ROOT_MARGIN_BOTTOM_PX;
+    };
+
     const sync = () => {
-      setShowSticky(!visible.inline && !visible.footer);
+      const footerNear = visible.footer || footerInStickyZone();
+      setShowSticky(!visible.inline && !footerNear);
     };
 
     const inlineObs = new IntersectionObserver(
@@ -116,9 +123,16 @@ export function MockLandingStartCta({
     } else {
       visible.footer = false;
     }
+    const onScroll = () => sync();
     sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
-    return () => observers.forEach((o) => o.disconnect());
+    return () => {
+      observers.forEach((o) => o.disconnect());
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [disabled, mounted, stickyOnMobile]);
 
   useEffect(() => {
