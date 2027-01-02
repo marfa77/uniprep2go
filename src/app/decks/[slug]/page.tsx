@@ -77,10 +77,16 @@ import {
   publicSiteCheckoutFooterLineForContext,
   scrubEurozoneExamFactsProfile,
 } from "@/lib/eurozone-exam-pass-page-copy";
-import { headerDeckCtaLabel } from "@/lib/mock-exams/checkout-cta-labels";
+import {
+  deckPageHeaderPurchaseCta,
+  initialSiteHeaderBadgeLabelsFromExamAccess,
+  siteHeaderCtaForExamAccess,
+} from "@/lib/site-header-access";
+import { DubaiReraDeckSampleMcqSection } from "@/components/dubai-rera/dubai-rera-deck-sample-mcq-section";
 import { DubaiReraPremiumHeroBand } from "@/components/dubai-rera/dubai-rera-premium-hero";
 import { DubaiReraPremiumPanel } from "@/components/dubai-rera/dubai-rera-premium-panel";
 import { DubaiReraPremiumStyles } from "@/components/dubai-rera/dubai-rera-premium-styles";
+import { getDubaiDeckSampleMcqs } from "@/lib/dubai-rera-deck-sample-mcqs";
 import { dubaiPremium, isDubaiReraBrokerDeckSlug } from "@/lib/dubai-rera-broker-premium";
 import {
   buildDeckSeoDescription,
@@ -412,19 +418,20 @@ export default async function DeckPage({
         />
       ) : null}
       <SiteHeader
-        cta={
-          isFrExamenCiviqueDeckSlug(deck.slug)
-            ? { href: "#deck-hero-cta", label: FR_EXAMEN_CIVIQUE_HEADER_CTA }
-            : availableDeck && !availableDeck.pricePending && availableDeck.price.amount > 0
-              ? {
-                  href: "#deck-hero-cta",
-                  label: headerDeckCtaLabel(
-                    formatCompactUsdAmount(availableDeck.price.amount),
-                    deck.slug,
-                  ),
-                }
-              : { href: "#deck-hero-cta", label: "View this deck" }
-        }
+        premiumDark={dubaiChrome}
+        cta={siteHeaderCtaForExamAccess({
+          snap: examAccessSnap,
+          practiceMockHref: practiceMock ? `/mock-exams/${practiceMock.slug}` : null,
+          purchase: isFrExamenCiviqueDeckSlug(deck.slug)
+            ? { href: "#deck-hero-cta", label: FR_EXAMEN_CIVIQUE_HEADER_CTA, tone: "purchase" }
+            : deckPageHeaderPurchaseCta({
+                deckSlug: deck.slug,
+                priceAmount: availableDeck?.price.amount ?? 0,
+                pricePending: availableDeck?.pricePending,
+              }),
+        })}
+        examSlug={practiceMock?.slug}
+        initialBadgeLabels={initialSiteHeaderBadgeLabelsFromExamAccess(examAccessSnap)}
       />
       <FunnelTracker deckSlug={deck.slug} sectionEvents={sectionEvents} source="deck_page" />
 
@@ -627,9 +634,15 @@ export default async function DeckPage({
           />
         ) : null}
 
-        {availableDeck ? <DeckApkgPendingNotice deck={availableDeck} /> : null}
+        {availableDeck && examSkuHasDeck ? <DeckApkgPendingNotice deck={availableDeck} /> : null}
 
-        {deck.sampleCards.length > 0 ? (
+        {dubaiChrome && practiceMock ? (
+          <DubaiReraDeckSampleMcqSection
+            freeQuestionCount={freeQuestionCount}
+            mockHref={`/mock-exams/${practiceMock.slug}`}
+            questions={getDubaiDeckSampleMcqs()}
+          />
+        ) : deck.sampleCards.length > 0 ? (
           <DeckSampleCardsSection format={deck.format} sampleCards={deck.sampleCards} />
         ) : null}
 
@@ -646,7 +659,8 @@ export default async function DeckPage({
         {!isPlanned &&
         availableDeck &&
         availableDeck.checkoutProvider !== "App Store" &&
-        deck.sampleCards.length > 0 ? (
+        deck.sampleCards.length > 0 &&
+        examSkuHasDeck ? (
           <section className="mt-10 rounded-3xl border border-[#1f3a5f]/20 bg-[#fffaf0] p-6 sm:p-8">
             <h2 className="text-xl font-semibold tracking-tight">
               {productNoun === "PDF"
@@ -761,7 +775,12 @@ export default async function DeckPage({
               : [
                   [deck.format === "PDF" ? "Contents" : "Cards", deck.facts.cards],
                   ["Coverage", deck.facts.topics],
-                  ["Format", deck.format],
+                  [
+                    "Format",
+                    examSkuHasDeck
+                      ? deck.format
+                      : "Exam Pass (timed mocks + on-site review)",
+                  ],
                   ["Price", priceLabel],
                   ["Checkout", isPlanned ? "Waitlist" : availableDeck?.checkoutProvider],
                   [

@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { HeaderMockSearch } from "@/components/header-mock-search";
 import { SiteAccessBadges } from "@/components/site-access-badges";
+import type { SiteHeaderCta } from "@/lib/site-header-access";
+import { btnPrimarySm, btnSecondarySm } from "@/lib/ui-button-classes";
+import { dubaiPremium } from "@/lib/dubai-rera-broker-premium";
 import { btnFocus, cx } from "@/lib/ui-button-classes";
 import type { MockRunnerUiLocale } from "@/lib/mock-exams/runner-ui-locale-types";
 import { getCivicSiteNavCopy } from "@/lib/mock-exams/civic-mock-site-nav-copy";
@@ -28,14 +31,22 @@ export function MobileSiteNav({
   chromeLocale,
   compact = false,
   defaultOpen = false,
+  cta,
+  examSlug,
+  initialBadgeLabels,
+  premiumDark = false,
 }: {
   authHref?: string;
   authLabel?: string;
   menuLabel?: string;
   compact?: boolean;
   chromeLocale?: MockRunnerUiLocale | null;
+  cta?: SiteHeaderCta;
+  examSlug?: string | null;
+  initialBadgeLabels?: string[];
   /** Test / Storybook: render the panel open on first paint. */
   defaultOpen?: boolean;
+  premiumDark?: boolean;
 }) {
   const nav =
     chromeLocale && chromeLocale !== "en" ? getCivicSiteNavCopy(chromeLocale) : null;
@@ -106,7 +117,25 @@ export function MobileSiteNav({
   }, [open]);
 
   return (
-    <div className={compact ? "relative" : "relative lg:hidden"}>
+    <div className={compact ? "relative" : "relative flex shrink-0 items-center gap-2 xl:hidden"}>
+      {cta && !compact ? (
+        <Link
+          className={
+            premiumDark
+              ? cta.tone === "purchase"
+                ? `${dubaiPremium.siteHeaderCtaPurchase} whitespace-nowrap px-3 text-xs`
+                : cta.tone === "status"
+                  ? `${dubaiPremium.siteHeaderCtaStatus} whitespace-nowrap px-3 text-xs`
+                  : `${dubaiPremium.siteHeaderNavLink} whitespace-nowrap px-3 text-xs`
+              : cta.tone === "purchase"
+                ? `${btnPrimarySm} whitespace-nowrap px-3 text-xs`
+                : `${btnSecondarySm} whitespace-nowrap px-3 text-xs`
+          }
+          href={cta.href}
+        >
+          {cta.label}
+        </Link>
+      ) : null}
       <button
         ref={buttonRef}
         aria-controls={menuId}
@@ -118,8 +147,12 @@ export function MobileSiteNav({
         }
         className={cx(
           compact
-            ? "-my-2 flex min-h-11 min-w-11 items-center justify-end text-sm font-medium text-muted hover:text-navy"
-            : "inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border border-[#18140f]/15 px-3 text-sm font-semibold text-[#18140f] transition hover:border-[#18140f]/30",
+            ? premiumDark
+              ? "-my-2 flex min-h-11 min-w-11 items-center justify-end text-sm font-medium text-[#e0d6c8] hover:text-[#f5edd8]"
+              : "-my-2 flex min-h-11 min-w-11 items-center justify-end text-sm font-medium text-muted hover:text-navy"
+            : premiumDark
+              ? "inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border border-[#c9a962]/30 px-3 text-sm font-semibold text-[#f5edd8] transition hover:border-[#d4bc7a]/50"
+              : "inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border border-[#18140f]/15 px-3 text-sm font-semibold text-[#18140f] transition hover:border-[#18140f]/30",
           btnFocus,
         )}
         onClick={() => setOpen((value) => !value)}
@@ -142,7 +175,13 @@ export function MobileSiteNav({
             id={menuId}
           >
             <div className="px-2 pb-2 pt-1">
-              <SiteAccessBadges className="mb-2 px-1" layout="stack" />
+              <SiteAccessBadges
+                className="mb-2 px-1"
+                examSlug={examSlug}
+                initialLabels={initialBadgeLabels}
+                layout="stack"
+                premiumDark={premiumDark}
+              />
               <HeaderMockSearch
                 compact
                 onSubmitted={() => setOpen(false)}
