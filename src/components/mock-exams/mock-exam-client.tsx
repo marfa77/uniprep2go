@@ -43,6 +43,7 @@ import { writeBankHandoff, readBankHandoff } from "./bank-handoff";
 import { writeBankWindow, type CachedBankWindow } from "./bank-window-cache";
 import { MockPassKeyForm } from "./mock-pass-key-form";
 import { MockPassPaywallModal } from "./mock-pass-paywall";
+import { FullBankBuyCta } from "./full-bank-buy-cta";
 import { MockInterestCta } from "./mock-interest-cta";
 import type { PassPackCheckout } from "./mock-result-upsell";
 import { PostMockOfferBlock } from "./postmock-offer-block";
@@ -1131,13 +1132,10 @@ export function MockExamClient({
             sessionWasFree={sessionFree}
             uiLocale={mockRunnerUiLocale(config.slug)}
           />
-          {cta?.interestCaptureEnabled && !hideInterestCta ? (
-            <MockInterestCta
-              config={config}
-              cta={cta}
-              report={report}
-              sectionId={config.fullBankWaitlist ? "full-bank-waitlist" : undefined}
-            />
+          {config.fullBankWaitlist && !hideInterestCta ? (
+            <FullBankBuyCta deckSlug={config.linkedDeckSlug} mockSlug={config.slug} />
+          ) : cta?.interestCaptureEnabled && !hideInterestCta ? (
+            <MockInterestCta config={config} cta={cta} report={report} />
           ) : null}
           {paywallEnabled &&
           startDecision !== "open" &&
@@ -1463,22 +1461,22 @@ export function MockExamClient({
                 </p>
               ) : null}
 
-              {config.fullBankWaitlist && cta?.interestCaptureEnabled ? (
-                <MockInterestCta
+              {config.fullBankWaitlist ? (
+                <FullBankBuyCta
                   compact
-                  config={config}
-                  cta={cta}
-                  sectionId="full-bank-waitlist"
+                  deckSlug={config.linkedDeckSlug}
+                  mockSlug={config.slug}
                 />
               ) : null}
             </div>
-          ) : cta?.interestCaptureEnabled ? (
-            <MockInterestCta
+          ) : config.fullBankWaitlist ? (
+            <FullBankBuyCta
               compact
-              config={config}
-              cta={cta}
-              sectionId={config.fullBankWaitlist ? "full-bank-waitlist" : undefined}
+              deckSlug={config.linkedDeckSlug}
+              mockSlug={config.slug}
             />
+          ) : cta?.interestCaptureEnabled ? (
+            <MockInterestCta compact config={config} cta={cta} />
           ) : (
             <p className="text-sm font-medium text-[#5f5749]" role="status">
               {uiLocale && uiLocale !== "en"

@@ -1,7 +1,7 @@
 import type { MockExamConfig } from "./types";
 import { isMockPaywallEnabled } from "./mock-pass";
 
-/** Demand-test SKU: timed practice now; email capture for the full bank — no Exam Pass / deck purchase. */
+/** Demand-test SKU: free timed sample now; full bank purchase UI is demand-signal only (no checkout). */
 export function isFullBankWaitlistMock(
   config: Pick<MockExamConfig, "fullBankWaitlist"> | null | undefined,
 ): boolean {
@@ -15,14 +15,12 @@ export function isMockPaywallEnabledForConfig(
   return isMockPaywallEnabled();
 }
 
-export const FULL_BANK_WAITLIST_CTA_LABEL = "Notify me when the full question bank opens";
-
-export const FULL_BANK_WAITLIST_CTA_DESCRIPTION =
-  "We are building a larger practice bank for this exam. Leave your email and we will notify you when the full timed question set goes live on UniPrep2Go. The 25-question sample stays free.";
+export const FULL_BANK_BUY_INLINE_NOTE =
+  "The full question bank for this exam is in preparation. Meanwhile, the 25 free questions are open.";
 
 export function fullBankWaitlistPricingNote(config: Pick<MockExamConfig, "questionCount" | "durationMinutes">) {
   return (
     `${config.questionCount} original practice questions are free now (${config.durationMinutes}-minute timed mock, unlimited retakes, topic report). ` +
-    "There is no paid mock or deck on this page yet — join the waitlist for the full question bank."
+    "Exam Pass for the full bank is shown for demand testing — checkout is not open yet; the free set stays unlimited."
   );
 }

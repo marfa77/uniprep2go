@@ -122,6 +122,7 @@ export function trackFunnelEvent(input: TrackEventInput) {
     input.name === "mock_deck_cta_click" ||
     input.name === "mock_paywall_view" ||
     input.name === "mock_pass_checkout_click" ||
+    input.name === "full_bank_buy_click" ||
     input.name === "mock_pass_redeem_success" ||
     input.name === "bank_paywall_view" ||
     input.name === "bank_pass_checkout_click" ||

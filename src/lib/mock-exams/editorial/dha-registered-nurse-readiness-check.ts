@@ -10,7 +10,7 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
   metaDescriptionOverride:
     "Free DHA Registered Nurse practice sample (2027): 25 original questions, 30-minute timed mock with topic scores. Official DHA CBT is 150 MCQ / 3h — independent prep, not DHA or Prometric material.",
   howToPrepare:
-    "Read the DHA CBT guideline and professional assessment manual, then take the free 25-question sample on this page. Join the email waitlist for the full bank. Study infection prevention, UAE scope rules, and high-risk meds with mainstream references — avoid recalled exam dumps.",
+    "Read the DHA CBT guideline and professional assessment manual, then take the free 25-question sample on this page. Exam Pass for the full bank is shown for demand testing but checkout is not open yet. Study infection prevention, UAE scope rules, and high-risk meds with mainstream references — avoid recalled exam dumps.",
   sections: [
     {
       heading: "What the DHA Registered Nurse assessment is",
@@ -27,7 +27,7 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
     {
       heading: "What this UniPrep2Go page includes today",
       paragraphs: [
-        `You get **${config.questionCount} free practice questions** in **${config.durationMinutes} minutes** with a topic report. This is a demand-test sample while we build a larger bank — there is **no Exam Pass or deck purchase** on this page. Use **Notify me when the full question bank opens** to hear when the expanded set ships.`,
+        `You get **${config.questionCount} free practice questions** in **${config.durationMinutes} minutes** with a topic report. This is a demand-test sample while we build a larger bank. The **Exam Pass** button matches our standard mock pages; choosing it records interest only — **checkout is not open** and the free set stays unlimited.`,
       ],
     },
     {
@@ -45,7 +45,7 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
     },
     {
       question: "How many questions are in this practice test?",
-      answer: `This page offers ${config.questionCount} original sample questions in ${config.durationMinutes} minutes. A larger bank is not published yet — join the waitlist on this page.`,
+      answer: `This page offers ${config.questionCount} original sample questions in ${config.durationMinutes} minutes. A larger bank is in preparation; Exam Pass checkout is not live yet.`,
     },
     {
       question: "Is this official DHA material?",
@@ -55,7 +55,7 @@ export const dhaRegisteredNurseEditorial: MockEditorialBundle = {
     {
       question: "Will a larger question bank be sold here?",
       answer:
-        "Not yet. Join the email waitlist on this page. We will announce when the expanded bank is ready; there is no paid mock or deck on this SKU today.",
+        "Not yet. Exam Pass is visible for demand testing but does not start checkout. The expanded bank will open here when it is ready.",
     },
   ],
   sources: [

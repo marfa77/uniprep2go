@@ -35,6 +35,7 @@ import { getCivicHeroAccessCopy } from "@/lib/mock-exams/civic-mock-landing-surf
 import { getCivicChromeCopy } from "@/lib/mock-exams/civic-mock-chrome-copy";
 import { getCivicChromeAria } from "@/lib/mock-exams/civic-mock-chrome-aria";
 import { examPassCheckoutButtonLabelForMock } from "@/lib/mock-exams/checkout-cta-labels";
+import { FullBankBuyCta } from "@/components/mock-exams/full-bank-buy-cta";
 
 /** The question bank is the second hero action. A live deck is a line under it. */
 export function heroAccessActions(input: {
@@ -51,7 +52,7 @@ export function heroAccessActions(input: {
     showDeckLine: carousel && liveDeck,
     showDeckCheckout: !carousel && !fullBankWaitlist && liveDeck,
     showMockPassCheckout: !carousel && !fullBankWaitlist && !liveDeck,
-    showFullBankWaitlist: fullBankWaitlist,
+    showFullBankBuyCta: fullBankWaitlist,
     showWaitlist: !carousel && !fullBankWaitlist && !liveDeck && input.linkedDeck?.status === "planned",
   };
 }
@@ -206,10 +207,14 @@ export function MockHeroAccessCta({
             checkoutPath={mockPassCheckoutUrl}
             className={btnSecondary}
           />
-        ) : actions.showFullBankWaitlist ? (
-          <a className={btnSecondary} href="#full-bank-waitlist">
-            Notify me when the full bank opens
-          </a>
+        ) : actions.showFullBankBuyCta ? (
+          <FullBankBuyCta
+            checkoutLabel={civicCheckoutLabel ?? examPassCheckoutButtonLabelForMock(config.slug)}
+            className={btnSecondary}
+            compact
+            deckSlug={config.linkedDeckSlug}
+            mockSlug={config.slug}
+          />
         ) : actions.showWaitlist && linkedDeck ? (
           <Link
             className={btnSecondary}

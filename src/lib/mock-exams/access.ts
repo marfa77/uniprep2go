@@ -1,10 +1,6 @@
 import { getDeckBySlug } from "../decks";
 import { getMockExamConfig } from "./configs";
-import {
-  FULL_BANK_WAITLIST_CTA_DESCRIPTION,
-  FULL_BANK_WAITLIST_CTA_LABEL,
-  isFullBankWaitlistMock,
-} from "./full-bank-waitlist";
+import { isFullBankWaitlistMock } from "./full-bank-waitlist";
 import { mockFunnelNoticeForLinkedDeck } from "./pricing";
 import type { MockAccessState } from "./types";
 
@@ -24,9 +20,9 @@ export function getMockAccessState(mockSlug: string): MockAccessState | null {
       mockSlug,
       accessMode: config.accessMode,
       fullReportUnlocked: true,
-      interestCaptureEnabled: true,
-      ctaLabel: FULL_BANK_WAITLIST_CTA_LABEL,
-      ctaDescription: FULL_BANK_WAITLIST_CTA_DESCRIPTION,
+      interestCaptureEnabled: false,
+      ctaLabel: "Exam Pass",
+      ctaDescription: "Full bank checkout is not open yet; free practice stays available.",
     };
   }
 
