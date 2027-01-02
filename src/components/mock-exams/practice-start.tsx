@@ -32,8 +32,6 @@ type PracticeStartProps = {
   error: string | null;
   checkoutUrl: string;
   alternate?: { href: string; label: string };
-  /** Light card on dark Gulf practice chrome — keeps start block contrast without Dubai page CSS. */
-  elevatedSurface?: boolean;
 };
 
 export function PracticeStart({
@@ -52,7 +50,6 @@ export function PracticeStart({
   error,
   checkoutUrl,
   alternate,
-  elevatedSurface = false,
 }: PracticeStartProps) {
   const { freeQuestionCount, freeDurationMinutes } = freeSessionFacts(config);
   const count = fullAccess ? config.questionCount : freeQuestionCount;
@@ -77,11 +74,7 @@ export function PracticeStart({
     <section
       id="start-mock"
       aria-labelledby="practice-title"
-      className={
-        elevatedSurface
-          ? "flex min-h-[calc(100svh-57px)] flex-col rounded-xl border border-line bg-[#f8f5ed] px-4 pt-4 pb-8 text-ink shadow-sm sm:px-5 sm:pt-7"
-          : "flex min-h-[calc(100svh-57px)] flex-col pt-4 pb-8 sm:pt-7"
-      }
+      className="flex min-h-[calc(100svh-57px)] flex-col pt-4 pb-8 sm:pt-7"
     >
       <h1
         id="practice-title"

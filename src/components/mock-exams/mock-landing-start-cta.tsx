@@ -52,6 +52,8 @@ function StartButton({
 }
 
 const STICKY_PAD_VAR = "--mock-sticky-cta-pad";
+/** Hide sticky before footer links scroll under the fixed bar. */
+const FOOTER_STICKY_ROOT_MARGIN_BOTTOM_PX = 88;
 
 export function MockLandingStartCta({
   id = "mock-landing-start-btn",
@@ -86,21 +88,31 @@ export function MockLandingStartCta({
       setShowSticky(!visible.inline && !visible.footer);
     };
 
-    const mk = (el: Element, key: "inline" | "footer") => {
-      const obs = new IntersectionObserver(
+    const inlineObs = new IntersectionObserver(
+      (entries) => {
+        visible.inline = entries.some((e) => e.isIntersecting);
+        sync();
+      },
+      { root: null, threshold: 0.12 },
+    );
+    inlineObs.observe(inline);
+    observers.push(inlineObs);
+
+    if (footer) {
+      const footerTarget = footer.querySelector("nav") ?? footer;
+      const footerObs = new IntersectionObserver(
         (entries) => {
-          visible[key] = entries.some((e) => e.isIntersecting);
+          visible.footer = entries.some((e) => e.isIntersecting);
           sync();
         },
-        { root: null, threshold: 0.12 },
+        {
+          root: null,
+          threshold: 0,
+          rootMargin: `0px 0px -${FOOTER_STICKY_ROOT_MARGIN_BOTTOM_PX}px 0px`,
+        },
       );
-      obs.observe(el);
-      observers.push(obs);
-    };
-
-    mk(inline, "inline");
-    if (footer) {
-      mk(footer, "footer");
+      footerObs.observe(footerTarget);
+      observers.push(footerObs);
     } else {
       visible.footer = false;
     }

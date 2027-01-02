@@ -14,6 +14,7 @@ import {
   DUBAI_CERTIFICATE_DISCLAIMER,
   isDubaiReraBrokerDeckSlug,
   isDubaiReraBrokerMockSlug,
+  usesSharedPracticeStartCta,
   usesDubaiReraBrokerPremiumChrome,
 } from "./dubai-rera-broker-premium";
 
@@ -41,6 +42,8 @@ describe("dubai premium chrome slugs", () => {
     expect(isDubaiReraBrokerDeckSlug(DUBAI_RERA_BROKER_DECK_SLUG)).toBe(true);
     expect(usesDubaiReraBrokerPremiumChrome(DUBAI_RERA_BROKER_MOCK_SLUG)).toBe(true);
     expect(usesDubaiReraBrokerPremiumChrome("fl-real-estate-readiness-check")).toBe(false);
+    expect(usesSharedPracticeStartCta(DUBAI_RERA_BROKER_MOCK_SLUG)).toBe(false);
+    expect(usesSharedPracticeStartCta("cfa-level-1-readiness-check")).toBe(true);
   });
 });
 

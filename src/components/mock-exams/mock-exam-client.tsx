@@ -61,8 +61,9 @@ const MockReportPanel = dynamic(
 );
 import { MockResultUpsell } from "./mock-result-upsell";
 import { PracticeStart, type PracticeIntro } from "./practice-start";
+import { PracticeStartLegacy } from "./practice-start-legacy";
+import { usesSharedPracticeStartCta } from "@/lib/dubai-rera-broker-premium";
 import { MockLandingStartCta } from "./mock-landing-start-cta";
-import { isDubaiReraBrokerMockSlug } from "@/lib/dubai-rera-broker-premium";
 import { PracticeResults } from "./practice-results";
 import { CertificateEarnedCard } from "@/components/certificates/certificate-earned-card";
 import type { CertificateClaim } from "@/lib/certificates/certificate";
@@ -1249,26 +1250,27 @@ export function MockExamClient({
                 `Free diagnostic used on this browser. Full mocks need ${examPassOfferFor({ examSlug: config.slug })}.`)
               : null;
   if (practice && !paywallOpen) {
-    return (
-      <PracticeStart
-        config={config}
-        practice={practice}
-        cardCount={linkedDeckCardCount}
-        mode={selectedMode}
-        setMode={setSelectedMode}
-        onStart={() => void startMock(selectedMode, "landing")}
-        onRedeemed={handleRedeemed}
-        disabled={!hasQuestionBank}
-        starting={startBusy || pendingHeroStart}
-        resume={freeAttemptInProgress(freeAttempt, config.slug)}
-        fullAccess={examPassUnlocked || startDecision === "paid"}
-        accessNote={accessNote}
-        error={startError}
-        checkoutUrl={mockPassCheckoutUrl}
-        alternate={lengthAlternate}
-        elevatedSurface={isDubaiReraBrokerMockSlug(config.slug)}
-      />
-    );
+    const startProps = {
+      config,
+      practice,
+      cardCount: linkedDeckCardCount,
+      mode: selectedMode,
+      setMode: setSelectedMode,
+      onStart: () => void startMock(selectedMode, "landing"),
+      onRedeemed: handleRedeemed,
+      disabled: !hasQuestionBank,
+      starting: startBusy || pendingHeroStart,
+      resume: freeAttemptInProgress(freeAttempt, config.slug),
+      fullAccess: examPassUnlocked || startDecision === "paid",
+      accessNote,
+      error: startError,
+      checkoutUrl: mockPassCheckoutUrl,
+      alternate: lengthAlternate,
+    };
+    if (!usesSharedPracticeStartCta(config.slug)) {
+      return <PracticeStartLegacy {...startProps} />;
+    }
+    return <PracticeStart {...startProps} />;
   }
   const startButtonClass = (primary: boolean) =>
     primary

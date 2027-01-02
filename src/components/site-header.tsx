@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { MobileSiteNav } from "@/components/mobile-site-nav";
+import { PracticeHeaderStartLink } from "@/components/mock-exams/practice-header-start-link";
 import { BUYER_SESSION_COOKIE, verifyBuyerSession } from "@/lib/buyer/session-token";
 import { SiteAccessBadges } from "@/components/site-access-badges";
 import { btnFocus, btnLinkNav, btnPrimarySm, cx } from "@/lib/ui-button-classes";
@@ -33,9 +34,16 @@ export async function SiteHeader({
   cta,
   chromeLocale,
   practice = false,
+  practiceHeaderLegacy = false,
+  practiceMockSlug,
+  initialExamPassActive = false,
 }: {
   cta?: SiteHeaderCta;
   practice?: boolean;
+  /** Dubai practice: keep main header CTA copy (#228 owns redesign). */
+  practiceHeaderLegacy?: boolean;
+  practiceMockSlug?: string;
+  initialExamPassActive?: boolean;
   /** Localized mobile nav chrome (civic mock pages). */
   chromeLocale?: MockRunnerUiLocale | null;
 }) {
@@ -64,11 +72,27 @@ export async function SiteHeader({
           </Link>
           <div className="flex shrink-0 items-center gap-2">
             {startHref ? (
-              <a className={cx(btnPrimarySm, "max-[360px]:hidden")} href={startHref}>
-                {resolved.label}
-              </a>
+              practiceHeaderLegacy ? (
+                <a className={cx(btnPrimarySm, "max-[360px]:hidden")} href={startHref}>
+                  {resolved.label}
+                </a>
+              ) : practiceMockSlug ? (
+                <PracticeHeaderStartLink
+                  initialExamPassActive={initialExamPassActive}
+                  mockSlug={practiceMockSlug}
+                />
+              ) : (
+                <a className={cx(btnPrimarySm, "max-[360px]:hidden")} href={startHref}>
+                  {resolved.label}
+                </a>
+              )
             ) : null}
-            <MobileSiteNav compact authHref={authHref} authLabel={authLabel} />
+            <MobileSiteNav
+              compact
+              authHref={authHref}
+              authLabel={authLabel}
+              highContrastMenu={!practiceHeaderLegacy}
+            />
           </div>
         </div>
       </header>

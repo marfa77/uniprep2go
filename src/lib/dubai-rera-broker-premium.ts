@@ -18,6 +18,11 @@ export function isDubaiReraBrokerMockSlug(slug: string): boolean {
   return slug === "dubai-rera-broker-readiness-check";
 }
 
+/** Shared mobile practice CTA / copy in #226+ must not touch this slug (#228 owns Dubai). */
+export function usesSharedPracticeStartCta(slug: string): boolean {
+  return !isDubaiReraBrokerMockSlug(slug);
+}
+
 export function isDubaiReraBrokerDeckSlug(slug: string): boolean {
   return slug === "dubai-rera-broker-anki-deck";
 }

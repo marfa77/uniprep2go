@@ -170,14 +170,14 @@ export function SiteFooter({
 
         <nav
           aria-label={civicAria?.navSisterProducts ?? "Sister PixID products"}
-          className="mt-8 border-t border-[#18140f]/08 pt-4 text-[11px] leading-5 text-[#8a7f6e]"
+          className="mt-8 border-t border-[#18140f]/08 pt-4 text-[11px] leading-5 text-[#4f493e]"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9a8f7c]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5c5348]">
             {civicFooter?.sisterProducts ?? "Sister products"}
           </p>
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
             <a
-              className="underline decoration-[#18140f]/15 underline-offset-2 transition hover:text-[#4f493e]"
+              className="underline decoration-[#18140f]/25 underline-offset-2 transition hover:text-[#18140f]"
               href="https://www.prep2go.study/ciple-a2"
               rel="noopener"
               target="_blank"
@@ -186,7 +186,7 @@ export function SiteFooter({
             </a>
             <span aria-hidden>·</span>
             <a
-              className="underline decoration-[#18140f]/15 underline-offset-2 transition hover:text-[#4f493e]"
+              className="underline decoration-[#18140f]/25 underline-offset-2 transition hover:text-[#18140f]"
               href="https://www.prep2go.study/comics/gaivota-em-portugal"
               rel="noopener"
               target="_blank"
@@ -195,7 +195,7 @@ export function SiteFooter({
             </a>
             <span aria-hidden>·</span>
             <a
-              className="underline decoration-[#18140f]/15 underline-offset-2 transition hover:text-[#4f493e]"
+              className="underline decoration-[#18140f]/25 underline-offset-2 transition hover:text-[#18140f]"
               href="https://www.emigro.online/ru/portugal"
               rel="noopener"
               target="_blank"
@@ -204,7 +204,7 @@ export function SiteFooter({
             </a>
             <span aria-hidden>·</span>
             <a
-              className="underline decoration-[#18140f]/15 underline-offset-2 transition hover:text-[#4f493e]"
+              className="underline decoration-[#18140f]/25 underline-offset-2 transition hover:text-[#18140f]"
               href="https://www.emigro.online/ru/role-radar?utm_source=uniprep2go&utm_medium=footer&utm_campaign=role_radar"
               rel="noopener"
               target="_blank"
