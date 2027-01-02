@@ -6,6 +6,7 @@ import {
   isFullBankWaitlistMock,
   isMockPaywallEnabledForConfig,
 } from "./full-bank-waitlist";
+import { canLoadPaidMockSession } from "./mock-session-server";
 
 describe("fullBankWaitlist demand-test mocks", () => {
   it("flags gulf SKUs and disables paywall", () => {
@@ -14,6 +15,12 @@ describe("fullBankWaitlist demand-test mocks", () => {
       expect(config.questionCount).toBe(25);
       expect(config.freeQuestionCount).toBe(25);
       expect(isMockPaywallEnabledForConfig(config)).toBe(false);
+    }
+  });
+
+  it("loads session questions without a paywall grant when global Mock Pass is on", async () => {
+    for (const config of gulfMockExamConfigs) {
+      await expect(canLoadPaidMockSession(config.slug, undefined)).resolves.toBe(true);
     }
   });
 

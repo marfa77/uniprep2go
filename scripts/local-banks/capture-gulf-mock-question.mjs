@@ -16,20 +16,13 @@ const page = await context.newPage();
 await page.goto(url, { waitUntil: "networkidle" });
 await page.waitForTimeout(3000);
 
-const start = page
-  .locator("button")
-  .filter({ hasText: /timed|practice|exam|start mock|start/i })
-  .first();
+const start = page.getByRole("button", { name: /Start diagnostic/i });
 await start.waitFor({ state: "visible", timeout: 90000 });
 await start.click();
 
-await page.waitForFunction(
-  () => {
-    const text = document.body.innerText ?? "";
-    return /Question\s+1\s+of|1\s+of\s+25|Skip|Submit/i.test(text);
-  },
-  { timeout: 60000 },
-);
+await page.getByText(/^Q1\/25\b/).waitFor({ state: "visible", timeout: 90000 });
+await page.getByRole("radio").first().waitFor({ state: "visible", timeout: 60000 });
+await page.waitForTimeout(800);
 
 await page.screenshot({
   path: `/opt/cursor/artifacts/gulf-screenshots/${slug}-mock-question-desktop.png`,
@@ -38,18 +31,10 @@ await page.screenshot({
 const mobile = await browser.newContext({ ...devices["iPhone 13"] });
 const mpage = await mobile.newPage();
 await mpage.goto(url, { waitUntil: "networkidle" });
-await mpage
-  .locator("button")
-  .filter({ hasText: /timed|practice|exam|start mock|start/i })
-  .first()
-  .click();
-await mpage.waitForFunction(
-  () => {
-    const text = document.body.innerText ?? "";
-    return /Question\s+1\s+of|1\s+of\s+25|Skip|Submit/i.test(text);
-  },
-  { timeout: 60000 },
-);
+await mpage.getByRole("button", { name: /Start diagnostic/i }).click();
+await mpage.getByText(/^Q1\/25\b/).waitFor({ state: "visible", timeout: 90000 });
+await mpage.getByRole("radio").first().waitFor({ state: "visible", timeout: 60000 });
+await mpage.waitForTimeout(800);
 await mpage.screenshot({
   path: `/opt/cursor/artifacts/gulf-screenshots/${slug}-mock-question-mobile.png`,
 });
