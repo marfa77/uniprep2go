@@ -240,7 +240,8 @@ export default async function DeckPage({
   const dubaiChrome = isDubaiReraBrokerDeckSlug(deck.slug);
 
   const isPlanned = deck.status === "planned";
-  const showPlannedEmailWaitlist = isPlanned && !isGulfPlannedDeckSlug(deck.slug);
+  const gulfPlannedDeck = isPlanned && isGulfPlannedDeckSlug(deck.slug);
+  const showPlannedEmailWaitlist = isPlanned && !gulfPlannedDeck;
   const availableDeck = !isPlanned ? (deck as AvailableDeck) : null;
   const priceLabel = availableDeck ? formatDeckPriceLabel(availableDeck) : "Coming soon";
   const checkoutCtaLabel = availableDeck
@@ -767,7 +768,14 @@ export default async function DeckPage({
                   ["Coverage", deck.facts.topics],
                   ["Format", deck.format],
                   ["Price", priceLabel],
-                  ["Checkout", isPlanned ? "Waitlist" : availableDeck?.checkoutProvider],
+                  [
+                    "Checkout",
+                    gulfPlannedDeck
+                      ? "Not for sale yet"
+                      : isPlanned
+                        ? "Waitlist"
+                        : availableDeck?.checkoutProvider,
+                  ],
                   [
                     "Exam cycle",
                     isFlandersMoDeckSlug(deck.slug) ? FLANDERS_MO_DECK_EXAM_CYCLE : deck.facts.examYear,
@@ -962,9 +970,19 @@ export default async function DeckPage({
         practiceMockLabel={
           practiceMock ? `Free ${freeQuestionCount}-question diagnostic` : undefined
         }
-        priceLabel={isPlanned ? "Planned · waitlist" : priceLabel}
+        priceLabel={
+          gulfPlannedDeck ? "Planned — free mock on site" : isPlanned ? "Planned · waitlist" : priceLabel
+        }
         shortName={deck.shortName}
-        variant={isPlanned ? "planned" : mockFirst ? "mock-first" : "buy"}
+        variant={
+          gulfPlannedDeck
+            ? "planned-practice-only"
+            : isPlanned
+              ? "planned"
+              : mockFirst
+                ? "mock-first"
+                : "buy"
+        }
       />
 
       <SiteFooter

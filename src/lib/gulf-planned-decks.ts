@@ -25,6 +25,10 @@ export const gulfPlannedDecks: PlannedDeck[] = gulfMockExamConfigs.map((config) 
       /request waitlist notification on this page\.?/i,
       `use the free ${config.shortTitle} readiness check at ${mockPath} until the deck ships.`,
     ),
+    facts: {
+      ...base.facts,
+      delivery: "Planned .apkg — use the linked free timed mock on UniPrep2Go until checkout opens",
+    },
     faqs: base.faqs.map((faq) =>
       faq.question === "When will the Anki deck launch?"
         ? { ...faq, answer: GULF_DECK_LAUNCH_FAQ_ANSWER }

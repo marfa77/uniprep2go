@@ -121,6 +121,10 @@ export type MockQuestion = {
   distractorExplanations: Record<string, string>;
   difficulty: MockQuestionDifficulty;
   sourceNote: string;
+  /** Gulf readiness banks: verified public URL (round-2 bar). */
+  sourceUrl?: string;
+  /** Verbatim excerpt from sourceUrl supporting the keyed answer. */
+  sourceQuote?: string;
 };
 
 export type MockAnswerMap = Record<string, string>;

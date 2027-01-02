@@ -23,9 +23,17 @@ const GENERIC_AUTO_SOURCE =
   /(original practice item aligned to SNLE blueprint|aligned scenario \(original practice item|Part B —|syllabus v4\.2, Section \d+ — aligned|DHA Professional Assessment Manual §4\.1–4\.17)/i;
 
 const SPECIFIC_SOURCE_PATTERN =
-  /(element\s+\d+|article\s+\d+|§[\d.]+\s*[\d.-]*|section\s+\d+|publication\s+[\d-]+|rulebook\s+[\d.]+|recommendation\s+\d+|practice bulletin\s+\d+|committee opinion\s+\d+|federal decree|board decision|best practice|bmp\s+\d|ismp|who|cdc|acog|bts|gold|accp|ada|nice|steadi|sbar|mlro|hbig|dka|clabsi|niosh|aha|asa|aap|acr|ashp|dfsa|civil defense|fire safety|module\s+\d|pp\.\s*\d|pages?\s+\d|applicant guide|cb?t guideline|syllabus v4\.2|qualifications-led-licensing|https:\/\/\S+)/i;
+  /(element\s+\d+|article\s+\d+|§[\d.]+\s*[\d.-]*|section\s+\d+|publication\s+[\d-]+|rulebook\s+[\d.]+|recommendation\s+\d+|practice bulletin\s+\d+|committee opinion\s+\d+|federal decree|board decision|best practice|bmp\s+\d|ismp|who|cdc|acog|bts|gold|accp|ada|nice|steadi|sbar|mlro|hbig|dka|clabsi|niosh|aha|asa|aap|acr|ashp|dfsa|civil defense|fire safety|module\s+\d|pp\.\s*\d|pages?\s+\d|applicant guide|cb?t guideline|syllabus v4\.2|qualifications-led-licensing|decree-law)/i;
 
 const KEY_LETTERS = ["a", "b", "c", "d"] as const;
+
+/** Correct option may be at most this many chars longer than the longest distractor (owner round 2). */
+export const GULF_CORRECT_LONGEST_TOLERANCE_CHARS = 8;
+
+/** At n=25, no more than this many items may have the keyed option as strict longest. */
+export const GULF_CORRECT_LONGEST_MAX_COUNT_AT_25 = 8;
+
+const SOURCE_URL_PATTERN = /^https:\/\/.+\..+/i;
 
 function tokenizeStem(text: string): Set<string> {
   return new Set(
@@ -91,6 +99,19 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
     }
   }
 
+  const sourceUrl = String(question.sourceUrl ?? "").trim();
+  const sourceQuote = String(question.sourceQuote ?? "").trim();
+  if (!sourceUrl || !SOURCE_URL_PATTERN.test(sourceUrl)) {
+    out.push({ questionId: question.id, code: "missing_source_url", detail: sourceUrl || "empty" });
+  }
+  if (!sourceQuote || sourceQuote.length < 20) {
+    out.push({
+      questionId: question.id,
+      code: "missing_source_quote",
+      detail: `len=${sourceQuote.length}`,
+    });
+  }
+
   const source = String(question.sourceNote ?? "").trim();
   if (!source || source.length < 24) {
     out.push({ questionId: question.id, code: "missing_source", detail: "sourceNote too short" });
@@ -114,7 +135,7 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
         .filter((o) => o.id !== question.correctOptionId)
         .map((o) => o.text.trim().length),
     );
-    if (correctLen > maxDistractor + 18) {
+    if (correctLen > maxDistractor + GULF_CORRECT_LONGEST_TOLERANCE_CHARS) {
       out.push({
         questionId: question.id,
         code: "correct_longest_option",
@@ -124,6 +145,36 @@ export function auditGulfDemandTestQuestion(question: MockQuestion): GulfDemandT
   }
 
   return out;
+}
+
+export function auditGulfCorrectLongestCount(questions: MockQuestion[]): GulfDemandTestViolation[] {
+  let count = 0;
+  for (const question of questions) {
+    const correct = question.options.find((o) => o.id === question.correctOptionId);
+    if (!correct) continue;
+    const correctLen = correct.text.trim().length;
+    const maxDistractor = Math.max(
+      ...question.options
+        .filter((o) => o.id !== question.correctOptionId)
+        .map((o) => o.text.trim().length),
+    );
+    if (correctLen > maxDistractor + GULF_CORRECT_LONGEST_TOLERANCE_CHARS) count += 1;
+  }
+  const n = questions.length;
+  const maxAllowed =
+    n >= 25
+      ? GULF_CORRECT_LONGEST_MAX_COUNT_AT_25
+      : Math.max(2, Math.ceil(n * (GULF_CORRECT_LONGEST_MAX_COUNT_AT_25 / 25)));
+  if (count > maxAllowed) {
+    return [
+      {
+        questionId: "bank",
+        code: "too_many_longest_correct",
+        detail: `${count}/${n} exceed +${GULF_CORRECT_LONGEST_TOLERANCE_CHARS} chars (max ${maxAllowed})`,
+      },
+    ];
+  }
+  return [];
 }
 
 export function auditGulfDemandTestKeyDistribution(questions: MockQuestion[]): GulfDemandTestViolation[] {
@@ -196,6 +247,7 @@ export function auditGulfDemandTestBank(questions: MockQuestion[]): GulfDemandTe
     ...questions.flatMap(auditGulfDemandTestQuestion),
     ...auditGulfDemandTestKeyDistribution(questions),
     ...auditGulfDuplicateSourceNotes(questions),
+    ...auditGulfCorrectLongestCount(questions),
   ];
   const stems = questions.map((q) => ({
     id: q.id,

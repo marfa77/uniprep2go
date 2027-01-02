@@ -26,7 +26,7 @@ export const uaeCisiFinancialRulesEditorial: MockEditorialBundle = {
     {
       heading: "What you get on this page",
       paragraphs: [
-        `${config.questionCount} free original questions · ${config.durationMinutes} minutes. Exam Pass is visible like our paid mocks; clicking it explains that the full bank is still in preparation — checkout is not open yet.`,
+        `${config.questionCount} free original questions · ${config.durationMinutes} minutes, unlimited retakes, and a topic report. A larger timed bank is in development; there is no paid checkout on this exam yet.`,
       ],
     },
     {
