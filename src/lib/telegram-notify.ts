@@ -526,6 +526,7 @@ export function toTeamQuoteMessage(lead: {
   company: string;
   email: string;
   exams: string;
+  examSlugs?: string[];
   seats: number;
   country: string;
   message: string;
@@ -541,6 +542,7 @@ export function toTeamQuoteMessage(lead: {
     `Company: ${lead.company}`,
     `Work email: ${lead.email}`,
     `Exams: ${lead.exams || "—"}`,
+    lead.examSlugs?.length ? `Catalog slugs: ${lead.examSlugs.join(", ")}` : null,
     `Seats: ${lead.seats}`,
     `Country (form): ${lead.country}`,
     lead.preselectedExam ? `Preselected exam: ${lead.preselectedExam}` : null,

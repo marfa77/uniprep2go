@@ -5,6 +5,7 @@ import { recordFunnelEvent } from "@/lib/funnel-store";
 import {
   buildTeamQuoteCatalogSuggestions,
   firstCatalogSlugInExamsText,
+  type TeamCatalogSuggestion,
 } from "@/lib/teams/catalog-autocomplete";
 import { resolveTeamQuoteExamSlug } from "@/lib/teams/industries";
 import { appendTeamQuoteLead } from "@/lib/teams/team-quote-store";
@@ -24,6 +25,21 @@ function parseSeats(value: unknown): number | null {
 
 function firstForwardedIp(value: string | null) {
   return value?.split(",")[0]?.trim() || undefined;
+}
+
+function parseExamSlugs(payload: Record<string, unknown>, catalog: TeamCatalogSuggestion[]): string[] {
+  const raw = payload.examSlugs;
+  if (!Array.isArray(raw)) return [];
+  const allowed = new Set(catalog.map((row) => row.slug));
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== "string") continue;
+    const slug = item.trim();
+    if (!slug || !allowed.has(slug) || out.includes(slug)) continue;
+    out.push(slug);
+    if (out.length >= 24) break;
+  }
+  return out;
 }
 
 export async function POST(request: Request) {
@@ -53,8 +69,9 @@ export async function POST(request: Request) {
     }
 
     const catalog = buildTeamQuoteCatalogSuggestions();
+    const examSlugs = parseExamSlugs(payload, catalog);
     const attributedSlug =
-      preselected ?? firstCatalogSlugInExamsText(exams, catalog) ?? "teams";
+      preselected ?? firstCatalogSlugInExamsText(exams, examSlugs, catalog) ?? "teams";
 
     const submittedAt = new Date().toISOString();
     const id = `tql_${crypto.randomUUID()}`;
@@ -64,6 +81,7 @@ export async function POST(request: Request) {
       company,
       email,
       exams,
+      examSlugs: examSlugs.length > 0 ? examSlugs : undefined,
       seats,
       country,
       message,

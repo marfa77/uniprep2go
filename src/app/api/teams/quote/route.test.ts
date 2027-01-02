@@ -5,11 +5,17 @@ const notifyTeamQuote = vi.fn(async () => true);
 const appendTeamQuoteLead = vi.fn(async () => undefined);
 
 const mockCatalog = [
-  { slug: "sie-full-mock", label: "SIE", kind: "mock" as const },
+  {
+    slug: "sie-full-mock",
+    label: "SIE Practice Exam",
+    kind: "mock" as const,
+    productLabel: "Practice test",
+  },
   {
     slug: "series-63-readiness-check",
     label: "Series 63",
     kind: "mock" as const,
+    productLabel: "Practice test",
   },
 ];
 
@@ -18,9 +24,14 @@ vi.mock("@/lib/telegram-notify", () => ({ notifyTeamQuote }));
 vi.mock("@/lib/teams/team-quote-store", () => ({ appendTeamQuoteLead }));
 vi.mock("@/lib/teams/catalog-autocomplete", () => ({
   buildTeamQuoteCatalogSuggestions: () => mockCatalog,
-  firstCatalogSlugInExamsText: (text: string, catalog: typeof mockCatalog) => {
+  firstCatalogSlugInExamsText: (
+    text: string,
+    slugs: string[],
+    catalog: typeof mockCatalog,
+  ) => {
+    if (slugs[0]) return slugs[0];
     const lower = text.toLowerCase();
-    return catalog.find((row) => lower.includes(row.slug))?.slug ?? null;
+    return catalog.find((row) => lower.includes(row.label.toLowerCase()))?.slug ?? null;
   },
 }));
 vi.mock("@/lib/teams/industries", () => ({
@@ -46,7 +57,8 @@ describe("POST /api/teams/quote", () => {
       body: JSON.stringify({
         company: "Example Broker LLC",
         email: "ld@example-broker.com",
-        exams: "SIE · sie-full-mock, custom intake exam",
+        exams: "SIE Practice Exam, custom intake exam",
+        examSlugs: ["sie-full-mock"],
         seats: 25,
         country: "United States",
         message: "Q1 cohort",
@@ -62,7 +74,8 @@ describe("POST /api/teams/quote", () => {
       expect.objectContaining({
         company: "Example Broker LLC",
         email: "ld@example-broker.com",
-        exams: "SIE · sie-full-mock, custom intake exam",
+        exams: "SIE Practice Exam, custom intake exam",
+        examSlugs: ["sie-full-mock"],
         seats: 25,
       }),
     );

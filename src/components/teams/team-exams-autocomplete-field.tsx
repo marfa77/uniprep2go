@@ -1,15 +1,15 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
-import {
-  formatTeamCatalogSuggestion,
-  type TeamCatalogSuggestion,
-} from "@/lib/teams/team-catalog-types";
+import type { TeamCatalogSuggestion } from "@/lib/teams/team-catalog-types";
+import { teamCatalogDisplayLabel } from "@/lib/teams/team-catalog-types";
 
 type TeamExamsAutocompleteFieldProps = {
   suggestions: TeamCatalogSuggestion[];
-  value: string;
-  onChange: (value: string) => void;
+  displayValue: string;
+  onDisplayChange: (value: string) => void;
+  selectedSlugs: string[];
+  onSelectedSlugsChange: (slugs: string[]) => void;
   disabled?: boolean;
 };
 
@@ -30,30 +30,33 @@ function replaceActiveToken(value: string, replacement: string): string {
 
 export function TeamExamsAutocompleteField({
   suggestions,
-  value,
-  onChange,
+  displayValue,
+  onDisplayChange,
+  selectedSlugs,
+  onSelectedSlugsChange,
   disabled,
 }: TeamExamsAutocompleteFieldProps) {
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
-  const token = activeToken(value).toLowerCase();
+  const token = activeToken(displayValue).toLowerCase();
 
   const filtered = useMemo(() => {
-    if (token.length < 1) return suggestions.slice(0, 12);
-    return suggestions
-      .filter(
-        (row) =>
-          row.slug.toLowerCase().includes(token) || row.label.toLowerCase().includes(token),
-      )
-      .slice(0, 12);
+    const base =
+      token.length < 1
+        ? suggestions
+        : suggestions.filter((row) => row.label.toLowerCase().includes(token));
+    return base.slice(0, 12);
   }, [suggestions, token]);
 
   function pick(row: TeamCatalogSuggestion) {
-    const formatted = formatTeamCatalogSuggestion(row);
-    const base = replaceActiveToken(value, formatted);
-    const next = base.endsWith(",") || base.endsWith(", ") ? base : `${base}, `;
-    onChange(next);
+    const human = teamCatalogDisplayLabel(row);
+    const base = replaceActiveToken(displayValue, human);
+    const nextDisplay = base.endsWith(",") || base.endsWith(", ") ? base : `${base}, `;
+    onDisplayChange(nextDisplay);
+    if (!selectedSlugs.includes(row.slug)) {
+      onSelectedSlugsChange([...selectedSlugs, row.slug]);
+    }
     setOpen(false);
     inputRef.current?.focus();
   }
@@ -62,7 +65,9 @@ export function TeamExamsAutocompleteField({
     <div className="relative flex flex-col gap-1.5">
       <label className="flex flex-col gap-1.5" htmlFor={listId}>
         <span className="text-sm font-medium text-ink">Which exam(s)?</span>
-        <span className="text-xs text-muted">Optional. Pick from the catalog or type your own — separate multiple with commas.</span>
+        <span className="text-xs text-muted">
+          Optional. Pick from the catalog or type your own — separate multiple with commas.
+        </span>
         <input
           aria-autocomplete="list"
           aria-controls={`${listId}-listbox`}
@@ -75,15 +80,18 @@ export function TeamExamsAutocompleteField({
           onBlur={() => {
             window.setTimeout(() => setOpen(false), 150);
           }}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => onDisplayChange(event.target.value)}
           onFocus={() => setOpen(true)}
-          placeholder="e.g. SIE · sie-full-mock, PTCB · ptcb-pharmacy-technician-mock"
+          placeholder="e.g. SIE, PTCB / PTCE Mock, FRM Part I"
           ref={inputRef}
           role="combobox"
           type="text"
-          value={value}
+          value={displayValue}
         />
       </label>
+      {selectedSlugs.map((slug) => (
+        <input key={slug} name="examSlug" type="hidden" value={slug} />
+      ))}
       {open && filtered.length > 0 ? (
         <ul
           className="absolute top-full z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-line bg-[#fffaf0] py-1 shadow-md"
@@ -91,9 +99,9 @@ export function TeamExamsAutocompleteField({
           role="listbox"
         >
           {filtered.map((row) => (
-            <li key={`${row.kind}:${row.slug}`} role="presentation">
+            <li key={row.slug} role="presentation">
               <button
-                className="w-full px-3 py-2 text-left text-sm hover:bg-navy/10"
+                className="flex w-full flex-col gap-0.5 px-3 py-2.5 text-left hover:bg-navy/10"
                 onMouseDown={(event) => {
                   event.preventDefault();
                   pick(row);
@@ -101,9 +109,8 @@ export function TeamExamsAutocompleteField({
                 role="option"
                 type="button"
               >
-                <span className="font-medium text-ink">{row.label}</span>
-                <span className="text-muted"> · {row.slug}</span>
-                <span className="ml-1 text-xs uppercase text-muted">({row.kind})</span>
+                <span className="text-sm font-medium text-ink">{row.label}</span>
+                <span className="text-xs text-muted">{row.productLabel}</span>
               </button>
             </li>
           ))}

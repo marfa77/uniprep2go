@@ -92,6 +92,7 @@ export default async function TeamsPage({ searchParams }: PageProps) {
   const industries = buildTeamIndustries();
   const catalogSuggestions = buildTeamQuoteCatalogSuggestions();
   const initialExams = prefillExamsFieldFromSlug(preselectedExam);
+  const initialExamSlugs = preselectedExam ? [preselectedExam] : [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -209,6 +210,7 @@ export default async function TeamsPage({ searchParams }: PageProps) {
           </p>
           <TeamQuoteForm
             catalogSuggestions={catalogSuggestions}
+            initialExamSlugs={initialExamSlugs}
             initialExams={initialExams}
             preselectedExam={preselectedExam}
           />

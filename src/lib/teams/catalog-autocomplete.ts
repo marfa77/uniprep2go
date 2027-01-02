@@ -1,34 +1,46 @@
-import { catalogAvailableDecks, catalogPlannedDecks } from "@/lib/decks";
+import { catalogAvailableDecks, catalogPlannedDecks, type Deck } from "@/lib/decks";
 import { getAllMockExams } from "@/lib/mock-exams/configs";
 import {
-  formatTeamCatalogSuggestion,
+  teamCatalogDisplayLabel,
   type TeamCatalogSuggestion,
 } from "@/lib/teams/team-catalog-types";
 
 export type { TeamCatalogSuggestion } from "@/lib/teams/team-catalog-types";
-export { formatTeamCatalogSuggestion } from "@/lib/teams/team-catalog-types";
+export { teamCatalogDisplayLabel } from "@/lib/teams/team-catalog-types";
+
+function deckProductLabel(deck: Deck): string {
+  const slug = deck.slug.toLowerCase();
+  if (slug.includes("bundle") || slug.includes("-pack") || slug.endsWith("-pack")) {
+    return "Bundle";
+  }
+  if (deck.format === "PDF") return "Study guide";
+  if (deck.format === ".apkg + PDF") return "Flashcards and study guide";
+  if (deck.format === "App") return "Mobile app";
+  return "Flashcards";
+}
 
 export function buildTeamQuoteCatalogSuggestions(): TeamCatalogSuggestion[] {
-  const bySlug = new Map<string, TeamCatalogSuggestion>();
+  const rows: TeamCatalogSuggestion[] = [];
 
   for (const mock of getAllMockExams()) {
-    bySlug.set(mock.slug, {
+    rows.push({
       slug: mock.slug,
       label: mock.shortTitle?.trim() || mock.title.trim(),
       kind: "mock",
+      productLabel: "Practice test",
     });
   }
 
   for (const deck of [...catalogAvailableDecks, ...catalogPlannedDecks]) {
-    if (bySlug.has(deck.slug)) continue;
-    bySlug.set(deck.slug, {
+    rows.push({
       slug: deck.slug,
       label: deck.shortName?.trim() || deck.title.trim(),
       kind: "deck",
+      productLabel: deckProductLabel(deck),
     });
   }
 
-  return [...bySlug.values()].sort((a, b) => a.label.localeCompare(b.label, "en"));
+  return rows.sort((a, b) => a.label.localeCompare(b.label, "en"));
 }
 
 export function findTeamCatalogSuggestion(slug: string): TeamCatalogSuggestion | undefined {
@@ -38,14 +50,18 @@ export function findTeamCatalogSuggestion(slug: string): TeamCatalogSuggestion |
 export function prefillExamsFieldFromSlug(slug: string | null | undefined): string {
   if (!slug?.trim()) return "";
   const hit = findTeamCatalogSuggestion(slug.trim());
-  return hit ? formatTeamCatalogSuggestion(hit) : slug.trim();
+  return hit ? teamCatalogDisplayLabel(hit) : "";
 }
 
-/** First catalog slug mentioned in a free-text exams field (for funnel attribution). */
-export function firstCatalogSlugInExamsText(text: string, catalog: TeamCatalogSuggestion[]): string | null {
+export function firstCatalogSlugInExamsText(
+  text: string,
+  slugs: string[],
+  catalog: TeamCatalogSuggestion[],
+): string | null {
+  if (slugs.length > 0) return slugs[0] ?? null;
   const lower = text.toLowerCase();
   for (const row of catalog) {
-    if (lower.includes(row.slug.toLowerCase())) return row.slug;
+    if (lower.includes(row.label.toLowerCase())) return row.slug;
   }
   return null;
 }

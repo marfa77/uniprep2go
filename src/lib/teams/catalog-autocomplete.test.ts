@@ -14,18 +14,25 @@ describe("team catalog autocomplete", () => {
     expect(catalog.some((row) => row.slug === "cfa-level-1-anki-deck")).toBe(true);
   });
 
-  it("prefills and finds slugs from the full catalog", () => {
+  it("labels products in plain language without exposing slugs in display text", () => {
     const hit = findTeamCatalogSuggestion("ptcb-pharmacy-technician-mock");
     expect(hit?.kind).toBe("mock");
-    expect(prefillExamsFieldFromSlug("ptcb-pharmacy-technician-mock")).toContain(
-      "ptcb-pharmacy-technician-mock",
-    );
+    expect(hit?.productLabel).toBe("Practice test");
+    const prefill = prefillExamsFieldFromSlug("ptcb-pharmacy-technician-mock");
+    expect(prefill.length).toBeGreaterThan(0);
+    expect(prefill).not.toContain("ptcb-pharmacy-technician-mock");
+    expect(prefill).not.toMatch(/\(MOCK\)|\(DECK\)/i);
   });
 
-  it("attributes the first slug mentioned in free text", () => {
+  it("prefers hidden slugs for attribution, then label matches in free text", () => {
     const catalog = buildTeamQuoteCatalogSuggestions();
+    const ptcb = catalog.find((row) => row.slug === "ptcb-pharmacy-technician-mock");
+    expect(ptcb).toBeDefined();
     expect(
-      firstCatalogSlugInExamsText("ptcb-pharmacy-technician-mock and custom onboarding", catalog),
+      firstCatalogSlugInExamsText("custom only", ["ptcb-pharmacy-technician-mock"], catalog),
+    ).toBe("ptcb-pharmacy-technician-mock");
+    expect(
+      firstCatalogSlugInExamsText(`${ptcb!.label} and onboarding`, [], catalog),
     ).toBe("ptcb-pharmacy-technician-mock");
   });
 });

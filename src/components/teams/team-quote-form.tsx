@@ -8,6 +8,7 @@ import { btnPrimary, cx } from "@/lib/ui-button-classes";
 type TeamQuoteFormProps = {
   catalogSuggestions: TeamCatalogSuggestion[];
   initialExams?: string;
+  initialExamSlugs?: string[];
   preselectedExam?: string | null;
 };
 
@@ -22,11 +23,13 @@ function statusMessage(status: "idle" | "loading" | "done" | "error" | "invalid"
 export function TeamQuoteForm({
   catalogSuggestions,
   initialExams = "",
+  initialExamSlugs = [],
   preselectedExam,
 }: TeamQuoteFormProps) {
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
   const [exams, setExams] = useState(initialExams);
+  const [examSlugs, setExamSlugs] = useState<string[]>(initialExamSlugs);
   const [country, setCountry] = useState("");
   const [seats, setSeats] = useState("");
   const [message, setMessage] = useState("");
@@ -54,6 +57,7 @@ export function TeamQuoteForm({
           country: country.trim() || undefined,
           seats: seatsN,
           exams: exams.trim(),
+          examSlugs,
           message: message.trim(),
           preselectedExam: preselectedExam ?? undefined,
           referrerPath: "/teams",
@@ -112,9 +116,11 @@ export function TeamQuoteForm({
 
       <TeamExamsAutocompleteField
         disabled={status === "loading" || status === "done"}
-        onChange={setExams}
+        displayValue={exams}
+        onDisplayChange={setExams}
+        onSelectedSlugsChange={setExamSlugs}
+        selectedSlugs={examSlugs}
         suggestions={catalogSuggestions}
-        value={exams}
       />
 
       <label className="flex flex-col gap-1.5">

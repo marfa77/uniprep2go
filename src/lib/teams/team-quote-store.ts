@@ -8,6 +8,8 @@ export type TeamQuoteLead = {
   email: string;
   /** Free-text exam list from the quote form (catalog picks or custom). */
   exams: string;
+  /** Catalog slugs from autocomplete picks (not shown in the visible exams field). */
+  examSlugs?: string[];
   seats: number;
   country: string;
   message: string;
