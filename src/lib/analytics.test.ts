@@ -28,6 +28,7 @@ describe("funnel analytics contract", () => {
       "mock_checkout_placeholder_click",
       "mock_paywall_view",
       "mock_pass_checkout_click",
+      "full_bank_buy_click",
       "mock_review_opened",
       "mock_submit_confirmed",
       "postmock_offer_mounted",
