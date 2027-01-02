@@ -31,6 +31,15 @@ export function DubaiReraPremiumStyles() {
       [data-dubai-premium] [data-deck-sample] .text-muted {
         color: #4f493e !important;
       }
+      [data-dubai-premium] #start-mock dt {
+        color: #b8954a !important;
+      }
+      [data-dubai-premium] #start-mock dd {
+        color: #18140f !important;
+      }
+      [data-dubai-premium] #start-mock .text-sm {
+        color: #4f493e !important;
+      }
     `}</style>
   );
 }

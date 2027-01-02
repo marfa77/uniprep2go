@@ -149,7 +149,15 @@ function finalizeLiveQuestions(examSlug: string, raw: MockQuestion[]): LiveQuest
   return { ok: true, questions: serveable };
 }
 
-/** Supabase-only live bank — no git JSON fallback. */
+function bundledGitFallback(examSlug: string): LiveQuestionBankResult | null {
+  if (!bundledGitFallbackEnabled()) return null;
+  const git = getQuestionBank(examSlug);
+  if (git.length === 0) return null;
+  const gitResult = finalizeLiveQuestions(examSlug, git);
+  return gitResult.ok ? gitResult : null;
+}
+
+/** Live ops bank when ready; preview/local may use bundled git JSON when ops is empty or unreachable. */
 export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuestionBankResult> {
   let raw: MockQuestion[] = [];
   try {
@@ -160,6 +168,8 @@ export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuesti
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
+    const git = bundledGitFallback(examSlug);
+    if (git) return git;
     if (/PREP2GO_SUPABASE|SUPABASE_SERVICE_ROLE/.test(message)) {
       return { ok: false, reason: "missing_credentials", detail: message };
     }
@@ -167,14 +177,9 @@ export async function loadLiveQuestionBank(examSlug: string): Promise<LiveQuesti
   }
 
   let result = finalizeLiveQuestions(examSlug, raw);
-  if (!result.ok && bundledGitFallbackEnabled()) {
-    const git = getQuestionBank(examSlug);
-    if (git.length > 0) {
-      const gitResult = finalizeLiveQuestions(examSlug, git);
-      if (gitResult.ok) return gitResult;
-    }
-  }
   if (!result.ok) {
+    const git = bundledGitFallback(examSlug);
+    if (git) return git;
     logLiveQuestionBankFailure(examSlug, result.reason, result.detail);
   }
   return result;
