@@ -115,6 +115,7 @@ export function MockInterestCta({
       <form
         action="#"
         className="inline-flex w-full max-w-xl flex-col gap-2 sm:flex-row sm:items-center"
+        id={sectionId}
         method="post"
         onSubmit={registerInterest}
       >
