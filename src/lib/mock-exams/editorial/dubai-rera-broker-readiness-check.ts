@@ -1,4 +1,4 @@
-import { dubaiReraCuratedBankItemLabel } from "@/lib/dubai-rera-broker-premium";
+import { dubaiReraCuratedBankItemLabel } from "@/lib/dubai-rera-bank-meta";
 import type { MockEditorialBundle } from "./types";
 import {
   FREE_DIAGNOSTIC_QUESTIONS,

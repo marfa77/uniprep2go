@@ -17,8 +17,12 @@ export type ExamSku = {
   hasDeck: boolean;
 };
 
+/** Deck slugs that sell Exam Pass on a study-hub page but do not bundle a downloadable file yet. */
+const EXAM_PASS_ONLY_STUDY_HUB_DECK_SLUGS = new Set(["dubai-rera-broker-anki-deck"]);
+
 function deckIsPurchasable(slug: string | null): slug is string {
   if (!slug) return false;
+  if (EXAM_PASS_ONLY_STUDY_HUB_DECK_SLUGS.has(slug)) return false;
   const deck = getCatalogDeckBySlug(slug);
   if (!deck || deck.status !== "available" || !deck.checkoutUrl) return false;
   if (deck.checkoutProvider === "App Store" || deck.checkoutProvider === "Lemon Squeezy") return false;

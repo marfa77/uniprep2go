@@ -1,4 +1,4 @@
-import { dubaiReraCuratedBankItemLabel } from "@/lib/dubai-rera-broker-premium";
+import { dubaiReraCuratedBankItemLabel } from "@/lib/dubai-rera-bank-meta";
 import { hasWrittenMockPage } from "./written-page";
 import { isDroppedDeckSlug } from "../dropped-decks";
 import type { MockExamConfig } from "./types";

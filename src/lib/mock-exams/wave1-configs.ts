@@ -1,8 +1,8 @@
-import { dubaiReraCuratedBankItemCount } from "@/lib/dubai-rera-broker-premium";
+import { DUBAI_RERA_CURATED_BANK_ITEM_COUNT } from "@/lib/dubai-rera-bank-meta";
 import { finalizeMockExamConfig } from "./taxonomy";
 import type { MockExamConfig, MockExamConfigDraft, MockTopic } from "./types";
 
-const DUBAI_BANK_ITEMS = dubaiReraCuratedBankItemCount();
+const DUBAI_BANK_ITEMS = DUBAI_RERA_CURATED_BANK_ITEM_COUNT;
 
 const nicheDisclaimer =
   "This is an independent readiness diagnostic from UniPrep2Go. It is not official exam-board material and does not award certification or guarantee a passing score.";

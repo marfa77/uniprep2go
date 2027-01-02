@@ -12,7 +12,7 @@ import {
 import {
   DUBAI_RERA_BROKER_MOCK_SLUG,
   DUBAI_RERA_PRODUCTION_GIT_BANK_FALLBACK,
-} from "@/lib/dubai-rera-broker-premium";
+} from "@/lib/dubai-rera-bank-meta";
 import { getQuestionBank } from "./question-bank";
 import type { MockQuestion } from "./types";
 
